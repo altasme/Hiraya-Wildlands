@@ -275,7 +275,7 @@ function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data
   checkEnd(s, data, ev);
 }
 
-function percents(u: Unit, kind: string, data: CombatData): number[] {
+export function percents(u: Unit, kind: string, data: CombatData): number[] {
   return Object.keys(u.statuses).sort().flatMap((id) => { const d = data.statuses[id]; return d && d.kind === kind ? [d.percent ?? 100] : []; });
 }
 
@@ -297,6 +297,12 @@ function faint(s: BattleState, u: Unit, ev: BattleEvent[]): void {
 }
 
 // ---- turn flow ----------------------------------------------------------------------------------------------------
+
+/** Targets of a card that needs no player choice (priority, row_back, all_*, self); null when there is none. */
+export function autoTargets(s: BattleState, u: Unit, c: CardDef): string[] | null {
+  const t = resolveTargets(s, u, c, undefined);
+  return t === null || t === "bad" ? null : t;
+}
 
 /** CR-04.3: durations and cooldowns go down at the end of the Beast's turn, except those started this turn. */
 function finishTurn(s: BattleState, a: Unit, data: CombatData, ev: BattleEvent[]): void {

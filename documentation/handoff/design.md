@@ -41,6 +41,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for DES; AI values are PROPOSED and will be tuned with the sim)
+- Task: ENG-009a
+- Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status
+- Why: CR-22 AI (aggressive for wild Beasts; defensive and elemental for NPC Tamers) so battles can be played and simulated
+- Affects: DES — NPC Tamer data should name one of `aggressive`, `defensive`, `elemental`; the heuristic values are in D-ENG-022 (PROPOSED)
+- Verified: full `npm run check` on PostgreSQL 16.16 passes; 81 AI-vs-AI games run with zero rejected commands
+- Not done: balance simulator (ENG-009b)
+- Next: ENG-009b
+
 ### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (DES: two questions, KI-ENG-014/015)
 - Task: ENG-008
 - Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5

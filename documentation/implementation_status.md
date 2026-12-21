@@ -14,7 +14,8 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 | Payments (sandbox) | M0 | DONE for Beast Candy (the only item that can be sold today); starter Beast and taming are built but refuse with `not_configured` until Beast data exists (R-ENG-006). Sandbox provider only, `payments_enabled` off | 23 new Vitest integration tests on real Postgres 16 (service 18, API 5): server-side pricing, idempotent create, signed webhooks stored as received, exactly-once fulfilment (5 parallel webhooks), amount mismatch, late payment, refund, reconcile, append-only history. Real API process smoke-run: disabled -> enabled -> pay -> fulfilled | ENG-007 |
 | Art pipeline proof (1 Beast) | M0 | NOT STARTED | — | ART-004 |
 | Combat engine | M1 | DONE for ENG-008 scope: pure engine (create, legal actions, apply command), RNG streams, formulas, turn order, AP, cards and targeting, statuses, cooldowns, Defend, Switch, Reposition, replacement, capture, flee, rewards, JSON-safe state. NOT done: AI (ENG-009), player-choice replacement, loader from `/data`, round limit, PvP timers (KI-ENG-014…016) | 87 new Vitest tests in `server/packages/core/test` (DES vectors D1–D7, T-ORD, T-AP, T-STS, T-CAP, T-EXP incl. X1–X9, T-CD, T-HEAL, T-LVL, replay and JSON round trip) | ENG-008 |
-| Balance simulator | M1 | NOT STARTED | — | ENG-009 |
+| Battle AI profiles | M1 | DONE (ENG-009a): aggressive, defensive, elemental; legal-only, `ai` stream, deterministic | 10 Vitest (choices per profile, never flee/switch, 81 AI-vs-AI games with zero rejected commands, replay) | ENG-009a |
+| Balance simulator | M1 | NOT STARTED — ENG-009b (data loader + `tools/balance_sim`) | — | ENG-009 |
 | Battle rooms + snapshots | M1 | NOT STARTED | — | ENG-010 |
 | Battle scene | M1 | NOT STARTED | — | ENG-011 |
 | Overworld + encounters | M2 | NOT STARTED | — | ENG-013 |

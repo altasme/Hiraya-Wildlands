@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-009a (battle AI) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-009 (AI profiles + `tools/balance_sim`); then ENG-010 (battle rooms). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` (closes most of KI-ENG-013). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-009b (`loadCombatData` from `/data` + `tools/balance_sim`); then ENG-010 (battle rooms). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` (closes most of KI-ENG-013). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -79,6 +79,15 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0027 — 2026-12-21 — ENG-009a: battle AI profiles (aggressive, defensive, elemental)
+- Task: ENG-009a (ENG-009 split: a = AI, b = data loader + balance sim, so each stays within 3 files)
+- Changed: `server/packages/core/src/combat/ai.ts` (new), `engine.ts` (exports `percents`, `autoTargets`), `combat/index.ts`; test `server/packages/core/test/combat_ai.test.ts`; D-ENG-022; KI-ENG-016 note; implementation_status
+- Why: wild and NPC sides need a legal, deterministic opponent before rooms (ENG-010) and the balance sim (ENG-009b)
+- Affects: DES — AI values are PROPOSED heuristics from `cards.md` §4; they will be tuned with the sim. ART — none
+- Verified: `npm run check` on PostgreSQL 16.16 (typecheck, validate:data, all tests). New tests: per-profile choices, never flee/switch/reposition/capsule, only the `ai` stream, no input mutation, 81 AI-vs-AI games with no rejected command, same seed = same battle
+- Not done: no loader from `/data` and no balance sim (ENG-009b); the AI does not plan beyond the current turn; wild second-Beast logic is not part of the AI
+- Next: ENG-009b
+
 ### H-ENG-0026 — 2026-12-21 — ENG-008: combat engine (pure, deterministic, DES rules CR-01…CR-23)
 - Task: ENG-008 (core engine + tests; 5 source/test groups in one package because rules, RNG and tests are one unit)
 - Changed: `server/packages/core/src/combat/{types,rng,formulas,engine,index}.ts`, `server/packages/core/src/index.ts`, tests `server/packages/core/test/{combat_helpers,combat_formulas,combat_engine}.test.ts`; D-ENG-021; KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5 note
