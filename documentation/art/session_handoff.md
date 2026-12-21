@@ -47,8 +47,7 @@ Brief: `documentation/departments/ART.md`. You write only `client/assets/`, `doc
 When an answer arrives: record it in `decisions.md` (new D-ART row), update the plan and tracker, and log it in the handoff.
 
 ## 6. Environment facts
-- `gamelabstudio.co` **doesn't resolve** from the cloud session (DNS failure). The Pro figures ($20/mo, ~250 credits)
-  come from third-party listings only, with sources in `production_plan.md` §2.1. Don't present them as verified.
+- This session now runs on the environment `hiraya-wildlands-art` (director-approved) that allows `gamelabstudio.co`. The Pro plan facts are **verified from the vendor's pages** (`production_plan.md` §2). The API host `api.gamelabstudio.co` is **not** allowed yet and the API key couldn't be saved from the session (credential form unavailable); see KI-ART-008. Check `git log` and the handoff file for whether that changed.
 - The ART session has no GameLabStudio account and can't generate images. The workflow (D-ART-003) is: ART writes
   prompt packs → the operator generates → ART does QA, slicing, rigs and import.
 - The GitHub remote has no `main`. At the end of this session it also had `claude/stoic-bohr-s18sby` (the remote HEAD)

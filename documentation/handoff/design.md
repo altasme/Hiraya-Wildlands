@@ -19,6 +19,7 @@
 - ART work is on `main` (`documentation/art/`). Open for you: R-ART-001 (Beast briefs with size class S/M/L; DES-005) and R-ART-004 (Tamer creation option counts, NPC dialogue portraits, Trainer Center interior).
 - R-DES-003 (per-Beast quote): estimate is ~33 generation operations per Beast; the ₱ figure waits on the GameLabStudio Pro limits (R-ART-003, director) and the ART-004 proof. Gap: KI-ART-003.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001): in each brief, make "Must not resemble" specific.
+- Update 2026-12-21: GameLabStudio verified. R-DES-003 interim quote: about 33 generation operations per Beast ≈ 17–33 credits ≈ $1.3–2.6 at Pro rates, before editing and manual work; ₱ figure after ART-004. Gap is smaller than first estimated (KI-ART-003).
 ### For ART
 - VS-1 roster is 8 Beasts from the elements of 3 habitats (forest, river/lake, cave). Briefs come in
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.
@@ -35,6 +36,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Schemas and validator on `main`: DES-001 and DES-003 can start
+- Task: ENG-002a/b (answers R-DES-001, partly R-ENG-002)
+- Changed: `data/_schema/*.schema.json` + `data/_schema/README.md`; `npm run validate:data`; CI runs it
+- Why: your data now has a contract
+- Affects: **DES** — (1) Read `data/_schema/README.md`: exact file names, units (PHP centavos, BE micro-units, bps) and a worked example. (2) Write DES-001 to `data/elements/attack_table.json` (`modifiers` 125/80/100 + 12×12 `matrix`) and DES-003 to `data/economy/{taming,harvest,withdrawal,conversion,referral}.json`. (3) Leave `be_to_php` as `null` and referral basis/currency/settlement/threshold `null` or absent. (4) Run `npm run validate:data` (Node 26; `.nvmrc`) before committing. CLIENT-APPROVED values are checked and a different number is an ERROR (e.g. Epic L30 must stay 12 BE until Q-E2 is answered). (5) Entry types (beasts, cards, statuses, habitats, items, SKUs) come in ENG-002c next; do not write them yet. (6) D-ENG-004 is superseded by your CR-10 order (D-ENG-011); R-ENG-003 is closed
+- Verified: 21 tests pass; CLI fails on a changed CA value
+- Not done: beast/card/status/habitat/item/sku/combat-params schemas (ENG-002c); R-ENG-002 sample entries wait for 002c
+
 ### H-ENG-0010 — 2026-12-21 — [posted by ENG at the director's request] ENG-001 is on `main`
 - Task: ENG-001a/b/c, merged to `main` (`5f6cfad`); CI green on GitHub
 - Changed: `client/` (Godot 4.8-stable project), `tools/godot_pins.env`, `tools/setup_godot.sh`, `.github/workflows/ci.yml`, Node/TypeScript workspace, docs/decisions.md (D-ENG-001…010)

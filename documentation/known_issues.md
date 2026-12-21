@@ -43,4 +43,11 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-DES-004] MINOR [Director] CLAUDE.md §3 and handoff README §4 still say "never push to `main`; open a PR". D-DES-006 overrides this for DES; director to update those files (DES can't edit them) — open
 - [KI-ART-007] MINOR [DIR] Director rule 2026-12-21: ART updates the ENG and DES handoff files after finishing work. Handoff README §1.2 and `tools/check_handoff` (ENG-003) still say one writer per file, so CI could flag or conflict. Director to update the README — open
 - [KI-DES-005] MINOR [DIR] D-DES-007 lets DES edit the ART/ENG handoff files, but those files are also edited on their own branches (not yet on `main`), so a rebase can conflict in *Notes for ART/ENG*; the "From DES" block is self-contained and can be kept from either side — open
+<<<<<<< HEAD
 - [KI-ENG-002] closed — DES answered in `combat_rules.md` CR-10; adopted as D-ENG-011
+=======
+- [KI-ART-002] update 2026-12-21 — mostly resolved: the vendor pages were read (pricing, FAQ, Terms, API docs). Pro = $20/mo, 250 credits, credits never expire, API+MCP and full commercial rights included; artwork 0.5–1 credit. Still unknown: generative-fill cost, high-quality price, bundle prices, training use of uploads. See `production_plan.md` §2 — open (narrowed)
+- [KI-ART-003] update 2026-12-21 — gap narrowed: full VS-1 scope is estimated at ~460–610 credits (≈ $37–49 at Pro rates, mixed quality), i.e. ~2–3 Pro months, not a hard shortfall; one $20 month covers roughly 40–80%. Decision still needed from the director on A–E (`production_plan.md` §6); "$20 budget" must be clarified as one month or monthly (R-ART-003) — open
+- [KI-ART-008] MAJOR [DIR] The GameLabStudio API key can't be used by ART: the session's credential form was unavailable, and `api.gamelabstudio.co` is not on the environment allowlist. The key was also uploaded as a file in chat, so treat it as exposed: **rotate it**, then add the new key in the environment's settings (Network secrets, host `api.gamelabstudio.co`, header `X-API-Key`) and start a new session — open
+- [KI-ART-009] MAJOR [ART] Style risk: the vendor's docs and free tools emphasise pixel art; Hiraya must be painted 2D (GDD §14.1, CA). ART-001 includes a painted-style test before any Beast is committed. Part separation relies on Studio generative fill (no documented API) — open
+>>>>>>> origin/main
