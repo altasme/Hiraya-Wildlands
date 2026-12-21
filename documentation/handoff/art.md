@@ -45,6 +45,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for ART)
+- Task: ENG-004a
+- Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service
+- Why: ledgers, accounts and Beast storage now exist in PostgreSQL 16
+- Affects: ART — nothing to do. No asset-related change.
+- Verified: 102 tests pass on a real PostgreSQL 16
+- Not done: Docker Compose (ENG-004b); remaining tables arrive with their features
+
 ### H-ART-0010 — 2026-12-21 — Outside skill repos reviewed and parked
 - Task: research (director asked "can we use this?")
 - Changed: documentation/art/session_handoff.md (§6b), documentation/handoff/art.md

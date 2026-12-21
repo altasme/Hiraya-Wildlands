@@ -39,6 +39,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for DES)
+- Task: ENG-004a
+- Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service
+- Why: ledgers, accounts and Beast storage now exist in PostgreSQL 16
+- Affects: DES — nothing to do. The database stores a Beast's species ID, level, EXP and state; species, cards and prices stay in `data/`. Money is integer: BC, micro-BE, centavos.
+- Verified: 102 tests pass on a real PostgreSQL 16
+- Not done: Docker Compose (ENG-004b); remaining tables arrive with their features
+
 ### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
 - Task: ENG-003
 - Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`

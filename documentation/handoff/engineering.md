@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing in progress — ENG-003 (`tools/check_handoff` + CI job `handoff`) DONE; green on GitHub at d4ce2b0
-- Ready for others: `npm run check:handoff` (local run: `node tools/check_handoff/cli.ts --base origin/main`); ownership table in `tools/check_handoff/check.ts`; schemas and `npm run validate:data` from ENG-002
-- Blocked by: nothing
-- Next task: ENG-004 (Docker Compose: api, realtime, postgres; migrations for accounts, tamers, beasts, inventory, ledgers, balances), then ENG-005 (ledger)
+- Working on: ENG-004b (Docker Compose + Dockerfile + stub api/realtime health servers); ENG-004a (migrations) is on `main`
+- Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
+- Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
+- Next task: ENG-004b, then ENG-005 (ledger package on these tables), ENG-006 (accounts API + Godot screens)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -70,6 +70,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0017 — 2026-12-21 — ENG-004a: database migrations and runner
+- Task: ENG-004a (004 split: a = migrations + runner + tests + CI database, b = Docker Compose)
+- Changed: server/db/migrations/0001–0004 (.sql), server/db/migrate.ts, server/tests/{db_helper,migrations,schema,ledger}.test.ts; package.json (pg 8.23.1, @types/pg); .github/workflows/ci.yml (Postgres 16 service, REQUIRE_DB=1); TECHNICAL_ARCHITECTURE.md §2, §4.2, §8, §14; decisions D-ENG-015; implementation_status.md
+- Why: ENG-004; the ledger and idempotency design of D-ENG-006 now exists in the database
+- Affects: DES, ART — none (no data or asset change)
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data, 102 Vitest tests pass (26 DB integration tests: migrations, constraints, idempotency, append-only for owner and app role). Without a database those 24 skip; with REQUIRE_DB=1 and no database they fail. CI result recorded after the push
+- Not done: tables for party/formation, quests, world flags, recovery, capture log, harvests, purchases, payment events, withdrawals, referral, battles, audit log, feature flags (each arrives with its feature); reconciliation view/job (ENG-005); Docker Compose (004b); production backup and role-password handling
+
 ### H-ENG-0015 — 2026-12-21 — ENG-003: handoff check in CI
 - Task: ENG-003
 - Changed: tools/check_handoff/{check.ts,cli.ts,test/check.test.ts}; .github/workflows/ci.yml (job `handoff`); package.json (`check:handoff`); TECHNICAL_ARCHITECTURE.md §14; decisions D-ENG-014; implementation_status.md
