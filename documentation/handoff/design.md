@@ -13,7 +13,7 @@
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
 | R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
-| R-DES-008 | ENG | Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
+| R-DES-008 | ENG | ON HOLD (D-DES-023, quest system later). Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
 | R-DES-009 | ENG | Playtest telemetry: server event log (`battle_end`, `capture`, `encounter`, `purchase`, `harvest`, `recovery`, `quest`, `bc_ledger`, `ui_event`) keyed by pseudonymous tester id; plus a staff-only seeded-account command (Beast levels, BC, capsules) (`vs1_playtest_plan.md` §2, §6) | DES-013 sessions | open |
 | R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
@@ -43,6 +43,12 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0026 — 2026-12-21 — Quest system deferred (D-DES-023)
+- Task: record the director's direction "we build the quest system later"
+- Changed: decisions.md (D-DES-023), known_issues.md (KI-DES-026 update), handoffs
+- Affects: ENG — R-DES-008 (quest schema) on hold, no quest work now. ART — none; keeper NPC question parked
+- Verified: docs only
+- Not done: `vs1_quests.md` kept as design; DES-011 data not written
 ### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
 - Task: ENG-015 follow-up
 - Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated
