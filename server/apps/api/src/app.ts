@@ -3,7 +3,7 @@
 import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
 import type pg from "pg";
 import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
-import { CollectionError, HarvestError, RecoveryError, type CollectionService, type HarvestService, type RecoveryService } from "../../../packages/collection/src/index.ts";
+import { CollectionError, FormationError, HarvestError, RecoveryError, type CollectionService, type FormationService, type HarvestService, type RecoveryService } from "../../../packages/collection/src/index.ts";
 import { walletView } from "../../../packages/ledger/src/index.ts";
 import { PurchaseError, type PaymentsService, type SandboxProvider } from "../../../packages/payments/src/index.ts";
 
@@ -17,6 +17,8 @@ export interface AppOptions {
   /** Harvest preview and confirmation (ENG-016). Omit to run without it (routes answer 404). */
   harvest?: HarvestService;
   recovery?: RecoveryService;
+  /** Saved formation (D-DES-035). Omit to run without it (routes answer 404). */
+  formation?: FormationService;
   /** Dev only: enables POST /sandbox/pay, which plays the sandbox provider's "paid" webhook for your own purchase. */
   sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
@@ -44,7 +46,7 @@ export function createApp(opts: AppOptions): RequestListener {
       if (err instanceof AuthError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof ValidationError) return send(res, 400, { error: { code: err.code, message: err.message, field: err.field } });
       if (err instanceof PurchaseError) return send(res, err.status, { error: { code: err.code, message: err.message } });
-      if (err instanceof CollectionError || err instanceof HarvestError || err instanceof RecoveryError) return send(res, err.status, { error: { code: err.code, message: err.message } });
+      if (err instanceof CollectionError || err instanceof FormationError || err instanceof HarvestError || err instanceof RecoveryError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof HttpError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       console.error("api: unhandled error", err);
       send(res, 500, { error: { code: "internal", message: "something went wrong" } });
@@ -100,6 +102,14 @@ export function createApp(opts: AppOptions): RequestListener {
       case "GET /beasts": {
         const ctx = await auth(req);
         return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId) });
+      }
+      case "GET /formation":
+        return send(res, 200, { formation: await formationSvc().get((await auth(req)).accountId) });
+      case "PUT /formation": {
+        const ctx = await auth(req);
+        limit(limits.tamer, ctx.accountId);
+        const b = await body(req);
+        return send(res, 200, { formation: await formationSvc().save(ctx.accountId, b as never) });
       }
       case "GET /wallet": {
         return send(res, 200, { wallet: await walletView(pool, (await auth(req)).accountId) });
@@ -184,6 +194,10 @@ export function createApp(opts: AppOptions): RequestListener {
     return opts.payments;
   }
 
+  function formationSvc(): FormationService {
+    if (!opts.formation) throw new HttpError(404, "not_found", "no such route");
+    return opts.formation;
+  }
   function recoverySvc(): RecoveryService {
     if (!opts.recovery) throw new HttpError(404, "not_found", "no such route");
     return opts.recovery;

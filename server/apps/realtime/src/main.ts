@@ -23,7 +23,7 @@ const combat = loadCombatData(dataDir);
 let world: WorldService;   // the battle service ends battles inside the world's rules (defeat flags, rematch times), the world service starts battles
 const collection = new CollectionService({ pool, combat, skus: loadSkuCatalog(dataDir) });
 const battles = new BattleService({ pool, data: combat, onEnd: async (c, e) => { await world.onBattleEnd(c, e); await collection.onBattleEnd(c, e); } });
-world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles });
+world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles, formationSetup: true });   // D-DES-035: confirm or cancel the formation before combat
 
 const health = startHealthServer("realtime", Number(process.env["PORT"] ?? 3001), databaseUrl);
 const gateway = attachGateway(health.server, { battles, world, authenticate: (t) => accounts.authenticate(t) });

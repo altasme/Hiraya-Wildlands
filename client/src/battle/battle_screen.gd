@@ -717,7 +717,7 @@ func _add_action_button(action: Dictionary) -> void:
 		"card": _button(BattleEventPlayer._pretty(str(action.cardId)), _choose.bind(action))
 		"defend": _button("Defend", _choose.bind(action))
 		"switch": _button("Switch...", _choose.bind(action))
-		"reposition": _button("Move...", _choose.bind(action))
+		"reposition": pass                      # VS-1: positions are locked once combat begins (D-DES-035); the server no longer offers it
 		"capsule": _button("Use Capsule (%d)" % model.capsules, _choose.bind(action))
 		"flee": _button("Flee", _choose.bind(action))
 

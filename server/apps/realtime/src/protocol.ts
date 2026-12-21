@@ -24,6 +24,9 @@ export type ClientMessage =
   | { type: "auth"; token: string }
   | { type: "battle_resume"; ref: string | null }
   | { type: "battle_command"; ref: string | null; battleId: string; command: Command }
+  /** Confirms the formation for a battle in setup (optionally the one chosen for this battle) and locks it; cancels a battle that has not started. */
+  | { type: "battle_confirm"; ref: string | null; battleId: string; formation?: Partial<Record<RowName, string | null>> }
+  | { type: "battle_cancel"; ref: string | null; battleId: string }
   | { type: "world_resume"; ref: string | null }
   | { type: "move_step"; ref: string | null; x: number; y: number }
   | { type: "npc_interact"; ref: string | null; npcId: string }
@@ -65,6 +68,16 @@ export function parseMessage(text: string): ClientMessage | { error: string } {
       const command = parseCommand(j["command"]);
       return str(j["battleId"]) && command ? { type: "battle_command", ref, battleId: j["battleId"], command } : { error: "invalid_command" };
     }
+    case "battle_confirm": {
+      if (!str(j["battleId"])) return { error: "invalid_message" };
+      const f = j["formation"];
+      if (f === undefined) return { type: "battle_confirm", ref, battleId: j["battleId"] };
+      if (typeof f !== "object" || f === null || Array.isArray(f)) return { error: "invalid_message" };
+      const out: Partial<Record<RowName, string | null>> = {};
+      for (const [k, v] of Object.entries(f)) { if (!ROW_NAMES.includes(k) || !(v === null || str(v))) return { error: "invalid_message" }; out[k as RowName] = v as string | null; }
+      return { type: "battle_confirm", ref, battleId: j["battleId"], formation: out };
+    }
+    case "battle_cancel": return str(j["battleId"]) ? { type: "battle_cancel", ref, battleId: j["battleId"] } : { error: "invalid_message" };
     case "world_resume": return { type: "world_resume", ref };
     case "move_step": {
       const x = j["x"], y = j["y"];

@@ -81,7 +81,7 @@ export class CollectionService {
       const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
       if (!b) throw new CollectionError("not_found", 404, "no such Beast");
       if (b.state !== "tamed") throw new CollectionError("not_tamed", 409, "only a tamed Beast carries cards");
-      if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId])).rowCount) throw new CollectionError("in_battle", 409, "finish the battle first");
+      if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount) throw new CollectionError("in_battle", 409, "finish the battle first");
       const sp = this.d.combat.species[b.species_id];
       if (!sp) throw new CollectionError("not_configured", 503, "no data for this species");
       const bad = checkEquip(sp, b.level, cards, this.d.combat.params.card_slots);

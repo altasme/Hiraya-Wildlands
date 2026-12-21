@@ -10,6 +10,7 @@ import {
   type AiProfile, type Availability, type BattleConfig, type BattleEvent, type CombatData, type EncounterState, type Facing, type NpcDef, type PoiDef, type RegionDef, type RngState,
   type StepBucket, type StepRejection, type UnitSetup, type Used, type WildRoll, type WorldData,
 } from "../../core/src/index.ts";
+import { formationForBattle, POSITIONS as POSITION_IDS } from "../../collection/src/index.ts";
 import { defaultLoadout } from "../../data/src/index.ts";
 
 export class WorldError extends Error {
@@ -31,6 +32,8 @@ export interface WorldDeps {
   world: WorldData;
   combat: CombatData;
   battles: BattleService;
+  /** Start battles in 'setup' so the player confirms (or cancels) the formation first (formation_setup.md §2). Default off; the realtime service turns it on. */
+  formationSetup?: boolean;
   now?: () => Date;
   /** a fresh 32-bit seed for a new Tamer's encounter stream (tests may script it) */
   newSeed?: () => number;
@@ -56,7 +59,10 @@ export interface WorldSnapshot extends Position {
 
 interface TamerRow { region_id: string; pos_x: number; pos_y: number }
 interface WorldRow { encounter_rng: RngState; pity: number; steps_since_battle: number; battle_seen_at: Date | null }
-type Party = { id: string; species_id: string; level: number; hp: number; equipped_cards: string[] }[];
+type PartyRow = { id: string; species_id: string; level: number; hp: number; equipped_cards: string[] };
+/** The player's side for a battle: rows in engine order (active Beasts in position order, then reserve), the saved formation corrected for Beasts that are not battle-ready (D-DES-035). */
+type Party = { rows: PartyRow[]; formation: Partial<Record<(typeof POSITION_IDS)[number], string>>; active: string[] };
+const NO_PARTY: Party = { rows: [], formation: {}, active: [] };
 type Plan = { config: BattleConfig; ai: AiProfile; context: BattleContext | null };
 const sec = (a: Availability): { available: boolean; reason?: string; retryAtMs?: number } =>
   a.ok ? { available: true } : { available: false, reason: a.reason, ...(a.retryAtMs !== undefined ? { retryAtMs: a.retryAtMs } : {}) };
@@ -129,7 +135,7 @@ export class WorldService {
     const out = await this.tx(async (c) => this.stepTx(c, accountId, x, y, nowMs));
     if (!out.plan) return out.result;
     // The step and the roll are committed first; a failure to start the battle loses this one encounter, never the state.
-    const battle = await this.d.battles.start(accountId, out.plan.config, out.plan.ai, out.plan.context);
+    const battle = await this.d.battles.start(accountId, out.plan.config, out.plan.ai, out.plan.context, this.setupOpts());
     return out.after(battle);
   }
 
@@ -146,14 +152,14 @@ export class WorldService {
       await this.noActiveBattle(c, accountId);
       const av = npcAvailability(npc, (await this.used(c, "npc_state", "npc_id", accountId)).get(npc.id) ?? NEVER, await this.flags(c, accountId), nowMs);
       if (!av.ok) throw new WorldError("npc_unavailable", 409, `this NPC cannot be fought now (${av.reason})`);
-      const party = await this.party(c, accountId, npc.player_party_cap);
-      if (party.length === 0) throw new WorldError("no_beasts", 409, "you need a healthy tamed Beast first");
+      const party = await this.party(c, accountId);
+      if (party.rows.length === 0) throw new WorldError("no_beasts", 409, "you need a healthy tamed Beast first");
       const w = await this.worldRow(c, accountId);
       const config = this.npcConfig(npc, party, stateRng(w.encounter_rng).roll("encounter", 2 ** 32));
       await this.saveRng(c, accountId, w.encounter_rng);
       return { config, ai: npc.ai_profile, context: { npc: npc.id } } as Plan;
     });
-    return { type: "challenge", npcId, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context) };
+    return { type: "challenge", npcId, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts()) };
   }
 
   /** The Tamer investigates a discovery point (GDD §5.3). */
@@ -169,14 +175,14 @@ export class WorldService {
       await this.noActiveBattle(c, accountId);
       const av = poiAvailability(poi, (await this.used(c, "poi_state", "poi_id", accountId, "uses")).get(poi.id) ?? NEVER, await this.flags(c, accountId), nowMs);
       if (!av.ok) throw new WorldError("poi_unavailable", 409, `nothing to find here now (${av.reason})`);
-      const party = await this.party(c, accountId, this.d.combat.params.party_size);
-      if (party.length === 0) throw new WorldError("no_beasts", 409, "you need a healthy tamed Beast first");
+      const party = await this.party(c, accountId);
+      if (party.rows.length === 0) throw new WorldError("no_beasts", 409, "you need a healthy tamed Beast first");
       const w = await this.worldRow(c, accountId);
       const config = await this.wildConfig(c, accountId, party, wild, stateRng(w.encounter_rng).roll("encounter", 2 ** 32), poi.outcome.capture_allowed);
       await this.saveRng(c, accountId, w.encounter_rng);
       return { config, ai: "aggressive", context: { poi: poi.id } } as Plan;
     });
-    return { type: "discovery", poiId, wild, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context) };
+    return { type: "discovery", poiId, wild, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts()) };
   }
 
   // ---- internals -------------------------------------------------------------------------------------------------------
@@ -198,7 +204,7 @@ export class WorldService {
     return t;
   }
   private async noActiveBattle(c: pg.PoolClient, accountId: string): Promise<void> {
-    if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId])).rowCount) throw new WorldError("in_battle", 409, "finish the battle first");
+    if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount) throw new WorldError("in_battle", 409, "finish the battle first");
   }
   private async flags(q: pg.Pool | pg.PoolClient, accountId: string): Promise<Set<string>> {
     return new Set((await q.query<{ key: string }>("SELECT key FROM world_flags WHERE account_id = $1", [accountId])).rows.map((r) => r.key));
@@ -251,16 +257,16 @@ export class WorldService {
     const rng = w.encounter_rng;
     let plan: Plan | undefined;
     let after: (b: Started) => StepResult = () => ({ type: "moved", x, y });
-    const party = immune ? [] : await this.party(c, accountId, this.d.combat.params.party_size);
+    const party = immune ? NO_PARTY : await this.party(c, accountId);
 
     // 1. an NPC Tamer who challenges on sight and sees the Tamer
-    if (party.length > 0) {
+    if (party.rows.length > 0) {
       const used = await this.used(c, "npc_state", "npc_id", accountId);
       for (const npc of Object.values(this.d.world.npcs)) {
         if (npc.region !== region.id || !npc.challenges_on_sight) continue;
         if (!npcAvailability(npc, used.get(npc.id) ?? NEVER, flags, nowMs).ok) continue;
         if (!inSight(region, npcPlace(npc, nowMs), { x, y }, npc.sight_range ?? DEFAULT_SIGHT_RANGE, flags)) continue;
-        plan = { config: this.npcConfig(npc, party.slice(0, npc.player_party_cap), stateRng(rng).roll("encounter", 2 ** 32)), ai: npc.ai_profile, context: { npc: npc.id } };
+        plan = { config: this.npcConfig(npc, party, stateRng(rng).roll("encounter", 2 ** 32)), ai: npc.ai_profile, context: { npc: npc.id } };
         after = (battle) => ({ type: "challenge", x, y, npcId: npc.id, battle });
         break;
       }
@@ -270,7 +276,7 @@ export class WorldService {
     const habId = habitatAt(region, x, y);
     const hab = habId ? this.d.world.habitats[habId] : undefined;
     if (!plan && hab && !immune) {
-      if (party.length > 0) {
+      if (party.rows.length > 0) {
         const r = encounterCheck(state, hab, stateRng(rng));
         state = r.state;
         if (r.triggered) {
@@ -287,29 +293,40 @@ export class WorldService {
     return { result: { type: "moved", x, y }, ...(plan ? { plan } : {}), after };
   }
 
-  /** Battle-ready Beasts: tamed and not fainted, oldest first. Which Beasts form the party is a Tamer choice later (KI-ENG-022). */
-  private async party(c: pg.PoolClient, accountId: string, limit: number): Promise<Party> {
+  private setupOpts(): { setup: boolean } { return { setup: this.d.formationSetup === true }; }
+
+  /** The Tamer's saved formation resolved for a battle (D-DES-035): the saved positions and reserve, corrected for Beasts that are not battle-ready; the auto-fill when nothing is saved. The battle copies it. */
+  private async party(c: pg.PoolClient, accountId: string): Promise<Party> {
     await c.query("SELECT complete_due_recoveries($1)", [accountId]);
-    const r = await c.query<Party[number]>(
-      "SELECT id, species_id, level, hp, equipped_cards FROM beasts WHERE account_id = $1 AND state = 'tamed' AND hp > 0 AND NOT EXISTS (SELECT 1 FROM recoveries r WHERE r.beast_id = beasts.id AND r.status = 'running') ORDER BY created_at, id LIMIT $2", [accountId, limit]);
-    return r.rows;
+    const f = await formationForBattle(c, accountId);
+    const order = f.order.slice(0, this.d.combat.params.party_size);
+    if (order.length === 0) return NO_PARTY;
+    const r = await c.query<PartyRow>("SELECT id, species_id, level, hp, equipped_cards FROM beasts WHERE id = ANY($1::uuid[])", [order]);
+    const byId = new Map(r.rows.map((b) => [b.id, b]));
+    return { rows: order.map((id) => byId.get(id)!), formation: f.formation, active: POSITION_IDS.map((p) => f.formation[p]).filter((x): x is string => !!x) };
   }
 
   private playerSide(party: Party): Pick<BattleConfig, "player" | "playerFormation"> {
-    const player: UnitSetup[] = party.map((b) => ({
+    const player: UnitSetup[] = party.rows.map((b) => ({
       uid: b.id, speciesId: b.species_id, level: b.level, hp: b.hp,
       cards: b.equipped_cards.length > 0 ? b.equipped_cards : defaultLoadout(this.d.combat, b.species_id, b.level),
     }));
-    const playerFormation: BattleConfig["playerFormation"] = {};
-    (["front", "mid", "back"] as const).forEach((row, i) => { if (player[i]) playerFormation[row] = player[i]!.uid; });
-    return { player, playerFormation };
+    return { player, playerFormation: { ...party.formation } };
   }
 
   private npcConfig(npc: NpcDef, party: Party, seed: number): BattleConfig {
     const enemy: UnitSetup[] = npc.roster.map((r, i) => ({ uid: `${npc.id}_${i + 1}`, speciesId: r.beast, level: r.level, cards: r.cards }));
     const enemyFormation: BattleConfig["enemyFormation"] = {};
     npc.roster.forEach((r, i) => { enemyFormation[r.slot] = enemy[i]!.uid; });
-    return { kind: "npc", seed, ...this.playerSide(party.slice(0, npc.player_party_cap)), enemy, enemyFormation };
+    return { kind: "npc", seed, ...this.playerSide(this.capped(party, npc.player_party_cap)), enemy, enemyFormation };
+  }
+
+  /** NPC battles: the player's active Beasts only (no reserve), at most the NPC's `player_party_cap`, each in the position the player chose. */
+  private capped(party: Party, cap: number): Party {
+    const keep = new Set(party.active.slice(0, cap));
+    const formation: Party["formation"] = {};
+    for (const p of POSITION_IDS) if (party.formation[p] && keep.has(party.formation[p]!)) formation[p] = party.formation[p]!;
+    return { rows: party.rows.filter((b) => keep.has(b.id)), formation, active: party.active.filter((id) => keep.has(id)) };
   }
 
   private async wildConfig(c: pg.PoolClient, accountId: string, party: Party, wild: WildRoll, seed: number, captureAllowed: boolean): Promise<BattleConfig> {

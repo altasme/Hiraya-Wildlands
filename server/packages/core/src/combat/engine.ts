@@ -15,6 +15,8 @@ export interface EngineOptions { /** Replace the state-backed RNG (tests script 
 type Fail = { ok: false; code: string; message: string };
 const fail = (code: string, message: string): Fail => ({ ok: false, code, message });
 const other = (s: Side): Side => (s === "player" ? "enemy" : "player");
+/** VS-1 (D-DES-035): formations are fixed once combat begins; Reposition is refused with `formation_locked`. */
+export const FORMATION_LOCKED_IN_COMBAT: boolean = true;
 const ADJACENT: Record<RowName, RowName[]> = { front: ["mid"], mid: ["front", "back"], back: ["mid"] };
 
 // ---- creation -----------------------------------------------------------------------------------------------------
@@ -125,8 +127,7 @@ export function legalActions(s: BattleState, data: CombatData): LegalAction[] {
   out.push({ type: "defend" });
   const reserve = reserveOf(s, u.side).filter((uid) => battleReady(s.units[uid]!));
   if (u.ap >= data.params.switch_ap_cost && reserve.length) out.push({ type: "switch", reserve });
-  const row = rowOf(s, u);
-  if (row && u.ap >= data.params.reposition_ap_cost) out.push({ type: "reposition", toRows: ADJACENT[row] });
+  // Reposition (CR-14) is not offered: formations are locked once combat begins (D-DES-035, FORMATION_LOCKED_IN_COMBAT).
   if (s.kind === "wild" && u.side === "player") {
     if (s.capsules > 0 && !s.collectionFull && occupied(s, "enemy").length) out.push({ type: "capsule", targets: occupied(s, "enemy") });
     out.push({ type: "flee" });
@@ -211,6 +212,9 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
       return null;
     }
     case "reposition": {
+      // VS-1 (director, D-DES-035): positions are chosen before combat and locked once it begins. The command still parses (older clients)
+      // but is always refused, before any AP is spent. Re-enabling it for a later stage is a separate, approved change.
+      if (FORMATION_LOCKED_IN_COMBAT) return fail("formation_locked", "positions are locked once combat begins");
       const from = rowOf(s, a)!;
       if (!ADJACENT[from].includes(cmd.toRow)) return fail("invalid_target", "that row is not adjacent");
       if (a.ap < data.params.reposition_ap_cost) return fail("not_enough_ap", "Reposition costs AP");

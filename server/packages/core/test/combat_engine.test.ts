@@ -317,15 +317,22 @@ describe("switch and reposition (CR-13, CR-14)", () => {
     expect(reject(f, { type: "switch", uid: "a", reserveUid: "c" })).toBe("invalid_target");
     expect(legalActions(f, DATA_FIXTURE).some((l) => l.type === "switch")).toBe(false);
   });
-  it("Reposition swaps with an adjacent Beast, or moves into an empty row; non-adjacent is refused", () => {
+  it("Reposition is refused in VS-1: formations are locked once combat begins (D-DES-035, vector N9)", () => {
     const s = trio();
-    expect(reject(s, { type: "reposition", uid: "a", toRow: "back" })).toBe("invalid_target");
-    const swap = play(s, { type: "reposition", uid: "a", toRow: "mid" });
-    expect(swap.state.rows.player).toMatchObject({ front: "b", mid: "a" });
-    expect(swap.state.units.a!.ap).toBe(3);
+    const apBefore = s.units.a!.ap;
+    for (const toRow of ["mid", "back"] as const) expect(reject(s, { type: "reposition", uid: "a", toRow })).toBe("formation_locked");
     const lone = duel();
-    const moved = play(lone, { type: "reposition", uid: "a", toRow: "mid" });
-    expect(moved.state.rows.player).toEqual({ front: null, mid: "a", back: null });
+    expect(reject(lone, { type: "reposition", uid: "a", toRow: "mid" })).toBe("formation_locked");
+    // nothing moved, no AP spent, and it is not offered as a legal action
+    expect(s.rows.player).toMatchObject({ front: "a", mid: "b", back: null });
+    expect(s.units.a!.ap).toBe(apBefore);
+    expect(legalActions(s, DATA_FIXTURE).some((l) => l.type === "reposition")).toBe(false);
+  });
+  it("positions never change during a battle: faint, Switch and refill keep each Beast in its own row (D-DES-035)", () => {
+    const start = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b"), unit("c", "sp_z")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x" } }).state;
+    const switched = play(start, { type: "switch", uid: "a", reserveUid: "c" }).state;
+    expect(switched.rows.player).toMatchObject({ front: "c", mid: "b", back: null });   // only the Switch target changes, in the SAME row
+    expect(reject(switched, { type: "reposition", uid: "b", toRow: "front" })).toBe("formation_locked");
   });
 });
 
@@ -348,6 +355,42 @@ describe("replacement (CR-15, N1)", () => {
     expect(t.rows.player.front).toBe("c");
     expect(t.rows.player.mid).toBe("b");
     expect(t.rows.player.back).toBeNull();
+  });
+});
+
+describe("fixed positions (D-DES-035: no movement, same-position switch and refill)", () => {
+  const four = () => battle({
+    kind: "wild", player: [unit("a", "sp_a"), unit("b", "sp_b"), unit("c", "sp_z"), unit("d", "sp_slow")], enemy: [unit("y", "sp_y", 5, { cards: ["nuke"] })],
+    playerFormation: { front: "a", mid: "b", back: "c" }, enemyFormation: { front: "y" },
+  }).state;
+  it("a fainted Beast's position is vacated, nobody moves up, and the reserve takes THAT position at the next round start", () => {
+    const s = four();
+    expect(s.current).toBe("y");
+    const r = play(s, { type: "card", uid: "y", cardId: "nuke" });
+    expect(ofType(r.events, "faint").map((f) => f.uid)).toEqual(["a"]);
+    expect(r.state.rows.player).toEqual({ front: null, mid: "b", back: "c" });            // vacated, nobody moved up
+    expect(r.state.units.a!.hp).toBe(0);                                                  // stays at 0 HP, still a unit of the party (dimmed by the client)
+    let t = r.state;
+    const events: ReturnType<typeof play>["events"] = [];
+    for (let i = 0; i < 20 && t.round === 1; i++) { const p = play(t, { type: "defend", uid: t.current! }); t = p.state; events.push(...p.events); }
+    expect(ofType(events, "replacement")).toEqual([{ type: "replacement", uid: "d", side: "player", row: "front" }]);   // the reserve takes THAT position at the next round start
+    expect(t.rows.player).toEqual({ front: "d", mid: "b", back: "c" });
+  });
+  it("without a reserve the vacated position stays empty and the others do not collapse forward", () => {
+    const s = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b"), unit("c", "sp_z")], enemy: [unit("y", "sp_y", 5, { cards: ["nuke"] })], playerFormation: { front: "a", mid: "b", back: "c" }, enemyFormation: { front: "y" } }).state;
+    const t = play(play(s, { type: "card", uid: "y", cardId: "nuke" }).state, { type: "defend", uid: "b" }).state;
+    expect(t.rows.player).toEqual({ front: null, mid: "b", back: "c" });
+  });
+  it("Switch is allowed only into the acting Beast's own position; no other Beast moves", () => {
+    const s = four();
+    const t = passTo(s, "b");                                                              // Mid acts
+    expect(t.current).toBe("b");
+    const r = play(t, { type: "switch", uid: "b", reserveUid: "d" });
+    expect(ofType(r.events, "switch")).toEqual([{ type: "switch", out: "b", in: "d", row: "mid" }]);
+    expect(r.state.rows.player).toEqual({ front: "a", mid: "d", back: "c" });             // d took Mid, Front and Back untouched
+    // the command carries no destination: there is no way to name another position, and a placed Beast cannot be the entrant
+    expect(reject(t, { type: "switch", uid: "b", reserveUid: "a" })).toBe("invalid_target");
+    expect(reject(t, { type: "reposition", uid: "b", toRow: "front" })).toBe("formation_locked");
   });
 });
 

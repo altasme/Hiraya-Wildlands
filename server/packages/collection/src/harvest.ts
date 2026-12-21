@@ -89,7 +89,7 @@ export class HarvestService {
     return r.rows[0];
   }
   private async inBattle(q: pg.Pool | pg.PoolClient, accountId: string): Promise<boolean> {
-    return (await q.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId])).rowCount === 1;
+    return (await q.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount === 1;
   }
 
   private previewOf(b: BeastRow, inBattle: boolean): HarvestPreview {
