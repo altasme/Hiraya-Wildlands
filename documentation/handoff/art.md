@@ -215,6 +215,11 @@
 - Next: ENG-009
 
 
+### H-ART-0067 — 2026-12-21 — Stinkbloom enhancement retry (1 credit), candidate staged
+- Director: "Retry Stinkbloom". Pose-locked prompt; **65/250 credits used, 185 left**. Result keeps the flower-head identity and pose; staged, NOT applied (approved Stinkbloom unchanged).
+- Files: `enhancement/roster/raw_08b.png`, `enh_08b.png`, `cmp_08b.png`, `prompts/enh02_stinkbloom_retry.py`, plan section 10.
+- NOT done: director approval, battler/portrait/card rebuild, mask regeneration (CORE_XY re-measure), readability and Godot tests.
+- Next: approve/reject; if approved ART rebuilds the set and the masks.
 ### H-ART-0066 — 2026-12-21 — Roster enhancement applied for Beasts 01, 03, 04, 05, 06, 07 (0 credits)
 - Director: "Apply all but 08". Rebuilt battler, portrait and card with `make_static_beast_assets.py` from `enhancement/roster/enh_<id>.png` on the SR-01 card background. Size classes kept: 01 and 04 = 360 px, 03/05/06 = 420, 07 = 480. Battlers: 01 369x376, 03 321x436, 04 718x376, 05 509x436, 06 668x436, 07 693x496. Portrait boxes: 01 700,130,1104,534; 03 180,0,819,639; 04 1180,90,1500,410; 05 900,310,1304,714; 06 1060,420,1488,848; 07 840,130,1340,630. Old files are in the git history. **0 credits** (64/250 used, 186 left).
 - Validator: 0 errors. Beast 08 Stinkbloom is unchanged (pose drift; retry not approved).

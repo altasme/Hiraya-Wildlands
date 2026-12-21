@@ -52,3 +52,9 @@ Director: "Improve the others as well." One generation per Beast, no retries, 15
 | 07 Glimmerbat | purple wings, cyan crystals, crest, ears | wings wider and more tattered, feet changed | acceptable, check wing size |
 | 08 Stinkbloom | flower, leafy body | **pose changed** (hunched body, head turned, a leaf tail added) and the flower sits differently; core/petal masks would no longer fit | **identity drift: recommend rejecting or one retry (1 credit, needs approval)** |
 Open for all: battle-size and Android readability, battle-background check, size class/anchor rebuild (battler/portrait/card per Beast), Stinkbloom masks, Godot import, style-guide change proposal for the richer rendering.
+
+## 10. Stinkbloom retry (H-ART-0067) — candidate, not applied
+Retry of Beast 08 with a pose-locked prompt (flower IS the head; no animal head, no tail, upright stalk, root legs): job 020150ce-27eb-4c67-80cb-238d2fd875e6, 1 credit (**65 of 250 used, 185 left**; the roster approval is closed). Script `prompts/enh02_stinkbloom_retry.py`; files `roster/raw_08b.png`, `enh_08b.png` (753x1126 cutout), `cmp_08b.png` (approved vs retry).
+- Identity kept: five-petal orange-red flower head with cream spots and core, same tilt, stalk neck with leaf collar, raised vine arm with leaf bud, root legs, upright stance. The pose drift of the first attempt is fixed.
+- Improved: petal veins and glow, fuzzy stalk, bark-textured roots, veined leaves, rim light. Slight change: legs a little wider-stanced and more textured; vine arm a touch thicker.
+- To do if approved: rebuild battler/portrait/card (size class L, 480 px, as for the approved asset) and **regenerate the core and petal masks** (`make_stinkbloom_masks.py`, CORE_XY must be re-measured for the new image) before any shader use. No face: portrait is the flower head.
