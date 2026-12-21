@@ -16,3 +16,8 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-09] MINOR [CLIENT] Platforms not stated in v1 (Q-T1) — open
 - [KI-10] MINOR [Director] Uploaded CLAUDE.md lists other projects (LWB, GoB); repo CLAUDE.md adapted — confirm director name — open
 - [KI-11] closed — v2 "Legal Gate LG-1" removed as a development blocker per client direction 2026-12-21 (D-14)
+
+## Game Design
+- [KI-DES-001] MINOR [Director] Branch protocol deviation: this DES session works on `claude/stoic-bohr-s18sby` (environment-assigned), not `des/<slug>`; the GitHub remote had no commits and no `main`, so no PR can be opened. Baseline docs were imported unchanged as commit 1 on this branch. Follow D-21 again once `main` exists (D-DES-003) — open
+- [KI-DES-002] MAJOR [CLIENT] Refund/chargeback of a taming after the Beast was tamed, used or harvested has no policy (Q-P2). Interim D-DES-004: record + flag for review, no automatic Beast change — open
+- [KI-DES-003] MINOR [DES] DES-001 and DES-003 held until ENG-001 merges (D-DES-002); R-ENG-002 (sample beast/card/habitat JSON) is held for the same reason — open
