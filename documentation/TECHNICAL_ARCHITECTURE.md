@@ -224,7 +224,12 @@ Database guarantees (migrations 0003/0004, tested in `server/tests/ledger.test.t
 and TRUNCATE on `ledger_bc` / `ledger_be` for every role including the owner; `ledger_txn` rejects DELETE and any
 UPDATE except setting `result` once (NULL → value); the app role `hiraya_app` has SELECT/INSERT only on the ledgers;
 `balances` can never go negative; every account gets a `balances` row at insert.
-Nightly reconciliation: `SUM(ledger) == balances` per account; mismatches go to `audit_log` and alert.
+Implementation (ENG-005): `server/packages/ledger/src` — `runLedgerAction(pool, {accountId, action, idemKey, request, lock?}, body)`;
+`body` gets a `LedgerTx` (`bc()`, `be()`, `balance()`, `client`) and returns a JSON object that becomes the replay result. Accounts an action
+writes entries for must be listed in `lock` (locked in sorted order, so opposite-order fan-outs cannot deadlock); entries for other accounts
+are refused. Insufficient funds (the `balances` CHECK) rolls back the whole action, idempotency row included, so the same key can be retried.
+Nightly reconciliation: `reconcile()` / `node server/packages/ledger/src/reconcile_cli.ts` (`DATABASE_URL`; exit 0 ok, 1 mismatch, 2 could not run) checks
+`SUM(ledger) == balances` per account and gap-free `entry_no` in one read-only snapshot. Writing mismatches to `audit_log` and alerting are NOT built (no `audit_log` table yet).
 Issuance report: BE issued per day by rarity/tier, BE withdrawn, BE outstanding (GDD §10.6).
 
 ## 9. Purchases and payment integration (`packages/payments`)

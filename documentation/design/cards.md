@@ -27,7 +27,7 @@ turn versus 14 for a cost-2 card every turn. VS-1 cards use costs 1–3 only; co
 | Bypass (`row_back`, `any`) | power x0.85, rounded (the player gets to pick the target) |
 | `all_enemies` | power per target about x0.6, plus a 1-turn cooldown |
 | Applies a status | power reduced so the status is "paid for" (see value column) |
-| Heal | cost 1 = 20%, cost 2 = 30%, all allies cost 3 = 20% each (max HP, capped at max, CR-23) |
+| Heal | cost 1 = 10%, cost 2 = 15%, all allies cost 3 = 8% each (max HP, capped at max, CR-23). Lowered from 20/30/20 in DES-007: higher heals made tank+healer teams unkillable (`balance/report.md` §2) |
 | Team-wide (`all_allies`) | cost 3, or cost 2 with a cooldown of 2, so it cannot be repeated every turn |
 | Defend | is an **action**, not a card (CR-06, CR-12). No card file exists for it; Basic Attack has `card_basic_attack` with `always_available` |
 
@@ -56,7 +56,7 @@ source for ENG-011 until ENG adds one (R-DES-005).
 |---|---|---|---|---|---:|---:|---|---:|---|---|
 | `beast_ph_01` PH_Sprigdeer | L1 | `card_leaf_dart` | PH_Leaf Dart | Flora | 1 | 9 | `priority` | — | — | `cast` |
 | `beast_ph_01` PH_Sprigdeer | L5 | `card_sprout_guard` | PH_Sprout Guard | Flora | 2 | 0 | `ally` | — | Guard | `cast` |
-| `beast_ph_01` PH_Sprigdeer | L12 | `card_soft_bloom` | PH_Soft Bloom | Flora | 1 | 0 | `ally` | — | heal 20% max HP | `cast` |
+| `beast_ph_01` PH_Sprigdeer | L12 | `card_soft_bloom` | PH_Soft Bloom | Flora | 1 | 0 | `ally` | — | heal 10% max HP | `cast` |
 | `beast_ph_02` PH_Mudhorn | L1 | `card_horn_ram` | PH_Horn Ram | Terra | 2 | 14 | `priority` | — | — | `attack` |
 | `beast_ph_02` PH_Mudhorn | L5 | `card_mud_guard` | PH_Mud Guard | Terra | 2 | 6 | `priority` | — | Guard on self | `cast` |
 | `beast_ph_02` PH_Mudhorn | L12 | `card_ground_stomp` | PH_Ground Stomp | Terra | 3 | 10 | `all_enemies` | 1 | — | `cast` |
@@ -76,8 +76,8 @@ source for ENG-011 until ENG adds one (R-DES-005).
 | `beast_ph_07` PH_Glimmerbat | L5 | `card_veil_pierce` | PH_Veil Pierce | Arcane | 2 | 12 | `any` | — | — | `cast` |
 | `beast_ph_07` PH_Glimmerbat | L12 | `card_rune_boon` | PH_Rune Boon | Arcane | 2 | 0 | `all_allies` | 2 | Empower | `cast` |
 | `beast_ph_08` PH_Stinkbloom | L1 | `card_petal_slap` | PH_Petal Slap | Flora | 1 | 9 | `priority` | — | — | `attack` |
-| `beast_ph_08` PH_Stinkbloom | L5 | `card_pollen_mend` | PH_Pollen Mend | Flora | 2 | 0 | `ally` | — | heal 30% max HP | `cast` |
-| `beast_ph_08` PH_Stinkbloom | L12 | `card_bloom_haze` | PH_Bloom Haze | Flora | 3 | 0 | `all_allies` | 1 | heal 20% max HP | `cast` |
+| `beast_ph_08` PH_Stinkbloom | L5 | `card_pollen_mend` | PH_Pollen Mend | Flora | 2 | 0 | `ally` | — | heal 15% max HP | `cast` |
+| `beast_ph_08` PH_Stinkbloom | L12 | `card_bloom_haze` | PH_Bloom Haze | Flora | 3 | 0 | `all_allies` | 1 | heal 8% max HP | `cast` |
 | (all) | always | `card_basic_attack` | Basic Attack | none | 0 | 6 | `priority` | — | — | `attack` |
 
 Where this file and the card concepts in `beast_briefs/` disagree, **this file wins**; the briefs' effect
@@ -96,7 +96,7 @@ only for this check; **they are not game rules and are not stored in `data/`**.
 |---|---:|---:|---:|---:|
 | PH_Leaf Dart | 1 | 10 | 10 | 1.00 |
 | PH_Sprout Guard | 2 | 14 | 16 | 0.88 |
-| PH_Soft Bloom | 1 | 10 | 10 | 1.00 |
+| PH_Soft Bloom | 1 | 5 | 10 | 0.50 |
 | PH_Horn Ram | 2 | 16 | 16 | 1.00 |
 | PH_Mud Guard | 2 | 16 | 16 | 1.00 |
 | PH_Ground Stomp | 3 | 24 | 24 | 1.00 |
@@ -116,11 +116,11 @@ only for this check; **they are not game rules and are not stored in `data/`**.
 | PH_Veil Pierce | 2 | 14 | 16 | 0.88 |
 | PH_Rune Boon | 2 | 13 | 16 | 0.81 |
 | PH_Petal Slap | 1 | 10 | 10 | 1.00 |
-| PH_Pollen Mend | 2 | 15 | 16 | 0.94 |
-| PH_Bloom Haze | 3 | 20 | 24 | 0.83 |
+| PH_Pollen Mend | 2 | 8 | 16 | 0.47 |
+| PH_Bloom Haze | 3 | 8 | 24 | 0.33 |
 Basic Attack: 7 (6 x 12 / 10).
 
-**Result:** all 24 cards are between 0.81 and 1.06 of the curve, so none is free value or dead weight in
+**DES-007 update:** heals were lowered (10/15/8 %) after the sim showed unkillable tank+healer teams, so the three heal cards now rate 0.33-0.50 here. The heuristic counts HP restored 1:1 as damage and over-values healing; the sim result wins. **Original result (before DES-007):** all 24 cards were between 0.81 and 1.06 of the curve, so none is free value or dead weight in
 this model. **Watch-list for the simulator (DES-007, needs ENG-009):** Rune Boon (0.81) and Bloom Haze (0.83),
 whose team-wide value depends on the situation and on cooldowns; Fang Strike (1.06) and Shock Coil (1.04),
 where Poison and Stun may be worth more than assumed (Stun-lock risk: Shock Coil has a cooldown of 2, Stun is
@@ -134,7 +134,7 @@ No simulation has been run; nothing here proves the roster is balanced.
 | X2 | PH_Fang Strike (power 8), ATK 13, DEF 10, neutral | 8x13/10 = 10 damage, and Poison | **10** damage |
 | X3 | The Poison from X2 on a target with max HP 50 | floor(50 x 8 / 100) = 4 per turn start, 3 turns (CR-11) | **4**/tick, 12 total |
 | X4 | PH_Veil Pierce (power 12, `any`), ATK 14, Arcane attacking a Mecha with DEF 9 (Arcane strong vs Mecha) | 12x14/9 = 18; x125/100 | **22** |
-| X5 | PH_Pollen Mend on an ally with max HP 55 | floor(55 x 30 / 100), capped at max HP | **16** HP |
+| X5 | PH_Pollen Mend on an ally with max HP 55 | floor(55 x 15 / 100), capped at max HP | **8** HP |
 | X6a | PH_Ground Stomp (power 10), ATK 12, vs a Venom with DEF 10 (Terra strong vs Venom) | 10x12/10 = 12; x125/100 | **15** |
 | X6b | The same card vs a Flora with DEF 10 (Flora strong vs Terra, so resisted); variance rolled per target | 12; x80/100 | **9** |
 | X7 | PH_Rile Up (power 9), ATK 12, DEF 10, neutral: the hit, then the user is Empowered. Its next damage card gets x120/100 | hit: 9x12/10 = 10; if the user later uses a 14-power card: 14x12/10 = 16, x120/100 | **10** now; Empowered 14-power card does 19 |

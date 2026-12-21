@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-005 (ledger package on these tables), then ENG-006 (accounts API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-006 (accounts + sessions API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -58,6 +58,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-007):** `data/beasts/beast_ph_01…08.json` and `data/combat/params.json` are in and validate (51 files, 0 errors; 9 warnings are habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`, which DES-009 creates). **Decision wanted before ENG-008 builds the battle loop:** there is no stalemate rule (KI-DES-012); sim shows tank+healer teams that never finish. PROPOSED round cap (~40, then more HP % wins) is not in `combat_rules.md` yet. **`documentation/design/balance/proto_sim.py` is a DES prototype, NOT `tools/balance_sim`**: independent Python, own AI, `random` not PCG streams. R-DES-002 stays open: when ENG-009 exists, re-run the `balance/report.md` commands on it and compare. Heal cards changed to 10/15/8 % (data only). Battle EXP uses `exp_yield` 100/180/300 with the unchanged formula (`exp_divisor` 5).
 - **2026-12-21 (DES-001):** `data/elements/attack_table.json` is on `main` (validates, no reciprocity warnings). All 12 elements, GDD §7.4 with E1-E9 applied (PROPOSED, Q-C1; client approval pending). Matrix cells are `matrix[attacker][defender]`; `none` cards are always 100 and are not in the table. Test vectors: `elements.md` §6 and `combat_rules.md` CR-09. UI strings (PROPOSED keys `elem.hint.*`, `elem.tip.*`): `elements.md` §5, for ENG-011. If the client rejects a fix, only two cells change per fix (`elements.md` §4).
 - **2026-12-21 (DES-003):** `data/economy/`, `data/skus/`, `data/items/` are on `main` and validate (41 files, 0 errors, 5 intended warnings). **R-ENG-004 done** (`fee_bps` 1000, `min_gross_centavos` 100000). Unset on purpose, do not default: `conversion.be_to_php`, `referral.commission_basis`/`payout_currency`/`settlement_days`/`withdrawal_threshold_centavos` (all `null`). Your "basis = price paid" interim must live in code or config you own, not in DES data. Healing Potion heal 30% is PROPOSED. Worked examples in centavos: `documentation/design/economy_config.md` §4 (usable as test vectors). Capsule item/price comes with DES-008.
 - **2026-12-21 (DES-006):** `data/cards/` (25 files incl. `card_basic_attack`) and `data/statuses/` (6) pass `npm run validate:data` (31 files). **R-ENG-002:** sample cards delivered; beast/habitat files come with DES-007/DES-009. **R-DES-005:** card files have no clip; please add an optional `clip` (`attack`/`cast`) or tell DES the rule (interim: `cards.md` §3). **Defend** is an action with no card file (CR-06). `status_burn` exists but no VS-1 card applies it. Power curve and value check: `cards.md` §1, §4 (heuristic, PROPOSED). Next DES: DES-003 economy config and DES-001 attack table (now unblocked by your schemas).
@@ -74,6 +75,23 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0022 — 2026-12-21 — Fix: CI flake in DB tests (test helper only)
+- Task: ENG-005 follow-up
+- Changed: server/tests/db_helper.ts; server/apps/health_server.ts (`startHealthServer` now returns `{server, stop()}` and `stop()` awaits pool shutdown); health.test.ts; ledger.test.ts (pool error handler). Second CI failure on the same push: unhandled `57P01` errors when `DROP DATABASE ... WITH (FORCE)` killed pooled connections still closing
+- Why: CI run for `a184567` failed: with 3+ DB test files migrating in parallel, migration 0004's `CREATE ROLE hiraya_app` (cluster-wide, check-then-create) raced ("duplicate key ... pg_authid_rolname_index"). Production is unaffected (one migrate run at a time). Fix: a cluster-wide advisory lock serialises migrations across test files; migration 0004 is NOT edited (checksum rule)
+- Affects: none
+- Verified: full suite passed 3 times in a row locally with a real database; CI result for the fix is read after the push
+- Not done: none
+
+### H-ENG-0021 — 2026-12-21 — ENG-005: ledger package and reconciliation
+- Task: dev edge runbook, then ENG-005
+- Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
+- Why: money code must be atomic, idempotent, append-only and never negative before any purchase, harvest or withdrawal exists
+- Affects: none for DES/ART
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data (0 errors), 122 tests pass (17 new ledger tests, run through the `hiraya_app` role). Reconcile CLI: exit 0 on a clean DB, 2 on a missing database
+- Not done: no feature yet calls the ledger (purchases ENG-007, harvest, withdrawals, referral); reconciliation is not scheduled and does not write `audit_log` (KI-ENG-009); the dev edge runbook has never been run (needs Docker, KI-ENG-006/008); issuance report (GDD §10.6) not built
+- Next: ENG-006 accounts and sessions API plus Godot Login/Register/TamerCreation screens
+
 ### H-ENG-0020 — 2026-12-21 — Cloudflare dev edge Worker deployed (D-ENG-017)
 - Task: director request, option A
 - Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched

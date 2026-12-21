@@ -10,7 +10,7 @@
   "effects": [
     {
       "type": "heal",
-      "heal_percent": 20
+      "heal_percent": 10
     }
   ],
   "comment": "PROPOSED (D-DES-009). Card of beast_ph_01, unlock L12. Concept card; numbers tunable in DES-007."
