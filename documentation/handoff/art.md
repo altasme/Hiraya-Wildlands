@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -53,6 +53,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0020 — 2026-12-21 — Style refs SR-01…SR-07 run
+- Task: ART-001 style_refs (partial, 7 of 20 ops), director go-ahead
+- Changed: documentation/art/prompts/style_refs_results.md (new), documentation/art/prompts/style_refs_contact_sheet.jpg (preview), documentation/art/asset_tracker.md, documentation/handoff/art.md
+- Why: validate the style guide against the tool and prepare ART-013
+- Affects: ENG — R-ART-002: raw outputs are not in the repo (kept only in the session scratchpad) until the storage decision; ground tiling cannot be requested through the API. DES/DIR — none besides the decisions below
+- Verified: 7 jobs completed, each `credits_debited` = 1 (7 credits; 8 in total with T-001). Delivered sizes differ from requested for opaque images (1088×624, 816×816). Ground textures measured not seamless (edge diff 2–10× the inner diff) and too busy; SR-07 chroma-key cutout clean on light ground with a faint magenta fringe on dark ground after my own despill. Visual review of all 7 images
+- Verdicts: SR-01/02/03/07 accepted (reference / with cleanup); SR-04/05/06 rejected as ground, retry needed
+- Not done: SR-08…SR-20; retries of SR-04…06; despill tuning script; numeric palette check; director approval of palettes (S-1) and the rendering-style question (S-7); ART-004; ART-013 (waits for the ART-004 order decision and ENG E-1…E-4)
+
 ### H-ART-0019 — 2026-12-21 — ART-003 placeholder kit; director approved ART-012 documents and plan
 - Task: ART-003 (director: "Approve ART-012 documents and plan; run ART-003 placeholder kit first")
 - Changed: `client/assets/_placeholder/` (8 Beast rigs with 6 clips + RESET, atlases, portraits, cards; Tamer layers 4 dirs + rig; 6 ground tiles; `_build/` generator and check scripts; README), `client/assets/_licenses.md`, `documentation/handoff/art.md`. Godot `.import`/`.uid` files are included as Godot generates them

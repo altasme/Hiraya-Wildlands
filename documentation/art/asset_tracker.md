@@ -11,14 +11,14 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 1 | — | 249 | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 8 | — | 242 | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
 ## 2. Per-asset tracker
 | Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | prompts written, not run (needs director go-ahead) | 20 | 0 | 0 | 0 | 0 | — | no |
+| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
 | beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | planned (awaits R-ART-001) | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
