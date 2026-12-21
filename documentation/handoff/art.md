@@ -213,6 +213,12 @@
 - Next: ENG-009
 
 
+### H-ART-0065 — 2026-12-21 — Roster enhancement candidates for Beasts 01, 03-08 (7 credits)
+- Director: "Improve the others as well". 7 generations, no retries. **Credits 64/250 used, 186 left.** All approved Beast files (except Mudhorn, H-ART-0064) are unchanged: candidates are staged for review.
+- Delivered: `documentation/art/enhancement/roster/` (enh_01, 03-08 cutouts, raw, cmp_all.png), `prompts/enh02_roster_gen.py`, plan section 9 with per-Beast verdict.
+- Findings: 01, 03, 04, 06 good; 05 and 07 acceptable with silhouette changes; **08 Stinkbloom drifted in pose** (recommend reject or 1 retry, not approved).
+- NOT done: director per-Beast approval, battler/portrait/card rebuild, size classes and anchors, mask update for Stinkbloom, readability and Godot tests, style-guide change proposal.
+- Next: director marks each Beast approve / retry / reject; ART rebuilds the approved ones with `make_static_beast_assets.py`.
 ### H-ART-0064 — 2026-12-21 — Mudhorn v2 approved: battler, portrait, card rebuilt (0 credits)
 - Director: "Approve v2". Built with `_pipeline/make_static_beast_assets.py` (M class 420 px, as before) from `enhancement/mudhorn/mudhorn_enh_j2_cutout.png`: `beast_ph_02__battler.png` (582x436, was 622x436), `__portrait.png` 512x512 (head box 1020,100,1477,557), `__card.png` 512x720 on the SR-01 forest background. Previous versions kept in the git history (commit before this one). 0 credits (57/250, 193 left; 1 of the 3 approved credits unused).
 - Validator: 0 errors. Anchor: ground contact of the new battler differs slightly (feet are at the bottom with 8 px padding, same rule); body anchor in `battler_anchor_spec.md` not re-measured.

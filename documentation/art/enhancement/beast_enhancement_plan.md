@@ -39,3 +39,16 @@ Director supplied a direction image (`enhancement/mudhorn/direction_ref.png`) an
 - **Added from the direction (PROPOSED new identity details, need approval):** moss and vines with leaves on the shoulder mound (earth/nature accent; the approved design had bare mud), diamond fur markings on flanks and legs, layered flowing fur, orange-gold rim light, rocky ridged hooves. Face is more detailed with a stern eye, similar to the approved expression.
 - **Checks still open:** this is more detailed than the approved storybook style (needs a style-guide change proposal if adopted); fur silhouette is more ragged, so battle-size readability at 160-240 px and Android needs a test; cutout edges only viewed on ivory, not on the battle background; size class and anchors (rebuild battler/portrait/card) not done; nothing in Godot.
 - Approved assets still unchanged.
+
+## 9. Roster pass: Beasts 01, 03-08 (H-ART-0065) — CANDIDATES, not yet applied
+Director: "Improve the others as well." One generation per Beast, no retries, 1536x1152, references = approved master + Mudhorn v2 as a rendering-quality example only (script `prompts/enh02_roster_gen.py`). **7 credits: 64 of 250 used, 186 left.** Candidates in `enhancement/roster/` (`enh_<id>.png` keyed cutouts, `raw_<id>.png`, `cmp_all.png` approved vs enhanced, `jobs_<id>.json`). **The approved battler/portrait/card files of these seven Beasts are NOT replaced**; Mudhorn is the only one applied.
+| Beast | Identity kept | Drift / risk | Verdict (ART, unverified) |
+|---|---|---|---|
+| 01 Sprigdeer | deer, leaf crest, leaf-fan tail, tan coat, cream chest | leaves larger and fuller; legs a bit sturdier | good candidate |
+| 03 Hoodfang | hood, purple/green edges, coil, slate body | hood slightly narrower, coil heavier | good candidate |
+| 04 Sailback | teal striped sail, olive mottled body, tail | sail taller, tail tip finned, stance slightly different | good candidate, check size class |
+| 05 Sparkeel | slate body, gold and white-blue accents, open arch | arch is more open and larger, body thicker | acceptable; silhouette changed, needs review |
+| 06 Scalewall | copper/grey plates, curled tail, stubby legs | plate layout simplified a little | good candidate |
+| 07 Glimmerbat | purple wings, cyan crystals, crest, ears | wings wider and more tattered, feet changed | acceptable, check wing size |
+| 08 Stinkbloom | flower, leafy body | **pose changed** (hunched body, head turned, a leaf tail added) and the flower sits differently; core/petal masks would no longer fit | **identity drift: recommend rejecting or one retry (1 credit, needs approval)** |
+Open for all: battle-size and Android readability, battle-background check, size class/anchor rebuild (battler/portrait/card per Beast), Stinkbloom masks, Godot import, style-guide change proposal for the richer rendering.
