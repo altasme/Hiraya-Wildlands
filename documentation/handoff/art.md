@@ -10,6 +10,8 @@
 
 
 ## 2. Requests to other departments
+> **Standing check (director, H-ART-0080):** at the start of every ART session, before other work, read DES and ENG handoffs/decisions/commits for replies on R-ART-023 and R-ART-025 and report: newly answered (cited), unresolved, conflicts for the director, effect on the compact resting hand.
+
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in DESIGN.md §7), incl. size class S/M/L and part notes. Use `beast_ph_01`…`08` until then | ART-004, ART-006 | open |
@@ -275,6 +277,14 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0080 — 2026-12-21 — Session-start check of R-ART-023 / R-ART-025 (standing rule); no new replies (0 credits)
+- Director: at the start of every ART session, before other work, check DES and ENG for replies on R-ART-023 and R-ART-025 and report (newly answered with citation, unresolved, conflicts for the director, effect on the compact resting hand). Keep D-DES-039 rulings (16-char names, 24-char effect text, five cooldown cards, target glyph only for non-default targets); do not remove the "Foe" row without DES/director; do not assume the 140 px Actions band fits without ENG validation; nominal Redmi 14C numbers are not device evidence; artwork untouched; no other cards, credits or bulk production; revised four-card proof only after both respond and device measurements exist, then for review.
+- Check result (`main` at the time of this entry): **no new DES or ENG reply on either request.** Last substantive DES answer remains D-DES-039 / H-DES-0045 / `vs1_content_package.md` §12 (anatomy only). Commits since my tracker (H-ART-0079) are ENG R-ENG-014 reason-text work (`941d8fd`, `23ed5a2`, D-ENG-047), unrelated to cards or the dock.
+- Unresolved: DES-1 select/inspect gesture, DES-2 expanded size/anchor and stage overlap, DES-3 collapse during target choice, DES-4 resting-card overlap, DES-5 keep/drop the default-target ("Foe") row (**for DES or the director; ART will not remove it**), DES-6 what a resting card must show; ENG-1 measured viewport and dock budget (including whether the 140 px Actions band can hold any of this: **not validated, not assumed**), ENG-2 layer above stage, ENG-3 animation/atlas cost, ENG-4 card scene approach, ENG-5 constraints from BattleScreen/UiScale; device measurements (R-ART-017) not available.
+- Conflicting DES/ENG recommendations: none, because neither has given one on cards. Watch-list unchanged (§2.4 of the card audit).
+- Effect on the compact resting-hand layout: **none**; it remains the director's preferred direction under evaluation, not final.
+- NOT done: everything blocked above; artwork untouched.
 
 ### H-ART-0079 — 2026-12-21 — R-ART-023/025 coordination tracker (0 credits, documentation only)
 - Director: keep coordinating until R-ART-023 and R-ART-025 are resolved, in order DES rulings, ENG confirmation, Redmi 14C measurements, then the revised mockup (same four cards: compact hand, expanded card, target-selection state); flag conflicting recommendations instead of resolving them; do not start the mockup before the decisions; no remaining cards, credits or bulk production; the Option A sheet and four reference cards stay unchanged.
