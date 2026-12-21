@@ -15,6 +15,15 @@ has been generated yet except T-001.
 > Hand-painted 2D game illustration, painterly brush texture with soft edges, no hard black outline, warm key light from the upper left with
 > cool fill shadows, readable bold silhouette, grounded in real wildlife and natural materials, cohesive earthy palette, original design.
 
+**STYLE BLOCK v2 (S2) — simpler stylised look (director direction 2026-12-21, D-ART-006; PROPOSED, untested).** Use instead of S for all new runs:
+> Stylised hand-painted 2D game illustration in a simple storybook painting style, large simplified shapes, limited harmonious palette,
+> soft painterly edges with a clean readable outline of shape, flat-ish painted light and shadow in a few clear value steps, minimal fine
+> detail and no individual leaves or fur strands, warm key light from the upper left with cool fill shadows, bold silhouette, original design.
+
+**AVOID BLOCK v2 (A2):** A + "No realistic photographic detail, no micro texture, no fine noise, no busy details, no bloom or lens effects."
+
+**Ground-texture addition (G):** "Muted low-contrast mid-value surface, sparse small marks, even lighting, no large focal object, seamless repeating pattern."
+
 **AVOID BLOCK (A)**
 > Not pixel art, not 3D render, not photograph, not flat vector. No text, letters, runes, logos or watermark. No skull, gore or horror.
 > No ball or capsule shapes. Not resembling any existing game mascot or franchise creature.
@@ -58,3 +67,13 @@ Verdict per image: accept / retry / reject, then update `style_guide.md` §4–5
 ## 5. World-art additions (ART-012d)
 The 20-op set in §3 is unchanged and still not run. For environment categories, reference sources, evidence labels, per-category prompt conventions, avoid-lists and the licence ledger see
 **`prompts/reference_log.md`** (the world-art reference system; no external references obtained yet). The world suffix (W) and conventions are in `reference_log.md` §4. Credits for the ART-013 forest proof are **separate from the 20-op set** and capped at 45 including retries (director, 2026-12-21).
+
+## 6. Re-test of the simpler look (needs director credit approval; not run)
+Purpose: check whether S2/A2 give a simpler look and better ground. 4 credits (1 each), results compared with Run 1 in `style_refs_results.md`.
+| ID | Replaces | Size | Flags | Subject line (then S2 + A2; ground also G) |
+|---|---|---|---|---|
+| SR-R1 | SR-01 | 1024×576 | none | same forest subject and palette as SR-01 (B suffix) |
+| SR-R2 | SR-03 | 1024×576 | none | same cave subject as SR-03 (B suffix), to check consistency across habitats |
+| SR-R3 | SR-04 | 512×512 | none | forest floor, top-down, with G; judged for tileability and quietness |
+| SR-R4 | SR-07 | 512×512 | transparent_bg, `#FF00FF` | same tree subject as SR-07 |
+Pass criteria: simplicity check (style_guide §1b) passes at 100%; ground edge difference ≤ 2× the inner difference or fixable by our seam blend; luminance std ≲ 15; palette within ±15%; light from upper left. If it fails, adjust the blocks once more (≤ 4 credits) and report.

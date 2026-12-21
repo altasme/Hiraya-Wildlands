@@ -13,6 +13,22 @@ shapes first and detail second. Creatures are grounded in real wildlife (see eac
 element accent that reads at a glance. Light is warm and comes from the **upper left** on every painted asset
 (asset_spec §6). Not pixel art, not glossy 3D, not flat vector, not photographic.
 
+### 1b. Stylisation level — director direction 2026-12-21: "push simpler" (D-ART-006)
+Run 1 (`prompts/style_refs_results.md`) came out detailed and semi-realistic. The direction is a **simpler, more stylised hand-painted look**.
+This **adds to** the identity above; palettes, lighting, proportions and QA tests are unchanged. All numbers are PROPOSED and unproven until the re-test (style_refs §6).
+| Aspect | Rule |
+|---|---|
+| Shapes | Large simplified masses; foliage as clumps of readable leaf shapes, not individual leaves; rocks as chunky facets |
+| Detail | A small number of deliberate marks; texture in a few places only, never everywhere. One focal detail area per image |
+| Colour | Fewer, more harmonious hues per object (about 3 values per material: light, mid, shadow) |
+| Edges | Soft painterly, slightly more graphic and defined than Run 1; still no hard black outline |
+| Light | Painted light and shadow shapes, a few clear value steps; no photographic bloom, haze gradients or micro-contrast |
+| Ground | Muted, low contrast, sparse decals, mid value (also required by standards §3) |
+| Characters | Clean readable forms, simple shading, minimal surface detail; this also cuts rig-part detail and edit cost |
+| Reference feel | "Illustrated picture-book / storybook painting"; never a named franchise, studio or living artist |
+Why it helps the budget: simpler images need fewer retries, separate into rig parts more cleanly, tile more easily and read better on a phone. Whether that holds is measured, not assumed.
+Reviews now include a **simplicity check**: if an asset shows individual leaves, pores, fur strands or photo-like texture at 100%, it fails.
+
 ## 2. Global rules
 1. **Silhouette first.** Every Beast must read as a solid black shape at 64 px tall. Make 3 thumbnail options per Beast
    that differ in overall shape and posture, not detail. The director picks one.

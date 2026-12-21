@@ -53,6 +53,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0021 — 2026-12-21 — Direction "push simpler" applied (D-ART-006)
+- Task: ART-001 style guide update
+- Changed: documentation/art/style_guide.md (§1b), documentation/art/prompts/style_refs.md (S2/A2/G blocks, §6 re-test plan), documentation/decisions.md (D-ART-006), documentation/handoff/art.md
+- Why: director answered the Run 1 question with "Push simpler"
+- Affects: DES — none (Beast briefs unchanged; simpler art also suits their 7–10 part limit). ENG — none. DIR — approve 4 credits for the SR-R1…R4 re-test
+- Verified: documents only, no generation, 0 credits. The new rules are untested: Run 1 used the old blocks
+- Not done: the re-test; S2 effect on cost, quality, tiling and edge cleanup is unmeasured; SR-08…20 should use S2 once the re-test passes
+
 ### H-ART-0020 — 2026-12-21 — Style refs SR-01…SR-07 run
 - Task: ART-001 style_refs (partial, 7 of 20 ops), director go-ahead
 - Changed: documentation/art/prompts/style_refs_results.md (new), documentation/art/prompts/style_refs_contact_sheet.jpg (preview), documentation/art/asset_tracker.md, documentation/handoff/art.md
