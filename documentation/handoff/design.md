@@ -4,8 +4,8 @@
 - Working on: nothing in progress; DES-002 and DES-004 done (documentation only). Session quick start: `documentation/design/SESSION_HANDOFF.md`
 - Ready for others: `documentation/design/client_questions.md` (all §19 questions + Q-P2); `documentation/design/combat_rules.md` (CR-01…CR-23, worked examples, test vectors §25 for ENG-008); GDD v2.1.2
 - Blocked by: ENG-001 for DES-001 and DES-003 (they write `data/`; held per D-DES-002). Client answers per the question log
-- Next task: DES-001 + DES-003 once ENG-001 merges; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
-- Branch: `claude/stoic-bohr-s18sby` (environment exception, D-DES-003 / KI-DES-001); no PR opened — remote has no `main`
+- Next task: DES-005 (director to confirm start); DES-001 + DES-003 once ENG-001 is on `main`; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
+- Branch: work on `claude/stoic-bohr-s18sby`, then merge into `main` after every task (D-DES-006). `main` exists (created by DES at `a7188e3`)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
@@ -20,6 +20,7 @@
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.
 - The recovery location is called **Trainer Center** (client name).
 ### For ENG
+- `main` now exists at `a7188e3` (D-DES-006). Your branch has an unrelated baseline root commit (KI-ENG-005): rebase onto `main` or merge it (director's call). Combat order answer to R-ENG-003 is in `combat_rules.md` CR-10; R-ENG-004 fee fields will be in DES-003.
 - Q-P2 interim (D-DES-004): a refunded taming is recorded + flagged for operator review; never change the Beast automatically.
 - R-ENG-002 (sample beast/card/habitat) will be delivered with DES-001/DES-005 after ENG-001 creates `data/`.
 - Combat: build ENG-008 from `documentation/design/combat_rules.md`; §22 lists every data parameter, §25 the test vectors. Details N1–N13 are PROPOSED (D-DES-005) — keep them in data/config where possible so they can change.
@@ -30,6 +31,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0006 — 2026-12-21 — `main` created; standing merge rule
+- Task: process (director instruction "always merge to main")
+- Changed: documentation/decisions.md (D-DES-006), documentation/known_issues.md (KI-DES-001 update, KI-DES-004), documentation/handoff/design.md, documentation/design/SESSION_HANDOFF.md
+- Why: director standing rule; `main` did not exist, so DES created it at `a7188e3`
+- Affects: ENG — `main` exists; your branch needs a rebase/merge (KI-ENG-005). ART — same (D-ART-002 no longer needs the no-`main` caveat once you rebase). Both departments' handoff files were not edited
+- Ack: H-ENG-0007, H-ENG-0008 (R-ENG-003 answered by combat_rules CR-10; R-ENG-004 goes into DES-003; R-ENG-002 waits on ENG-002 schemas); H-ART-0003, H-ART-0004 (R-ART-001 → DES-005; R-ART-004 open, will be answered as PROPOSED counts)
+- Verified: `git ls-remote` shows `main` = `a7188e3`; branches of ENG and ART unchanged
+- Not done: DES-005, DES-001, DES-003 not started; ENG and ART branches not merged into `main`
 ### H-DES-0005 — 2026-12-21 — Session handoff for the next DES session
 - Task: session handoff (director request: next session runs on a different model)
 - Changed: documentation/design/SESSION_HANDOFF.md (new), documentation/handoff/design.md
