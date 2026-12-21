@@ -15,6 +15,9 @@ ENG already use for placeholders. IDs are never renamed (handoff README §1.5), 
 can change without touching IDs, assets or saves; only `name` in data changes.
 
 ## 2. Roster
+> **Formation is free (director, 2026-12-21):** the game has no row roles; players place Beasts in any row. "Preferred row" below and in the briefs is only a
+> design/art hint (silhouette, default AI placement); it is **not a rule** and no test or balance value may assume it.
+
 | ID | Placeholder name | Element | Rarity | Habitat | Role | Preferred row | Size class | Notes |
 |---|---|---|---|---|---|---|---|---|
 | `beast_ph_01` | PH_Sprigdeer | Flora | Common | Dense forest | Support | Mid | S | **Starter** |

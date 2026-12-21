@@ -503,10 +503,61 @@ def run_bc(n):
 
 
 
+# ---------------------------------------------------------------- 10. NPC / challenger configurations (DES-009)
+# Formation is FREE: players choose any row order (no row roles in the rules). A player "configuration" is a team SET; every ordering of it is
+# a legal formation. The 'preferred row' in briefs is only a design hint and is NOT used here.
+def player_sets():
+    """Reasonable team sets (name -> ids). Every ordering is evaluated."""
+    c = {"starters 01/02/03": ["01", "02", "03"]}
+    for out in ("01", "02", "03"):
+        for new in ("04", "06", "08"):
+            c[f"starters -{out} +{new}"] = [x for x in ["01", "02", "03"] if x != out] + [new]
+    c["tank-heavy 06/02/08"] = ["06", "02", "08"]; c["striker-heavy 04/03/05"] = ["04", "03", "05"]; c["support-heavy 02/01/08"] = ["02", "01", "08"]
+    return c
+
+
+def eval_challenger(ch, lc, lp_list, runs, ai=("smart", "smart"), bench=None, sets=None, tag="npc"):
+    """For each team set, the player win rate of EVERY formation (averaged over player levels). Returns {set: {order: win}}."""
+    chteam = [(("beast_ph_" + b), lc) if isinstance(b, str) else b for b in ch]
+    out = {}
+    for name, ids in (sets or player_sets()).items():
+        per = {}
+        for order in itertools.permutations(ids):
+            tot = 0
+            for lp in lp_list:
+                team = P.team(list(order), lp) + (P.team(bench, lp) if bench else [])
+                tot += P.match_teams(team, chteam, runs, f"{tag}:{'/'.join(order)}:{lp}", (3, min(3, len(chteam))), ai)
+            per["/".join(order)] = tot / len(lp_list)
+        out[name] = per
+    return out
+
+
+def summarize(res):
+    """Overall: mean win over all formations and sets (A), share of sets with at least one formation the player wins (B), share of formations won (C)."""
+    allv = [w for per in res.values() for w in per.values()]
+    a = sum(allv) / len(allv)
+    b = sum(1 for per in res.values() if max(per.values()) >= 0.55) / len(res)
+    c = sum(1 for w in allv if w > 0.5) / len(allv)
+    return a, b, c
+
+
+def run_npc(runs):
+    print("### N1 Challenger search (SIM). Challenger L8 vs the player at L8; challenger formation is any order; player formation is FREE (all 6 orders of each of", len(player_sets()), "team sets = 78 formations), runs per formation:", runs)
+    print("Acceptance (P): A = mean player win over all formations and sets in 40-60 %; B = share of sets with at least one formation that wins >= 55 % is >= 85 %.")
+    cands = list(itertools.permutations([f"{i:02d}" for i in range(1, 9)], 3)); rows = []
+    for ch in cands:
+        a, b, c = summarize(eval_challenger(list(ch), 8, (8,), runs)); rows.append((ch, a, b, c))
+    ok = [r for r in rows if 0.40 <= r[1] <= 0.60 and r[2] >= 0.85]
+    print(f"{len(ok)} of {len(rows)} ordered teams pass")
+    print("| challenger (front->back) | A mean win % | B sets with a winning formation % | C formations won % |\n|---|--:|--:|--:|")
+    for ch, a, b, c in sorted(rows, key=lambda r: (-(0.40 <= r[1] <= 0.60 and r[2] >= 0.85), -r[2], abs(r[1] - 0.5)))[:14]:
+        print(f"| {'/'.join(ch)} | {a*100:.0f} | {b*100:.0f} | {c*100:.0f} |")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("mode")
     ap.add_argument("--seeds", type=int, default=12); ap.add_argument("--runs", type=int, default=2500)
     ap.add_argument("--pairs", type=int, default=400)
     a = ap.parse_args()
     {"exp": run_exp, "dist": lambda: run_dist(a.seeds), "rarity": lambda: run_rarity(a.runs), "stall": lambda: run_stall(a.pairs),
-     "gap": run_gap, "bc": lambda: run_bc(a.pairs), "econ": run_econ, "duration": lambda: run_duration(a.pairs), "challenger2": lambda: run_challenger2(a.pairs // 4), "challenger": lambda: run_challenger(min(a.runs, 40))}[a.mode]()
+     "gap": run_gap, "npc": lambda: run_npc(min(a.runs, 20)), "bc": lambda: run_bc(a.pairs), "econ": run_econ, "duration": lambda: run_duration(a.pairs), "challenger2": lambda: run_challenger2(a.pairs // 4), "challenger": lambda: run_challenger(min(a.runs, 40))}[a.mode]()

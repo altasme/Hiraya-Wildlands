@@ -62,12 +62,13 @@ def mod(att_el, def_el):
 
 
 class Battle:
-    def __init__(self, team_a, team_b, rng, rules=None, n_active=(3, 3)):
+    def __init__(self, team_a, team_b, rng, rules=None, n_active=(3, 3), ai=("smart", "smart")):
         """rules (DES-007 review, all PROPOSED experiments, none is in combat_rules.md):
         cap + tiebreak ('pct'|'abs'): at round `cap` the side with more remaining HP wins;
         esc_start/esc_step: from round esc_start damage +esc_step % per extra round;
         heal_start/heal_scale/heal_zero: after heal_start heals are heal_scale %, after heal_zero 0."""
         self.rng = rng
+        self.ai = ai   # per side: 'smart' (value heuristic) or 'simple' (strongest damage card on the front target; heals an ally below 50 % HP)
         self.stat = {"dmg": [0, 0], "heal": [0, 0], "hits": 0, "hitpct": 0.0, "floor": 0, "cards": collections.Counter()}
         self.rules = rules or {}
         self.n_active = n_active
@@ -134,6 +135,15 @@ class Battle:
         """AI profile 'aggressive/elemental': highest estimated value among legal actions."""
         s = u.side; en, al = self.enemies(s), self.allies(s)
         if not en or not al: return (BASIC, None)   # no legal target this moment (see act)
+        if self.ai[s] == "simple":
+            ok = [c for c in u.cards if c["cost"] <= u.ap and u.cd.get(c["id"], 0) == 0]
+            inj = min(al, key=lambda a: a.hp / a.maxhp)
+            heals = [c for c in ok if any(e["type"] == "heal" for e in c.get("effects", []))]
+            if heals and inj.hp * 2 < inj.maxhp:
+                c = heals[0]; return (c, [inj] if c["target"] == "ally" else self.targets(u, c))
+            dmg = [c for c in ok if c["power"] > 0] + [BASIC]
+            c = max(dmg, key=lambda c: (c["power"], -c["cost"]))
+            return (c, [en[0]] if c["target"] in ("priority", "any") else self.targets(u, c))
         best, best_v = (BASIC, None), -1.0
         options = [BASIC] + [c for c in u.cards if c["cost"] <= u.ap and u.cd.get(c["id"], 0) == 0]
         for c in options:
@@ -247,6 +257,15 @@ def match(a, b, runs, seed):
         draws += (w is None)
     match.last_draws = draws / runs
     return wins / runs, rounds / runs
+
+
+def match_teams(a, b, runs, seed, n_active=(3, 3), ai=("smart", "smart")):
+    """Win rate of team a (list of (id, level)) vs b, with explicit slot counts and AI profiles; draws count 0.5."""
+    wins = 0
+    for i in range(runs):
+        bt = Battle(a, b, random.Random(f"{seed}:{i}"), n_active=n_active, ai=ai); w = bt.run()
+        wins += (w == 0) + (0.5 if w is None else 0)
+    return wins / runs
 
 
 STARTERS = ["01", "02", "03"]

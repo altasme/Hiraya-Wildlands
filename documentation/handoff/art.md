@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-009):** region layout and encounter tables are in `documentation/design/world/vs1_region.md`. No new Beast, clip or size. Set pieces implied by the existing counts: hub with Trainer Center exterior, Cave Gate, footbridge, two POI props (pool nest, glowing hollow), 3 habitat tile sets, 4 NPC Tamers, one dialogue portrait (regional challenger).
 - **2026-12-21 (D-DES-014):** BC reward structure approved; economy only, nothing for ART.
 - **2026-12-21 (director review 2):** analysis and decision documents only; no Beast, clip, size or UI change. Nothing for ART. (Challenger configurations in DES-009 will use existing species; no new art.)
 - **2026-12-21 (progression review):** analysis only; no Beast, clip or size change. Nothing for ART.

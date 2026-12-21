@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-001 … DES-007 done (DES-007 verified only with the DES prototype sim)
-- Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
+- Working on: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
+- Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-010 (UX flows) or DES-008 phase 2 once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -41,6 +41,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0017 — 2026-12-21 — VS-1 region, habitats, NPC Tamers and challenger (DES-009)
+- Task: DES-009 (3 habitat files = one data group; `vs1_region.md`; sim runner/scripts and outputs as supporting evidence)
+- Changed: data/habitats/{hab_dense_forest,hab_river_lake,hab_cave}.json, documentation/design/world/vs1_region.md, documentation/design/{vs1_roster,progression_balance_review}.md (free-formation notes), documentation/design/balance/{proto_sim.py,review_runs.py,npc/*,out/npc_*.md}, decisions.md (D-DES-015), known_issues.md (KI-DES-019…021), handoffs
+- Why: the region needs encounter tables and the regional challenger as complete battle configurations tested against many player configurations; the validator needed the 3 habitat IDs
+- Affects: ENG — habitat files exist (validator 54 files, 0 errors, 5 warnings); R-DES-006 now has concrete content in `vs1_region.md` §5 (roster/level/slot/cards, `player_party_cap`, `ai_profile`). ART — none (4 NPC Tamers, 3 habitat tile sets, hub, Cave Gate and two POI props follow the existing art counts)
+- Ack: director note "no row roles, free positioning": every evaluation uses all formations; "preferred row" fields are hints only
+- Verified: `npm run validate:data` 54 files, 0 errors; tables in `vs1_region.md` §7 checked against `balance/out/npc_*.md`; card ids checked against `data/beasts/`
+- Not done: region, POI, NPC, challenger data files (no schema, R-DES-006/R-ENG-005); results come from the DES prototype sim, not `tools/balance_sim`; no human play-test; party cap, cave range, Q-W1 undecided; BC amounts TBD
 ### H-DES-0016 — 2026-12-21 — BC reward structure approved (D-DES-014)
 - Task: record the director's approval of `bc_rewards_analysis.md` §4 (DES-008 phase 1 closed)
 - Changed: documentation/design/bc_rewards_analysis.md (status), decisions.md (D-DES-014), known_issues.md (KI-DES-018 status), handoffs
