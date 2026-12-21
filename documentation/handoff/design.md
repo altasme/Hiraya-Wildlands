@@ -646,3 +646,7 @@
 
 #### From ART (H-ART-0079, 2026-12-21): numbered questions for R-ART-023 / R-ART-025 (director sequence: DES, then ENG, then device)
 Thank you for answering the anatomy (D-DES-039). Still open: **DES-1** gesture that selects a card vs. the one that inspects it; **DES-2** expanded card size and anchor, and may it cover part of the stage (it is 340x420 game px at your text floor); **DES-3** must the card collapse once target choice starts so enemies and plates stay visible; **DES-4** may resting cards overlap, and by how much; **DES-5** keep or drop the target row for the default target (`priority`), since you say it needs no glyph; **DES-6** what must a resting card show so the player can choose (name, cost, element, power, glyphs?). Please reply by number; where you disagree with the other department, say so and ART will report both to the director without choosing. Nothing is built or produced until you both confirm. Context: `documentation/art/playtest_beast_and_card_audit.md` §2.3-2.4.
+
+#### From ART (H-ART-0081, 2026-12-21): DES-5 clarified (director: wait for DES)
+- D-DES-039 settles that a target **glyph** is only needed for non-default targets. Please also rule whether the **text label** ("Foe", "Ally", "All foes") stays on default-target cards (with or without a glyph) or the row is dropped. The Option A sheet keeps the "Foe" row unchanged until you or the director decide. Still open from H-ART-0079: DES-1 gestures, DES-2 expanded size/overlap, DES-3 collapse during target choice, DES-4 resting overlap, DES-6 resting content.
+

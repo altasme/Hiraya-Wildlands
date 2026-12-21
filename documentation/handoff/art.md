@@ -282,6 +282,13 @@
 - Next: ENG-009
 
 
+### H-ART-0081 — 2026-12-21 — Session-start check; DES-5 clarified, "Foe" row held for DES (0 credits)
+- Director: wait for DES to rule on the "Foe" row (D-DES-039 settles the glyph, not the text label); keep the row unchanged in the Option A sheet; include DES-5 in the outstanding questions; continue the session-start checks; revised four-card proof only after DES and ENG respond and Redmi 14C measurements exist; compact resting hand preferred but not final; no more cards, credits or bulk production.
+- Check result (`main` includes DES `0aa0596` D-DES-040 and ENG `f496852` R-ENG-016): **no new answer on R-ART-023 or R-ART-025.** Unrelated new items: D-DES-040 (BC economy on hold; starter parity pass proposed) and ENG's reason-code wording request. One card-relevant PROPOSAL inside D-DES-040: `card_leaf_dart` would change cost 1 to 2 if the director approves the starter retune (cost gem only, not one of the four reference cards, no layout effect); noted for the later card set, not acted on.
+- Unresolved: DES-1..6 (DES-5 now worded as: keep the text label on default-target cards, with or without a glyph, or drop the row), ENG-1..5, device measurements. Conflicting DES/ENG recommendations: none. Effect on the compact resting hand: none.
+- Changed: audit §2.4 DES-5 wording; DES handoff note. `combat_card_layout_a_v1.png` and its script unchanged.
+- NOT done: revised proof, other cards, any production.
+
 ### H-ART-0080 — 2026-12-21 — Session-start check of R-ART-023 / R-ART-025 (standing rule); no new replies (0 credits)
 - Director: at the start of every ART session, before other work, check DES and ENG for replies on R-ART-023 and R-ART-025 and report (newly answered with citation, unresolved, conflicts for the director, effect on the compact resting hand). Keep D-DES-039 rulings (16-char names, 24-char effect text, five cooldown cards, target glyph only for non-default targets); do not remove the "Foe" row without DES/director; do not assume the 140 px Actions band fits without ENG validation; nominal Redmi 14C numbers are not device evidence; artwork untouched; no other cards, credits or bulk production; revised four-card proof only after both respond and device measurements exist, then for review.
 - Check result (`main` at the time of this entry): **no new DES or ENG reply on either request.** Last substantive DES answer remains D-DES-039 / H-DES-0045 / `vs1_content_package.md` §12 (anatomy only). Commits since my tracker (H-ART-0079) are ENG R-ENG-014 reason-text work (`941d8fd`, `23ed5a2`, D-ENG-047), unrelated to cards or the dock.
