@@ -206,6 +206,28 @@
           "$ref": "common.schema.json#/$defs/centavos"
         }
       }
+    },
+    "recovery": {
+      "description": "File data/economy/recovery.json. Trainer Center recovery time: PROPOSED (D-28, GDD §9 says TBD). Real seconds, server clock",
+      "type": "object",
+      "required": [
+        "damaged_seconds",
+        "fainted_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "damaged_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fainted_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }

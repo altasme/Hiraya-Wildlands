@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for DESIGN)
+- Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
+- Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: Trainer Center screen, defeat returns to last Center (CR-19 needs Center positions in the region data: DES question)
+- Next: ENG-018
+
 ### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for DESIGN)
 - Task: ENG-016 progression and harvest
 - Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.

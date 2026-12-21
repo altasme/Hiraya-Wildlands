@@ -328,3 +328,5 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 - Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.
 
 **ENG-016 note.** `collection/harvest.ts` runs harvest as one ledger action: lock Beast row, insert `harvests` row (append-only, `beast_id` unique), set state `harvested`, credit BE. A retry with the same idempotency key replays the stored result. The client sends `expectedBeMicro` and `confirm: true`; a changed reward gives `reward_changed`.
+
+**ENG-017 note.** Recovery timers live in `recoveries` (one running row per Beast); `complete_due_recoveries(account)` (migration 0011) applies due ones and is called by the Trainer Center read, item use, and party selection. The Healing Potion purchase is the ledger action `buy_healing_potion` (BC debit + inventory in one transaction).

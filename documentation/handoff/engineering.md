@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-016 (progression, equip, harvest; server + Godot confirmation screen) done. ENG-015 (capture → collection, real species catalogue for starter and taming purchases) done. ENG-014 (NPC Tamers and discovery points; a: schemas, data, core rules; b: service, battle-end hook, gateway) done. ENG-013 (overworld server: step validation, habitat checks with pity, encounter start; a: core rules + region data, b: world service + gateway) done. ENG-012 (asset validator) done. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-017 (recovery, items, wallet) done. ENG-016 (progression, equip, harvest; server + Godot confirmation screen) done. ENG-015 (capture → collection, real species catalogue for starter and taming purchases) done. ENG-014 (NPC Tamers and discovery points; a: schemas, data, core rules; b: service, battle-end hook, gateway) done. ENG-013 (overworld server: step validation, habitat checks with pity, encounter start; a: core rules + region data, b: world service + gateway) done. ENG-012 (asset validator) done. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-017 (Trainer Center timers, Healing Potion BC, Beast Candy, Wallet screen). Open question for the director: add `npm run validate:assets` to CI
+- Next task: ENG-018 (Windows + Android exports; on-device checklist; VS-1 build on Vultr) — or first the Godot Trainer Center screen (KI-ENG-028). Open question for the director: add `npm run validate:assets` to CI
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -90,6 +90,13 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0037 — 2026-12-21 — ENG-017: Trainer Center recovery, Healing Potion, Beast Candy use, wallet
+- Task: ENG-017 (a: recovery service + data + migration, b: API + wallet read model, c: Godot Wallet screen; more than 3 files, split as declared)
+- Changed: `server/packages/collection/src/recovery.ts`, `ledger/src/wallet.ts`, `data/src/items.ts`, migration 0011, `data/economy/recovery.json` + schema + validator entry, `world/src/service.ts` (party skips recovering Beasts), `apps/api/src/{app,main}.ts`, `client/src/ui/wallet_screen.gd`, `client/src/net/api_client.gd`; tests `server/tests/recovery.test.ts`, `client/test/wallet_test.gd`; D-ENG-032; KI-ENG-028
+- Verified: `npm run check` (402 Vitest tests, validators 0 errors) and GdUnit4 (55 cases, 0 failures)
+- Not done: no Godot Trainer Center screen, no defeat-returns-to-Center, no recovery-end toast, no timer recalculation after a potion, no `payments_disabled` client text
+- Next: ENG-018 (Windows + Android exports; on-device checklist; VS-1 build on Vultr), or the Trainer Center screen first
+
 ### H-ENG-0036 — 2026-12-21 — ENG-016: progression, equip and harvest
 - Task: ENG-016 (a: core progression, b: collection/harvest services + API, c: Godot confirmation screen; more than 3 files in total, split as declared)
 - Changed: `server/packages/core/src/progression/`, `collection/src/{service,harvest}.ts`, `battle/src/service.ts` (`BattleEnded.state`), `data/src/harvest_table.ts`, migration 0010, `apps/api/src/{app,main}.ts`, `client/src/net/api_client.gd`, `client/src/ui/{hold_tracker,harvest_screen}.gd`; tests `core/test/progression.test.ts`, `server/tests/progression.test.ts`, `client/test/harvest_test.gd`; D-ENG-031; KI-ENG-026/027

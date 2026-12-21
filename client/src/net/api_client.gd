@@ -69,6 +69,23 @@ func harvest_preview(beast_id: String) -> Dictionary:
 func harvest(beast_id: String, idem_key: String, expected_be_micro: int) -> Dictionary:
 	return await _call("POST", "/beasts/%s/harvest" % beast_id, {"idemKey": idem_key, "expectedBeMicro": expected_be_micro, "confirm": true}, true)
 
+## Balances and the last entries of each ledger (UX wallet.md). Server values only.
+func wallet() -> Dictionary:
+	return await _call("GET", "/wallet", null, true)
+
+## Trainer Center: Beasts with state and timers, items owned, BC, recovery times.
+func recovery_center() -> Dictionary:
+	return await _call("GET", "/recovery", null, true)
+
+func start_recovery(beast_ids: Array, all := false) -> Dictionary:
+	return await _call("POST", "/recovery/start", {"all": true} if all else {"beastIds": beast_ids}, true)
+
+func buy_healing_potion(idem_key: String) -> Dictionary:
+	return await _call("POST", "/items/healing-potion/buy", {"idemKey": idem_key}, true)
+
+func use_item(beast_id: String, item_id: String) -> Dictionary:
+	return await _call("POST", "/beasts/%s/use-item" % beast_id, {"itemId": item_id}, true)
+
 ## Sets the cards a tamed Beast carries into battle.
 func equip_cards(beast_id: String, card_ids: Array) -> Dictionary:
 	return await _call("PUT", "/beasts/%s/cards" % beast_id, {"cards": card_ids}, true)

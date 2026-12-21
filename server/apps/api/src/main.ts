@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import pg from "pg";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
-import { CollectionService, HarvestService } from "../../../packages/collection/src/index.ts";
-import { createGameCatalog, loadCombatData, loadHarvestTable, loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
+import { CollectionService, HarvestService, RecoveryService } from "../../../packages/collection/src/index.ts";
+import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
 import { PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
 
@@ -59,6 +59,7 @@ if (providerName === "sandbox") {
 }
 const server = createServer(createApp({
   pool, accounts, payments, collection: new CollectionService({ pool, combat, skus }),
+  recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
   harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1",
   ...(process.env["SANDBOX_PAYMENTS"] === "1" && sandbox ? { sandbox } : {}),   // dev-only "pay" button
 }));

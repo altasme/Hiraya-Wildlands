@@ -34,3 +34,4 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 Node 26.15.1 (`.nvmrc`). Architecture corrections recorded (ledger idempotency D-ENG-006, withdrawal
 fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents only, no code yet.
 | Progression + harvest | M2 | BUILT (server + Godot confirmation screen, not wired into a scene) — EXP/level-ups/HP saved after battles, card unlocks, equip endpoint, harvest preview/confirm with ledger BE credit and append-only record; 15 server tests + 12 GdUnit4 tests. No collection screens, no feature flag (KI-ENG-026/027) |
+| Recovery + wallet | M2 | BUILT (server) + Wallet screen (Godot, not wired) — Trainer Center timers on server clock, Healing Potion purchase (BC ledger action) and use, Beast Candy use, `GET /wallet`; 5 server + 6 GdUnit4 tests. No Trainer Center screen (KI-ENG-028) |

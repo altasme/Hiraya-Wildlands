@@ -289,8 +289,9 @@ export class WorldService {
 
   /** Battle-ready Beasts: tamed and not fainted, oldest first. Which Beasts form the party is a Tamer choice later (KI-ENG-022). */
   private async party(c: pg.PoolClient, accountId: string, limit: number): Promise<Party> {
+    await c.query("SELECT complete_due_recoveries($1)", [accountId]);
     const r = await c.query<Party[number]>(
-      "SELECT id, species_id, level, hp, equipped_cards FROM beasts WHERE account_id = $1 AND state = 'tamed' AND hp > 0 ORDER BY created_at, id LIMIT $2", [accountId, limit]);
+      "SELECT id, species_id, level, hp, equipped_cards FROM beasts WHERE account_id = $1 AND state = 'tamed' AND hp > 0 AND NOT EXISTS (SELECT 1 FROM recoveries r WHERE r.beast_id = beasts.id AND r.status = 'running') ORDER BY created_at, id LIMIT $2", [accountId, limit]);
     return r.rows;
   }
 
