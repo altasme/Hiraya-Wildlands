@@ -161,9 +161,24 @@ Read against `server/packages/core/src/combat/engine.ts:261-269`, `formulas.ts`,
 **Before public or payment builds:** strip `roll`/`chance`/`variance`.
 **VFX library expansion: NOT authorized.** DES recommends no expansion until the Android legibility capture and the device performance checklist pass; the director decides. No combat rule or value was changed, and the capture chance and device appearance remain unresolved (Q-V1, exact chance).
 
+## 10. Open-check tracker and approval boundaries (director acknowledgement, 2026-12-21)
+**Boundaries in force:** Desktop/Windows conditionally approved for VS-1. Android BLOCKED until physical-device legibility and performance evidence are reviewed. VFX expansion ON HOLD. Q-V1, exact capture chance and other capture decisions unchanged. No combat-rule or VFX scope change authorized.
+| # | Check | Owner | Status (checked `main` 2026-12-21) | Pass condition |
+|---|---|---|---|---|
+| T1 | Slow recording (two VS-1 cards apply it) | ENG | OPEN: no new pack | Recording + event log: `status_applied` slow, badge with server turns, turn-order bar matching `round_start.order` |
+| T2 | Poison text contrast on brown fur | ART/ENG | OPEN | Readable on light and dark Beasts; outline or darker colour; checked on desktop and device |
+| T3 | Colour-blind readability (statuses, Strong/Resisted tags, Defend vs Guard) | ART/ENG | OPEN | Simulator pass (protan, deutan, tritan); every cue still distinct by shape and text |
+| T4 | Android landscape legibility (revised criteria §9.3) | ENG | BLOCKED: no device capture | Physical-device capture, measured sizes, back-row case, fallback strip + inspection panel |
+| T5 | Windows and Android performance (R-ENG-009) | ENG | NOT VERIFIED | Device frame times and draw calls recorded; no regression from the 61 draw calls unexplained |
+| T6 | `guarded` semantics (reducing status only) | ENG | OPEN | Server field and protocol note updated |
+| T7 | Strip `roll`/`chance`/`variance` before public or payment builds | ENG | OPEN (not for the closed VS-1 test) | Not present in client-bound events |
+| T8 | Status tick event or per-event `remaining` | ENG | LATER | No stale badge during enemy turns |
+Re-review inputs expected: the T1 recording, T2/T3 stills or a simulator report, the T4 device capture, the T5 numbers.
+
 ## 7. Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Created (D-DES-028) |
 | 2026-12-21 | §8 re-review round 1: no build; mockup pre-check; R-DES-010 (D-DES-029) |
 | 2026-12-21 | §9 round 2: corrected build reviewed; conditionally approved; Android blocked; criteria revised (D-DES-032) |
+| 2026-12-21 | §10 open-check tracker T1–T8 and approval boundaries |
