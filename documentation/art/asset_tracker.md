@@ -11,7 +11,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 8 | — | 242 | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 9 | — | 241 | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 

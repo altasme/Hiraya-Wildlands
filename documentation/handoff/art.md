@@ -53,6 +53,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0022 — 2026-12-21 — Concept image: forest with players (C-001)
+- Task: director request, concept only (not an asset, not ART-013)
+- Changed: documentation/art/concepts/forest_with_players_c1.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
+- Why: director asked to see what the world looks like with players in it
+- Affects: none. Credits: 1 (job 8093b208-3ed6-4743-936f-1cc7e8b4829b, 1344×768 requested and delivered; 9 of 250 spent in total, 241 left)
+- Verified: visual review only. Used STYLE BLOCK v2 / AVOID BLOCK v2 (simpler look, D-ART-006): the result is clearly simpler than Run 1, with large shapes, a calm readable path, five small characters and a giant-tree landmark in the distance. This is the first evidence the S2 blocks work, from one image. No text or UI in the image
+- Caveats: a concept illustration, **not** a gameplay screen: the camera is a high 3/4 scene view and the scene is not built from reusable assets, tiles or collision. Characters are generic fantasy travellers made by the tool; they are not the Tamer design. The overall look is close to a "storybook animation" feel, so the originality check (style_guide §7) must be repeated on every production asset. Raw PNG is not in the repo (storage decision R-ART-002); the committed JPEG is the quality-88 conversion
+- Not done: the SR-R1…R4 re-test (still needs approval for its credits; C-001 partly answers it), ART-004, ART-013
+
 ### H-ART-0021 — 2026-12-21 — Direction "push simpler" applied (D-ART-006)
 - Task: ART-001 style guide update
 - Changed: documentation/art/style_guide.md (§1b), documentation/art/prompts/style_refs.md (S2/A2/G blocks, §6 re-test plan), documentation/decisions.md (D-ART-006), documentation/handoff/art.md
