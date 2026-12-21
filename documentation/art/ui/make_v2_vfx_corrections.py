@@ -91,7 +91,7 @@ for i, (k, lbl, col) in enumerate((("poison", "-4", "#C9A8E8"), ("burn", "-5", "
     tx(sc, (150, 55), lbl, 26, col, "lm", stroke=4, stroke_fill="#183B2E"); tx(sc, (135, 28), ("Poison tick" if i == 0 else "Burn tick"), 13, "#F5F3EA", "mm", stroke=3, stroke_fill="#183B2E"); S.alpha_composite(sc, (x + i * 282, y + 204))
 tx(S, (x + 4, y + 392), "Tick numbers: status icon beside the number, smaller, no strength tag.", 13, TS)
 # ---- D. Stun / skipped turn + slow turn order (C8) ----
-x, y, w, h = panel(40, 596, 612, 400, "D. Stun, skipped turn, Slow turn order (C8)", "Slow shown by position in the turn bar; skipped turn stated in text.")
+x, y, w, h = panel(40, 596, 612, 400, "D. Stun, skipped turn, Slow turn order (C8)", "Slow position = the engine's real order; banner fires on turn_skipped.")
 sc = scene(TW, 250).crop((0, 0, TW, 250)); b = put(sc, B("03"), 200, 220, 150)
 ImageDraw.Draw(sc)
 for k in range(3): a = math.radians(-60 + k * 60); sc.alpha_composite(sicon("stun", None, 26), (int(200 + 70 * math.cos(a - math.pi / 2)) - 13, int(80 + 22 * math.sin(a - math.pi / 2)) - 13))
@@ -101,7 +101,7 @@ tx(S, (x + 4, y + 262), "Turn order", 14, TS)
 for i, (nm, n, slowed) in enumerate((("03", "03", False), ("01", "01", False), ("02", "02", True), ("05", "05", False))):
     bx = x + 6 + i * 74; card(S, (bx, y + 282, bx + 66, y + 346), radius=10, border=D["gold"] if i == 0 else X["border"], bw=3 if i == 0 else 1, sh=False); S.alpha_composite(P(nm, 52), (bx + 7, y + 286))
     if slowed: S.alpha_composite(sicon("slow", 2, 24), (bx + 24, y + 328))
-tx(S, (x + 320, y + 300), "Slow: Beast sits later in the bar,", 14, D["text_primary"], "lm"); tx(S, (x + 320, y + 322), "with its icon and turns left.", 14, D["text_primary"], "lm")
+tx(S, (x + 320, y + 300), "Slow: position is the ENGINE's turn order,", 14, D["text_primary"], "lm"); tx(S, (x + 320, y + 322), "not decorative; icon + turns left.", 14, D["text_primary"], "lm")
 # ---- E. Faint (C6, C7) + party panel ----
 x, y, w, h = panel(668, 596, 612, 400, "E. Faint, not 'defeat' (C6, C7, C11)", "Player Beast greys and stays in the party panel, dimmed, 'Fainted'.")
 sc = scene(TW, 210).crop((0, 0, TW, 210)); put(sc, dim(B("01")), 160, 190 , 110); put(sc, B("03"), 440, 175, 130)
@@ -124,7 +124,7 @@ for i, (txt, col) in enumerate((("It broke free!", "#E7EDE5"), ("Captured!", "#D
         pb = put(sc, dim(B("05"), .9), 225, 150, 70); tx(sc, (225, 80), "leaving", 12, "#F5F3EA", "mm", stroke=3, stroke_fill="#183B2E"); ImageDraw.Draw(sc).line((190, 165, 255, 165), fill=rgb("#D9F3EA", 150), width=2); tx(sc, (130, 22), txt + "  needs taming", 15, col, "mm", stroke=3, stroke_fill="#183B2E")
     S.alpha_composite(sc, (x + i * 292, y + 4))
 button(S, (x + 4, y + 224, x + 284, y + 274), "Use Capsule  x3", "normal", "primary", 19); tx(S, (x + 296, y + 250), "Count drops either way (V7).", 14, D["text_primary"], "lm")
-tx(S, (x + 4, y + 290), "Neutral light motes only. Capsule appearance TBD, not drawn.", 14, TS); tx(S, (x + 4, y + 312), "Chance = band hint only; roll/chance/variance never shown.", 14, TS)
+tx(S, (x + 4, y + 290), "Ring around the body (never at ground, not gold). Capsule TBD, not drawn.", 14, TS); tx(S, (x + 4, y + 312), "Chance = band hint only; roll/chance/variance never shown.", 14, TS)
 # ---- G. Damage numbers + default target (C4, C14, DES §6) ----
 x, y, w, h = panel(40, 1012, 1240, 300, "G. Damage notes and default target (C4, C14, section 6)", "Dark-outlined numbers; Guarded/Defending note is text; row names always shown; default target has a marker.")
 sc = scene(1210, 190).crop((0, 0, 1210, 190)); 

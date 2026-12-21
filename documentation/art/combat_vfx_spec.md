@@ -92,3 +92,17 @@ Mockup: `documentation/art/ui/ui_vfx_corrections_v2.png` (generator `make_v2_vfx
 | DES §6 | Rows | Row scale 0.8/0.64/0.52 is depth only; Front/Mid/Back label always visible; default target has gold corner brackets (not bigger size). |
 | C12 | No internals | Never show `roll`, `chance`, `variance`. |
 Not checked: colour-blind simulation, phone legibility of the strip at 0.52 scale, motion.
+
+### 7.1 DES conditions on the mockup (vfx_followthrough.md §8.2, accepted by ART) and implementation status
+- Capture build-up ring sits **around the body**, never at ground level, and its colour differs from Defend's gold-light ground stance, so it cannot be read as Defend. It must not look like a container (V1-V11, Q-V1).
+- Slow's position in the turn bar must equal the engine's actual turn order; the Stun banner fires on the `turn_skipped` event; turn badges show the server's number.
+- Events ENG may add (R-DES-010, PROPOSED): damage mitigation sources, remaining turns on status events, `turn_skipped` cause, fleeing wild Beasts on capture success, data-driven strings.
+| Item | Visual reference (ART) | Godot implementation (ENG) |
+|---|---|---|
+| Guard vs Defend | documented, mockup | NOT implemented |
+| Persistent status icons + turns | documented, mockup | NOT implemented |
+| Empower 2-turn | documented, mockup | NOT implemented |
+| Poison, Burn, Slow, Stun, skipped turn | documented, mockup | NOT implemented |
+| Faint presentation + dimmed party entry | documented, mockup | NOT implemented |
+| Capture success/failure, "Use Capsule", others leave | documented, mockup | NOT implemented (strings still "Throw Capsule" / "Capsule thrown" per DES) |
+Nothing above is complete until ENG ships it and DES re-reviews (DES §8.1: 0 of 14 verified on a build). ART supplied no new VFX textures for this; the status icons (7 shapes) are drawn in code from the mockup's shapes, and ART will build 64 px icon PNGs only after the corrected prototype is reviewed.

@@ -44,6 +44,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
 | v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
 | v2.1.6 | 2026-12-21 | DES VFX review: §19 adds Q-V1 (capture device appearance). No rule or value changed |
+| v2.1.7 | 2026-12-21 | §8.3 note: director approved in principle a future staged formation ladder (D-DES-031). No rule or value changed; VS-1 values stay |
 
 ---
 
@@ -441,6 +442,8 @@ Mid (second), Back (third).
 | Reserve | Remaining party Beasts (up to 3) |
 | Wild battles | 1 wild Beast (P: 15% chance of 2, placed Front then Mid) |
 | NPC battles | NPC team per data (1–6 Beasts, up to 3 active) |
+
+> **Future (DIRECTOR, approved in principle, D-DES-031; NOT in force):** staged ladder, board capacity as a data ceiling: Stage 0 (VS-1, the values above) 3 slots / 3 active / party 6; Stage 1 6 slots (2 per row) / 4 active / party 6; Stage 2 9 slots (3 per row) / 6 active / party 9. Stages 1–2 are proposals needing separate design, balance, technical and playtest validation. Front → Mid → Back priority and reserves-in-party-panel are preserved. See `documentation/design/formation_3x3_evaluation.md`.
 
 ## 8.4 Targeting — CA (priority) / P (details)
 Default targeting goes to the first occupied enemy row: Front → Mid → Back (CA). Some cards bypass

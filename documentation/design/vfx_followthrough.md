@@ -64,7 +64,44 @@ Q-V1 (capsule appearance); exact capture chance vs band; the "Use Capsule" and "
 - **Re-review input DES needs:** a new recording plus screenshots including Guard + Defend stacking, a Poison tick, a Stun skip, a player-side faint, an Empower with turns, and a capture with two wild Beasts, with the event log alongside. DES will then mark each C-item VERIFIED / FAILED here.
 - Do not expand the VFX library beforehand.
 
+## 8. Re-review, round 1 (2026-12-21): what could and could not be checked
+**Build/recording: not delivered** (ENG has not changed `client/`; the two capsule strings remain). The six required scenarios, event log, and the Android legibility test therefore cannot be judged. ART delivered a **mockup and spec** (H-ART-0056: `documentation/art/ui/ui_vfx_corrections_v2.png`, `combat_vfx_spec.md` §7). DES reviewed it as a **design target only**; a mockup is not an implementation and verifies nothing.
+
+### 8.1 Pass/fail per correction
+Build = result against the implementation; Mockup = does ART's proposed treatment match the rules (design acceptance).
+| ID | Build | Mockup (design) | Note |
+|---|---|---|---|
+| C1 Defend ≠ Guard | NOT MET | ACCEPT | Defend = ground stance, no count; Guard = hex shield + turn number. Both visible when stacked. Condition: Defend's ground ring must not be reused for capture build-up (§8.2) |
+| C2 Status strip with turns | NOT MET | ACCEPT, legibility untested | Turn badge must be the server number |
+| C3 Empower 2 turns | NOT MET | ACCEPT | "2 left", then "1 left"; no consumed flash |
+| C4 Reduced-damage note | NOT MET (blocked on event data) | ACCEPT | Needs mitigation field, R-DES-010 |
+| C5 Tag text from data | NOT MET | n/a | Code only |
+| C6 Faint vs defeat | NOT MET | ACCEPT | |
+| C7 Player Beast stays, dimmed | NOT MET | ACCEPT | "Fainted" badge in party panel |
+| C8 Poison/Burn/Slow/Stun/skip | NOT MET | ACCEPT with condition | Slow turn-bar position must equal the engine's actual turn order (×70 speed), not a decorative guess; stun banner must fire on the `turn_skipped` event |
+| C9 Use Capsule wording | **FAIL (verified in code)** | ACCEPT | `battle_screen.gd:394`, `battle_event_player.gd:117` |
+| C10 One-roll capture fail | NOT MET | ACCEPT | No multi-shake; same build-up both outcomes |
+| C11 Others leave | NOT MET | ACCEPT | Not the faint cue, no EXP text |
+| C12 No internals | NOT VERIFIED | ACCEPT | Re-check every frame of the new recording |
+| C13 README/recording | NOT MET | n/a | |
+| C14 Contrast | PARTLY (assets, not wired) | ACCEPT | Outline + dark text |
+Verified PASS on the build: **0 of 14**. Mockup accepted as the design target: C1–C4, C6–C12, C14.
+
+### 8.2 Mockup conditions (PROPOSED, no rule change)
+1. Capture build-up uses "one ring on the target" (spec §7 C9). It must sit around the body, never at ground level, so it cannot be read as Defend's ground stance; colour must differ from Defend's gold-light.
+2. Panel F shows a ring and motes around the captured Beast: acceptable as neutral light only; it must not look like a container (V1–V11, Q-V1).
+3. The chance band hint stays; exact chance is not shown (director TBD). The mockup's "Captured! needs taming" is consistent with CA taming by PHP.
+4. Q3 legibility: unresolved until tested on Android landscape (criteria in §3, Q3). Mockup itself says it was not tested.
+5. Colour-blind simulation not done (ART). Shape-plus-number coding is the right approach.
+
+### 8.3 Coordination with ENG
+Requested (R-DES-010, PROPOSED event changes, no rule change): `damage` carries mitigation sources (`defend`, `guard`, percent); status events and the state snapshot carry remaining turns; `turn_skipped` names its cause; capture success lists the fleeing wild Beasts; strings data-driven. ENG's reply on feasibility is still pending.
+
+### 8.4 Recommendation
+**Prototype NOT ready for expansion.** ENG must deliver (a) corrected build, (b) recording of the six scenarios, (c) event log with the same run, (d) Android landscape legibility capture. DES then marks each C-item PASS/FAIL in §8.1. Exact capture chance and capsule appearance stay unresolved.
+
 ## 7. Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Created (D-DES-028) |
+| 2026-12-21 | §8 re-review round 1: no build; mockup pre-check; R-DES-010 (D-DES-029) |
