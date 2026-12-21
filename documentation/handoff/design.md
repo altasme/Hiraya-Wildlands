@@ -55,6 +55,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0038 — 2026-12-21 — VFX open-check tracker (boundaries retained)
+- Task: director acknowledged D-DES-032; keep tracking Slow, Poison contrast, colour-blind, Android, performance
+- Changed: documentation/design/vfx_followthrough.md (§10 tracker T1–T8), handoffs
+- Affects: ENG — T1, T4–T8; ART — T2, T3
+- Verified: checked `main`: no new ENG delivery since the corrected build; boundaries unchanged (desktop conditional, Android blocked, expansion on hold)
+- Not done: all T1–T8 open; no rule or scope change
 ### H-DES-0037 — 2026-12-21 — VFX re-review round 2 (D-DES-032)
 - Task: formal re-review of ENG's corrected build (`documentation/review/vfx_corrections/`)
 - Changed: documentation/design/vfx_followthrough.md (§9), vfx_review.md (pointer, Q-VFX-3 closed), decisions.md (D-DES-032), known_issues.md (KI-DES-032), handoffs

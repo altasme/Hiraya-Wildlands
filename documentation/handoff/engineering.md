@@ -67,6 +67,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (tracker):** open checks T1–T8 in `vfx_followthrough.md` §10 (Slow recording, Android capture, performance, `guarded` semantics, later roll/chance/variance strip and status tick). Boundaries unchanged: desktop conditional, Android blocked, expansion on hold. DES re-reviews when the evidence arrives.
 - **2026-12-21 (D-DES-032):** re-review done (`vfx_followthrough.md` §9): 11 of 14 verified, C2/C8/C14 partial, **conditionally approved for VS-1 desktop, Android BLOCKED, expansion not authorized**. `guarded`/`defending` accepted: set `guarded` only for a reducing status (percent < 100) and keep it display-only. Please: record a Slow case (two VS-1 cards); run a physical Android capture and the performance checklist (R-ENG-009); size badges to the revised criteria (icon ≥ 24 dp, text ≥ 12 sp, 48 dp tap) and build the acting/targeted strip + inspection panel for the back row; later add a status tick event; before public/payment builds strip `roll`/`chance`/`variance` server-side.
 - **2026-12-21 (D-DES-031):** director approved the staged formation ladder in principle (`formation_3x3_evaluation.md` §8a). **No implementation authorized**; VS-1 stays 3 slots/3 active/party 6, rules, card costs and limits unchanged. Where cheap, keep slots/active cap/party cap data-driven. VFX corrections and the re-review process continue unchanged.
 - **2026-12-21 (D-DES-030):** 3×3 evaluated (`documentation/design/formation_3x3_evaluation.md`), not approved. No change now. For planning: `engine.ts` rows are one uid per row; a later stage would need cells as arrays, `slots_per_row`/`active_cap`/`party_cap` from data, target-within-row, grid reposition, balance_sim support. Keep party/active caps data-driven where cheap. Do not implement nine active.
@@ -412,3 +413,14 @@
 - Affects: none
 - Verified: n/a
 - Not done: everything; see ENGINEERING.md backlog
+
+### From ART (H-ART-0069, 2026-12-21): enhanced Beast art, anchors and readability
+- All 8 Beasts now use enhanced battler/portrait/card (same filenames, new pixel sizes: 01 369x376, 02 582x436, 03 321x436, 04 718x376, 05 509x436, 06 668x436, 07 693x496, 08 337x496). **Re-read `documentation/art/battler_anchor_spec.md`: the anchor table was re-measured** (Sparkeel `ground` x is 0.70, the tail tip; Glimmerbat body 0.60,0.62).
+- Stinkbloom masks regenerated for the new battler (`mask_core`, `mask_petals`, 337x496, one connected region); not tested in a shader.
+- Scale is open: see `documentation/art/readability/readability_report_v5.md` §3 (mockup base 300 is under DES's 1.5 cm back-row minimum on a phone; native class px x row scale passes but crowds the columns). Needs a DES/ENG decision on base scale and column spacing. No device test has been done.
+- The 8 validator warnings (rig/parts) stay until R-ART-011 is accepted (battler.png as final).
+
+### From ART (H-ART-0070, 2026-12-21): scale audit for the base-scale / spacing decision
+- Read `documentation/art/readability/scale_audit_v6.md`. ART mockups scale Beasts by 0.714 x native px (base 300); DES's 1.5 cm check assumes 1.0 x native (base 420). Godot viewport is 1920x1080, canvas_items, expand: 1 game px = 1 device px on a 1080-px-tall phone. Phones in the audit are assumptions; no device was used.
+- Beast 01 and 05 battler/portrait/card changed in colour only (same pixel sizes and anchors).
+
