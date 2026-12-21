@@ -60,6 +60,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21:** DES progress report: `documentation/design/DES_PROGRESS_REPORT.md`. No action.
 - **2026-12-21 (D-DES-024):** `data/npcs/npc_ph_04.json` Warden levels are now 7 (were 8), by the director. Update any fixture or test that expects 8. Recommended-level hint text: "Beasts around Level 8".
 - **2026-12-21 (Warden check):** engine sweep of the Warden level (`documentation/design/balance/npc/warden_level.ts`, uses your `tools/balance_sim` read-only). DES recommends Warden L7; if the director approves, DES edits `data/npcs/npc_ph_04.json` (you need do nothing). No change yet.
 - **2026-12-21 (D-DES-023):** the director says the quest system is built later. R-DES-008 (quest schema) is on hold; do no quest work now. The design stays in `documentation/design/quests/vs1_quests.md`.
