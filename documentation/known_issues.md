@@ -52,3 +52,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-DES-006] MINOR [DES] Roster check: the Arcane Beast (`beast_ph_07`) has no counter in the VS-1 roster (only Umbra beats Arcane, GDD §7.4), and Aqua (`beast_ph_04`) is beaten by 3 roster elements. Test in the balance sim (DES-007); no table change — open
 - [KI-DES-007] MINOR [DES] `data/_sources.md` entries are from general knowledge, not checked against sources (no web access this session); each carries `[VERIFY]`. Must be sourced before the names or species become final — open
 - [KI-DES-008] MINOR [DES] 3 cards per Beast (24, matching "~24") vs GDD §6.2's four unlock levels (1/5/12/20): the level-20 slot is empty in VS-1; DES-006 to decide whether to add a 4th card (32 total) — open
+- [KI-DES-009] MINOR [ENG/ART] Defend has no clip in the asset spec; briefs PROPOSE a guard VFX over `idle` (no 7th clip). ENG/ART to confirm (R-DES-004) — open
