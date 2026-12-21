@@ -44,6 +44,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0033 — 2026-12-21 — VFX follow-through tracker (D-DES-028)
+- Task: director directive: verify VFX corrections, answer questions, re-review gate
+- Changed: documentation/design/vfx_followthrough.md (new), vfx_review.md (pointer), decisions.md (D-DES-028), handoffs
+- Affects: ENG — corrections C1–C13 outstanding, event change requested (damage mitigation), strings "Throw Capsule"/"Capsule thrown" still present; ART — status/faint/capture cues, legibility test at 0.52
+- Verified: checked main: no corrected build exists, so nothing is verified; prototype not approved for expansion
+- Not done: re-review (needs new recording); Q3 device test; Q4/Q5 client answers
 ### H-DES-0032 — 2026-12-21 — Reconcile ART VFX review (D-DES-027)
 - Task: reconcile `documentation/art/vfx_prototype_review.md` with `vfx_review.md`
 - Changed: documentation/design/vfx_review.md (§11), decisions.md (D-DES-027), handoffs (From DES)

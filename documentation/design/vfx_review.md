@@ -6,6 +6,8 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 **Authority:** DES is authoritative for rules and functional behaviour. **No rule was changed to fit the prototype.** Where the prototype disagrees with a rule, the prototype is corrected (or the question goes to the director).
 
 ## 1. Verdict
+> Follow-through status (verified/outstanding per correction, questions, event changes): `vfx_followthrough.md`.
+
 | Area | Verdict |
 |---|---|
 | Attack, damage, strong and resisted feedback | **Approved** with 3 small corrections |
