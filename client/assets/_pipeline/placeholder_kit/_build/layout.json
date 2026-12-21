@@ -1,0 +1,818 @@
+{
+ "beasts": {
+  "beast_ph_01": {
+   "size": "S",
+   "height": 360,
+   "main": "torso",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_01/beast_ph_01__parts.png",
+   "parts": [
+    {
+     "name": "tail_fan",
+     "w": 94,
+     "h": 108,
+     "x": -108,
+     "y": -223,
+     "shape": "e",
+     "z": 0,
+     "ax": 98,
+     "ay": 4
+    },
+    {
+     "name": "hind_legs",
+     "w": 43,
+     "h": 144,
+     "x": -50,
+     "y": -72,
+     "shape": "r",
+     "z": 1,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "torso",
+     "w": 166,
+     "h": 94,
+     "x": 0,
+     "y": -187,
+     "shape": "e",
+     "z": 2,
+     "ax": 301,
+     "ay": 4
+    },
+    {
+     "name": "front_legs",
+     "w": 43,
+     "h": 144,
+     "x": 50,
+     "y": -72,
+     "shape": "r",
+     "z": 3,
+     "ax": 51,
+     "ay": 4
+    },
+    {
+     "name": "head",
+     "w": 79,
+     "h": 65,
+     "x": 108,
+     "y": -252,
+     "shape": "e",
+     "z": 4,
+     "ax": 471,
+     "ay": 4
+    },
+    {
+     "name": "ears",
+     "w": 43,
+     "h": 50,
+     "x": 86,
+     "y": -302,
+     "shape": "e",
+     "z": 5,
+     "ax": 554,
+     "ay": 4
+    },
+    {
+     "name": "crest",
+     "w": 101,
+     "h": 101,
+     "x": 43,
+     "y": -310,
+     "shape": "e",
+     "z": 6,
+     "ax": 196,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_02": {
+   "size": "M",
+   "height": 420,
+   "main": "torso",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_02/beast_ph_02__parts.png",
+   "parts": [
+    {
+     "name": "tail",
+     "w": 42,
+     "h": 126,
+     "x": -220,
+     "y": -210,
+     "shape": "r",
+     "z": 0,
+     "ax": 582,
+     "ay": 4
+    },
+    {
+     "name": "hind_legs",
+     "w": 94,
+     "h": 178,
+     "x": -116,
+     "y": -89,
+     "shape": "r",
+     "z": 1,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "torso",
+     "w": 378,
+     "h": 178,
+     "x": 0,
+     "y": -242,
+     "shape": "e",
+     "z": 2,
+     "ax": 102,
+     "ay": 4
+    },
+    {
+     "name": "shoulder_hump",
+     "w": 178,
+     "h": 126,
+     "x": 63,
+     "y": -357,
+     "shape": "e",
+     "z": 3,
+     "ax": 628,
+     "ay": 4
+    },
+    {
+     "name": "front_legs",
+     "w": 94,
+     "h": 178,
+     "x": 116,
+     "y": -89,
+     "shape": "r",
+     "z": 4,
+     "ax": 484,
+     "ay": 4
+    },
+    {
+     "name": "head",
+     "w": 147,
+     "h": 126,
+     "x": 242,
+     "y": -262,
+     "shape": "e",
+     "z": 5,
+     "ax": 810,
+     "ay": 4
+    },
+    {
+     "name": "ears",
+     "w": 52,
+     "h": 42,
+     "x": 200,
+     "y": -336,
+     "shape": "e",
+     "z": 6,
+     "ax": 144,
+     "ay": 186
+    },
+    {
+     "name": "horns",
+     "w": 136,
+     "h": 84,
+     "x": 252,
+     "y": -368,
+     "shape": "e",
+     "z": 7,
+     "ax": 4,
+     "ay": 186
+    }
+   ]
+  },
+  "beast_ph_03": {
+   "size": "M",
+   "height": 420,
+   "main": "mid_body",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_03/beast_ph_03__parts.png",
+   "parts": [
+    {
+     "name": "tail_tip",
+     "w": 59,
+     "h": 68,
+     "x": -42,
+     "y": -34,
+     "shape": "e",
+     "z": 0,
+     "ax": 444,
+     "ay": 4
+    },
+    {
+     "name": "lower_body",
+     "w": 119,
+     "h": 93,
+     "x": -17,
+     "y": -85,
+     "shape": "e",
+     "z": 1,
+     "ax": 164,
+     "ay": 4
+    },
+    {
+     "name": "mid_body",
+     "w": 93,
+     "h": 110,
+     "x": 0,
+     "y": -170,
+     "shape": "e",
+     "z": 2,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "neck",
+     "w": 59,
+     "h": 110,
+     "x": 17,
+     "y": -255,
+     "shape": "r",
+     "z": 3,
+     "ax": 101,
+     "ay": 4
+    },
+    {
+     "name": "hood",
+     "w": 153,
+     "h": 93,
+     "x": 34,
+     "y": -322,
+     "shape": "e",
+     "z": 4,
+     "ax": 287,
+     "ay": 4
+    },
+    {
+     "name": "jaw",
+     "w": 68,
+     "h": 34,
+     "x": 68,
+     "y": -356,
+     "shape": "r",
+     "z": 5,
+     "ax": 596,
+     "ay": 4
+    },
+    {
+     "name": "head",
+     "w": 85,
+     "h": 59,
+     "x": 59,
+     "y": -390,
+     "shape": "e",
+     "z": 6,
+     "ax": 507,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_04": {
+   "size": "S",
+   "height": 360,
+   "main": "torso",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_04/beast_ph_04__parts.png",
+   "parts": [
+    {
+     "name": "tail_tip",
+     "w": 146,
+     "h": 39,
+     "x": -331,
+     "y": -78,
+     "shape": "r",
+     "z": 0,
+     "ax": 4,
+     "ay": 183
+    },
+    {
+     "name": "tail_base",
+     "w": 146,
+     "h": 58,
+     "x": -195,
+     "y": -107,
+     "shape": "r",
+     "z": 1,
+     "ax": 734,
+     "ay": 4
+    },
+    {
+     "name": "hind_legs",
+     "w": 58,
+     "h": 107,
+     "x": -78,
+     "y": -54,
+     "shape": "r",
+     "z": 2,
+     "ax": 193,
+     "ay": 4
+    },
+    {
+     "name": "sail",
+     "w": 185,
+     "h": 175,
+     "x": -10,
+     "y": -272,
+     "shape": "e",
+     "z": 3,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "torso",
+     "w": 292,
+     "h": 97,
+     "x": 0,
+     "y": -126,
+     "shape": "e",
+     "z": 4,
+     "ax": 317,
+     "ay": 4
+    },
+    {
+     "name": "front_legs",
+     "w": 58,
+     "h": 107,
+     "x": 78,
+     "y": -54,
+     "shape": "r",
+     "z": 5,
+     "ax": 255,
+     "ay": 4
+    },
+    {
+     "name": "jaw",
+     "w": 88,
+     "h": 39,
+     "x": 195,
+     "y": -107,
+     "shape": "r",
+     "z": 6,
+     "ax": 154,
+     "ay": 183
+    },
+    {
+     "name": "head",
+     "w": 117,
+     "h": 88,
+     "x": 185,
+     "y": -156,
+     "shape": "e",
+     "z": 7,
+     "ax": 613,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_05": {
+   "size": "M",
+   "height": 420,
+   "main": "body_2",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_05/beast_ph_05__parts.png",
+   "parts": [
+    {
+     "name": "tail",
+     "w": 146,
+     "h": 56,
+     "x": -325,
+     "y": -112,
+     "shape": "r",
+     "z": 0,
+     "ax": 855,
+     "ay": 4
+    },
+    {
+     "name": "body_1",
+     "w": 134,
+     "h": 123,
+     "x": -202,
+     "y": -168,
+     "shape": "e",
+     "z": 1,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "body_2",
+     "w": 134,
+     "h": 123,
+     "x": -78,
+     "y": -291,
+     "shape": "e",
+     "z": 2,
+     "ax": 142,
+     "ay": 4
+    },
+    {
+     "name": "body_3",
+     "w": 134,
+     "h": 123,
+     "x": 78,
+     "y": -291,
+     "shape": "e",
+     "z": 3,
+     "ax": 280,
+     "ay": 4
+    },
+    {
+     "name": "body_4",
+     "w": 134,
+     "h": 123,
+     "x": 202,
+     "y": -168,
+     "shape": "e",
+     "z": 4,
+     "ax": 418,
+     "ay": 4
+    },
+    {
+     "name": "dorsal_fin",
+     "w": 179,
+     "h": 78,
+     "x": 0,
+     "y": -381,
+     "shape": "e",
+     "z": 5,
+     "ax": 672,
+     "ay": 4
+    },
+    {
+     "name": "pectoral_fins",
+     "w": 90,
+     "h": 56,
+     "x": 235,
+     "y": -224,
+     "shape": "e",
+     "z": 6,
+     "ax": 4,
+     "ay": 131
+    },
+    {
+     "name": "jaw",
+     "w": 78,
+     "h": 34,
+     "x": 325,
+     "y": -78,
+     "shape": "r",
+     "z": 7,
+     "ax": 98,
+     "ay": 131
+    },
+    {
+     "name": "head",
+     "w": 112,
+     "h": 90,
+     "x": 314,
+     "y": -134,
+     "shape": "e",
+     "z": 8,
+     "ax": 556,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_06": {
+   "size": "M",
+   "height": 420,
+   "main": "torso_dome",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_06/beast_ph_06__parts.png",
+   "parts": [
+    {
+     "name": "tail_tip",
+     "w": 138,
+     "h": 58,
+     "x": -368,
+     "y": -69,
+     "shape": "r",
+     "z": 0,
+     "ax": 158,
+     "ay": 261
+    },
+    {
+     "name": "tail_base",
+     "w": 150,
+     "h": 69,
+     "x": -242,
+     "y": -92,
+     "shape": "r",
+     "z": 1,
+     "ax": 4,
+     "ay": 261
+    },
+    {
+     "name": "hind_legs",
+     "w": 92,
+     "h": 150,
+     "x": -115,
+     "y": -75,
+     "shape": "r",
+     "z": 2,
+     "ax": 696,
+     "ay": 4
+    },
+    {
+     "name": "torso_dome",
+     "w": 380,
+     "h": 253,
+     "x": 0,
+     "y": -265,
+     "shape": "e",
+     "z": 3,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "plates_back",
+     "w": 150,
+     "h": 173,
+     "x": -92,
+     "y": -334,
+     "shape": "e",
+     "z": 4,
+     "ax": 388,
+     "ay": 4
+    },
+    {
+     "name": "plates_front",
+     "w": 150,
+     "h": 173,
+     "x": 92,
+     "y": -334,
+     "shape": "e",
+     "z": 5,
+     "ax": 542,
+     "ay": 4
+    },
+    {
+     "name": "front_legs",
+     "w": 92,
+     "h": 150,
+     "x": 115,
+     "y": -75,
+     "shape": "r",
+     "z": 6,
+     "ax": 792,
+     "ay": 4
+    },
+    {
+     "name": "head",
+     "w": 115,
+     "h": 92,
+     "x": 242,
+     "y": -161,
+     "shape": "e",
+     "z": 7,
+     "ax": 888,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_07": {
+   "size": "L",
+   "height": 480,
+   "main": "torso",
+   "head": "head",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_07/beast_ph_07__parts.png",
+   "parts": [
+    {
+     "name": "wing_upper_l",
+     "w": 196,
+     "h": 89,
+     "x": -151,
+     "y": -329,
+     "shape": "e",
+     "z": 0,
+     "ax": 443,
+     "ay": 4
+    },
+    {
+     "name": "wing_lower_l",
+     "w": 160,
+     "h": 116,
+     "x": -133,
+     "y": -222,
+     "shape": "e",
+     "z": 1,
+     "ax": 115,
+     "ay": 4
+    },
+    {
+     "name": "tail_membrane",
+     "w": 116,
+     "h": 62,
+     "x": 0,
+     "y": -160,
+     "shape": "e",
+     "z": 2,
+     "ax": 4,
+     "ay": 141
+    },
+    {
+     "name": "torso",
+     "w": 107,
+     "h": 133,
+     "x": 0,
+     "y": -276,
+     "shape": "e",
+     "z": 3,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "feet",
+     "w": 62,
+     "h": 36,
+     "x": 0,
+     "y": -196,
+     "shape": "r",
+     "z": 4,
+     "ax": 190,
+     "ay": 141
+    },
+    {
+     "name": "head",
+     "w": 80,
+     "h": 71,
+     "x": 9,
+     "y": -373,
+     "shape": "e",
+     "z": 5,
+     "ax": 900,
+     "ay": 4
+    },
+    {
+     "name": "ears",
+     "w": 62,
+     "h": 53,
+     "x": -18,
+     "y": -427,
+     "shape": "e",
+     "z": 6,
+     "ax": 124,
+     "ay": 141
+    },
+    {
+     "name": "crystal_crest",
+     "w": 53,
+     "h": 89,
+     "x": 36,
+     "y": -436,
+     "shape": "e",
+     "z": 7,
+     "ax": 643,
+     "ay": 4
+    },
+    {
+     "name": "wing_upper_r",
+     "w": 196,
+     "h": 89,
+     "x": 151,
+     "y": -329,
+     "shape": "e",
+     "z": 8,
+     "ax": 700,
+     "ay": 4
+    },
+    {
+     "name": "wing_lower_r",
+     "w": 160,
+     "h": 116,
+     "x": 133,
+     "y": -222,
+     "shape": "e",
+     "z": 9,
+     "ax": 279,
+     "ay": 4
+    }
+   ]
+  },
+  "beast_ph_08": {
+   "size": "L",
+   "height": 480,
+   "main": "stalk",
+   "head": "bloom_front_petals",
+   "atlas": "res://assets/_placeholder/beasts/beast_ph_08/beast_ph_08__parts.png",
+   "parts": [
+    {
+     "name": "root_legs_back",
+     "w": 100,
+     "h": 109,
+     "x": -45,
+     "y": -54,
+     "shape": "r",
+     "z": 0,
+     "ax": 712,
+     "ay": 4
+    },
+    {
+     "name": "vine_arm_l",
+     "w": 45,
+     "h": 127,
+     "x": -109,
+     "y": -181,
+     "shape": "r",
+     "z": 1,
+     "ax": 614,
+     "ay": 4
+    },
+    {
+     "name": "stalk",
+     "w": 72,
+     "h": 181,
+     "x": 0,
+     "y": -235,
+     "shape": "r",
+     "z": 2,
+     "ax": 4,
+     "ay": 4
+    },
+    {
+     "name": "leaf_collar",
+     "w": 154,
+     "h": 54,
+     "x": 0,
+     "y": -145,
+     "shape": "e",
+     "z": 3,
+     "ax": 117,
+     "ay": 189
+    },
+    {
+     "name": "root_legs_front",
+     "w": 100,
+     "h": 109,
+     "x": 45,
+     "y": -54,
+     "shape": "r",
+     "z": 4,
+     "ax": 816,
+     "ay": 4
+    },
+    {
+     "name": "vine_arm_r",
+     "w": 45,
+     "h": 127,
+     "x": 109,
+     "y": -181,
+     "shape": "r",
+     "z": 5,
+     "ax": 663,
+     "ay": 4
+    },
+    {
+     "name": "bloom_back_petals",
+     "w": 272,
+     "h": 181,
+     "x": 0,
+     "y": -389,
+     "shape": "e",
+     "z": 6,
+     "ax": 80,
+     "ay": 4
+    },
+    {
+     "name": "bloom_front_petals",
+     "w": 254,
+     "h": 163,
+     "x": 0,
+     "y": -362,
+     "shape": "e",
+     "z": 7,
+     "ax": 356,
+     "ay": 4
+    },
+    {
+     "name": "bloom_center",
+     "w": 109,
+     "h": 72,
+     "x": 9,
+     "y": -353,
+     "shape": "e",
+     "z": 8,
+     "ax": 4,
+     "ay": 189
+    }
+   ]
+  }
+ },
+ "tamer": {
+  "w": 56,
+  "h": 112,
+  "layers": [
+   "body",
+   "outfit",
+   "hair"
+  ],
+  "dirs": [
+   "down",
+   "up",
+   "left",
+   "right"
+  ],
+  "layer_id": "ph_a"
+ }
+}

@@ -21,6 +21,8 @@
 
 ## 3. Notes for other departments
 ### From ART (added by ART at the director's request, 2026-12-21)
+- **Update (H-ART-0042): the director CONFIRMED static battlers + reusable effects (D-ART-015). Please build the Godot presentation prototype and the Mudhorn-attacks-Sprigdeer validation.** Inputs: `client/assets/beasts/beast_ph_02/beast_ph_02__battler.png` and `beast_ph_01/beast_ph_01__battler.png`; ten tintable procedural effect textures in `client/assets/vfx/textures/`; event timings, element recipes and a suggested validation script in `documentation/art/combat_vfx_spec.md`. Effects must come from the card data and combat events only; combat calculations unchanged; measure Windows and Android performance and report limits before expansion. Capture-device visuals are TBD, draw none. The director reviews the actual gameplay sequence before it is applied to other Beasts
+- Update (H-ART-0041, PROPOSED, director confirmation required): the director proposes static Beast battlers plus reusable combat effects instead of per-Beast rigs (D-ART-014). If confirmed, ENG prototypes the Godot presentation system; first validation is Mudhorn (attacker) vs Sprigdeer (target). Inputs: `client/assets/beasts/beast_ph_01/beast_ph_01__battler.png`, `.../beast_ph_02/beast_ph_02__battler.png`, and the effect catalog keyed to card category, element and target in `documentation/art/static_battler_and_vfx_plan.md`. The Mudhorn and Sprigdeer rigs remain as experiments; ignore `clip_templates.gd` unless you want it. No gameplay or combat-calculation change. Do not start until the director confirms
 - ART work is on `main` (`documentation/art/`: `asset_spec.md` v0.1, `production_plan.md`, `asset_tracker.md`). Your answer to R-ART-002 is acked in ART's log (H-ART-0005); the rows still open for you are import/compression, Git LFS for `art_source/`, the `anim_event` hook, shadow, recolor shader, TileMap vs fill (asset_spec §10).
 - ART-003 (placeholders under `client/assets/`) starts once ENG-001 is on `main`. Tell ART when it is.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001); budget gap raised as KI-ART-003. No engine impact.
@@ -93,6 +95,7 @@
   - **Q-P2 interim (D-DES-004):** a refunded taming is recorded + flagged for review; never change the Beast or harvested BE automatically.
   - Question log with interims: `documentation/design/client_questions.md`.
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
+- Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
 ### H-ENG-0039 — 2026-12-21 — VFX review follow-up: regression tests, interruption handling, device checklist (D-ENG-034)
