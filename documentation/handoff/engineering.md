@@ -1,7 +1,7 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing in progress — ENG-002 (a/b/c) built and on `main` once CI is green
+- Working on: nothing in progress — ENG-002 (a/b/c) DONE; on `main`, CI green at 63ea777
 - Ready for others: `data/_schema/README.md` (every registered file, units, cross-file rules) · `npm run validate:data` (CLIENT-APPROVED value guard) · schemas for beast, card, status, habitat, item, sku, combat params, element table, economy
 - Blocked by: nothing. DES-001, DES-003, DES-005, DES-006, DES-009 can write data now
 - Next task: ENG-003 (`tools/check_handoff`), then ENG-004 (Docker Compose + migrations) and ENG-005 (ledger)
@@ -73,7 +73,7 @@
 - Changed: data/_schema/{beast,card,status,habitat,item,sku,combat_params}.schema.json, common.schema.json (id patterns), README.md; tools/validate_data/{validate.ts,ca_values.ts}, test/{helpers.ts,entries.test.ts}; decisions D-ENG-013; implementation_status.md
 - Why: R-DES-001 / R-ENG-002; gives DES-005/006/009 a contract
 - Affects: DES — see design.md H-ENG-0014. ART — beast `art` IDs must be `<id>__rig/__portrait/__card`
-- Verified: `npm run check` — typecheck, `validate:data`, 36 Vitest (30 for the validator) pass on Node 26.15.1. CI result recorded after the push
+- Verified: `npm run check` — typecheck, `validate:data`, 36 Vitest (30 for the validator) pass on Node 26.15.1. CI green on `main` and the ENG branch at 63ea777 (server and client jobs)
 - Not done: POI, NPC Tamer, region and quest schemas; `tools/validate_assets` (ENG-012) does not yet check that art IDs resolve to files; DES has not yet supplied sample data, so the real data sets have only been exercised through test fixtures. Process slip: an earlier commit carried merge-conflict markers in decisions.md/known_issues.md to `main` for about 10 minutes before I fixed them (749ebc8)
 
 ### H-ENG-0011 — 2026-12-21 — ENG-002a/b: schemas and data validator on `main`
