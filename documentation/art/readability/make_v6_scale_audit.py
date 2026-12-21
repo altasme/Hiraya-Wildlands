@@ -17,7 +17,11 @@ for n in IDS:
 # ---------- device assumptions (explicit) ----------
 DEV = {"A": {"label": "Hypothetical reference phone A (NO real model chosen): 6.5 in diagonal, 20:9, 2340x1080 px", "diag": 6.5, "w": 2340, "h": 1080},
        "D": {"label": "DES reference (vfx_review section 6): 6.0 in diagonal, 16:9, 1920x1080 px", "diag": 6.0, "w": 1920, "h": 1080}}
-for d in DEV.values(): d["ppi"] = math.hypot(d["w"], d["h"]) / d["diag"]; d["pxcm"] = d["ppi"] / 2.54; d["screen_cm"] = (round(d["w"] / d["pxcm"], 2), round(d["h"] / d["pxcm"], 2))
+DEV["R"] = {"label": "PRIMARY physical reference (director, H-ART-0072): Xiaomi Redmi 14C, 8 GB, 6.88 in, 1640x720 native. NOMINAL values from the specification, NOT measured on the device (ENG must measure)", "diag": 6.88, "w": 1640, "h": 720}
+for d in DEV.values():
+    d["ppi"] = math.hypot(d["w"], d["h"]) / d["diag"]; d["pxcm"] = d["ppi"] / 2.54; d["screen_cm"] = (round(d["w"] / d["pxcm"], 2), round(d["h"] / d["pxcm"], 2))
+    d["stretch"] = min(d["w"] / 1920, d["h"] / 1080)          # Godot canvas_items + expand: factor = min(window w / 1920, window h / 1080); the viewport widens to window w / factor
+    d["viewport"] = (round(d["w"] / d["stretch"]), round(d["h"] / d["stretch"])); d["game_pxcm"] = d["pxcm"] / d["stretch"]   # game (canvas) px per cm
 # Godot project: viewport 1920x1080, stretch canvas_items, aspect expand (client/project.godot). On a 1080-px-tall screen the stretch factor is 1080/1080 = 1.0 and the
 # viewport widens to the screen width, so 1 game px = 1 device px on both assumed devices. (On a taller-pixel phone the factor would be >1 and the physical size would not change.)
 # ---------- scale configurations (replicate the generator formulas) ----------
@@ -74,7 +78,8 @@ def table(c):
             s, maxw = scale_of(c, n, r); nat = NAT[n]; opq_h = OPQ[n][1] * s; img_h = nat.height * s
             e = {"id": n, "name": NAME[n], "cls": CLS[n], "art_px_h": nat.height, "art_px_w": nat.width, "opaque_native_h": OPQ[n][1], "row": r, "row_factor": RS[r], "scale_applied": round(s, 4),
                  "base_equiv": round(s * 420 / RS[r], 1), "render_img_h": round(img_h, 1), "render_opaque_h": round(opq_h, 1), "render_opaque_w": round(OPQ[n][0] * s, 1), "width_clamped": bool(maxw and nat.width * (c["base"] * RS[r] * ((nat.height - 16) / 420 if c["classed"] else 1) / nat.height) > maxw + 1)}
-            for k, d in DEV.items(): e[f"cm_opaque_{k}"] = round(opq_h / d["pxcm"], 2); e[f"cm_image_{k}"] = round(img_h / d["pxcm"], 2)
+            for k, d in DEV.items(): e[f"cm_opaque_{k}"] = round(opq_h / d["game_pxcm"], 2); e[f"cm_image_{k}"] = round(img_h / d["game_pxcm"], 2)
+            e["device_px_body_R"] = round(opq_h * DEV["R"]["stretch"], 1)
             rows.append(e)
     return rows
 def overlap_audit():
@@ -142,7 +147,7 @@ def panels():
     k = .5; hp = 490 * k + 34; out = Image.new("RGB", (int(2340 * k) + 20, int(hp * 4) + 10), (245, 243, 234)); d = ImageDraw.Draw(out)
     for i, (t, im) in enumerate(panels):
         y = int(i * hp) + 4; tx(out, (10, y + 2), t, 15, "#183B2E", kind="bold"); out.paste(im.resize((int(2340 * k), int(490 * k)), Image.LANCZOS), (10, y + 24))
-        L = int(1.5 * DEV["A"]["pxcm"] * k); d.line((int(2340 * k) - 20 - L, y + 14, int(2340 * k) - 20, y + 14), fill=(184, 141, 67), width=5); tx(out, (int(2340 * k) - 20 - L - 6, y + 14), "1.5 cm on phone A =", 13, "#26352E", "rm", kind="sans")
+        L = int(1.5 * DEV["A"]["game_pxcm"] * k); d.line((int(2340 * k) - 20 - L, y + 14, int(2340 * k) - 20, y + 14), fill=(184, 141, 67), width=5); tx(out, (int(2340 * k) - 20 - L - 6, y + 14), "1.5 cm on phone A =", 13, "#26352E", "rm", kind="sans")
     out.save(os.path.join(HERE, "scale_compare_v6.png"))
 def true_size():
     # 1:1 pixels: one Back-row Beast per size class (Sprigdeer S, Mudhorn M, Glimmerbat L) in four configurations; bar = 1.5 cm on assumed phone A (234 px)
@@ -155,15 +160,25 @@ def true_size():
         x = 260
         for n, sc, w in zip(ids, scs, cw):
             sp = NAT[n].resize((max(1, round(NAT[n].width * sc)), max(1, round(NAT[n].height * sc))), Image.LANCZOS); out.paste(sp, (x + (w - sp.width) // 2, y0 + rh - 14 - sp.height), sp); x += w
-        L = round(1.5 * DEV["A"]["pxcm"]); xb = 260 + sum(cw) + 50; d.rectangle((xb, y0 + rh - 14 - L, xb + 12, y0 + rh - 14), fill=(184, 141, 67)); tx(out, (xb + 18, y0 + rh - 14 - L // 2), "1.5 cm", 13, "#26352E", "lm", kind="bold")
+        L = round(1.5 * DEV["A"]["game_pxcm"]); xb = 260 + sum(cw) + 50; d.rectangle((xb, y0 + rh - 14 - L, xb + 12, y0 + rh - 14), fill=(184, 141, 67)); tx(out, (xb + 18, y0 + rh - 14 - L // 2), "1.5 cm", 13, "#26352E", "lm", kind="bold")
     out.save(os.path.join(HERE, "scale_backrow_true_size_v6.png"))
+def tables_md(tabs):
+    meta = {"M1": "screenshot 1920x1080 (`ui_battle_vs1_v4.png`)", "M2": "2340x1080 (`ui_battle_vs1_android_v4.png`)", "M3": "1920x1080 (`ui_battle_3x3_desktop_v4.png`)", "M4": "2340x1080 (`ui_battle_3x3_android_v4.png`)", "S1": "1920x1080 (`readability_vs1_desktop_c*.png`)", "S2": "2340x1080 (`readability_vs1_android_c*.png`)", "S3": "1920x1080 (`readability_3x3_desktop_stress.png`)", "S4": "2340x1080 (`readability_3x3_android_stress.png`)", "L1": "2340x1080 (`scale_compare_v6.png` P3)", "L2": "2340x1080 (`scale_compare_v6.png` P4)"}
+    o = ["# Scale audit tables v6 (generated by `make_v6_scale_audit.py`; measurements of the ART renders, PROPOSED; nothing here changes the approved scale)\n", "**Primary physical reference device (director, 2026-12-21): Xiaomi Redmi 14C. All its figures below are NOMINAL, computed from the specification; none is a measurement. ENG must measure the real rendered pixel dimensions and density on the device. Phones A and D are earlier ASSUMPTIONS kept for comparison only, not measured values and not the reference.**\n", "| Device | Basis | Screen | ppi | device px/cm | Godot stretch factor | game viewport | game px/cm |", "|---|---|---|---|---|---|---|---|"]
+    for k, v in DEV.items(): o.append(f"| **{k}** {'(PRIMARY, nominal)' if k == 'R' else '(assumption)'} | {v['label']} | {v['w']}x{v['h']}, {v['diag']} in, {v['screen_cm'][0]} x {v['screen_cm'][1]} cm | {v['ppi']:.1f} | {v['pxcm']:.1f} | {v['stretch']:.4f} | {v['viewport'][0]}x{v['viewport'][1]} | {v['game_pxcm']:.1f} |")
+    o.append("\nGodot project (`client/project.godot`): viewport 1920x1080, stretch `canvas_items`, aspect `expand`: factor = min(window w / 1920, window h / 1080). On the Redmi 14C that is 720/1080 = **0.667**, so one game px is 0.667 device px and the viewport widens to about 2460x1080 (**to be confirmed by ENG on the device; Android display-size settings and density can change it**). cm = rendered game px / game px/cm. 'Body' = opaque pixels; 'Image' = whole battler image incl. 8 px padding. 'Scale' = rendered px per artwork px; 'Base-equivalent' = scale x 420 / row factor (300 = mockup base, 420 = native). 'Device px' = body game px x stretch factor on the Redmi 14C (nominal).\n")
+    for name, rows in tabs.items():
+        key = name.split()[0]; o.append(f"\n## {name}\nScreenshot: {meta[key]}. Row factors Front 0.8 / Mid 0.64 / Back 0.52.\n")
+        o.append("| Beast | Class | Art px W x H (incl. 8 px pad) | Opaque H (art px) | Row | Scale applied | Base-equiv. | Image H px | Body H game px | Body H device px, Redmi 14C (nominal) | Body H cm, Redmi 14C (nominal) | cm, phone A (assumed) | cm, DES phone (assumed) | Width-clamped |"); o.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for r in rows: o.append(f"| {r['id']} {r['name']} | {r['cls']} | {r['art_px_w']} x {r['art_px_h']} | {r['opaque_native_h']} | {r['row']} | {r['scale_applied']} | {r['base_equiv']} | {r['render_img_h']} | {r['render_opaque_h']} | {r['device_px_body_R']} | {r['cm_opaque_R']} | {r['cm_opaque_A']} | {r['cm_opaque_D']} | {'yes' if r['width_clamped'] else ''} |")
+    open(os.path.join(HERE, "scale_audit_tables_v6.md"), "w").write("\n".join(o) + "\n")
 def main():
     ver = verify(); tabs = {c["name"]: table(c) for c in CFGS}; ov = overlap_audit()
     json.dump({"devices": DEV, "viewport": "1920x1080, canvas_items, expand (client/project.godot)", "formula_check": ver, "tables": tabs}, open(os.path.join(HERE, "scale_audit_v6.json"), "w"), indent=1); json.dump(ov, open(os.path.join(HERE, "overlap_audit_v6.json"), "w"), indent=1)
-    return ver, tabs, ov
+    tables_md(tabs); return ver, tabs, ov
 if __name__ == "__main__":
     ver, tabs, ov = main(); panels(); true_size(); print(json.dumps(ver, indent=1))
-    for k, d in DEV.items(): print(k, d["label"], "ppi", round(d["ppi"], 1), "px/cm", round(d["pxcm"], 2), "screen cm", d["screen_cm"])
+    for k, d in DEV.items(): print(k, d["label"][:60], "ppi", round(d["ppi"], 1), "px/cm", round(d["pxcm"], 2), "stretch", round(d["stretch"], 4), "viewport", d["viewport"], "game px/cm", round(d["game_pxcm"], 2), "screen cm", d["screen_cm"])
     for name in tabs:
         r = [x for x in tabs[name] if x["row"] == "Back"]; print(name, "Back opaque px", min(x["render_opaque_h"] for x in r), max(x["render_opaque_h"] for x in r), "cmA", min(x["cm_opaque_A"] for x in r), max(x["cm_opaque_A"] for x in r))
     print(json.dumps(ov["spacing"]), json.dumps(ov["pairs"]), json.dumps(ov["counterfactual_sparkeel_mid_scalewall_back_base420"]))

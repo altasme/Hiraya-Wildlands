@@ -94,7 +94,7 @@ Facts (CA/P): three rows per side, Front → Mid → Back, **one Beast per row**
 1. Scale encodes **row only**; it must never change with HP, level, rarity, buffs or threat.
 2. The row name (Front/Mid/Back) is always visible (the prototype reserves a label area; keep it) and the **current default target** (first occupied enemy row) is highlighted, so priority is explicit and not left to size.
 3. Rows do not move when others faint (A11).
-4. Minimum legibility: the smallest Beast (back row) must stay at least about 1.5 cm tall on a 6-inch phone in landscape (0.52 × 440 px at 1080p is about 1.6 cm: acceptable on paper); **ENG to confirm on an Android device**.
+4. Minimum legibility: the smallest Beast (back row) must stay at least about 1.5 cm tall on a 6-inch phone in landscape (0.52 × 440 px at 1080p is about 1.6 cm: acceptable on paper; **superseded 2026-12-21: the physical reference device is the Xiaomi Redmi 14C and the floors are judged on it, see `battlefield_scale.md`, D-DES-034**); **ENG to confirm on an Android device**.
 5. Cards that bypass priority (`any`, `row_back`, `all_enemies`) need target markers that do not rely on scale.
 6. Reserve Beasts are not on stage (see §7).
 

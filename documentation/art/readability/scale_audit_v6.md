@@ -2,6 +2,8 @@
 
 Answers the director's request to reconcile the physical Beast sizes before DES/ENG are asked for a scale decision. **Measurements only: the approved Beast proportions, base scale and battlefield spacing were not changed. 0 credits (65/250 used, 185 left).** Generator `make_v6_scale_audit.py`; every per-Beast row is in `scale_audit_tables_v6.md` and `scale_audit_v6.json`; overlap data in `overlap_audit_v6.json`.
 
+> **UPDATE H-ART-0072 (director, 2026-12-21): the primary physical reference device is the Xiaomi Redmi 14C (8 GB RAM, 6.88 in, 1640 x 720 native).** Phone A (156 px/cm), the DES 6-inch phone (144.6 px/cm) and ENG's emulated phone (about 165 px/cm) were **assumptions, not measurements, and are not Redmi 14C values.** Every Redmi 14C figure in this audit (section 8 and `scale_audit_tables_v6.md`) is **NOMINAL, computed from the specification**; ENG must measure the real rendered pixel dimensions and density on the physical device (section 8.3). The same device is to be used for the physical readability and performance tests. VS-1 with three active Beasts per side stays the primary benchmark; 3x3 stays a separate future stress test. No scale, spacing or Beast proportion change is authorized.
+
 ## 0. Short answer
 - **There was no arithmetic error, but the v5 report mixed configurations and reported rounded numbers.** The 0.87–1.14 cm (VS-1) and the "≈55 px" (3×3) belong to **different configurations**: VS-1 Back row vs 3×3 Back row. They are consistent with each other (see §3).
 - **The real conflict is the mockup scale, not the art.** The v4/v5 mockups scale every Beast by **0.714 × native** (base 300 on a 420 base) times the row factor. DES's 1.5 cm check (vfx_review §6: "0.52 × 440 px at 1080p ≈ 1.6 cm") uses **1.0 × native** (base 420). At native scale the Back row is 1.2–1.6 cm on my phone A and 1.3–1.7 cm on DES's device; at the mockup scale it is 0.83–1.10 / 0.89–1.19 cm. So DES's arithmetic and the ART mockups were never using the same scale.
@@ -12,8 +14,9 @@ Answers the director's request to reconcile the physical Beast sizes before DES/
 | Item | Value |
 |---|---|
 | Game viewport (project) | 1920×1080, stretch `canvas_items`, aspect `expand` (`client/project.godot`). On a 1080-px-tall screen the factor is 1080/1080 = 1.0 and the viewport widens, so **1 game px = 1 device px** on both phones below |
-| Phone A (hypothetical, **no real model chosen**) | 6.5 in diagonal, 20:9, 2340×1080 px → 396.5 ppi → **156.1 px/cm**, screen 14.99 × 6.92 cm. Used in the v5 report (rounded to 156) |
-| DES reference phone (vfx_review §6) | 6.0 in diagonal, 16:9, 1920×1080 → 367.2 ppi → **144.6 px/cm**, screen 13.28 × 7.47 cm |
+| **Redmi 14C (PRIMARY reference, director; nominal, not measured)** | 6.88 in, 1640×720, 20.5:9 → 260.3 ppi → 102.5 device px/cm; Godot stretch factor min(1640/1920, 720/1080) = **0.667**, viewport widens to about **2460×1080**, so **153.7 game px/cm** and a nominal screen of 16.0 × 7.02 cm. Section 8 |
+| Phone A (earlier assumption, superseded as reference; **no real model**) | 6.5 in diagonal, 20:9, 2340×1080 px → 396.5 ppi → **156.1 px/cm**, screen 14.99 × 6.92 cm. Used in the v5 report (rounded to 156) |
+| DES reference phone (vfx_review §6; earlier assumption, superseded as reference) | 6.0 in diagonal, 16:9, 1920×1080 → 367.2 ppi → **144.6 px/cm**, screen 13.28 × 7.47 cm |
 | Conversion | cm = rendered px ÷ px/cm. Body height = opaque pixels; image height = whole battler image (+8 px padding each side) |
 | Screenshots | desktop mockups 1920×1080 (= viewport), Android mockups 2340×1080 (= expanded viewport). Desktop cm is not reported: it depends on the monitor |
 | Formula check | the per-Beast tables replicate the generators' formulas and were **checked against the actual `place()` calls: 0 mismatches in 6 configurations (84 Beast placements)**; v5 VS-1 scenes use `scaled()` directly |
@@ -83,8 +86,30 @@ Non-generative colour/value edits inside the existing alpha (silhouette, pixel s
 ## 7. What I do NOT claim
 No physical device was used; phone A and the DES phone are assumptions; desktop physical sizes are not claimed; the 1.5 cm target is DES's "about" figure and its exact reading (full-body height of the smallest Back-row Beast) is itself an assumption to confirm with DES. No scale or spacing recommendation is made here beyond listing options; that is the DES/ENG decision, to be made on these measurements.
 
-
-## 8. Reference device update (director, 2026-12-21)
-The primary PHYSICAL reference device is the **Xiaomi Redmi 14C** (8 GB RAM, 6.88 in, native 1640x720; official 260 PPI). The 156 px/cm, 144.6 px/cm and 165 px/cm figures used in this audit are assumptions for other or emulated phones; they are NOT Redmi 14C measurements and must not be used as such.
-ENG paper estimate from the spec only (NOT a measurement; to be replaced by the device values): diagonal 1791 px / 6.88 in = about 260 PPI = about 102.5 device px/cm. Godot (1920x1080 base, canvas_items, expand) scales 0.667 on the short side, so the landscape canvas would be about 2460x1080 and one cm is about 153.7 canvas px. To be confirmed by `tools/android_capture.sh pre` and the on-device readout (screen, window, canvas, dpi, density, safe margins).
-The device test also records the Android display settings (size, density, font scale, refresh rate). Keep the VS-1 three-active-Beast layout as the primary benchmark; 3x3 is a separate future stress test. No scale, spacing or proportion change is authorized until DES requirements (R-ART-016) and ENG feasibility (R-ART-017) are answered.
+## 8. Primary reference device: Xiaomi Redmi 14C (added H-ART-0072)
+### 8.1 Nominal conversion (specification only; NOT measured)
+| Item | Value | Basis |
+|---|---|---|
+| Panel | 6.88 in, 1640 × 720 px (20.5:9), 8 GB RAM | director's confirmation |
+| Density | 260.3 ppi → 102.5 device px/cm | computed from diagonal and resolution; the real xdpi/ydpi and Android density setting are unknown |
+| Godot stretch | project viewport 1920×1080, `canvas_items`, `expand`: factor = min(1640/1920, 720/1080) = **0.667** (height-limited) → game viewport about **2460×1080** | computed; **ENG to confirm on the device** (display-size/density settings, cutout and safe-area insets can change it) |
+| Game px per cm | 102.5 ÷ 0.667 = **153.7 game px/cm** (screen height 7.02 cm = 1080 game px) | computed |
+| Beast pixels on the device | each game px is 0.667 device px | the Beast textures are drawn at about 2/3 of the game-px sizes in this audit |
+Because the physical screen height (7.02 cm) is close to the earlier assumption (6.92 cm), the cm figures hardly move (153.7 vs 156 px/cm), but **device pixel counts are small**: a 720-px-tall screen.
+### 8.2 Nominal results on the Redmi 14C (body height; Beast artwork unchanged; ART mockup columns unchanged)
+| Configuration | Row | Body, game px | Body, device px | Body, cm |
+|---|---|---|---|---|
+| **VS-1 current mockup scale (base 290)** | Front | 199–265 | 133–177 | 1.29–1.72 |
+| | Mid | 159–212 | 106–141 | 1.03–1.38 |
+| | Back | 129–172 | 86–115 | **0.84–1.12** |
+| **VS-1 native scale (base 420)** | Front | 288–384 | 192–256 | 1.87–2.50 |
+| | Mid | 230–307 | 154–205 | 1.50–2.00 |
+| | Back | 187–250 | 125–166 | **1.22–1.62** |
+| VS-1 base 525 | Back | 234–312 | 156–208 | **1.52–2.03** |
+| 3×3 Android stress (separate, not approved) | Front | 69–93 | 46–62 | 0.45–0.60 |
+| | Mid | 55–74 | 37–49 | 0.36–0.48 |
+| | Back | 44–60 | **30–40** | 0.29–0.39 |
+The 3×3 Back row would be only 30–40 physical pixels tall on this phone. Per-Beast rows (8 Beasts × 3 rows × 10 configurations, with Redmi 14C device px and cm columns) are in `scale_audit_tables_v6.md`.
+**Other effects of the device (not yet quantified):** the Android mockups are 2340×1080 but the Redmi 14C viewport would be about 2460×1080, so fraction-based columns would spread about 5 % wider; the real layout width, safe-area insets and the notch position are unknown until measured.
+### 8.3 What ENG must measure on the physical Redmi 14C (R-ART-017)
+Record on the device, not by emulation: (1) model, Android/HyperOS version, Godot version, debug or release build, renderer; (2) the **Android display settings in force**: display size, font size, any resolution/density override (`adb shell wm size`, `adb shell wm density`), refresh rate; (3) **physical resolution and real density** (xdpi/ydpi from `dumpsys display` and from Godot `DisplayServer`), landscape window size, safe-area/cutout insets; (4) the **Godot viewport**: stretch mode and aspect as configured, the actual stretch factor, `get_visible_rect()` / root viewport size, content scale factor; (5) the **rendered pixel height** of each Beast per row on screen (from `adb exec-out screencap`), compared with the audit's device-px columns; (6) a physical ruler check of the on-screen Beast heights in cm; (7) the performance run (frame time, memory, thermal) **on the same device**, as in `documentation/runbooks/android_device_capture.md`. The earlier 144.6, 156 and 165 px/cm values must not be reused as Redmi 14C numbers.
