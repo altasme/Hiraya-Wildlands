@@ -1,0 +1,13 @@
+{
+  "id": "sku_beast_candy",
+  "name": "Beast Candy",
+  "kind": "recovery",
+  "pricing": {
+    "mode": "fixed",
+    "centavos": 35000
+  },
+  "qualifies_for_referral": true,
+  "grants_item": "item_beast_candy",
+  "description": "Fully restores a Beast's health (GDD §9).",
+  "comment": "Price PHP 350 is CLIENT-APPROVED. Premium recovery items, including Beast Candy, qualify for commissions (GDD §12, CA)."
+}

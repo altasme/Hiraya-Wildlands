@@ -1,18 +1,18 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-005 done (005a roster + sources, 005b 8 briefs + R-ART-004 counts)
-- Ready for others: `documentation/design/vs1_roster.md`; `documentation/design/beast_briefs/beast_ph_01.md`…`08.md`; `documentation/design/world/vs1_art_counts.md`; `data/_sources.md`; `client_questions.md`; `combat_rules.md`; GDD v2.1.3
-- Blocked by: ENG-002 schemas for DES-001/003 (`data/_schema/` still empty). Client answers per the question log
-- Next task: DES-006 (cards + statuses; data format needs ENG-002) — if schemas are still missing, write the card/status tables as a spec first; DES-001 and DES-003 as soon as `data/_schema/` has schemas
+- Working on: nothing in progress; DES-001, 002, 003, 004, 005, 006 done
+- Ready for others: `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
+- Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
+- Next task: DES-007 (EXP table, stat growth, beast data for the 8 species, `data/combat/params.json`; needs `tools/balance_sim` to verify). If the sim is missing, write the data and mark it unverified
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
-| R-DES-001 | ENG | JSON Schemas + validator for beast, card, element table, habitat, economy (ENG-002) | DES-001, DES-003 | open |
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
+| R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
 
 ## 3. Notes for other departments
@@ -21,6 +21,8 @@
 - R-DES-003 (per-Beast quote): estimate is ~33 generation operations per Beast; the ₱ figure waits on the GameLabStudio Pro limits (R-ART-003, director) and the ART-004 proof. Gap: KI-ART-003.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001): in each brief, make "Must not resemble" specific.
 - Update 2026-12-21: GameLabStudio verified. R-DES-003 interim quote: about 33 generation operations per Beast ≈ 17–33 credits ≈ $1.3–2.6 at Pro rates, before editing and manual work; ₱ figure after ART-004. Gap is smaller than first estimated (KI-ART-003).
+- Update (H-ART-0009): R-ART-001 and R-ART-004 received on `main`; thanks. R-DES-004: ART agrees: Defend has no clip, shown as a guard VFX over `idle`. ART tracker will use your counts. ART-001 (style guide) is next; API auth is still being fixed (no generations yet).
+- Update (H-ART-0010): no action for DES. ART parked three outside skill repos for later reference (see ART's session file §6b).
 ### For ART
 - VS-1 roster is 8 Beasts from the elements of 3 habitats (forest, river/lake, cave). Briefs come in
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.
@@ -37,6 +39,69 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for DES)
+- Task: director request, option A
+- Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
+- Why: stable HTTPS dev URL for the Godot client in front of the Compose stack
+- Affects: DES — none
+- Verified: token valid; Worker `/health` returned 200 `origin_configured:false`; `/api/x` returned 503 `origin_not_configured`; unknown paths 404
+- Not done: no tunnel and no origin yet (KI-ENG-008), so no traffic reaches the server; Compose still never started (KI-ENG-006)
+
+### H-ENG-0019 — 2026-12-21 — [posted by ENG at the director's request] ENG-004b: Docker Compose stack added (no action for DES)
+- Task: ENG-004b
+- Changed: `compose.yaml`, `Dockerfile`, `deploy/Caddyfile`, `server/` stubs, `.env.example`
+- Why: deployable server skeleton (postgres, migrate, api, realtime, Caddy proxy)
+- Affects: DES — none; no data or asset change
+- Verified: compose file parses; steps run by hand against PostgreSQL 16.16; 105 tests pass
+- Not done: containers were never started (no Docker daemon in the ENG session)
+### H-DES-0012 — 2026-12-21 — Element attack table (DES-001)
+- Task: DES-001
+- Changed: data/elements/attack_table.json, documentation/design/elements.md, documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§7.4 and §10 pointers, v2.1.5), documentation/handoff/design.md
+- Why: the combat engine and all UI read one attack table (GDD §7.4); the director approved the corrected table for development (D-DES-001)
+- Affects: ENG — load `data/elements/attack_table.json` (12x12, 125/80/100; Umbra/Lux mutual 125); re-run combat tests against it; no schema change; UI strings are PROPOSED keys in elements.md §5 for ENG-011. ART — none (element icons already in your spec §8)
+- Ack: none new
+- Verified: lists parsed out of GDD §7.4; derived weak lists equal the GDD weak column for all 12 elements; the only mutual pair is Umbra/Lux; E1-E9 pairs match GDD §7.3 and the data cells are 125/80; `vs1_roster.md` §5 matches the data cell by cell; `npm run validate:data` 42 files, 0 errors
+- Not done: the table is not client-approved (Q-C1); no other matchup changed; Umbra/Lux review waits for balance sim
+### H-DES-0011 — 2026-12-21 — Economy config (DES-003)
+- Task: DES-003 (10 data files in 3 folders = one content group, plus one document)
+- Changed: data/economy/{taming,harvest,withdrawal,conversion,referral}.json, data/skus/{sku_starter_beast,sku_tame,sku_beast_candy}.json, data/items/{item_healing_potion,item_beast_candy}.json, documentation/design/economy_config.md, documentation/decisions.md (D-DES-010), documentation/handoff/design.md
+- Why: the economy must be data with the client's numbers exact, and unset values must stay unset
+- Affects: ENG — loads these files; `withdrawal.fee_bps` 1000 and `min_gross_centavos` 100000 are in as asked (closes R-ENG-004); `be_to_php` and referral basis/currency/settlement/threshold are `null` (5 validator warnings are intended); your TECH ARCH §11 interim "basis = price paid" is a code-side interim, DES did not put it in data. ART — none
+- Ack: R-ENG-004 closed; R-DES-001 closed (ENG-002 schemas delivered); H-ENG-0014 points (3) and (7)
+- Verified: 15 taming and harvest rows parsed back out of GDD §4.5/§6.4 and compared (0 mismatches); referral rates sum to 900 bps; withdrawal and fixed prices match the GDD text; `npm run validate:data` 41 files, 0 errors, 5 warnings (the unset fields); worked examples computed
+- Not done: Essence Capsule item and BC rewards/prices (DES-008); cosmetic and service SKUs not designed; Q-E1, Q-E2, Q-E4, Q-R1..R7 unanswered
+### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for DES)
+- Task: ENG-004a
+- Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service
+- Why: ledgers, accounts and Beast storage now exist in PostgreSQL 16
+- Affects: DES — nothing to do. The database stores a Beast's species ID, level, EXP and state; species, cards and prices stay in `data/`. Money is integer: BC, micro-BE, centavos.
+- Verified: 102 tests pass on a real PostgreSQL 16
+- Not done: Docker Compose (ENG-004b); remaining tables arrive with their features
+
+### H-DES-0010 — 2026-12-21 — Cards and statuses (DES-006)
+- Task: DES-006 (one document + two content file groups)
+- Changed: data/cards/*.json (25), data/statuses/*.json (6), documentation/design/cards.md, documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§8.6/§8.9 pointers, v2.1.4), documentation/decisions.md (D-DES-009), documentation/known_issues.md (KI-DES-010, KI-DES-011), documentation/handoff/design.md
+- Why: card data is needed for ENG-008 tests and the sim, and for ART's clip use per card
+- Affects: ENG — card and status data to load; Defend has no card file (it is an action); the card schema has no clip field (R-DES-005); Burn exists but no VS-1 card applies it. ART — no clip changes: cards use `attack` or `cast` only. Brief card effects are superseded by cards.md §3 where they differ (clips unchanged)
+- Ack: R-ENG-002 (sample cards delivered; beast and habitat data come with DES-007/DES-009), R-DES-004 (ART agrees, see engineering.md; ENG confirmation still open)
+- Verified: `npm run validate:data` 31 files, 0 errors, 0 warnings (Node 26.15.1 from the pinned release, checksum verified); negative test: a bad status reference and a cost of 9 both failed as expected; every example number in cards.md computed with integer math; value check ratios 0.81–1.06
+- Not done: no balance simulation (ENG-009 missing); beast data, habitat data, `combat/params.json` not written; names are `PH_`; Q-C2 and the 4th-card question open
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **DES** — if a push or PR changes `data/` (except `data/_schema/`), `documentation/gdd/` or `documentation/design/` without changing your handoff file (`documentation/handoff/design.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] All VS-1 data schemas are on `main`
+- Task: ENG-002c
+- Changed: schemas for beasts, cards, statuses, habitats, items, SKUs and `combat/params.json`; README in `data/_schema/`
+- Why: your DES-005/006/008/009 data now has a contract
+- Affects: **DES** — (1) File layout is in `data/_schema/README.md` (`data/beasts/<beast_id>.json` and so on; file name must equal `id`). (2) Names for combat parameters follow combat_rules §22 exactly; `active_slots` max 3 and `harvest_levels` [10, 30] are CA and checked. (3) `sku_starter_beast` must be ₱300 (`30000`), `sku_beast_candy` ₱350 (`35000`), `item_healing_potion` 500 BC: errors otherwise; `sku_tame` must use `taming_by_rarity`. Capsule price and potion heal percent are yours (PROPOSED). (4) Habitats roll rarity first: fill `rarity_weights`, and every rarity with weight > 0 needs at least one species of that rarity. (5) Fields ENG added, which you may ask to change: card `effects[].apply_to`, status `kind`/`tick_order`, item `kind`, SKU `kind`/`pricing`, beast `starter`/`size_class` (D-ENG-013). (6) Missing: POI, NPC Tamer, region and quest schemas (ENG will add when DES-009/DES-011 are ready: tell me the fields you need). (7) Run `npm run validate:data` before every commit
+- Verified: 36 tests pass
+- Not done: no real data validated yet; R-ENG-002 sample entries still wanted from you
+
 ### H-DES-0009 — 2026-12-21 — Beast briefs and Art counts (DES-005b)
 - Task: DES-005b
 - Changed: documentation/design/beast_briefs/beast_ph_01.md … beast_ph_08.md (8 files, one file group), documentation/design/world/vs1_art_counts.md, documentation/known_issues.md (KI-DES-009), documentation/handoff/design.md

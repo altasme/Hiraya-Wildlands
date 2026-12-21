@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/beast.schema.json",
+  "title": "Beast species: data/beasts/<id>.json (ENG-002c). GDD Appendix B, §4.3, §4.4",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "element",
+    "rarity",
+    "habitats",
+    "base",
+    "growth_tenths",
+    "max_ap",
+    "exp_yield",
+    "cards",
+    "capture",
+    "art"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/beast_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "element": {
+      "$ref": "common.schema.json#/$defs/element_id"
+    },
+    "rarity": {
+      "$ref": "common.schema.json#/$defs/rarity"
+    },
+    "habitats": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/hab_id"
+      },
+      "uniqueItems": true
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "hp",
+        "atk",
+        "def",
+        "spd"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hp": {
+          "$ref": "common.schema.json#/$defs/positive_int"
+        },
+        "atk": {
+          "$ref": "common.schema.json#/$defs/positive_int"
+        },
+        "def": {
+          "$ref": "common.schema.json#/$defs/positive_int"
+        },
+        "spd": {
+          "$ref": "common.schema.json#/$defs/positive_int"
+        }
+      }
+    },
+    "growth_tenths": {
+      "type": "object",
+      "required": [
+        "hp",
+        "atk",
+        "def",
+        "spd"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hp": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "atk": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "def": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "spd": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        }
+      },
+      "description": "stat(L) = base + floor(growth_tenths * (L-1) / 10) (GDD §4.3, PROPOSED)"
+    },
+    "max_ap": {
+      "$ref": "common.schema.json#/$defs/positive_int",
+      "description": "Species override of the AP cap (GDD §8.5)"
+    },
+    "exp_yield": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "starter": {
+      "description": "PROPOSED (D-23): offered as one of the 3 starter choices",
+      "type": "boolean"
+    },
+    "size_class": {
+      "description": "ART size class",
+      "enum": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "unlock_level"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/card_id"
+          },
+          "unlock_level": {
+            "$ref": "common.schema.json#/$defs/positive_int"
+          }
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": [
+        "base_percent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "base_percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "art": {
+      "description": "IDs must be <beast_id>__rig / __portrait / __card (ART asset spec); tools/validate_assets resolves them later",
+      "type": "object",
+      "required": [
+        "rig",
+        "portrait",
+        "card"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rig": {
+          "type": "string"
+        },
+        "portrait": {
+          "type": "string"
+        },
+        "card": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

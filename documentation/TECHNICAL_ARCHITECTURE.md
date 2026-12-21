@@ -57,7 +57,8 @@ client renders events the server sends. Client approval of this choice is reques
   /packages/payments/         PaymentProvider/PayoutProvider interfaces + adapters + Sandbox
   /apps/api/                  REST service
   /apps/realtime/             WebSocket service
-  /db/migrations/             numbered SQL migrations
+  /db/migrations/             numbered SQL migrations (0001..), forward-only, checksummed
+  /db/migrate.ts              migration runner (advisory lock, one transaction per file); CLI uses DATABASE_URL
   /tests/                     integration tests (API + DB)
 /data/                        content and economy JSON                    DES
 /data/_schema/                JSON Schemas (draft 2020-12, validated with Ajv) + README   ENG
@@ -128,7 +129,7 @@ Money columns are integers: BC units, BE micro-units (1 BE = 1,000,000), PHP cen
 
 ```sql
 accounts(id uuid pk, email citext unique, password_hash, status, verification_status, created_at)
-sessions(id, account_id fk, token_hash, expires_at)
+sessions(id, account_id fk, token_hash, expires_at, revoked_at, created_at)
 tamers(id pk, account_id fk unique, name unique, appearance jsonb, region_id, pos_x, pos_y, last_trainer_center, created_at)
 beasts(id uuid pk, account_id fk, species_id, state CHECK (state IN ('captured','tamed','harvested')),
        level int, exp int, hp int, ap_max int, equipped_cards text[], nickname, obtained_via, created_at, version int)
@@ -211,7 +212,7 @@ Every money-like change is one DB transaction (idempotency design: D-ENG-006, TR
 2. If the row already existed: same `request_hash` → return its stored `result` (retry is a no-op);
    different hash → reject `idempotency_key_reused`. Nothing else is written.
 3. `SELECT … FROM balances WHERE account_id = $1 FOR UPDATE`; check sufficiency (e.g. BC ≥ price).
-4. Insert all ledger entries of the action under that `txn_id`, numbered `entry_no` 1..n
+4. Insert all ledger entries of the action under that `txn_id`, numbered `entry_no` 1..n (unique per ledger table within the action)
    (e.g. withdrawal hold = BE `available −x` entry 1 + BE `hold +x` entry 2; a purchase fulfilment
    can write BC, BE and commission entries in one txn). `UNIQUE (txn_id, entry_no)` stops duplicates
    inside the action; `UNIQUE (account_id, idem_key)` stops duplicate actions.
@@ -219,6 +220,10 @@ Every money-like change is one DB transaction (idempotency design: D-ENG-006, TR
 6. Commit; emit `wallet_changed` to the client.
 Concurrent retries: the second insert in step 1 blocks on the unique index until the first commits,
 then takes step 2.
+Database guarantees (migrations 0003/0004, tested in `server/tests/ledger.test.ts`): triggers reject UPDATE, DELETE
+and TRUNCATE on `ledger_bc` / `ledger_be` for every role including the owner; `ledger_txn` rejects DELETE and any
+UPDATE except setting `result` once (NULL → value); the app role `hiraya_app` has SELECT/INSERT only on the ledgers;
+`balances` can never go negative; every account gets a `balances` row at insert.
 Nightly reconciliation: `SUM(ledger) == balances` per account; mismatches go to `audit_log` and alert.
 Issuance report: BE issued per day by rarity/tier, BE withdrawn, BE outstanding (GDD §10.6).
 
@@ -299,8 +304,8 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 - Personal data minimized and encrypted at rest for verification documents (TR).
 
 ## 14. Testing and CI
-- `server`: Vitest unit tests for `core` (every rule), integration tests against a Postgres container
+- `server`: Vitest unit tests for `core` (every rule), integration tests against Postgres 16 (`TEST_DATABASE_URL` = superuser URL; each test file gets its own throwaway database; CI sets `REQUIRE_DB=1` so they cannot be skipped)
   (ledger transactions, idempotency, webhooks with recorded fixtures, referral ancestry, withdrawal states).
 - `client`: GdUnit4 headless for UI logic and the battle event player.
-- `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every PR.
+- `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every push and PR (`validate_data` and `check_handoff` exist; `validate_assets` is ENG-012). `check_handoff` compares the pushed range with its base and fails if a department's owned paths changed without its handoff file (ownership table in `tools/check_handoff/check.ts`).
 - Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.

@@ -34,6 +34,9 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-001):** element table and UI wording are done (`documentation/design/elements.md`). For your element icons (12 x 64 px, asset spec §8) and VFX sets: the hint marks are text plus ▲/▼, never colour alone, so icons need not carry matchup meaning. No clip or size changes.
+- **2026-12-21 (DES-003):** economy config (prices, harvest, referral, withdrawal) is in `data/`; no art impact. Beast Candy and Healing Potion exist as items (icons 96x96 in your spec §8). Nothing for ART to do.
+- **2026-12-21 (DES-006):** cards and statuses are in `data/cards/`, `data/statuses/`, described in `documentation/design/cards.md`. **No clip changes:** every card uses `attack` (contact) or `cast` (ranged/magic), per Beast in cards.md §3. Defend has no clip (guard VFX over `idle`, R-DES-004, as you agreed). Card effects in the briefs are superseded by cards.md where they differ; clips match the briefs.
 - **2026-12-21 (DES-005b):** **R-ART-001 answered:** 8 briefs in `documentation/design/beast_briefs/beast_ph_01.md`…`08.md` (template §7 + size class + rig parts 7–10 + clip use per card). **R-ART-004 answered (PROPOSED):** `documentation/design/world/vs1_art_counts.md`: Tamer 2 bodies, 3 hair styles, 2 outfits, 6 skin tones and 6 hair colors by recolor, no accessories; 4 NPC Tamers; dialogue portrait for the regional challenger only; Trainer Center exterior only. Suggested ART-004 candidate: `beast_ph_01` (S, 7 parts, simplest). R-DES-004: confirm Defend has no clip (guard VFX over `idle`).
 - **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: `beast_ph_01`–`08` are now the **permanent IDs** (names stay `PH_`). Size classes: S = 01, 04 · M = 02, 03, 05, 06 · L = 07, 08. Briefs (with silhouette, 7–10 rig parts, `Must not resemble`) follow in DES-005b. Count of Beasts is 8; proposed drop order if the budget forces fewer is in roster §6. R-DES-003: your ₱ quote is still needed. Sources in `data/_sources.md` (unverified, `[VERIFY]`).
 - **2026-12-21 (DES-002, DES-004, `main` created):**
@@ -52,6 +55,60 @@
 - Verified: `POST /v1/generate/image`, 512x512, transparent_bg + chroma key; job completed in ~25 s, 1 credit debited, output RGBA PNG; the chroma-key download (magenta) and the auto background-removed download both came back. Visual check: original deer-fox forest creature, painterly, clean silhouette; the removed-background version has a faint light halo at the edges. Image kept in the session scratchpad only (not committed; art_source/LFS decision R-ART-002 pending)
 - Not done: ART-001 style guide; palette/seed notes for repeatability (API returned no seed); halo cleanup; Option A approval; the main merge (main is ahead of this branch)
 
+### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for ART)
+- Task: director request, option A
+- Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
+- Why: stable HTTPS dev URL for the Godot client in front of the Compose stack
+- Affects: ART — none
+- Verified: token valid; Worker `/health` returned 200 `origin_configured:false`; `/api/x` returned 503 `origin_not_configured`; unknown paths 404
+- Not done: no tunnel and no origin yet (KI-ENG-008), so no traffic reaches the server; Compose still never started (KI-ENG-006)
+
+### H-ENG-0019 — 2026-12-21 — [posted by ENG at the director's request] ENG-004b: Docker Compose stack added (no action for ART)
+- Task: ENG-004b
+- Changed: `compose.yaml`, `Dockerfile`, `deploy/Caddyfile`, `server/` stubs, `.env.example`
+- Why: deployable server skeleton (postgres, migrate, api, realtime, Caddy proxy)
+- Affects: ART — none; no data or asset change
+- Verified: compose file parses; steps run by hand against PostgreSQL 16.16; 105 tests pass
+- Not done: containers were never started (no Docker daemon in the ENG session)
+### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for ART)
+- Task: ENG-004a
+- Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service
+- Why: ledgers, accounts and Beast storage now exist in PostgreSQL 16
+- Affects: ART — nothing to do. No asset-related change.
+- Verified: 102 tests pass on a real PostgreSQL 16
+- Not done: Docker Compose (ENG-004b); remaining tables arrive with their features
+
+### H-ART-0010 — 2026-12-21 — Outside skill repos reviewed and parked
+- Task: research (director asked "can we use this?")
+- Changed: documentation/art/session_handoff.md (§6b), documentation/handoff/art.md
+- Why: the director shared three GitHub repos; ART read them read-only (nothing installed or copied) and the director decided to use them later
+- Affects: none. ENG/DES: no action
+- Verified: licenses read from each repo (Apache-2.0, MIT, none found); no scripts were run
+- Not done: reading any skill in full; copying anything; the cutout-rig vs video-spritesheet comparison (an idea for ART-004)
+
+### H-ART-0009 — 2026-12-21 — Auth check run (401), catch-up file rewritten
+- Task: setup
+- Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
+- Why: the director asked for a catch-up file for a new session; DES delivered the Beast briefs and art counts, ENG finished ENG-001/002/003
+- Ack: R-ART-001 (briefs on `main`, `documentation/design/beast_briefs/`), R-ART-004 (`documentation/design/world/vs1_art_counts.md`) — not yet reviewed in detail; R-DES-004 open for ART
+- Verified: `get_environment` shows secret host `api.gamelabstudio.co`, header `X-API-Key`; the free job-lookup call returned 401 "Invalid API key" after a 75 s wait (host reachable, no credits used)
+- Not done: working API auth; any generation; ART-001; ART-003 (now unblocked); tracker update to DES counts; R-DES-004 answer
+
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **ART** — if a push or PR changes `client/assets/` or `documentation/art/` without changing your handoff file (`documentation/handoff/art.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] Beast schema is on `main`
+- Task: ENG-002c
+- Changed: `data/_schema/beast.schema.json` and the other data schemas
+- Why: DES data contract
+- Affects: ART — Beast data must carry `art.rig`, `art.portrait`, `art.card` equal to `<beast_id>__rig`, `__portrait`, `__card`, plus an optional `size_class` S/M/L. Keep file names per your asset spec in `client/assets/beasts/<beast_id>/`. Nothing checks the files yet (ENG-012)
+- Verified: 36 tests pass
+- Not done: `tools/validate_assets`; ENG answers to the [ENG] items in asset_spec v0.1
 ### H-ART-0008 — 2026-12-21 — API key setup status for the next session
 - Task: setup (no generation run)
 - Changed: documentation/handoff/art.md, documentation/art/session_handoff.md, documentation/known_issues.md

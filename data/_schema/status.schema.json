@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/status.schema.json",
+  "title": "Status effect: data/statuses/<id>.json (ENG-002c). GDD §8.9; combat_rules CR-11",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "duration_turns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/status_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "kind": {
+      "description": "dot = lose percent of max HP at turn start (min 1); skip_turn; damage_taken = damage taken x percent/100; damage_dealt = damage dealt x percent/100; speed = effective SPD x percent/100",
+      "enum": [
+        "dot",
+        "skip_turn",
+        "damage_taken",
+        "damage_dealt",
+        "speed"
+      ]
+    },
+    "percent": {
+      "$ref": "common.schema.json#/$defs/non_negative_int"
+    },
+    "duration_turns": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "tick_order": {
+      "description": "Order of DoT ticks at turn start; lower first (Burn before Poison)",
+      "type": "integer"
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "skip_turn"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "properties": {
+      "percent": false
+    }
+  },
+  "else": {
+    "required": [
+      "percent"
+    ],
+    "properties": {
+      "percent": true
+    }
+  }
+}

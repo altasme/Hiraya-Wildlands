@@ -1,0 +1,11 @@
+{
+  "id": "card_leaf_dart",
+  "name": "PH_Leaf Dart",
+  "category": "elemental",
+  "cost": 1,
+  "element": "elem_flora",
+  "target": "priority",
+  "power": 9,
+  "description": "Flora attack with thrown leaves.",
+  "comment": "PROPOSED (D-DES-009). Card of beast_ph_01, unlock L1. Concept card; numbers tunable in DES-007."
+}

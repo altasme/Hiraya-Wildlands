@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/combat_params.schema.json",
+  "title": "Combat and progression parameters: data/combat/params.json (ENG-002c). combat_rules §22. Values PROPOSED (D-09) except where noted",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "party_size",
+    "active_slots",
+    "starting_ap",
+    "ap_regen",
+    "max_ap",
+    "switch_ap_cost",
+    "reposition_ap_cost",
+    "variance_min",
+    "variance_max",
+    "defend_percent",
+    "flee_percent",
+    "wild_two_chance_percent",
+    "capture_min",
+    "capture_max",
+    "collection_cap",
+    "exp_divisor",
+    "exp_to_next",
+    "level_cap",
+    "card_slots",
+    "harvest_levels",
+    "pvp_turn_seconds",
+    "pvp_timeout_forfeit",
+    "pvp_reconnect_seconds",
+    "wild_disconnect_minutes"
+  ],
+  "properties": {
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "party_size": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "active_slots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Three rows (CA, GDD §8.2): at most 3 active Beasts"
+    },
+    "starting_ap": {
+      "$ref": "common.schema.json#/$defs/non_negative_int"
+    },
+    "ap_regen": {
+      "$ref": "common.schema.json#/$defs/non_negative_int"
+    },
+    "max_ap": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "switch_ap_cost": {
+      "$ref": "common.schema.json#/$defs/non_negative_int"
+    },
+    "reposition_ap_cost": {
+      "$ref": "common.schema.json#/$defs/non_negative_int"
+    },
+    "variance_min": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "variance_max": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "defend_percent": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "flee_percent": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "wild_two_chance_percent": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "capture_min": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "capture_max": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "collection_cap": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "exp_divisor": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "exp_to_next": {
+      "description": "exp_to_next(L) = base + per_level_squared * L^2 (GDD §6.2)",
+      "type": "object",
+      "required": [
+        "base",
+        "per_level_squared"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "per_level_squared": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        }
+      }
+    },
+    "level_cap": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "card_slots": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "harvest_levels": {
+      "description": "CA: harvest tiers at Level 10 and Level 30 (GDD §6.3)",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/positive_int"
+      }
+    },
+    "pvp_turn_seconds": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "pvp_timeout_forfeit": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "pvp_reconnect_seconds": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    },
+    "wild_disconnect_minutes": {
+      "$ref": "common.schema.json#/$defs/positive_int"
+    }
+  }
+}

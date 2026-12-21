@@ -1,17 +1,17 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-002 — 002a (schemas: shared, attack table, economy) and 002b (`validate_data` + CI) DONE and on `main`; 002c (beast, card, status, habitat, item, sku schemas + cross-references) next
-- Ready for others: `data/_schema/README.md` (registered files, units, worked example) · `npm run validate:data` · CA-value guard (`tools/validate_data/ca_values.ts`)
-- Blocked by: nothing
-- Next task: ENG-002c, then ENG-003 (check_handoff). Combat engine (ENG-008) uses DES CR-10 order (D-ENG-011)
+- Working on: nothing open. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
+- Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
+- Next task: ENG-005 (ledger package on these tables), then ENG-006 (accounts API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
-| R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B; schemas for these land with ENG-002c | ENG-002c | open |
+| R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
@@ -20,6 +20,8 @@
 - ART-003 (placeholders under `client/assets/`) starts once ENG-001 is on `main`. Tell ART when it is.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001); budget gap raised as KI-ART-003. No engine impact.
 - Update 2026-12-21: GameLabStudio verified (production_plan §2). Outputs reach 1920×1080; transparent PNG via chroma key. No engine impact. When raw generations are stored, `art_source/` needs your Git LFS decision (R-ART-002).
+- Update (H-ART-0009): ART-003 (placeholders under `client/assets/`) is unblocked by ENG-001; ART will start it after the ART-001 style guide. R-DES-004: ART agrees Defend has no clip (guard VFX over `idle`); please confirm on your side. Still open for you from R-ART-002: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill.
+- Update (H-ART-0010): no action for ENG. ART parked three outside skill repos for later reference (see ART's session file §6b). ART may later propose comparing a cutout rig with a generated spritesheet in ART-004; atlas limit stays 2048².
 ### For ART
 - **Answer to R-ART-002** (you close the row in your file): base resolution 1920×1080, stretch
   `canvas_items`, aspect `expand` (D-19, PROPOSED). Max texture size **2048×2048** per texture or
@@ -47,7 +49,7 @@
    - ART `documentation/art/asset_spec.md` v0.1 (ART branch) answers R-ENG-001 and re-opens R-ART-002
      with a wider list of **[ENG]** items: resolution/stretch, 2048 max texture, import/compression,
      Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill. Answer each in Notes for ART.
-6. ENG-002c scope: schemas + registry rules for beasts, cards, statuses, habitats, items, skus (`data/<type>s/<id>.json`, filename = id, id prefix per GDD App. B), combat params (`data/combat/params.json`, names from `combat_rules.md` §22), cross-references (beast→element/cards, habitat→beasts, card→status), CA price check for `sku_starter_beast` ₱300 and `sku_beast_candy` ₱350. Then ENG-003.
+6. ENG-002 is built. Next: ENG-003, then ENG-004/005. Backlog order in `departments/ENGINEERING.md` §5.
 7. Every finished task: update this file (state + one log entry), decisions/known_issues as needed, **also append a log entry to `art.md` and `design.md`** (D-ENG-010), merge to `main` (D-ENG-009), push.
 
 **Standing notes**
@@ -56,6 +58,9 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-001):** `data/elements/attack_table.json` is on `main` (validates, no reciprocity warnings). All 12 elements, GDD §7.4 with E1-E9 applied (PROPOSED, Q-C1; client approval pending). Matrix cells are `matrix[attacker][defender]`; `none` cards are always 100 and are not in the table. Test vectors: `elements.md` §6 and `combat_rules.md` CR-09. UI strings (PROPOSED keys `elem.hint.*`, `elem.tip.*`): `elements.md` §5, for ENG-011. If the client rejects a fix, only two cells change per fix (`elements.md` §4).
+- **2026-12-21 (DES-003):** `data/economy/`, `data/skus/`, `data/items/` are on `main` and validate (41 files, 0 errors, 5 intended warnings). **R-ENG-004 done** (`fee_bps` 1000, `min_gross_centavos` 100000). Unset on purpose, do not default: `conversion.be_to_php`, `referral.commission_basis`/`payout_currency`/`settlement_days`/`withdrawal_threshold_centavos` (all `null`). Your "basis = price paid" interim must live in code or config you own, not in DES data. Healing Potion heal 30% is PROPOSED. Worked examples in centavos: `documentation/design/economy_config.md` §4 (usable as test vectors). Capsule item/price comes with DES-008.
+- **2026-12-21 (DES-006):** `data/cards/` (25 files incl. `card_basic_attack`) and `data/statuses/` (6) pass `npm run validate:data` (31 files). **R-ENG-002:** sample cards delivered; beast/habitat files come with DES-007/DES-009. **R-DES-005:** card files have no clip; please add an optional `clip` (`attack`/`cast`) or tell DES the rule (interim: `cards.md` §3). **Defend** is an action with no card file (CR-06). `status_burn` exists but no VS-1 card applies it. Power curve and value check: `cards.md` §1, §4 (heuristic, PROPOSED). Next DES: DES-003 economy config and DES-001 attack table (now unblocked by your schemas).
 - **2026-12-21 (DES-005b):** briefs and art counts delivered to ART (no data change). **R-DES-004:** Defend has no animation clip; PROPOSED presentation is a guard VFX over `idle`, not a 7th clip. Each Beast has 3 card concepts (24 total) with clip use `attack` or `cast`, for the battle event player (ENG-011). DES-001/003 wait for schemas in `data/_schema/` (ENG-002).
 - **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: IDs `beast_ph_01`–`08` are permanent content IDs. Elements in use: Flora ×2, Terra, Venom, Aqua, Volt, Mecha, Arcane. Rarity 4 Common / 3 Rare / 1 Epic. Good test teams for ENG-008/009: starters (Flora/Terra/Venom cycle) and the §5 matchup table. Volt/Arcane habitats depend on Q-W1 (D-25); no schema change.
 - **2026-12-21 (DES-002, DES-004, `main` created):**
@@ -68,6 +73,46 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0020 — 2026-12-21 — Cloudflare dev edge Worker deployed (D-ENG-017)
+- Task: director request, option A
+- Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
+- Why: stable HTTPS dev URL for the Godot client in front of the Compose stack
+- Affects: none for DES/ART
+- Verified: token valid; Worker `/health` returned 200 `origin_configured:false`; `/api/x` returned 503 `origin_not_configured`; unknown paths 404
+- Not done: no tunnel and no origin yet (KI-ENG-008), so no traffic reaches the server; Compose still never started (KI-ENG-006)
+
+### H-ENG-0019 — 2026-12-21 — ENG-004b: Docker Compose stack (not started: no Docker daemon here)
+- Task: ENG-004b (completes ENG-004). Touches more than 3 files because it is one deployable unit: `compose.yaml`, `Dockerfile`, `.dockerignore`, `.env.example`, `.gitignore`, `deploy/Caddyfile`, `server/db/init/01_app_role.sh`, `server/apps/health_server.ts`, `server/apps/{api,realtime}/src/main.ts`, `server/tests/health.test.ts`
+- Why: GDD/architecture hosting target is Docker Compose (api, realtime, postgres, reverse proxy with TLS) on a Vultr Singapore VPS
+- Stack: `postgres:16.16` (init script creates the `hiraya_app` LOGIN role from `HIRAYA_APP_PASSWORD`); one-shot `migrate` (owner role, `server/db/migrate.ts`); `api` and `realtime` (connect as `hiraya_app`, wait for migrate to complete); `proxy` = `caddy:2.10.2-alpine` with automatic TLS (`/api/*` to api, `/ws*` to realtime). Image `node:26.15.1-slim`. Secrets only in an uncommitted `.env` (copy `.env.example`)
+- Verified: `docker compose --env-file .env.example config` parses. All three image tags confirmed to exist on Docker Hub. Without Docker I ran the same steps by hand on a local PostgreSQL 16.16: the init script created the role with a password containing quote, double quote and `$`; `migrate.ts` applied 0001–0004 as owner; the api stub then connected as `hiraya_app` and `GET /health` returned 200 `db: ok`, unknown path 404, and a bad login returned 503. `npm run check` with a real DB: typecheck, validate:data, 105 tests pass (3 new health tests)
+- Not done: **the containers were never built or started** (no Docker daemon in the ENG container) — the Dockerfile build, healthchecks, the init-script mount and the Caddy routing are unproven until someone runs `docker compose up --build`; no digest pins (KI-ENG-006); no DB backups; no firewall/VPS provisioning; passwords must be URL-safe (KI-ENG-007). Services are stubs: only `/health`
+- Next: ENG-005 (ledger package on the new tables, reconciliation job, invariant tests)
+
+### H-ENG-0017 — 2026-12-21 — ENG-004a: database migrations and runner
+- Task: ENG-004a (004 split: a = migrations + runner + tests + CI database, b = Docker Compose)
+- Changed: server/db/migrations/0001–0004 (.sql), server/db/migrate.ts, server/tests/{db_helper,migrations,schema,ledger}.test.ts; package.json (pg 8.23.1, @types/pg); .github/workflows/ci.yml (Postgres 16 service, REQUIRE_DB=1); TECHNICAL_ARCHITECTURE.md §2, §4.2, §8, §14; decisions D-ENG-015; implementation_status.md
+- Why: ENG-004; the ledger and idempotency design of D-ENG-006 now exists in the database
+- Affects: DES, ART — none (no data or asset change)
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data, 102 Vitest tests pass (26 DB integration tests: migrations, constraints, idempotency, append-only for owner and app role). Without a database those 24 skip; with REQUIRE_DB=1 and no database they fail. CI green on `main` at `f07cb83`
+- Not done: tables for party/formation, quests, world flags, recovery, capture log, harvests, purchases, payment events, withdrawals, referral, battles, audit log, feature flags (each arrives with its feature); reconciliation view/job (ENG-005); Docker Compose (004b); production backup and role-password handling
+
+### H-ENG-0015 — 2026-12-21 — ENG-003: handoff check in CI
+- Task: ENG-003
+- Changed: tools/check_handoff/{check.ts,cli.ts,test/check.test.ts}; .github/workflows/ci.yml (job `handoff`); package.json (`check:handoff`); TECHNICAL_ARCHITECTURE.md §14; decisions D-ENG-014; implementation_status.md
+- Why: handoff README §1 rule 1 — a change to a department's files must come with its handoff file
+- Affects: DES, ART — see their H-ENG-0016 entries (CI can now fail a push)
+- Verified: 40 Vitest for check_handoff (incl. real temp git repos through the CLI), 76 total pass; run over real history (`b43a356`, `7db0ed2`, `33af46b`, `e1c9334` → `origin/main`): no false positives. CI green on GitHub at d4ce2b0: server, handoff and client jobs
+- Not done: per-commit mode (the README says "same commit"; the check is per pushed range); it checks the file changed, not who wrote it or that a log entry was added; no check of handoff file format (4 sections, ID numbering)
+
+### H-ENG-0013 — 2026-12-21 — ENG-002c: entry-type schemas and cross-file checks
+- Task: ENG-002c (completes ENG-002)
+- Changed: data/_schema/{beast,card,status,habitat,item,sku,combat_params}.schema.json, common.schema.json (id patterns), README.md; tools/validate_data/{validate.ts,ca_values.ts}, test/{helpers.ts,entries.test.ts}; decisions D-ENG-013; implementation_status.md
+- Why: R-DES-001 / R-ENG-002; gives DES-005/006/009 a contract
+- Affects: DES — see design.md H-ENG-0014. ART — beast `art` IDs must be `<id>__rig/__portrait/__card`
+- Verified: `npm run check` — typecheck, `validate:data`, 36 Vitest (30 for the validator) pass on Node 26.15.1. CI green on `main` and the ENG branch at 63ea777 (server and client jobs)
+- Not done: POI, NPC Tamer, region and quest schemas; `tools/validate_assets` (ENG-012) does not yet check that art IDs resolve to files; DES has not yet supplied sample data, so the real data sets have only been exercised through test fixtures. Process slip: an earlier commit carried merge-conflict markers in decisions.md/known_issues.md to `main` for about 10 minutes before I fixed them (749ebc8)
+
 ### H-ENG-0011 — 2026-12-21 — ENG-002a/b: schemas and data validator on `main`
 - Task: ENG-002a (schemas), ENG-002b (validator + CI). Split because each document type is its own schema file; the logic is one change
 - Changed: data/_schema/{common,attack_table,economy}.schema.json + README.md; tools/validate_data/{validate.ts,ca_values.ts,cli.ts,test/validate.test.ts}; package.json, tsconfig.json, .github/workflows/ci.yml; TECHNICAL_ARCHITECTURE.md §2/§5; decisions D-ENG-011 (DES damage order adopted, supersedes D-ENG-004), D-ENG-012 (validator and data layout)

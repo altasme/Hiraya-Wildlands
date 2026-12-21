@@ -6,9 +6,9 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 | System | Milestone | Status | Tests | Task |
 |---|---|---|---|---|
 | Monorepo skeleton + CI | M0 | DONE — CI green on GitHub (run 50735520573) | client: 2 GdUnit4 (engine pin, D-19 display); server: 6 Vitest (core purity guard); both pass locally on the pinned toolchain | ENG-001a/b/c |
-| Schemas + data validator | M0 | IN PROGRESS — 002a/b BUILT (shared, element table, economy; validator, CA-value guard, CI step); 002c (beast, card, status, habitat, item, sku, combat params) not started | 15 Vitest for validator | ENG-002 |
-| Handoff CI check | M0 | NOT STARTED | — | ENG-003 |
-| Compose + DB migrations | M0 | NOT STARTED | — | ENG-004 |
+| Schemas + data validator | M0 | DONE — all schemas (shared, element table, economy, beast, card, status, habitat, item, sku, combat params), validator, CLIENT-APPROVED value guard, cross-file checks, CI step. POI/NPC/region/quest schemas not written. CI green on `main` (63ea777). DONE for ENG-002 scope | 30 Vitest for validator | ENG-002 |
+| Handoff CI check | M0 | DONE — CI job `handoff` green on GitHub (d4ce2b0) | 40 Vitest (ownership table, rules, real git repos via the CLI) | ENG-003 |
+| Compose + DB migrations | M0 | BUILT (004a, 004b); compose NOT STARTED anywhere — 004a: migrations 0001–0004 (accounts, sessions, Tamers, Beasts, inventory, ledger_txn/BC/BE, balances, app role), runner, CI Postgres service. 004b: `compose.yaml` (postgres 16.16, migrate, api, realtime, Caddy), Dockerfile, health stubs; parsed with `docker compose config` and its steps replayed by hand, never run in Docker (KI-ENG-006). party_slots, formation, quest_progress, world_flags, recovery_jobs, capture_log, harvests, purchases, withdrawals, referral and battle tables come with their features | 29 Vitest integration tests on real Postgres 16 (26 DB + 3 health) | ENG-004 |
 | BC/BE ledgers | M0 | NOT STARTED | — | ENG-005 |
 | Accounts + Tamer creation | M0 | NOT STARTED | — | ENG-006 |
 | Payments (sandbox) | M0 | NOT STARTED | — | ENG-007 |

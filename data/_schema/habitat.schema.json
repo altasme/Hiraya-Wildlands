@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/habitat.schema.json",
+  "title": "Habitat: data/habitats/<id>.json (ENG-002c). GDD §5.1; rarity is rolled first, then species within that rarity, then level",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "base_chance_percent",
+    "pity_percent",
+    "min_steps_after_battle",
+    "level_range",
+    "rarity_weights",
+    "species"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/hab_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "base_chance_percent": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "pity_percent": {
+      "$ref": "common.schema.json#/$defs/percent"
+    },
+    "min_steps_after_battle": {
+      "$ref": "common.schema.json#/$defs/non_negative_int",
+      "description": "No encounter check in this many steps after any battle (P: 4)"
+    },
+    "level_range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/positive_int"
+      }
+    },
+    "rarity_weights": {
+      "type": "object",
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "mythic",
+        "legendary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "common": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "rare": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "epic": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "mythic": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        },
+        "legendary": {
+          "$ref": "common.schema.json#/$defs/non_negative_int"
+        }
+      }
+    },
+    "species": {
+      "description": "Weights apply among species of the same rarity",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "beast",
+          "weight"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "beast": {
+            "$ref": "common.schema.json#/$defs/beast_id"
+          },
+          "weight": {
+            "$ref": "common.schema.json#/$defs/positive_int"
+          }
+        }
+      }
+    }
+  }
+}

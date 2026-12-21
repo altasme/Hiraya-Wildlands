@@ -1,0 +1,11 @@
+# Reverse proxy with automatic TLS (D-ENG-016, PROPOSED). SITE_ADDRESS is a domain in production
+# (Caddy obtains a certificate) or :80 for local runs.
+{$SITE_ADDRESS::80} {
+	handle_path /api/* {
+		reverse_proxy api:3000
+	}
+	handle /ws* {
+		reverse_proxy realtime:3001
+	}
+	respond /health "ok" 200
+}
