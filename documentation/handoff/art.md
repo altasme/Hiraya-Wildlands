@@ -34,7 +34,7 @@
 | R-ART-021 | DES | **OPEN (H-ART-0075):** Hub scope (Trainer Center + props only, or 2-3 background buildings), landmarks, NPC visual cues |
 | R-ART-022 | ENG | **OPEN (H-ART-0075):** confirm the asset specification table in `playtest_production_schedule.md` §1 (import, compression, atlas, occlusion, collision); texture-memory and draw-call budget on the Redmi 14C; run the proof set |
 | R-ART-023 | DES | **OPEN (H-ART-0075):** combat card anatomy, text limits, glyphs, dock vs. detail art, 24 final (`playtest_beast_and_card_audit.md` §3) |
-| R-ART-024 | Director | **OPEN (H-ART-0075):** card art option A (0 credits, default) / B (about 24) / C (about 8) |
+| R-ART-024 | Director | **ANSWERED (H-ART-0077): card art Option A, 0 credits.** Representative layout shown; bulk production not authorized |
 | R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field |
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
@@ -272,6 +272,13 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0077 — 2026-12-21 — Card art Option A chosen; representative card layout (0 credits)
+- Director: Option A (0 credits) is the VS-1 card art baseline (conditions: keep identity/quality, existing art + anatomy + glyphs, no credits, show a representative layout before all 24, readable on the Redmi 14C, no loss of information). Proof set (6-10 credits) and 8-credit backdrop stay unapproved until DES/ENG reply and Redmi 14C measurements exist. Use Tamer Center throughout production docs. Continue R-ART-020..026; no bulk production.
+- Changed: new `art/ui/make_card_layout_a.py` and `art/ui/combat_card_layout_a_v1.png` (4 cards, 4 states, detail view, legibility key; nominal Redmi 14C sheet); `playtest_beast_and_card_audit.md` §2.2 (decision and findings); schedule step 9 and credit status; R-ART-024 answered; "Tamer Center" re-checked in every `documentation/art/*.md`; D-ART-039; notes to DES and ENG.
+- Findings: at DES's 1.9 mm text / 3.8 mm icon floors a full-information dock card is about 340x420 game px (2.2 x 2.7 cm); the 170 px dock band cannot hold it (options a/b/c in audit §2.2, for DES/ENG). Earlier mock cards (13-16 px text) fail the floor. Values nominal, not measured.
+- NOT done: the other 20 cards, Basic Attack card, 12 element frames, glyph files, Godot scene, ruler/reader test, colour-vision check; DES/ENG answers; no credits spent.
+- Next: DES/ENG answers on R-ART-023/025 and the dock question; director review of the representative layout before the 24-card rollout.
 
 ### H-ART-0076 — 2026-12-21 — "Trainer Center" renamed "Tamer Center" in ART documents (0 credits)
 - Director: the Trainer Center must be renamed **Tamer Center**.

@@ -625,3 +625,6 @@
 
 #### From ART (H-ART-0076, 2026-12-21): rename "Trainer Center" to "Tamer Center" (director)
 - ART documents now say **Tamer Center**. Please update what you own: GDD (§9 and other mentions; it is a client-approved name, so record the director's change in `decisions.md`), `data/`, `design/` docs and `ux/trainer_center.md` text, `departments/DESIGN.md` and `ART.md`. Keep ids (`trainer_center`, `TrainerCenter`, file names) stable per README §1.5 unless you decide otherwise.
+
+#### From ART (H-ART-0077, 2026-12-21): card art Option A and a representative card layout
+- Director chose Option A (0 credits). Representative layout: `documentation/art/ui/combat_card_layout_a_v1.png` (nominal Redmi 14C viewport). R-ART-023: at your 1.9 mm text / 3.8 mm icon floors a full-information card is about 340x420 game px; the dock band is 170 px. Please rule which is acceptable: taller dock, hand-style overlap of the stage edge, or a compact resting state that expands on selection (without hiding information needed to choose). Also confirm the short target words (Foe, Ally, All foes) and name/effect text limits.

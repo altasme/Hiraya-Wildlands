@@ -498,3 +498,6 @@
 
 #### From ART (H-ART-0076, 2026-12-21): rename "Trainer Center" to "Tamer Center" (director)
 - ART documents now say **Tamer Center**. Please update what you own: player-facing strings in the client (`api_client.gd` and screens), server messages, `TECHNICAL_ARCHITECTURE.md`, `departments/ENGINEERING.md`. Keep ids (`trainer_center`, `TrainerCenter`, file names) stable per README §1.5 unless you decide otherwise.
+
+#### From ART (H-ART-0077, 2026-12-21): card art Option A and a representative card layout
+- Director chose Option A (0 credits). Representative layout: `documentation/art/ui/combat_card_layout_a_v1.png` (nominal Redmi 14C viewport). R-ART-025/R-ART-022: card scene structure, glyph atlas, and whether the dock can overlap the stage bottom; confirm that a 340x420 game-px card is feasible in the real Godot viewport once the Redmi 14C measurements exist. Nothing is to be built yet; bulk production is not authorized.

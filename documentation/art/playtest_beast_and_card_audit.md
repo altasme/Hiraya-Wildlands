@@ -66,9 +66,20 @@ Rules, costs and values are DES's (`design/cards.md`, 24 cards plus Basic Attack
 
 Observations: costs 0-3 need four gem states; four cards have cooldowns; targets include `all_enemies`, `all_allies`, `row_back` and `any`, which need clear glyphs; "Guard on self" cards (Mud Guard, Echo Plate) show two glyphs; several cards share an effect glyph, so **frame + name + art** carry the identity.
 
-## 3. Coordination points (all open)
+## 2.2 Decision and representative layout (H-ART-0077)
+**Director decision: Option A (0 credits) is the VS-1 card art production baseline.** Conditions: preserve the established card identity and quality; use existing artwork and the proposed anatomy and glyph system; no credits on card art; show a representative layout **before** applying it to all 24; keep the 24 cohesive and readable, particularly on the Redmi 14C; do not reduce card information or combat readability to save credits. Bulk production is **not** authorized.
+Representative layout (4 cards, 4 states, 1 detail view, legibility key): `documentation/art/ui/combat_card_layout_a_v1.png`, built by `ui/make_card_layout_a.py` from existing Beast portraits, existing VFX textures and drawn glyphs; sheet = the nominal 2460x1080 Redmi 14C viewport (153.7 game px/cm, **not measured**). Cards shown: Horn Ram (Terra, single foe, 14), Ground Stomp (Terra, all foes, cooldown), Pollen Mend (Flora, ally heal 15%), Shock Coil (Volt, stun, cooldown). Anatomy: element frame colour + element medallion (shape cue), hexagonal cost gem, art window (owner Beast portrait + tinted element VFX motif), name, effect row (glyph + value), target row (glyph + text), cooldown footer; states selected / not enough AP / on cooldown / locked (all information stays visible).
+**Findings from the layout (PROPOSED fixes need DES/ENG):**
+1. **Meeting DES's physical floors forces a bigger card.** Text em 1.9 mm = 29 game px and glyph/icon 3.8 mm = 58 px on the nominal Redmi 14C; with all information shown the card is about **340x420 game px (about 2.2 x 2.7 cm)**. The earlier mock action cards used 13-16 px text (about 1 mm there), which fails the floor.
+2. **Conflict with the dock:** the current battlefield zone plan has a dock band of about 170 px (910-1080). A 420 px card does not fit in it. Options for DES/ENG, none applied: (a) taller dock, which takes height from the stage (conflicts with the open readability question), (b) cards overlap the stage's bottom edge like a hand, with only the selected card lifted, (c) a compact resting state (name, cost, element, glyphs) that expands on selection, with full information one tap away. Option (c) must not hide information needed to choose (DES to rule). ART does not choose; this feeds R-ART-023 and the layout proposals.
+3. Width is not the constraint: 3 cards + Basic Attack at 340 px plus gaps is about 1,500 px of the nominal 2,460.
+4. Single-target cards show "Foe" or "Ally", which assumes DES accepts short target words; Ground Stomp shows "All foes".
+5. Colour-independence: element is carried by frame colour, a medallion shape and the frame, not hue alone. Not yet checked in a colour-vision simulation.
+Not done: the other 20 cards; the Basic Attack card; Beast-art crop choices for each card; frame variants for all 12 elements; the glyph set as separate files; any Godot scene.
+
+## 3. Coordination points (R-ART-024 answered: Option A)
 | ID | To | Question |
 |---|---|---|
 | R-ART-023 | DES | Confirm card anatomy (cost, element, effect strip, cooldown), maximum name/effect text length on the Redmi 14C, which cards need which glyphs, whether art is visible in the combat dock or only in the collection/detail view, and that the level-20 slot stays empty (24 final) |
-| R-ART-024 | Director | Card art option: A (0 credits), B (about 24), or C (about 8). Default if unanswered: A |
+| R-ART-024 | Director | **ANSWERED (H-ART-0077): Option A, 0 credits** |
 | R-ART-025 | ENG | Card scene structure (layered frame, art-window mask, glyph atlas), texture-atlas budget; the presentation `clip` exists only in `cards.md` (R-DES-005) |
