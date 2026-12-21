@@ -57,6 +57,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0044 — 2026-12-21 — Hoodfang master M1 approved; static battler, portrait, card
+- Director: "Approve M1" (Hoodfang). Recorded as D-ART-016. I then produced the static-battler assets from the approved master, as the confirmed pipeline lists them (master, then portrait and card, then only the animation needed; for static battlers that is the battler image). 0 credits (47 of 250). If you meant the approval to cover the master only, say so and I will keep them as unreviewed drafts
+- Changed: `client/assets/beasts/beast_ph_03/` (`beast_ph_03__battler.png` 274x436 = 420 px creature height plus 8 px padding, `__portrait.png` 512x512, `__card.png` 512x720, Godot import files), `client/assets/_pipeline/make_static_beast_assets.py` (new generic tool: master to battler, portrait, card with a soft composited ground shadow), `documentation/decisions.md`, tracker, this file
+- Time (container clock, lower bound): about 1 min including one portrait re-crop (the first crop clipped the hood on the right, fixed). Per-Beast static pipeline from approved master is one script call
+- Verified: viewed the battler, portrait and card; the portrait now shows the whole head and hood, the card places the Hoodfang on an SR-01 forest crop. NOT verified: in Godot (ENG prototype), the battler's anchor and scale against the other Beasts
+- Limitations: the card is a proof composite (background is an SR-01 crop, no frame or text); a dark slate Beast on a green forest card reads fine, but dark cave backgrounds would lose contrast; no battle-background test; Hoodfang's shadow is faint
+- NOT done: no other Beast; not touching ENG files; the prototype is not approved until tested in Godot
+- Affects: ENG (new input for the validation: `beast_ph_03__battler.png`, a tall reared snake whose anchor is the coil base)
 ### H-ART-0043 — 2026-12-21 — ART-011 Hoodfang painted master M1 (for review; static-battler pipeline)
 - Task: director said proceed with the next Beast master while ENG builds the static-battler prototype; battle-ready faces, no unapproved variations, no slicing or rigging. Chosen: PH_Hoodfang (starter, approved silhouette T1). Method: image-to-image from the approved T1 thumbnail, STYLE v2 and AVOID v2 blocks, battle-ready face prompt (alert, territorial, ready to strike, narrowed eyes, lowered brow, closed mouth with two small fang tips, no smile, no skull or face marks on the hood). **1 credit** (job 4c033b75-109f-4019-8a0e-5f99f5460cd7), no retry; **47 of 250 used, 203 left by our ledger**
 - Changed: `documentation/art/masters/beast_ph_03__master_m1.png` (1024x1024 RGBA, cleaned edge, bbox 237,18-844,1007), `documentation/art/concepts/art011_beast_ph_03_master_m1_review.jpg`, `documentation/art/prompts/art011_hoodfang_master_gen.py`, tracker, this file. Nothing under `client/` touched
