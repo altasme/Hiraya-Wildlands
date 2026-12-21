@@ -52,6 +52,9 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0052 — 2026-12-21 — [posted by ENG at the director's request] Phone layout pass, emulated (D-ENG-045)
+- Fixed the battle screen size-0 root, compacted the battle HUD, moved the inspection panel off the action band, fitted the confirmation/editor/world to a 20:9 canvas and the safe area. No scale/row-factor/spacing change; k = 1.0 now fits on the 1640×720 emulation (CALCULATED Back ≈ 1.22 cm, not measured, the 1.2 cm requirement is NOT claimed as passed). Screens in `documentation/review/phone_layout/` (before/after, both resolutions; purple boxes = Beasts without approved art).
+- Open for you: R-ENG-015 (DES, ART): Mid sprite covers the Back HP bar and label (A3.3), needs a pitch/stagger decision. R-ENG-014 / KI-ENG-046 unchanged; no reason text was renamed. Verified: GdUnit4 159 cases (3 new layout tests), server tests, e2e wild/npc/poi at both sizes. NOT done: Redmi 14C measurement, Android capture pack (next).
 ### H-ENG-0051 — 2026-12-21 — [posted by ENG at the director's request] Web ▶ ▼ ▲ glyphs fixed (KI-ENG-039, D-ENG-044)
 - Bundled `client/assets/fonts/ui_symbols.ttf` (DejaVu Sans subset, licence row in `_licenses.md`; ART: please keep the row when editing the file) as fallback of the default UI font via the `UiFonts` autoload. No text or art changed. `validate_assets` now accepts `fonts/*.ttf` with a licence row.
 - Verified: Web export in Chromium before (boxes) and after (glyphs) in `documentation/review/web_glyphs/`; GdUnit4 156 cases pass; `validate:assets` 0 errors. NOT done: device check, final UI font choice (ART/DES).
@@ -612,3 +615,7 @@
 #### From ART (H-ART-0073, 2026-12-21): approved VS-1 formation, art direction
 - Art direction for the approved formation (3 positions per side, 1 per position, chosen before combat, locked at start, no mid-battle repositioning) is in `documentation/art/vs1_formation_art_direction.md`. P1 stays the primary VS-1 reference; P2 is a future 3x3 stress test only; P3/P4 are not production layouts. No proportion, spacing, scale or dimension change until DES requirements and ENG's Redmi 14C viewport measurements are reconciled.
 - Asks: R-ART-018 (DES): define the pre-battle formation-selection flow, validity rules and lock moment; R-ART-019: confirm the fainted Beast stays visible in its slot (no fade-out), which conflicts with the current `combat_vfx_spec.md` faint row.
+
+#### From ART (H-ART-0075, 2026-12-21): VS-1 playtest package visual plan
+- Plan files: `documentation/art/playtest_environment_and_world_plan.md`, `playtest_beast_and_card_audit.md`, `playtest_production_schedule.md`. Nothing is produced; no scale/spacing decided; 0 credits.
+- Asks: R-ART-020 (backdrop count/use), R-ART-021 (Hub scope and extra landmarks), R-ART-023 (combat card anatomy, text limits, glyphs, whether card art shows in the dock, 24 final). Please also confirm whether any Beast needs an overworld sprite (ART assumes none) and the Q-V1 capture-device appearance, which blocks a P0 icon.

@@ -106,8 +106,9 @@ func _rebuild() -> void:
 	add_child(backdrop)
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var safe := UiScale.safe_insets(get_viewport()) if is_inside_tree() else {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24)
+		margin.add_theme_constant_override("margin_" + side, 24 + int(safe[side]))      # inside the notch / gesture-bar safe area
 	add_child(margin)
 	_root = VBoxContainer.new()
 	_root.add_theme_constant_override("separation", 12)
@@ -156,7 +157,8 @@ func _beast_text(id: String) -> String:
 func _cell(node_name: String, head: String, id: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.name = node_name
-	b.custom_minimum_size = Vector2(maxf(260.0, ui.tap_px() * 5.0), ui.button_h() * 1.6)
+	b.custom_minimum_size = Vector2(maxf(260.0, ui.tap_px() * 3.6), ui.button_h() * 1.6)      # three cells + the opponent card fit a 20:9 phone
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", ui.text_px())
 	b.text = "%s\n%s" % [head, _beast_text(id) if id != "" else "(empty)"]
 	if id != "" and not model.is_ready(id):
@@ -185,9 +187,10 @@ func _build_positions(parent: Control) -> void:
 
 func _build_reserve(parent: Control) -> void:
 	_label("Reserve (enters at the same position when a Beast faints)", "ReserveHeader", ui.small_px(), parent)
-	var row := HBoxContainer.new()
+	var row := HFlowContainer.new()
 	row.name = "Reserve"
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 12)
 	parent.add_child(row)
 	for i in range(FormationModel.RESERVE_MAX):
 		var id: String = model.reserve[i] if i < model.reserve.size() else ""
@@ -212,7 +215,7 @@ func _build_unassigned(parent: Control) -> void:
 func _build_preview() -> Control:
 	var card := VBoxContainer.new()
 	card.name = "EnemyPreview"
-	card.custom_minimum_size = Vector2(ui.tap_px() * 6.0, 0)
+	card.custom_minimum_size = Vector2(ui.tap_px() * 4.5, 0)
 	card.add_theme_constant_override("separation", 8)
 	var npc: Variant = setup.get("npcId")
 	_label("Opponent" if npc == null else beast_name(str(npc)), "PreviewTitle", ui.text_px(), card)

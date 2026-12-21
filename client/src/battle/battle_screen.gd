@@ -71,7 +71,7 @@ var _inspected := ""                # uid shown in the inspection panel, or ""
 var _focus: Dictionary = {}         # uids acting or targeted by the event being presented: their status strips are shown (back-row fallback)
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui = UiScale.from_viewport(get_viewport())
 	_build_layout()
 	_apply_safe_area()
@@ -108,11 +108,11 @@ func _build_layout() -> void:
 	_bg = ColorRect.new()
 	_bg.name = "Background"
 	_bg.color = FALLBACK_BG
-	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_bg)
 	var root := VBoxContainer.new()
 	root.name = "Hud"
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 12)
 	add_child(root)
 	_root = root
@@ -120,15 +120,20 @@ func _build_layout() -> void:
 	_status.name = "Status"
 	_status.add_theme_font_size_override("font_size", maxi(28, ui.small_px() + 8))
 	root.add_child(_status)
+	var info := HFlowContainer.new()              # party panel and turn order share a row where the screen is wide (phones are short, not narrow)
+	info.name = "Info"
+	info.add_theme_constant_override("h_separation", 28)
+	info.add_theme_constant_override("v_separation", 4)
+	root.add_child(info)
 	_party = HBoxContainer.new()                  # party panel: every Beast the player brought, fainted ones dimmed (never hidden)
 	_party.name = "Party"
 	_party.add_theme_constant_override("separation", 8)
-	root.add_child(_party)
+	info.add_child(_party)
 	_party.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_order = HBoxContainer.new()                  # turn-order bar: the server's order for the round, so a Slow shows up in it
 	_order.name = "Order"
 	_order.add_theme_constant_override("separation", 10)
-	root.add_child(_order)
+	info.add_child(_order)
 	var world := Control.new()          # the battlefield: the shake moves everything inside `ShakeRoot`, never the UI around it
 	world.name = "World"
 	world.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -137,7 +142,7 @@ func _build_layout() -> void:
 	root.add_child(world)
 	_environment = TextureRect.new()
 	_environment.name = "Environment"
-	_environment.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_environment.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_environment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_environment.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_environment.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -147,12 +152,12 @@ func _build_layout() -> void:
 		set_environment(load(ENVIRONMENT_PATH))
 	_shake_root = Control.new()
 	_shake_root.name = "ShakeRoot"
-	_shake_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shake_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_shake_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	world.add_child(_shake_root)
 	_stage = Control.new()
 	_stage.name = "Stage"
-	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_stage.mouse_filter = Control.MOUSE_FILTER_PASS
 	_shake_root.add_child(_stage)
 	# draw order back to front: back rows first, so nearer Beasts overlap farther ones
@@ -165,31 +170,36 @@ func _build_layout() -> void:
 			_slots["%s/%s" % [side, row]] = slot
 	_fx_layer = Control.new()
 	_fx_layer.name = "FxLayer"
-	_fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fx_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shake_root.add_child(_fx_layer)
 	_stage.resized.connect(_place_slots)
 	_place_slots()
-	_log = Label.new()
-	_log.name = "Log"
-	_log.custom_minimum_size = Vector2(0, 150)
-	_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_log.add_theme_font_size_override("font_size", ui.small_px())
-	root.add_child(_log)
+	var bottom := HBoxContainer.new()             # actions on the left, the short battle log on the right: one band, so the battlefield keeps the height
+	bottom.name = "Bottom"
+	bottom.add_theme_constant_override("separation", 16)
+	root.add_child(bottom)
 	_actions = HFlowContainer.new()
 	_actions.name = "Actions"
+	_actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_actions.custom_minimum_size = Vector2(0, 140)
 	_actions.add_theme_constant_override("h_separation", 12)
 	_actions.add_theme_constant_override("v_separation", 12)
-	root.add_child(_actions)
+	bottom.add_child(_actions)
+	_log = Label.new()
+	_log.name = "Log"
+	_log.custom_minimum_size = Vector2(maxf(360.0, ui.tap_px() * 5.0), 0)
+	_log.size_flags_vertical = Control.SIZE_SHRINK_END
+	_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_log.clip_contents = true
+	_log.add_theme_font_size_override("font_size", ui.small_px())
+	bottom.add_child(_log)
 
 ## Keeps the HUD inside the display's safe area (notch, rounded corners, gesture bar). A no-op on a desktop window.
 func _apply_safe_area() -> void:
 	if _root == null or not is_inside_tree():
 		return
-	var win := DisplayServer.window_get_size()
-	var to_canvas := get_viewport().get_visible_rect().size.x / maxf(1.0, float(win.x))
-	var m := UiScale.safe_margins(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), to_canvas)
+	var m := UiScale.safe_insets(get_viewport())
 	_root.offset_left = m.left
 	_root.offset_top = m.top
 	_root.offset_right = -m.right
@@ -423,7 +433,7 @@ func _rig_for(uid: String) -> Panel:
 	else:
 		var box := ColorRect.new()          # species without approved battler art yet
 		box.name = "Body"
-		box.set_anchors_preset(Control.PRESET_FULL_RECT)
+		box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		holder.add_child(box)
 	var name_label := Label.new()
@@ -570,6 +580,11 @@ func _inspect(uid: String) -> void:
 	_build_inspect_panel()
 	_refresh()
 
+## Top edge of the battlefield band in this screen's coordinates (where the inspection panel starts).
+func _world_top() -> float:
+	var w := _stage.get_parent().get_parent() as Control
+	return w.global_position.y - global_position.y + 8.0
+
 func _close_inspect() -> void:
 	_inspected = ""
 	if _inspect_panel != null:
@@ -580,8 +595,20 @@ func _build_inspect_panel() -> void:
 	if _inspect_panel == null:
 		_inspect_panel = PanelContainer.new()
 		_inspect_panel.name = "InspectPanel"
-		_inspect_panel.set_anchors_preset(Control.PRESET_CENTER)
+		# Right of the battlefield, below the header and above the action band: it never covers the action buttons (DES B4).
+		_inspect_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_inspect_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_inspect_panel.grow_vertical = Control.GROW_DIRECTION_END
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.1, 0.12, 0.15, 0.96)
+		sb.set_content_margin_all(14)
+		_inspect_panel.add_theme_stylebox_override("panel", sb)
 		add_child(_inspect_panel)
+		var m := UiScale.safe_insets(get_viewport())
+		_inspect_panel.offset_right = -(12.0 + m.right)
+		_inspect_panel.offset_left = _inspect_panel.offset_right
+		_inspect_panel.offset_top = _world_top()
+		_inspect_panel.offset_bottom = _inspect_panel.offset_top
 	_inspect_panel.visible = true
 	for c in _inspect_panel.get_children():
 		_inspect_panel.remove_child(c)
@@ -693,7 +720,7 @@ func _set_status(t: String) -> void:
 
 func _add_log(t: String) -> void:
 	_log_lines.append(t)
-	if _log_lines.size() > 6:
+	if _log_lines.size() > (3 if ui.canvas_per_dp > 1.5 else 6):    # a phone has less height: the last three lines
 		_log_lines.pop_front()
 	_log.text = "\n".join(_log_lines)
 
