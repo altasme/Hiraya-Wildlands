@@ -72,7 +72,7 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 | V3 | **No wobble-count / click sequence.** The result is one roll, so the animation is one beat: activate, brief build-up of **constant length**, reveal. The build-up must not foreshadow success or failure | CR-16.3 (single roll); no implied multi-stage mechanic |
 | V4 | One visual language for **both** outcomes up to the reveal; only the reveal differs | outcome must stay unknowable until the server answers |
 | V5 | The capsule has **no tier, element or colour that encodes chance**. One capsule type in VS-1. A tint by the target's element is not allowed | no tier or element-dependent capture rule exists |
-| V6 | The capsule's origin is the **player side of the screen** (the Tamer is off-screen in battle, TBD Q-V1), not a Beast ability. It does not appear to be performed *by* the acting Beast | the action is the Tamer's; it only uses that Beast's turn |
+| V6 | The capsule's origin is the **player side of the screen**: the Tamer is **off-screen in battle** (director, D-DES-026), so no Tamer figure, hand or arm is ever drawn. It is not a Beast ability. It does not appear to be performed *by* the acting Beast | the action is the Tamer's; it only uses that Beast's turn |
 | V7 | On failure the capsule is shown **spent** (cracks or fades) and the count drops; on success it is shown **consumed into the capture**. It never "returns" | one capsule is consumed either way (CR-16.2) |
 | V8 | The device never shows the HP threshold or the chance; the chance band is a UI hint only (UX `capture.md`) | capture-chance hint is P (GDD §14.5) |
 | V9 | After success the device and target leave the field; nothing remains to suggest the Beast is "inside" something that can be traded or opened | collection rules (captured Beasts are collection entries, no item form) |
@@ -117,7 +117,7 @@ How nine could arise, none of them approved: 3 rows × 3 slots per row (changes 
 | ID | Question | Needed from | Interim |
 |---|---|---|---|
 | Q-V1 | Appearance of the capture device (concept, origin, name of the activation) within the constraints of §5 | **client / director** | no device drawn; "Capsule activated" |
-| Q-VFX-1 | Where is the Tamer in battle (off-screen or an on-stage figure)? It sets the capsule's origin (V6) | director, ART | off-screen, from the player side |
+| Q-VFX-1 | ~~Where is the Tamer in battle?~~ **ANSWERED by the director 2026-12-21: the Tamer is off-screen during battle** (D-DES-026). The capsule's origin is therefore the player side of the screen (V6); no Tamer figure, hand or arm is drawn | director | closed |
 | Q-VFX-2 | Is a status strip (icon + turns) per Beast acceptable on a phone at 0.52 scale? | ART, ENG | strip shown for the acting and targeted Beast only, full list in the detail panel |
 | Q-VFX-3 | Can the `damage` event carry a flag for "target was Guarded/Defending" so C4 needs no client inference? | ENG | derive the note from the target's displayed statuses and `defending` state |
 | Q-VFX-4 | Is the nine-Beast exploration meant to change slots per row? | director | no: 3 slots per side stays |

@@ -42,6 +42,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (D-DES-026):** the Tamer is **off-screen during battle** (director). No Tamer battle sprite, pose or portrait is needed in the battle scene; the capsule effect starts at the player side of the screen (vfx_review V6). NPC Tamer art stays for the overworld and dialogue.
 - **2026-12-21 (VFX review, D-DES-025):** `documentation/design/vfx_review.md`. **Capture device:** only the name is approved (Essence Capsule, activated, not thrown). Do not design or draw a container; requirements V1–V11 in §5 (no ball, no throw arc, no wobble count, no tier/element, original, no sacred objects) and client question Q-V1. Row scale 0.8/0.64/0.52 is approved as a depth cue only, with conditions (§6). Status icons with remaining turns and distinct Defend/Guard cues are needed (C1–C3). Stage shows 3 Beasts per side only (§7).
 - **2026-12-21:** DES progress report: `documentation/design/DES_PROGRESS_REPORT.md`. No action.
 - **2026-12-21 (D-DES-024):** Warden level changed to 7; nothing for ART.

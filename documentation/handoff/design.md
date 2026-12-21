@@ -44,6 +44,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0031 — 2026-12-21 — Tamer is off-screen in battle (D-DES-026)
+- Task: record the director's answer to Q-VFX-1
+- Changed: documentation/design/vfx_review.md (Q-VFX-1 closed, V6), decisions.md (D-DES-026), handoffs
+- Affects: ENG — capsule effect originates from the player side, no Tamer figure; ART — no Tamer battle sprite or pose needed; NPC Tamers appear in dialogue/challenge only
+- Verified: docs only; no rule or value changed
+- Not done: Q-V1 (capsule appearance), Q-VFX-2/3/4 still open
 ### H-DES-0030 — 2026-12-21 — VFX prototype review (D-DES-025)
 - Task: review of `documentation/review/vfx_prototype/` for gameplay and design accuracy
 - Changed: documentation/design/vfx_review.md, documentation/design/client_questions.md (Q-V1), documentation/design/ux/capture.md (wording), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§19 Q-V1, v2.1.6), decisions.md (D-DES-025), known_issues.md (KI-DES-027…030), handoffs
