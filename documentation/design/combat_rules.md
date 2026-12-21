@@ -55,6 +55,7 @@ SPD 9 + floor(6×4/10) = **11**; the table uses SPD 12 instead so CR-03 can show
    creation) 2 Beasts in Front and Mid. Wild Beasts start at full HP with `starting_ap`.
 7. **NPC side:** team from NPC data (1–6 Beasts, up to 3 active, formation from data).
 8. **Formation lock [DIR, D-DES-035]:** the formation the player confirms (`documentation/design/ux/formation_setup.md`) is copied into the battle; positions are **locked** for the whole battle in VS-1. The saved formation is never changed by combat. The server validates the formation at Save and at battle start. **[DIR, D-DES-036]** Before Confirm the player may cancel or return from the confirmation screen; once the server accepts the confirmation and locks the formation, the battle proceeds under the existing encounter rules. Enemy preview: only information already available to the player.
+9. **Encounter persistence [DIR, D-DES-037]:** cancelling or exiting the confirmation never ends or rerolls a wild encounter: it stays persisted on the server with the same identity and the same rolled attributes (number of Beasts, species, rarity, level, battle seed); the player may resume it and confirm the formation. Lifecycle and expiry (PROPOSED defaults, needs approval): `formation_setup.md` §9.
 
 **Example:** party [A (fainted), B, C, D]; saved formation Front A, Mid B, Back empty → A is fainted,
 so Front gets the first battle-ready reserve in party order: C. Result: Front C, Mid B, Back empty;
@@ -391,6 +392,7 @@ award are applied in a loop. **[new P]** On level-up, current HP rises by the ma
 - The server persists a snapshot (state + RNG stream positions + `seq`) after every resolved action.
 - On reconnect the client resumes from the snapshot.
 - Wild battle disconnected > 10 min → ends as Fled (P).
+- **[D-DES-037]** A wild encounter that is only pending or in setup is persisted: disconnect does not delete or reroll it; expiry rules in `ux/formation_setup.md` §9 (PROPOSED: leaving the habitat zone or 10 minutes without Confirm).
 - NPC battle on disconnect (P): kept until reconnect; the NPC doesn't act out of turn.
 
 ## CR-21 PvP differences — P (D-27); matchmaking/ranking/rewards TBD (Q-M1)
@@ -477,3 +479,4 @@ or switch in VS-1 [new P].
 | 2026-12-21 | DES-004: created |
 | 2026-12-21 | D-DES-035: formation locked in combat; Reposition (CR-14) disabled in VS-1; CR-01.8 and CR-15.4 added; vector N9 now expects rejection. Director decision, no client-approved item changed |
 | 2026-12-21 | D-DES-036: Switch allowed (same position, CR-13.5); CR-15.5 faint presentation reconciled with the VFX spec and the party panel; CR-01.8 cancel/return and enemy preview. Replacement mechanic unchanged. Director decisions |
+| 2026-12-21 | D-DES-037: CR-01.9 encounter persistence after cancel (director); CR-20 pending encounters persisted; lifecycle values proposed. No combat value changed |
