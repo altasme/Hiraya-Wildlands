@@ -33,4 +33,7 @@ v0.2 additions: logo-derived brand assets (logo received: `documentation/art/bra
 | `ui/ui_vfx_corrections_v2.png` | mockup done | DES C1-C14 presentation (status strip, Defend/Guard, Use Capsule, faint, party dimming) |
 | Status icons (guard, defend, empower, poison, burn, slow, stun) 7 x 64 px | spec only, not built | shapes in the mockup; build after approval |
 | Battle background x3 concepts, 1 chosen + final | NOT started | needs credit approval; replaces the SR-01 forest crop as battle backdrop; no final environment batch before approval |
+| `concepts/battle_bg/battle_bg_concept_a/b/c.png` | concepts done (3 credits) | A recommended; no final yet |
+| `ui/ui_battle_mockup_v3.png`, `ui_battle_android_v3.png`, `ui_battle_bg_compare_v3.png` | mockups done | 3 slots per side |
+| `brand/hiraya__logo_cutout_v1.png` | PROPOSED, ragged edges | cutout of the supplied logo |
 

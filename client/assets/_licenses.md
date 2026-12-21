@@ -9,5 +9,5 @@ One row per asset or asset group: source, tool, plan, date, license. Raw generat
 | `vfx/textures/vfx_{glow,ring,burst,spark,slash,streak,speck,leaf,dust,shield}.png` | Procedural, `_pipeline/make_vfx_textures.py` (numpy + Pillow); no AI tool, no third-party art | n/a | 2026-12-21 | Project-owned | White + alpha, tintable |
 | `vfx/textures/vfx_ringground.png` | Procedural, `_pipeline/make_vfx_ring_ground.py` (numpy + Pillow); no AI tool, no third-party art | n/a | 2026-12-21 | Project-owned | Terra ground ring, grey + alpha |
 | `brand/hiraya__logo_v1.png` | Director-supplied logo (HIRAYA WILDLANDS), lossless PNG conversion of the original WebP kept in `documentation/art/brand_source/` | n/a | 2026-12-21 | Supplied by the director; rights as held by the client | Alpha is a rough blob (KI-ART-010); dark or painted backgrounds only |
-
+| `brand/hiraya__logo_cutout_v1.png` | Derived from the director-supplied logo by `_pipeline/make_logo_cutout.py` (alpha rebuilt, artwork unchanged) | n/a | 2026-12-21 | Supplied by the director; rights as held by the client | PROPOSED, ragged edges |
 Rules (ART brief §2): any AI-generated final or concept asset gets a row here with tool, plan, date and the vendor terms in `documentation/art/production_plan.md` §2 (GameLabStudio Pro: full commercial rights; no resale of raw outputs as packs; no non-infringement warranty).
