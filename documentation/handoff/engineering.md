@@ -1,17 +1,17 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-002 — 002a (schemas: shared, attack table, economy) and 002b (`validate_data` + CI) DONE and on `main`; 002c (beast, card, status, habitat, item, sku schemas + cross-references) next
-- Ready for others: `data/_schema/README.md` (registered files, units, worked example) · `npm run validate:data` · CA-value guard (`tools/validate_data/ca_values.ts`)
+- Working on: nothing in progress — ENG-003 (`tools/check_handoff` + CI job `handoff`) DONE; green on GitHub at d4ce2b0
+- Ready for others: `npm run check:handoff` (local run: `node tools/check_handoff/cli.ts --base origin/main`); ownership table in `tools/check_handoff/check.ts`; schemas and `npm run validate:data` from ENG-002
 - Blocked by: nothing
-- Next task: ENG-002c, then ENG-003 (check_handoff). Combat engine (ENG-008) uses DES CR-10 order (D-ENG-011)
+- Next task: ENG-004 (Docker Compose: api, realtime, postgres; migrations for accounts, tamers, beasts, inventory, ledgers, balances), then ENG-005 (ledger)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
-| R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B; schemas for these land with ENG-002c | ENG-002c | open |
+| R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
@@ -47,7 +47,7 @@
    - ART `documentation/art/asset_spec.md` v0.1 (ART branch) answers R-ENG-001 and re-opens R-ART-002
      with a wider list of **[ENG]** items: resolution/stretch, 2048 max texture, import/compression,
      Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill. Answer each in Notes for ART.
-6. ENG-002c scope: schemas + registry rules for beasts, cards, statuses, habitats, items, skus (`data/<type>s/<id>.json`, filename = id, id prefix per GDD App. B), combat params (`data/combat/params.json`, names from `combat_rules.md` §22), cross-references (beast→element/cards, habitat→beasts, card→status), CA price check for `sku_starter_beast` ₱300 and `sku_beast_candy` ₱350. Then ENG-003.
+6. ENG-002 is built. Next: ENG-003, then ENG-004/005. Backlog order in `departments/ENGINEERING.md` §5.
 7. Every finished task: update this file (state + one log entry), decisions/known_issues as needed, **also append a log entry to `art.md` and `design.md`** (D-ENG-010), merge to `main` (D-ENG-009), push.
 
 **Standing notes**
@@ -56,6 +56,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-005b):** briefs and art counts delivered to ART (no data change). **R-DES-004:** Defend has no animation clip; PROPOSED presentation is a guard VFX over `idle`, not a 7th clip. Each Beast has 3 card concepts (24 total) with clip use `attack` or `cast`, for the battle event player (ENG-011). DES-001/003 wait for schemas in `data/_schema/` (ENG-002).
 - **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: IDs `beast_ph_01`–`08` are permanent content IDs. Elements in use: Flora ×2, Terra, Venom, Aqua, Volt, Mecha, Arcane. Rarity 4 Common / 3 Rare / 1 Epic. Good test teams for ENG-008/009: starters (Flora/Terra/Venom cycle) and the §5 matchup table. Volt/Arcane habitats depend on Q-W1 (D-25); no schema change.
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit (KI-ENG-005): rebase or merge onto `main`.
@@ -67,6 +68,22 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0015 — 2026-12-21 — ENG-003: handoff check in CI
+- Task: ENG-003
+- Changed: tools/check_handoff/{check.ts,cli.ts,test/check.test.ts}; .github/workflows/ci.yml (job `handoff`); package.json (`check:handoff`); TECHNICAL_ARCHITECTURE.md §14; decisions D-ENG-014; implementation_status.md
+- Why: handoff README §1 rule 1 — a change to a department's files must come with its handoff file
+- Affects: DES, ART — see their H-ENG-0016 entries (CI can now fail a push)
+- Verified: 40 Vitest for check_handoff (incl. real temp git repos through the CLI), 76 total pass; run over real history (`b43a356`, `7db0ed2`, `33af46b`, `e1c9334` → `origin/main`): no false positives. CI green on GitHub at d4ce2b0: server, handoff and client jobs
+- Not done: per-commit mode (the README says "same commit"; the check is per pushed range); it checks the file changed, not who wrote it or that a log entry was added; no check of handoff file format (4 sections, ID numbering)
+
+### H-ENG-0013 — 2026-12-21 — ENG-002c: entry-type schemas and cross-file checks
+- Task: ENG-002c (completes ENG-002)
+- Changed: data/_schema/{beast,card,status,habitat,item,sku,combat_params}.schema.json, common.schema.json (id patterns), README.md; tools/validate_data/{validate.ts,ca_values.ts}, test/{helpers.ts,entries.test.ts}; decisions D-ENG-013; implementation_status.md
+- Why: R-DES-001 / R-ENG-002; gives DES-005/006/009 a contract
+- Affects: DES — see design.md H-ENG-0014. ART — beast `art` IDs must be `<id>__rig/__portrait/__card`
+- Verified: `npm run check` — typecheck, `validate:data`, 36 Vitest (30 for the validator) pass on Node 26.15.1. CI green on `main` and the ENG branch at 63ea777 (server and client jobs)
+- Not done: POI, NPC Tamer, region and quest schemas; `tools/validate_assets` (ENG-012) does not yet check that art IDs resolve to files; DES has not yet supplied sample data, so the real data sets have only been exercised through test fixtures. Process slip: an earlier commit carried merge-conflict markers in decisions.md/known_issues.md to `main` for about 10 minutes before I fixed them (749ebc8)
+
 ### H-ENG-0011 — 2026-12-21 — ENG-002a/b: schemas and data validator on `main`
 - Task: ENG-002a (schemas), ENG-002b (validator + CI). Split because each document type is its own schema file; the logic is one change
 - Changed: data/_schema/{common,attack_table,economy}.schema.json + README.md; tools/validate_data/{validate.ts,ca_values.ts,cli.ts,test/validate.test.ts}; package.json, tsconfig.json, .github/workflows/ci.yml; TECHNICAL_ARCHITECTURE.md §2/§5; decisions D-ENG-011 (DES damage order adopted, supersedes D-ENG-004), D-ENG-012 (validator and data layout)

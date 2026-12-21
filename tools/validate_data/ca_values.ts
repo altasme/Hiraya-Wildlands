@@ -25,11 +25,17 @@ export const CA_HARVEST_PHP_REFERENCE_CENTAVOS: Record<"10" | "30", Record<Rarit
 export const CA_WITHDRAWAL = { fee_bps: 1000, min_gross_centavos: 1000 * PHP } as const; // GDD §10.5
 export const CA_REFERRAL_RATES_BPS = [500, 100, 100, 100, 50, 50] as const; // GDD §12
 
-// Fixed-price SKUs (GDD §4.6, §9, §11). Used by ENG-002c.
+// Fixed-price SKUs (GDD §4.6, §9, §11). Taming is priced from economy/taming.json, never separately.
 export const CA_SKU_PRICES_CENTAVOS: Record<string, number> = {
   sku_starter_beast: 300 * PHP,
   sku_beast_candy: 350 * PHP,
 };
+export const CA_TAMING_SKU_ID = "sku_tame";
+
+// BC shop prices stated by the client (GDD §9). The Essence Capsule price is DES-008, not CA.
+export const CA_ITEM_PRICES_BC: Record<string, number> = { item_healing_potion: 500 };
+
+export const CA_HARVEST_LEVELS = [10, 30] as const; // GDD §6.3
 
 export interface Mismatch { path: string; message: string }
 
@@ -82,5 +88,37 @@ export function checkReferral(doc: unknown): Mismatch[] {
   const rates = obj(doc)["level_rates_bps"];
   const arr = Array.isArray(rates) ? (rates as unknown[]) : [];
   CA_REFERRAL_RATES_BPS.forEach((expected, i) => expectEqual(arr[i], expected, `/level_rates_bps/${i}`, out));
+  return out;
+}
+
+export function checkSku(doc: unknown): Mismatch[] {
+  const out: Mismatch[] = [];
+  const d = obj(doc);
+  const id = String(d["id"]);
+  const pricing = obj(d["pricing"]);
+  const expected = CA_SKU_PRICES_CENTAVOS[id];
+  if (expected !== undefined) {
+    if (pricing["mode"] !== "fixed") out.push({ path: "/pricing/mode", message: `${id} must use a fixed price (CLIENT-APPROVED)` });
+    else expectEqual(pricing["centavos"], expected, "/pricing/centavos", out);
+  }
+  if (id === CA_TAMING_SKU_ID && pricing["mode"] !== "taming_by_rarity") {
+    out.push({ path: "/pricing/mode", message: `${id} must use "taming_by_rarity" so the price comes from data/economy/taming.json (CLIENT-APPROVED)` });
+  }
+  return out;
+}
+
+export function checkItem(doc: unknown): Mismatch[] {
+  const out: Mismatch[] = [];
+  const d = obj(doc);
+  const expected = CA_ITEM_PRICES_BC[String(d["id"])];
+  if (expected !== undefined) expectEqual(d["shop_price_bc"], expected, "/shop_price_bc", out);
+  return out;
+}
+
+export function checkCombatParams(doc: unknown): Mismatch[] {
+  const out: Mismatch[] = [];
+  const levels = obj(doc)["harvest_levels"];
+  const arr = Array.isArray(levels) ? (levels as unknown[]) : [];
+  CA_HARVEST_LEVELS.forEach((expected, i) => expectEqual(arr[i], expected, `/harvest_levels/${i}`, out));
   return out;
 }

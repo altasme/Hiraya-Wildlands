@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/item.schema.json",
+  "title": "Item: data/items/<id>.json (ENG-002c). GDD §5.5 (Essence Capsule), §9 (Healing Potion)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "kind": {
+      "enum": [
+        "capsule",
+        "heal"
+      ]
+    },
+    "heal_percent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "shop_price_bc": {
+      "description": "BC price at shops (integer BC)",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "heal"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "required": [
+      "heal_percent"
+    ],
+    "properties": {
+      "heal_percent": true
+    }
+  },
+  "else": {
+    "properties": {
+      "heal_percent": false
+    }
+  }
+}

@@ -1,53 +1,5 @@
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { validateData } from "../validate.ts";
-import type { Report } from "../validate.ts";
-
-const REPO_SCHEMAS = join(import.meta.dirname, "..", "..", "..", "data", "_schema");
-const ELEMENTS = ["pyro", "aqua", "terra", "volt", "aero", "cryo", "umbra", "lux", "arcane", "venom", "flora", "mecha"].map((e) => `elem_${e}`);
-const BE = 1_000_000;
-
-function attackTable(): object {
-  const matrix: Record<string, Record<string, number>> = {};
-  for (const a of ELEMENTS) { matrix[a] = {}; for (const b of ELEMENTS) matrix[a]![b] = 100; }
-  matrix["elem_pyro"]!["elem_flora"] = 125; matrix["elem_flora"]!["elem_pyro"] = 80;
-  matrix["elem_umbra"]!["elem_lux"] = 125; matrix["elem_lux"]!["elem_umbra"] = 125; // mutual (CA)
-  return { modifiers: { strong: 125, resisted: 80, neutral: 100 }, matrix };
-}
-const tier = (be: number[], php: number[]) =>
-  Object.fromEntries(["common", "rare", "epic", "mythic", "legendary"].map((r, i) => [r, { be_micro: be[i]! * BE, php_reference_centavos: php[i]! * 100 }]));
-
-/** A complete, valid data set equal to the CLIENT-APPROVED values. */
-function goodData(): Record<string, unknown> {
-  return {
-    "elements/attack_table.json": attackTable(),
-    "economy/taming.json": { price_centavos: { common: 30000, rare: 60000, epic: 150000, mythic: 450000, legendary: 1500000 } },
-    "economy/harvest.json": { tiers: {
-      "10": tier([1, 2, 5, 15, 50], [300, 600, 1500, 4500, 15000]),
-      "30": tier([2, 4, 12, 45, 150], [600, 1200, 3750, 13500, 45000]),
-    } },
-    "economy/withdrawal.json": { fee_bps: 1000, min_gross_centavos: 100000, payout_currency: "PHP" },
-    "economy/conversion.json": { be_to_php: null },
-    "economy/referral.json": { level_rates_bps: [500, 100, 100, 100, 50, 50] },
-  };
-}
-
-const dirs: string[] = [];
-function run(files: Record<string, unknown | string>): Report {
-  const dir = mkdtempSync(join(tmpdir(), "hw-data-"));
-  dirs.push(dir);
-  cpSync(REPO_SCHEMAS, join(dir, "_schema"), { recursive: true });
-  for (const [rel, content] of Object.entries(files)) {
-    mkdirSync(dirname(join(dir, rel)), { recursive: true });
-    writeFileSync(join(dir, rel), typeof content === "string" ? content : JSON.stringify(content));
-  }
-  return validateData(dir);
-}
-afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
-
-const messages = (r: Report) => r.errors.map((e) => `${e.file} ${e.path} ${e.message}`);
+import { describe, expect, it } from "vitest";
+import { BE, goodData, messages, run } from "./helpers.ts";
 
 describe("validate_data", () => {
   it("accepts an empty data folder", () => {

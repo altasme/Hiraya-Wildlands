@@ -302,5 +302,5 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 - `server`: Vitest unit tests for `core` (every rule), integration tests against a Postgres container
   (ledger transactions, idempotency, webhooks with recorded fixtures, referral ancestry, withdrawal states).
 - `client`: GdUnit4 headless for UI logic and the battle event player.
-- `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every PR.
+- `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every push and PR (`validate_data` and `check_handoff` exist; `validate_assets` is ENG-012). `check_handoff` compares the pushed range with its base and fails if a department's owned paths changed without its handoff file (ownership table in `tools/check_handoff/check.ts`).
 - Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.

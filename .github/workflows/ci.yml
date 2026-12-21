@@ -31,6 +31,36 @@ jobs:
         run: npm run validate:data
       - run: npm test
 
+  handoff:
+    name: handoff (owned paths need their handoff file)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Check handoff files (tools/check_handoff)
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # PR: compare with the PR base. Push: compare with the previous tip of the branch.
+          # New branch, or a force-push that dropped the old tip: compare with origin/main.
+          if [ "$EVENT" = "pull_request" ]; then
+            BASE="$PR_BASE"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BASE="$BEFORE"
+          else
+            BASE=origin/main
+          fi
+          echo "base: $BASE"
+          node tools/check_handoff/cli.ts --base "$BASE" --head HEAD
+
   client:
     name: client (Godot 4.8-stable + GdUnit4 headless)
     runs-on: ubuntu-24.04

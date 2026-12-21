@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: DES-005 — 005a (roster + sources) done; 005b (8 Beast briefs + R-ART-004 counts) next
-- Ready for others: `documentation/design/vs1_roster.md` (8 species, PROPOSED); `data/_sources.md`; `client_questions.md`; `combat_rules.md`; GDD v2.1.3
-- Blocked by: ENG-002 schemas for DES-001/003 (ENG-001 is on `main`; `data/_schema/` still empty). Client answers per the question log
-- Next task: DES-005b, then DES-001/DES-003 when `data/_schema/` has schemas, then DES-006
+- Working on: nothing in progress; DES-005 done (005a roster + sources, 005b 8 briefs + R-ART-004 counts)
+- Ready for others: `documentation/design/vs1_roster.md`; `documentation/design/beast_briefs/beast_ph_01.md`…`08.md`; `documentation/design/world/vs1_art_counts.md`; `data/_sources.md`; `client_questions.md`; `combat_rules.md`; GDD v2.1.3
+- Blocked by: ENG-002 schemas for DES-001/003 (`data/_schema/` still empty). Client answers per the question log
+- Next task: DES-006 (cards + statuses; data format needs ENG-002) — if schemas are still missing, write the card/status tables as a spec first; DES-001 and DES-003 as soon as `data/_schema/` has schemas
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -12,7 +12,8 @@
 |---|---|---|---|---|
 | R-DES-001 | ENG | JSON Schemas + validator for beast, card, element table, habitat, economy (ENG-002) | DES-001, DES-003 | open |
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
-| R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size | DES-005 | open |
+| R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
+| R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
 
 ## 3. Notes for other departments
 ### From ART (added by ART at the director's request, 2026-12-21)
@@ -36,6 +37,30 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **DES** — if a push or PR changes `data/` (except `data/_schema/`), `documentation/gdd/` or `documentation/design/` without changing your handoff file (`documentation/handoff/design.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] All VS-1 data schemas are on `main`
+- Task: ENG-002c
+- Changed: schemas for beasts, cards, statuses, habitats, items, SKUs and `combat/params.json`; README in `data/_schema/`
+- Why: your DES-005/006/008/009 data now has a contract
+- Affects: **DES** — (1) File layout is in `data/_schema/README.md` (`data/beasts/<beast_id>.json` and so on; file name must equal `id`). (2) Names for combat parameters follow combat_rules §22 exactly; `active_slots` max 3 and `harvest_levels` [10, 30] are CA and checked. (3) `sku_starter_beast` must be ₱300 (`30000`), `sku_beast_candy` ₱350 (`35000`), `item_healing_potion` 500 BC: errors otherwise; `sku_tame` must use `taming_by_rarity`. Capsule price and potion heal percent are yours (PROPOSED). (4) Habitats roll rarity first: fill `rarity_weights`, and every rarity with weight > 0 needs at least one species of that rarity. (5) Fields ENG added, which you may ask to change: card `effects[].apply_to`, status `kind`/`tick_order`, item `kind`, SKU `kind`/`pricing`, beast `starter`/`size_class` (D-ENG-013). (6) Missing: POI, NPC Tamer, region and quest schemas (ENG will add when DES-009/DES-011 are ready: tell me the fields you need). (7) Run `npm run validate:data` before every commit
+- Verified: 36 tests pass
+- Not done: no real data validated yet; R-ENG-002 sample entries still wanted from you
+
+### H-DES-0009 — 2026-12-21 — Beast briefs and Art counts (DES-005b)
+- Task: DES-005b
+- Changed: documentation/design/beast_briefs/beast_ph_01.md … beast_ph_08.md (8 files, one file group), documentation/design/world/vs1_art_counts.md, documentation/known_issues.md (KI-DES-009), documentation/handoff/design.md
+- Why: R-ART-001 (briefs) and R-ART-004 (counts) block ART-004/005/009
+- Affects: ART — start ART-004 from a brief (use the starter `beast_ph_01` or the director's pick); counts in vs1_art_counts.md (2 bodies, 3 hairs, 2 outfits, 6 skin tones, 6 hair colors by recolor, portrait for the challenger only, Trainer Center exterior only). ENG — Defend note (KI-DES-009); no schema change
+- Ack: R-ART-001 answered (8 briefs); R-ART-004 answered (PROPOSED counts)
+- Verified: rig part counts recounted per brief (7–10, inside the 6–14 range); size classes match roster; card concepts 3 per Beast = 24; briefs follow DESIGN.md §7 plus the size class and rig parts ART asked for
+- Not done: briefs not reviewed by ART or the director; names are `PH_`; card names are concepts (DES-006); no silhouette thumbnails; `_sources.md` unverified (KI-DES-007)
 ### H-DES-0008 — 2026-12-21 — VS-1 roster and sources (DES-005a)
 - Task: DES-005a (DES-005 split: roster + sources now, 8 briefs + counts as 005b — 8 briefs exceed the 3-file limit)
 - Changed: documentation/design/vs1_roster.md (new), data/_sources.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§2.2 pointer, v2.1.3), documentation/decisions.md (D-DES-008), documentation/known_issues.md (KI-DES-006…008)

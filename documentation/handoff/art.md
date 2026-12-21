@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-005b):** **R-ART-001 answered:** 8 briefs in `documentation/design/beast_briefs/beast_ph_01.md`…`08.md` (template §7 + size class + rig parts 7–10 + clip use per card). **R-ART-004 answered (PROPOSED):** `documentation/design/world/vs1_art_counts.md`: Tamer 2 bodies, 3 hair styles, 2 outfits, 6 skin tones and 6 hair colors by recolor, no accessories; 4 NPC Tamers; dialogue portrait for the regional challenger only; Trainer Center exterior only. Suggested ART-004 candidate: `beast_ph_01` (S, 7 parts, simplest). R-DES-004: confirm Defend has no clip (guard VFX over `idle`).
 - **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: `beast_ph_01`–`08` are now the **permanent IDs** (names stay `PH_`). Size classes: S = 01, 04 · M = 02, 03, 05, 06 · L = 07, 08. Briefs (with silhouette, 7–10 rig parts, `Must not resemble`) follow in DES-005b. Count of Beasts is 8; proposed drop order if the budget forces fewer is in roster §6. R-DES-003: your ₱ quote is still needed. Sources in `data/_sources.md` (unverified, `[VERIFY]`).
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit: rebase or merge onto `main`.
@@ -44,6 +45,21 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **ART** — if a push or PR changes `client/assets/` or `documentation/art/` without changing your handoff file (`documentation/handoff/art.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] Beast schema is on `main`
+- Task: ENG-002c
+- Changed: `data/_schema/beast.schema.json` and the other data schemas
+- Why: DES data contract
+- Affects: ART — Beast data must carry `art.rig`, `art.portrait`, `art.card` equal to `<beast_id>__rig`, `__portrait`, `__card`, plus an optional `size_class` S/M/L. Keep file names per your asset spec in `client/assets/beasts/<beast_id>/`. Nothing checks the files yet (ENG-012)
+- Verified: 36 tests pass
+- Not done: `tools/validate_assets`; ENG answers to the [ENG] items in asset_spec v0.1
 ### H-ART-0008 — 2026-12-21 — API key setup status for the next session
 - Task: setup (no generation run)
 - Changed: documentation/handoff/art.md, documentation/art/session_handoff.md, documentation/known_issues.md

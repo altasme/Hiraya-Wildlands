@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/card.schema.json",
+  "title": "Ability card: data/cards/<id>.json (ENG-002c). GDD §8.6; combat_rules CR-07, CR-08, CR-23",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "cost",
+    "element",
+    "target",
+    "power"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/card_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "category": {
+      "description": "CA list, GDD §8.6",
+      "enum": [
+        "standard",
+        "elemental",
+        "defensive",
+        "support",
+        "bypass",
+        "other"
+      ]
+    },
+    "cost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "element": {
+      "description": "'none' = neutral standard attack (GDD §7.5)",
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/element_id"
+        },
+        {
+          "const": "none"
+        }
+      ]
+    },
+    "target": {
+      "$ref": "common.schema.json#/$defs/card_target"
+    },
+    "power": {
+      "$ref": "common.schema.json#/$defs/non_negative_int",
+      "description": "0 for non-damage cards"
+    },
+    "cooldown": {
+      "$ref": "common.schema.json#/$defs/non_negative_int",
+      "description": "Turns; default 0"
+    },
+    "always_available": {
+      "description": "Basic Attack style card that never uses an equipped slot (GDD §8.6)",
+      "type": "boolean"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "status"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/status_id"
+              },
+              "apply_to": {
+                "description": "PROPOSED: who gets the status; default = the card's target",
+                "enum": [
+                  "target",
+                  "self"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "heal_percent"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "heal"
+              },
+              "heal_percent": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
