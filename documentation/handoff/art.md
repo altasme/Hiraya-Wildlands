@@ -57,6 +57,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0048 — 2026-12-21 — Sailback and Glimmerbat approved; static assets built
+- Director approved master M1 for Sailback and Glimmerbat (D-ART-018). 0 credits (still 52 of 250). Built with `make_static_beast_assets.py`: Sailback M class 420 px (battler 901×436), Glimmerbat L class 480 px (battler 639×496), plus 512² head portraits and 512×720 SR-01 forest cards. Portrait boxes Sailback 730,190,1024,484 and Glimmerbat 500,180,780,460 (checked visually; Glimmerbat crop clips the wing edge slightly)
+- Changed: `client/assets/beasts/beast_ph_04/` and `beast_ph_07/` (3 PNG each), tracker, decisions, this file
+- Notes: Sailback is wide (aspect about 2.1:1), ENG should allow about 900 px layout width. Glimmerbat is a flier: anchor at body centre, no ground shadow in battle (the card shadow is composited only). The size classes are my PROPOSED choices. Not engine-tested
+- NOT done: Scalewall and Stinkbloom decisions; engine validation; Flora/Venom contrast check; glimmerbat chest-fur blockiness at 1x
+- Affects: ENG (R-ART-010) can add these two to the static-battler set
 ### H-ART-0047 — 2026-12-21 — ART-011 painted masters M1 for Sailback, Scalewall, Glimmerbat, Stinkbloom (for review)
 - Task: director said "Do them all". Four image-to-image masters from the approved thumbnails (Sailback T3, Scalewall re-roll T2, Glimmerbat T1, Stinkbloom re-roll T2), STYLE v2 and AVOID v2 blocks, battle-ready prompts, one run each, **4 credits, no retries** (jobs 06 `76403f9f-4c70-4da6-bf1c-261f56021cc7`, 04 `16f5cbc8-0bf7-4bc6-9896-7299927a2f21`, 07 `dce154f8-d21b-4a14-86e5-7ac24f5fe171`, 08 `b8740234-cdf8-4ef7-9242-530906a205f2`). **52 of 250 used, 198 left by our ledger**. Stinkbloom used a cyan key (red petals) and a cyan version of the edge cleaner
 - Changed: `documentation/art/masters/beast_ph_04|06|07|08__master_m1.png` (cleaned-edge RGBA), `documentation/art/concepts/art011_beast_ph_04|06|07|08_master_m1_review.jpg` (reference vs master on light, green, dark), `documentation/art/prompts/art011_masters_04_06_07_08_gen.py`, tracker, this file. Nothing under `client/` touched; no battlers, portraits or cards made (after approval)
