@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-006b (Godot screens). ENG-006a (server API) done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-006 (accounts + sessions API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-007 (payments sandbox) or ENG-008 (combat engine); director to choose. First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -77,6 +77,15 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0024 — 2026-12-21 — ENG-006b: Godot Login / Register / Tamer creation screens
+- Task: ENG-006b (completes ENG-006)
+- Changed: `client/src/net/api_client.gd`, `client/src/autoload/session.gd` (autoload `Session`), `client/src/ui/{form_screen,account_hints,login_screen,register_screen,tamer_creation_screen,boot}.gd`, `client/scenes/boot.tscn` (new main scene), `client/project.godot`, tests `client/test/{api_client_test,account_screens_test}.gd`; implementation_status; KI-ENG-012
+- Why: ENG-006; a player can now create an account, sign in and create a Tamer from the client
+- Affects: ART — the screens use the default Godot theme and `*_ph_NN` placeholder option ids; real Tamer options and a UI theme come from you; DES — nothing new
+- Verified: GdUnit4 headless on Godot 4.8-stable: 19 tests pass (smoke 2, ApiClient 9 with a fake transport incl. refresh-and-retry and network failure, screens 8). End to end: a headless Godot script using the real `ApiClient` registered, read `/me`, created a Tamer, got `invalid_credentials` for a wrong password, and recovered from a stale access token by auto-refresh, against the real API on a real PostgreSQL 16.16. The main scene starts headless with no errors
+- Not done: nobody has seen it on a screen (KI-ENG-012); default Godot theme and no art; placeholder option ids and a text-only `ready` state (the world scene comes later); no sign-out button outside Tamer creation; no password reset; Android untested
+- Next: ENG-007 (payments sandbox) or ENG-008 (combat engine, needs DES vectors D1–D7, already in `combat_rules.md`)
+
 ### H-ENG-0023 — 2026-12-21 — ENG-006a: accounts and sessions API
 - Task: ENG-006a (006 split: a = server accounts/sessions/Tamer API, b = Godot Login/Register/TamerCreation screens)
 - Changed: `server/packages/accounts/src/*` (passwords, tokens, validation, ratelimit, service), `server/apps/api/src/{app,main}.ts`, tests `server/packages/accounts/test/unit.test.ts` and `server/tests/api_auth.test.ts`; `compose.yaml` and `.env.example` (`ACCESS_TOKEN_SECRET`); TECHNICAL_ARCHITECTURE §13; D-ENG-019; KI-ENG-010/011; R-ENG-005
