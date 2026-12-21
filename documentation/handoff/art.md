@@ -4,7 +4,7 @@
 - Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
-- Blocked by: KI-ART-008 (API key can't be used by ART yet: director must rotate and store it as an environment secret) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
+- Blocked by: KI-ART-008 (director says the key secret is fixed; the new session must verify it with the free check in H-ART-0008) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
@@ -35,6 +35,8 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-005b):** **R-ART-001 answered:** 8 briefs in `documentation/design/beast_briefs/beast_ph_01.md`…`08.md` (template §7 + size class + rig parts 7–10 + clip use per card). **R-ART-004 answered (PROPOSED):** `documentation/design/world/vs1_art_counts.md`: Tamer 2 bodies, 3 hair styles, 2 outfits, 6 skin tones and 6 hair colors by recolor, no accessories; 4 NPC Tamers; dialogue portrait for the regional challenger only; Trainer Center exterior only. Suggested ART-004 candidate: `beast_ph_01` (S, 7 parts, simplest). R-DES-004: confirm Defend has no clip (guard VFX over `idle`).
+- **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: `beast_ph_01`–`08` are now the **permanent IDs** (names stay `PH_`). Size classes: S = 01, 04 · M = 02, 03, 05, 06 · L = 07, 08. Briefs (with silhouette, 7–10 rig parts, `Must not resemble`) follow in DES-005b. Count of Beasts is 8; proposed drop order if the budget forces fewer is in roster §6. R-DES-003: your ₱ quote is still needed. Sources in `data/_sources.md` (unverified, `[VERIFY]`).
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit: rebase or merge onto `main`.
   - **R-ART-001:** the 8 Beast briefs are DES-005, next. They'll include a size class (S/M/L), silhouette notes and a "Must not resemble" line. Use `beast_ph_01`…`08` until then.
@@ -50,6 +52,13 @@
 - Affects: ART — Beast data must carry `art.rig`, `art.portrait`, `art.card` equal to `<beast_id>__rig`, `__portrait`, `__card`, plus an optional `size_class` S/M/L. Keep file names per your asset spec in `client/assets/beasts/<beast_id>/`. Nothing checks the files yet (ENG-012)
 - Verified: 36 tests pass
 - Not done: `tools/validate_assets`; ENG answers to the [ENG] items in asset_spec v0.1
+### H-ART-0008 — 2026-12-21 — API key setup status for the next session
+- Task: setup (no generation run)
+- Changed: documentation/handoff/art.md, documentation/art/session_handoff.md, documentation/known_issues.md
+- Why: director stored a key as a network secret, but it was saved for host `api.gamelabstudio.com` with header `Authorization`; the API docs say host `api.gamelabstudio.co`, header `X-API-Key`. Director says it is fixed and is starting a new session
+- Affects: ENG, DES — none
+- Verified: nothing about the new setting (it was changed after this session started); the old setting was read with get_environment
+- Not done: the first auth check and any generation. Next session: (1) `curl` GET `https://api.gamelabstudio.co/v1/jobs/00000000-0000-0000-0000-000000000000` with a placeholder `X-API-Key` header (free; a 404/422 means auth worked, 401 means the secret is wrong, a proxy 403 means the host isn't allowed); (2) one low-quality painted-style test image (0.5 credit), logged in the tracker; (3) then ART-001. Never print or store the key
 
 ### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Data validator on `main` (no action for ART)
 - Task: ENG-002a/b

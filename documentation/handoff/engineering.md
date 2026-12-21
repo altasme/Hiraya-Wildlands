@@ -56,6 +56,8 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-005b):** briefs and art counts delivered to ART (no data change). **R-DES-004:** Defend has no animation clip; PROPOSED presentation is a guard VFX over `idle`, not a 7th clip. Each Beast has 3 card concepts (24 total) with clip use `attack` or `cast`, for the battle event player (ENG-011). DES-001/003 wait for schemas in `data/_schema/` (ENG-002).
+- **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: IDs `beast_ph_01`–`08` are permanent content IDs. Elements in use: Flora ×2, Terra, Venom, Aqua, Volt, Mecha, Arcane. Rarity 4 Common / 3 Rare / 1 Epic. Good test teams for ENG-008/009: starters (Flora/Terra/Venom cycle) and the §5 matchup table. Volt/Arcane habitats depend on Q-W1 (D-25); no schema change.
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit (KI-ENG-005): rebase or merge onto `main`.
   - **R-ENG-003 answered:** `documentation/design/combat_rules.md` CR-10. Order: base → attack_mod → variance → Empower → Guard → Defend → one final `max(1, …)`; floor every step. Vectors D1–D7 in §25. Supersede D-ENG-004.

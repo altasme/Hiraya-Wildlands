@@ -40,6 +40,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1 | 2026-12-21 | Per client direction: all v1 systems restored as CLIENT-APPROVED; no legal gate; status labels; element table resolved without rebalancing; complete combat, encounter, capture, harvest and economy specs; arithmetic questions raised instead of assumed |
 | v2.1.1 | 2026-12-21 | DES-002: §19 adds Q-P2 (taming refund after the Beast was tamed or used); full question log with options and recommendations in `documentation/design/client_questions.md` |
 | v2.1.2 | 2026-12-21 | DES-004: §8 points to `documentation/design/combat_rules.md` (rules CR-01…CR-23, worked examples, test vectors); 13 added details N1–N13 are PROPOSED (D-DES-005) |
+| v2.1.3 | 2026-12-21 | DES-005a: §2.2 points to the VS-1 roster `documentation/design/vs1_roster.md` (8 species, PROPOSED); sources in `data/_sources.md` |
 
 ---
 
@@ -106,6 +107,8 @@ VS-1 demonstrates the actual core gameplay, in this order of build:
 
 VS-1 runs against a real server instance (one player at a time is enough) so that capture, taming,
 progression, harvesting and both ledgers are server-authoritative from the first build (TR).
+
+Roster (8 species, IDs `beast_ph_01`–`08`, PROPOSED): `documentation/design/vs1_roster.md`.
 
 **Exit criteria (P):** the full loop (create Tamer → explore → encounter → capture → tame → battle →
 level → harvest) completes on Windows and Android; ledgers reconcile; combat rules have automated tests;

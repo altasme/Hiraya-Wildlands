@@ -56,6 +56,9 @@ When an answer arrives: record it in `decisions.md` (new D-ART row), update the 
   "push negotiation failed; proceeding anyway". The push still succeeds; check with `git ls-remote origin`.
 - Commits so far used author `Claude <noreply@anthropic.com>` with the session's co-author trailer.
 
+## 6b. First steps in the next session
+Run the free auth check from `documentation/handoff/art.md` H-ART-0008. If it passes, make one low-quality painted-style test (0.5 credit) and log it. Credits already spent: 0. Don't print the key.
+
 ## 7. Next task: ART-001 Style guide v0 (unblocked)
 Files (≤ 3): `documentation/art/style_guide.md`, `documentation/art/prompts/style_refs.md` (the style reference prompt pack
 for GameLabStudio), plus the handoff file.
