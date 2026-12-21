@@ -60,6 +60,14 @@ Style risk: the tool leans pixel art; Hiraya is painted 2D (KI-ART-009).
 4. ART-003 placeholders under `client/assets/_placeholder/` (spec: asset_spec §9) once style is settled; then ART-004 with `beast_ph_01`.
 5. Decisions still waiting on the director: **Option A** (spend the first Pro month on style test + 1 Beast + Tamer proof, then buy the rest), whether $20 is one month or monthly and inside the ₱8,300, generative-fill price, who operates Studio edits.
 
+## 6b. Parked references (director: "use those repos for later", 2026-12-21). Not installed; nothing copied
+| Repo | License | Use later |
+|---|---|---|
+| https://github.com/gamedev-skills/awesome-gamedev-agent-skills | Apache-2.0 | Candidates to copy as reference, after reading in full: `create-game-assets`, `godot-animation`, `godot-shaders` (also `godot-ui-control`, `game-ui-ux`). Don't run its install command: it adds 82 skills and edits `CLAUDE.md` (director-owned) |
+| https://github.com/WU-HAOTIAN34/2dimg2motion | MIT | Ideas only: identity-lock prompts, frame-count check, base-image standardizing. It redraws whole frames, not cutout rigs |
+| https://github.com/asaeed/sprite-animation-skill | **no repo license found** (examples have their own notices) | Read-only guidance: segmented-rig limits, sheet audit, staged acceptance. Don't copy text; don't run `install.sh` |
+Idea to test in ART-004 (PROPOSED, not decided): compare a cutout rig with GameLabStudio image → video → spritesheet for the same Beast. Credits ≈ 2 per clip (low) to 5 (standard); risks are the 2048² atlas limit, phone memory and frame-to-frame drift.
+
 ## 7. Rules that are easy to miss
 - Every commit updates `documentation/handoff/art.md` (Current state, Requests, one new log entry `H-ART-0010` next) and the ENG/DES "From ART" notes; merge to `main`.
 - Don't edit the GDD, `data/`, `tools/`, or `client/` outside `client/assets/`. Label everything CLIENT-APPROVED / PROPOSED / TBD / TECHNICAL REQUIREMENT. Never invent values.

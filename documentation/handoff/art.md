@@ -45,6 +45,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0010 — 2026-12-21 — Outside skill repos reviewed and parked
+- Task: research (director asked "can we use this?")
+- Changed: documentation/art/session_handoff.md (§6b), documentation/handoff/art.md
+- Why: the director shared three GitHub repos; ART read them read-only (nothing installed or copied) and the director decided to use them later
+- Affects: none. ENG/DES: no action
+- Verified: licenses read from each repo (Apache-2.0, MIT, none found); no scripts were run
+- Not done: reading any skill in full; copying anything; the cutout-rig vs video-spritesheet comparison (an idea for ART-004)
+
 ### H-ART-0009 — 2026-12-21 — Auth check run (401), catch-up file rewritten
 - Task: setup
 - Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
