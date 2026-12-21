@@ -51,7 +51,9 @@ When an answer arrives: record it in `decisions.md` (new D-ART row), update the 
   come from third-party listings only, with sources in `production_plan.md` §2.1. Don't present them as verified.
 - The ART session has no GameLabStudio account and can't generate images. The workflow (D-ART-003) is: ART writes
   prompt packs → the operator generates → ART does QA, slicing, rigs and import.
-- The GitHub remote had no `main`. Only `claude/relaxed-galileo-0f2r49` exists (2 commits). `git push` prints
+- The GitHub remote has no `main`. At the end of this session it also had `claude/stoic-bohr-s18sby` (the remote HEAD)
+  and `claude/vibrant-allen-93uzbr`, probably the DES and ENG sessions. Check them for ENG-001 and DES briefs
+  (`git fetch origin <branch>`; read their handoff files). Don't merge them into this branch without director approval. `git push` prints
   "push negotiation failed; proceeding anyway". The push still succeeds; check with `git ls-remote origin`.
 - Commits so far used author `Claude <noreply@anthropic.com>` with the session's co-author trailer.
 
