@@ -244,4 +244,37 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect(await battles.cancel(a, poi.id)).toEqual({ persisted: false });
     expect((await rows(a)).some((x) => x.id === poi.id)).toBe(false);
   });
+
+  it("Q-FM4/U2: the setup view discloses only species, level and count of the active enemy Beasts; no stats, cards, rarity, capture data or RNG", async () => {
+    const a = await tamer();
+    const r = await walkUntilEncounter(a);
+    for (const v of [r.battle.view, await battles.open(a, r.battle.view.id), (await battles.active(a))!]) {
+      expect(v.setup).toMatchObject({ encounterId: v.id, kind: "wild", habitat: r.habitat, npcId: null });
+      expect(v.setup!.enemy.length).toBeGreaterThanOrEqual(1);
+      expect(v.setup!.enemy).toHaveLength(wildOf(v).length);
+      for (const e of v.setup!.enemy) expect(Object.keys(e).sort()).toEqual(["level", "speciesId", "uid"]);
+      for (const u of wildOf(v)) expect(Object.keys(u).sort()).toEqual(["level", "side", "speciesId", "uid"]);
+      expect(v.state.rng).toEqual({});
+      expect(v.state.order).toEqual([]);
+      const text = JSON.stringify(v);
+      for (const hidden of ["captureBase", "expYield", "cooldowns", "rarity"]) expect(text.includes(`"${hidden}"`) && wildOf(v).some((u) => hidden in u)).toBe(false);
+      expect(v.setup!.formation.reserve.length).toBeLessThanOrEqual(3);
+    }
+    await battles.cancel(a, r.battle.view.id);
+  });
+
+  it("U6: a saved Beast that is no longer battle-ready is reported as a correction in the setup view (never silently)", async () => {
+    const a = await tamer();
+    const ids = (await q("SELECT id FROM beasts WHERE account_id = $1 ORDER BY created_at, id", [a])).map((x) => x.id as string);
+    await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_02', 'tamed', 10, 9999, 6, 'starter')", [a]);
+    const all = (await q("SELECT id FROM beasts WHERE account_id = $1 ORDER BY created_at, id", [a])).map((x) => x.id as string);
+    await db().client.query("INSERT INTO formations (account_id, positions, reserve) VALUES ($1, $2, $3)", [a, JSON.stringify({ front: all[0], mid: all[1], back: all[2] }), JSON.stringify([all[3]])]);
+    await db().client.query("UPDATE beasts SET hp = 0 WHERE id = $1", [all[1]]);   // the saved Mid Beast fainted since
+    expect(ids).toHaveLength(3);
+    const r = await walkUntilEncounter(a);
+    const v = r.battle.view;
+    expect(v.setup!.corrections).toEqual([{ position: "mid", was: all[1], now: all[3] }]);
+    expect(v.setup!.formation.positions).toEqual({ front: all[0], mid: all[3], back: all[2] });
+    expect((await q("SELECT positions FROM formations WHERE account_id = $1", [a]))[0].positions.mid).toBe(all[1]);   // the saved default is untouched
+  });
 });

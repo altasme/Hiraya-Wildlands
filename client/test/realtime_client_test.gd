@@ -173,3 +173,70 @@ func test_make_command_builds_each_kind_and_demands_a_choice_when_needed() -> vo
 	assert_dict(RealtimeClient.make_command({"type": "capsule", "targets": ["e0"]}, "p0", 3, "e0")).is_equal({"type": "capsule", "uid": "p0", "seq": 3, "target": "e0"})
 	assert_dict(RealtimeClient.make_command({"type": "flee"}, "p0", 3)).is_equal({"type": "flee", "uid": "p0", "seq": 3})
 	assert_dict(RealtimeClient.make_command({"type": "switch", "reserve": ["p2"]}, "p0", 3)).is_empty()
+
+# ---- retry contract (D-ENG-041, KI-ENG-045) and the pre-battle messages (KI-ENG-041/044) ------------------------------------
+
+func _ready_client() -> RealtimeClient:
+	var c := _client()
+	c.open()
+	sockets[0].ready_state = WebSocketPeer.STATE_OPEN
+	c._process(0.0)
+	sockets[0].inbox.append('{"type":"auth_ok"}')
+	c._process(0.0)
+	return c
+
+func test_retry_resends_the_exact_command_with_the_same_seq_after_a_reconnect() -> void:
+	var c := _ready_client()
+	var cmd := {"type": "basic_attack", "uid": "p0", "seq": 7, "target": "e0"}
+	c.send_command("b1", cmd, "cmd")
+	assert_bool(c.has_in_flight()).is_true()
+	var first: Dictionary = sockets[0].sent[-1]
+	# the connection drops before the reply arrives
+	sockets[0].ready_state = WebSocketPeer.STATE_CLOSED
+	sockets[0].close_code = 1006
+	c._process(0.0)
+	c._process(1.5)
+	sockets[1].ready_state = WebSocketPeer.STATE_OPEN
+	c._process(0.0)
+	sockets[1].inbox.append('{"type":"auth_ok"}')
+	c._process(0.0)
+	var retried: Dictionary = sockets[1].sent[-1]
+	assert_dict(retried).is_equal(first)                       # same battleId, same payload, same seq, same ref
+	assert_int(int(retried.command.seq)).is_equal(7)
+	assert_bool(c.has_in_flight()).is_true()                   # still unanswered
+
+func test_the_reply_clears_the_in_flight_command_and_nothing_is_retried() -> void:
+	var c := _ready_client()
+	c.send_command("b1", {"type": "defend", "uid": "p0", "seq": 3}, "cmd")
+	c.handle_text('{"type":"battle_events","battleId":"b1","events":[],"view":{"id":"b1"}}')
+	assert_bool(c.has_in_flight()).is_false()
+	assert_bool(c.retry_in_flight()).is_false()
+	var n: int = sockets[0].sent.size()
+	c.retry_in_flight()
+	assert_int(sockets[0].sent.size()).is_equal(n)
+
+func test_a_refused_command_is_not_retried_and_the_payload_is_a_copy() -> void:
+	var c := _ready_client()
+	var cmd := {"type": "defend", "uid": "p0", "seq": 3}
+	c.send_command("b1", cmd, "cmd")
+	cmd["seq"] = 99                                            # changing the caller's dictionary must not change what is retried
+	assert_int(int(c._in_flight.command.seq)).is_equal(3)
+	c.handle_text('{"type":"error","ref":"cmd","code":"stale_command","message":"x"}')
+	assert_bool(c.has_in_flight()).is_false()
+
+func test_open_confirm_cancel_messages_and_replies() -> void:
+	var c := _ready_client()
+	var got: Array = []
+	c.battle_opened.connect(func(v: Dictionary) -> void: got.append(["opened", v.id]))
+	c.battle_cancelled.connect(func(id: String, persisted: bool) -> void: got.append(["cancelled", id, persisted]))
+	c.open_battle("b1", "open")
+	assert_dict(sockets[0].sent[-1]).is_equal({"type": "battle_open", "battleId": "b1", "ref": "open"})
+	c.confirm_battle("b1", {}, "confirm")
+	assert_dict(sockets[0].sent[-1]).is_equal({"type": "battle_confirm", "battleId": "b1", "ref": "confirm"})
+	c.confirm_battle("b1", {"front": "x", "mid": "y"}, "confirm")
+	assert_dict(sockets[0].sent[-1].formation).is_equal({"front": "x", "mid": "y"})
+	c.cancel_battle("b1", "cancel")
+	assert_dict(sockets[0].sent[-1]).is_equal({"type": "battle_cancel", "battleId": "b1", "ref": "cancel"})
+	c.handle_text('{"type":"battle_opened","ref":"open","battleId":"b1","view":{"id":"b1"}}')
+	c.handle_text('{"type":"battle_cancelled","ref":"cancel","battleId":"b1","persisted":true}')
+	assert_array(got).is_equal([["opened", "b1"], ["cancelled", "b1", true]])

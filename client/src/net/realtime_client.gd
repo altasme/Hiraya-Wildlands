@@ -11,6 +11,8 @@ signal battle_state(view: Dictionary)
 signal battle_none
 signal battle_events(battle_id: String, events: Array, view: Dictionary)
 signal server_error(code: String, message: String, ref: String)
+signal battle_opened(view: Dictionary)     # the pre-battle confirmation of a pending encounter is open (view.setup holds what may be shown)
+signal battle_cancelled(battle_id: String, persisted: bool)   # persisted = a wild encounter stays and returns to Pending (same encounter, no reroll)
 
 enum State { DISCONNECTED, CONNECTING, AUTHENTICATING, READY }
 
@@ -32,6 +34,12 @@ var _intentional_close := false
 var _attempt := 0
 var _wait := 0.0
 var _reconnect_pending := false      # set while a retry is scheduled or running; cleared by auth_ok
+## RETRY CONTRACT (D-ENG-041, KI-ENG-045). The last battle command is kept EXACTLY as it was sent (same battleId, same payload, same `seq`)
+## until the server answers it (battle_events for that battle, or a fresh battle_state / battle_none). After a reconnect the client
+## resends that identical payload once: the server either applies it (it never arrived) or returns the stored events of the original
+## application (it arrived, the reply was lost). It never rebuilds the command or takes a new `seq` for a retry. A client that omits `seq`
+## gets no replay protection (KI-ENG-045).
+var _in_flight: Dictionary = {}      # {battleId, command, ref} or empty
 
 func _init() -> void:
 	var env := OS.get_environment("HIRAYA_WS_URL")
@@ -99,7 +107,38 @@ func resume(ref := "") -> void:
 	_send(_with_ref({"type": "battle_resume"}, ref))
 
 func send_command(battle_id: String, command: Dictionary, ref := "") -> void:
-	_send(_with_ref({"type": "battle_command", "battleId": battle_id, "command": command}, ref))
+	_in_flight = {"battleId": battle_id, "command": command.duplicate(true), "ref": ref}
+	_send_in_flight()
+
+## True while a command has been sent and not yet answered.
+func has_in_flight() -> bool:
+	return not _in_flight.is_empty()
+
+## Resends the unanswered command, byte for byte (same seq). Called automatically after a reconnect; safe to call again.
+func retry_in_flight() -> bool:
+	if _in_flight.is_empty():
+		return false
+	_send_in_flight()
+	return true
+
+func _send_in_flight() -> void:
+	_send(_with_ref({"type": "battle_command", "battleId": _in_flight.battleId, "command": _in_flight.command}, str(_in_flight.ref)))
+
+## Opens the pre-battle confirmation of a pending encounter. Idempotent: the same encounter every time.
+func open_battle(battle_id: String, ref := "") -> void:
+	_send(_with_ref({"type": "battle_open", "battleId": battle_id}, ref))
+
+## Confirms the formation (server validates, locks and starts the battle in one step). `formation` = {front, mid, back} Beast ids for THIS battle
+## only (never saved as the default); leave it empty to use the formation the server proposed. Repeating this never starts a second battle.
+func confirm_battle(battle_id: String, formation := {}, ref := "") -> void:
+	var m := {"type": "battle_confirm", "battleId": battle_id}
+	if not formation.is_empty():
+		m["formation"] = formation
+	_send(_with_ref(m, ref))
+
+## Cancels before confirmation. A wild encounter stays (Pending); an NPC or discovery point is simply available again.
+func cancel_battle(battle_id: String, ref := "") -> void:
+	_send(_with_ref({"type": "battle_cancel", "battleId": battle_id}, ref))
 
 func _with_ref(m: Dictionary, ref: String) -> Dictionary:
 	if ref != "":
@@ -156,11 +195,21 @@ func handle_text(text: String) -> void:
 			if _reconnect_pending:
 				_reconnect_pending = false
 				reconnected.emit()
+				retry_in_flight()
 		"battle_none":
+			_in_flight = {}
 			battle_none.emit()
 		"battle_state":
 			battle_state.emit(m.view)
 		"battle_events":
+			if not _in_flight.is_empty() and str(m.battleId) == str(_in_flight.battleId):
+				_in_flight = {}
 			battle_events.emit(str(m.battleId), m.events, m.view)
+		"battle_opened":
+			battle_opened.emit(m.view)
+		"battle_cancelled":
+			battle_cancelled.emit(str(m.battleId), bool(m.get("persisted", false)))
 		"error":
+			if not _in_flight.is_empty() and ref != "" and ref == str(_in_flight.ref):
+				_in_flight = {}              # the server refused it (stale, not your turn, ...): it will not be retried
 			server_error.emit(str(m.get("code", "")), str(m.get("message", "")), ref)

@@ -16,7 +16,19 @@ export class BattleError extends Error {
     this.status = status;
   }
 }
-export interface BattleView { id: string; kind: string; status: "setup" | "active" | "ended"; /** only in setup: `pending` = shown or cancelled (the encounter persists), `setup` = confirmation open */ phase: "pending" | "setup" | null; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
+export interface BattleView { id: string; kind: string; status: "setup" | "active" | "ended"; /** only in setup: `pending` = shown or cancelled (the encounter persists), `setup` = confirmation open */ phase: "pending" | "setup" | null; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null; /** only in setup: what the pre-battle confirmation may show (formation_setup.md §2, Q-FM4/U2) */ setup?: SetupInfo }
+/**
+ * What the confirmation view may know. Q-FM4 / U2 (approved, D-DES-038): only what the first battle frame shows for the enemy side - the active Beasts' species and level
+ * (and the NPC's identity); never reserves, stats, cards, rarity, capture chance or rewards. Everything else is removed from the setup `state` too (see `redactSetup`).
+ */
+export interface SetupInfo {
+  encounterId: string; kind: string; habitat: string | null; npcId: string | null;
+  enemy: Array<{ uid: string; speciesId: string; level: number }>;
+  /** the formation this battle will use (saved formation, corrected for Beasts that are not battle-ready) */
+  formation: { positions: Record<RowName, string | null>; reserve: string[] };
+  /** positions the server replaced because the saved Beast is no longer battle-ready (U6) */
+  corrections: Array<{ position: RowName; was: string; now: string | null }>;
+}
 /** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
 export type BattleContext = { npc: string } | { poi: string };
 export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; /** the final state: current HP of every unit */ state: BattleState; at: Date }
@@ -80,18 +92,44 @@ export class BattleService {
       `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, phase, habitat, result, updated_at, created_at, context) VALUES ($1, $2, $3, $4, $5, $6, 'setup', $7, $8, NULL, $9, $9, $10) RETURNING id`,
       [accountId, config.kind, aiProfile, config, state, state.seq, phase, persistent?.habitat ?? null, this.now(), context],
     ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle or an unresolved encounter") : e; });
-    return { view: { id: ins.rows[0].id as string, kind: config.kind, status: "setup", phase: phase as "pending" | "setup", seq: state.seq, state, legal: [], result: null }, events: [] };
+    const id = ins.rows[0].id as string;
+    return { view: await this.setupView({ id, account_id: accountId, kind: config.kind, context, habitat: persistent?.habitat ?? null, phase, config, state }), events: [] };
+  }
+
+  /** The setup view: the state with the enemy side and the RNG removed, plus the facts the confirmation screen may show. */
+  private async setupView(r: { id: string; account_id: string; kind: string; context: BattleContext | null; habitat: string | null; phase: string | null; config: BattleConfig; state: BattleState }): Promise<BattleView> {
+    const st = r.state;
+    const rows = st.rows.player;
+    const position = (x: RowName): string | null => rows[x] ?? null;
+    const positions = { front: position("front"), mid: position("mid"), back: position("back") };
+    const active = new Set(Object.values(positions).filter((x): x is string => x !== null));
+    const enemyRows = st.rows.enemy;
+    const enemy = ROWS.map((x) => enemyRows[x]).filter((u): u is string => !!u).map((u) => ({ uid: u, speciesId: st.units[u]!.speciesId, level: st.units[u]!.level }));
+    const saved = (await this.pool.query<{ positions: Record<string, string | null> }>("SELECT positions FROM formations WHERE account_id = $1", [r.account_id])).rows[0];
+    const corrections: SetupInfo["corrections"] = [];
+    if (saved) for (const x of ROWS) { const was = saved.positions[x] ?? null; if (was && positions[x] !== was) corrections.push({ position: x, was, now: positions[x] }); }
+    const units: Record<string, BattleState["units"][string]> = {};
+    for (const [uid, u] of Object.entries(st.units)) {
+      if (u.side === "player") units[uid] = u;
+      else if (enemy.some((e) => e.uid === uid)) units[uid] = { uid, side: "enemy", speciesId: u.speciesId, level: u.level } as BattleState["units"][string];   // nothing else of an enemy is sent
+    }
+    const state: BattleState = { ...st, units, party: { player: st.party.player, enemy: enemy.map((e) => e.uid) }, order: [], current: null, rng: {} as BattleState["rng"] };
+    const npcId = r.context && "npc" in r.context ? r.context.npc : null;
+    return {
+      id: r.id, kind: r.kind, status: "setup", phase: r.phase as "pending" | "setup" | null, seq: st.seq, state, legal: [], result: null,
+      setup: { encounterId: r.id, kind: r.kind, habitat: r.habitat, npcId, enemy, formation: { positions, reserve: st.party.player.filter((u) => !active.has(u)) }, corrections },
+    };
   }
 
   /** Opens the confirmation of a pending encounter (pending -> setup). Idempotent; the encounter is the same one every time. */
   async open(accountId: string, battleId: string): Promise<BattleView> {
     await this.expireIdle();
     const r = await this.pool.query<Row>("UPDATE battles SET phase = 'setup' WHERE id = $1 AND account_id = $2 AND status = 'setup' RETURNING *", [battleId, accountId]);
-    if (r.rows[0]) return this.fromRow(r.rows[0]);
+    if (r.rows[0]) return this.setupView(r.rows[0]);
     const cur = await this.pool.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId]);
     if (!cur.rows[0]) throw new BattleError("not_found", 404, "no such battle");
     if (cur.rows[0].status === "expired") throw new BattleError("encounter_expired", 410, "this encounter is over");
-    return this.fromRow(cur.rows[0]);   // already started: returned unchanged
+    return this.fromRowAsync(cur.rows[0]);   // already started: returned unchanged
   }
 
   /**
@@ -107,7 +145,7 @@ export class BattleService {
       const row = r.rows[0];
       if (!row) throw new BattleError("not_found", 404, "no such battle");
       if (row.status === "expired") throw new BattleError("encounter_expired", 410, "this encounter is over");
-      if (row.status !== "setup") { await c.query("ROLLBACK"); return { view: this.fromRow(row), events: [] }; }
+      if (row.status !== "setup") { await c.query("ROLLBACK"); return { view: await this.fromRowAsync(row), events: [] }; }
       const config: BattleConfig = formation ? this.withFormation(row.config, formation) : row.config;
       let created;
       try { created = createBattle(config, this.data); } catch (e) { throw new BattleError("invalid_formation", 400, (e as Error).message); }
@@ -166,7 +204,7 @@ export class BattleService {
   async active(accountId: string): Promise<BattleView | null> {
     await this.expireIdle();
     const r = await this.pool.query<Row>("SELECT * FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId]);
-    return r.rows[0] ? this.fromRow(r.rows[0]) : null;
+    return r.rows[0] ? this.fromRowAsync(r.rows[0]) : null;
   }
 
   /** Snapshot for resuming (CR-20). Only the owner can read a battle. */
@@ -174,7 +212,7 @@ export class BattleService {
     await this.expireIdle();
     const r = await this.pool.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId]);
     if (!r.rows[0]) throw new BattleError("not_found", 404, "no such battle");
-    return this.fromRow(r.rows[0]);
+    return this.fromRowAsync(r.rows[0]);
   }
 
   /** Applies one player command, then plays the AI until the player is up again or the battle ends. Stale commands are rejected. */
@@ -270,6 +308,7 @@ export class BattleService {
   private view(id: string, kind: string, state: BattleState): BattleView {
     return { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state, legal: legalActions(state, this.data), result: state.result };
   }
+  private async fromRowAsync(r: Row): Promise<BattleView> { return r.status === "setup" ? this.setupView(r) : this.fromRow(r); }
   private fromRow(r: Row): BattleView {
     const v = this.view(r.id, r.kind, r.state);
     return r.status === "setup" ? { ...v, status: "setup", phase: r.phase, legal: [] } : v;   // a battle in setup has no actions yet

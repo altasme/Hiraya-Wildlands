@@ -245,6 +245,8 @@ func show_recorded(first: Dictionary, steps: Array) -> void:
 ## A full snapshot from the server (first view, resume after a reconnect). It is authoritative: anything still playing is stopped,
 ## queued events are dropped, and the picture jumps to the snapshot.
 func _on_state(view: Dictionary) -> void:
+	if str(view.get("status", "")) == "setup":
+		return                              # a battle waiting for its confirmation belongs to PreBattleFlow
 	_gen += 1
 	_queue.clear()
 	if fx != null:

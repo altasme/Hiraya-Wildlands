@@ -142,6 +142,9 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
     const v = r.battle.view;
     expect(v).toMatchObject({ status: "setup", legal: [] });
     expect(r.battle.events).toEqual([]);                                                   // nothing has been played
+    expect(v.setup!.npcId).not.toBeNull();                                                 // NPC: identity and the Beasts on stage at round 1 only (Q-FM4/U2)
+    expect(v.setup!.enemy.length).toBeLessThanOrEqual(3);
+    expect(Object.values(v.state.units).filter((u) => u.side === "enemy")).toHaveLength(v.setup!.enemy.length);   // reserve Beasts are not sent
     expect((await formation.get(a)).locked).toBe(false);                            // a battle that has not started does not lock the saved default (formation_setup.md §9.4)
     expect(await code(battles.command(a, v.id, { type: "defend", uid: v.state.current!, seq: v.seq }))).toBe("battle_not_started");
     expect(await code(formation.save(a, { positions: { front: ids[3]! }, reserve: [] }))).toBe("no_error");

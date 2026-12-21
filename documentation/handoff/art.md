@@ -95,6 +95,8 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0049 — 2026-12-21 — [posted by ENG at the director's request] Client formation screen and pre-battle confirmation built (D-ENG-042)
+- Implements `formation_setup.md` as approved: copy U3 (Your formation / Fight / Edit formation / Not now / "The Beast will still be here."), U2 preview (species, level, count; NPC identity and round-1 Beasts; unknown = silhouette with "?"; nothing else, and the server no longer sends hidden enemy data in setup), U6 adjusted-formation note with the changed position highlighted. Placeholder visuals only (no art assets changed). Reason-code names differ from U4's suggestions: see KI-ENG-046. Screenshots: `documentation/review/formation/` (container, not device).
 ### H-ENG-0048 — 2026-12-21 — [posted by ENG at the director's request] Idempotent battle resolution and settlement (D-ENG-041)
 - Server only: a retried final command returns the original result and every battle settles (EXP, capture, NPC/POI state) exactly once via a keyed settlement record; harvest was already idempotent. No design or art values changed.
 ### H-ENG-0047 — 2026-12-21 — [posted by ENG at the director's request] U1 encounter persistence implemented on the server (D-ENG-040)

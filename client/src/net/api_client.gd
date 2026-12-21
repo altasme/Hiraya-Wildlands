@@ -71,6 +71,14 @@ func harvest_preview(beast_id: String) -> Dictionary:
 func harvest(beast_id: String, idem_key: String, expected_be_micro: int) -> Dictionary:
 	return await _call("POST", "/beasts/%s/harvest" % beast_id, {"idemKey": idem_key, "expectedBeMicro": expected_be_micro, "confirm": true}, true)
 
+## The saved formation (positions front/mid/back, reserve, version) with the party's Beasts. Server values only.
+func formation() -> Dictionary:
+	return await _call("GET", "/formation", null, true)
+
+## Saves the DEFAULT formation (out of battle only). `expected_version` guards against a change made elsewhere.
+func save_formation(positions: Dictionary, reserve: Array, expected_version: int) -> Dictionary:
+	return await _call("PUT", "/formation", {"positions": positions, "reserve": reserve, "expectedVersion": expected_version}, true)
+
 ## Balances and the last entries of each ledger (UX wallet.md). Server values only.
 func wallet() -> Dictionary:
 	return await _call("GET", "/wallet", null, true)
