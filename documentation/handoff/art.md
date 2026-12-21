@@ -5,6 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
+- Pending: ART-012 world-art expansion PROPOSAL (`documentation/art/world_art_plan.md`) awaiting director approval of sequence, ART-013 credit cap, reference-access option
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -47,6 +48,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0013 — 2026-12-21 — World art expansion: inspection and proposal (ART-012)
+- Task: ART-012 (proposal only)
+- Changed: documentation/art/world_art_plan.md (new), documentation/handoff/art.md
+- Why: director directive to expand ART into a complete world-art identity; the directive asks to inspect first and propose the sequence
+- Affects: DES — questions D-1…D-6 (region identity, encounter-zone look, POIs, placement, settlements, lore); ENG — confirmations E-1…E-6 (ground method, occlusion/y-sort, collision authoring, camera/min device, lighting, texture budget). DIR — approve sequence, ART-013 cap (25 planned / 45 hard credits), reference-access option, architecture rule
+- Verified: inspection of repo and GDD only; no asset, scene or credit work in this entry
+- Not done: world_art_bible.md, environment_art_standards.md, environment_asset_pipeline.md, expanded style_refs, forest proof; client/assets/ still does not exist (ART-003); no references could be researched (environment reaches gamelabstudio.co only)
+
 ### H-ART-0012 — 2026-12-21 — ART-001 style guide v0.1 and style_refs prompt pack
 - Task: ART-001
 - Changed: documentation/art/style_guide.md (new), documentation/art/prompts/style_refs.md (new), documentation/art/asset_tracker.md, documentation/handoff/art.md, "From ART" notes in the design and engineering handoffs; merged `main` into this branch (conflict only in this file, kept both sides)
