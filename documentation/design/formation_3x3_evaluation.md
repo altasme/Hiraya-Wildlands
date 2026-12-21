@@ -3,6 +3,9 @@
 Owner: DES. Date: 2026-12-21. Requested by the director. **Evaluation only. No rule or value is changed**; the approved rules stay in force until a separate decision (D-DES-030 records this evaluation, not an approval).
 Labels: **CA** client-approved · **P** proposed · **DIR** director-approved · **TBD** · **ANALYSIS** (abstract model, not the engine).
 
+> **DIRECTOR DECISION 2026-12-21 (D-DES-031): Q-F1 approved in principle.** The staged ladder in §8a is approved as a framework: board capacity is a data-driven ceiling, independent of active count and party capacity. **Stage 0 (VS-1) is the only stage in force.** Stages 1 and 2 are **future proposals, not implementation authorization**; each needs its own design, balance, technical and playtest validation before adoption. Unchanged: Front → Mid → Back target priority; reserves stay in the party panel, never on the battlefield; no change to combat rules, card costs or party limits for VS-1. **Q-F2–Q-F6 remain unresolved; nothing is inferred from the Q-F1 approval.** The "Recommended path" below is superseded where it differs from §8a (Stage 1 and 2 numbers are the director's).
+
+
 ## 0. Summary and recommendation
 - **The 3×3 concept does not contradict a CLIENT-APPROVED item.** CA fixes *three rows* (Front/Mid/Back), first-occupied-row target priority, bypass cards, per-Beast AP. "One slot per row", "active 3", "party 6" are **PROPOSED** (GDD §8.3, D-09). The NPC cap 3 is director-approved (D-DES-016) and is a per-NPC data field.
 - **Nine active Beasts per side is not recommended for VS-1 or as the first expansion.** It roughly triples player decisions per battle (ANALYSIS: 10.8 → 32.4), needs at least nine tamed Beasts, invalidates every balance result so far (all validated at ≤3 active), and the engine and card set do not support it yet.
@@ -92,6 +95,14 @@ With up to three Beasts per row, these gaps appear:
 | 2 3×3 | 3 | 6 | 9 | per NPC data, up to 6 | Stage 1 playtest; economy/progression review; card AoE re-costing; director decision on party 9 |
 | 3 full | 3 | 9 | ≥ 9 | up to 9 | only with a clear gameplay case; not recommended |
 
+### 8a. Approved ladder (D-DES-031, director)
+| Stage | Slots (per side) | Active Beasts | Party capacity | Status |
+|---|---:|---:|---:|---|
+| Stage 0: VS-1 | 3 (1 per row) | 3 | 6 | **in force (baseline)** |
+| Stage 1: Expansion | 6 (2 per row) | 4 | 6 | future proposal, not authorized |
+| Stage 2: Advanced | 9 (3 per row) | 6 | 9 | future proposal, not authorized |
+Conditions: separate design, balance, technical and playtest validation per stage (gates in §8 and §9); Front → Mid → Back priority preserved; reserves in the party panel; VS-1 rules, card costs and party limits unchanged. Stage 3 (nine active) from §8 is **not** part of the approved ladder.
+
 ## 9. Implementation implications
 1. **ENG (core):** generalise `rows` to cells; add parameters `slots_per_row`, `active_cap`, `party_cap` read from data; target selection within a row; reposition on a grid; replacement order; tests; balance_sim support. No change is made until approved.
 2. **ART/UI (presentation, can start without approval):** build the stage and battler layout so the number of slots per row comes from server state (1–3), keep row scale 0.8/0.64/0.52 as depth only, reserve space for damage numbers, and test legibility. **VS-1 renders one slot per row.** Do not draw nine cells in VS-1.
@@ -101,12 +112,12 @@ With up to three Beasts per row, these gaps appear:
 ## 10. Decisions and questions
 | ID | Question | Owner | Interim |
 |---|---|---|---|
-| Q-F1 | Approve the staged ladder (§8) and its principle "board size is a ceiling, not a rule"? | director | rules stay 1 / 3 / 6 |
-| Q-F2 | Within a row, does the player choose the target (§4.1)? | director (design) | not needed until Stage 1 |
-| Q-F3 | Do columns ever carry a rule (adjacency, column cards)? | director | no: row only |
-| Q-F4 | Acceptable battle length and decisions per battle (target, e.g. ≤ 2 min, TBD from playtest) | director / playtest | VS-1 playtest data |
-| Q-F5 | Party above 6 (taming cost and pay-to-win perception) | director / client | party 6 |
-| Q-F6 | Is "Auto/repeat last card" acceptable if boards grow? | director | none |
+| Q-F1 | **APPROVED IN PRINCIPLE 2026-12-21 (D-DES-031).** Approve the staged ladder (§8) and its principle "board size is a ceiling, not a rule"? | director | rules stay 1 / 3 / 6 |
+| Q-F2 | **UNRESOLVED.** Within a row, does the player choose the target (§4.1)? | director (design) | not needed until Stage 1 |
+| Q-F3 | **UNRESOLVED.** Do columns ever carry a rule (adjacency, column cards)? | director | no: row only |
+| Q-F4 | **UNRESOLVED.** Acceptable battle length and decisions per battle (target, e.g. ≤ 2 min, TBD from playtest) | director / playtest | VS-1 playtest data |
+| Q-F5 | **UNRESOLVED.** Party above 6 (taming cost and pay-to-win perception) | director / client | party 6 |
+| Q-F6 | **UNRESOLVED.** Is "Auto/repeat last card" acceptable if boards grow? | director | none |
 The earlier "nine per side" exploration is now treated as an **intended concept under evaluation, not a rule** (KI-DES-031 replaces KI-DES-029's "file not found").
 
 ## 12. Review of ART's 3×3 mockups (H-ART-0058, `documentation/art/ui/ui_battle_3x3_{desktop,android,bg_compare}_v3.png`)
