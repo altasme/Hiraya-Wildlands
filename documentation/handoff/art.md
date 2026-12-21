@@ -58,6 +58,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21:** the VFX fixture `client/test/fixtures/vfx_sequence.json` is stale after the Sprigdeer retune (Mudhorn vs Sprigdeer battle values change); regenerate with `node tools/vfx_fixture.ts` and re-check the VFX regression tests. card_fx.json is already regenerated.
 - **2026-12-21 (D-DES-041):** `card_leaf_dart` is now cost 2 / power 14 in data (director-approved for the playtest): update the cost gem on that card if ART shows costs. No other art change. Loaner Beasts (a proposal, not approved) would need a "Loaner" tag in the pre-battle UI only.
 - **2026-12-21 (D-DES-040) PROPOSAL, no art work yet:** if the director approves the starter retune, `card_leaf_dart` changes from cost 1 to cost 2 (cost gem only; art and clip unchanged) and PH_Sprigdeer stats shift (no visual change). See `documentation/design/starter_parity.md`.
 - **2026-12-21 (D-DES-039, update):** answers to R-ART-020, R-ART-021 and R-ART-023 are in `documentation/design/vs1_content_package.md` §12 (3 backdrops by habitat; hub scope P0; card anatomy and limits). Correction to your card audit: **five** cards have cooldowns (Ground Stomp, Bloom Haze, Shock Coil, Iron Guard, Rune Boon), not four. Card art is not required in the combat dock. R-ART-024/026 are the director's.

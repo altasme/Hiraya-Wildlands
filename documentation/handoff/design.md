@@ -103,6 +103,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0048 — 2026-12-21 — CI fix: regenerate client card FX data after the approved Sprigdeer retune
+- Task: director report "CI #317 failing: card_fx.json power 9 vs data 14". Director-instructed exception to the DES write scope (generated file under client/); output of the existing exporter only, no hand edit, no gameplay or balance change, the retune is NOT reverted
+- Changed: client/src/data/card_fx.json (`node tools/export_client_data/cards_fx.ts`; one line: card_leaf_dart power 9 -> 14)
+- Verified: `vitest run tools server/packages`: 267 tests passed incl. tools/export_client_data/test/cards_fx.test.ts; the one failing file is the DB-backed package test that needs the `pg` module, absent in this container (pre-existing). Godot/GdUnit and the real CI run were NOT run here
+- Stale and NOT regenerated: client/test/fixtures/vfx_sequence.json (regenerating with tools/vfx_fixture.ts changes it; Sprigdeer stats and Leaf Dart changed). battle_sequence.json is unchanged by regeneration. Left for ENG/ART because a Godot test replays it and I cannot run Godot
 ### H-DES-0047 — 2026-12-21 — DD-2a/b/c approved: starter retune applied, guided-fight spec, final sweeps, Tamer-gate access study (D-DES-041)
 - Task: director "Approved. Proceed with DD-2a, DD-2b and DD-2c" (DD-1 stays on HOLD). Groups: data (2 files: beast_ph_01.json, card_leaf_dart.json) + spec/evidence group (3 documents, scripts and outputs) + small text updates; records
 - Changed: data/beasts/beast_ph_01.json, data/cards/card_leaf_dart.json; documentation/design/guided_first_battle_spec.md, tamer_gate_access.md (new), starter_parity.md §10, progression.md, cards.md, vs1_content_package.md, vs1_content_acceptance.md, vs1_first_session.md, world/vs1_region.md, quests/vs1_quests.md, client_questions.md (Q-FM6); balance/starter/guided_paths.ts, balance/npc/{gate_party,gate_loaner}.ts (new), engine_check.ts (DATA_DIR, Warden L7), balance/out/final_*.md; decisions.md D-DES-041, known_issues.md KI-DES-044 update, 045 update, 047, 048
