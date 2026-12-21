@@ -21,6 +21,12 @@
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
 
 ## 3. Notes for other departments
+### From ART (H-ART-0071, 2026-12-21, at the director's request): VS-1 scale and spacing, please define the readability requirements (R-ART-016)
+- Files (all under `documentation/art/readability/`): `scale_audit_v6.md` (read first: assumptions, scale chain, reconciliation, overlap causes), `scale_audit_tables_v6.md` + `scale_audit_v6.json` (every Beast x row x 10 configurations), `overlap_audit_v6.json`, `scale_compare_v6.png` (current VS-1 / 3x3 stress / base 420 / base 525), `scale_backrow_true_size_v6.png` (1:1 pixels with a 1.5 cm bar), `readability_sheet_v5.png`, `readability_vs1_desktop_c1_nativescale.png`, `readability_3x3_desktop_stress.png`, `make_v6_scale_audit.py` (re-runnable).
+- Headline: the ART mockups scale Beasts by 0.714 x native px (base 300); DES's 1.5 cm check (vfx_review section 6) uses 1.0 x native (base 420). At native scale the Back row is 1.20-1.60 cm (phone A) / 1.30-1.73 cm (DES 6 in phone), but the columns overlap (Sparkeel/Scalewall 24 %, Hoodfang/Scalewall 13 %): about 72 % of the Sparkeel/Scalewall overlap is the mockup's narrow Back-Mid column pitch (221 vs 298 px), and a typical triple needs about 997 px per side at base 420 against 800 px (desktop) / 934 px (Android) available. Nothing was measured on a device; phones are assumptions.
+- Director's constraints: approved Beast proportions and silhouettes, size classes S/M/L and the VS-1 three-active-Beast configuration stay; 3x3 is a separate stress test, not approved. ART changes no scale, artwork dimension or spacing until DES and ENG have answered. Sprigdeer and Sparkeel were refined locally (colour/value only) and stay, subject to normal art review.
+- **Ask:** establish the visual readability requirements as numbers: the exact reading of "about 1.5 cm" (which dimension, rows, size classes, reference phone), whether the S class may fall below it, the overlap policy (what may overlap, what must never be covered, maximum silhouette overlap), whether 0.8 / 0.64 / 0.52 stays fixed, and the minimum open centre. ENG then assesses feasibility (R-ART-017); ART proposes layouts afterwards.
+
 ### From ART (added by ART at the director's request, 2026-12-21)
 - ART work is on `main` (`documentation/art/`). Open for you: R-ART-001 (Beast briefs with size class S/M/L; DES-005) and R-ART-004 (Tamer creation option counts, NPC dialogue portraits, Trainer Center interior).
 - R-DES-003 (per-Beast quote): estimate is ~33 generation operations per Beast; the ₱ figure waits on the GameLabStudio Pro limits (R-ART-003, director) and the ART-004 proof. Gap: KI-ART-003.
@@ -59,6 +65,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0039 — 2026-12-21 — Scale audit review and tracker update (D-DES-033)
+- Task: review ART scale audit v6 (H-ART-0070); update the eight-item tracker against ENG's Android pack
+- Changed: documentation/design/battlefield_scale.md (new), vfx_followthrough.md (§10), decisions.md (D-DES-033), known_issues.md (KI-DES-033), handoffs
+- Affects: ENG — scale baseline k=1.0, spacing, overlap test, phone plate compaction, fix panel/strip defects; ART — class floors, overlap metric, 3×3 stays a study
+- Verified: audit and ENG screenshots/logs read; Slow log checked against CR-03/CR-11; code check of `guarded`; figures are computed from assumed phones, not device measurements
+- Not done: physical-device capture, performance run, reader test, colour-vision tester; no rule changed; 3×3 constraints kept separate
 ### H-DES-0038 — 2026-12-21 — VFX open-check tracker (boundaries retained)
 - Task: director acknowledged D-DES-032; keep tracking Slow, Poison contrast, colour-blind, Android, performance
 - Changed: documentation/design/vfx_followthrough.md (§10 tracker T1–T8), handoffs
