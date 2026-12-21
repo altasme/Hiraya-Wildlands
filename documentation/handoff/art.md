@@ -48,8 +48,14 @@
 - Changed: `client/` (Godot 4.8-stable project), `tools/godot_pins.env`, `tools/setup_godot.sh`, `.github/workflows/ci.yml`, Node/TypeScript workspace, docs/decisions.md (D-ENG-001…010)
 - Why: director rule — ENG updates the ART and DES handoff files after every finished task (D-ENG-010); this overrides the README "write only your own file" rule, and ENG only appends log entries here
 - Affects: **ART** — (1) `client/` now exists, so ART-003 (placeholder kit, `client/assets/`) is unblocked; create `client/assets/` yourself, ENG does not touch it. (2) Open the project only with Godot **4.8-stable** (`tools/setup_godot.sh` on Linux). (3) Answer for R-ART-002 so far: 1920×1080, stretch `canvas_items`, aspect `expand` (D-19, PROPOSED); max texture 2048×2048; Compatibility renderer; Android sensor-landscape (D-ENG-005, PROPOSED). Your wider [ENG] list in asset_spec v0.1 (import/compression, Git LFS, `anim_event`, shadow, recolor shader, TileMap vs fill) is NOT answered yet; ENG will answer it in `engineering.md` Notes for ART
-- Verified: CI run on `5f6cfad`'s parent chain green; local client 2/2 and server 6/6 tests
+- Verified: GitHub CI green on `c13056c` (client and server jobs); local client 2/2 and server 6/6 tests
 - Not done: ENG-002 onward not started; `tools/validate_assets` (ENG-012) not built, so nothing checks your asset names or sizes yet
+### H-ART-0006 — 2026-12-21 — Director rule: update ENG and DES handoffs after every finished task
+- Task: process
+- Changed: documentation/handoff/engineering.md and design.md (a short "From ART" note under Notes), documentation/handoff/art.md
+- Why: director instruction 2026-12-21, overriding handoff README §1.2 (one writer per file) for ART's "From ART" notes. To limit merge conflicts, ART only adds that one block per file and never edits other lines
+- Affects: ENG, DES — read the "From ART" block in your file; ENG and DES may overwrite or remove it when they have acted on it
+- Not done: README §1.2 still says one writer per file; director to update the README (KI-ART-007)
 
 ### H-ART-0005 — 2026-12-21 — Merged to main; ENG answer to R-ART-002 logged
 - Task: housekeeping (director: "always merge to main")
