@@ -207,6 +207,12 @@
 - Next: ENG-009
 
 
+### H-ART-0062 — 2026-12-21 — Mudhorn enhancement probe (generated, 1 credit)
+- Approved: up to 3 credits for the Mudhorn-only probe. **Used 1 (56/250, 194 left); 2 approved credits unused.** Image-conditioned generation verified at 1536x1152.
+- Delivered: `documentation/art/enhancement/mudhorn/` (J1.png raw, mudhorn_enh_j1_cutout.png, cmp_J1_clean.png), `prompts/enh01_mudhorn_gen.py`, results in `beast_enhancement_plan.md` §7.
+- Verdict: clear quality gain (fur, materials, shading, face) but identity drift (horns, legs) and a style step beyond the approved storybook guide; magenta fringe remains. Approved assets unchanged.
+- NOT done: horn/leg restoration retry, cutout cleanup, battler/portrait/card rebuild, Godot check, style-guide change proposal, the other 7 Beasts.
+- Next: director picks accept / restore horns+legs (1 credit) / reject.
 ### H-ART-0061 — 2026-12-21 — Client feedback: Beast enhancement, Mudhorn probe (zero credits)
 - Client: enhance existing Beasts (premium look) without redesign; probe on one Beast first; no extra credits or vendor costs.
 - Delivered: `documentation/art/enhancement/beast_enhancement_plan.md`, `enhance_local_probe.py`, `probe_mudhorn_compare.png`, `probe_mudhorn_local_v1.png`. Approved assets unchanged. **0 credits spent (195 left).**

@@ -23,3 +23,12 @@ Risk: the generator may drift from the approved identity (it did on earlier re-r
 
 ## 4. Preserved / constraints
 Identity, element (earth), silhouette, painted 2D (no pixel art), size class and anchors (battler_anchor_spec) stay. Any new file replaces the old one only after director approval; the existing approved assets stay untouched until then. Cultural/originality rules unchanged.
+
+## 7. Result of the approved Mudhorn probe (H-ART-0062)
+Director approved up to 3 credits; **1 used (job f720cc72-af26-41bc-9fc3-d19e239f05f1, 1536x1152, reference = approved master M1), 2 unused. Total 56 of 250 used, 194 left.** Image-conditioned generation works at 1536x1152 for 1 credit (verified). Files in `documentation/art/enhancement/mudhorn/`: `J1.png` (raw, magenta background), `mudhorn_enh_j1_cutout.png` (1433x1044, local chroma key), `cmp_J1_clean.png` (approved vs enhanced), `cmp_J1.png`; script `prompts/enh01_mudhorn_gen.py`.
+- **Improved:** individually rendered fur and a clearer chest ruff, defined shoulder/foreleg/hock structure, chipped stones and ridged horn materials, hooves with split and texture, tail tuft, warm rim light, a more detailed brow and eye.
+- **Preserved:** earth element, mud-and-stone mound, pale chest, ear, brown palette, side view facing right.
+- **Drift to review (identity risk):** horns are longer, thinner and curve up (the approved horns are short and blunt, which is a distinguishing feature); legs are longer and slimmer; the body is a little more upright; the rendering is more detailed than the storybook style in the approved style guide (this is what the client asked for, but the style guide would need a change proposal if adopted for the roster).
+- **Technical flaws:** a faint magenta fringe remains on thin fur edges and in the rear-leg gap; the cutout needs a cleanup; it is 1433x1044 so the size class (battler height) must be rebuilt; no portrait/card/battler rebuilt; nothing tested in Godot.
+- **Not replaced:** the approved battler, portrait and card are unchanged.
+- Decision needed: (a) accept this as the enhancement direction, (b) accept it but with the horns and legs restored to the approved shape (one retry, 1 credit, prompt tweak), or (c) reject.
