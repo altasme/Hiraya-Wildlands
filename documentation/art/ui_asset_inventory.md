@@ -37,4 +37,5 @@ v0.2 additions: logo-derived brand assets (logo received: `documentation/art/bra
 | `ui/ui_battle_mockup_v3.png`, `ui_battle_android_v3.png`, `ui_battle_bg_compare_v3.png` | mockups done | 3 slots per side |
 | `brand/hiraya__logo_cutout_v1.png` | PROPOSED, ragged edges | cutout of the supplied logo |
 | `ui/ui_battle_3x3_desktop_v3.png`, `ui_battle_3x3_android_v3.png`, `ui_battle_3x3_bg_compare_v3.png` | mockups done (PROPOSED, pending DES review) | 3x3 per side, 18 positions; not a combat rule |
+| `battlefield_production_plan.md` + `ui/ui_battle_*_v4.png`, `ui_battlefield_zones_v4.png` | plan + mockups (PROPOSED) | background A approved as direction; final layers `bg_forest__*` and `stage__shadow` NOT built, awaiting plan + credit approval |
 
