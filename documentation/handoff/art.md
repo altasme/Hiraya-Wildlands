@@ -7,6 +7,7 @@
 - Blocked by: R-ART-003 (director must verify GameLabStudio Pro limits and terms) · R-ART-001 (Beast briefs) ·
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
+- Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49` (not `art/<slug>`, D-ART-002 / KI-ART-001). No PR opened; GitHub had no `main`
 
 ## 2. Requests to other departments
@@ -34,6 +35,14 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 ## 4. Log
+### H-ART-0004 — 2026-12-21 — Session handoff note
+- Task: session handoff
+- Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
+- Why: the session is ending; the next ART session needs the director direction, the pending answers and the environment facts in one place
+- Affects: none
+- Verified: paths and IDs cross-checked against the repo files
+- Not done: same as H-ART-0003; Option A approval and R-ART-003 still awaited
+
 ### H-ART-0003 — 2026-12-21 — GameLabStudio Pro production plan, asset spec v0.1, tracker
 - Task: ART-006 (part 1), ART-002; baseline import
 - Changed: documentation/art/production_plan.md, documentation/art/asset_tracker.md, documentation/art/asset_spec.md,
