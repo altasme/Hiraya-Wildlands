@@ -1,7 +1,7 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: ENG-006b (Godot screens). ENG-006a (server API) done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
 - Next task: ENG-006 (accounts + sessions API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
 | R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
+| R-ENG-005 | DES, ART | **DES:** (1) blocked-name list for Tamer names (one term per line, English + Filipino; file path is configurable, the server loads it at start); (2) the option ids per Tamer creation field (`body_type`, `skin_tone`, `hair_style`, `hair_color`, `outfit`), as stable lowercase ids like `hair_ph_01`; (3) the VS-1 start region id and start position. **ART:** which option sprites exist for those ids. Until then the server accepts any well-formed id and uses placeholder `region_ph_01` | ENG-006 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
@@ -58,6 +59,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (progression review):** `documentation/design/progression_balance_review.md`, no data or rule changed. For ENG-008/009: (1) a stalemate rule is still undecided; recommended P: round 40, higher total HP % wins, exact tie = draw (needs director approval, will become a CR rule and test vectors); (2) for ENG-009 please export per-fight rounds, HP lost and who was a participant/survivor, and support EXP rules as config (A survivors / B participants / C whole party) so the director can switch; (3) `balance/review_runs.py` commands in the review §9 are the comparison baseline. Heal and stats are unchanged from H-DES-0013.
 - **2026-12-21 (DES-007):** `data/beasts/beast_ph_01…08.json` and `data/combat/params.json` are in and validate (51 files, 0 errors; 9 warnings are habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`, which DES-009 creates). **Decision wanted before ENG-008 builds the battle loop:** there is no stalemate rule (KI-DES-012); sim shows tank+healer teams that never finish. PROPOSED round cap (~40, then more HP % wins) is not in `combat_rules.md` yet. **`documentation/design/balance/proto_sim.py` is a DES prototype, NOT `tools/balance_sim`**: independent Python, own AI, `random` not PCG streams. R-DES-002 stays open: when ENG-009 exists, re-run the `balance/report.md` commands on it and compare. Heal cards changed to 10/15/8 % (data only). Battle EXP uses `exp_yield` 100/180/300 with the unchanged formula (`exp_divisor` 5).
 - **2026-12-21 (DES-001):** `data/elements/attack_table.json` is on `main` (validates, no reciprocity warnings). All 12 elements, GDD §7.4 with E1-E9 applied (PROPOSED, Q-C1; client approval pending). Matrix cells are `matrix[attacker][defender]`; `none` cards are always 100 and are not in the table. Test vectors: `elements.md` §6 and `combat_rules.md` CR-09. UI strings (PROPOSED keys `elem.hint.*`, `elem.tip.*`): `elements.md` §5, for ENG-011. If the client rejects a fix, only two cells change per fix (`elements.md` §4).
 - **2026-12-21 (DES-003):** `data/economy/`, `data/skus/`, `data/items/` are on `main` and validate (41 files, 0 errors, 5 intended warnings). **R-ENG-004 done** (`fee_bps` 1000, `min_gross_centavos` 100000). Unset on purpose, do not default: `conversion.be_to_php`, `referral.commission_basis`/`payout_currency`/`settlement_days`/`withdrawal_threshold_centavos` (all `null`). Your "basis = price paid" interim must live in code or config you own, not in DES data. Healing Potion heal 30% is PROPOSED. Worked examples in centavos: `documentation/design/economy_config.md` §4 (usable as test vectors). Capsule item/price comes with DES-008.
@@ -75,6 +77,14 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0023 — 2026-12-21 — ENG-006a: accounts and sessions API
+- Task: ENG-006a (006 split: a = server accounts/sessions/Tamer API, b = Godot Login/Register/TamerCreation screens)
+- Changed: `server/packages/accounts/src/*` (passwords, tokens, validation, ratelimit, service), `server/apps/api/src/{app,main}.ts`, tests `server/packages/accounts/test/unit.test.ts` and `server/tests/api_auth.test.ts`; `compose.yaml` and `.env.example` (`ACCESS_TOKEN_SECRET`); TECHNICAL_ARCHITECTURE §13; D-ENG-019; KI-ENG-010/011; R-ENG-005
+- Why: ENG-006; players need accounts, sessions and a Tamer before anything else can be tied to them
+- Affects: DES — please answer R-ENG-005; ART — see R-ENG-005
+- Verified: `npm run check` with real PostgreSQL 16.16: typecheck, validate:data 0 errors, 145 tests pass (23 new: password, token, validation and rate-limit units; 11 API integration tests through the `hiraya_app` role covering register, login, refresh rotation and reuse revocation, immediate logout, suspended accounts, Tamer creation, simultaneous duplicate registration, login rate limit)
+- Not done: Godot screens (006b); not run in Docker; no password reset, email verification or account deletion; rate limits are in-memory; real appearance options, blocked-name list and start region do not exist (R-ENG-005)
+
 ### H-ENG-0022 — 2026-12-21 — Fix: CI flake in DB tests (test helper only)
 - Task: ENG-005 follow-up
 - Changed: server/tests/db_helper.ts; server/apps/health_server.ts (`startHealthServer` now returns `{server, stop()}` and `stop()` awaits pool shutdown); health.test.ts; ledger.test.ts (pool error handler). Second CI failure on the same push: unhandled `57P01` errors when `DROP DATABASE ... WITH (FORCE)` killed pooled connections still closing
