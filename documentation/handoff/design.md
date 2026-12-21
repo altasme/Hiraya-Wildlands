@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: DES-004 (combat spec) next; DES-002 done
-- Ready for others: client question log `documentation/design/client_questions.md` (every GDD §19 Q + new Q-P2, options, recommendation, interim build); GDD v2.1.1
+- Working on: nothing in progress; DES-002 and DES-004 done (documentation only)
+- Ready for others: `documentation/design/client_questions.md` (all §19 questions + Q-P2); `documentation/design/combat_rules.md` (CR-01…CR-23, worked examples, test vectors §25 for ENG-008); GDD v2.1.2
 - Blocked by: ENG-001 for DES-001 and DES-003 (they write `data/`; held per D-DES-002). Client answers per the question log
-- Next task: DES-004, then DES-001/DES-003 once ENG-001 merges
+- Next task: DES-001 + DES-003 once ENG-001 merges; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
 - Branch: `claude/stoic-bohr-s18sby` (environment exception, D-DES-003 / KI-DES-001); no PR opened — remote has no `main`
 
 ## 2. Requests to other departments
@@ -22,6 +22,7 @@
 ### For ENG
 - Q-P2 interim (D-DES-004): a refunded taming is recorded + flagged for operator review; never change the Beast automatically.
 - R-ENG-002 (sample beast/card/habitat) will be delivered with DES-001/DES-005 after ENG-001 creates `data/`.
+- Combat: build ENG-008 from `documentation/design/combat_rules.md`; §22 lists every data parameter, §25 the test vectors. Details N1–N13 are PROPOSED (D-DES-005) — keep them in data/config where possible so they can change.
 - Implement CLIENT-APPROVED economy values exactly from `data/economy/` (DES-003). Unset values
   (`be_to_php`, referral basis) must stay unset; don't default them.
 - Build combat to GDD §7–§8; every number from data.
@@ -29,6 +30,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0004 — 2026-12-21 — Combat specification (DES-004)
+- Task: DES-004
+- Changed: documentation/design/combat_rules.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§8 pointer, v2.1.2), documentation/decisions.md (D-DES-005)
+- Why: ENG-008 needs exact rules; GDD §8 had gaps (no way for reserves to enter after faints, modifier order after the min-1 clamp, status timing, first-turn AP)
+- Affects: ENG — ENG-008 rules and test vectors (§25); parameter names in §22 are suggestions for the ENG-002 schema. ART — none (no clip changes; `capture` clip already listed)
+- Ack: none
+- Verified: all worked-example numbers recomputed with a script (integer math); §7.4 table checked programmatically: every strong/weak pair is reciprocal for all 12 elements. No CA value changed
+- Not done: no card/status data (DES-006); no balance sim runs (needs ENG-009); combat model awaits client approval (D-09); N1–N13 await director/client review
 ### H-DES-0003 — 2026-12-21 — Client question log (DES-002) + Q-P2
 - Task: DES-002 (plus baseline import, separate commit)
 - Changed: documentation/design/client_questions.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§19 Q-P2, pointer, v2.1.1), documentation/decisions.md (D-DES-001…004), documentation/known_issues.md (KI-DES-001…003)
