@@ -1,6 +1,6 @@
 # Runbook: physical Android capture and performance run (VFX battle UI)
 
-Status: **APK BUILT, NOT RUN ON A DEVICE.** No Android device or emulator is available to ENG's container, so there is **no Android legibility
+Status: **APK BUILT, NOT RUN ON A DEVICE.** (The current pack, hub scene, install and ruler steps are in `android_capture_pack.md`; this file keeps the capture list and measurement background.) No Android device or emulator is available to ENG's container, so there is **no Android legibility
 or performance result** yet. Everything measured so far is `CONTAINER` or `EMULATION` (layout only, see `documentation/review/vfx_android/`).
 Primary device CONFIRMED by the director (2026-12-21): **Xiaomi Redmi 14C** (official spec: 6.88 in, 1640 × 720, 260 PPI, MediaTek Helio G81-Ultra, Mali-G52 MC2). RAM (director states 8 GB; the phone's MemTotal is still recorded), OS/HyperOS version and display settings are NOT assumed: read them from the phone first (§0b). A tablet is optional. The same phone is used for the readability AND the performance tests; the VS-1 three-active-Beast layout is the primary benchmark and 3×3 a separate future stress test. Also record the Godot stretch configuration (the scene prints canvas, window and density) and the landscape viewport. Owner of the run: the director or whoever holds the device; ENG reads the report.
 

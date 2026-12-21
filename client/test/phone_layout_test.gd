@@ -101,3 +101,12 @@ func test_world_scene_fits_and_has_touch_sized_steps() -> void:
 		assert_bool(_inside(b, host)).override_failure_message("step %s at %s in %s" % [d, b.get_global_rect(), host.get_global_rect()]).is_true()
 		assert_float(b.size.y).is_greater_equal(48.0 * 2.44 - 1.0)
 	assert_bool(_inside(w.find_child("Map", true, false) as Control, host)).is_true()
+
+func test_formation_editor_keeps_its_buttons_on_a_short_phone_screen() -> void:
+	var host := _host(PHONE)
+	var s := FormationScreen.for_editing({"positions": {"front": "b0", "mid": "b1", "back": ""}, "reserve": [], "version": 1, "beasts": _party(), "corrections": []}, null)
+	host.add_child(s)
+	await _settle()
+	for n in ["Close", "Save"]:
+		assert_bool(_inside(s.find_child(n, true, false) as Control, host)).override_failure_message("%s pushed off the screen" % n).is_true()
+	assert_object(s.find_child("Scroll", true, false)).is_not_null()

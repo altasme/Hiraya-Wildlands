@@ -123,10 +123,16 @@ func _rebuild() -> void:
 	_body.add_theme_constant_override("separation", 24)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_root.add_child(_body)
+	var scroll := ScrollContainer.new()               # the lists scroll (touch drag) so Fight / Save / Close stay on screen on a short phone
+	scroll.name = "Scroll"
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_body.add_child(scroll)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_theme_constant_override("separation", 10)
-	_body.add_child(left)
+	scroll.add_child(left)
 	_build_positions(left)
 	_build_reserve(left)
 	if mode == Mode.EDIT or _editing:
