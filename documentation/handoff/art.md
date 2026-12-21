@@ -283,6 +283,13 @@
 - Next: ENG-009
 
 
+### H-ART-0084 — 2026-12-21 — Card design assumptions updated; written dock layout proposal (0 credits, no visuals)
+- Director: DES's "card art not required in the dock" accepted. Compact resting cards may be text-and-glyph only; expanded/detail view keeps full Beast art; Leaf Dart cost 2 / power 14 applied when produced; H3b is an extra dock interaction requirement, no placement assumed. Continue tracking DES-1..6 and ENG-1..5; a **written** proposal is allowed, the revised visual proof is not until ENG confirms viewport/dock constraints and DES resolves the interaction questions; four reference cards unchanged; no more cards, credits or bulk production; session-start check continues, report only meaningful decisions or blockers.
+- Changed: new `art/card_dock_layout_proposal.md` (assumptions, resting-card content, two nominal size variants R1 about 340x150-170 and R2 about 340x200-220, dock row budget, H3b requirements and candidate zones without a choice, states, checklist, gates); audit §5. All figures NOMINAL.
+- Key nominal finding to validate: four cards plus all action buttons need about 2060-2290 px of about 2270 available, leaving no room in the same row for the log or H3b; so a second tier, stacked buttons, slight card overlap or a moved log is likely needed. ENG must rule (the 140 px Actions band is not assumed to suffice). This is a dependency, not a conflict.
+- Check at this entry: no further DES/ENG answer beyond H-ART-0083 (not re-reported per the reporting policy).
+- NOT done: visual proof, other cards, production.
+
 ### H-ART-0083 — 2026-12-21 — Check result: DES clarification and D-DES-041 (0 credits, documentation only)
 - Director: "Check DES and ENG for replies."
 - **Newly found, DES:** (1) a DES note in this handoff (D-DES-039 update, already on `main` before my tracker; I had listed it as open, my miss): **card art is not required in the combat dock**. Impact: supports the compact resting card without an art window; the art window stays for the detail/collection view. It is not yet a ruling on what a resting card must show (DES-6 stays open). (2) **D-DES-041** (`0aa0596` chain, commit `01bbb3a`): `card_leaf_dart` is now cost 2 / power 14 (director-approved). Impact: cost gem and power on that card only; not a reference card; audit §4 records it; no layout effect.
