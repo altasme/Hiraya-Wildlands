@@ -95,6 +95,9 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0051 — 2026-12-21 — [posted by ENG at the director's request] Web ▶ ▼ ▲ glyphs fixed (KI-ENG-039, D-ENG-044)
+- Bundled `client/assets/fonts/ui_symbols.ttf` (DejaVu Sans subset, licence row in `_licenses.md`; ART: please keep the row when editing the file) as fallback of the default UI font via the `UiFonts` autoload. No text or art changed. `validate_assets` now accepts `fonts/*.ttf` with a licence row.
+- Verified: Web export in Chromium before (boxes) and after (glyphs) in `documentation/review/web_glyphs/`; GdUnit4 156 cases pass; `validate:assets` 0 errors. NOT done: device check, final UI font choice (ART/DES).
 ### H-ENG-0050 — 2026-12-21 — [posted by ENG at the director's request] Minimal world scene hosting the formation and pre-battle flow (KI-ENG-040, D-ENG-043)
 - Client: `world_scene.gd` (placeholder grid, steps, NPC/POI interact, Resume encounter) is now the post-login scene; `realtime_client.gd` sends/receives world and `encounter_start` messages; the approved formation rules, U2 disclosure, correction confirmation and the retry contract are unchanged. No messages renamed (R-ENG-014 / KI-ENG-046 remain with DES).
 - Verified: GdUnit4 154 cases pass; server 438 tests pass incl. a real-gateway encounter-flow test; real-server Godot e2e for wild, NPC and POI passes; screenshots in `documentation/review/world_flow/`. NOT done: phone/Redmi 14C checks, final art, terrain, KI-ENG-039 (next).

@@ -69,6 +69,8 @@ export function validateAssets(assetsDir: string, dataDir: string, opts: { fixIm
     checked++;
     // Shared effect textures (ART combat_vfx_spec §1): `vfx/textures/vfx_<name>.png`, white + alpha, not owned by a Beast.
     if (/^vfx\/textures\/vfx_[a-z0-9]+\.png$/.test(rel)) { if (licenses === null) warn(rel, `_licenses.md is missing, so the source and license of this asset are not recorded`); continue; }
+    // UI font files (KI-ENG-039): `fonts/<name>.ttf`, not Beast art; the name must have a row in _licenses.md.
+    if (/^fonts\/[a-z0-9_]+\.ttf$/.test(rel)) { if (licenses === null || !licenses.includes(rel)) err(rel, `fonts need a row in _licenses.md (source and licence)`); continue; }
     const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "";
     if (SOURCE_EXT.has(ext)) { err(rel, `source or archive files do not belong under client/ (spec §1): keep them in art_source/ or outside the repo`); continue; }
     if (!NAME.test(name)) { err(rel, `name must be lowercase snake_case "<owner_id>__<kind>.<ext>" with a double underscore (spec §2)`); continue; }

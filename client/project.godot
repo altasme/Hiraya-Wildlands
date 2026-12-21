@@ -14,6 +14,7 @@ run/main_scene.device_preview="res://scenes/device_capture.tscn"
 
 [autoload]
 
+UiFonts="*res://src/autoload/ui_fonts.gd"
 Session="*res://src/autoload/session.gd"
 
 [display]
