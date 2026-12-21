@@ -71,6 +71,7 @@
   - **Q-P2 interim (D-DES-004):** a refunded taming is recorded + flagged for review; never change the Beast or harvested BE automatically.
   - Question log with interims: `documentation/design/client_questions.md`.
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
+- Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
 ### H-ENG-0020 — 2026-12-21 — Cloudflare dev edge Worker deployed (D-ENG-017)

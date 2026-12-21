@@ -18,7 +18,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 ## 2. Per-asset tracker
 | Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | planned | 20 | 0 | 0 | 0 | 0 | — | no |
+| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | prompts written, not run (needs director go-ahead) | 20 | 0 | 0 | 0 | 0 | — | no |
 | beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | planned (awaits R-ART-001) | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |

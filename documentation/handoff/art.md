@@ -1,11 +1,11 @@
 # Handoff — Game Art & Animation Production
 
 ## 1. Current state
-- Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
+- Working on: ART-001 style guide v0.1 and style_refs prompt pack drafted (nothing from the pack generated); ART-006 part 1 and ART-002 drafted earlier
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
+- Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
 
@@ -47,6 +47,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0012 — 2026-12-21 — ART-001 style guide v0.1 and style_refs prompt pack
+- Task: ART-001
+- Changed: documentation/art/style_guide.md (new), documentation/art/prompts/style_refs.md (new), documentation/art/asset_tracker.md, documentation/handoff/art.md, "From ART" notes in the design and engineering handoffs; merged `main` into this branch (conflict only in this file, kept both sides)
+- Why: next task in the backlog; briefs and element table now available on `main`
+- Affects: DES — element accents/palettes to review; ENG — none yet
+- Verified: documents cross-checked against asset_spec §3/§5/§6, vs1_roster, all 8 briefs, elements.md (12 elements). All hex values and tests are PROPOSED and **untested against the tool**; only T-001 has been generated
+- Not done: any style_refs generation (20 credits, needs go-ahead); director approval of palettes; icon color-distinguishability check; halo cleanup method; whether the tool follows written avoid sentences
 ### H-ART-0011 — 2026-12-21 — API auth verified; first test image (T-001)
 - Task: setup + one style test
 - Changed: documentation/handoff/art.md, documentation/art/asset_tracker.md, documentation/known_issues.md
