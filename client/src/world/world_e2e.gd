@@ -107,10 +107,25 @@ func _wild() -> void:
 	_check("same encounter id", world.flow.battle_id == id1)
 	_check("same Beast and level", _preview_text() == preview1)
 	await _shot("reopened_same_encounter")
+	_press("Edit")
+	await _pause(0.5)
+	await _shot("formation_editor")
+	_press("Edit")
+	await _pause(0.3)
 	_press("Fight")
 	_check("Fight starts the battle", await _wait(func() -> bool: return world._battle != null and world._battle._battle_id == id1, 8.0))
 	await _pause(1.5)
 	await _shot("battle_started")
+	var b: BattleScreen = world._battle
+	var first_foe := ""
+	for uid in b.model.units:
+		if b.model.units[uid].side == "enemy":
+			first_foe = uid
+	print("E2E info: viewport %s battle %s hud %s stage %s window %s safe %s screen %s ui_per_dp %.2f art_k %.3f" % [get_viewport().get_visible_rect().size, b.size, b._root.size, b._stage.size, DisplayServer.window_get_size(), DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), b.ui.canvas_per_dp, b._art_k])
+	b._inspect(first_foe)
+	await _pause(0.6)
+	await _shot("battle_inspect")
+	b._close_inspect()
 
 # ---- npc: stepping into sight opens the confirmation; cancel leaves it available ---------------------------------------------------------------------
 
