@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -53,6 +53,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0019 — 2026-12-21 — ART-003 placeholder kit; director approved ART-012 documents and plan
+- Task: ART-003 (director: "Approve ART-012 documents and plan; run ART-003 placeholder kit first")
+- Changed: `client/assets/_placeholder/` (8 Beast rigs with 6 clips + RESET, atlases, portraits, cards; Tamer layers 4 dirs + rig; 6 ground tiles; `_build/` generator and check scripts; README), `client/assets/_licenses.md`, `documentation/handoff/art.md`. Godot `.import`/`.uid` files are included as Godot generates them
+- Why: unblocks ENG and the later proofs; creates `client/assets/`. ART-012 documents are now approved by the director (status in each doc stays PROPOSED until a doc-level approval is logged; ENG items still proposals)
+- Affects: ENG — rigs follow asset_spec §3.1/§3.2; `anim_event` is relayed by `placeholder_rig.gd` (replace if you prefer another mechanism); method tracks are deferred by default; `_placeholder/` is the validate_assets fallback; habitat IDs `hab_forest/river/cave` are placeholders (DES). DES — none
+- Verified: Godot 4.8-stable headless: every rig loads; node contract present; 6–14 parts (7–10); atlas ≤ 2048; silhouette height equals the size class (±6 px); 6 clips with the right loop flag and length range; `attack` and `cast` played in real time fired 16 `anim_event` calls and returned to the idle pose; root never moves; Tamer has 4 dirs × idle/walk and 112 px height; 6 ground tiles 512×512. Command in `_placeholder/README.md`, exit 0
+- Not verified or not done: nothing rendered visually in Godot (headless, no display); on-device performance; the shapes are crude and only approximate each brief's silhouette (the real silhouette work is ART-004); Pillow's default font licence `[VERIFY]`; no battle backgrounds, VFX or UI placeholders; `tools/validate_assets` doesn't exist yet; accessory layer empty. 0 credits spent. ART-013 prerequisites: kit done; still need style_refs SR-01…07 go-ahead and ART-004
 ### H-ART-0018 — 2026-12-21 — ART-012 review and ART-013 execution plan presented
 - Task: ART-012 review
 - Changed: documentation/art/art012_review.md (new), documentation/handoff/art.md (requests R-ART-005/006/007)
