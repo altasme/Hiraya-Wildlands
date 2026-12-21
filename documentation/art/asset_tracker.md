@@ -54,3 +54,6 @@ The total includes the 20-op style reference set, which `production_plan.md` §4
 | Operator hours per Beast | — | — |
 | ART hours per Beast (rig + 6 clips + import) | — | — |
 | Cost per Beast (₱, all-in) | — | — |
+
+## 4. Playtest package plan (H-ART-0075)
+Tier schedule, credit ranges and placeholder register: `playtest_production_schedule.md`. Credits unchanged: 65 used, 185 left.
