@@ -74,6 +74,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0022 — 2026-12-21 — Fix: CI flake in DB tests (test helper only)
+- Task: ENG-005 follow-up
+- Changed: server/tests/db_helper.ts
+- Why: CI run for `a184567` failed: with 3+ DB test files migrating in parallel, migration 0004's `CREATE ROLE hiraya_app` (cluster-wide, check-then-create) raced ("duplicate key ... pg_authid_rolname_index"). Production is unaffected (one migrate run at a time). Fix: a cluster-wide advisory lock serialises migrations across test files; migration 0004 is NOT edited (checksum rule)
+- Affects: none
+- Verified: full suite passed 3 times in a row locally with a real database; CI result for the fix is read after the push
+- Not done: none
+
 ### H-ENG-0021 — 2026-12-21 — ENG-005: ledger package and reconciliation
 - Task: dev edge runbook, then ENG-005
 - Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
