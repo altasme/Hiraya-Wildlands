@@ -1,20 +1,18 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing in progress — ENG-001a/b/c DONE (CI green, run 50735520573). Session handed over 2026-12-21
-- Ready for others: Godot 4.8-stable project `client/` (install via `tools/setup_godot.sh`); `data/_schema/` reserved;
-  server workspace (Node 26.15.1, `npm ci && npm run check`); display/texture answer for ART (Notes for ART)
-- Blocked by: nothing. `main` exists (created by DES) and contains ENG-001 after this merge (D-ENG-009); DES-001/003 and ART-003 can start. ART branch needs a rebase onto `main`
-- Next task: ENG-002 (JSON Schemas + `tools/validate_data` + CI step) — start immediately; does not need `main`
-- Branch: `claude/vibrant-allen-93uzbr` (D-ENG-008). Resume checklist: Notes for ENG → "Next session"
+- Working on: ENG-002 — 002a (schemas: shared, attack table, economy) and 002b (`validate_data` + CI) DONE and on `main`; 002c (beast, card, status, habitat, item, sku schemas + cross-references) next
+- Ready for others: `data/_schema/README.md` (registered files, units, worked example) · `npm run validate:data` · CA-value guard (`tools/validate_data/ca_values.ts`)
+- Blocked by: nothing
+- Next task: ENG-002c, then ENG-003 (check_handoff). Combat engine (ENG-008) uses DES CR-10 order (D-ENG-011)
+- Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
-| R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B, to test the loader | ENG-002 | open |
-| R-ENG-003 | DES | Confirm damage rounding and order (GDD §8.10): is the result floored after variance? Where do Empower, Defend, Guard and `max(1, …)` apply? Provisional rule D-ENG-004: floor every step, power×ATK/DEF → attack_mod → Empower → variance → Defend → Guard → max(1) last. Please put the answer in `documentation/design/combat_rules.md` (DES-004) | ENG-008 | open |
-| R-ENG-004 | DES | In DES-003 economy config, include `withdrawal.fee_bps: 1000` and `withdrawal.min_gross_centavos: 100000` (the client's 10% and ₱1,000). Field names are provisional until the ENG-002 schema lands | ENG-021 | open |
+| R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B; schemas for these land with ENG-002c | ENG-002c | open |
+| R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
 ### From ART (added by ART at the director's request, 2026-12-21)
@@ -45,18 +43,11 @@
    `tools/setup_godot.sh` (prints the binary path). Then `npm ci && npm run check` and the client test command below.
 4. CI status: `gh api 'repos/altasme/Hiraya-Wildlands/actions/runs?branch=claude/vibrant-allen-93uzbr&per_page=3'`.
 5. **Items addressed to ENG on other branches (not yet acked):**
-   - DES-004 `documentation/design/combat_rules.md` (DES branch) answers R-ENG-003 in substance. Its order
-     differs from provisional D-ENG-004: base → attack_mod → **variance → Empower** → **Guard → Defend** →
-     max(1) last, floor every step (vectors D1–D6, §25). Adopt the DES order: append a decision row
-     superseding D-ENG-004, close R-ENG-003, close KI-ENG-002, fix TECHNICAL_ARCHITECTURE §5. Details N1–N13 are PROPOSED (D-DES-005): keep in data/config.
+   - DONE: DES CR-10 damage order adopted (D-ENG-011), R-ENG-003 and KI-ENG-002 closed. Still do in ENG-008: vectors D1–D7 (`combat_rules.md` §25) as tests; keep N1–N13 (D-DES-005) configurable.
    - ART `documentation/art/asset_spec.md` v0.1 (ART branch) answers R-ENG-001 and re-opens R-ART-002
      with a wider list of **[ENG]** items: resolution/stretch, 2048 max texture, import/compression,
      Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill. Answer each in Notes for ART.
-6. ENG-002 scope (R-DES-001): schemas for beast, card, element attack table, habitat, economy (+ status,
-   sku as needed) per GDD Appendix B and combat_rules §22; `tools/validate_data` reporting file + field;
-   CI step. Economy schema must allow `be_to_php` and referral basis to be **unset** (`not_configured`),
-   and include `withdrawal.fee_bps` / `min_gross_centavos` (R-ENG-004). Likely >3 files → split
-   ENG-002a (schemas) / 002b (validator + CI) and say so. Validator library choice is PROPOSED — log it.
+6. ENG-002c scope: schemas + registry rules for beasts, cards, statuses, habitats, items, skus (`data/<type>s/<id>.json`, filename = id, id prefix per GDD App. B), combat params (`data/combat/params.json`, names from `combat_rules.md` §22), cross-references (beast→element/cards, habitat→beasts, card→status), CA price check for `sku_starter_beast` ₱300 and `sku_beast_candy` ₱350. Then ENG-003.
 7. Every finished task: update this file (state + one log entry), decisions/known_issues as needed, **also append a log entry to `art.md` and `design.md`** (D-ENG-010), merge to `main` (D-ENG-009), push.
 
 **Standing notes**
@@ -75,6 +66,15 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0011 — 2026-12-21 — ENG-002a/b: schemas and data validator on `main`
+- Task: ENG-002a (schemas), ENG-002b (validator + CI). Split because each document type is its own schema file; the logic is one change
+- Changed: data/_schema/{common,attack_table,economy}.schema.json + README.md; tools/validate_data/{validate.ts,ca_values.ts,cli.ts,test/validate.test.ts}; package.json, tsconfig.json, .github/workflows/ci.yml; TECHNICAL_ARCHITECTURE.md §2/§5; decisions D-ENG-011 (DES damage order adopted, supersedes D-ENG-004), D-ENG-012 (validator and data layout)
+- Why: R-DES-001; unblocks DES-001 and DES-003
+- Affects: DES — see design.md H-ENG-0012 / README in data/_schema. ART — none
+- Ack: DES CR-10 (R-ENG-003 closed, KI-ENG-002 closed); DES D-DES-007 "From DES" block
+- Verified: `npm run check` — typecheck, `validate:data`, 21 Vitest tests (15 new) pass on Node 26.15.1; CLI exits 1 on a changed CA value; CI result below
+- Not done: schemas for beasts, cards, statuses, habitats, items, SKUs, combat params (ENG-002c); POI/NPC/region/quest schemas (later); Art's [ENG] asset questions; no CI run on this commit yet
+
 ### H-ENG-0010 — 2026-12-21 — ENG-001 on `main`; ART and DES handoffs updated
 - Task: housekeeping (director: always merge to main; always update the art and design handoffs)
 - Changed: documentation/decisions.md (D-ENG-010), documentation/handoff/art.md and design.md (one appended log entry each, same ID), documentation/handoff/engineering.md. Merged `main` (DES + ART work) into the ENG branch twice; no content conflicts beyond the two append-only logs

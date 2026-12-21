@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/common.schema.json",
+  "title": "Shared definitions (ENG-002a). Owner: ENG. Values live in data/, never here, except CLIENT-APPROVED constants.",
+  "$defs": {
+    "rarity": {
+      "description": "CA: GDD §4.4",
+      "enum": [
+        "common",
+        "rare",
+        "epic",
+        "mythic",
+        "legendary"
+      ]
+    },
+    "element_id": {
+      "description": "CA: the 12 elements, GDD §7.1",
+      "enum": [
+        "elem_pyro",
+        "elem_aqua",
+        "elem_terra",
+        "elem_volt",
+        "elem_aero",
+        "elem_cryo",
+        "elem_umbra",
+        "elem_lux",
+        "elem_arcane",
+        "elem_venom",
+        "elem_flora",
+        "elem_mecha"
+      ]
+    },
+    "non_negative_int": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "positive_int": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bps": {
+      "description": "Basis points, 10000 = 100% (TR, GDD §12)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "centavos": {
+      "description": "PHP in integer centavos (TR, D-30). 1 PHP = 100",
+      "type": "integer",
+      "minimum": 0
+    },
+    "be_micro": {
+      "description": "BE in integer micro-units (TR, D-30). 1 BE = 1000000",
+      "type": "integer",
+      "minimum": 0
+    },
+    "rarity_map_centavos": {
+      "type": "object",
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "mythic",
+        "legendary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "common": {
+          "$ref": "#/$defs/centavos"
+        },
+        "rare": {
+          "$ref": "#/$defs/centavos"
+        },
+        "epic": {
+          "$ref": "#/$defs/centavos"
+        },
+        "mythic": {
+          "$ref": "#/$defs/centavos"
+        },
+        "legendary": {
+          "$ref": "#/$defs/centavos"
+        }
+      }
+    },
+    "comment": {
+      "description": "Free text for the designer; ignored by the game",
+      "type": "string"
+    }
+  }
+}

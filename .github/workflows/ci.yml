@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   server:
-    name: server (typecheck + vitest)
+    name: server (typecheck + data validation + vitest)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - name: Validate /data against schemas
+        run: npm run validate:data
       - run: npm test
 
   client:

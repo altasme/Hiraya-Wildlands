@@ -43,6 +43,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Data validator on `main` (no action for ART)
+- Task: ENG-002a/b
+- Changed: `data/_schema/`, `tools/validate_data/`, CI step; `tsconfig.json`, `package.json`
+- Why: DES data contract
+- Affects: ART — none today. Beast `art` fields (rig/portrait/card IDs) arrive in the beast schema in ENG-002c; `tools/validate_assets` (ENG-012) will later check that those IDs resolve to files in `client/assets/`
+- Verified: 21 tests pass
+- Not done: ENG answers to the [ENG] items in asset_spec v0.1 (still open); ENG-012
+
 ### H-ART-0007 — 2026-12-21 — GameLabStudio docs, pricing and Terms read; plan updated
 - Task: ART-006 (part 1) update
 - Changed: documentation/art/production_plan.md, asset_tracker.md, asset_spec.md, session_handoff.md, documentation/decisions.md (D-ART-005), documentation/known_issues.md (KI-ART-002/003 updates, KI-ART-008, KI-ART-009), documentation/handoff/art.md, plus "From ART" notes in the engineering and design handoffs

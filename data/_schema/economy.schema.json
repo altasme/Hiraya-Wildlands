@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/economy.schema.json",
+  "title": "Economy config, server-only: data/economy/*.json (ENG-002a). One $defs entry per file. Owner of values: DES",
+  "description": "Money units (TR, D-30): PHP in centavos, BE in micro-units (1 BE = 1000000), BC as integers. A value the client has not decided is null or absent, never a guess: the server then returns not_configured (D-32).",
+  "$defs": {
+    "taming": {
+      "description": "File data/economy/taming.json. CA prices: GDD §4.5",
+      "type": "object",
+      "required": [
+        "price_centavos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "price_centavos": {
+          "$ref": "common.schema.json#/$defs/rarity_map_centavos"
+        }
+      }
+    },
+    "harvest": {
+      "description": "File data/economy/harvest.json. CA rewards: GDD §6.4. Keep Epic L30 exactly as written until Q-E2 is answered",
+      "type": "object",
+      "required": [
+        "tiers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "tiers": {
+          "type": "object",
+          "required": [
+            "10",
+            "30"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "10": {
+              "$ref": "#/$defs/harvest_tier"
+            },
+            "30": {
+              "$ref": "#/$defs/harvest_tier"
+            }
+          }
+        }
+      }
+    },
+    "harvest_tier": {
+      "type": "object",
+      "required": [
+        "common",
+        "rare",
+        "epic",
+        "mythic",
+        "legendary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "common": {
+          "$ref": "#/$defs/harvest_entry"
+        },
+        "rare": {
+          "$ref": "#/$defs/harvest_entry"
+        },
+        "epic": {
+          "$ref": "#/$defs/harvest_entry"
+        },
+        "mythic": {
+          "$ref": "#/$defs/harvest_entry"
+        },
+        "legendary": {
+          "$ref": "#/$defs/harvest_entry"
+        }
+      }
+    },
+    "withdrawal": {
+      "description": "File data/economy/withdrawal.json. CA: 10% fee, PHP 1,000 minimum on the gross amount, payout currency PHP (GDD §10.5). D-ENG-007",
+      "type": "object",
+      "required": [
+        "fee_bps",
+        "min_gross_centavos",
+        "payout_currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "fee_bps": {
+          "$ref": "common.schema.json#/$defs/bps"
+        },
+        "min_gross_centavos": {
+          "$ref": "common.schema.json#/$defs/centavos"
+        },
+        "payout_currency": {
+          "const": "PHP"
+        }
+      }
+    },
+    "conversion": {
+      "description": "File data/economy/conversion.json. be_to_php is TBD (Q-E1): null = not configured, withdrawals return not_configured (D-32). 'fixed' is the only mode defined; a new mode needs a schema change after the client answers",
+      "type": "object",
+      "required": [
+        "be_to_php"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "be_to_php": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "mode",
+                "centavos_per_be"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "const": "fixed"
+                },
+                "centavos_per_be": {
+                  "$ref": "common.schema.json#/$defs/centavos"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "referral": {
+      "description": "File data/economy/referral.json. CA rates 5/1/1/1/0.5/0.5 % as bps (GDD §12). Basis, currency, settlement and threshold are TBD (Q-R1..R4): null or absent = not configured",
+      "type": "object",
+      "required": [
+        "level_rates_bps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "$ref": "common.schema.json#/$defs/comment"
+        },
+        "level_rates_bps": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "common.schema.json#/$defs/bps"
+          }
+        },
+        "commission_basis": {
+          "enum": [
+            null,
+            "gross_price"
+          ]
+        },
+        "payout_currency": {
+          "enum": [
+            null,
+            "PHP",
+            "BE"
+          ]
+        },
+        "settlement_days": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/non_negative_int"
+            }
+          ]
+        },
+        "withdrawal_threshold_centavos": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "common.schema.json#/$defs/centavos"
+            }
+          ]
+        }
+      }
+    },
+    "harvest_entry": {
+      "type": "object",
+      "required": [
+        "be_micro"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "be_micro": {
+          "$ref": "common.schema.json#/$defs/be_micro"
+        },
+        "php_reference_centavos": {
+          "description": "Reference value only (CA: not a cash guarantee). Never used in payouts",
+          "$ref": "common.schema.json#/$defs/centavos"
+        }
+      }
+    }
+  }
+}

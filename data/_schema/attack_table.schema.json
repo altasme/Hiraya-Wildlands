@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/attack_table.schema.json",
+  "title": "Element attack table: data/elements/attack_table.json (ENG-002a). GDD §7.2, §7.4, §7.5. Owner of values: DES",
+  "description": "matrix[attacker][defender] = attack modifier in percent. The +25% / -20% / neutral values are CLIENT-APPROVED (D-08) and fixed here; DES chooses which pairs are strong or resisted. Completeness (12x12) and 'strong/resisted' consistency are checked by tools/validate_data.",
+  "type": "object",
+  "required": ["modifiers", "matrix"],
+  "additionalProperties": false,
+  "properties": {
+    "comment": { "$ref": "common.schema.json#/$defs/comment" },
+    "modifiers": {
+      "type": "object",
+      "required": ["strong", "resisted", "neutral"],
+      "additionalProperties": false,
+      "properties": {
+        "strong": { "const": 125 },
+        "resisted": { "const": 80 },
+        "neutral": { "const": 100 }
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/element_id" },
+      "minProperties": 12,
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "$ref": "common.schema.json#/$defs/element_id" },
+        "minProperties": 12,
+        "additionalProperties": { "enum": [80, 100, 125] }
+      }
+    }
+  }
+}
