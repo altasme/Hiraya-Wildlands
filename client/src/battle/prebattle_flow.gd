@@ -7,6 +7,7 @@ extends Node
 
 signal battle_started(battle_id: String, events: Array, view: Dictionary)   # the server accepted Confirm and locked the formation
 signal left(persisted: bool)                                                # the player cancelled; `persisted` = the wild encounter is still waiting
+var kind_last := ""                                 # "wild" | "npc" | "poi" of the latest encounter view (DES gives a wild-specific "has ended" line)
 signal failed(code: String)                                                 # e.g. encounter_expired: the encounter is over
 
 var rt: RealtimeClient
@@ -36,6 +37,7 @@ func _on_view(view: Dictionary) -> void:
 		return
 	battle_id = str(view.id)
 	battle_id_last = battle_id
+	kind_last = str(view.get("kind", ""))
 	if str(view.get("phase", "")) == "pending":
 		rt.open_battle(battle_id, "open")        # same encounter every time; idempotent
 		return

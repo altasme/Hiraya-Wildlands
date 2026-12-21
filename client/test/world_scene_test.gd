@@ -75,7 +75,7 @@ func test_a_step_is_a_request_the_server_answers() -> void:
 	w.step("up")
 	rt.move_reject.emit("blocked", 13, 30)
 	assert_that(w.pos).is_equal(Vector2i(13, 30))
-	assert_str((w.find_child("Status", true, false) as Label).text).contains("blocked")
+	assert_str((w.find_child("Status", true, false) as Label).text).is_equal(FormationScreen.FALLBACK_TEXT)   # the code is logged, not shown (no DES movement wording)
 
 func test_wild_encounter_pending_open_cancel_resume_same_encounter_then_confirm() -> void:
 	var a := _world()
@@ -142,7 +142,7 @@ func test_an_expired_encounter_is_reported_and_clears_the_waiting_state() -> voi
 	await _settle()
 	rt.server_error.emit("encounter_expired", "over", "confirm")
 	assert_bool((w.find_child("ResumeEncounter", true, false) as Button).visible).is_false()
-	assert_str((w.find_child("Status", true, false) as Label).text).is_equal("That encounter is over.")
+	assert_str((w.find_child("Status", true, false) as Label).text).is_equal("The Beast has moved on.")
 
 func test_the_battle_screen_ignores_a_setup_view() -> void:
 	var s := BattleScreen.new()
@@ -150,3 +150,15 @@ func test_the_battle_screen_ignores_a_setup_view() -> void:
 	add_child(s)
 	s._on_state(_view("wild", "setup"))
 	assert_str(s._battle_id).is_equal("")
+
+func test_movement_refusals_do_not_show_raw_server_codes() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	var rt: FakeRt = a[1]
+	rt.move_reject.emit("blocked", 12, 30)
+	var t := (w.find_child("Status", true, false) as Label).text
+	assert_str(t).is_equal(FormationScreen.FALLBACK_TEXT)            # DES has no movement wording: the neutral placeholder, code only in the log
+	assert_bool(t.contains("blocked")).is_false()
+	rt.server_error.emit("too_far", "x", "npc")
+	t = (w.find_child("Status", true, false) as Label).text
+	assert_bool(t.contains("too_far")).is_false()
