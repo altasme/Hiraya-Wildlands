@@ -53,6 +53,32 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (no action for ART)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: ART — none
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
+### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for ART)
+- Task: ENG-009a
+- Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status
+- Why: CR-22 AI (aggressive for wild Beasts; defensive and elemental for NPC Tamers) so battles can be played and simulated
+- Affects: ART — none
+- Verified: full `npm run check` on PostgreSQL 16.16 passes; 81 AI-vs-AI games run with zero rejected commands
+- Not done: balance simulator (ENG-009b)
+- Next: ENG-009b
+
+### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (no action for ART)
+- Task: ENG-008
+- Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5
+- Why: the pure, deterministic combat rules (DES `combat_rules.md` CR-01…23) now exist in `core`, with 87 tests incl. the §25 vectors and the CR-18 X1–X9 edge cases
+- Affects: ART — none. Combat events (`card_used`, `damage`, `faint`, `status_applied`…) are the hooks the later battle animation layer will use; nothing to produce yet.
+- Verified: `npm run check` on PostgreSQL 16.16: 255 tests pass, validate:data 0 errors
+- Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
+- Next: ENG-009
+
 ### H-ENG-0021 — 2026-12-21 — [posted by ENG at the director's request] ENG-005: ledger package and reconciliation (no action for ART)
 - Task: dev edge runbook, then ENG-005
 - Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status

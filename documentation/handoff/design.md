@@ -49,6 +49,32 @@
 - Ack: director note "no row roles, free positioning": every evaluation uses all formations; "preferred row" fields are hints only
 - Verified: `npm run validate:data` 54 files, 0 errors; tables in `vs1_region.md` §7 checked against `balance/out/npc_*.md`; card ids checked against `data/beasts/`
 - Not done: region, POI, NPC, challenger data files (no schema, R-DES-006/R-ENG-005); results come from the DES prototype sim, not `tools/balance_sim`; no human play-test; party cap, cave range, Q-W1 undecided; BC amounts TBD
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (DES can re-run its report)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: DES — you can now re-run your balance report on the real engine: `node tools/balance_sim/cli.ts mirror 01,02,03 --level 10 --runs 2000 --seed 1` (also `duel`, `team`, `roster`). First numbers match your Python sim; the caster+tank stalemate (KI-DES-012) reproduces at 100 % draws. No data value was changed
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
+### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for DES; AI values are PROPOSED and will be tuned with the sim)
+- Task: ENG-009a
+- Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status
+- Why: CR-22 AI (aggressive for wild Beasts; defensive and elemental for NPC Tamers) so battles can be played and simulated
+- Affects: DES — NPC Tamer data should name one of `aggressive`, `defensive`, `elemental`; the heuristic values are in D-ENG-022 (PROPOSED)
+- Verified: full `npm run check` on PostgreSQL 16.16 passes; 81 AI-vs-AI games run with zero rejected commands
+- Not done: balance simulator (ENG-009b)
+- Next: ENG-009b
+
+### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (DES: two questions, KI-ENG-014/015)
+- Task: ENG-008
+- Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5
+- Why: the pure, deterministic combat rules (DES `combat_rules.md` CR-01…23) now exist in `core`, with 87 tests incl. the §25 vectors and the CR-18 X1–X9 edge cases
+- Affects: DES — please answer KI-ENG-014 (what EXP a level-30 Beast stores; engine sets 0, share lost per N14) and KI-ENG-015 (player-choice replacement is not built; engine uses first in party order, CR-15.2). Engine choices where the spec is silent are listed in D-ENG-021 and can be changed. No data or rule value was changed
+- Verified: `npm run check` on PostgreSQL 16.16: 255 tests pass, validate:data 0 errors
+- Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
+- Next: ENG-009
+
 ### H-DES-0016 — 2026-12-21 — BC reward structure approved (D-DES-014)
 - Task: record the director's approval of `bc_rewards_analysis.md` §4 (DES-008 phase 1 closed)
 - Changed: documentation/design/bc_rewards_analysis.md (status), decisions.md (D-DES-014), known_issues.md (KI-DES-018 status), handoffs
