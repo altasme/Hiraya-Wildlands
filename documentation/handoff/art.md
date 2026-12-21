@@ -214,6 +214,11 @@
 - Next: ENG-009
 
 
+### H-ART-0068 — 2026-12-21 — Stinkbloom enhancement applied; masks regenerated (0 credits)
+- Director: "Apply Stinkbloom". Rebuilt `beast_ph_08__battler.png` (337x496, L class 480 px), `__portrait.png` (flower head + stalk, box 0,0,753,753), `__card.png` from `enhancement/roster/enh_08b.png`. Masks regenerated with `_pipeline/make_stinkbloom_masks.py` (CORE_XY now (202,150), measured on the new battler): `__mask_core.png`, `__mask_petals.png` 337x496. Credits unchanged (65/250, 185 left). Old files in git history.
+- Checked: validator 0 errors; masks viewed (core disc, petal ring without core). Minor: the petal mask has a few thin stray slivers at the lower petal edge near the stalk (not cleaned).
+- NOT done: shader/engine test of the masks, battle-size/Android readability, battle background check, anchor re-measure, style-guide change proposal, rig/parts, ENG pickup of R-ART requests. All 8 Beasts now carry the enhanced art.
+- Next: a battlefield readability test with all 8 enhanced Beasts (desktop and Android mockups) and the style-guide change proposal.
 ### H-ART-0067 — 2026-12-21 — Stinkbloom enhancement retry (1 credit), candidate staged
 - Director: "Retry Stinkbloom". Pose-locked prompt; **65/250 credits used, 185 left**. Result keeps the flower-head identity and pose; staged, NOT applied (approved Stinkbloom unchanged).
 - Files: `enhancement/roster/raw_08b.png`, `enh_08b.png`, `cmp_08b.png`, `prompts/enh02_stinkbloom_retry.py`, plan section 10.
