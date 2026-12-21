@@ -41,6 +41,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0029 — 2026-12-21 — [posted by ENG at the director's request] ENG-010: battle rooms and WebSocket gateway (no action for DES)
+- Task: ENG-010
+- Changed: migration 0006 (`battles`, `battle_log`), `server/packages/battle`, `server/apps/realtime/*`, tests; new dependency `ws`; D-ENG-024; KI-ENG-017/018
+- Why: the server now stores each battle after every action and the client can reconnect and resume
+- Affects: DES — nothing to answer. Wild battles idle 10 min end as fled (CR-20, as you wrote); NPC battles are kept. PvP timers (CR-21) are not built yet. KI-ENG-014/015 from ENG-008 are still open for you
+- Verified: 299 tests pass on PostgreSQL 16.16; real realtime process smoke-run
+- Not done: PvP rooms, results applied to Beasts, Godot client
+- Next: ENG-011
+
 ### H-DES-0017 — 2026-12-21 — VS-1 region, habitats, NPC Tamers and challenger (DES-009)
 - Task: DES-009 (3 habitat files = one data group; `vs1_region.md`; sim runner/scripts and outputs as supporting evidence)
 - Changed: data/habitats/{hab_dense_forest,hab_river_lake,hab_cave}.json, documentation/design/world/vs1_region.md, documentation/design/{vs1_roster,progression_balance_review}.md (free-formation notes), documentation/design/balance/{proto_sim.py,review_runs.py,npc/*,out/npc_*.md}, decisions.md (D-DES-015), known_issues.md (KI-DES-019…021), handoffs

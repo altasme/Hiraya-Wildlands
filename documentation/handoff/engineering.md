@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-010 (realtime battle rooms: snapshots per action, reconnection). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-011 (Godot `Battle.tscn` + `BattleEventPlayer`, `RealtimeClient.gd`; protocol in `server/apps/realtime/src/protocol.ts`). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -80,6 +80,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0029 — 2026-12-21 — ENG-010: battle rooms, snapshots per action, WebSocket gateway
+- Task: ENG-010 (a: battle service + migration, b: WebSocket gateway; 8 files over two sub-tasks plus package files `package.json`/`package-lock.json`/`compose.yaml` for the `ws` dependency and the realtime secret)
+- Changed: `server/db/migrations/0006_battles.sql`; `server/packages/battle/src/{service,index}.ts`; `server/apps/realtime/src/{protocol,gateway,main}.ts`; tests `server/tests/{battle,realtime}.test.ts`; `package.json`, `package-lock.json` (new dependency `ws` 8.23.4, dev `@types/ws`); `compose.yaml` (realtime gets `ACCESS_TOKEN_SECRET`); D-ENG-024; KI-ENG-017/018; implementation_status; TECHNICAL_ARCHITECTURE note
+- Why: ENG-010; the server must own battle state, survive disconnects and replay exactly before any client battle screen
+- Verified: `npm run check` on PostgreSQL 16.16, three full runs: 299 tests pass (24 new). Battle service: start with AI turns, command, stale/illegal rejections write nothing, owner-only access, one live battle per account, two simultaneous commands (one wins, one `stale_command`), log has contiguous seq and replays to exactly the stored state, wild battle idle 10 min ends as fled while NPC stays, log cannot be updated or deleted by the app role. Gateway on a real socket: auth timeout, bad token, revoked session, resume none/state, command events, error replies keep the connection, other player's battle, reconnect + replaced connection, flood close, a whole battle over the socket. The real realtime process was started against a migrated database: `/health` ok and a bad token is closed with 4003
+- Not done: PvP rooms and timers; results (EXP, capture, BE) are not written to Beasts; nothing starts battles yet; no Godot client; not run in Docker; token expiry is checked only at connect (KI-ENG-017/018)
+- Next: ENG-011
+
 ### H-ENG-0028 — 2026-12-21 — ENG-009b/c: combat data loader and `tools/balance_sim`
 - Task: ENG-009b/c (loader, then simulator; one report because they are one tool)
 - Changed: `server/packages/data/src/{combat_data,index}.ts`, `server/packages/data/test/combat_data.test.ts`, `tools/balance_sim/{sim,cli}.ts`, `tools/balance_sim/test/sim.test.ts`; D-ENG-023; KI-DES-014 note; implementation_status. (6 files across two sub-tasks: 009b = loader + test, 009c = sim, CLI, test)

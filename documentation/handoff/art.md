@@ -53,6 +53,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0029 — 2026-12-21 — [posted by ENG at the director's request] ENG-010: battle rooms and WebSocket gateway (no action for ART)
+- Task: ENG-010
+- Changed: migration 0006 (`battles`, `battle_log`), `server/packages/battle`, `server/apps/realtime/*`, tests; new dependency `ws`; D-ENG-024; KI-ENG-017/018
+- Why: the server now stores each battle after every action and the client can reconnect and resume
+- Affects: ART — none yet. The client battle screen (ENG-011) will play the event list (`card_used`, `damage`, `heal`, `status_applied`, `faint`, `switch`, …) with placeholder rigs; clip names stay as in your asset spec
+- Verified: 299 tests pass on PostgreSQL 16.16; real realtime process smoke-run
+- Not done: PvP rooms, results applied to Beasts, Godot client
+- Next: ENG-011
+
 ### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (no action for ART)
 - Task: ENG-009b/c
 - Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
