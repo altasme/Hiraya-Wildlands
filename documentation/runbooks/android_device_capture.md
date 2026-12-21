@@ -2,7 +2,7 @@
 
 Status: **PREPARED, NOT RUN.** No Android device or emulator is available to ENG's container, so there is **no Android legibility
 or performance result** yet. Everything measured so far is `CONTAINER` or `EMULATION` (layout only, see `documentation/review/vfx_android/`).
-Primary device CONFIRMED by the director (2026-12-21): **Xiaomi Redmi 14C** (official spec: 6.88 in, 1640 × 720, 260 PPI, MediaTek Helio G81-Ultra, Mali-G52 MC2). RAM configuration, OS/HyperOS version and display settings are NOT assumed: read them from the phone first (§0b). A tablet is optional. Owner of the run: the director or whoever holds the device; ENG reads the report.
+Primary device CONFIRMED by the director (2026-12-21): **Xiaomi Redmi 14C** (official spec: 6.88 in, 1640 × 720, 260 PPI, MediaTek Helio G81-Ultra, Mali-G52 MC2). RAM (director states 8 GB; the phone's MemTotal is still recorded), OS/HyperOS version and display settings are NOT assumed: read them from the phone first (§0b). A tablet is optional. The same phone is used for the readability AND the performance tests; the VS-1 three-active-Beast layout is the primary benchmark and 3×3 a separate future stress test. Also record the Godot stretch configuration (the scene prints canvas, window and density) and the landscape viewport. Owner of the run: the director or whoever holds the device; ENG reads the report.
 
 ## 0. What the build contains
 - `client/scenes/device_capture.tscn`: the capture scene (same script as `vfx_demo.tscn`, `device_mode = true`). It shows a synthetic

@@ -82,3 +82,9 @@ Non-generative colour/value edits inside the existing alpha (silhouette, pixel s
 
 ## 7. What I do NOT claim
 No physical device was used; phone A and the DES phone are assumptions; desktop physical sizes are not claimed; the 1.5 cm target is DES's "about" figure and its exact reading (full-body height of the smallest Back-row Beast) is itself an assumption to confirm with DES. No scale or spacing recommendation is made here beyond listing options; that is the DES/ENG decision, to be made on these measurements.
+
+
+## 8. Reference device update (director, 2026-12-21)
+The primary PHYSICAL reference device is the **Xiaomi Redmi 14C** (8 GB RAM, 6.88 in, native 1640x720; official 260 PPI). The 156 px/cm, 144.6 px/cm and 165 px/cm figures used in this audit are assumptions for other or emulated phones; they are NOT Redmi 14C measurements and must not be used as such.
+ENG paper estimate from the spec only (NOT a measurement; to be replaced by the device values): diagonal 1791 px / 6.88 in = about 260 PPI = about 102.5 device px/cm. Godot (1920x1080 base, canvas_items, expand) scales 0.667 on the short side, so the landscape canvas would be about 2460x1080 and one cm is about 153.7 canvas px. To be confirmed by `tools/android_capture.sh pre` and the on-device readout (screen, window, canvas, dpi, density, safe margins).
+The device test also records the Android display settings (size, density, font scale, refresh rate). Keep the VS-1 three-active-Beast layout as the primary benchmark; 3x3 is a separate future stress test. No scale, spacing or proportion change is authorized until DES requirements (R-ART-016) and ENG feasibility (R-ART-017) are answered.
