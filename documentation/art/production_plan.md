@@ -97,7 +97,7 @@ rejected attempts. These are planning guesses until ART-004 measures them.
 | Beasts ×8 | per Beast: 3 silhouette thumbnails (6), master (10), part separation and hidden-area fills (8), cleanup and upscale (2), portrait (3), card art (4) = **33** | 264 |
 | Tamer paper-doll | 4 layers (body, hair, outfit, accessory) × 3 painted directions (4th mirrored) × 3 attempts = 36, plus walk-rig part fills 12. Plus extra creation options if VS-1 needs them (2 bodies / 3 hairs / 2 outfits: +36) | 48–84 |
 | NPC Tamers ×4 | reuse body layers; new outfit + hair × 3 directions × 2 attempts | 48 |
-| Region (3 habitats) | ground textures + transitions (30), decor sprites (54), water and cliff edges (10), Trainer Center exterior (6), 2 POIs (10), **3 battle backgrounds** (15) | 125 |
+| Region (3 habitats) | ground textures + transitions (30), decor sprites (54), water and cliff edges (10), Tamer Center exterior (6), 2 POIs (10), **3 battle backgrounds** (15) | 125 |
 | VFX | particle and decal textures for 7 elements × hit/cast/aura (32), neutral hit (3), capture (4), 3 encounter cues (6). Motion is built in Godot (ART hours, not credits) | 45 |
 | UI battle (ART-007) | panels, HP/AP bars, card frame, 12 element icons, 6 status icons, turn bar, capture panel, buttons, row markers | 54 |
 | UI economy (ART-007b) | reuses the battle kit; BC/BE icons, capsule, Healing Potion and Beast Candy icons, 7 screen-specific pieces | 29 |
@@ -119,7 +119,7 @@ One $20 month covers roughly 40–80% of the scope. The Beasts alone (264 ops, 1
 - **Item icons:** Essence Capsule, Healing Potion, Beast Candy.
 - **Element icons** for the effectiveness hints (GDD §14.5).
 
-All three are included in the estimate above. Two items are still open: the Trainer Center interior (if any) and NPC dialogue portraits. Neither is counted; a question has gone to DES.
+All three are included in the estimate above. Two items are still open: the Tamer Center interior (if any) and NPC dialogue portraits. Neither is counted; a question has gone to DES.
 
 ## 5. Work the subscription doesn't cover (tracked separately)
 | Work | Why | Who | Tracked as |

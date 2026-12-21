@@ -1,6 +1,6 @@
 # VS-1 playtest package: environment, world and battlefield production plan (ART, H-ART-0075)
 
-Status: **PROPOSED plan; nothing here is approved art or spend.** 0 credits used. Inputs: director's playtest target (1 region, 3 habitats, 8 Beasts, 24 combat cards, 3-4 NPC Tamers, 2 discovery locations, 1 Trainer Center), `design/world/vs1_region.md` (DES-009), `design/world/vs1_art_counts.md`, `world_art_bible.md` (§5 regional bible), `environment_art_standards.md`, `environment_asset_pipeline.md`, `battlefield_production_plan.md`, `vs1_formation_art_direction.md`. Companion files: `playtest_beast_and_card_audit.md` (Beasts and 24 cards), `playtest_production_schedule.md` (ENG specs, schedule, budget, placeholders).
+Status: **PROPOSED plan; nothing here is approved art or spend.** 0 credits used. Inputs: director's playtest target (1 region, 3 habitats, 8 Beasts, 24 combat cards, 3-4 NPC Tamers, 2 discovery locations, 1 Tamer Center), `design/world/vs1_region.md` (DES-009), `design/world/vs1_art_counts.md`, `world_art_bible.md` (§5 regional bible), `environment_art_standards.md`, `environment_asset_pipeline.md`, `battlefield_production_plan.md`, `vs1_formation_art_direction.md`. Companion files: `playtest_beast_and_card_audit.md` (Beasts and 24 cards), `playtest_production_schedule.md` (ENG specs, schedule, budget, placeholders).
 Task-size note (CLAUDE.md §3): the request spans seven deliverables, so it is split into these **three** documents.
 Hard constraints carried over: painted 2D identity; naturebound futurism for UI; no change to approved Beast proportions/designs/identity; **battlefield scale and spacing are not finalized** (waiting for DES and ENG to reconcile the Redmi 14C numbers); no credit is spent without authorization; every placeholder is listed in the schedule document.
 
@@ -8,16 +8,16 @@ Hard constraints carried over: painted 2D identity; naturebound futurism for UI;
 | Area | Exists | Does not exist |
 |---|---|---|
 | Style and standards | style guide v0.1, world art bible with a VS-1 regional section, environment standards, asset pipeline (families F1-F15), battlefield production plan | ENG confirmation of the environment standards (E-1..E-6, R-ART-006) |
-| World art | **only** 2 placeholder ground tiles per habitat (`_pipeline/placeholder_kit/world/hab_*`), PLACEHOLDER by definition | no painted ground, trees, rocks, water, cave props, paths, bridge, Trainer Center, POIs, Hub buildings; the ENG world scene is a **17x9 grid of markers** |
+| World art | **only** 2 placeholder ground tiles per habitat (`_pipeline/placeholder_kit/world/hab_*`), PLACEHOLDER by definition | no painted ground, trees, rocks, water, cave props, paths, bridge, Tamer Center, POIs, Hub buildings; the ENG world scene is a **17x9 grid of markers** |
 | Battle background | 3 concepts (A, B, C), **A approved as visual direction only**, forest | no final layers, no river/lake or cave backdrop, no stage shadow asset |
 | Tamer and NPCs | placeholder rig and 1 placeholder Tamer in the kit | no painted body/hair/outfit layers, no walk/idle, no NPC art, no challenger portrait |
 | Beasts | 8 enhanced static battlers, portraits, cards (see audit) | rigs (decided static, D-ART-015); overworld Beast sprites (none planned; DES to confirm none needed) |
 
 ## 2. Region composition (from DES-009; sizes are DES targets, PROPOSED)
-`region_ph_01`: 96x64 tiles of 64 px (6,144x4,096 px). PH_Hub centre-south (spawn, Trainer Center exterior, shop counter); dense forest west/north-west (about 30x40 tiles); river/lake east (about 28x36, footbridge); cave north behind the **Cave Gate** (about 30x24, deep chamber = POI B); roads link everything. NPCs: Scout (forest road), Angler (bridge), Prospector (cave road), Warden (regional challenger at the gate). POIs: PH_Eel Pool (river east shore), PH_Glimmer Hollow (cave deep chamber).
+`region_ph_01`: 96x64 tiles of 64 px (6,144x4,096 px). PH_Hub centre-south (spawn, Tamer Center exterior, shop counter); dense forest west/north-west (about 30x40 tiles); river/lake east (about 28x36, footbridge); cave north behind the **Cave Gate** (about 30x24, deep chamber = POI B); roads link everything. NPCs: Scout (forest road), Angler (bridge), Prospector (cave road), Warden (regional challenger at the gate). POIs: PH_Eel Pool (river east shore), PH_Glimmer Hollow (cave deep chamber).
 **Cohesion rule (the "one region, not three prototypes" requirement).** Habitats are painted as three *moods of one place*, not three themes:
 1. One light direction (upper left, warm key, cool fill), one painterly treatment (style guide §4), one outline/edge softness, one saturation ceiling per habitat, applied to every habitat asset.
-2. A **shared palette spine**: the same warm earth, the same moss-teal accent and the same gold highlight appear in all three; each habitat shifts hue/value, never the rendering. Teal "naturebound-futurism" accents (pylons, trail markers, the Cave Gate lock, Trainer Center trim) appear in all three and in the UI, so the world and the interface read as one product.
+2. A **shared palette spine**: the same warm earth, the same moss-teal accent and the same gold highlight appear in all three; each habitat shifts hue/value, never the rendering. Teal "naturebound-futurism" accents (pylons, trail markers, the Cave Gate lock, Tamer Center trim) appear in all three and in the UI, so the world and the interface read as one product.
 3. **Shared transitional assets**: `common` roads, bridge, fence, markers, lanterns, signposts, so a player walking between habitats sees one road language.
 4. Landmarks per habitat (one each, highest contrast): forest = a great trunk arch, river = the footbridge and Eel Pool, cave = the Cave Gate and the glimmer chamber.
 5. Visual QA gate before any habitat is called "done": **one composite screenshot** placing hub, forest, river and cave side by side on a phone-size canvas; any habitat that reads as a different game is redone before the next is started.
@@ -33,7 +33,7 @@ Distinctness is carried by **three independent cues**: palette family, ground si
 Method for every family (existing pipeline §6): generate the master (1 credit, chroma-key #FF00FF, local key and edge clean-up), compose and tile **locally** (0 credits), run the tile/readability tests, and place on both the lightest and darkest ground. Ground tileability, path readability, "no false obstacles" and mobile readability gates come from the standards §3-§5 and §8 of the bible.
 **Needs ENG (R-ART-006, still open):** E-1 ground method (tile atlas vs. painted chunks), E-2 y-sort/occlusion, E-3 collision authoring, E-4 camera and min device, E-5, E-6. Environment assets must not be mass-produced before E-1..E-3 are confirmed; a **proof set** (one forest chunk) is the first spend and the proof gates the rest.
 
-## 4. NPC Tamers, discovery locations and the Trainer Center
+## 4. NPC Tamers, discovery locations and the Tamer Center
 ### 4.1 Player Tamer and NPC Tamers (PROPOSED)
 | Item | Plan | Source of values |
 |---|---|---|
@@ -49,7 +49,7 @@ Cultural rule (DESIGN.md §4): outfits are fantasy field gear defined by functio
 | `poi_ph_01` PH_Eel Pool (river east shore) | a still pool with a faint electric shimmer, ringed with stones; reads as "something is here" from 6+ tiles | pool basin + ring (base/top), shimmer overlay (reuse Volt spark VFX), 2 marker decals, first-visit sparkle cue |
 | `poi_ph_02` PH_Glimmer Hollow (cave deep chamber, behind the gate) | a chamber with a ring of glimmering crystals and a ceiling opening of cold light | chamber floor, crystal ring (additive glow), ceiling light shaft, entry threshold, first-visit sparkle cue |
 Both carry a "visited / unavailable" state (DES: once per account) so the art needs a **dormant** variant (dimmer, no shimmer) as well as the active one.
-### 4.3 Trainer Center and Hub
+### 4.3 Tamer Center and Hub
 Exterior only (DES). Footprint about 700-900 px wide, split into `base` and `top` for occlusion; recognisable at distance; teal-trimmed roof, a healing-glow motif that reuses the UI recovery colour, a doorway with an interaction anchor, a shop-counter prop beside it, a recovery-in-progress glow state (optional, P1). Hub also needs 2-3 simple background buildings **or** none if DES keeps the Hub to the Center plus props (decision requested, R-ART-021). Architecture follows the bible §3 (function-led, stilt/thatch/bamboo as materials only).
 
 ## 5. Battle backgrounds: revisit and composition (coordination, no scale change)
@@ -65,4 +65,4 @@ Exterior only (DES). Footprint about 700-900 px wide, split into `base` and `top
 **Questions for DES/ENG (R-ART-020):** DES: how many distinct battle backdrops are required for the playtest (3 by habitat, or 1 shared)? Do the NPC/POI/Warden battles use the habitat backdrop of their location? ENG: can the layers be separate `Sprite2D`/`ParallaxBackground`-free nodes with stretch to width as in the production plan; any texture budget for a 1024-2048 px layer set per habitat on the Redmi 14C (R-ART-022).
 
 ## 6. Not done
-No environment asset, painted tile, NPC art, POI, Trainer Center, backdrop or stage asset has been produced; no ENG answer on the environment standards; no DES decision on Hub extras and backdrop count; no credit spent or approved.
+No environment asset, painted tile, NPC art, POI, Tamer Center, backdrop or stage asset has been produced; no ENG answer on the environment standards; no DES decision on Hub extras and backdrop count; no credit spent or approved.

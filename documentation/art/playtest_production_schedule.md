@@ -32,7 +32,7 @@ Calendar dates are **not** given because the pipeline rates (hours per asset) ha
 | 0 | DES and ENG replies: R-ART-016/017/018/019/020-025; Redmi 14C measurements | P0 | DES, ENG, device | 0 | **Gate 0: layouts and scale decided** |
 | 1 | Environment proof set (1 forest chunk), imported and run on the Redmi 14C | P0 | E-1..E-3, step 0 | 6-10 | **Gate 1: ENG accepts method and budget** |
 | 2 | Forest set complete (ground, path, trees, undergrowth, decals, transitions) | P0 | Gate 1 | 14-23 (after the proof) | **Gate 2: cohesion composite review; measured credit/hour rates** |
-| 3 | Hub + Trainer Center exterior + shop props + common road/fence/signposts | P0 | Gate 2 | 9-15 | |
+| 3 | Hub + Tamer Center exterior + shop props + common road/fence/signposts | P0 | Gate 2 | 9-15 | |
 | 4 | River/lake set incl. footbridge and Eel Pool | P0 | Gate 2 | 22-38 | |
 | 5 | Cave set incl. Cave Gate (2 states) and Glimmer Hollow | P0 | Gate 2 | 20-33 | |
 | 6 | Player Tamer layers (2 body, 3 hair, 2 outfit; recolors procedural) + idle/walk x4 | P0 | ENG rig/shader (E: palette-map owner) | 30-48 | |
@@ -70,7 +70,7 @@ Calendar dates are **not** given because the pipeline rates (hours per asset) ha
 | PH-06 | Combat cards: flat panel/mock frames | card kit + art window (step 9) | P0 | placeholder |
 | PH-07 | Status/element/action icons: drawn in mockups, partly in-engine glyph font | final icon set (step 10) | P0 | partial |
 | PH-08 | Capture device / capsule appearance TBD (Q-V1) | decided appearance and icon | P0 | **blocked on DES/director** |
-| PH-09 | Trainer Center, Hub, 2 POIs: marker blocks only | painted structures (steps 3-5) | P0 | placeholder |
+| PH-09 | Tamer Center, Hub, 2 POIs: marker blocks only | painted structures (steps 3-5) | P0 | placeholder |
 | PH-10 | Beast names `PH_*` | approved names (data only; assets unaffected) | P0 for tester-facing text if the client approves names; else disclosed | placeholder |
 | PH-11 | Beast battlers 03-08 without Godot import; no `stage__shadow`; `rig.tscn`/`parts.png` warnings | import + validation (step 11); warnings accepted via R-ART-011 | P0 | validation |
 | PH-12 | Logo cutout ragged edges (`hiraya__logo_cutout_v1.png`) | clean cutout | P1 | PROPOSED |
@@ -82,7 +82,7 @@ Rule: **no placeholder ships silently.** Any P0 placeholder still present at the
 | ID | To | Ask |
 |---|---|---|
 | R-ART-020 | DES / ENG | backdrop count and use (habitat backdrop for NPC/POI battles), composition rules in the environment plan §5 |
-| R-ART-021 | DES | Hub scope: Trainer Center plus props only, or 2-3 background buildings; any extra landmarks |
+| R-ART-021 | DES | Hub scope: Tamer Center plus props only, or 2-3 background buildings; any extra landmarks |
 | R-ART-022 | ENG | the asset-spec table in §1 above; texture memory and draw-call budget on the Redmi 14C; proof-set run |
 | R-ART-023/024/025 | DES / director / ENG | combat card anatomy, card art option, card scene structure (audit doc §3) |
 | R-ART-026 | Director | credit decisions in §4 |

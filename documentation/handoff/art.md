@@ -269,6 +269,12 @@
 - Next: ENG-009
 
 
+### H-ART-0076 — 2026-12-21 — "Trainer Center" renamed "Tamer Center" in ART documents (0 credits)
+- Director: the Trainer Center must be renamed **Tamer Center**.
+- Changed: display name replaced in all ART-owned documents under `documentation/art/` (asset spec, tracker, production plan, world bible/plan, pipeline, standards, playtest plan files, UI inventories); D-ART-038. **Identifiers are unchanged on purpose** (`trainer_center` asset id, `TrainerCenter` node/class, `trainer_center.md` file name): IDs are never renamed (handoff README §1.5), so no asset, data or save is affected; only display text changes. Older log entries in this handoff, `decisions.md` and `known_issues.md` keep the historical wording.
+- Not mine to edit, so flagged to DES and ENG: GDD (the CA name appears in §9 and elsewhere), `data/`, DES design docs and UX file, `departments/*.md`, `TECHNICAL_ARCHITECTURE.md`, server and client strings. The name is a CLIENT-APPROVED GDD term, so DES should record the director's change in the GDD and decisions; ENG changes player-facing strings only.
+- NOT done: renaming outside ART-owned files; any art with the name baked in (none exists, the art carries no text).
+
 ### H-ART-0075 — 2026-12-21 — VS-1 external playtest package: visual production plan (0 credits)
 - Director: first external playtest starts only when the complete VS-1 package is ready (1 region, 3 habitats, 8 Beasts, 24 combat cards, 3-4 NPC Tamers, 2 discovery locations, 1 Trainer Center). Asked for: environment plan; Beast audit; combat card visual requirements; NPC/POI/Trainer Center plan; battle background revisit; ENG coordination; prioritized schedule with placeholders identified. Constraints: painted 2D identity, naturebound-futurism UI, no Beast change, no scale/spacing finalization, no credit spend.
 - Split into three files (CLAUDE.md §3 size rule): `art/playtest_environment_and_world_plan.md` (items 1, 4, 5), `art/playtest_beast_and_card_audit.md` (items 2, 3), `art/playtest_production_schedule.md` (items 6, 7 + budget + placeholder register). R-ART-020..026 opened; D-ART-037; "From ART (H-ART-0075)" notes added to DES and ENG handoffs.

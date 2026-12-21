@@ -13,7 +13,7 @@ Branch: `claude/relaxed-galileo-0f2r49` (D-ART-002). Push it and `main` together
 ## 2. Director direction (2026-12-21)
 - **GameLabStudio Pro** is the production tool, **$20** subscription budget (D-ART-001). No other providers.
 - Don't reduce quality, drop assets or change the **8-Beast** scope. Gaps become `[CLIENT]` items with options.
-- "Tamer Center" in the direction = the CLIENT-APPROVED **Trainer Center** (D-16). Keep Trainer Center (KI-ART-005).
+- "Tamer Center" in the direction = the CLIENT-APPROVED **Tamer Center** (D-16). Keep Tamer Center (KI-ART-005).
 - No artificial `main` / no claimed PRs: `main` now exists (created by DES) and work is merged directly.
 
 ## 3. What exists (all on `main`)
@@ -33,7 +33,7 @@ Style risk: the tool leans pixel art; Hiraya is painted 2D (KI-ART-009).
 ## 4. What changed in other departments (read, then ack in your log)
 - **DES delivered R-ART-001 and R-ART-004:** `documentation/design/vs1_roster.md`, `documentation/design/beast_briefs/beast_ph_01.md … 08.md`,
   `documentation/design/world/vs1_art_counts.md` (2 bodies, 3 hairs, 2 outfits, 6 skin tones and 6 hair colors by recolor, portrait for the
-  challenger only, Trainer Center exterior only). Roster: 01 Sprigdeer (Flora, S, starter) · 02 Mudhorn (Terra, M, starter) · 03 Hoodfang (Venom, M, starter) ·
+  challenger only, Tamer Center exterior only). Roster: 01 Sprigdeer (Flora, S, starter) · 02 Mudhorn (Terra, M, starter) · 03 Hoodfang (Venom, M, starter) ·
   04 Sailback (Aqua, S) · 05 Sparkeel (Volt, M) · 06 Scalewall (Mecha, M) · 07 Glimmerbat (Arcane, L) · 08 Stinkbloom (Flora, L). Names are `PH_`. Briefs say
   to start ART-004 from `beast_ph_01` or the director's pick. Update the tracker to the real counts (e.g. Tamer options 2/3/2, challenger portrait only).
 - **R-DES-004 (open, to ART and ENG):** confirm Defend has no clip and is shown as a guard VFX over `idle` (no 7th clip). ART's position: agree (asset_spec §3.2).
