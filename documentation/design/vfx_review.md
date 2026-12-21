@@ -54,6 +54,9 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 | **C13** | S3 | The README says the recording is about 55 s; it is 33 s. The "capture success" screenshot shows an enemy with a leftover `guard` label | Fix the README; clear statuses on capture/faint display |
 | **C14** | S3 | Terra ring is faint on a dark background (ENG notes this) and the resisted grey number is low-contrast | ART/ENG: raise contrast; check colour-blind accents (ENG already lists it) |
 
+> **C7 reconciliation (2026-12-21, D-DES-036).** The battlefield Faint effect in `combat_vfx_spec.md` (grey, sink, fade to 0, about 0.8 s) is accepted for **every** Beast, including a player's; C7's real requirement is the **party panel**: the fainted player Beast stays listed, visible, dimmed and labelled "Fainted" until recovered. Rules: CR-15; formation: `ux/formation_setup.md` §4.
+
+
 ## 4. Capture and defeat: sequence check
 | Gameplay sequence (CR-16, CR-15, CR-18) | Prototype | Verdict |
 |---|---|---|

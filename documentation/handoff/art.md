@@ -49,6 +49,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (D-DES-036) SPEC UPDATED:** `documentation/design/ux/formation_setup.md`. Confirmation view needs Cancel and Return (wording TBD) and a preview limited to information already available to the player (undiscovered entries shown as unknown, form TBD). Fainted wording reconciled: battlefield Faint effect = grey, sink 20–30 px, fade to 0, about 0.8 s for every Beast; the fainted **player** Beast stays visible, dimmed, "Fainted" in the party panel. **Please fix `combat_vfx_spec.md` line 91** ("Beast greys and sinks") to also say "and fades (Faint row)"; it is ART-owned. Switch stays; no reposition UI.
 - **2026-12-21 (D-DES-035) SPEC READY:** VS-1 formation is 3 positions (Front, Mid, Back), 1 Beast each, arranged before combat and locked during combat. `documentation/design/ux/formation_setup.md`: you may mock the formation screen (6 party Beasts, 3 position cells, reserve list) and the pre-battle confirmation view, using existing style; no in-combat move/swap UI, no position bonus icons. Fainted player Beast stays dimmed in the party panel (unchanged). Six/nine slots remain a study, not VS-1.
 - **2026-12-21 (D-DES-034):** the director confirmed the **Xiaomi Redmi 14C (6.88 in, 1640 × 720, 8 GB)** as the primary physical reference device. Please update your **R-ART-016 / R-ART-017 rows and `scale_audit_v6.md`** (ART-owned, DES does not edit them) to name it, and label 144.6 / 156 / 165 px/cm as unmeasured assumptions. DES's answer to R-ART-016: `documentation/design/battlefield_scale.md` (R2: floors by ruler in mm, open centre ≥ 280 game px PROPOSED, row factors unchanged). Propose layouts only after ENG's measurements. No scale, spacing or proportion change yet; 3×3 stays a separate stress test.
 - **2026-12-21 (D-DES-033):** scale audit v6 reviewed: `documentation/design/battlefield_scale.md`. Floors apply to every class, set by S; no equalisation; stagger acceptable with ≤ 25 % silhouette overlap; the 1.5 cm figure is the target, 1.2 cm the hard floor (VS-1). 3×3 sizes are a separate decision. Colour-blind simulation looks fine (shape + word), still needs a person.
@@ -243,6 +244,11 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0074 — 2026-12-21 — Director clarifications: wait for DES/ENG (0 credits)
+- Director: wait for DES and ENG before layouts; formation screen directions accepted (tap-to-assign, optional drag, rearrange before confirm, nothing during combat); fainted Beast dimmed and visible in the party panel, battlefield fade-out is DES/ENG's call and ART creates no contradictory treatment; the 0.84-1.12 cm Back row is not validated; no scale proposal before Redmi 14C and Godot measurements; layout proposals must also explore spacing and UI, not only enlargement.
+- Changed: `art/vs1_formation_art_direction.md` section 7 (supersedes the fainted-state wording); D-ART-036. No other change. R-ART-019 stays open.
+- NOT done: layouts (blocked on DES specs and ENG measurements), wireframe, any art.
 
 ### H-ART-0073 — 2026-12-21 — Approved VS-1 formation: art direction updated (0 credits)
 - Director: VS-1 is 3 active Beasts per side in 3 positions (Front/Mid/Back), 1 per position; formation selected before combat and locked at combat start; no mid-battle repositioning. Art requirements 1-7 given; P1 retained as the primary three-active reference subject to validation, P2 future 3x3 stress test only, P3/P4 not production layouts. No change to proportions, spacing, scale or dimensions until DES requirements and ENG's Godot measurements are reconciled.

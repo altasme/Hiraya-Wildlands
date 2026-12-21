@@ -54,7 +54,7 @@ SPD 9 + floor(6×4/10) = **11**; the table uses SPD 12 instead so CR-03 can show
 6. **Wild side:** 1 wild Beast in Front; with 15% chance (`encounter` stream, decided at encounter
    creation) 2 Beasts in Front and Mid. Wild Beasts start at full HP with `starting_ap`.
 7. **NPC side:** team from NPC data (1–6 Beasts, up to 3 active, formation from data).
-8. **Formation lock [DIR, D-DES-035]:** the formation the player confirms (`documentation/design/ux/formation_setup.md`) is copied into the battle; positions are **locked** for the whole battle in VS-1. The saved formation is never changed by combat. The server validates the formation at Save and at battle start.
+8. **Formation lock [DIR, D-DES-035]:** the formation the player confirms (`documentation/design/ux/formation_setup.md`) is copied into the battle; positions are **locked** for the whole battle in VS-1. The saved formation is never changed by combat. The server validates the formation at Save and at battle start. **[DIR, D-DES-036]** Before Confirm the player may cancel or return from the confirmation screen; once the server accepts the confirmation and locks the formation, the battle proceeds under the existing encounter rules. Enemy preview: only information already available to the player.
 
 **Example:** party [A (fainted), B, C, D]; saved formation Front A, Mid B, Back empty → A is fainted,
 so Front gets the first battle-ready reserve in party order: C. Result: Front C, Mid B, Back empty;
@@ -267,6 +267,7 @@ of A's round-2 turn, Defend ends.
 3. The chosen battle-ready reserve enters **the same row**. It **acts from the next round**, even
    if its SPD is higher than Beasts still to act.
 4. A Beast that has been active at any point counts as a participant for EXP (CR-18).
+5. **[DIR, D-DES-036] Allowed in VS-1** while formations are locked: the replacement occupies the **same formation position**; Switch never rearranges or moves any other Beast.
 
 **Example:** B (Mid, 3 AP) switches with reserve C (2 AP, never active). B pays 1 → reserve with
 2 AP. C enters Mid and doesn't act in this round. Next round C's turn start: 2 + 2 = 4 AP.
@@ -293,6 +294,7 @@ hasn't acted this round, it still acts in its normal place.
    never be reached.
 3. Fainted Beasts stay at 0 HP after battle (CA) until recovered (GDD §9).
 4. **[DIR, D-DES-035] No movement:** surviving Beasts never change position when a Beast faints (rows do not collapse); the refill in item 2 is the only way a position is occupied again; the saved formation is never changed by combat.
+5. **[DIR, D-DES-036] Presentation and party panel:** the battlefield Faint effect (grey, sink, fade to 0, about 0.8 s) is the same for every Beast and may finish after the logical removal in item 1; a fainted **player** Beast stays visible, dimmed and labelled "Fainted" in the party panel until recovered. The replacement mechanic in item 2 is **unchanged**; any change needs separate documentation.
 
 **Example:** round 3, X faints. Enemy side: Front empty, Mid Y, reserve Z. Round 4 start: Z goes to
 Front. Y is still at Mid. Order is computed with Z included.
@@ -474,3 +476,4 @@ or switch in VS-1 [new P].
 |---|---|
 | 2026-12-21 | DES-004: created |
 | 2026-12-21 | D-DES-035: formation locked in combat; Reposition (CR-14) disabled in VS-1; CR-01.8 and CR-15.4 added; vector N9 now expects rejection. Director decision, no client-approved item changed |
+| 2026-12-21 | D-DES-036: Switch allowed (same position, CR-13.5); CR-15.5 faint presentation reconciled with the VFX spec and the party panel; CR-01.8 cancel/return and enemy preview. Replacement mechanic unchanged. Director decisions |

@@ -80,6 +80,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0042 — 2026-12-21 — Formation answers applied; fainted wording reconciled (D-DES-036)
+- Task: apply the director's answers to Q-FM1–Q-FM5; reconcile fainted-Beast wording
+- Changed: documentation/design/ux/formation_setup.md (§2, §4, §8), combat_rules.md (CR-01.8, CR-13.5, CR-15.5), vfx_review.md (C7 reconciliation), GDD §8.3 + change log v2.1.9, decisions.md (D-DES-036), known_issues.md (KI-DES-035), handoffs
+- Affects: ENG — Switch stays, reposition rejected, cancel/return before Confirm, preview limited to available info, same-encounter rule pending U1; ART — `combat_vfx_spec.md` line 91 should say greys, sinks and fades; party-panel dimmed entry; confirmation view layout with Cancel/Return
+- Verified: docs only; read `combat_vfx_spec.md` (Faint row line 40 vs line 91), CR-15, vfx_review C7/A8/A11; replacement mechanic unchanged
+- Not done: U1–U6 unresolved; client expectation (GDD §19 Q-FM3) unanswered; no implementation
 ### H-DES-0041 — 2026-12-21 — VS-1 formation lock and setup flow (D-DES-035)
 - Task: update the design documentation for the director-approved VS-1 formation
 - Changed: documentation/design/ux/formation_setup.md (new), GDD §8.3/§8.8/§19 + change log v2.1.8, combat_rules.md (CR-01.8, CR-06, CR-14 disabled, CR-15.4, vector N9), decisions.md (D-DES-035), known_issues.md (KI-DES-034), handoffs (3 spec files plus logs: stated split)

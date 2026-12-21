@@ -44,6 +44,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
 | v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
 | v2.1.6 | 2026-12-21 | DES VFX review: §19 adds Q-V1 (capture device appearance). No rule or value changed |
+| v2.1.9 | 2026-12-21 | §8.3 formation rows updated with director answers (Switch allowed in the same position, cancel/return before confirming, enemy preview limits, fainted-Beast wording; D-DES-036). No client-approved item changed; §19 Q-FM3 (client) stays open |
 | v2.1.8 | 2026-12-21 | §8.3 formation setup and lock (DIRECTOR-APPROVED VS-1, D-DES-035); §8.8 Reposition not available in VS-1; §19 adds Q-FM3. No client-approved item changed |
 | v2.1.7 | 2026-12-21 | §8.3 note: director approved in principle a future staged formation ladder (D-DES-031). No rule or value changed; VS-1 values stay |
 
@@ -443,8 +444,8 @@ Mid (second), Back (third).
 | Reserve | Remaining party Beasts (up to 3) |
 | Wild battles | 1 wild Beast (P: 15% chance of 2, placed Front then Mid) |
 | NPC battles | NPC team per data (1–6 Beasts, up to 3 active) |
-| Formation setup | Before combat the player chooses the 3 active Beasts and their positions (free, no row roles) and confirms; server validates and saves it (**DIRECTOR-APPROVED VS-1, D-DES-035**; `documentation/design/ux/formation_setup.md`) |
-| Formation in combat | **Locked** once combat starts: no repositioning, row swap or rearrangement in VS-1 (**DIRECTOR-APPROVED, D-DES-035**). Surviving Beasts never move; a fainted Beast's position is vacated and refilled only by the existing replacement rule (CR-15) |
+| Formation setup | Before combat the player chooses the 3 active Beasts and their positions (free, no row roles) and confirms (may cancel or return before confirming; once the server accepts and locks it the battle follows the existing encounter rules); the enemy preview shows only information already available to the player; server validates and saves it (**DIRECTOR-APPROVED VS-1, D-DES-035**; `documentation/design/ux/formation_setup.md`) |
+| Formation in combat | **Locked** once combat starts: no repositioning, row swap or rearrangement in VS-1 (**DIRECTOR-APPROVED, D-DES-035**). Surviving Beasts never move; a fainted Beast's position is vacated and refilled only by the existing replacement rule (CR-15); Switch is allowed and the replacement takes the same position (D-DES-036); a fainted player Beast stays visible and dimmed in the party panel |
 | Position effect | Target priority only; **no position bonus, stat modifier or restriction** (EXISTING) |
 
 > **Future (DIRECTOR, approved in principle, D-DES-031; NOT in force):** staged ladder, board capacity as a data ceiling: Stage 0 (VS-1, the values above) 3 slots / 3 active / party 6; Stage 1 6 slots (2 per row) / 4 active / party 6; Stage 2 9 slots (3 per row) / 6 active / party 9. Stages 1–2 are proposals needing separate design, balance, technical and playtest validation. Front → Mid → Back priority and reserves-in-party-panel are preserved. See `documentation/design/formation_3x3_evaluation.md`.
