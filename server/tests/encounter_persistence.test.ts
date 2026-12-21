@@ -1,5 +1,5 @@
 // U1 encounter persistence (D-DES-037, formation_setup.md §9): cancelling a wild habitat encounter's setup returns the SAME encounter to Pending.
-// Expiry rules (zone exit, 10 minutes, NPC/POI start) are PROPOSED by DES and applied as DES specified; they still need director approval.
+// Expiry rules (zone exit, 10 minutes, NPC/POI start) follow DES §9.5 as approved in D-DES-038.
 import { join } from "node:path";
 import pg from "pg";
 import { afterAll, beforeAll, expect, it } from "vitest";
