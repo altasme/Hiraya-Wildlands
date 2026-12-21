@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-010 (UX flows) or DES-008 phase 2 once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-011 (quests) or DES-008 phase 2 once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -48,6 +48,13 @@
 - Verified: `npm run check` passes
 - Next: ENG-013, which needs your region and habitat data
 
+### H-DES-0020 — 2026-12-21 — UX flows (DES-010)
+- Task: DES-010 (7 files in `documentation/design/ux/` = one document group)
+- Changed: documentation/design/ux/{README,tamer_creation,capture,taming_purchase,harvest,trainer_center,wallet}.md, decisions.md (D-DES-018), known_issues.md (KI-DES-022), handoffs
+- Why: ENG needs states, errors and strings for the M1 screens; harvest and wallet must meet the CA display requirements
+- Affects: ENG — screens in the folder, server codes mapped in README; ART — Trainer Center is a screen on the exterior (no interior), starter cards need Beast art for 01/02/03, no new asset counts
+- Verified: every price, tier, level and rule checked against the GDD §4.5/4.6/5.5/6.3–6.5/9/10, `combat_rules.md` CR-16/N5, `data/items`, `data/skus`; ENG error codes taken from the repo (`payments_disabled`, `not_configured`, `collection_full`, name codes)
+- Not done: no wireframe images (text only); DES-012 screens (history, withdrawal, referral); no strings table; not play-tested
 ### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (no action for DES)
 - Task: ENG-011
 - Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019
