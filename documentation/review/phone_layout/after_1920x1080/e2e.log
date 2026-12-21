@@ -1,0 +1,35 @@
+E2E PASS: login
+E2E PASS: world state received
+E2E PASS: a wild encounter started by walking
+E2E PASS: confirmation opened from Pending
+E2E PASS: the confirmation fills the screen and covers the world
+E2E PASS: preview names species and level only
+E2E info: encounter 4ef3b338-e798-46d1-be61-4f1f64e1518f preview Opponent|Beast Ph 03|Lv 3|
+E2E PASS: cancel closes the confirmation
+E2E PASS: encounter is waiting (Pending) after cancel
+E2E PASS: walking while Pending moves and starts nothing new
+E2E PASS: resume reopens the confirmation
+E2E PASS: same encounter id
+E2E PASS: same Beast and level
+E2E PASS: Fight starts the battle
+E2E info: viewport (1920.0, 1080.0) battle (1920.0, 1080.0) hud (1920.0, 1080.0) stage (1920.0, 845.0) window (1920, 1080) safe [P: (0, 0), S: (1920, 1080)] screen (1920, 1080) ui_per_dp 1.00 art_k 1.000
+E2E RESULT scenario=wild failures=0
+E2E PASS: login
+E2E PASS: world state received
+E2E PASS: NPC sight opens the confirmation
+E2E PASS: NPC preview shows the NPC
+E2E PASS: no wild line for an NPC
+E2E PASS: cancel closes it
+E2E PASS: not a waiting encounter
+E2E info: after the second step: Cancelled. at (32, 51)
+E2E PASS: the NPC challenges again (nothing consumed)
+E2E PASS: cancel again
+E2E RESULT scenario=npc failures=0
+E2E PASS: login
+E2E PASS: world state received
+E2E PASS: the discovery point is listed
+E2E PASS: interact opens the confirmation
+E2E PASS: cancel closes it
+E2E PASS: not a waiting encounter
+E2E PASS: still available after cancel
+E2E RESULT scenario=poi failures=0

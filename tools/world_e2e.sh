@@ -20,6 +20,7 @@ export DATABASE_URL="$DBURL" ACCESS_TOKEN_SECRET="e2e-secret-e2e-secret-e2e-secr
 (cd "$ROOT" && PORT=$API_PORT exec node server/apps/api/src/main.ts >"$OUT/api.log" 2>&1) & API_PID=$!
 (cd "$ROOT" && PORT=$WS_PORT exec node server/apps/realtime/src/main.ts >"$OUT/realtime.log" 2>&1) & WS_PID=$!
 for i in $(seq 1 40); do curl -sf "http://127.0.0.1:$API_PORT/health" >/dev/null 2>&1 && curl -sf "http://127.0.0.1:$WS_PORT/health" >/dev/null 2>&1 && break; sleep 0.5; done
+(cd "$ROOT/client" && "$GODOT" --headless --import >/dev/null 2>&1) || true        # new class_name scripts and fonts need an import pass first
 rc=0
 for sc in ${SCENARIOS:-wild npc poi}; do
   case $sc in wild) X=12; Y=30;; npc) X=34; Y=51;; poi) X=85; Y=40;; esac
@@ -31,8 +32,8 @@ for sc in ${SCENARIOS:-wild npc poi}; do
   for s in 1 2 3; do psql "$DBURL" -qc "INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ('$ACC', 'beast_ph_0$s', 'tamed', 10, 9999, 6, 'starter')"; done
   [ "$sc" = poi ] && psql "$DBURL" -qc "INSERT INTO inventory (account_id, item_id, qty) VALUES ('$ACC', 'item_essence_capsule', 2)"
   set +e
-  (cd "$ROOT/client" && HIRAYA_E2E_SCENARIO=$sc HIRAYA_E2E_EMAIL="$EMAIL" HIRAYA_E2E_PASSWORD="$PW" HIRAYA_SHOT_DIR="$OUT" HIRAYA_API_URL="http://127.0.0.1:$API_PORT" HIRAYA_WS_URL="ws://127.0.0.1:$WS_PORT/ws" \
-    timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" "$GODOT" --path . --rendering-driver opengl3 --resolution 1920x1080 res://scenes/world_e2e.tscn 2>&1 | grep -E "^E2E |SCRIPT ERROR|Parse Error" | tee -a "$OUT/e2e.log")
+  (cd "$ROOT/client" && HIRAYA_E2E_SCENARIO=$sc HIRAYA_UI_DEVICE_DENSITY="${DEVICE_DENSITY:-}" HIRAYA_E2E_EMAIL="$EMAIL" HIRAYA_E2E_PASSWORD="$PW" HIRAYA_SHOT_DIR="$OUT" HIRAYA_API_URL="http://127.0.0.1:$API_PORT" HIRAYA_WS_URL="ws://127.0.0.1:$WS_PORT/ws" \
+    timeout 300 xvfb-run -a -s "-screen 0 ${RES:-1920x1080}x24" "$GODOT" --path . --rendering-driver opengl3 --resolution ${RES:-1920x1080} res://scenes/world_e2e.tscn 2>&1 | grep -E "^E2E |SCRIPT ERROR|Parse Error" | tee -a "$OUT/e2e.log")
   [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
   set -e
 done

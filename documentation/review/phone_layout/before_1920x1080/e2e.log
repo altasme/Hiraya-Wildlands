@@ -1,0 +1,17 @@
+SCRIPT ERROR: Parse Error: Preload file "res://assets/fonts/ui_symbols.ttf" has no resource loaders (unrecognized file extension).
+SCRIPT ERROR: Parse Error: Cannot infer the type of "SYMBOLS" constant because the value doesn't have a set type.
+E2E PASS: login
+E2E PASS: world state received
+E2E PASS: a wild encounter started by walking
+E2E PASS: confirmation opened from Pending
+E2E PASS: the confirmation fills the screen and covers the world
+E2E PASS: preview names species and level only
+E2E info: encounter 826aed00-33e6-4bf6-b19e-726ce8a6e76d preview Opponent|Beast Ph 03|Lv 4|
+E2E PASS: cancel closes the confirmation
+E2E PASS: encounter is waiting (Pending) after cancel
+E2E PASS: walking while Pending moves and starts nothing new
+E2E PASS: resume reopens the confirmation
+E2E PASS: same encounter id
+E2E PASS: same Beast and level
+E2E PASS: Fight starts the battle
+E2E RESULT scenario=wild failures=0

@@ -3,6 +3,7 @@
 #   canvas_per_dp = canvas_width / (window_width_px / density)      density = dpi / 160 on Android
 # On a 1080-tall phone the canvas is as wide as the screen in pixels, so canvas_per_dp equals the density (e.g. 2.625 at 420 dpi).
 # Desktop (density 1) keeps floors so it never gets smaller than the approved desktop sizes.
+# HIRAYA_UI_DEVICE_DENSITY=<n> emulates a phone's reported density but keeps the real formula (use with a small window such as 1640x720); EMULATION too.
 # HIRAYA_UI_DENSITY=<n> forces the density (an EMULATION used for screenshots in the container; it proves layout, not device legibility).
 class_name UiScale
 extends RefCounted
@@ -21,6 +22,9 @@ static func density() -> float:
 	var forced := OS.get_environment("HIRAYA_UI_DENSITY")
 	if forced != "":
 		return maxf(0.5, forced.to_float())
+	var dev := OS.get_environment("HIRAYA_UI_DEVICE_DENSITY")
+	if dev != "":
+		return maxf(0.5, dev.to_float())
 	var web := WebConfig.get_value("HIRAYA_UI_DENSITY")    # browser preview only; scales like a real phone (compute), not like a forced 1080-tall one
 	if web != "":
 		return maxf(0.5, web.to_float())
@@ -73,3 +77,9 @@ static func safe_margins(safe: Rect2i, screen: Vector2i, to_canvas: float) -> Di
 		"right": maxf(0.0, float(screen.x - safe.end.x)) * to_canvas,
 		"bottom": maxf(0.0, float(screen.y - safe.end.y)) * to_canvas,
 	}
+
+## Safe-area insets in canvas px for the running window (zeros on a desktop window or when the platform reports none).
+static func safe_insets(vp: Viewport) -> Dictionary:
+	var win := DisplayServer.window_get_size()
+	var to_canvas := vp.get_visible_rect().size.x / maxf(1.0, float(win.x))
+	return safe_margins(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), to_canvas)

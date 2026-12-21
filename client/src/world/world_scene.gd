@@ -10,7 +10,7 @@ signal exited                                    # the player left (for tests an
 
 const VIEW_W := 17
 const VIEW_H := 9
-const TILE := 56
+const TILE := 56                                  # fallback; the real tile size follows the viewport height (see _build)
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
 var api: Node                                    # ApiClient
@@ -31,6 +31,7 @@ var _stepping := false                           # one step request at a time
 var _ready_once := false
 var _bg: ColorRect
 var _root: Control
+var tile := TILE
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -82,17 +83,26 @@ func _build() -> void:
 	root.name = "Root"
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 24)
+	var safe := UiScale.safe_insets(get_viewport())               # keep the map and the pad inside the notch / gesture-bar safe area
+	root.offset_left = safe.left + 16.0
+	root.offset_top = safe.top + 8.0
+	root.offset_right = -(safe.right + 16.0)
+	root.offset_bottom = -(safe.bottom + 8.0)
 	add_child(root)
+	var vs := get_viewport().get_visible_rect().size
+	var avail_w: float = vs.x - safe.left - safe.right - 32.0 - 24.0 - ui.tap_px() * 6.0     # what is left of the width beside the pad column
+	tile = clampi(mini(int(vs.y * 0.55 / VIEW_H), int(avail_w / VIEW_W)), 24, 110)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(left)
 	var tag := Label.new()
 	tag.text = "PLACEHOLDER WORLD VIEW (test host for the encounter flow, no terrain or art)"
 	tag.add_theme_font_size_override("font_size", ui.small_px())
+	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART        # never let the caption push the pad off a narrow screen
 	left.add_child(tag)
 	_map = Control.new()
 	_map.name = "Map"
-	_map.custom_minimum_size = Vector2(VIEW_W * TILE, VIEW_H * TILE)
+	_map.custom_minimum_size = Vector2(VIEW_W * tile, VIEW_H * tile)
 	_map.draw.connect(_draw_map)
 	left.add_child(_map)
 	_status = Label.new()
@@ -256,7 +266,7 @@ func _draw_map() -> void:
 	var font := ThemeDB.fallback_font
 	for gy in VIEW_H:
 		for gx in VIEW_W:
-			var r := Rect2(gx * TILE, gy * TILE, TILE - 2, TILE - 2)
+			var r := Rect2(gx * tile, gy * tile, tile - 2, tile - 2)
 			_map.draw_rect(r, Color(0.16, 0.2, 0.24) if (gx + gy) % 2 == 0 else Color(0.18, 0.22, 0.26))
 	for n in snapshot.get("npcs", []):
 		_mark(origin, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
@@ -264,10 +274,10 @@ func _draw_map() -> void:
 		_mark(origin, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)
 	_mark(origin, pos, Color(0.4, 0.85, 0.45), "T", font)
 
-func _mark(origin: Vector2i, tile: Vector2i, color: Color, letter: String, font: Font) -> void:
-	var g := tile - origin
+func _mark(origin: Vector2i, at: Vector2i, color: Color, letter: String, font: Font) -> void:
+	var g := at - origin
 	if g.x < 0 or g.y < 0 or g.x >= VIEW_W or g.y >= VIEW_H:
 		return
-	var r := Rect2(g.x * TILE + 6, g.y * TILE + 6, TILE - 14, TILE - 14)
+	var r := Rect2(g.x * tile + 6, g.y * tile + 6, tile - 14, tile - 14)
 	_map.draw_rect(r, color)
 	_map.draw_string(font, r.position + Vector2(r.size.x * 0.3, r.size.y * 0.72), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.BLACK)
