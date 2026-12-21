@@ -15,6 +15,7 @@
 | R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
 | R-DES-008 | ENG | ON HOLD (D-DES-023, quest system later). Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
 | R-DES-009 | ENG | Playtest telemetry: server event log (`battle_end`, `capture`, `encounter`, `purchase`, `harvest`, `recovery`, `quest`, `bc_ledger`, `ui_event`) keyed by pseudonymous tester id; plus a staff-only seeded-account command (Beast levels, BC, capsules) (`vs1_playtest_plan.md` §2, §6) | DES-013 sessions | open |
+| R-DES-010 | ENG | PROPOSED event changes for VFX (no rule change): `damage` mitigation sources (defend/guard + percent); remaining turns on status events/snapshot; `turn_skipped` cause; capture success lists fleeing wild Beasts; data-driven strings (`vfx_followthrough.md` §4, §8.3) | VFX re-review | open |
 | R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
@@ -44,6 +45,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0034 — 2026-12-21 — VFX re-review round 1 (D-DES-029)
+- Task: re-review gate with the six scenarios
+- Changed: documentation/design/vfx_followthrough.md (§8), decisions.md (D-DES-029), handoffs, request R-DES-010
+- Affects: ENG — build, recording, event log and Android legibility capture still needed; ART — mockup accepted as a design target with conditions (capture ring not at ground level, Slow bar order from the engine)
+- Verified: no corrected build exists, so 0 of 14 corrections pass on the build; C9 fails in code. ART mockup (H-ART-0056) reviewed against the rules
+- Not done: the re-review itself, Android legibility test, colour-blind check; prototype not ready for expansion
 ### H-DES-0033 — 2026-12-21 — VFX follow-through tracker (D-DES-028)
 - Task: director directive: verify VFX corrections, answer questions, re-review gate
 - Changed: documentation/design/vfx_followthrough.md (new), vfx_review.md (pointer), decisions.md (D-DES-028), handoffs
