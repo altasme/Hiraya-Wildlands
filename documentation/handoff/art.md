@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-004 started: beast_ph_01 thumbnails awaiting director pick (H-ART-0025). Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-004: T2 approved; painted master presented for director review (H-ART-0026); no slicing/rig until approved. Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -54,6 +54,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0026 — 2026-12-21 — ART-004: Sprigdeer painted master (M2) for director review
+- Task: ART-004 step 3 (painted master). Director: T2 approved, refinements: no spots, keep posture/arched back, swept crest, raised tail fan, separated legs, tusks; do not slice or rig before master review
+- Changed: documentation/art/masters/beast_ph_01__master_m2.png (keyed RGBA, 1024×1024; interim storage until R-ART-002), documentation/art/concepts/art004_beast_ph_01_master_review.jpg (edge test on 3 grounds + in-game scale test), documentation/art/asset_tracker.md, documentation/handoff/art.md
+- Credits: 2 (M1 e56db527-5590-453b-baaf-577a6b4c7014, M2 517b9ca2-4279-41ec-bbd7-741cc79c7fcb; 1024×1024 each, T2 given as the `images=` reference; total 16 of 250, 234 left). M1 (a near-identical alternative) was not kept in the repo
+- Prompt: repaint of T2 as a final character painting; style = soft visible brush texture, natural earthy colours, controlled warm light from upper left; avoid = pixel, flat vector, photoreal, plastic 3D, big-eyed cartoon, cute mascot, ordinary deer, spots, text, capsules
+- Verified (visual): spots gone; T2 silhouette, posture, arched back, swept crest, raised tail fan and tusks preserved; small natural eyes; leaf veins painted; warm upper-left light with cool shadow; no text. Key removal re-done with colour unmixing: clean edges on light, dark and mid-green grounds (no halo seen); chroma-key size exact (1024). Scale test: placed at the 360 px size-class height next to the 112 px Tamer placeholder over the (rejected, busy) forest ground texture: still reads clearly
+- Problems found (not fixed): (1) **the two front legs touch and overlap for most of their length**; the brief and the director asked for clearly separated legs; the hind pair is separated. Rig options: paint a gap/fill part during slicing (manual work), or one more targeted generation; (2) the body still reads as a fairly ordinary deer; the fantasy identity comes from the leaf crest, tail fan and tusks only; (3) brush texture is visible but soft; surface is smoother than "visible brush strokes" suggests and could read as digital painting; (4) not numerically checked for palette; (5) 64 px silhouette check was made on the keyed alpha but not reviewed side by side with the T2 thumbnail
+- Not done: director approval; slicing into 7 parts, rig, 6 clips, portrait, card; cost and hours totals; any in-engine render
 ### H-ART-0025 — 2026-12-21 — D-ART-007 (3/4 camera) recorded; ART-004 step 1: Sprigdeer silhouette thumbnails
 - Task: ART-004 (beast_ph_01 PH_Sprigdeer), brief `documentation/design/beast_briefs/beast_ph_01.md`
 - Changed: documentation/decisions.md (D-ART-007), documentation/art/concepts/art004_beast_ph_01_thumbnails.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md; merged `main` (conflict in decisions.md only, kept both sides)
