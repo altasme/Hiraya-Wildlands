@@ -58,6 +58,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0053 — 2026-12-21 — Logo received; brand test
+- Director uploaded the logo (zip with one WebP). 0 credits (52 of 250). Stored unmodified as `client/assets/brand/hiraya_logo_v1.webp`; provenance and licence not recorded by ART (director's file). Decision D-ART-022; KI-ART-010 downgraded
+- Changed: that file; new `documentation/art/ui/ui_brand_test_v2.png` and `make_v2_brand_test.py`; moodboard now shows the real logo (`ui_moodboard_v2.png` regenerated); `ui_style_guide.md` §1, `ui_asset_inventory.md`, `ui_mockup_plan.md`; decisions, known issues
+- Findings: creative test passes on palette and luminous geometry; logo colours are brighter than the UI tokens (proposed `glow_teal`, `gold_bright`); the logo alpha is a rough blob (works on dark green/painted, smudged on ivory), so a true cutout, emblem and small wordmark are needed; it has sky craft that lean sci-fi; the “H” legibility at small sizes is borderline
+- NOT done: no logo editing, no title/login flow (DES defines none), no Godot use; approval of v2 still pending
 ### H-ART-0052 — 2026-12-21 — UI revision: NATUREBOUND FUTURISM v2 (for director review)
 - Task: director directive to revise the UI around NATUREBOUND FUTURISM. Re-read DES handoff/decisions/known issues and UX flows (unchanged since H-ART-0051). 0 credits (52 of 250). Decision D-ART-021, KI-ART-010
 - **Logo not available:** no logo file exists on any branch or in the session, so I did not use or imitate it; the moodboard shows a labelled slot and the match is unchecked. Please commit it to `client/assets/brand/`

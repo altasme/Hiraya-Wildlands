@@ -104,7 +104,7 @@ for i, n in enumerate(("01", "02", "03", "05")):
     p = P(n, 150); bgc = Image.new("RGBA", p.size, rgb("#E7EDE5")); bgc.alpha_composite(p); mk = Image.new("L", p.size, 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 149, 149), 14, fill=255); card(m, (770 + i * 165, 112, 770 + i * 165 + 150, 262), radius=14, sh=True); m.paste(bgc, (770 + i * 165, 112), mk)
 label(m, (770, 274), "Beast paint quality the UI must sit beside")
 # logo slot
-card(m, (1440, 112, 1880, 262), radius=14, border=D["gold_light"]); tx(m, (1660, 160), "LOGO REFERENCE", 18, D["text_primary"], "mm"); tx(m, (1660, 192), "File not available to ART in this session.", 14, TS, "mm", kind="sans"); tx(m, (1660, 214), "Palette taken from the directive's description.", 14, TS, "mm", kind="sans"); tx(m, (1660, 238), "Please commit the logo to client/assets/brand/.", 13, X["gold_text"], "mm", kind="sans")
+dark_panel(m, (1440, 112, 1880, 262), 14, ticks=False); lg = Image.open(f"{R}/client/assets/brand/hiraya_logo_v1.webp").convert("RGBA"); lg = lg.crop((200, 0, 1574, 887)); lg.thumbnail((420, 146)); m.alpha_composite(lg, (1440 + (440 - lg.width) // 2, 112 + (150 - lg.height) // 2)); tx(m, (1660, 276), "LOGO (director-supplied, shown on forest green)", 12, TS, "mm", kind="sans")
 # palette strip
 label(m, (770, 310), "Palette (from the directive)")
 for i, n in enumerate(["bg_primary", "surface_secondary", "forest_green", "emerald", "gold", "gold_light", "mystic_teal", "text_primary"]):
@@ -120,7 +120,7 @@ pts = ["1. Light, clean surfaces (ivory, white, sage) with forest-green headers 
        "4. The painted world keeps its soul: the UI frames Beasts and VFX, does not compete with them, and never re-tints them.", "5. Colour is never the only signal: element silhouettes, status glyphs, rarity gems, hatched low HP, arrow-and-text matchup tags.", "6. Cleaner than the logo: no ornate frames; the logo's gold and foliage appear as accents, not as borders everywhere."]
 for i, s_ in enumerate(pts): tx(m, (40, 686 + i * 30), s_, 15, D["text_primary"], kind="sans")
 card(m, (40, 890, 940, 1040), radius=14); tx(m, (62, 906), "THE CREATIVE TEST", 14, TS); tx(m, (62, 934), "Beside the logo and the painted wilderness, does the UI feel like the same game?", 17, D["text_primary"], kind="sans")
-tx(m, (62, 966), "Open for the director: the logo was not available to ART, so the logo match is unchecked.", 15, X["gold_text"], kind="sans"); tx(m, (62, 996), "Painted world match: checked in the battle mockup, where the UI sits on SR-01.", 14, TS, kind="sans")
+tx(m, (62, 966), "Checked on ui_brand_test_v2.png: logo, painted forest and UI side by side.", 15, X["gold_text"], kind="sans"); tx(m, (62, 996), "Result and logo-vs-token findings are written in ui_style_guide.md section 1.", 14, TS, kind="sans")
 card(m, (980, 890, 1880, 1040), radius=14); tx(m, (1002, 906), "WHAT THIS IS NOT", 14, TS)
 for i, s_ in enumerate(["Medieval: no parchment fields, wood grain, heavy filigree or runes.", "Sci-fi dashboard: no neon, holograms, scanlines or dense data grids.", "Generic web admin: no flat grey tables or default blue controls."]): tx(m, (1002, 936 + i * 30), "-  " + s_, 15, D["text_primary"], kind="sans")
 m.convert("RGB").save(os.path.join(OUT, "ui_moodboard_v2.png")); print("ok")
