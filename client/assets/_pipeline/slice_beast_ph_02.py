@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ART-011 slicer for beast_ph_02 (PH_Mudhorn), approved master M1 (D-ART-012). Same method as slice_beast_ph_01.py.
-Parts (DES brief, 8): head, horns, torso, shoulder_hump (mud clumps), front_legs, hind_legs, tail, ears. Size class M = 420 px.
+Parts (SIMPLIFIED to 6 on director direction; DES brief lists 8): head (horns painted in), ears, torso (hump and mud clumps painted in), front_legs, hind_legs, tail. Size class M = 420 px.
 Hidden-area fills are AUTOMATIC nearest-colour extensions, not painted (proof quality).
 Usage (repo root): python3 client/assets/_pipeline/slice_beast_ph_02.py [master.png] [card_bg.png]"""
 import json, os, sys
@@ -36,13 +36,15 @@ def keep_main(m, frac=0.04):
     lab, n = ndi.label(m, structure=np.ones((3, 3)))
     if n < 2: return m
     sizes = ndi.sum(m, lab, range(1, n + 1)); return np.isin(lab, [i + 1 for i, z in enumerate(sizes) if z >= frac * sizes.max()])
-masks = {"tail": keep_main(tail), "hind_legs": keep_main(hind), "front_legs": keep_main(front), "torso": keep_main(torso),
-         "shoulder_hump": keep_main(hump, 0.02), "head": keep_main(head), "horns": keep_main(horns, 0.2), "ears": keep_main(ears)}
-ORDER = ["tail", "hind_legs", "torso", "front_legs", "shoulder_hump", "head", "ears", "horns"]   # back to front
-JOINT = {"torso": (450, 380), "head": (800, 300), "horns": (850, 200), "ears": (770, 240), "shoulder_hump": (590, 215),
+# SIMPLIFIED (director, 2026-12-21): horns are painted into the head and the hump into the torso -> 6 parts (asset_spec §3 minimum)
+masks = {"tail": keep_main(tail), "hind_legs": keep_main(hind), "front_legs": keep_main(front),
+         "torso": keep_main(torso | hump | (alpha & ~ears & ~head & ~tail & ~front & ~hind & ~horns)),
+         "head": keep_main(head | horns), "ears": keep_main(ears)}
+ORDER = ["tail", "hind_legs", "front_legs", "torso", "head", "ears"]   # back to front
+JOINT = {"torso": (450, 380), "head": (800, 300), "ears": (770, 240),
          "front_legs": (650, 535), "hind_legs": (235, 500), "tail": (165, 262)}
-PARENT = {"torso": "root", "head": "torso", "horns": "head", "ears": "head", "shoulder_hump": "torso", "tail": "torso", "front_legs": "root", "hind_legs": "root"}
-FILL = {"tail": 12, "hind_legs": 40, "front_legs": 40, "torso": 0, "shoulder_hump": 0, "head": 30, "ears": 0, "horns": 12}
+PARENT = {"torso": "root", "head": "torso", "ears": "head", "tail": "torso", "front_legs": "root", "hind_legs": "root"}
+FILL = {"tail": 12, "hind_legs": 46, "front_legs": 56, "torso": 0, "head": 8, "ears": 0}
 ys, xs = np.where(alpha); top, bottom = ys.min(), ys.max(); S = HEIGHT / float(bottom - top)
 hx = np.where(alpha[bottom - 25:bottom + 1].any(axis=0))[0]
 # feet centre: midpoint of the four hoof columns near the ground
@@ -57,8 +59,11 @@ claimed = np.zeros_like(alpha)
 for name in ORDER:
     m, pix = fill_hidden(masks[name], FILL[name])
     if name == "torso":   # hidden area under hump/head/legs: colour-extend torso under everything neighbouring (hump drawn above)
-        m = m | (alpha & ~masks["torso"] & ndi.binary_dilation(masks["torso"], iterations=60) & ~masks["tail"] & ~masks["horns"] & ~masks["ears"] & ~masks["hind_legs"] & ~masks["front_legs"] & ~masks["head"])
+        m = m | (alpha & ~masks["torso"] & ndi.binary_dilation(masks["torso"], iterations=60) & ~masks["tail"] & ~masks["ears"] & ~masks["hind_legs"] & ~masks["front_legs"] & ~masks["head"])
         dist, (iy, ix) = ndi.distance_transform_edt(~masks["torso"], return_indices=True); pix = A.copy(); fp = m & ~masks["torso"]; pix[fp, :3] = A[iy[fp], ix[fp], :3]
+    if name == "torso":   # feather the torso against the legs (joint seam), 14 px ramp from the cut edge
+        legs = masks["front_legs"] | masks["hind_legs"]; dcut = ndi.distance_transform_edt(~legs); ramp = np.where(dcut < 14, np.clip(dcut / 14.0, 0, 1), 1.0)
+        pix = pix.copy(); pix[..., 3] = (pix[..., 3] * np.where(legs & masks["torso"], ramp, 1.0)).astype(np.uint8)
     yy, xx = np.where(m); x0, x1, y0, y1 = xx.min(), xx.max() + 1, yy.min(), yy.max() + 1
     crop = pix[y0:y1, x0:x1].copy(); crop[..., 3] = np.where(m[y0:y1, x0:x1], A[y0:y1, x0:x1, 3], 0)
     im = Image.fromarray(crop, "RGBA"); w, h = max(2, round(im.width * S)), max(2, round(im.height * S))
@@ -84,5 +89,5 @@ with open(os.path.join(HERE, "layout_beast_ph_02.json"), "w") as f: json.dump(la
 print("scale %.4f feet %s atlas %s" % (S, FEET, layout["atlas_size"]))
 for p in layout["parts"]: print(" ", p["name"], p["w"], "x", p["h"], "pos", p["pos"])
 lab = np.zeros((H, W, 3), np.uint8) + 40
-for n, c in zip(ORDER, [(255,0,0),(0,255,0),(0,0,255),(255,255,0),(255,0,255),(0,255,255),(255,128,0),(255,255,255)]): lab[masks[n]] = c
+for n, c in zip(ORDER, [(255,0,0),(0,255,0),(0,0,255),(255,255,0),(255,0,255),(0,255,255)]): lab[masks[n]] = c
 Image.fromarray(lab).save(os.environ.get("SLICE_LABELS", "/tmp/labels_ph_02.png"))

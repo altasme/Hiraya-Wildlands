@@ -12,7 +12,7 @@ func _init() -> void:
 	for n in ["Skeleton2D/root", "Parts", "Markers/fx_hit", "Markers/fx_cast", "Markers/fx_status", "AnimationPlayer"]:
 		_ok(rig.has_node(n), "missing " + n)
 	var np: int = rig.get_node("Parts").get_child_count()
-	_ok(np == 8, "part count %d != 8 (DES brief)" % np)
+	_ok(np == 6, "part count %d != 6 (simplified rig)" % np)
 	var tex: Texture2D = rig.get_node("Parts").get_child(0).texture
 	_ok(tex.get_width() <= 2048 and tex.get_height() <= 2048, "atlas > 2048")
 	var top := 0.0; var bottom := -1e9
