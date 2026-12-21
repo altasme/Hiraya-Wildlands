@@ -36,3 +36,19 @@ Date: 2026-12-21. Run by: DES (the author of the documents). **Limit:** no indep
 
 ## 4. Updates made in this task
 `documentation/design/ux/{withdrawal,trainer_center,tamer_creation,wallet}.md` (text fixes DT-02, 03, 05, 06), `documentation/design/playtest/vs1_playtest_plan.md` (precondition `item_capsule`, status of the desk test), this report, `decisions.md`, `known_issues.md` (KI-DES-026), handoffs. No data file, rule or CA value changed.
+
+## 5. Addendum: Warden L7 against free-play pacing (quest system deferred, D-DES-023)
+Run: `documentation/design/balance/npc/warden_level.ts` on the real engine (`tools/balance_sim`), output `balance/out/npc_warden_level.md`: 13 player team sets × 6 formations (free formation), party cap 3, both sides `elemental`, 10 seeds each. Acceptance (P): mean player win 40–60 % and at least 85 % of team sets with a winning formation.
+| Warden L | player L5 | L6 | L7 | L8 | L9 | L10 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 6 | 13 | 49 | 65 | 79 | 93 | 100 |
+| 7 | 6 | 19 | 33 | 57 | 79 | 96 |
+| 8 | 6 | 11 | 22 | 50 | 72 | 83 |
+Mean player win %. Share of sets with a winning formation: Warden L7 is 15 / 54 / 69 / 100 / 100 / 100 % for player L5…L10; Warden L8 is 15 / 38 / 62 / 100 / 100 / 100 %; Warden L6 is 46 / 92 / 100 / 100 / 100 / 100 %.
+**Pacing (model, not measured):** EXP is conserved under rule A; at 116 EXP per forest battle split over three fielded Beasts, 10 battles ≈ L5, 15 ≈ L6, 20–25 ≈ L7, 30 ≈ L8, 40 ≈ L9 (30 battles per hour, so L8 ≈ 1 hour, L9 ≈ 1.3 hours). River battles are about as fast (Rare yield 180).
+**Result:**
+1. Warden L7 meets the acceptance rule for a player at **L8** (57 %, 100 % of sets): the same expected level as the current Warden L8 (50 %, 100 %), because both are reached at about 30 battles (≈ 1 hour). So **L7 does not change the time to the Warden**; it makes it a little more forgiving.
+2. Warden L7 is the only option with two player levels in the 30–60 % first-attempt band (L7 33 %, L8 57 %); Warden L8 has one (L8 50 %, L7 22 %, L9 72 %); Warden L6 has one (L6 49 %, L7 65 %).
+3. Warden L7 at parity (player L7) is hard (33 %, only 69 % of sets can win): a quirk of the stat table and card unlocks, since L6 and L8 Wardens are near 50 % at parity. Treat "Warden level + 1" as the intended player level for L7 and L8.
+4. A player who goes early (L5–6) loses with L6–19 %, which is a free retry (CR-19, no penalty). With quests deferred nothing pushes players to the Warden early, so a recommended-level hint ("Beasts around Level 8") is enough.
+**Recommendation (P, REQUIRES DIRECTOR DECISION, no data changed):** set `npc_ph_04` to level 7 (and keep `hint_level` 8 in the future quest/NPC text); re-run the playtest metric "Warden first attempt 30–60 %" (plan §3). Regular NPCs keep their levels. Re-run `engine_check.ts` after any change. Cost of the change: a one-line edit of `data/npcs/npc_ph_04.json` roster levels (3 values) and the region document.

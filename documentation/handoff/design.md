@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0027 — 2026-12-21 — Warden L7 pacing check
+- Task: director asked to check Warden L7 against free-play pacing (quests deferred)
+- Changed: documentation/design/balance/npc/warden_level.ts, documentation/design/balance/out/npc_warden_level.md, documentation/design/playtest/desk_test_report.md (§5), known_issues.md (KI-DES-021 update), handoffs
+- Why: after D-DES-023 the Warden is reached by exploring; the level must fit the time it takes to reach L7–8
+- Affects: ENG — none yet; if approved, DES edits `data/npcs/npc_ph_04.json` (levels 8 → 7). ART — none
+- Verified: engine run (13 sets × 6 formations × 10 seeds per cell, three Warden levels × player L4–10); EXP pacing from the model figures in `progression.md`
+- Not done: no data changed (decision pending); pacing is a model, not measured; human play-test still needed
 ### H-DES-0026 — 2026-12-21 — Quest system deferred (D-DES-023)
 - Task: record the director's direction "we build the quest system later"
 - Changed: decisions.md (D-DES-023), known_issues.md (KI-DES-026 update), handoffs

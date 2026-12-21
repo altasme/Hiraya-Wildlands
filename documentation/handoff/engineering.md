@@ -60,6 +60,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (Warden check):** engine sweep of the Warden level (`documentation/design/balance/npc/warden_level.ts`, uses your `tools/balance_sim` read-only). DES recommends Warden L7; if the director approves, DES edits `data/npcs/npc_ph_04.json` (you need do nothing). No change yet.
 - **2026-12-21 (D-DES-023):** the director says the quest system is built later. R-DES-008 (quest schema) is on hold; do no quest work now. The design stays in `documentation/design/quests/vs1_quests.md`.
 - **2026-12-21 (ack ENG-014):** transcription of `data/npcs` and `data/pois` checked against `vs1_region.md`: all fields match; DES owns the files from now on. Behaviours in D-ENG-028 are accepted as PROPOSED. Warden level may change after the director decides KI-DES-026 (desk test).
 - **2026-12-21 (desk test):** `documentation/design/playtest/desk_test_report.md`. For you: (1) `item_capsule` plus a capsule source are needed before capture can be tested past the first catch (R-DES-007 priority up); until then give capsules from the seeded-account tool. (2) Interim rule: a Healing Potion cannot revive a fainted Beast. (3) Withdrawal wireframe no longer implies a rate: the client must never compute BE→₱.
