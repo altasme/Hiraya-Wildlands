@@ -11,22 +11,22 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 0 | — | 250 | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 52 | — | 198 by our ledger (sum of `credits_debited`); the director's dashboard read 250 after the 402 (H-ART-0032), so the dashboard may lag API usage | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
 ## 2. Per-asset tracker
 | Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | planned | 20 | 0 | 0 | 0 | 0 | — | no |
-| beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | planned (awaits R-ART-001) | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_04 | Beast 4: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_05 | Beast 5: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_06 | Beast 6: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_07 | Beast 7: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_08 | Beast 8: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
+| beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | **proof built, awaiting director review (H-ART-0029)**: T2 and M3 approved; 7 parts, rig, 6 clips, portrait, card in `client/assets/beasts/beast_ph_01/`; automated checks pass; seams and hidden-area fills are automatic (proof quality), no hand paint-over; hours not measured | 33 | 7 | 0 | 0 | 0 | part fills | no |
+| beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1; master M1 approved (D-ART-012); **simplified rig built, awaiting director review (H-ART-0040)** | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1; master M1 approved (D-ART-016); battler, portrait, card built (H-ART-0044); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette + painted master M1 approved: Sailback T3** (D-ART-018); static battler/portrait/card built, no rig, not engine-tested | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1; master M1 approved (D-ART-017); battler, portrait, card built (H-ART-0046); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette + painted master M1 approved: Scalewall re-roll T2** (D-ART-019); static battler/portrait/card built, no rig, not engine-tested | 33 | 7 | 0 | 0 | 0 | part fills | no |
+| beast_ph_07 | Beast 7: full set | ART-010/011 | **silhouette + painted master M1 approved: Glimmerbat T1** (D-ART-018); static battler/portrait/card built, no rig, not engine-tested | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette + painted master M1 approved: Stinkbloom re-roll T2** (D-ART-019); static battler/portrait/card built, no rig, not engine-tested | 33 | 7 | 0 | 0 | 0 | part fills | no |
 | tamer_base | Tamer paper-doll proof: 1 body, 1 hair, 1 outfit, 1 accessory, 4-dir idle and walk | ART-005 | planned | 48 | 0 | 0 | 0 | 0 | part fills | no |
 | tamer_options | Extra creation options (counts TBD by DES, R-ART-004) | ART-005+ | planned | 0–36 | 0 | 0 | 0 | 0 | — | no |
 | npc_tamers | 4 NPC Tamers incl. regional challenger (outfit + hair layers) | ART-009 | planned | 48 | 0 | 0 | 0 | 0 | — | no |
@@ -48,7 +48,7 @@ The total includes the 20-op style reference set, which `production_plan.md` §4
 | Measure | Estimate | Actual |
 |---|---:|---:|
 | Ops per Beast (full set) | 33 | — |
-| Credits per op (by type) | image 0.5–1 (verified); generative fill unknown | — |
+| Credits per op (by type) | image 0.5–1 (verified); generative fill unknown | API `generate/image` 512x512 transparent: **1** (no quality parameter in the API; 0.5 low may be Studio-only). Test T-001, job 80074b0b, 2026-12-21 |
 | Operator hours per Beast | — | — |
 | ART hours per Beast (rig + 6 clips + import) | — | — |
 | Cost per Beast (₱, all-in) | — | — |

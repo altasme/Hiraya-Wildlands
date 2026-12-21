@@ -1,0 +1,9 @@
+import subprocess,sys
+S2="Stylised hand-painted 2D game illustration in a simple storybook painting style, large simplified shapes, limited harmonious palette, soft painterly edges with a clean readable outline of shape, flat-ish painted light and shadow in a few clear value steps, minimal fine detail, warm key light from the upper left with cool fill shadows, bold silhouette, original design."
+A2="Not pixel art, not 3D render, not photograph, not flat vector. No text, letters, runes, logos or watermark. No skull, gore or horror. No ball or capsule shapes. Not resembling any existing game mascot or franchise creature. No realistic photographic detail, no micro texture, no busy details, no bloom or lens effects."
+base="Repaint the creature in the reference image as a final painted game master, keeping exactly the same silhouette, pose, proportions, horns, shoulder hump with mud clumps and stones, colours and side view facing right. Change only the face and attitude: a battle-ready, stubborn, determined creature, calm and planted, lowered brow, steady focused eyes, mouth closed and straight with NO smile, not a pet, not cuddly, not a baby mascot; eyes moderate size and proportionate. Strong sturdy legs, blunt hooves, a powerful body that looks able to take and deliver a hit. Full body, one creature, centred."
+v={"1":"",
+   "2":" Make the brow slightly heavier and the horns a little thicker and darker at the tips; give the face a wary tamaraw look."}
+k=sys.argv[1]
+r=subprocess.run(["curl","-s","https://api.gamelabstudio.co/v1/generate/image","-F",f"prompt={base+v[k]} {S2} {A2}","-F","images=@m02/ref.png","-F","transparent_bg=true","-F","chroma_key_hex=#FF00FF","-F","width=1024","-F","height=768","-F","2d=true"],capture_output=True,text=True)
+open(f"m02/M{k}.json","w").write(r.stdout); print(r.stdout[:200])

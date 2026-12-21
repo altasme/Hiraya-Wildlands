@@ -1,0 +1,461 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/_placeholder/placeholder_rig.gd" id="1_fsdry"]
+[ext_resource type="Texture2D" path="res://assets/_placeholder/beasts/beast_ph_08/beast_ph_08__parts.png" id="2_d82er"]
+
+[sub_resource type="Animation" id="Animation_8jen8"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/stalk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/stalk:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/root/bloom_front_petals:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -362)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/root/bloom_front_petals:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Parts:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Parts:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nua6q"]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/stalk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.35, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -235), Vector2(48, -235), Vector2(57.6, -235), Vector2(0, -235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/bloom_front_petals:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -362), Vector2(67.2, -362), Vector2(0, -362)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["impact"],
+"method": &"anim_event"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_80ull"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.4, 0.4)]
+}
+
+[sub_resource type="Animation" id="Animation_dhs33"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/bloom_front_petals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -362), Vector2(0, -386), Vector2(0, -362)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/bloom_front_petals:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["release"],
+"method": &"anim_event"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_my658"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/stalk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -235), Vector2(0, -187)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/stalk:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/root/bloom_front_petals:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.8]
+}
+
+[sub_resource type="Animation" id="Animation_c655v"]
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/stalk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -235), Vector2(-24, -235), Vector2(0, -235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/bloom_front_petals:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.25, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4pyju"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/root/stalk:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -235), Vector2(0, -240.76), Vector2(0, -235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/root/bloom_front_petals:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.05, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6wnwe"]
+_data = {
+&"RESET": SubResource("Animation_8jen8"),
+&"attack": SubResource("Animation_nua6q"),
+&"capture": SubResource("Animation_80ull"),
+&"cast": SubResource("Animation_dhs33"),
+&"faint": SubResource("Animation_my658"),
+&"hit": SubResource("Animation_c655v"),
+&"idle": SubResource("Animation_4pyju")
+}
+
+[node name="beast_ph_08" type="Node2D" unique_id=668684259]
+script = ExtResource("1_fsdry")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=311210409]
+
+[node name="root" type="Bone2D" parent="Skeleton2D" unique_id=1564980535]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="root_legs_back" type="Bone2D" parent="Skeleton2D/root" unique_id=477776525]
+position = Vector2(-45, -54)
+rest = Transform2D(1, 0, 0, 1, -45, -54)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/root_legs_back" unique_id=1544408296]
+remote_path = NodePath("../../../../Parts/root_legs_back")
+
+[node name="vine_arm_l" type="Bone2D" parent="Skeleton2D/root" unique_id=567320687]
+position = Vector2(-109, -181)
+rest = Transform2D(1, 0, 0, 1, -109, -181)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/vine_arm_l" unique_id=2047933599]
+remote_path = NodePath("../../../../Parts/vine_arm_l")
+
+[node name="stalk" type="Bone2D" parent="Skeleton2D/root" unique_id=392704877]
+position = Vector2(0, -235)
+rest = Transform2D(1, 0, 0, 1, 0, -235)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/stalk" unique_id=275120218]
+remote_path = NodePath("../../../../Parts/stalk")
+
+[node name="leaf_collar" type="Bone2D" parent="Skeleton2D/root" unique_id=690956602]
+position = Vector2(0, -145)
+rest = Transform2D(1, 0, 0, 1, 0, -145)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/leaf_collar" unique_id=625078092]
+remote_path = NodePath("../../../../Parts/leaf_collar")
+
+[node name="root_legs_front" type="Bone2D" parent="Skeleton2D/root" unique_id=703124292]
+position = Vector2(45, -54)
+rest = Transform2D(1, 0, 0, 1, 45, -54)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/root_legs_front" unique_id=1827380362]
+remote_path = NodePath("../../../../Parts/root_legs_front")
+
+[node name="vine_arm_r" type="Bone2D" parent="Skeleton2D/root" unique_id=653223225]
+position = Vector2(109, -181)
+rest = Transform2D(1, 0, 0, 1, 109, -181)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/vine_arm_r" unique_id=1417788878]
+remote_path = NodePath("../../../../Parts/vine_arm_r")
+
+[node name="bloom_back_petals" type="Bone2D" parent="Skeleton2D/root" unique_id=2065767035]
+position = Vector2(0, -389)
+rest = Transform2D(1, 0, 0, 1, 0, -389)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/bloom_back_petals" unique_id=750746720]
+remote_path = NodePath("../../../../Parts/bloom_back_petals")
+
+[node name="bloom_front_petals" type="Bone2D" parent="Skeleton2D/root" unique_id=512218008]
+position = Vector2(0, -362)
+rest = Transform2D(1, 0, 0, 1, 0, -362)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/bloom_front_petals" unique_id=1766220667]
+remote_path = NodePath("../../../../Parts/bloom_front_petals")
+
+[node name="bloom_center" type="Bone2D" parent="Skeleton2D/root" unique_id=1016573640]
+position = Vector2(9, -353)
+rest = Transform2D(1, 0, 0, 1, 9, -353)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/root/bloom_center" unique_id=1516032301]
+remote_path = NodePath("../../../../Parts/bloom_center")
+
+[node name="Parts" type="Node2D" parent="." unique_id=1301560407]
+
+[node name="root_legs_back" type="Sprite2D" parent="Parts" unique_id=2120510028]
+position = Vector2(-45, -54)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(712, 4, 100, 109)
+
+[node name="vine_arm_l" type="Sprite2D" parent="Parts" unique_id=417568540]
+position = Vector2(-109, -181)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(614, 4, 45, 127)
+
+[node name="stalk" type="Sprite2D" parent="Parts" unique_id=2124485660]
+position = Vector2(0, -235)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(4, 4, 72, 181)
+
+[node name="leaf_collar" type="Sprite2D" parent="Parts" unique_id=1401156530]
+position = Vector2(0, -145)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(117, 189, 154, 54)
+
+[node name="root_legs_front" type="Sprite2D" parent="Parts" unique_id=1569683385]
+position = Vector2(45, -54)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(816, 4, 100, 109)
+
+[node name="vine_arm_r" type="Sprite2D" parent="Parts" unique_id=117761058]
+position = Vector2(109, -181)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(663, 4, 45, 127)
+
+[node name="bloom_back_petals" type="Sprite2D" parent="Parts" unique_id=644023921]
+position = Vector2(0, -389)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(80, 4, 272, 181)
+
+[node name="bloom_front_petals" type="Sprite2D" parent="Parts" unique_id=864572568]
+position = Vector2(0, -362)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(356, 4, 254, 163)
+
+[node name="bloom_center" type="Sprite2D" parent="Parts" unique_id=739605703]
+position = Vector2(9, -353)
+texture = ExtResource("2_d82er")
+region_enabled = true
+region_rect = Rect2(4, 189, 109, 72)
+
+[node name="Markers" type="Node2D" parent="." unique_id=146764651]
+
+[node name="fx_hit" type="Marker2D" parent="Markers" unique_id=2143036025]
+position = Vector2(0, -235)
+
+[node name="fx_cast" type="Marker2D" parent="Markers" unique_id=1814562733]
+position = Vector2(0, -362)
+
+[node name="fx_status" type="Marker2D" parent="Markers" unique_id=1701348217]
+position = Vector2(0, -419.6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1926715739]
+libraries/ = SubResource("AnimationLibrary_6wnwe")
