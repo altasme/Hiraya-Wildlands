@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-005 (ledger package on these tables), then ENG-006 (accounts API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-006 (accounts + sessions API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -73,6 +73,15 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0021 — 2026-12-21 — ENG-005: ledger package and reconciliation
+- Task: dev edge runbook, then ENG-005
+- Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
+- Why: money code must be atomic, idempotent, append-only and never negative before any purchase, harvest or withdrawal exists
+- Affects: none for DES/ART
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data (0 errors), 122 tests pass (17 new ledger tests, run through the `hiraya_app` role). Reconcile CLI: exit 0 on a clean DB, 2 on a missing database
+- Not done: no feature yet calls the ledger (purchases ENG-007, harvest, withdrawals, referral); reconciliation is not scheduled and does not write `audit_log` (KI-ENG-009); the dev edge runbook has never been run (needs Docker, KI-ENG-006/008); issuance report (GDD §10.6) not built
+- Next: ENG-006 accounts and sessions API plus Godot Login/Register/TamerCreation screens
+
 ### H-ENG-0020 — 2026-12-21 — Cloudflare dev edge Worker deployed (D-ENG-017)
 - Task: director request, option A
 - Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
