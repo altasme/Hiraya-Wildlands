@@ -5,7 +5,7 @@
 - **Available to ENG now (all pass `npm run validate:assets`, 0 errors):** `client/assets/beasts/beast_ph_01…08/` (`__battler`, `__portrait`, `__card`), Stinkbloom `__mask_core` / `__mask_petals`, `vfx/textures/` (10 tintable textures + `vfx_ringground.png`), `brand/hiraya__logo_v1.png`. Docs: `combat_vfx_spec.md`, `battler_anchor_spec.md`, `vfx_prototype_review.md`, UI docs v0.2 NATUREBOUND FUTURISM in `documentation/art/ui*`.
 - **Direction:** static Beast battlers + reusable procedural/tintable VFX (D-ART-015). Rigs and the ART-003 placeholder kit are kept experiments under `client/assets/_pipeline/` (not validated, not shipped).
 - **Credits:** 52 of 250 spent, 198 left; 0 on UI or on H-ART-0054.
-- **Not done / open:** VFX library is NOT complete (prototype validates 2 Beasts, 1 Flora + 1 Terra recipe); capture device appearance TBD (DES/director); UI v2 not yet approved by the director; true-alpha logo cutout needed; Sailback (420 vs 360) and Stinkbloom (420 vs 480) size-class rebuild undecided; Sparkeel portrait re-crop; style proposals 01/02 unapplied; R-ART-011 and R-ART-012 open with ENG; nothing tested on an Android device or yet seen in Godot by ART.
+- **Not done / open:** VFX library is NOT complete (prototype validates 2 Beasts, 1 Flora + 1 Terra recipe); capture device appearance TBD (DES/director); UI v2 not yet approved by the director; true-alpha logo cutout needed; Sparkeel portrait re-crop; style proposals 01/02 unapplied; R-ART-011 and R-ART-012 open with ENG; nothing tested on an Android device or yet seen in Godot by ART.
 - Session context: `documentation/art/session_handoff.md`.
 
 
@@ -191,6 +191,9 @@
 - Next: ENG-009
 
 
+### H-ART-0055 — 2026-12-21 — Sailback and Stinkbloom rebuilt at their data size classes
+- Director: "Rebuild both". 0 credits (52 of 250). Sailback rebuilt at 360 px (S; battler 774×376), Stinkbloom at 480 px (L; battler 326×496), same approved masters, portrait boxes and SR-01 card background; portrait/card regenerated (RGBA, 4 px padding). Stinkbloom masks regenerated at the new size (`CORE_XY` updated). Anchor table and `combat_vfx_spec.md` §5 updated. Closes the size-class question in KI-ART-011.
+- Verified: `validate:assets` 0 errors; core/petal masks viewed over the battler. NOT done: not seen in Godot; ENG must reload (image sizes changed, so any hard-coded Stinkbloom UV/scale in the shader prototype needs a check); Sparkeel re-crop; UI v2 approval.
 ### H-ART-0054 — 2026-12-21 — Branch merged to main; validator conformance; Terra ring, Glimmerbat anchors, Stinkbloom masks; VFX prototype review
 - Task: director's integration + visual review brief (ENG VFX prototype). 0 credits (52 of 250).
 - Integration: diff vs `main` inspected. Everything ART adds is under ART-owned paths (`client/assets/`, `documentation/art/`, `handoff/art.md`) plus appended rows in `decisions.md`/`known_issues.md` and "From ART" notes in the ENG/DES handoffs. Files both sides had (`make_vfx_textures.py`, Sprigdeer/Mudhorn battlers, 10 vfx textures, `combat_vfx_spec.md`, `static_battler_and_vfx_plan.md`) were byte-identical after the merge, so ENG's copies were preserved. Conflicts were only in `decisions.md`, `known_issues.md` and this file; both sides kept (ENG's KI-ENG-013 RESOLVED line used instead of my stale copy). Merge commit `2bed988`, pushed to `main` with the conformance commit `f0b8561` (fast-forward, no PR, director authorised). A later commit carries the review work below.

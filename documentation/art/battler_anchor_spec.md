@@ -20,10 +20,10 @@ Rule: **`ground` is the position ENG places in the battle row** (so row order an
 | 01 Sprigdeer | 295×376 | 0.59 | 0.976 | 0.54 | 0.43 |
 | 02 Mudhorn | 622×436 | 0.44 | 0.977 | 0.50 | 0.50 |
 | 03 Hoodfang | 274×436 | 0.52 | 0.979 | 0.55 | 0.51 |
-| 04 Sailback | 901×436 | 0.62 | 0.977 | 0.53 | 0.50 |
+| 04 Sailback | 774×376 | 0.62 | 0.973 | 0.53 | 0.50 |
 | 05 Sparkeel | 537×436 | 0.51 | 0.977 | 0.44 | 0.42 |
 | 06 Scalewall | 707×436 | 0.60 | 0.977 | 0.49 | 0.49 |
-| 08 Stinkbloom | 287×436 | 0.42 | 0.977 | 0.51 | 0.44 |
+| 08 Stinkbloom | 326×496 | 0.42 | 0.980 | 0.51 | 0.44 |
 
 `cast` for walkers: the head (Sprigdeer about 0.17, 0.17: antler leaves; Mudhorn about 0.93, 0.35: muzzle/horns). Other Beasts: ENG may use `body` until ART measures them.
 
@@ -47,4 +47,4 @@ Image 639×496, faces **right**. Hand-measured on `beast_ph_07__battler.png`:
 ## 4. Open points
 - Hover offset, shadow size and bob are PROPOSED values for ENG to try; ART will adjust after seeing them in the prototype.
 - Mudhorn/Sprigdeer `cast` points above are approximate; the other five are not measured because no effect needs them yet.
-- Sailback (901 px wide, size class S) was built at 420 px high against a 360 px class value; Stinkbloom (L) at 420 against 480. Director decision pending on rebuilding them (no credits needed).
+- Sailback (S, 360 px) and Stinkbloom (L, 480 px) were rebuilt to their data size classes (director "Rebuild both", H-ART-0055); fractions above are the new values.

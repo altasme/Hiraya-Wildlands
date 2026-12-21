@@ -11,7 +11,7 @@ from scipy import ndimage as ndi
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "beasts", "beast_ph_08")
 im = np.asarray(Image.open(os.path.join(D, "beast_ph_08__battler.png")).convert("RGBA")).astype(int)
 H, W = im.shape[:2]; R, G, B, A = (im[..., i] for i in range(4))
-CORE_XY = (168, 135)    # centre of the cream disc in the 287x436 battler (measured)
+CORE_XY = (192, 154)    # centre of the cream disc in the 326x496 battler (480 px build; measured; was (168,135) at 287x436)
 orange = (A > 200) & (R > 120) & (R - G > 45) & (R - B > 70)
 cream = (A > 200) & (R > 215) & (G > 185) & (B > 110) & (B < 215)
 # core: cream pixels connected to CORE_XY, filled and smoothed
