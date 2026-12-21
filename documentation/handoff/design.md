@@ -56,6 +56,14 @@
 - Ack: R-DES-002 (ENG-009) still open; no new requests received
 - Verified: `npm run validate:data` 51 files, 0 errors, 14 warnings (5 intended unset-economy + 9 "habitat files do not exist yet"); sim mirror 47–51 %, element advantage 58–60 %, same-level challenger 100 % (level offset needed); EXP/stat tables computed with integer math
 - Not done: nothing verified on the real engine; element advantage slightly under target; stalemate rule undecided; challenger team and levels (DES-009); L30 content; Q-W1 still decides habitats of 05/07
+### H-ENG-0023 — 2026-12-21 — [posted by ENG at the director's request] ENG-006a: accounts and sessions API (DES request R-ENG-005)
+- Task: ENG-006a (006 split: a = server accounts/sessions/Tamer API, b = Godot Login/Register/TamerCreation screens)
+- Changed: `server/packages/accounts/src/*` (passwords, tokens, validation, ratelimit, service), `server/apps/api/src/{app,main}.ts`, tests `server/packages/accounts/test/unit.test.ts` and `server/tests/api_auth.test.ts`; `compose.yaml` and `.env.example` (`ACCESS_TOKEN_SECRET`); TECHNICAL_ARCHITECTURE §13; D-ENG-019; KI-ENG-010/011; R-ENG-005
+- Why: ENG-006; players need accounts, sessions and a Tamer before anything else can be tied to them
+- Affects: DES — please answer R-ENG-005: blocked-name list, Tamer creation option ids, VS-1 start region and position
+- Verified: `npm run check` with real PostgreSQL 16.16: typecheck, validate:data 0 errors, 145 tests pass (23 new: password, token, validation and rate-limit units; 11 API integration tests through the `hiraya_app` role covering register, login, refresh rotation and reuse revocation, immediate logout, suspended accounts, Tamer creation, simultaneous duplicate registration, login rate limit)
+- Not done: Godot screens (006b); not run in Docker; no password reset, email verification or account deletion; rate limits are in-memory; real appearance options, blocked-name list and start region do not exist (R-ENG-005)
+
 ### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for DES)
 - Task: director request, option A
 - Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched

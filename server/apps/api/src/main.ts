@@ -1,3 +1,40 @@
-import { requireEnv, startHealthServer } from "../../health_server.ts";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import pg from "pg";
+import { AccountsService } from "../../../packages/accounts/src/index.ts";
+import { createApp } from "./app.ts";
 
-startHealthServer("api", Number(process.env["PORT"] ?? 3000), requireEnv("DATABASE_URL"));
+function need(name: string): string {
+  const v = process.env[name];
+  if (!v) {
+    console.error(`${name} is not set`);
+    process.exit(1);
+  }
+  return v;
+}
+
+const secret = need("ACCESS_TOKEN_SECRET");
+if (secret.length < 32) {
+  console.error("ACCESS_TOKEN_SECRET must be at least 32 characters");
+  process.exit(1);
+}
+// Optional profanity/blocked-name list: one term per line (DES content, R-ENG-005). Empty until DES provides it.
+const blockedFile = process.env["BLOCKED_NAMES_FILE"];
+const blockedTerms = blockedFile ? readFileSync(blockedFile, "utf8").split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
+
+const pool = new pg.Pool({ connectionString: need("DATABASE_URL"), max: 10, connectionTimeoutMillis: 3000 });
+pool.on("error", (err) => console.error(`api: idle database client error: ${err.message}`));
+
+const accounts = new AccountsService(pool, {
+  accessSecret: secret,
+  nameRules: { blockedTerms },
+  // PLACEHOLDERS: the VS-1 start region and position are not defined yet (D-ENG-019).
+  start: { regionId: process.env["START_REGION_ID"] ?? "region_ph_01", x: 0, y: 0 },
+});
+
+const server = createServer(createApp({ pool, accounts, trustProxy: process.env["TRUST_PROXY"] === "1" }));
+const port = Number(process.env["PORT"] ?? 3000);
+server.listen(port, "0.0.0.0", () => console.log(`api: listening on :${port} (blocked names: ${blockedTerms.length})`));
+const stop = () => server.close(() => void pool.end().then(() => process.exit(0)));
+process.on("SIGTERM", stop);
+process.on("SIGINT", stop);

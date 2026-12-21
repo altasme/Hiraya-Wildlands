@@ -303,6 +303,7 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 ## 13. Accounts and security
 - Email + password (argon2id) for VS-1 (P); verification for withdrawals via a provider TBD (Q-A1).
 - Short-lived access token + refresh token; rate limits on auth, purchase and withdrawal endpoints.
+- Implemented (ENG-006a, D-ENG-019): `server/packages/accounts` (argon2id via `node:crypto`, HMAC access tokens 15 min, refresh tokens 30 days stored as SHA-256 and rotated on use; a reused refresh token revokes every session of the account; the access token is also checked against its live session so logout is immediate) and `server/apps/api/src/app.ts` (routes below, without the `/api` prefix that Caddy strips): `POST /auth/register|login|refresh|logout`, `GET /me`, `GET /tamer/name-available?name=`, `POST /tamer {name, appearance}`, `GET /health`. Errors are `{"error":{"code","message","field?"}}`. In-memory rate limits (login per email and per address, register, refresh, Tamer creation) are correct for one API process only (KI-ENG-010).
 - TLS everywhere; secrets in server env only; webhook signatures verified; admin actions audited.
 - Anti-cheat: movement validation, server-only rules, idempotency, anomaly reports (impossible EXP
   rates, harvest bursts, linked accounts in referral trees).

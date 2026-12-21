@@ -1,7 +1,7 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: ENG-006b (Godot screens). ENG-006a (server API) done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
 - Next task: ENG-006 (accounts + sessions API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
 | R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
+| R-ENG-005 | DES, ART | **DES:** (1) blocked-name list for Tamer names (one term per line, English + Filipino; file path is configurable, the server loads it at start); (2) the option ids per Tamer creation field (`body_type`, `skin_tone`, `hair_style`, `hair_color`, `outfit`), as stable lowercase ids like `hair_ph_01`; (3) the VS-1 start region id and start position. **ART:** which option sprites exist for those ids. Until then the server accepts any well-formed id and uses placeholder `region_ph_01` | ENG-006 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
@@ -74,6 +75,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0023 — 2026-12-21 — ENG-006a: accounts and sessions API
+- Task: ENG-006a (006 split: a = server accounts/sessions/Tamer API, b = Godot Login/Register/TamerCreation screens)
+- Changed: `server/packages/accounts/src/*` (passwords, tokens, validation, ratelimit, service), `server/apps/api/src/{app,main}.ts`, tests `server/packages/accounts/test/unit.test.ts` and `server/tests/api_auth.test.ts`; `compose.yaml` and `.env.example` (`ACCESS_TOKEN_SECRET`); TECHNICAL_ARCHITECTURE §13; D-ENG-019; KI-ENG-010/011; R-ENG-005
+- Why: ENG-006; players need accounts, sessions and a Tamer before anything else can be tied to them
+- Affects: DES — please answer R-ENG-005; ART — see R-ENG-005
+- Verified: `npm run check` with real PostgreSQL 16.16: typecheck, validate:data 0 errors, 145 tests pass (23 new: password, token, validation and rate-limit units; 11 API integration tests through the `hiraya_app` role covering register, login, refresh rotation and reuse revocation, immediate logout, suspended accounts, Tamer creation, simultaneous duplicate registration, login rate limit)
+- Not done: Godot screens (006b); not run in Docker; no password reset, email verification or account deletion; rate limits are in-memory; real appearance options, blocked-name list and start region do not exist (R-ENG-005)
+
 ### H-ENG-0022 — 2026-12-21 — Fix: CI flake in DB tests (test helper only)
 - Task: ENG-005 follow-up
 - Changed: server/tests/db_helper.ts; server/apps/health_server.ts (`startHealthServer` now returns `{server, stop()}` and `stop()` awaits pool shutdown); health.test.ts; ledger.test.ts (pool error handler). Second CI failure on the same push: unhandled `57P01` errors when `DROP DATABASE ... WITH (FORCE)` killed pooled connections still closing
