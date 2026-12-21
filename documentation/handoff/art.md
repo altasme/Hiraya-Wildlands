@@ -20,6 +20,7 @@
 | R-ART-005 | DES | World questions D-1…D-6: region identity; encounter-zone appearance; the 2 POIs; placement of roads/bridges/camps/Trainer Center; any VS-1 settlement; lore environment traces may reference (ART assumes none); habitat IDs for naming. See `world_art_bible.md` §9 | ART-012a–c, ART-013 | open |
 | R-ART-006 | ENG | Review `environment_art_standards.md` (E-1 ground method, E-2 y-sort/occlusion/fade, E-3 collision authoring, E-4 camera/min device, E-5 lighting/particles on Android, E-6 texture budget) and `environment_asset_pipeline.md` §10 addendum A-1…A-7 | ART-013, asset_spec v1.0 | open |
 | R-ART-008 | DES | Clarify in the Beast brief template that "Must not resemble" means avoid generic mascot styling and copies of existing creatures, **not** "must look realistic"; charming, expressive faces are wanted (director, 2026-12-21). Proposed wording in `style_guide_change_proposal_01.md` C-5. ART does not edit briefs | ART-004, later Beasts | open |
+| R-ART-009 | DES | Add one **combat personality** (aggressive, defensive, agile, cunning, territorial, mysterious, powerful) and the visible combat features to each Beast brief; decide how a faceless plant Beast (Stinkbloom) shows combat personality. Proposed text: `style_guide_change_proposal_02.md` B-6. ART does not edit briefs | ART-010 | open |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
@@ -55,6 +56,17 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0034 — 2026-12-21 — Direction clarification: charming but battle-ready; evaluation of the four pending thumbnail sets
+- Director clarified: cute does not mean friendly or harmless. Required: confident/aggressive species-appropriate poses, alert or intimidating expressions, combat features, silhouettes that state a combat identity; avoid pet-like smiles, timid defaults, baby eyes, mascot styling; not every Beast angry; one combat personality per species. Preserve approved decisions; Sprigdeer silhouette and the middle face direction are kept, only battle presentation may change
+- Changed: `documentation/art/style_guide_change_proposal_02.md` (new, PROPOSED, UNAPPLIED; `style_guide.md` and ART-001 untouched), this file. 0 credits (45 of 250)
+- Evaluation, six criteria (64 px read / species / battle presence / appeal / rig feasibility / painterly consistency), ART opinion only, **no selection made; the director picks**:
+  - Hoodfang: **T1 recommended** (tall S-curve, wide hood, tight tail coil: strongest 64 px read and species cue; a hood is an intimidation display; limbless bone chain rigs easily; the smile must go at master stage). T3 stacked coil is stable but reads heavy and static. T2 low wave has the weakest presence
+  - Sparkeel: **T1 recommended** (open arch ring is the brief's silhouette and reads at 64 px; strongest "coiled and ready"; chain rig feasible; the eye is small and the face gentle, so give it a focused look). T3 vertical spiral also reads at 64 px but is less distinct from Hoodfang's reared form; T2 flat wave is weak
+  - Scalewall (re-roll): **R2 recommended** (braced defensive stance with head tucked and curled tail: best "defensive" combat identity, strong silhouette; R1 keeps the pangolin identity best but is a passive walk). Risk: tortoise read at 64 px; paint stage must add pangolin snout, claws and the tail; the eye must lose its soft look
+  - Stinkbloom (re-roll): R2 has the largest bloom and the most presence, but **the creature has no face and no combat features** (no claws, no spines, the vine arms are soft), so it reads as a harmless flower under the new direction. I will not pick without a decision on how a faceless plant Beast shows combat personality (e.g. thorned vines, a heavy petal "hood", a posture). Needs a director or DES answer
+- Also flagged: the approved Mudhorn T1, Glimmerbat T1 and Sailback T3 have smiling friendly faces; see proposal 02 §3 (shape stays, face is redirected at master stage)
+- NOT done: no selections recorded for the four Beasts; no style guide change applied; no Sprigdeer change; no generation; R-ART-009 (DES combat-personality line per brief) added below
+- Affects: DES (R-ART-009)
 ### H-ART-0033 — 2026-12-21 — ART-010: director selections and Scalewall/Stinkbloom re-rolls
 - Director decisions (silhouette direction only; masters need separate review): Mudhorn **T1**, Glimmerbat **T1**, Sailback **T3** approved; Hoodfang and Sparkeel await the director's pick; re-roll of Scalewall and Stinkbloom authorised with a cap of 6 credits including retries
 - Changed: `documentation/art/concepts/art010_beast_ph_06_thumbnails_reroll.jpg`, `..._08_thumbnails_reroll.jpg`, `documentation/art/prompts/art010_reroll_prompts.py`, tracker, this file. **6 credits spent (3 + 3), cap reached, no retries**; 45 of 250 by our ledger
