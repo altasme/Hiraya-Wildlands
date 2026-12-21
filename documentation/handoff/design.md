@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: DES-003 done (economy config); DES-001 (attack table) next
-- Ready for others: `data/economy/` (5 files), `data/skus/` (3), `data/items/` (2), `documentation/design/economy_config.md`; cards and statuses (DES-006); roster, briefs, combat rules, question log
-- Blocked by: client answers (Q-E1, Q-E2, Q-R1..R4 keep five fields unset). Nothing blocks DES work on ENG
-- Next task: DES-001 (`data/elements/attack_table.json` + `documentation/design/elements.md`), then DES-007 (stats, EXP, beast data, `combat/params.json`), DES-008, DES-009
+- Working on: nothing in progress; DES-001, 002, 003, 004, 005, 006 done
+- Ready for others: `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
+- Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
+- Next task: DES-007 (EXP table, stat growth, beast data for the 8 species, `data/combat/params.json`; needs `tools/balance_sim` to verify). If the sim is missing, write the data and mark it unverified
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -39,6 +39,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0012 — 2026-12-21 — Element attack table (DES-001)
+- Task: DES-001
+- Changed: data/elements/attack_table.json, documentation/design/elements.md, documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§7.4 and §10 pointers, v2.1.5), documentation/handoff/design.md
+- Why: the combat engine and all UI read one attack table (GDD §7.4); the director approved the corrected table for development (D-DES-001)
+- Affects: ENG — load `data/elements/attack_table.json` (12x12, 125/80/100; Umbra/Lux mutual 125); re-run combat tests against it; no schema change; UI strings are PROPOSED keys in elements.md §5 for ENG-011. ART — none (element icons already in your spec §8)
+- Ack: none new
+- Verified: lists parsed out of GDD §7.4; derived weak lists equal the GDD weak column for all 12 elements; the only mutual pair is Umbra/Lux; E1-E9 pairs match GDD §7.3 and the data cells are 125/80; `vs1_roster.md` §5 matches the data cell by cell; `npm run validate:data` 42 files, 0 errors
+- Not done: the table is not client-approved (Q-C1); no other matchup changed; Umbra/Lux review waits for balance sim
 ### H-DES-0011 — 2026-12-21 — Economy config (DES-003)
 - Task: DES-003 (10 data files in 3 folders = one content group, plus one document)
 - Changed: data/economy/{taming,harvest,withdrawal,conversion,referral}.json, data/skus/{sku_starter_beast,sku_tame,sku_beast_candy}.json, data/items/{item_healing_potion,item_beast_candy}.json, documentation/design/economy_config.md, documentation/decisions.md (D-DES-010), documentation/handoff/design.md
