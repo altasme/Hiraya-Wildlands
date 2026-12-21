@@ -37,6 +37,8 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | trainer_center | Trainer Center exterior (interior TBD, R-ART-004) | ART-009 | planned | 6 | 0 | 0 | 0 | 0 | — | no |
 | poi_x2 | 2 discovery POIs | ART-009 | planned | 10 | 0 | 0 | 0 | 0 | — | no |
 | vfx_elem | Element VFX textures for 7 elements (5 CA habitat elements + Arcane, Volt proposed) | ART-008 | planned | 32 | 0 | 0 | 0 | 0 | Godot particles | no |
+| vfx_ringground | Terra ground ring texture (grey + alpha, normal blend) | H-ART-0054 | built, composite-checked only | 0 | 0 | 0 | 0 | 0 | — | yes |
+| stinkbloom_masks | Stinkbloom core and petal masks (`beast_ph_08__mask_*`) | H-ART-0054 | built, not tested in shader | 0 | 0 | 0 | 0 | 0 | — | yes |
 | vfx_misc | Neutral hit, capture, 3 encounter cues | ART-008/011 | planned | 13 | 0 | 0 | 0 | 0 | Godot particles | no |
 | ui_battle | Battle UI kit | ART-007 | planned | 54 | 0 | 0 | 0 | 0 | 9-slice cleanup | no |
 | ui_economy | Economy UI + currency and item icons | ART-007b | planned | 29 | 0 | 0 | 0 | 0 | 9-slice cleanup | no |
