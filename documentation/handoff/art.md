@@ -52,6 +52,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (no action for ART)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: ART — none
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
 ### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for ART)
 - Task: ENG-009a
 - Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status

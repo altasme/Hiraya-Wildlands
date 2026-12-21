@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-009a (battle AI) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-009b (`loadCombatData` from `/data` + `tools/balance_sim`); then ENG-010 (battle rooms). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` (closes most of KI-ENG-013). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-010 (realtime battle rooms: snapshots per action, reconnection). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -79,6 +79,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0028 — 2026-12-21 — ENG-009b/c: combat data loader and `tools/balance_sim`
+- Task: ENG-009b/c (loader, then simulator; one report because they are one tool)
+- Changed: `server/packages/data/src/{combat_data,index}.ts`, `server/packages/data/test/combat_data.test.ts`, `tools/balance_sim/{sim,cli}.ts`, `tools/balance_sim/test/sim.test.ts`; D-ENG-023; KI-DES-014 note; implementation_status. (6 files across two sub-tasks: 009b = loader + test, 009c = sim, CLI, test)
+- Why: DES needs numbers from the real engine, not the Python prototype (KI-DES-014)
+- Verified: `npm run check` on PostgreSQL 16.16 passes. First runs (seed 1): starters mirror L10 47.0 % / 7.8 rounds (DES Python: 48.8 % / 7.7); caster+tank 07/06/08 mirror 100 % draws at the 60-round cap (confirms KI-DES-012, a rules gap, not a bug); 04/05/06 mirror 54.7 %; forest 01/03/08 mirror 43.0 % with 20 % draws; 1v1 matrix at L10 shows the same near-deterministic pattern as the Python one (07 strongest 90 %, 01 weakest 14 %)
+- Not done: no element-edge study (KI-DES-013 re-run), no challenger preset, no per-card usage statistics, single process; the AI is one heuristic (aggressive) on both sides by default, so results measure that AI, not human play
+- Next: ENG-010
+
 ### H-ENG-0027 — 2026-12-21 — ENG-009a: battle AI profiles (aggressive, defensive, elemental)
 - Task: ENG-009a (ENG-009 split: a = AI, b = data loader + balance sim, so each stays within 3 files)
 - Changed: `server/packages/core/src/combat/ai.ts` (new), `engine.ts` (exports `percents`, `autoTargets`), `combat/index.ts`; test `server/packages/core/test/combat_ai.test.ts`; D-ENG-022; KI-ENG-016 note; implementation_status

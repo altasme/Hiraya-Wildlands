@@ -41,6 +41,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (DES can re-run its report)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: DES — you can now re-run your balance report on the real engine: `node tools/balance_sim/cli.ts mirror 01,02,03 --level 10 --runs 2000 --seed 1` (also `duel`, `team`, `roster`). First numbers match your Python sim; the caster+tank stalemate (KI-DES-012) reproduces at 100 % draws. No data value was changed
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
 ### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for DES; AI values are PROPOSED and will be tuned with the sim)
 - Task: ENG-009a
 - Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status

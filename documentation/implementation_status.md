@@ -15,7 +15,7 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 | Art pipeline proof (1 Beast) | M0 | NOT STARTED | — | ART-004 |
 | Combat engine | M1 | DONE for ENG-008 scope: pure engine (create, legal actions, apply command), RNG streams, formulas, turn order, AP, cards and targeting, statuses, cooldowns, Defend, Switch, Reposition, replacement, capture, flee, rewards, JSON-safe state. NOT done: AI (ENG-009), player-choice replacement, loader from `/data`, round limit, PvP timers (KI-ENG-014…016) | 87 new Vitest tests in `server/packages/core/test` (DES vectors D1–D7, T-ORD, T-AP, T-STS, T-CAP, T-EXP incl. X1–X9, T-CD, T-HEAL, T-LVL, replay and JSON round trip) | ENG-008 |
 | Battle AI profiles | M1 | DONE (ENG-009a): aggressive, defensive, elemental; legal-only, `ai` stream, deterministic | 10 Vitest (choices per profile, never flee/switch, 81 AI-vs-AI games with zero rejected commands, replay) | ENG-009a |
-| Balance simulator | M1 | NOT STARTED — ENG-009b (data loader + `tools/balance_sim`) | — | ENG-009 |
+| Balance simulator | M1 | DONE (ENG-009b/c): `loadCombatData` + `tools/balance_sim` CLI (duel, team, mirror, roster); not yet: element-edge study, challenger preset, per-card usage stats, parallel runs | 10 Vitest (loader 4, sim 6) | ENG-009 |
 | Battle rooms + snapshots | M1 | NOT STARTED | — | ENG-010 |
 | Battle scene | M1 | NOT STARTED | — | ENG-011 |
 | Overworld + encounters | M2 | NOT STARTED | — | ENG-013 |
