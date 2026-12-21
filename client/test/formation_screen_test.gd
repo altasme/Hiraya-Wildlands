@@ -140,8 +140,8 @@ func test_a_refused_confirmation_shows_the_reason_and_can_be_tried_again() -> vo
 	var n := [0]
 	s.fight.connect(func(_f: Dictionary) -> void: n[0] += 1)
 	(s.find_child("Fight", true, false) as Button).pressed.emit()
-	s.show_error("beast_not_ready")
-	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("A fainted or resting Beast cannot be placed.")
+	s.show_error("beast_not_ready")                       # nobody placed is unready here, so the name is unknown: no approved line without {A}
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal(FormationScreen.FALLBACK_TEXT)
 	(s.find_child("Fight", true, false) as Button).pressed.emit()
 	assert_int(n[0]).is_equal(2)
 
@@ -188,7 +188,7 @@ func test_a_refused_save_shows_the_reason_and_keeps_the_screen_state() -> void:
 	add_child(s)
 	replies.append({"status": 409, "text": JSON.stringify({"error": {"code": "formation_locked", "message": "x"}})})
 	await s.save_default()
-	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Positions cannot change once the battle starts.")
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Positions can't be changed once the battle has started.")
 	assert_int(s.model.version).is_equal(4)
 
 # ---- flow --------------------------------------------------------------------------------------------------------------------------
@@ -261,3 +261,49 @@ func test_flow_ignores_an_active_battle_and_reports_an_expired_encounter() -> vo
 	rt.server_error.emit("encounter_expired", "over", "confirm")
 	assert_array(failed).is_equal(["encounter_expired"])
 	assert_object(flow.screen).is_null()
+
+# ---- R-ENG-014: DES's approved reason texts (documentation/design/vs1_first_session.md §5), verbatim, never raw codes ---------------------------------
+
+const DES_TEXT := {
+	"formation_locked": "Positions can't be changed once the battle has started.",
+	"duplicate_beast": "A Beast can hold only one position.",
+	"unknown_beast": "That Beast can't be used right now.",
+	"no_active_beast": "Place at least one Beast in a position.",
+	"reserve_too_large": "Your reserve holds up to 3 Beasts.",
+	"party_too_large": "A party holds up to 6 Beasts.",
+	"invalid_formation": "That formation can't be used. Check the positions.",
+	"version_conflict": "Your formation was changed somewhere else. It has been reloaded.",
+	"encounter_expired": "This encounter has ended.",
+	"not_found": "That encounter isn't available any more.",
+	"network": "Can't reach the server. Try again.",
+}
+
+func test_every_code_DES_mapped_shows_its_approved_text() -> void:
+	for code in DES_TEXT:
+		assert_str(FormationScreen.error_text(code)).override_failure_message(code).is_equal(DES_TEXT[code])
+	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
+	assert_str(FormationScreen.error_text("encounter_expired", "", "wild")).is_equal("The Beast has moved on.")
+	assert_str(FormationScreen.error_text("encounter_expired", "", "npc")).is_equal("This encounter has ended.")
+	assert_int(FormationScreen.ERROR_TEXT.size()).is_equal(DES_TEXT.size() + 1)      # DES's 11 codes + the network line; nothing else is mapped
+
+func test_codes_without_approved_wording_never_show_the_raw_code() -> void:
+	for code in ["in_battle", "too_far", "blocked", "unknown_position", "something_new"]:
+		var t := FormationScreen.error_text(code)
+		assert_str(t).is_equal(FormationScreen.FALLBACK_TEXT)
+		assert_bool(t.contains(code)).is_false()
+	assert_str(FormationScreen.error_text("")).is_equal("")
+	assert_str(FormationScreen.error_text("beast_not_ready")).is_equal(FormationScreen.FALLBACK_TEXT)     # {A} unknown: no invented wording
+
+func test_a_refused_placement_names_the_beast_in_DES_wording() -> void:
+	var party := _party()
+	party[4].hp = 0
+	party[4].ready = false
+	var s := FormationScreen.for_editing({"positions": {"front": "b0", "mid": "b1", "back": "b2"}, "reserve": ["b3"], "version": 1, "beasts": party, "corrections": []}, null)
+	auto_free(s)
+	add_child(s)
+	s._selected = "b4"
+	s._on_position("front")
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
+	s.model.positions["mid"] = "b4"                        # a formation holding an unready Beast, as the server refuses it
+	s.show_error("beast_not_ready")
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")

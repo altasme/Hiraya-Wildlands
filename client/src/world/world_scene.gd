@@ -189,13 +189,15 @@ func _on_move_ok(x: int, y: int) -> void:
 func _on_move_reject(reason: String, x: int, y: int) -> void:
 	pos = Vector2i(x, y)
 	_stepping = false
-	_set_status("Cannot go there (%s)." % reason)       # the server's code, shown as is: no approved wording exists for movement
+	print("[reason] move_reject: %s" % reason)            # the technical code goes to the log; DES has approved no movement wording (KI-ENG-046)
+	_set_status(FormationScreen.error_text(reason))
 	_refresh()
 
 func _on_error(code: String, message: String, ref: String) -> void:
 	if ref in ["step", "npc", "poi"]:
 		_stepping = false
-		_set_status("%s: %s" % [code, message])        # e.g. in_battle, too_far: server codes, not player-facing copy
+		print("[reason] %s (%s)" % [code, message])        # e.g. in_battle, too_far: logged; no approved wording yet, so the neutral placeholder shows
+		_set_status(FormationScreen.error_text(code))
 		_refresh()
 
 func _on_left(persisted: bool) -> void:
@@ -205,7 +207,7 @@ func _on_left(persisted: bool) -> void:
 
 func _on_failed(code: String) -> void:
 	waiting_id = ""
-	_set_status(FormationScreen.error_text(code))
+	_set_status(FormationScreen.error_text(code, "", flow.kind_last))
 	_refresh()
 
 ## A battle that is already running (the app was restarted mid-battle): hosted by the battle screen, not by the confirmation.
