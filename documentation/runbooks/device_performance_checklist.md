@@ -32,7 +32,7 @@ The director has not said which devices exist. Which phone counts as the minimum
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | Linux container, Xvfb + Mesa llvmpipe, 4 vCPU, 1920×1080 | software rasterizer | demo scene, debug | 17.57 | 19.49 | 21.74 | 98.95 | 41 | 11 | **CONTAINER (not a device)** |
 | — | Windows | — | — | — | — | — | — | — | — | DEVICE: not run |
-| — | Android phone (R-ENG-009: device not named) | — | — | — | — | — | — | — | — | DEVICE: not run (see `android_device_capture.md`) |
+| — | Xiaomi Redmi 14C (Helio G81-Ultra, Mali-G52 MC2; RAM/OS to be read from the phone) | — | — | — | — | — | — | — | — | DEVICE: not run (see `android_device_capture.md`) |
 | — | Android tablet (if available) | — | — | — | — | — | — | — | — | DEVICE: not run |
 
 ## Other items for the ENG-018 on-device checklist (outside the VFX scope, listed so they are not forgotten)

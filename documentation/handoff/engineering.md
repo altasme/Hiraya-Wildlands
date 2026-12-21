@@ -109,6 +109,10 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0043 — 2026-12-21 — [posted by ENG at the director's request] Redmi 14C confirmed as the Android test device; capture build and runbook prepared, device run NOT done
+- Task: director confirmed Xiaomi Redmi 14C (6.88 in, 1640x720, 260 PPI, Helio G81-Ultra, Mali-G52 MC2). Runbook updated (record RAM/OS/display first, three-active-Beast VS-1 config, normal vs heavy VFX runs, 3x3 stays a future stress test); new `tools/android_capture.sh` (pre/run/post: device facts, memory/thermal/battery samples, screenrecord, logcat, crash buffer, gfxinfo).
+- Verified: script syntax only; scene lays out at 1640x720 density 1.625 in an EMULATED run (labelled, not device evidence).
+- NOT done: the APK. The ENG container has no Android SDK, adb, export templates or export presets (ENG-018) and no phone, so ENG cannot install or run anything on the Redmi 14C. No recordings, measurements or test results exist yet; none are claimed. Needs the Godot editor with Android export on the director's machine (runbook §1) or a machine ENG can reach. Android stays BLOCKED for DES until real captures exist.
 ### H-ENG-0042 — 2026-12-21 — [posted by ENG at the director's request] Android UI + remaining VFX corrections built; device run prepared, NOT run (D-ENG-036)
 - Task: director instruction after DES re-review. Pack: `documentation/review/vfx_android/` (README first). `guarded` now true only for a damage-reducing status; icons 28 dp / text 14 and 12 sp / tap 48 dp via `UiScale`; back-row fallback (strip for acting/targeted Beast, chip otherwise) + inspection panel; Slow recorded in a real battle; status text plate for Poison contrast; colour-blind simulation (shape + label are the non-colour guarantee).
 - Verified: 121 GdUnit4 cases, Vitest + typecheck + validate; EMULATED phone screenshots only (2400x1080, density 2.625).
