@@ -5,7 +5,9 @@
 import { createServer, type Server, type ServerResponse } from "node:http";
 import pg from "pg";
 
-export function startHealthServer(name: string, port: number, databaseUrl: string): Server {
+export interface HealthServer { server: Server; stop(): Promise<void> }
+
+export function startHealthServer(name: string, port: number, databaseUrl: string): HealthServer {
   const pool = new pg.Pool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 2000 });
   // An idle pooled connection dropped by the database must not crash the process.
   pool.on("error", (err) => console.error(`${name}: idle database client error: ${err.message}`));
@@ -19,12 +21,16 @@ export function startHealthServer(name: string, port: number, databaseUrl: strin
     }
     reply(res, 404, { error: "not_found" });
   });
-  server.on("close", () => void pool.end());
   server.listen(port, "0.0.0.0", () => console.log(`${name}: listening on :${port}`));
-  const stop = () => server.close(() => process.exit(0));
-  process.on("SIGTERM", stop);
-  process.on("SIGINT", stop);
-  return server;
+  // Stop accepting requests, then wait for the pool to finish closing its connections.
+  const stop = async (): Promise<void> => {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    await pool.end();
+  };
+  const onSignal = () => void stop().then(() => process.exit(0));
+  process.on("SIGTERM", onSignal);
+  process.on("SIGINT", onSignal);
+  return { server, stop };
 }
 
 function reply(res: ServerResponse, code: number, body: object): void {

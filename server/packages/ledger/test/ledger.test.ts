@@ -16,6 +16,7 @@ describeDb("ledger package (ENG-005)", () => {
   beforeAll(() => {
     // The package must work with the application role's privileges, not the owner's.
     pool = new pg.Pool({ connectionString: db().url, max: 12 });
+    pool.on("error", () => undefined); // a dropped test database must not surface as an unhandled error
     pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
   });
   afterAll(async () => { await pool.end(); });

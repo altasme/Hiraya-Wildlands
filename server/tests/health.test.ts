@@ -4,13 +4,13 @@ import { startHealthServer } from "../apps/health_server.ts";
 import { describeDb, useTestDb } from "./db_helper.ts";
 
 async function get(url: string, path: string, name = "t"): Promise<{ status: number; body: unknown }> {
-  const server = startHealthServer(name, 0, url);
+  const { server, stop } = startHealthServer(name, 0, url);
   await new Promise((r) => server.once("listening", r));
   try {
     const res = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}${path}`);
     return { status: res.status, body: await res.json() };
   } finally {
-    server.close();
+    await stop();
   }
 }
 

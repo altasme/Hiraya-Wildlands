@@ -76,7 +76,7 @@
 ## 4. Log
 ### H-ENG-0022 — 2026-12-21 — Fix: CI flake in DB tests (test helper only)
 - Task: ENG-005 follow-up
-- Changed: server/tests/db_helper.ts
+- Changed: server/tests/db_helper.ts; server/apps/health_server.ts (`startHealthServer` now returns `{server, stop()}` and `stop()` awaits pool shutdown); health.test.ts; ledger.test.ts (pool error handler). Second CI failure on the same push: unhandled `57P01` errors when `DROP DATABASE ... WITH (FORCE)` killed pooled connections still closing
 - Why: CI run for `a184567` failed: with 3+ DB test files migrating in parallel, migration 0004's `CREATE ROLE hiraya_app` (cluster-wide, check-then-create) raced ("duplicate key ... pg_authid_rolname_index"). Production is unaffected (one migrate run at a time). Fix: a cluster-wide advisory lock serialises migrations across test files; migration 0004 is NOT edited (checksum rule)
 - Affects: none
 - Verified: full suite passed 3 times in a row locally with a real database; CI result for the fix is read after the push
