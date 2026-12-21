@@ -45,6 +45,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0036 — 2026-12-21 — Q-F1 approved in principle (D-DES-031)
+- Task: record the director's staged formation ladder decision
+- Changed: documentation/design/formation_3x3_evaluation.md (banner, §8a, Q-F status), GDD §8.3 note + change log v2.1.7, decisions.md (D-DES-031), known_issues.md (KI-DES-031), handoffs
+- Affects: ENG — nothing to implement; keep caps data-driven where cheap; ART — keep layouts slot-count-agnostic, VS-1 draws one slot per row
+- Verified: docs only; no rule, card cost or party limit changed
+- Not done: Q-F2–Q-F6 unresolved; no stage 1/2 validation; VFX re-review still waits for ENG's corrected build
 ### H-DES-0035 — 2026-12-21 — 3×3 battlefield evaluation (D-DES-030)
 - Task: director-requested formal evaluation of nine positions per side
 - Changed: documentation/design/formation_3x3_evaluation.md (new), balance/grid_abstract.py + out/grid_abstract.md (abstract model), vfx_review.md (Q-VFX-4), decisions.md, known_issues.md (KI-DES-031), handoffs
