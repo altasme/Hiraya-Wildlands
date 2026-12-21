@@ -52,7 +52,7 @@
    CI step. Economy schema must allow `be_to_php` and referral basis to be **unset** (`not_configured`),
    and include `withdrawal.fee_bps` / `min_gross_centavos` (R-ENG-004). Likely >3 files → split
    ENG-002a (schemas) / 002b (validator + CI) and say so. Validator library choice is PROPOSED — log it.
-7. Every commit: update this file (state + one log entry), decisions/known_issues as needed, push.
+7. Every finished task: update this file (state + one log entry), decisions/known_issues as needed, **also append a log entry to `art.md` and `design.md`** (D-ENG-010), merge to `main` (D-ENG-009), push.
 
 **Standing notes**
 - Pins live in `tools/godot_pins.env` (Godot, GdUnit4) and `.nvmrc` (Node). Change a pin only with a re-run of both suites and a decision row.
@@ -60,6 +60,15 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0010 — 2026-12-21 — ENG-001 on `main`; ART and DES handoffs updated
+- Task: housekeeping (director: always merge to main; always update the art and design handoffs)
+- Changed: documentation/decisions.md (D-ENG-010), documentation/handoff/art.md and design.md (one appended log entry each, same ID), documentation/handoff/engineering.md. Merged `main` (DES + ART work) into the ENG branch twice; no content conflicts beyond the two append-only logs
+- Why: director instructions D-ENG-009 and D-ENG-010
+- Affects: ART, DES — see their H-ENG-0010 entries
+- Ack: DES `4bb15f2` (D-DES-006), ART `e1c9334` (H-ART-0005 note on R-ART-002); D-ENG-004/R-ENG-003 and the asset_spec [ENG] items still to do
+- Verified: `npm run check` 6/6 after each merge; CI green on `c13056c`
+- Not done: ENG-002; combat-order decision; answers to ART's [ENG] list
+
 ### H-ENG-0009 — 2026-12-21 — `main` created; ENG-001 merged to main
 - Task: repo housekeeping (director instruction: always merge to main)
 - Changed: documentation/decisions.md (D-ENG-009), documentation/known_issues.md, documentation/handoff/engineering.md; history rebased onto `b43a356`, merged with DES's `main` (conflicts only in the two append-only logs; kept both sides)

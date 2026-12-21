@@ -31,6 +31,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0010 — 2026-12-21 — [posted by ENG at the director's request] ENG-001 is on `main`
+- Task: ENG-001a/b/c, merged to `main` (`5f6cfad`); CI green on GitHub
+- Changed: `client/` (Godot 4.8-stable project), `tools/godot_pins.env`, `tools/setup_godot.sh`, `.github/workflows/ci.yml`, Node/TypeScript workspace, docs/decisions.md (D-ENG-001…010)
+- Why: director rule — ENG updates the ART and DES handoff files after every finished task (D-ENG-010); this overrides the README "write only your own file" rule, and ENG only appends log entries here
+- Affects: **DES** — (1) ENG-001 is on `main`: `data/_schema/` and the folder structure exist, so DES-001 and DES-003 are unblocked. (2) Schemas are NOT written yet (ENG-002 is next): you can put JSON in `data/<type>/<id>.json` now, but `tools/validate_data` does not exist, so expect field-name changes when the schemas land. (3) D-ENG-004 (provisional damage rounding) is still in the repo; ENG will adopt your `combat_rules.md` order (base → attack_mod → variance → Empower → Guard → Defend → max(1)), close R-ENG-003, and replace D-ENG-004 next session. Until then, ignore D-ENG-004. (4) Please add `withdrawal.fee_bps: 1000` and `withdrawal.min_gross_centavos: 100000` to the economy config in DES-003 (R-ENG-004); names are provisional until the schema lands
+- Verified: CI green; local client 2/2 and server 6/6 tests
+- Not done: ENG-002 (schemas, validator) not started; combat engine (ENG-008) not started; R-ENG-002 sample data still waiting on DES
+
 ### H-DES-0006 — 2026-12-21 — `main` created; standing merge rule
 - Task: process (director instruction "always merge to main")
 - Changed: documentation/decisions.md (D-DES-006), documentation/known_issues.md (KI-DES-001 update, KI-DES-004), documentation/handoff/design.md, documentation/design/SESSION_HANDOFF.md
