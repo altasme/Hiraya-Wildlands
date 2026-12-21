@@ -54,3 +54,7 @@ Verdict per image: accept / retry / reject, then update `style_guide.md` §4–5
 | Date | Change |
 |---|---|
 | 2026-12-21 | ART-001: created v0.1 (20 ops, none run) |
+
+## 5. World-art additions (ART-012d)
+The 20-op set in §3 is unchanged and still not run. For environment categories, reference sources, evidence labels, per-category prompt conventions, avoid-lists and the licence ledger see
+**`prompts/reference_log.md`** (the world-art reference system; no external references obtained yet). The world suffix (W) and conventions are in `reference_log.md` §4. Credits for the ART-013 forest proof are **separate from the 20-op set** and capped at 45 including retries (director, 2026-12-21).

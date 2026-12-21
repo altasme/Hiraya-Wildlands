@@ -49,6 +49,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0017 — 2026-12-21 — ART-012d Reference and research system v0.1
+- Task: ART-012d
+- Changed: documentation/art/prompts/reference_log.md (new), documentation/art/prompts/style_refs.md (pointer section), documentation/handoff/art.md
+- Why: director-approved sequence; honest reference log (verified / licensed / interpretation / needs verification)
+- Affects: DES — `_sources.md` is unverified (own statement), not usable as research; ENG — raw/reference storage R-ART-002. DIR — reference-access option (a/b/c) and G-1…G-6
+- Verified: only vendor pages (read earlier), GDD and project docs count as READ; **no external research performed, no external image or licence obtained**; 0 credits; no asset generated
+- Not done: any reference collection; the ART-012 review (presented next); ART-013 not started
+
 ### H-ART-0016 — 2026-12-21 — ART-012c Environment Asset Pipeline v0.1
 - Task: ART-012c
 - Changed: documentation/art/environment_asset_pipeline.md (new), documentation/handoff/art.md
