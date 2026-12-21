@@ -7,7 +7,7 @@ import { simulate } from "../../../../tools/balance_sim/sim.ts";
 import type { AiProfile } from "../../../../server/packages/core/src/index.ts";
 
 const runs = Number(process.argv[2] ?? 6);
-const data = loadCombatData(join(import.meta.dirname, "..", "..", "..", "..", "data"));
+const data = loadCombatData(process.env.DATA_DIR ?? join(import.meta.dirname, "..", "..", "..", "..", "data"));
 const id = (n: string) => `beast_ph_${n}`;
 const perms = (a: string[]): string[][] => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p]));
 const starters = ["01", "02", "03"];
@@ -30,8 +30,8 @@ function evalNpc(label: string, ch: string[], chLevel: number, plLevel: number, 
 const P: AiProfile[] = ["aggressive", "defensive", "elemental"];
 console.log(`Engine runs per formation: ${runs}. Columns: NPC, player level, player AI, NPC AI, mean player win %, sets with a winning formation %, formations won %`);
 console.log("| NPC | player L | player AI | NPC AI | A | sets | formations |\n|---|--:|---|---|--:|--:|--:|");
-for (const cp of P) for (const pp of P) console.log(evalNpc("Warden 03/06/04 L8", ["03", "06", "04"], 8, 8, pp, cp));
-for (const l of [7, 9]) console.log(evalNpc("Warden 03/06/04 L8", ["03", "06", "04"], 8, l, "elemental", "elemental"));
+for (const cp of P) for (const pp of P) console.log(evalNpc("Warden 03/06/04 L7", ["03", "06", "04"], 7, 7, pp, cp));
+for (const l of [6, 8]) console.log(evalNpc("Warden 03/06/04 L7", ["03", "06", "04"], 7, l, "elemental", "elemental"));
 for (const cp of P) {
   console.log(evalNpc("Scout 08/02 L4", ["08", "02"], 4, 4, "elemental", cp));
   console.log(evalNpc("Angler 04/03/05 L6", ["04", "03", "05"], 6, 6, "elemental", cp));

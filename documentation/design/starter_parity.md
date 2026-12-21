@@ -1,7 +1,7 @@
 # Starter parity pass and guided first battle (DD-2, D-DES-040)
 
 Owner: DES. Date: 2026-12-21. Director authorisation: "DD-2 APPROVED TO PROCEED" (propose adjustments; do not promote to CLIENT-APPROVED; the director reviews before anything is final).
-**Status: every change below is PROPOSED. Nothing in `data/` was edited.** The patch lives in `balance/starter/make_after.py` and is applied to a scratch copy only. Evidence: `balance/out/starter_parity_*.md`, `balance/out/bc_session.md`. Scripts: `balance/starter/parity.ts`, `bc_session.ts`, `make_after.py`; Warden sweep `balance/npc/warden_level.ts` (now takes `DATA_DIR`).
+**Status (updated D-DES-041): S-1/S-2 are applied in `data/` as director-approved for the VS-1 playtest; N-1/N-2 are specified for ENG; all values remain PROPOSED, not CLIENT-APPROVED, simulation-validated only (see §10).** The text below is the original proposal ("Nothing in `data/` was edited" was true on D-DES-040). The patch lives in `balance/starter/make_after.py` and is applied to a scratch copy only. Evidence: `balance/out/starter_parity_*.md`, `balance/out/bc_session.md`. Scripts: `balance/starter/parity.ts`, `bc_session.ts`, `make_after.py`; Warden sweep `balance/npc/warden_level.ts` (now takes `DATA_DIR`).
 Related: `vs1_content_package.md` §8a (finding S1), `bc_economy_vs1.md`, `vs1_first_session.md`.
 
 ## 1. Result in five lines
@@ -162,7 +162,90 @@ DATA_DIR=/tmp/data_after node documentation/design/balance/npc/warden_level.ts 8
 node documentation/design/balance/starter/bc_session.ts --data /tmp/data_after --starter beast_ph_01
 ```
 
+## 10. Final results on the applied data (D-DES-041)
+**Director decision 2026-12-21: DD-2a, DD-2b and DD-2c APPROVED to proceed.** S-1 and S-2 are now in `data/` (`beast_ph_01.json`, `card_leaf_dart.json`), labelled "director-approved for the VS-1 playtest build, simulation-validated only, NOT client-approved". The guided fight and the early band are specified for ENG in `guided_first_battle_spec.md` (the habitat schema is ENG's, so DES cannot write them as data). The Warden recommended-level hint reads **"around Level 7"** provisionally in `vs1_first_session.md` H10, `vs1_region.md` §5.4 and `vs1_quests.md`, **subject to the final sweep after human playtest**.
+**Everything in this section is an engine simulation (AI players, best-effort formations, free recovery). It is not a human playtest. There is no final balance validation until people have played the build.**
+Data references: `data/beasts/beast_ph_01.json` (base 44/10/9/10, growth unchanged), `data/cards/card_leaf_dart.json` (cost 2, power 14); all other `data/` files as before. The final runs equal the scratch-copy runs of §5 (same numbers: C = 3.2 / 4.2 / 3.8 losses), which confirms the patch was applied exactly.
+Outputs: `balance/out/final_A.md`, `final_B.md`, `final_C.md` (parity, 40 runs per cell, 600 accounts), `final_warden.md`, `final_warden_before.md`, `final_npc_engine*.md`, `final_gate_*.md`, `final_guided_paths*.md`, `final_gate_loaner*.md`. Scripts: `balance/starter/{parity,guided_paths,bc_session}.ts`, `balance/npc/{warden_level,engine_check,gate_party,gate_loaner}.ts`; "before" = `data/` at commit f496852.
+
+### 10.1 First-hour campaigns (T5), before and final
+| Configuration | Starter | win in first 3 | losses in first 10 | longest loss streak | encounters to L3 | to L5 | to L8 |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Before (data of 2026-12-21 morning) | Sprigdeer | 3% | 9.8 | 96.0 | 107 | 155 | 192 |
+|  | Mudhorn | 72% | 4.5 | 3.0 | 3 | 7 | 18 |
+|  | Hoodfang | 77% | 4.5 | 2.9 | 2 | 6 | 16 |
+| Before + guided fight + early band | Sprigdeer | 9% | 9.7 | 90.7 | 97 | 144 | 177 |
+|  | Mudhorn | 100% | 2.6 | 1.8 | 2 | 7 | 17 |
+|  | Hoodfang | 100% | 3.3 | 2.4 | 2 | 7 | 17 |
+| **Final data**, retune only (A) | Sprigdeer | 41% | 7.6 | 8.2 | 9 | 15 | 25 |
+|  | Mudhorn | 60% | 6.2 | 4.7 | 4 | 10 | 23 |
+|  | Hoodfang | 56% | 6.2 | 4.7 | 4 | 8 | 19 |
+| **Final data** + guided fight (B) | Sprigdeer | 100% | 6.3 | 6.1 | 6 | 12 | 22 |
+|  | Mudhorn | 100% | 5.3 | 4.1 | 4 | 9 | 22 |
+|  | Hoodfang | 100% | 5.3 | 4.2 | 4 | 8 | 19 |
+| **Final data** + guided + early band (C) | Sprigdeer | 100% | 3.2 | 2.4 | 3 | 7 | 17 |
+|  | Mudhorn | 100% | 4.2 | 3.2 | 3 | 8 | 21 |
+|  | Hoodfang | 100% | 3.8 | 2.9 | 3 | 7 | 18 |
+Reading: the three starters now start the same way: a certain first win (guided), 3.2–4.2 losses in the first ten fights and a longest streak of 2.4–3.2 (Sprigdeer was 9.8 and 96). Without the guided fight (row A) Sprigdeer still has only 41 % to win any of its first three fights. The remaining spread (Mudhorn 4.2, Sprigdeer 3.2) is inside the noise of 600 simulated accounts.
+
+### 10.2 The three guided paths (verified in the engine; not on a server)
+| Path | win % at L1 vs L2 | rounds | before the retune |
+|---|--:|--:|--:|
+| PH_Sprigdeer -> PH_Mudhorn | 100 | 4.4 | **0** |
+| PH_Mudhorn -> PH_Hoodfang | 100 | 2.1 | 100 |
+| PH_Hoodfang -> PH_Sprigdeer | 100 | 3.0 | 100 |
+Stronger wild Sprigdeer against the other starters (solo, equal level, 100 runs):
+Final data:
+| Starter | L2 | L3 | L4 | L5 | L6 | L7 |
+|---|--:|--:|--:|--:|--:|--:|
+| beast_ph_02 | 0 | 0 | 0 | 0 | 0 | 0 |
+| beast_ph_03 | 100 | 100 | 100 | 68 | 76 | 84 |
+Before:
+| Starter | L2 | L3 | L4 | L5 | L6 | L7 |
+|---|--:|--:|--:|--:|--:|--:|
+| beast_ph_02 | 17 | 32 | 100 | 74 | 86 | 79 |
+| beast_ph_03 | 100 | 100 | 100 | 100 | 100 | 100 |
+**Finding:** PH_Mudhorn now loses to PH_Sprigdeer at every equal level (it won 17–100 % before) and PH_Hoodfang still beats it up to L7 (68–100 %). That is the element cycle working (Flora beats Terra) plus the retune; it costs Mudhorn starters about 10 points in pool-weighted solo rates (25 % vs 35 % at L1) which the guided fight and the early band recover (first-ten losses 4.2 vs 4.5 before). Mudhorn starters should expect to lose to wild Sprigdeer until they own a second Beast; the hint H4 explains the cycle.
+
+### 10.3 Warden (L7 roster 03/06/04, 13 team sets x 6 formations, 10 runs each; `final_warden.md`)
+| Player level (all Beasts equal) | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|--:|--:|--:|--:|--:|--:|
+| Before: mean win % vs Warden L7 | 6 | 19 | 33 | 57 | 79 | 96 |
+| **Final data** | 5 | 24 | 50 | 72 | 91 | 99 |
+The 30–60 % first-attempt band is now at **player L7** (50 %); L6 24 %, L8 72 %, L9 91 %. The hint "around Level 7" is consistent with this. If the director prefers the old level-8 feel, the Warden would go to L8 (`final_warden.md`: L7 36 %, L8 62 %, L9 85 %); not applied.
+
+### 10.4 All NPC Tamer checks (engine; 13 team sets x 6 formations x 4 runs; player party 3, equal levels)
+| NPC (level) | player L | player AI | NPC AI | before: mean win % / sets % / formations % | after: mean win % / sets % / formations % |
+|---|--:|---|---|---|---|
+| Warden 03/06/04 L7 | 7 | aggressive | aggressive | 38 / 92 / 46 | 53 / 100 / 56 |
+| Warden 03/06/04 L7 | 7 | defensive | aggressive | 31 / 54 / 36 | 40 / 77 / 41 |
+| Warden 03/06/04 L7 | 7 | elemental | aggressive | 34 / 85 / 38 | 50 / 100 / 58 |
+| Warden 03/06/04 L7 | 7 | aggressive | defensive | 39 / 92 / 46 | 52 / 100 / 56 |
+| Warden 03/06/04 L7 | 7 | defensive | defensive | 32 / 62 / 36 | 40 / 77 / 44 |
+| Warden 03/06/04 L7 | 7 | elemental | defensive | 35 / 85 / 41 | 50 / 100 / 59 |
+| Warden 03/06/04 L7 | 7 | aggressive | elemental | 42 / 77 / 47 | 57 / 100 / 59 |
+| Warden 03/06/04 L7 | 7 | defensive | elemental | 37 / 77 / 38 | 44 / 77 / 44 |
+| Warden 03/06/04 L7 | 7 | elemental | elemental | 35 / 69 / 38 | 52 / 100 / 58 |
+| Warden 03/06/04 L7 | 6 | elemental | elemental | 22 / 69 / 26 | 25 / 77 / 29 |
+| Warden 03/06/04 L7 | 8 | elemental | elemental | 60 / 100 / 63 | 75 / 100 / 78 |
+| Scout 08/02 L4 | 4 | elemental | aggressive | 77 / 92 / 81 | 86 / 92 / 87 |
+| Angler 04/03/05 L6 | 6 | elemental | aggressive | 68 / 100 / 71 | 72 / 100 / 77 |
+| Prospector 04/02/06 L8 | 8 | elemental | aggressive | 61 / 85 / 64 | 76 / 92 / 78 |
+| Scout 08/02 L4 | 4 | elemental | defensive | 77 / 92 / 81 | 86 / 92 / 87 |
+| Angler 04/03/05 L6 | 6 | elemental | defensive | 68 / 100 / 71 | 72 / 100 / 77 |
+| Prospector 04/02/06 L8 | 8 | elemental | defensive | 69 / 100 / 73 | 83 / 100 / 83 |
+| Scout 08/02 L4 | 4 | elemental | elemental | 78 / 92 / 81 | 86 / 92 / 87 |
+| Angler 04/03/05 L6 | 6 | elemental | elemental | 71 / 92 / 77 | 75 / 92 / 78 |
+| Prospector 04/02/06 L8 | 8 | elemental | elemental | 71 / 92 / 73 | 86 / 100 / 88 |
+Reading: every Tamer is 4–15 points easier at equal level (the retune makes Sprigdeer a useful team member). The Warden stays inside its target band at L7 (50–52 % with `elemental` players). **The Prospector is now easy at its own level (76–86 % at L8).** DES does not change it silently: options are Prospector L9 (about 10 points harder) or leave it as an optional, easy-reward fight. Default: leave until human play shows whether it feels too easy.
+
+### 10.5 Not done and why
+- **Two-Beast wild encounters are not re-run:** the server does not generate them (KI-DES-043), so there is nothing to run against. Rerun after ENG builds them, or after DES removes `wild_two_chance_percent`.
+- **Gate access without ₱900:** investigated in `tamer_gate_access.md` (option L loaners recommended; not applied).
+- Human playtest, device and server flow checks: not done. These are simulations only.
+
 ## Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Created (D-DES-040) |
+| 2026-12-21 | §10 final results on applied data; DD-2a/b/c approved (D-DES-041) |

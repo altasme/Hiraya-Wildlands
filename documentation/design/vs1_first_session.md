@@ -21,7 +21,7 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | 7 | First capture: H5, H6; then tame (optional, sandbox) | CR-16, `ux/capture.md` |
 | 8 | Faint or low HP: H7; Trainer Center: H8 | `ux/` |
 | 9 | Optional Tamers: Scout (forest), Angler (river), Prospector (cave road) | `world/vs1_region.md` |
-| 10 | Level up, new card: H11. Warden at about L8: H10; defeat opens the Cave Gate | D-DES-024 |
+| 10 | Level up, new card: H11. Warden at about L7: H10; defeat opens the Cave Gate | D-DES-024 |
 | 11 | Cave, Glimmer Hollow, Eel Pool: discovery text (§4) | POIs |
 | 12 | L10: harvest becomes possible: H12 | CA flow |
 **Pacing target (P, SIM, from the economy docs):** hub to first encounter in under 3 minutes; first capture inside 15 minutes; Warden attempt at about 60 minutes. **Blocked until S1 is resolved** (`vs1_content_package.md` §8a): a Sprigdeer starter loses most early fights.
@@ -39,7 +39,7 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | H7 | first Beast faints | "Fainted Beasts rest at the Trainer Center. It is free and takes a little time." |
 | H8 | first visit to the Trainer Center | "Rest your Beasts here. You can also buy Essence Capsules and Healing Potions with BC." |
 | H9 | first Tamer battle opens | "Tamer battles: a Tamer brings up to 3 Beasts, so bring 3 of your own. You cannot capture and you cannot flee. Losing costs nothing; try again." |
-| H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 8 do best." (recommended-level hint, never a block) |
+| H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 7 do best." (recommended-level hint, never a block; provisional, subject to the final balance sweep, D-DES-041) |
 | H11 | first level-up that unlocks a card | "New card unlocked! Cards come with levels." |
 | H12 | first Beast reaches Level 10 | "Harvesting is optional and permanent: the Beast is removed. Read the confirmation carefully before you decide." |
 Defend and Guard icon words, status badges and the Switch action reuse the approved VFX/UX copy (`vfx_followthrough.md`); no new text.

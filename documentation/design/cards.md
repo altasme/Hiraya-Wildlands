@@ -54,7 +54,7 @@ strikes, `cast` for ranged or magical use. The card schema has no clip field, so
 source for ENG-011 until ENG adds one (R-DES-005).
 | Beast | Unlock | Card ID | Name | Element | Cost | Power | Target | Cooldown | Effects | Clip |
 |---|---|---|---|---|---:|---:|---|---:|---|---|
-| `beast_ph_01` PH_Sprigdeer | L1 | `card_leaf_dart` | PH_Leaf Dart | Flora | 1 | 9 | `priority` | — | — | `cast` |
+| `beast_ph_01` PH_Sprigdeer | L1 | `card_leaf_dart` | PH_Leaf Dart | Flora | 2 | 14 | `priority` | — | — | `cast` |
 | `beast_ph_01` PH_Sprigdeer | L5 | `card_sprout_guard` | PH_Sprout Guard | Flora | 2 | 0 | `ally` | — | Guard | `cast` |
 | `beast_ph_01` PH_Sprigdeer | L12 | `card_soft_bloom` | PH_Soft Bloom | Flora | 1 | 0 | `ally` | — | heal 10% max HP | `cast` |
 | `beast_ph_02` PH_Mudhorn | L1 | `card_horn_ram` | PH_Horn Ram | Terra | 2 | 14 | `priority` | — | — | `attack` |
@@ -94,7 +94,7 @@ Poison 8, Slow 3, Stun 16, Guard on an ally 14, on self 9, on the whole team 23,
 only for this check; **they are not game rules and are not stored in `data/`**.
 | Card | Cost | Value (DE) | Curve reference | Ratio |
 |---|---:|---:|---:|---:|
-| PH_Leaf Dart | 1 | 10 | 10 | 1.00 |
+| PH_Leaf Dart | 2 | 16 | 16 | 1.00 |
 | PH_Sprout Guard | 2 | 14 | 16 | 0.88 |
 | PH_Soft Bloom | 1 | 5 | 10 | 0.50 |
 | PH_Horn Ram | 2 | 16 | 16 | 1.00 |

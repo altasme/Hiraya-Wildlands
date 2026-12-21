@@ -308,8 +308,12 @@ These aren't questions in GDD §19 but are developer suggestions (never CA until
 | D-26 | Harvest confirmation: summary + 1.5 s press-and-hold | Approve |
 | D-28 | Trainer Center: 2 min per fainted Beast, 30 s per damaged Beast | Approve |
 
+## Q-FM6 — Tamer path without taming purchases (new, D-DES-041, status: open)
+Context: with one or two Beasts no NPC Tamer can be beaten at its level; three battle-ready Beasts cost starter ₱300 + two Common tamings ₱300 each (CA). The director asked that Tamer progression not depend on ₱900. DES proposes **loaner Beasts** (not owned, no taming, no ledger) in `tamer_gate_access.md`. Questions: (1) Is a Tamer path reachable without paying any taming price acceptable? (2) If a free Beast or a free taming is acceptable, how does it enter the purchase ledger and referral rules? Default until answered: loaners, no change to taming. PROPOSED.
+
 ## Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Q-V1 added (capture device appearance) after the VFX prototype review |
 | 2026-12-21 | DES-002: created; every §19 question with options, recommendation and interim; Q-P2 added |
+| 2026-12-21 | Q-FM6 added (Tamer path without taming purchases, D-DES-041) |

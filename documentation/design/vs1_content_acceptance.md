@@ -21,7 +21,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | B-3 | Each Beast reads at 64 px (silhouette) and by element colour | ART review | ART | OPEN |
 | B-4 | Capture works on every species (chance 5–95 %, one roll) | server tests T-CAP-1…5 + one run per species | ENG | OPEN |
 | B-5 | Taming creates a battle-ready Beast; price by rarity; sandbox only | payment tests + manual | ENG | OPEN |
-| B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES | **BLOCKED** until DD-2a…c are approved and applied (`starter_parity.md`: the proposed package gives a certain first win and 3–4 losses in the first ten for all starters) |
+| B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES | **PARTLY MET (simulation only)**: S-1/S-2 applied in `data/` (D-DES-041); engine shows a certain guided first win and 3–4 losses in the first ten for all starters (`starter_parity.md` §10). **Open:** ENG builds the guided fight and early band (`guided_first_battle_spec.md`); human playtest decides |
 
 ## C. Cards and combat
 | ID | MUST | Check | Owner | Status |
@@ -92,7 +92,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | L-3 | Stuck-help rule and stop rule briefed | `playtest/vs1_playtest_plan.md` | DES | PASS (written) |
 
 ## Exit rule
-The package is **ready for the dry run** when every MUST row is PASS or N/A and there is no open S0/S1. As of 2026-12-21: **not ready**; blockers are H-1, T-1, E-1/E-2/S-3 (DD-1 and ENG schema), B-6 (DD-2), F-4, X-2/X-3, L-1.
+The package is **ready for the dry run** when every MUST row is PASS or N/A and there is no open S0/S1. As of 2026-12-21: **not ready**; blockers are H-1, T-1, E-1/E-2/S-3 (DD-1 and ENG schema), B-6 (ENG build of `guided_first_battle_spec.md`, then human play), F-4, X-2/X-3, L-1.
 
 ## Change log
 | Date | Change |

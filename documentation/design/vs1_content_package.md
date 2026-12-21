@@ -42,7 +42,7 @@ Identity text, silhouette and "must not resemble" lists are in `beast_briefs/bea
 Attributes: `stat(L) = base + floor(growth_tenths × (L−1) / 10)` (CR-09), integers; every Beast has 6 AP, +2 per turn, 3 cards unlocked at L1 / L5 / L12 (L20 slot empty in VS-1, KI-DES-008). A new Beast starts at its own level (starter at **L1**, captured Beasts at the level met).
 | ID | HP/ATK/DEF/SPD L1 | L5 | L10 | L30 | EXP yield | Capture base % | Capture chance at 100% / 50% HP |
 |---|---|---|---|---|---:|---:|---|
-| `beast_ph_01` | 44/8/9/12 | 49/10/11/15 | 56/12/15/20 | 84/22/29/38 | 100 | 45 | 45 % / 67 % |
+| `beast_ph_01` | 44/10/9/10 | 49/12/11/13 | 56/14/15/18 | 84/24/29/36 | 100 | 45 | 45 % / 67 % |
 | `beast_ph_02` | 56/8/11/7 | 64/10/14/8 | 74/13/19/10 | 114/25/37/18 | 100 | 45 | 45 % / 67 % |
 | `beast_ph_03` | 36/13/7/11 | 40/17/9/13 | 45/22/11/17 | 65/42/21/31 | 100 | 45 | 45 % / 67 % |
 | `beast_ph_04` | 40/10/8/12 | 44/12/10/15 | 50/16/13/19 | 74/30/25/35 | 100 | 45 | 45 % / 67 % |

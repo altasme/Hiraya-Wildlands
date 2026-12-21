@@ -50,7 +50,7 @@ Region `region_ph_01`; the player starts with a tamed starter (creation flow). G
 | `quest_ph_m06` | Glimmer Hollow | keeper | 1) enter the cave. 2) discover PH_Glimmer Hollow (`poi_ph_02`). 3) return to the keeper: **region objective complete** (stub for the next region, TBD) | L | none in VS-1 |
 Total ≈ 2 + 5 + 5 + 5 + 20 + 10 = **47 R**, items: 3 capsules, 2 Healing Potions.
 Capsule gift reasoning: the capture step (M02) must be possible with a player who has no capsule; the 3 capsules from M01 are the only way before the shop price is known (price TBD, DES-008).
-Gate rule: M05's Warden battle needs the player level band 8 ± 1 (`vs1_region.md` §7). M05 shows a **recommended level** hint ("Beasts around Level 8", P, KI-DES-021) but does not block.
+Gate rule: M05's Warden battle needs the player level band 7 ± 1 (`vs1_region.md` §7; was 8 ± 1 before D-DES-041). M05 shows a **recommended level** hint ("Beasts around Level 7", P, provisional, KI-DES-021) but does not block.
 
 ### Dialogue lines (placeholders; ENG string keys `quest.<id>.<line>`)
 | Quest | Line (P) |

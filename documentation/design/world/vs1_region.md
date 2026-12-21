@@ -112,7 +112,7 @@ DES uses the engine's three profiles and defines none of its own (the earlier DE
 | Roster | **Front** 03 Hoodfang **L7** (`card_venom_spit`, `card_fang_strike`) · **Mid** 06 Scalewall **L7** (`card_plate_bash`, `card_iron_guard`) · **Back** 04 Sailback **L7** (`card_tail_lash`, `card_splash_dash`). Changed from L8 to L7 on the director's decision, D-DES-024 |
 | Elements | Venom, Mecha, Aqua; counters nothing in the starter trio, so the fight is won by composition, not by element |
 | Cap / AI | 3 / `elemental` |
-| Expected player level | **8** (7–8 is the 30–60 % band: engine 33 % at L7, 57 % at L8, 79 % at L9; `playtest/desk_test_report.md` §5). Recommended-level hint text: "Beasts around Level 8" |
+| Expected player level | **7** after the starter retune (D-DES-041; engine 50 % at L7, 72 % at L8, 91 % at L9, `starter_parity.md` §10.3; before the retune: 33 % at L7, 57 % at L8, 79 % at L9, `playtest/desk_test_report.md` §5). Recommended-level hint text: "Beasts around Level 7" (provisional) |
 | Reward | first-defeat BC (TBD), EXP, opens the Cave Gate |
 | Note | The Warden's formation is part of the configuration: other orders of the same three Beasts give 4 % to 91 % player win rates (§7). Any change needs a re-test |
 

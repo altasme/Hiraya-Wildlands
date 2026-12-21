@@ -8,9 +8,9 @@
   ],
   "base": {
     "hp": 44,
-    "atk": 8,
+    "atk": 10,
     "def": 9,
-    "spd": 12
+    "spd": 10
   },
   "growth_tenths": {
     "hp": 14,
@@ -44,5 +44,5 @@
     "portrait": "beast_ph_01__portrait",
     "card": "beast_ph_01__card"
   },
-  "comment": "PROPOSED (D-09, D-22, D-DES-011). Stats from documentation/design/progression.md; tuned with the DES prototype sim (documentation/design/balance/), not yet with tools/balance_sim."
+  "comment": "PROPOSED (D-09, D-22, D-DES-011); retuned D-DES-041 from 44/8/9/12 (starter parity pass, documentation/design/starter_parity.md; budget hp/4+atk+def+spd=40 kept). DIRECTOR-APPROVED for the VS-1 playtest build (DD-2a, 2026-12-21); balance is simulation-only until human playtest; NOT client-approved."
 }
