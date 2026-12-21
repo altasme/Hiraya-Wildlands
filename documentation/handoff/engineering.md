@@ -4,7 +4,7 @@
 - Working on: nothing in progress — ENG-001a/b/c DONE (CI green, run 50735520573). Session handed over 2026-12-21
 - Ready for others: Godot 4.8-stable project `client/` (install via `tools/setup_godot.sh`); `data/_schema/` reserved;
   server workspace (Node 26.15.1, `npm ci && npm run check`); display/texture answer for ART (Notes for ART)
-- Blocked by: nothing. `main` exists and contains ENG-001 (D-ENG-009); DES-001/003 and ART-003 can start. ART branch needs a rebase onto `main`
+- Blocked by: nothing. `main` exists (created by DES) and contains ENG-001 after this merge (D-ENG-009); DES-001/003 and ART-003 can start. ART branch needs a rebase onto `main`
 - Next task: ENG-002 (JSON Schemas + `tools/validate_data` + CI step) — start immediately; does not need `main`
 - Branch: `claude/vibrant-allen-93uzbr` (D-ENG-008). Resume checklist: Notes for ENG → "Next session"
 
@@ -34,7 +34,7 @@
 1. `git fetch origin` and read the other branches' handoffs: DES `claude/stoic-bohr-s18sby`, ART
    `claude/relaxed-galileo-0f2r49`. All three branches start from separate but identical baseline
    commits (`b43a356` DES, `551728c` ART, `328d870` ENG; same tree) — KI-ENG-005.
-2. DONE: `main` created at `b43a356`, ENG rebased onto it (D-ENG-009). **Standing rule from the director: always merge ENG work to `main`** at the end of each CI-green task. Still no force-push without approval.
+2. DONE: `main` created by DES; ENG rebased onto `b43a356` and merged into it (D-ENG-009). **Standing rule from the director: always merge ENG work to `main`** at the end of each CI-green task. Still no force-push without approval.
 3. Toolchain in a fresh container: Node 26.15.1 is not the default (container had 22.x) — download
    `node-v26.15.1-linux-x64.tar.xz` from nodejs.org, check SHASUMS256, put `bin/` on PATH. Godot:
    `tools/setup_godot.sh` (prints the binary path). Then `npm ci && npm run check` and the client test command below.
@@ -62,9 +62,9 @@
 ## 4. Log
 ### H-ENG-0009 — 2026-12-21 — `main` created; ENG-001 merged to main
 - Task: repo housekeeping (director instruction: always merge to main)
-- Changed: documentation/decisions.md (D-ENG-009), documentation/known_issues.md, documentation/handoff/engineering.md; history rebased onto `b43a356`
-- Why: director approved creating `main` and merging ENG work there
-- Affects: DES — `main` now has ENG-001 (project structure, `data/_schema/`); DES-001 and DES-003 are unblocked: merge `main` into your branch (your branch already shares root `b43a356`). ART — your branch has its own root `551728c` with an identical baseline tree: rebase onto `main` (`git rebase --onto origin/main 551728c`), then ART-003 can create `client/assets/`
+- Changed: documentation/decisions.md (D-ENG-009), documentation/known_issues.md, documentation/handoff/engineering.md; history rebased onto `b43a356`, merged with DES's `main` (conflicts only in the two append-only logs; kept both sides)
+- Why: director said always merge to `main`; DES had just created `main` (4bb15f2) under the same instruction, so ENG merged into it instead of creating another
+- Affects: DES — `main` now has ENG-001 (project structure, `data/_schema/`); DES-001 and DES-003 are unblocked: merge `main` into your branch. ART — your branch has its own root `551728c` with an identical baseline tree: rebase onto `main` (`git rebase --onto origin/main 551728c`), then ART-003 can create `client/assets/`
 - Verified: rebase clean; CI result recorded below
 - Not done: ENG-002 not started; DES-004 order and ART asset-spec answers not yet acked
 

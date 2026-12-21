@@ -24,5 +24,11 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-004] MINOR [ENG] CI workflow verified by running each job's commands in a clean copy locally; it has not yet run on GitHub Actions — open
 - [KI-ENG-004] closed — CI ran green on GitHub Actions (run 50735520573, both jobs)
 - [KI-ENG-005] MAJOR [Director] The DES session (`claude/stoic-bohr-s18sby`) and this ENG branch each imported the baseline as separate root commits (`b43a356`, `328d870`; identical file trees), so the branches share no history. Proposed fix: create `main` at `b43a356`, and rebase the ENG commits onto it — open
-- [KI-ENG-001] closed — `main` created at `b43a356` (D-ENG-009)
-- [KI-ENG-005] closed — ENG commits rebased onto `b43a356`. DES branch already shares that root. ART branch (`claude/relaxed-galileo-0f2r49`) still has its own root `551728c` (identical tree): ART must rebase onto `main` — open for ART
+- [KI-ENG-001] closed — `main` exists (created by DES at `4bb15f2`); ENG merged into it (D-ENG-009)
+- [KI-ENG-005] closed for ENG and DES — ENG commits rebased onto `b43a356`, the DES root. ART branch (`claude/relaxed-galileo-0f2r49`) still has its own root `551728c` (identical tree): ART must rebase onto `main` — open for ART
+## Game Design
+- [KI-DES-001] MINOR [Director] Branch protocol deviation: this DES session works on `claude/stoic-bohr-s18sby` (environment-assigned), not `des/<slug>`; the GitHub remote had no commits and no `main`, so no PR can be opened. Baseline docs were imported unchanged as commit 1 on this branch. Follow D-21 again once `main` exists (D-DES-003) — open
+- [KI-DES-002] MAJOR [CLIENT] Refund/chargeback of a taming after the Beast was tamed, used or harvested has no policy (Q-P2). Interim D-DES-004: record + flag for review, no automatic Beast change — open
+- [KI-DES-003] MINOR [DES] DES-001 and DES-003 held until ENG-001 merges (D-DES-002); R-ENG-002 (sample beast/card/habitat JSON) is held for the same reason — open
+- [KI-DES-001] update — `main` created by DES on 2026-12-21 at `a7188e3` per D-DES-006; DES now merges each task into `main`. Still open for ENG/ART: their branches have unrelated baseline commits (KI-ENG-005) and need a rebase or merge onto `main` by their sessions
+- [KI-DES-004] MINOR [Director] CLAUDE.md §3 and handoff README §4 still say "never push to `main`; open a PR". D-DES-006 overrides this for DES; director to update those files (DES can't edit them) — open

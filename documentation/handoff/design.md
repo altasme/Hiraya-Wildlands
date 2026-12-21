@@ -1,10 +1,11 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing yet (department not started)
-- Ready for others: GDD v2.1 at `documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md` (client direction applied)
-- Blocked by: client answers in GDD §19 for some items (see KI list); nothing blocks DES-001–DES-005
-- Next task: DES-001 (element attack table from GDD §7.4)
+- Working on: nothing in progress; DES-002 and DES-004 done (documentation only). Session quick start: `documentation/design/SESSION_HANDOFF.md`
+- Ready for others: `documentation/design/client_questions.md` (all §19 questions + Q-P2); `documentation/design/combat_rules.md` (CR-01…CR-23, worked examples, test vectors §25 for ENG-008); GDD v2.1.2
+- Blocked by: ENG-001 for DES-001 and DES-003 (they write `data/`; held per D-DES-002). Client answers per the question log
+- Next task: DES-005 (director to confirm start); DES-001 + DES-003 once ENG-001 is on `main`; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
+- Branch: work on `claude/stoic-bohr-s18sby`, then merge into `main` after every task (D-DES-006). `main` exists (created by DES at `a7188e3`)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
@@ -19,6 +20,10 @@
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.
 - The recovery location is called **Trainer Center** (client name).
 ### For ENG
+- `main` now exists at `a7188e3` (D-DES-006). Your branch has an unrelated baseline root commit (KI-ENG-005): rebase onto `main` or merge it (director's call). Combat order answer to R-ENG-003 is in `combat_rules.md` CR-10; R-ENG-004 fee fields will be in DES-003.
+- Q-P2 interim (D-DES-004): a refunded taming is recorded + flagged for operator review; never change the Beast automatically.
+- R-ENG-002 (sample beast/card/habitat) will be delivered with DES-001/DES-005 after ENG-001 creates `data/`.
+- Combat: build ENG-008 from `documentation/design/combat_rules.md`; §22 lists every data parameter, §25 the test vectors. Details N1–N13 are PROPOSED (D-DES-005) — keep them in data/config where possible so they can change.
 - Implement CLIENT-APPROVED economy values exactly from `data/economy/` (DES-003). Unset values
   (`be_to_php`, referral basis) must stay unset; don't default them.
 - Build combat to GDD §7–§8; every number from data.
@@ -26,6 +31,38 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0006 — 2026-12-21 — `main` created; standing merge rule
+- Task: process (director instruction "always merge to main")
+- Changed: documentation/decisions.md (D-DES-006), documentation/known_issues.md (KI-DES-001 update, KI-DES-004), documentation/handoff/design.md, documentation/design/SESSION_HANDOFF.md
+- Why: director standing rule; `main` did not exist, so DES created it at `a7188e3`
+- Affects: ENG — `main` exists; your branch needs a rebase/merge (KI-ENG-005). ART — same (D-ART-002 no longer needs the no-`main` caveat once you rebase). Both departments' handoff files were not edited
+- Ack: H-ENG-0007, H-ENG-0008 (R-ENG-003 answered by combat_rules CR-10; R-ENG-004 goes into DES-003; R-ENG-002 waits on ENG-002 schemas); H-ART-0003, H-ART-0004 (R-ART-001 → DES-005; R-ART-004 open, will be answered as PROPOSED counts)
+- Verified: `git ls-remote` shows `main` = `a7188e3`; branches of ENG and ART unchanged
+- Not done: DES-005, DES-001, DES-003 not started; ENG and ART branches not merged into `main`
+### H-DES-0005 — 2026-12-21 — Session handoff for the next DES session
+- Task: session handoff (director request: next session runs on a different model)
+- Changed: documentation/design/SESSION_HANDOFF.md (new), documentation/handoff/design.md
+- Why: the next DES session shares no memory; this collects branch state, director decisions, done/not-done and the next task in one place
+- Affects: none (DES-internal)
+- Ack: none
+- Verified: commit IDs and next IDs checked against git log, decisions.md and known_issues.md
+- Not done: DES-005 not started; the director hasn't yet answered "start DES-005 now or wait for ENG-001"
+### H-DES-0004 — 2026-12-21 — Combat specification (DES-004)
+- Task: DES-004
+- Changed: documentation/design/combat_rules.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§8 pointer, v2.1.2), documentation/decisions.md (D-DES-005)
+- Why: ENG-008 needs exact rules; GDD §8 had gaps (no way for reserves to enter after faints, modifier order after the min-1 clamp, status timing, first-turn AP)
+- Affects: ENG — ENG-008 rules and test vectors (§25); parameter names in §22 are suggestions for the ENG-002 schema. ART — none (no clip changes; `capture` clip already listed)
+- Ack: none
+- Verified: all worked-example numbers recomputed with a script (integer math); §7.4 table checked programmatically: every strong/weak pair is reciprocal for all 12 elements. No CA value changed
+- Not done: no card/status data (DES-006); no balance sim runs (needs ENG-009); combat model awaits client approval (D-09); N1–N13 await director/client review
+### H-DES-0003 — 2026-12-21 — Client question log (DES-002) + Q-P2
+- Task: DES-002 (plus baseline import, separate commit)
+- Changed: documentation/design/client_questions.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§19 Q-P2, pointer, v2.1.1), documentation/decisions.md (D-DES-001…004), documentation/known_issues.md (KI-DES-001…003)
+- Why: director direction 2026-12-21 — log every client question with options and a recommendation; add Q-P2 without inventing a reversal rule; sequence documentation tasks first; record the branch exception
+- Affects: ENG — Q-P2 interim D-DES-004 for ENG-015/ENG-022 (record + flag, no automatic Beast change); TECH ARCH §9's Q-P2 reference now resolves to GDD §19. ART — none
+- Ack: none (ENG and ART have not started)
+- Verified: every Q-ID in GDD §19 (incl. Q-E1–E7, Q-R1–R7) appears in the log; no CA value changed; no economic value invented (checked by reading)
+- Not done: all questions await client answers; DES-001/DES-003 held (ENG-001); R-ENG-002, R-ART-001 still open
 ### H-DES-0002 — 2026-12-21 — GDD v2.1 per client direction
 - Task: setup
 - Changed: documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md, documentation/decisions.md, documentation/known_issues.md

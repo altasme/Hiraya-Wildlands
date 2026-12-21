@@ -38,6 +38,8 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v1 | — | Client baseline |
 | v2 | 2026-12-21 | Lead review draft (superseded) |
 | v2.1 | 2026-12-21 | Per client direction: all v1 systems restored as CLIENT-APPROVED; no legal gate; status labels; element table resolved without rebalancing; complete combat, encounter, capture, harvest and economy specs; arithmetic questions raised instead of assumed |
+| v2.1.1 | 2026-12-21 | DES-002: §19 adds Q-P2 (taming refund after the Beast was tamed or used); full question log with options and recommendations in `documentation/design/client_questions.md` |
+| v2.1.2 | 2026-12-21 | DES-004: §8 points to `documentation/design/combat_rules.md` (rules CR-01…CR-23, worked examples, test vectors); 13 added details N1–N13 are PROPOSED (D-DES-005) |
 
 ---
 
@@ -410,6 +412,9 @@ attack" cards are neutral, element `none`).
 
 # 8. TACTICAL TURN-BASED CARD BATTLE SYSTEM
 
+Full rules with worked examples and test vectors: `documentation/design/combat_rules.md` (DES-004).
+Where that file adds detail (its §23, N1–N13), the detail is PROPOSED (D-DES-005), not client-approved.
+
 ## 8.1 Overview — CA
 Formation-based, turn-based, not real-time. Players command Beasts through attack and ability cards.
 Emphasis: formation management, target priority, card selection, per-Beast AP, elements, team composition.
@@ -770,6 +775,9 @@ Art totals ₱8,300 (CA). Art MUST quote cost per Beast in M0 so VS-1 counts can
 ---
 
 # 19. OPEN QUESTIONS FOR THE CLIENT (TBD)
+Options, recommendations (PROPOSED) and the interim build for every question:
+`documentation/design/client_questions.md`.
+
 | ID | Area | Question |
 |---|---|---|
 | Q-B1 | Beasts | How does the ₱300 initial Beast relate to normal capture and taming? (proposal D-23) |
@@ -787,6 +795,7 @@ Art totals ₱8,300 (CA). Art MUST quote cost per Beast in M0 so VS-1 counts can
 | Q-M2 | Marketplace | Permissions, listing rules, limits |
 | Q-M3 | Social | Chat and social features |
 | Q-P1 | Payments | Which provider first; API docs and sandbox credentials |
+| Q-P2 | Payments | A taming payment is refunded or charged back after the Beast was tamed, used or harvested: what happens to the Beast (and to Beast Candy / cosmetics already used)? No automatic rule until the client decides |
 | Q-A1 | Accounts | Account verification method and provider for withdrawals |
 | Q-T1 | Platform | Target platforms (proposal D-03) |
 
