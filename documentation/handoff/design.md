@@ -47,6 +47,14 @@
 - Ack: R-DES-002 (ENG-009) still open; no new requests received
 - Verified: `npm run validate:data` 51 files, 0 errors, 14 warnings (5 intended unset-economy + 9 "habitat files do not exist yet"); sim mirror 47–51 %, element advantage 58–60 %, same-level challenger 100 % (level offset needed); EXP/stat tables computed with integer math
 - Not done: nothing verified on the real engine; element advantage slightly under target; stalemate rule undecided; challenger team and levels (DES-009); L30 content; Q-W1 still decides habitats of 05/07
+### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for DES)
+- Task: director request, option A
+- Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
+- Why: stable HTTPS dev URL for the Godot client in front of the Compose stack
+- Affects: DES — none
+- Verified: token valid; Worker `/health` returned 200 `origin_configured:false`; `/api/x` returned 503 `origin_not_configured`; unknown paths 404
+- Not done: no tunnel and no origin yet (KI-ENG-008), so no traffic reaches the server; Compose still never started (KI-ENG-006)
+
 ### H-ENG-0019 — 2026-12-21 — [posted by ENG at the director's request] ENG-004b: Docker Compose stack added (no action for DES)
 - Task: ENG-004b
 - Changed: `compose.yaml`, `Dockerfile`, `deploy/Caddyfile`, `server/` stubs, `.env.example`
