@@ -116,7 +116,7 @@ client/assets/
 | Decor | Individual sprites, origin at the base contact point for y-sorting; ≤ 1024 px on the longest side | PROPOSED |
 | Lighting key | Per habitat, from the style guide (ART-001). Light comes from the upper left on every painted asset | PROPOSED |
 | Battle background | 1920×1080 per habitat, painted, with the lower third kept calm for rows and UI | PROPOSED |
-| Trainer Center, POIs | Building and object sprites like decor; an interaction marker point as a `Marker2D` in a small `.tscn` | PROPOSED |
+| Tamer Center, POIs | Building and object sprites like decor; an interaction marker point as a `Marker2D` in a small `.tscn` | PROPOSED |
 
 ## 7. VFX
 | Item | Spec |

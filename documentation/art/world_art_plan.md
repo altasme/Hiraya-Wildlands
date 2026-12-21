@@ -35,7 +35,7 @@ and every file under `documentation/art/`. The repo tree: `client/` exists (Godo
 4. **Budget reality.** The existing plan (`production_plan.md`) already puts VS-1 at roughly 460–610 credits (≈ $37–49) against $20/month
    and ₱8,300, and flags the gap as KI-ART-003 `[CLIENT]`. Documents cost zero credits. Any new generation adds to that, and API images cost
    **1 credit** each, not 0.5 (T-001). This expansion must therefore be sequenced so the world proof draws from the **existing ART-009
-   allocation** (3 habitats: ground, decor, battle background; 2 POIs; Trainer Center exterior) rather than adding to it.
+   allocation** (3 habitats: ground, decor, battle background; 2 POIs; Tamer Center exterior) rather than adding to it.
 5. **Priority conflict to resolve, not hide.** The ART brief makes ART-004 (Beast proof) and ART-005 the M0 priorities and ART-009 (region art)
    an M2 task. The directive wants a forest proof now but says not to disrupt ART-004. Both are possible only if the forest proof is **small and
    capped** (§5) and runs **after** the style_refs set so it inherits approved palettes.
@@ -91,8 +91,8 @@ The proof is a **visual quality assessment only**; a standalone generated image 
   a step-based check). A visible zone marker affects every habitat's ground art. Recommend: soft ground variation, no franchise-style
   "tall grass" marker; DES decides.
 - D-3 What are the **2 Discovery POIs** and what do they need to look like (DES-009)? The proof landmark should not collide with them.
-- D-4 Where are the Trainer Center, NPC Tamer posts, roads and bridges relative to the three habitats (DES-009, Q-W2 map size)?
-- D-5 Is a settlement or research facility needed in VS-1 at all, or only the Trainer Center exterior (vs1_art_counts says exterior only)?
+- D-4 Where are the Tamer Center, NPC Tamer posts, roads and bridges relative to the three habitats (DES-009, Q-W2 map size)?
+- D-5 Is a settlement or research facility needed in VS-1 at all, or only the Tamer Center exterior (vs1_art_counts says exterior only)?
   Anything beyond that is a future concept with no budget.
 - D-6 Any story or lore that may appear in the environment (ruins, abandoned camps)? Until DES answers, environmental storytelling is
   limited to unlabeled visual mood with **no implied history, factions or peoples**.
@@ -110,7 +110,7 @@ confirm the architecture rule in finding 2 (materials and construction logic onl
 - Art budget: ₱8,300 (CA, GDD §18.1) **unchanged and still the ceiling**; spent so far: ₱0; credits spent: 1 of 250 (T-001).
 - ART-012a–d: 0 credits, ART session hours only.
 - ART-013: ~25 credits planned, 45 hard cap (P). It is **inside** the existing ART-009 region allocation, not an addition. If the measured
-  cost shows the three habitats, POIs and Trainer Center exceed the existing estimate, that is reported as a `[CLIENT]` item under
+  cost shows the three habitats, POIs and Tamer Center exceed the existing estimate, that is reported as a `[CLIENT]` item under
   KI-ART-003.
 - Buildings, bridges, ruins, research facilities, volcanic, frozen and coastal environments: **concept direction only**, 0 production assets
   in VS-1. They would be costed from the measured forest-proof rates when the director schedules them.

@@ -620,3 +620,6 @@
 #### From ART (H-ART-0075, 2026-12-21): VS-1 playtest package visual plan
 - Plan files: `documentation/art/playtest_environment_and_world_plan.md`, `playtest_beast_and_card_audit.md`, `playtest_production_schedule.md`. Nothing is produced; no scale/spacing decided; 0 credits.
 - Asks: R-ART-020 (backdrop count/use), R-ART-021 (Hub scope and extra landmarks), R-ART-023 (combat card anatomy, text limits, glyphs, whether card art shows in the dock, 24 final). Please also confirm whether any Beast needs an overworld sprite (ART assumes none) and the Q-V1 capture-device appearance, which blocks a P0 icon.
+
+#### From ART (H-ART-0076, 2026-12-21): rename "Trainer Center" to "Tamer Center" (director)
+- ART documents now say **Tamer Center**. Please update what you own: GDD (§9 and other mentions; it is a client-approved name, so record the director's change in `decisions.md`), `data/`, `design/` docs and `ux/trainer_center.md` text, `departments/DESIGN.md` and `ART.md`. Keep ids (`trainer_center`, `TrainerCenter`, file names) stable per README §1.5 unless you decide otherwise.

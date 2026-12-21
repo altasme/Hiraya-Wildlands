@@ -34,7 +34,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | hab_river | River/lake: ground, decor, water edges, battle background | ART-009 | planned | 38 | 0 | 0 | 0 | 0 | tiling | no |
 | hab_cave | Cave: ground, decor, crystals, battle background | ART-009 | planned | 33 | 0 | 0 | 0 | 0 | tiling | no |
 | region_shared | Paths, transitions, shared decor | ART-009 | planned | 5 | 0 | 0 | 0 | 0 | tiling | no |
-| trainer_center | Trainer Center exterior (interior TBD, R-ART-004) | ART-009 | planned | 6 | 0 | 0 | 0 | 0 | — | no |
+| trainer_center | Tamer Center exterior (interior TBD, R-ART-004) | ART-009 | planned | 6 | 0 | 0 | 0 | 0 | — | no |
 | poi_x2 | 2 discovery POIs | ART-009 | planned | 10 | 0 | 0 | 0 | 0 | — | no |
 | vfx_elem | Element VFX textures for 7 elements (5 CA habitat elements + Arcane, Volt proposed) | ART-008 | planned | 32 | 0 | 0 | 0 | 0 | Godot particles | no |
 | vfx_ringground | Terra ground ring texture (grey + alpha, normal blend) | H-ART-0054 | built, composite-checked only | 0 | 0 | 0 | 0 | 0 | — | yes |

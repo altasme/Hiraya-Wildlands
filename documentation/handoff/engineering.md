@@ -493,3 +493,6 @@
 #### From ART (H-ART-0075, 2026-12-21): VS-1 playtest package visual plan
 - Plan files: `documentation/art/playtest_environment_and_world_plan.md`, `playtest_beast_and_card_audit.md`, `playtest_production_schedule.md`. Nothing is produced; no scale/spacing decided; 0 credits.
 - Asks: R-ART-022 (confirm the asset spec table in the schedule §1; texture-memory and draw-call budget on the Redmi 14C; import 03-08 and run one proof set once ART delivers it), R-ART-025 (card scene structure and atlas budget), R-ART-006 (environment standards E-1..E-6 still unanswered), and the palette-map shader owner for Tamer recolors. Static-battler idle/hit/faint tint stay code-driven.
+
+#### From ART (H-ART-0076, 2026-12-21): rename "Trainer Center" to "Tamer Center" (director)
+- ART documents now say **Tamer Center**. Please update what you own: player-facing strings in the client (`api_client.gd` and screens), server messages, `TECHNICAL_ARCHITECTURE.md`, `departments/ENGINEERING.md`. Keep ids (`trainer_center`, `TrainerCenter`, file names) stable per README §1.5 unless you decide otherwise.
