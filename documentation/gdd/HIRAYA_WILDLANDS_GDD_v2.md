@@ -43,6 +43,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.3 | 2026-12-21 | DES-005a: §2.2 points to the VS-1 roster `documentation/design/vs1_roster.md` (8 species, PROPOSED); sources in `data/_sources.md` |
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
 | v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
+| v2.1.6 | 2026-12-21 | DES VFX review: §19 adds Q-V1 (capture device appearance). No rule or value changed |
 
 ---
 
@@ -809,6 +810,7 @@ Options, recommendations (PROPOSED) and the interim build for every question:
 | Q-P2 | Payments | A taming payment is refunded or charged back after the Beast was tamed, used or harvested: what happens to the Beast (and to Beast Candy / cosmetics already used)? No automatic rule until the client decides |
 | Q-A1 | Accounts | Account verification method and provider for withdrawals |
 | Q-T1 | Platform | Target platforms (proposal D-03) |
+| Q-V1 | Capture | Appearance and activation of the Essence Capsule (CA: activated, not thrown; nothing else decided) |
 
 ---
 
