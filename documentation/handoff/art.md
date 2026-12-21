@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-004: T2 approved; painted master presented for director review (H-ART-0026); no slicing/rig until approved. Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-004: T2 approved; masters M2/M3 presented for director review (H-ART-0026/0027); no slicing/rig until approved. Style change proposal awaiting review: `documentation/art/style_guide_change_proposal_01.md` Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -19,6 +19,7 @@
 | R-ART-004 | DES | VS-1 counts not in GDD §2.2: Tamer creation options (bodies/hairs/outfits), NPC dialogue portraits yes/no, Trainer Center interior yes/no | ART-005, ART-009, tracker | open |
 | R-ART-005 | DES | World questions D-1…D-6: region identity; encounter-zone appearance; the 2 POIs; placement of roads/bridges/camps/Trainer Center; any VS-1 settlement; lore environment traces may reference (ART assumes none); habitat IDs for naming. See `world_art_bible.md` §9 | ART-012a–c, ART-013 | open |
 | R-ART-006 | ENG | Review `environment_art_standards.md` (E-1 ground method, E-2 y-sort/occlusion/fade, E-3 collision authoring, E-4 camera/min device, E-5 lighting/particles on Android, E-6 texture budget) and `environment_asset_pipeline.md` §10 addendum A-1…A-7 | ART-013, asset_spec v1.0 | open |
+| R-ART-008 | DES | Clarify in the Beast brief template that "Must not resemble" means avoid generic mascot styling and copies of existing creatures, **not** "must look realistic"; charming, expressive faces are wanted (director, 2026-12-21). Proposed wording in `style_guide_change_proposal_01.md` C-5. ART does not edit briefs | ART-004, later Beasts | open |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
@@ -54,6 +55,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0027 — 2026-12-21 — Appeal clarification: style change proposal and Sprigdeer master revision (M3)
+- Task: ART-004 + ART-001 interpretation. Director: Beasts should be cute, charming and emotionally appealing, not realistic or serious; keep T2's silhouette; softer face, expressive eyes, gently rounded muzzle, warm expression; no oversized eyes, baby proportions or generic mascot; do not rewrite the style guide without proposing changes
+- Changed: documentation/art/style_guide_change_proposal_01.md (new, proposal only; `style_guide.md` untouched), documentation/art/masters/beast_ph_01__master_m3.png (new, keyed RGBA), documentation/art/concepts/art004_beast_ph_01_master_compare_m2_m3_m4.jpg, documentation/art/asset_tracker.md, documentation/handoff/art.md (+ R-ART-008 to DES)
+- Credits: 2 (M3 bf8e1b84-50c0-464f-bc65-a9097155c68b, M4 487a0b3e-da03-4266-b5fa-40d072b06269; M2 as reference; total 18 of 250, 232 left)
+- Verified (visual): **M3 recommended**: same silhouette, posture, crest, tail fan and tusks; no spots; warmer, softer face with a gently rounded muzzle and expressive natural-sized eyes with a catchlight; approachable, not a mascot. **M4 rejected**: faint body spots came back (against the direction) and the fixed smile edges toward generic mascot. Edge test not repeated for M3 (same key method as M2, which passed on three grounds); M3 not yet checked at 360 px or against the Tamer placeholder
+- Problems: (1) the front legs still overlap (the far leg is behind the near leg), so the previous retry request did not change them; the brief's part list has one "front legs" part, so rigging does not need them apart, but the director asked for clear separation: needs a decision; (2) the body is still fairly deer-like; (3) eye size is not measured, only judged by eye (numbers deferred in the proposal)
+- Affects: DES — R-ART-008. ENG — none
+- Not done: director approval of the proposal and of M3; slicing, rig, 6 clips, portrait, card
 ### H-ART-0026 — 2026-12-21 — ART-004: Sprigdeer painted master (M2) for director review
 - Task: ART-004 step 3 (painted master). Director: T2 approved, refinements: no spots, keep posture/arched back, swept crest, raised tail fan, separated legs, tusks; do not slice or rig before master review
 - Changed: documentation/art/masters/beast_ph_01__master_m2.png (keyed RGBA, 1024×1024; interim storage until R-ART-002), documentation/art/concepts/art004_beast_ph_01_master_review.jpg (edge test on 3 grounds + in-game scale test), documentation/art/asset_tracker.md, documentation/handoff/art.md

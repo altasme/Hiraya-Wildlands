@@ -11,7 +11,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 16 | — | 234 | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 18 | — | 232 | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
@@ -19,7 +19,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
 | style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
-| beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | **in progress**: thumbnails done (3 credits, T2 approved); painted master M2 generated (2 credits, awaiting director review); no slicing/rig yet | 33 | 5 | 0 | 0 | 0 | part fills | no |
+| beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | **in progress**: thumbnails done (3 credits, T2 approved); painted masters M2 (2 credits) and appeal revision M3/M4 (2 credits) generated, awaiting director review; no slicing/rig yet | 33 | 7 | 0 | 0 | 0 | part fills | no |
 | beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
 | beast_ph_04 | Beast 4: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
