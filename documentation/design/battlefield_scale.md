@@ -1,7 +1,46 @@
 # VS-1 battlefield scale: DES review of the ART scale audit (H-ART-0070) and requirements
 
 Owner: DES. Date: 2026-12-21. Input: `documentation/art/readability/scale_audit_v6.md`, ENG's emulated phone screenshots (`documentation/review/vfx_android/`), `vfx_review.md` §6.
-**Scope: VS-1 only (3 slots per side, Front/Mid/Back, 1 per row). No combat rule, card cost or party limit is changed.** Presentation requirements are PROPOSED. Part A = design requirements (DES authority: what the player must be able to read). Part B = implementation recommendations (ENG/ART decide how). No physical device was used: every centimetre figure below is computed from assumed phones (A: 6.5 in 20:9, 156 px/cm; reference: 6.0 in 16:9, 144.6 px/cm) and is **not** a measurement.
+**Scope: VS-1 only (3 slots per side, Front/Mid/Back, 1 per row). No combat rule, card cost or party limit is changed.** Presentation requirements are PROPOSED. Part A = design requirements (DES authority: what the player must be able to read). Part B = implementation recommendations (ENG/ART decide how). No physical device was used: every centimetre figure below is computed from assumed phones (A: 6.5 in 20:9, 156 px/cm; reference: 6.0 in 16:9, 144.6 px/cm) and is **not** a measurement. **The director has since named the Redmi 14C as the primary physical reference device: see "Reference device" below; those older phones are superseded hypotheticals.**
+
+## Reference device (director confirmation, 2026-12-21; D-DES-034)
+**Primary physical reference device: Xiaomi Redmi 14C, 8 GB RAM, 6.88 in display, native 1640 × 720.** All Android readability and performance checks use this one device. The earlier reference phones (6.0 in 16:9 at 144.6 px/cm, 6.5 in 20:9 at 156 px/cm, the "165 px/cm" figure) were ART/DES **assumptions**, are **not** Redmi 14C values and are superseded as references; they stay in the audit only as labelled hypotheticals.
+Benchmarks: **VS-1 (3 active Beasts, 3 slots per side) is the primary benchmark. The 3×3 layout is a separate future stress test on the same device**, never mixed into VS-1 results (D-DES-031).
+**No scale, spacing or Beast proportion change is authorized yet** (director). This document defines requirements only; ENG validates feasibility; ART then proposes layouts.
+
+### R1. Geometry from the nominal specs (CALCULATED, NOT MEASURED)
+Arithmetic from the three given numbers; ENG replaces every row with a measured value.
+| Item | Calculated | Basis |
+|---|---|---|
+| Panel density | about 260 ppi (about 102.5 px/cm) | diagonal 1791 px ÷ 6.88 in |
+| Panel size | about 16.0 × 7.0 cm | 1640 and 720 px ÷ 102.5 |
+| Godot stretch (project: 1920 × 1080, `canvas_items`, aspect `expand`) | factor 720/1080 = 0.667; visible viewport about 2460 × 1080 game px | `client/project.godot`; to be read from the running build |
+| Game px per cm | about 153.7 (1 game px = 0.667 device px) | 102.5 ÷ 0.667 |
+| 1.5 cm / 1.2 cm | about 231 / 185 game px | |
+| Smallest class (S, 360 px body) at native × row factor, k = 1.0 | Back 187 px ≈ 1.22 cm · Mid 230 px ≈ 1.50 cm · Front 288 px ≈ 1.87 cm | M and L: Back 1.42 / 1.62 cm |
+| Width available per side (ART formula: half viewport − 140 open centre − 96 safe margin) | about 994 px, against about 997 px for a typical triple at base 420 | depends on the real cut-out and safe area |
+Read as: if the nominal specs hold, the Redmi 14C is similar to the old "phone A" for height (the 0.667 stretch and 102.5 px/cm nearly cancel) and wider (2460 vs 2340 game px), so a typical triple at k = 1.0 would just fit. **This is arithmetic, not evidence.** Android display-size and font settings, the reported density, the cut-out and gesture insets can all change it.
+### R2. Requirements restated for the Redmi 14C (PROPOSED; thresholds unchanged from A1–A5)
+1. The A1 floors (Back 1.2 cm hard / 1.5 cm target; Mid 1.5 / 1.85; Front 1.85 / 2.3) are judged on the **physical Redmi 14C**, by ruler on the screen, never by the calculation above.
+2. Status icon at least 3.8 mm, text and turn digit at least 1.9 mm em (12 sp equivalent), inspect tap target at least 7.6 mm, **in physical millimetres on this device**. The dp values only convert correctly when the reported density is known; if the device reports a density other than its physical one, the dp figures and the millimetres disagree and **the millimetres win** (ENG adjusts `UiScale`, not the requirement).
+3. Minimum open centre (answer to R-ART-016): at least **280 game px** (ART's figure for damage numbers, the target marker and capture effects), PROPOSED, to be confirmed on the device with the capture and AoE cues running.
+4. Row factors **0.8 / 0.64 / 0.52 stay as approved** (depth cue only, no role). No change authorized.
+5. The S class may not fall below the hard floor; it may fall short of the 1.5 cm target.
+6. Overlap policy and tap-area rules: A3 unchanged.
+### R3. Measurement record ENG must fill on the physical Redmi 14C
+| Field | Source |
+|---|---|
+| Model string, Android version, Xiaomi OS version, build date | device settings / `adb shell getprop` |
+| Display settings in force: resolution setting, display size, font size, any "full-screen / cut-out" setting, refresh rate | Settings; record all as found, change nothing silently |
+| Physical pixels and the real density | `DisplayMetrics` (`widthPixels`, `heightPixels`, `densityDpi`, `xdpi`, `ydpi`), `adb shell wm size`, `wm density` |
+| Cut-out and safe-area insets in landscape | Godot `DisplayServer.get_display_safe_area()` and cut-out rects |
+| Landscape viewport | `get_viewport().get_visible_rect()`, `content_scale_factor`, stretch mode, aspect, scale mode as running |
+| Rendered size of a 1.5 cm reference bar | photo of the screen with a physical ruler; the **only** px/cm that counts |
+| Rendered body height of the smallest Back, Mid and Front Beast | same ruler method, screenshots + photo |
+| Status icon, text, turn digit and tap target sizes in mm | ruler |
+| Reader test (3 people, 50 cm, name species/element/status and turns) | pass/fail per item, tester roles |
+| Performance: average and p95 frame time, draw calls, memory, temperature/throttling over 5 min, three cold starts | the runbook `documentation/runbooks/android_device_capture.md`, same device |
+Configurations run: **VS-1 (3 active) first and as the benchmark; the 3×3 stress later and reported separately.** One device for both readability and performance.
 
 ## 0. Reconciliation (what the audit changed in DES's picture)
 - DES's earlier "0.52 × 440 px ≈ 1.6 cm" assumed **native (1.0×) art scale**. ART's v4/v5 mockups used **0.714× native** (base 300/290 on 420), hence 0.83–1.10 cm. The two never used the same scale: the mockup scale, not the art, broke the 1.5 cm figure. DES's "100–150 px" in `formation_3x3_evaluation.md` §12 referred to the older v3 mockup; the 3×3 stress values (44–60 px, 0.28–0.38 cm) are a different configuration (3 lanes), not VS-1.

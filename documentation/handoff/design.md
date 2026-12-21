@@ -61,6 +61,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0040 — 2026-12-21 — Redmi 14C reference device; requirements restated (D-DES-034)
+- Task: director confirmed the Xiaomi Redmi 14C as the primary physical reference; answer R-ART-016 with device-based requirements
+- Changed: documentation/design/battlefield_scale.md ("Reference device", R1–R3), vfx_review.md (§6 note), vfx_followthrough.md (T4/T5), decisions.md (D-DES-034), handoffs
+- Affects: ENG — measure the device (R3) and answer R-ART-017 from measurements; ART — update R-ART-016/017 rows and scale audit v6 to name the Redmi 14C and label 144.6/156/165 px/cm as unmeasured; then propose layouts
+- Verified: docs only. The R1 numbers are arithmetic from the nominal specs (about 102.5 px/cm panel, viewport about 2460×1080, about 153.7 game px/cm), explicitly NOT measured
+- Not done: all device measurements, reader test and performance run; no scale, spacing or proportion change; 3×3 stays a separate stress test; R-ART-016 requirements stay PROPOSED until measured
 ### H-DES-0039 — 2026-12-21 — Scale audit review and tracker update (D-DES-033)
 - Task: review ART scale audit v6 (H-ART-0070); update the eight-item tracker against ENG's Android pack
 - Changed: documentation/design/battlefield_scale.md (new), vfx_followthrough.md (§10), decisions.md (D-DES-033), known_issues.md (KI-DES-033), handoffs
