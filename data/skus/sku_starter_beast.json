@@ -1,0 +1,12 @@
+{
+  "id": "sku_starter_beast",
+  "name": "Initial Beast",
+  "kind": "starter_beast",
+  "pricing": {
+    "mode": "fixed",
+    "centavos": 30000
+  },
+  "qualifies_for_referral": true,
+  "description": "The initial usable Beast (GDD §4.6).",
+  "comment": "Price PHP 300 is CLIENT-APPROVED. Qualifies for HIRAYA NETWORK commissions (GDD §12, CA). Flow (pick 1 of 3, created tamed at L1) is PROPOSED, D-23 / Q-B1."
+}

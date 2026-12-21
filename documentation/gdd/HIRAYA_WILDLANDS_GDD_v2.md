@@ -42,6 +42,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.2 | 2026-12-21 | DES-004: §8 points to `documentation/design/combat_rules.md` (rules CR-01…CR-23, worked examples, test vectors); 13 added details N1–N13 are PROPOSED (D-DES-005) |
 | v2.1.3 | 2026-12-21 | DES-005a: §2.2 points to the VS-1 roster `documentation/design/vs1_roster.md` (8 species, PROPOSED); sources in `data/_sources.md` |
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
+| v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
 
 ---
 
@@ -398,6 +399,8 @@ Nothing from v1 is removed and nothing else is rebalanced.
 | Flora | Aqua, Terra | Pyro, Cryo, **Aero** (E1), **Venom** (E4) |
 | Mecha | Cryo, Aero, **Volt** (E9) | Aqua, Arcane |
 
+Data: `data/elements/attack_table.json`; UI wording, fix alternatives and verification: `documentation/design/elements.md`.
+
 **Bold** = proposed addition. Consequence for the client to be aware of (not changed): Flora becomes
 weak against 4 elements, while Umbra, Lux and Arcane are each weak against 1. The v1 note that the
 Umbra/Lux relationship should be reviewed during balancing (CA) still stands → **Q-C1**.
@@ -529,6 +532,8 @@ Recovery design objective — CA: resource management and an optional convenienc
 ---
 
 # 10. IN-GAME ECONOMY
+
+Economy values as data (CA values exact, undecided values `null`): `data/economy/`, `data/skus/`, `data/items/`; notes and examples: `documentation/design/economy_config.md`.
 
 ## 10.1 Currencies — CA
 - **Beast Coins (BC):** regular currency for everyday expenses.

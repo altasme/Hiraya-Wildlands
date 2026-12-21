@@ -1,16 +1,15 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-006 done (cards + statuses data and `documentation/design/cards.md`)
-- Ready for others: `data/cards/` (25 files), `data/statuses/` (6 files), `documentation/design/cards.md`; both pass `npm run validate:data` (31 files). Roster, briefs, art counts, question log, combat rules unchanged
-- Blocked by: client answers per the question log. Not blocked on ENG any more (schemas are on `main`)
-- Next task: DES-003 (economy config, CA values exact, `be_to_php` null) and DES-001 (attack table) are now unblocked and small — do them next, then DES-007 (stats, EXP, beast data; needs the sim for verification)
+- Working on: nothing in progress; DES-001, 002, 003, 004, 005, 006 done
+- Ready for others: `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
+- Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
+- Next task: DES-007 (EXP table, stat growth, beast data for the 8 species, `data/combat/params.json`; needs `tools/balance_sim` to verify). If the sim is missing, write the data and mark it unverified
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
-| R-DES-001 | ENG | JSON Schemas + validator for beast, card, element table, habitat, economy (ENG-002) | DES-001, DES-003 | open |
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
@@ -47,6 +46,22 @@
 - Affects: DES — none; no data or asset change
 - Verified: compose file parses; steps run by hand against PostgreSQL 16.16; 105 tests pass
 - Not done: containers were never started (no Docker daemon in the ENG session)
+### H-DES-0012 — 2026-12-21 — Element attack table (DES-001)
+- Task: DES-001
+- Changed: data/elements/attack_table.json, documentation/design/elements.md, documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§7.4 and §10 pointers, v2.1.5), documentation/handoff/design.md
+- Why: the combat engine and all UI read one attack table (GDD §7.4); the director approved the corrected table for development (D-DES-001)
+- Affects: ENG — load `data/elements/attack_table.json` (12x12, 125/80/100; Umbra/Lux mutual 125); re-run combat tests against it; no schema change; UI strings are PROPOSED keys in elements.md §5 for ENG-011. ART — none (element icons already in your spec §8)
+- Ack: none new
+- Verified: lists parsed out of GDD §7.4; derived weak lists equal the GDD weak column for all 12 elements; the only mutual pair is Umbra/Lux; E1-E9 pairs match GDD §7.3 and the data cells are 125/80; `vs1_roster.md` §5 matches the data cell by cell; `npm run validate:data` 42 files, 0 errors
+- Not done: the table is not client-approved (Q-C1); no other matchup changed; Umbra/Lux review waits for balance sim
+### H-DES-0011 — 2026-12-21 — Economy config (DES-003)
+- Task: DES-003 (10 data files in 3 folders = one content group, plus one document)
+- Changed: data/economy/{taming,harvest,withdrawal,conversion,referral}.json, data/skus/{sku_starter_beast,sku_tame,sku_beast_candy}.json, data/items/{item_healing_potion,item_beast_candy}.json, documentation/design/economy_config.md, documentation/decisions.md (D-DES-010), documentation/handoff/design.md
+- Why: the economy must be data with the client's numbers exact, and unset values must stay unset
+- Affects: ENG — loads these files; `withdrawal.fee_bps` 1000 and `min_gross_centavos` 100000 are in as asked (closes R-ENG-004); `be_to_php` and referral basis/currency/settlement/threshold are `null` (5 validator warnings are intended); your TECH ARCH §11 interim "basis = price paid" is a code-side interim, DES did not put it in data. ART — none
+- Ack: R-ENG-004 closed; R-DES-001 closed (ENG-002 schemas delivered); H-ENG-0014 points (3) and (7)
+- Verified: 15 taming and harvest rows parsed back out of GDD §4.5/§6.4 and compared (0 mismatches); referral rates sum to 900 bps; withdrawal and fixed prices match the GDD text; `npm run validate:data` 41 files, 0 errors, 5 warnings (the unset fields); worked examples computed
+- Not done: Essence Capsule item and BC rewards/prices (DES-008); cosmetic and service SKUs not designed; Q-E1, Q-E2, Q-E4, Q-R1..R7 unanswered
 ### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for DES)
 - Task: ENG-004a
 - Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service

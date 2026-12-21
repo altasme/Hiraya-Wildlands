@@ -1,0 +1,11 @@
+{
+  "id": "sku_tame",
+  "name": "Beast Taming",
+  "kind": "tame",
+  "pricing": {
+    "mode": "taming_by_rarity"
+  },
+  "qualifies_for_referral": true,
+  "description": "Taming of a captured Beast; price by rarity from data/economy/taming.json.",
+  "comment": "CLIENT-APPROVED (GDD §4.5). Never priced here: always the rarity price. Qualifies for referral commissions (GDD §12, CA). Refund policy: Q-P2."
+}
