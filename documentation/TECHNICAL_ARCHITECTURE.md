@@ -1,0 +1,273 @@
+# Hiraya Wildlands — Technical Architecture
+
+Owner: Engineering (ENG). Companion to GDD v2.1 §15. Labels as in GDD §0.1:
+**CA** client-approved · **P** proposed · **TBD** · **TR** technical requirement.
+
+---
+
+## 1. System overview
+
+```
+ ┌─────────────────────┐   HTTPS (REST, JSON)    ┌──────────────────────┐
+ │  Godot 4 client     │ ──────────────────────▶ │  API service         │──┐
+ │  (Windows/Android)  │                         │  accounts, collection│  │
+ │  presentation only  │   WebSocket (JSON msgs) │  shop, payments,     │  │   ┌────────────┐
+ │                     │ ──────────────────────▶ │  withdrawals,referral│  ├──▶│ PostgreSQL │
+ └─────────────────────┘                         ├──────────────────────┤  │   └────────────┘
+                                                 │  Realtime service    │──┘
+            Payment / payout providers ◀────────▶│  world zones, encoun-│
+            (webhooks into API service)          │  ters, battles, PvP  │
+                                                 └──────────────────────┘
+                     both services import the same pure rules package: server/packages/core
+```
+
+| Decision | Choice | Status |
+|---|---|---|
+| Client | Godot 4.x (pinned), GDScript | CA engine / TR pin |
+| Client role | Presentation and input only. No game rules, no balances computed locally | TR (follows CA §14.3 server authority) |
+| Server language | TypeScript on Node.js LTS | P (D-06) |
+| Database | PostgreSQL | P |
+| Transport | REST for request/response; WebSocket for world presence and battles | P |
+| Rules | One implementation, server-side, in `server/packages/core` (pure, deterministic, integer math) | TR |
+| Hosting | Vultr Singapore VPS, Docker Compose (api, realtime, postgres, reverse proxy with TLS) | CA (Vultr) / P (compose) |
+
+**Why TypeScript server and not a Godot headless server (P, D-06):** the economy needs mature
+PostgreSQL drivers, transactions, payment-provider SDKs and webhook handling, which Node has and
+GDScript lacks. Putting the rules only on the server means there is one rules implementation; the
+client renders events the server sends. Client approval of this choice is requested in D-06.
+
+---
+
+## 2. Repository layout
+
+```
+/client/                      Godot project root (project.godot)          ENG
+  /src/autoload/              Session, Api, Realtime, DataDB, EventBus, Settings
+  /src/net/                   ApiClient.gd, RealtimeClient.gd, message types
+  /src/world/                 overworld controllers and components
+  /src/battle/                battle presentation: event player, views, input
+  /src/ui/                    screens and widgets
+  /src/components/            reusable nodes (see §3.2)
+  /scenes/                    .tscn for screens, regions, battle
+  /assets/                    ALL art, rigs, VFX, UI skin                  ART
+/server/
+  /packages/core/             pure rules: combat, capture, encounter, progression, harvest, economy math
+  /packages/data/             loads + validates /data JSON against schemas
+  /packages/ledger/           ledger service (DB-backed), balance queries, reconciliation
+  /packages/payments/         PaymentProvider/PayoutProvider interfaces + adapters + Sandbox
+  /apps/api/                  REST service
+  /apps/realtime/             WebSocket service
+  /db/migrations/             numbered SQL migrations
+  /tests/                     integration tests (API + DB)
+/data/                        content and economy JSON                    DES
+/data/_schema/                JSON Schemas                                ENG
+/tools/                       validate_data, validate_assets, balance_sim, check_handoff   ENG
+/documentation/               specs, handoffs, decisions
+/.github/workflows/           CI                                          ENG
+```
+
+---
+
+## 3. Godot client
+
+### 3.1 Autoloads
+| Autoload | Responsibility |
+|---|---|
+| `Session` | Auth token, account and Tamer summary, feature flags from server |
+| `Api` | REST calls with retries, idempotency keys, error mapping |
+| `Realtime` | WebSocket connect/reconnect, message dispatch by type |
+| `DataDB` | Loads `/data` display data (names, cards, element table) for UI; never used to decide outcomes |
+| `EventBus` | Signals between screens (e.g. `wallet_changed`, `beast_updated`) |
+| `SceneRouter` | Screen/scene transitions with the standard transition |
+
+### 3.2 Scenes and reusable components
+| Scene / component | Purpose |
+|---|---|
+| `Boot.tscn` | Version check, load data, route to login |
+| `Login.tscn`, `Register.tscn` | Account; referral code field on registration (from link or typed) |
+| `TamerCreation.tscn` | Paper-doll preview + options; submits to server |
+| `Region_<id>.tscn` | One per region: TileMapLayers, painted decor, components below |
+| `HabitatZone` (Area2D) | `hab_id`; reports enter/exit; client shows ambient FX only |
+| `PointOfInterest` (Area2D) | `poi_id`; interact prompt → API |
+| `NpcTamer` (CharacterBody2D) | `npc_id`, patrol `Path2D`, sight cone (server confirms) |
+| `TamerAvatar` | Paper-doll layers, 4-dir animation, local + remote variants |
+| `TrainerCenter` | Interact → recovery screen |
+| `EncounterCue` | Plays habitat cue from `assets/vfx/cue_<hab_id>` |
+| `Battle.tscn` | `BattleField` with 3 `RowSlot`s per side, `BeastView` (loads rig by beast ID), `CardBar`, `ApMeter`, `TurnOrderBar`, `TargetSelector`, `StatusIcons`, `CapturePanel`, `ResultPanel` |
+| `BattleEventPlayer` | Plays server battle events in order (move, card, damage, status, faint, capture) |
+| UI screens | Collection, BeastDetail, Taming, Harvest, TrainerCenter, Shop, Wallet (BC/BE), PurchaseHistory, Withdrawal, ReferralDashboard, QuestLog, Settings |
+
+Rule (TR): screens send commands (`Api` or `Realtime`) and render server responses. No screen
+changes a balance, a Beast state or a battle state on its own.
+
+---
+
+## 4. Data models
+
+### 4.1 Static content (from `/data`, DES owns values)
+`BeastSpecies`, `CardDef`, `ElementTable`, `StatusDef`, `HabitatDef` (+ encounter table entries),
+`PoiDef`, `NpcTamerDef`, `RegionDef`, `QuestDef`, `ItemDef`, `SkuDef` (purchasable things and their
+server price), `EconomyConfig` (taming prices, harvest rewards, referral rates, withdrawal fee and
+minimum, `be_to_php` — TBD and disabled until set).
+
+### 4.2 Player data (PostgreSQL)
+Money columns are integers: BC units, BE micro-units (1 BE = 1,000,000), PHP centavos (TR).
+
+```sql
+accounts(id uuid pk, email citext unique, password_hash, status, verification_status, created_at)
+sessions(id, account_id fk, token_hash, expires_at)
+tamers(id pk, account_id fk unique, name unique, appearance jsonb, region_id, pos_x, pos_y, last_trainer_center, created_at)
+beasts(id uuid pk, account_id fk, species_id, state CHECK (state IN ('captured','tamed','harvested')),
+       level int, exp int, hp int, ap_max int, equipped_cards text[], nickname, obtained_via, created_at, version int)
+party_slots(account_id, slot 1..6, beast_id) ; formation(account_id, row front|mid|back, beast_id)
+inventory(account_id, item_id, qty CHECK (qty >= 0), pk(account_id, item_id))
+quest_progress(account_id, quest_id, step, flags jsonb)
+world_flags(account_id, key, value)                -- npc defeated, poi used, cooldowns
+recovery_jobs(id, account_id, beast_id, ready_at, status)
+capture_log(id, account_id, battle_id, species_id, chance, roll, success, created_at)
+harvests(id, account_id, beast_id unique, tier 10|30, rarity, be_micro, created_at)
+
+-- ledgers (append-only; UPDATE/DELETE revoked for the app role)
+ledger_bc(id bigserial, account_id, amount bigint, reason, source_type, source_id, idem_key unique, created_at)
+ledger_be(id bigserial, account_id, amount_micro bigint, kind CHECK (kind IN ('available','hold')), reason, source_type, source_id, idem_key unique, created_at)
+balances(account_id pk, bc bigint, be_available_micro bigint, be_hold_micro bigint, version int)  -- cache, reconciled
+
+purchases(id uuid, account_id, sku_id, target_id, price_centavos, status CHECK (status IN ('created','pending','paid','fulfilled','failed','expired','refunded','reversed')),
+          provider, provider_ref unique, idem_key unique, created_at, paid_at)
+payment_events(id, provider, provider_ref, raw jsonb, signature_ok bool, received_at)  -- every webhook stored
+withdrawals(id uuid, account_id, be_micro, gross_centavos, fee_centavos, net_centavos, status, provider, provider_ref, created_at, updated_at)
+
+referral_codes(account_id pk, code unique)
+referral_edges(child_id pk, sponsor_id, created_at)                 -- one permanent sponsor
+referral_ancestry(descendant_id, ancestor_id, depth 1..6, pk(descendant_id, depth))
+ledger_commission(id, beneficiary_id, buyer_id, purchase_id, level, rate_bps, amount_centavos, status CHECK (status IN ('pending','available','paid','reversed')), created_at)
+
+battles(id uuid, account_id, kind wild|npc|pvp, seed bigint, state jsonb, seq int, status, created_at, updated_at)
+audit_log(id, actor, action, target, details jsonb, created_at)      -- admin actions
+feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, referral_enabled, pvp_enabled
+```
+
+---
+
+## 5. Combat engine (`server/packages/core/combat`)
+- Pure functions over plain objects: `createBattle(config, seed)`, `legalActions(state, beastId)`,
+  `applyCommand(state, command) → { state, events[] }`. No IO, no clock, no `Math.random` (lint rule).
+- RNG: seeded PRNG (P: PCG32 or xoshiro128**) with named streams `combat`, `capture`, `encounter`,
+  `ai`, `loot`, each derived from the battle seed. State includes stream positions, so a battle replays
+  exactly from seed + commands (TR).
+- Integer math only (TR). Percentages as integers (125 = ×1.25).
+- Commands: `UseCard`, `Defend`, `Switch`, `Reposition`, `UseCapsule`, `Flee`.
+- Pipeline per command: validate (turn owner, AP, target legality, card equipped and off cooldown)
+  → pay AP → resolve effects → damage formula (GDD §8.10) → statuses → faint checks → win/lose →
+  advance turn order → start-of-turn effects (AP regen, DoT) for the next Beast.
+- Events (sent to client in order): `turn_start`, `ap_change`, `card_used`, `damage`, `heal`,
+  `status_applied`, `status_expired`, `switch`, `reposition`, `capture_attempt`, `capture_result`,
+  `faint`, `battle_end`.
+- AI (`ai` stream): profiles `aggressive`, `defensive`, `elemental` choose among `legalActions`.
+- The realtime service stores the state snapshot and `seq` after every command (TR, GDD §8.11).
+- Balance simulator (`tools/balance_sim`) runs the same package headless: N seeded AI-vs-AI battles.
+
+## 6. Encounter manager (`core/encounter` + realtime service)
+- Client sends `move_step {x, y}` per tile. Server validates adjacency and max step rate (anti
+  speed-hack), updates position, and if inside a habitat runs the check (GDD §5.1) on the player's
+  `encounter` stream (persisted per account).
+- On trigger: rolls rarity → species → level from `HabitatDef`; creates `battles` row; sends
+  `encounter_start {battle_id, cue}`.
+- Discovery: `POST /poi/{id}/interact` → conditions → outcome. NPC sight: client reports sight
+  enter; server checks geometry and the NPC's `world_flags` before starting.
+
+## 7. Beast progression (`core/progression`)
+`awardExp(beast, amount) → {beast, levelUps[], unlockedCards[]}`, stat recompute from species data,
+harvest eligibility `harvestTier(beast) → null | 10 | 30` (GDD §6.3). Applied server-side at battle end.
+
+## 8. Inventory and currency (`packages/ledger`)
+Every money-like change is one DB transaction:
+1. Begin; `SELECT … FROM balances WHERE account_id = $1 FOR UPDATE`.
+2. Check sufficiency (e.g. BC ≥ price).
+3. Insert ledger entry(ies) with an `idem_key` (client-generated UUID per user action; unique index
+   makes retries safe).
+4. Update `balances` cache and `version`; apply the item/Beast change in the same transaction.
+5. Commit; emit `wallet_changed` to the client.
+Nightly reconciliation: `SUM(ledger) == balances` per account; mismatches go to `audit_log` and alert.
+Issuance report: BE issued per day by rarity/tier, BE withdrawn, BE outstanding (GDD §10.6).
+
+## 9. Purchases and payment integration (`packages/payments`)
+```ts
+interface PaymentProvider {
+  id: string;
+  createCheckout(p: Purchase): Promise<{ providerRef: string; checkoutUrl: string; expiresAt: Date }>;
+  verifyWebhook(headers: Record<string,string>, rawBody: Buffer): WebhookEvent | null; // null = bad signature
+  getStatus(providerRef: string): Promise<'pending'|'paid'|'failed'|'expired'|'refunded'>;
+  refund(providerRef: string, amountCentavos: number): Promise<RefundResult>;
+}
+```
+Flow (TR):
+1. Client `POST /purchases {sku_id, target_id, idem_key}` (e.g. `sku_tame` + captured beast ID).
+2. Server looks up the price from `EconomyConfig` (never from the client), creates `purchases` row
+   (`created` → `pending`), calls `createCheckout`, returns `checkoutUrl`.
+3. Player pays in the provider's page/app.
+4. Provider webhook → `payment_events` stored raw → `verifyWebhook` → idempotent on `provider_ref`
+   → `paid` → **fulfill in one transaction** (tame Beast / create starter / grant Candy heal /
+   cosmetic) → `fulfilled` → enqueue referral processing (§11).
+5. Client is notified via WebSocket; a redirect back from the provider is never treated as payment proof.
+6. Reconciliation job polls `getStatus` for `pending` older than 15 min; expires stale purchases.
+7. Refund/chargeback → `refunded`/`reversed` + compensating entries (Beast taming reversal policy is
+   TBD, Q-P2) + commission reversals.
+Adapters: `SandboxProvider` (M0, VS-1), then the client's chosen provider (M4, Q-P1).
+`payments_enabled` flag controls live providers.
+
+## 10. Withdrawals
+```ts
+interface PayoutProvider {
+  id: string;
+  createPayout(w: Withdrawal, destination: PayoutDestination): Promise<{ providerRef: string }>;
+  verifyWebhook(headers: Record<string,string>, rawBody: Buffer): PayoutEvent | null;
+  getStatus(providerRef: string): Promise<'processing'|'paid'|'failed'>;
+}
+```
+Flow (TR; GDD §10.5): `POST /withdrawals {be_amount, idem_key}` → checks: `withdrawals_enabled`,
+account `verification_status = verified` (method TBD, Q-A1), available BE, `be_to_php` configured
+(TBD Q-E1 — endpoint returns `not_configured` until it is) → `gross = be_to_php(be)`; reject if
+gross < ₱1,000 → `fee = floor(gross × 1000 / 10000)` (10%) → `net = gross − fee` → BE moved
+`available → hold` → `createPayout` → webhook `paid`: hold debited (final) · `failed`: hold
+released → player sees status. All steps in `withdrawals` + `ledger_be` with references.
+
+## 11. Referral tracking
+- Code generated at registration (8 chars, unambiguous alphabet). Link `…/r/<code>`.
+- Registration with a code: sponsor must exist, must not be the same person (device/email/payment
+  fingerprint checks, TBD depth) → insert `referral_edges` (immutable) → insert `referral_ancestry`
+  rows for depth 1..6 by copying the sponsor's ancestry + 1. Loops are impossible because a new
+  account cannot already be an ancestor; a DB check rejects it anyway (TR).
+- On `fulfilled` purchase with a qualifying SKU (server list, GDD §12): for each ancestor row
+  depth 1..6, `amount = floor(basis_centavos × rate_bps / 10000)` with rates 500/100/100/100/50/50,
+  insert `ledger_commission` as `pending`. Basis is TBD (Q-R1); until set, basis = price paid.
+- Pending → available after the settlement window (TBD Q-R4). Refund/reversal → `reversed` entries.
+- Dashboard endpoint returns code, link, counts by level (from `referral_ancestry`), pending,
+  available, total, history.
+- `referral_enabled` flag controls whether commissions are created in production.
+
+## 12. Multiplayer
+- **Zones** (P): each region is split into zones; each zone instance holds up to 50 Tamers (P).
+  The realtime service runs zone instances in-process at first; one process for 10–20 CCU (CA target).
+- **Presence:** clients send movement steps (§6); server broadcasts position snapshots for the zone
+  at 10 Hz (P) to clients in the same zone; clients interpolate other Tamers.
+- **Battles** are per-player instances (others see a "battling" icon over the Tamer).
+- **PvP:** queue → match → both clients join a battle room; GDD §8.12 rules (timer, sequence numbers,
+  reconnection).
+- **Boss raids, chat, marketplace:** designed in M5 (TBD Q-M1–M3); the zone/room model is the base.
+- **Scaling path** (P): split realtime service by region onto separate processes; sticky routing by zone.
+
+## 13. Accounts and security
+- Email + password (argon2id) for VS-1 (P); verification for withdrawals via a provider TBD (Q-A1).
+- Short-lived access token + refresh token; rate limits on auth, purchase and withdrawal endpoints.
+- TLS everywhere; secrets in server env only; webhook signatures verified; admin actions audited.
+- Anti-cheat: movement validation, server-only rules, idempotency, anomaly reports (impossible EXP
+  rates, harvest bursts, linked accounts in referral trees).
+- Personal data minimized and encrypted at rest for verification documents (TR).
+
+## 14. Testing and CI
+- `server`: Vitest unit tests for `core` (every rule), integration tests against a Postgres container
+  (ledger transactions, idempotency, webhooks with recorded fixtures, referral ancestry, withdrawal states).
+- `client`: GdUnit4 headless for UI logic and the battle event player.
+- `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every PR.
+- Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.
