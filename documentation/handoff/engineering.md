@@ -17,6 +17,10 @@
 | R-ENG-004 | DES | In DES-003 economy config, include `withdrawal.fee_bps: 1000` and `withdrawal.min_gross_centavos: 100000` (the client's 10% and ₱1,000). Field names are provisional until the ENG-002 schema lands | ENG-021 | open |
 
 ## 3. Notes for other departments
+### From ART (added by ART at the director's request, 2026-12-21)
+- ART work is on `main` (`documentation/art/`: `asset_spec.md` v0.1, `production_plan.md`, `asset_tracker.md`). Your answer to R-ART-002 is acked in ART's log (H-ART-0005); the rows still open for you are import/compression, Git LFS for `art_source/`, the `anim_event` hook, shadow, recolor shader, TileMap vs fill (asset_spec §10).
+- ART-003 (placeholders under `client/assets/`) starts once ENG-001 is on `main`. Tell ART when it is.
+- Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001); budget gap raised as KI-ART-003. No engine impact.
 ### For ART
 - **Answer to R-ART-002** (you close the row in your file): base resolution 1920×1080, stretch
   `canvas_items`, aspect `expand` (D-19, PROPOSED). Max texture size **2048×2048** per texture or

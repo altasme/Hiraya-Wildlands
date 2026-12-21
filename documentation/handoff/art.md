@@ -35,6 +35,13 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 ## 4. Log
+### H-ART-0006 — 2026-12-21 — Director rule: update ENG and DES handoffs after every finished task
+- Task: process
+- Changed: documentation/handoff/engineering.md and design.md (a short "From ART" note under Notes), documentation/handoff/art.md
+- Why: director instruction 2026-12-21, overriding handoff README §1.2 (one writer per file) for ART's "From ART" notes. To limit merge conflicts, ART only adds that one block per file and never edits other lines
+- Affects: ENG, DES — read the "From ART" block in your file; ENG and DES may overwrite or remove it when they have acted on it
+- Not done: README §1.2 still says one writer per file; director to update the README (KI-ART-007)
+
 ### H-ART-0005 — 2026-12-21 — Merged to main; ENG answer to R-ART-002 logged
 - Task: housekeeping (director: "always merge to main")
 - Changed: documentation/handoff/art.md. Merge of `claude/relaxed-galileo-0f2r49` into `main` (conflicts in decisions.md, known_issues.md, GDD, design.md, art.md resolved: shared files keep both departments' rows; the GDD and design.md are DES's versions; art.md is ART's)
