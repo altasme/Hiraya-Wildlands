@@ -1,0 +1,56 @@
+# CI (ENG-001c): runs both test suites on every push and PR.
+# Toolchain pins: Node in .nvmrc, Godot + GdUnit4 in tools/godot_pins.env. Actions pinned by commit SHA.
+name: ci
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: server (typecheck + vitest)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  client:
+    name: client (Godot 4.8-stable + GdUnit4 headless)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tools
+          key: godot-tools-${{ hashFiles('tools/godot_pins.env') }}
+      - name: Install pinned Godot and GdUnit4
+        run: echo "GODOT_BIN=$(tools/setup_godot.sh | tail -n 1)" >> "$GITHUB_ENV"
+      - name: Import project
+        working-directory: client
+        run: '"$GODOT_BIN" --headless --import'
+      - name: Run client tests
+        working-directory: client
+        run: ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: client-test-report
+          path: client/reports/
+          if-no-files-found: ignore

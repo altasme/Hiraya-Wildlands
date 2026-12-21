@@ -37,6 +37,15 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0005 — 2026-12-21 — ENG-001c: CI runs both suites
+- Task: ENG-001c
+- Changed: .github/workflows/ci.yml, client/test/smoke_test.gd (+ .uid)
+- Why: CI on every push/PR: server typecheck + Vitest; client Godot 4.8-stable + GdUnit4 headless
+- Affects: all departments — every push now runs CI
+- Verified: both jobs' commands run in a clean copy locally: server 6/6, client 2/2; a failing GdUnit test exits 100. Actions pinned by commit SHA
+- Not done: not yet run on GitHub Actions (KI-ENG-004); GdUnit4 not certified for 4.8-stable (KI-ENG-003); `validate_data`/`check_handoff` steps come with ENG-002/003
+
+
 ### H-ENG-0004 — 2026-12-21 — ENG-001b: Node workspace + core purity guard
 - Task: ENG-001b
 - Changed: package.json, package-lock.json, tsconfig.json, .nvmrc, server/packages/core/src/index.ts, server/packages/core/test/purity.test.ts
