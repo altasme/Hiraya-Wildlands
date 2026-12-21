@@ -41,6 +41,11 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0018 — 2026-12-21 — Party cap 3 approved (D-DES-016)
+- Changed: vs1_region.md (label), decisions.md, known_issues.md, handoffs
+- Affects: ENG — add `player_party_cap` to the NPC schema (R-DES-006). ART — none
+- Verified: docs only
+- Not done: schema field; challenger still level-sensitive (KI-DES-021)
 ### H-DES-0017 — 2026-12-21 — VS-1 region, habitats, NPC Tamers and challenger (DES-009)
 - Task: DES-009 (3 habitat files = one data group; `vs1_region.md`; sim runner/scripts and outputs as supporting evidence)
 - Changed: data/habitats/{hab_dense_forest,hab_river_lake,hab_cave}.json, documentation/design/world/vs1_region.md, documentation/design/{vs1_roster,progression_balance_review}.md (free-formation notes), documentation/design/balance/{proto_sim.py,review_runs.py,npc/*,out/npc_*.md}, decisions.md (D-DES-015), known_issues.md (KI-DES-019…021), handoffs

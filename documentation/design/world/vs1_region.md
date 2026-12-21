@@ -68,7 +68,7 @@ Located in PH_Hub. Exterior only for art (R-ART-004 answer); services are menus.
 A Tamer battle has no capture and no flee (P). Rewards: BC (amounts TBD, first defeat is never damped, D-DES-014), EXP by rule A to surviving participants, defeated flag; rematch: ordinary NPCs after 24 h, regional challenger once (P).
 Common fields per NPC: roster (species, level, formation slot Front → Back, equipped cards), `player_party_cap`, element composition, `ai_profile`, trigger, rewards.
 
-`player_party_cap` (P, **DECISION**, KI-DES-020): the player brings at most this many Beasts. Evidence (§7): bench depth decides Tamer fights (challenger 3 Beasts: a player with 3 Beasts wins 46 %, with 6 Beasts 100 %). No NPC roster fits both a 3-Beast and a 6-Beast player, so VS-1 uses **cap 3** for all NPC Tamers. The player's full party is unchanged outside Tamer battles.
+`player_party_cap` (**CLIENT-APPROVED cap 3, D-DES-016**, KI-DES-020): the player brings at most this many Beasts. Evidence (§7): bench depth decides Tamer fights (challenger 3 Beasts: a player with 3 Beasts wins 46 %, with 6 Beasts 100 %). No NPC roster fits both a 3-Beast and a 6-Beast player, so VS-1 uses **cap 3** for all NPC Tamers. The player's full party is unchanged outside Tamer battles.
 
 ### AI profiles (named, P)
 | Profile | Behaviour |
