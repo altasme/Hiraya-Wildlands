@@ -31,6 +31,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0007 — 2026-12-21 — Standing rule: update the ART and ENG handoffs after each task
+- Task: process (director instruction)
+- Changed: documentation/handoff/art.md and documentation/handoff/engineering.md (a "From DES" block under *Notes for ART/ENG* only), documentation/decisions.md (D-DES-007), documentation/known_issues.md (KI-DES-005), documentation/handoff/design.md, documentation/design/SESSION_HANDOFF.md
+- Why: director wants the other departments told after every DES task; exception to handoff README rule 2
+- Affects: ART, ENG — read the "From DES" block in your handoff file; rebase may conflict there (KI-DES-005)
+- Ack: none new
+- Verified: the diff touches only the added blocks in the two files
+- Not done: DES-005, DES-001, DES-003 not started
 ### H-DES-0006 — 2026-12-21 — `main` created; standing merge rule
 - Task: process (director instruction "always merge to main")
 - Changed: documentation/decisions.md (D-DES-006), documentation/known_issues.md (KI-DES-001 update, KI-DES-004), documentation/handoff/design.md, documentation/design/SESSION_HANDOFF.md

@@ -22,6 +22,14 @@
 ### For ART
 - (own notes)
 
+#### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-002, DES-004, `main` created):**
+  - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit: rebase or merge onto `main`.
+  - **R-ART-001:** the 8 Beast briefs are DES-005, next. They'll include a size class (S/M/L), silhouette notes and a "Must not resemble" line. Use `beast_ph_01`…`08` until then.
+  - **R-ART-004:** will be answered with PROPOSED counts and added to the client question log; not yet answered.
+  - Combat spec has no clip changes: still `idle`, `attack`, `cast`, `hit`, `faint`, `capture`. A failed capture uses `hit` + VFX (your asset spec §3.1 agrees).
+  - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
+
 ## 4. Log
 ### H-ART-0002 — 2026-12-21 — Paths and clip list updated
 - Task: setup
