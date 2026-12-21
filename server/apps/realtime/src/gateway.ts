@@ -3,10 +3,13 @@
 import type { Server } from "node:http";
 import { WebSocketServer, type WebSocket } from "ws";
 import { BattleError, type BattleService } from "../../../packages/battle/src/index.ts";
+import { WorldError, type WorldService } from "../../../packages/world/src/index.ts";
 import { parseMessage } from "./protocol.ts";
 
 export interface GatewayDeps {
   battles: BattleService;
+  /** overworld movement and encounters (ENG-013b); without it the world messages answer `not_supported` */
+  world?: WorldService;
   /** verifies the access token AND its live session; throws if invalid (AccountsService.authenticate) */
   authenticate(token: string): Promise<{ accountId: string }>;
   authTimeoutMs?: number;
@@ -72,11 +75,20 @@ export function attachGateway(server: Server, deps: GatewayDeps): Gateway {
             send(view ? { type: "battle_state", ref: msg.ref, view } : { type: "battle_none", ref: msg.ref });
             return;
           }
+          if (msg.type === "world_resume" || msg.type === "move_step") {
+            if (!deps.world) { send({ type: "error", ref: msg.ref, code: "not_supported", message: "the overworld is not enabled" }); return; }
+            if (msg.type === "world_resume") { send({ type: "world_state", ref: msg.ref, ...(await deps.world.position(accountId)) }); return; }
+            const r = await deps.world.step(accountId, msg.x, msg.y);
+            if (r.type === "moved") send({ type: "move_ok", ref: msg.ref, x: r.x, y: r.y });
+            else if (r.type === "rejected") send({ type: "move_reject", ref: msg.ref, reason: r.reason, x: r.x, y: r.y });
+            else send({ type: "encounter_start", ref: msg.ref, x: r.x, y: r.y, habitat: r.habitat, cue: r.cue, battleId: r.battle.view.id, view: r.battle.view, events: r.battle.events });
+            return;
+          }
           const r = await deps.battles.command(accountId, msg.battleId, msg.command);
           send({ type: "battle_events", ref: msg.ref, battleId: msg.battleId, events: r.events, view: r.view });
         } catch (e) {
           const ref = msg.type === "auth" ? null : msg.ref;
-          if (e instanceof BattleError) send({ type: "error", ref, code: e.code, message: e.message });
+          if (e instanceof BattleError || e instanceof WorldError) send({ type: "error", ref, code: e.code, message: e.message });
           else { console.error("realtime: unexpected error:", e); send({ type: "error", ref, code: "internal", message: "internal error" }); }
         }
       });

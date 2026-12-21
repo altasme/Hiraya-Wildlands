@@ -203,6 +203,8 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 - Discovery: `POST /poi/{id}/interact` → conditions → outcome. NPC sight: client reports sight
   enter; server checks geometry and the NPC's `world_flags` before starting.
 
+> **Implemented in ENG-013 (2026-12-21):** pure rules in `server/packages/core/src/encounter` (`checkStep`, `takeStep`, `encounterCheck`, `rollWild`), `server/packages/world` (`WorldService.step`), migration 0007 (`tamer_world`: persisted `encounter` stream, pity, quiet-period steps; `world_flags`), data `data/regions/*.json`. Realtime messages `world_resume`, `move_step`, replies `world_state`, `move_ok`, `move_reject`, `encounter_start` are listed at the top of `protocol.ts`. POIs and NPC sight are ENG-014. Decisions: D-ENG-027. Open: KI-ENG-021…023.
+
 ## 7. Beast progression (`core/progression`)
 `awardExp(beast, amount) → {beast, levelUps[], unlockedCards[]}`, stat recompute from species data,
 harvest eligibility `harvestTier(beast) → null | 10 | 30` (GDD §6.3). Applied server-side at battle end.

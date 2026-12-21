@@ -106,6 +106,17 @@
       "pattern": "^hab_[a-z0-9]+(_[a-z0-9]+)*$",
       "maxLength": 64
     },
+    "region_id": {
+      "type": "string",
+      "pattern": "^region_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "flag_id": {
+      "description": "World flag key (table world_flags), e.g. flag_ph_warden_defeated (PROPOSED, D-ENG-027)",
+      "type": "string",
+      "pattern": "^flag_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
     "item_id": {
       "type": "string",
       "pattern": "^item_[a-z0-9]+(_[a-z0-9]+)*$",

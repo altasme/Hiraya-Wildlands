@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/region.schema.json",
+  "title": "Region: data/regions/<region_id>.json (ENG-013a). Tile grid, habitat zones, walls, gates and the step-rate limit. Origin is the top-left tile, x grows right, y grows down (Godot)",
+  "type": "object",
+  "required": ["id", "name", "size", "spawn", "habitat_zones", "blocked", "gates", "movement"],
+  "additionalProperties": false,
+  "$defs": {
+    "rect": {
+      "description": "[x, y, width, height] in tiles",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "integer", "minimum": 0 },
+        { "type": "integer", "minimum": 1 },
+        { "type": "integer", "minimum": 1 }
+      ],
+      "items": false
+    },
+    "tile": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "integer", "minimum": 0 }
+      ],
+      "items": false
+    }
+  },
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/region_id" },
+    "name": { "$ref": "common.schema.json#/$defs/display_name" },
+    "comment": { "$ref": "common.schema.json#/$defs/comment" },
+    "size": {
+      "description": "[width, height] in tiles (D-DES-015: 96 x 64)",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        { "type": "integer", "minimum": 1, "maximum": 1024 },
+        { "type": "integer", "minimum": 1, "maximum": 1024 }
+      ],
+      "items": false
+    },
+    "spawn": { "$ref": "#/$defs/tile" },
+    "habitat_zones": {
+      "description": "Tiles inside a zone run the habitat's encounter check. Zones must not overlap",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["habitat", "rects"],
+        "additionalProperties": false,
+        "properties": {
+          "habitat": { "$ref": "common.schema.json#/$defs/hab_id" },
+          "rects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rect" } }
+        }
+      }
+    },
+    "blocked": {
+      "description": "Tiles nobody can enter (walls, water, cliffs)",
+      "type": "array",
+      "items": { "$ref": "#/$defs/rect" }
+    },
+    "gates": {
+      "description": "Blocked until the Tamer has the world flag",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rect", "requires_flag"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^gate_[a-z0-9]+(_[a-z0-9]+)*$", "maxLength": 64 },
+          "rect": { "$ref": "#/$defs/rect" },
+          "requires_flag": { "$ref": "common.schema.json#/$defs/flag_id" }
+        }
+      }
+    },
+    "movement": {
+      "description": "Anti speed-hack limit (TR). A Tamer may take max_steps_per_second steps a second, plus a burst for network jitter",
+      "type": "object",
+      "required": ["max_steps_per_second", "burst_steps"],
+      "additionalProperties": false,
+      "properties": {
+        "max_steps_per_second": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "burst_steps": { "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    }
+  }
+}

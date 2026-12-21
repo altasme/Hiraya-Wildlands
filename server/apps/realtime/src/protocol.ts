@@ -2,10 +2,16 @@
 //   client -> server  {type:"auth", token}                      first message, within 5 s
 //                     {type:"battle_resume", ref?}              current battle snapshot, or battle_none
 //                     {type:"battle_command", ref?, battleId, command}
+//                     {type:"world_resume", ref?}               saved position (after login or a battle)
+//                     {type:"move_step", ref?, x, y}            the tile the Tamer moved to (ENG-013b)
 //   server -> client  {type:"auth_ok", accountId}
 //                     {type:"battle_none", ref}
 //                     {type:"battle_state", ref, view}          snapshot incl. legal actions
 //                     {type:"battle_events", ref, battleId, events, view}
+//                     {type:"world_state", ref, regionId, x, y}
+//                     {type:"move_ok", ref, x, y}
+//                     {type:"move_reject", ref, reason, x, y}   the server's own position: the client snaps back to it
+//                     {type:"encounter_start", ref, x, y, habitat, cue, battleId, view, events}
 //                     {type:"error", ref, code, message}
 // `ref` is any string up to 64 characters; the server echoes it so the client can match replies.
 import type { Command, RowName } from "../../../packages/core/src/index.ts";
@@ -13,7 +19,9 @@ import type { Command, RowName } from "../../../packages/core/src/index.ts";
 export type ClientMessage =
   | { type: "auth"; token: string }
   | { type: "battle_resume"; ref: string | null }
-  | { type: "battle_command"; ref: string | null; battleId: string; command: Command };
+  | { type: "battle_command"; ref: string | null; battleId: string; command: Command }
+  | { type: "world_resume"; ref: string | null }
+  | { type: "move_step"; ref: string | null; x: number; y: number };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown, max = 64): v is string => typeof v === "string" && v.length > 0 && v.length <= max;
@@ -50,6 +58,11 @@ export function parseMessage(text: string): ClientMessage | { error: string } {
     case "battle_command": {
       const command = parseCommand(j["command"]);
       return str(j["battleId"]) && command ? { type: "battle_command", ref, battleId: j["battleId"], command } : { error: "invalid_command" };
+    }
+    case "world_resume": return { type: "world_resume", ref };
+    case "move_step": {
+      const x = j["x"], y = j["y"];
+      return typeof x === "number" && typeof y === "number" && Number.isSafeInteger(x) && Number.isSafeInteger(y) ? { type: "move_step", ref, x, y } : { error: "invalid_message" };
     }
     default: return { error: "unknown_type" };
   }

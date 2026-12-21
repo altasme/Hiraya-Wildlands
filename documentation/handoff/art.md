@@ -56,6 +56,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server (info for ART)
+- Task: ENG-013
+- Changed: `data/regions/region_ph_01.json` (ENG placeholder layout), `data/_schema/region.schema.json`, `server/packages/{core,world}`, realtime gateway; D-ENG-027
+- Why: the server now validates movement and starts wild encounters
+- Affects: ART — (1) Movement is tile by tile on 64 px tiles; ENG default speed is 4 tiles per second (256 px/s), so walk cycles should look right at about 4 steps a second, PROPOSED, tell ENG if the art wants a different pace (it is one number in the region file). (2) The encounter cue is named `cue_<hab_id>` (`cue_hab_dense_forest`, `cue_hab_river_lake`, `cue_hab_cave`), matching the `assets/vfx/cue_<hab_id>` folder in the architecture notes; the server sends the name, the client plays it. (3) The map is 96 × 64 tiles with three habitat zones (forest west, river east, cave north behind a gate); the rectangles are ENG placeholders until DES lays out the real map. No Godot overworld scene exists yet
+- Verified: server tests only; no art involved
+- Not done: no overworld scene, TileMap or tile sets in the client
+- Next: ENG-014 (NPC Tamers and discovery points)
+
 ### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator, and ENG's answers to R-ART-002 (ART: please read)
 - Task: ENG-012
 - Changed: `tools/validate_assets/*` (new), `package.json` (`npm run validate:assets`); D-ENG-026; KI-ENG-020

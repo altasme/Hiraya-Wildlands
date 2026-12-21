@@ -14,7 +14,7 @@ export interface Report { errors: Issue[]; warnings: Issue[]; filesChecked: numb
 
 const SCHEMA_BASE = "https://hiraya-wildlands.local/schema/";
 
-type EntryType = "beast" | "card" | "status" | "habitat" | "item" | "sku";
+type EntryType = "beast" | "card" | "status" | "habitat" | "item" | "sku" | "region";
 
 interface Rule {
   entry?: EntryType; // one file per entry: file name must equal the entry id
@@ -67,6 +67,7 @@ const ENTRY_FOLDERS: Record<string, Rule> = {
   cards: { entry: "card", schema: "card.schema.json" },
   statuses: { entry: "status", schema: "status.schema.json" },
   habitats: { entry: "habitat", schema: "habitat.schema.json" },
+  regions: { entry: "region", schema: "region.schema.json" },
   items: { entry: "item", schema: "item.schema.json", ca: checkItem },
   skus: { entry: "sku", schema: "sku.schema.json", ca: checkSku },
 };
@@ -173,6 +174,39 @@ export function validateData(dataDir: string): Report {
   return report;
 }
 
+// ---- region rules (ENG-013a): rectangles stay inside the map, zones do not overlap, the spawn is walkable ----------------------
+type RectT = [number, number, number, number];
+function regionChecks(
+  l: Loaded, habitats: Map<string, Loaded>,
+  err: (l: Loaded, path: string, message: string) => void, warn: (l: Loaded, path: string, message: string) => void,
+): void {
+  const d = l.doc;
+  const [w, h] = d["size"] as [number, number];
+  const inMap = (r: RectT) => r[0] + r[2] <= w && r[1] + r[3] <= h;
+  const has = (r: RectT, x: number, y: number) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
+  const zones = d["habitat_zones"] as Array<{ habitat: string; rects: RectT[] }>;
+  const blocked = d["blocked"] as RectT[];
+  const gates = d["gates"] as Array<{ id: string; rect: RectT }>;
+  zones.forEach((z, i) => {
+    if (habitats.size === 0) warn(l, `/habitat_zones/${i}/habitat`, `habitat "${z.habitat}" cannot be checked yet: no habitat files exist`);
+    else if (!habitats.has(z.habitat)) err(l, `/habitat_zones/${i}/habitat`, `habitat "${z.habitat}" does not exist`);
+    z.rects.forEach((r, j) => { if (!inMap(r)) err(l, `/habitat_zones/${i}/rects/${j}`, `reaches outside the ${w} x ${h} map`); });
+  });
+  blocked.forEach((r, i) => { if (!inMap(r)) err(l, `/blocked/${i}`, `reaches outside the ${w} x ${h} map`); });
+  gates.forEach((g, i) => { if (!inMap(g.rect)) err(l, `/gates/${i}/rect`, `reaches outside the ${w} x ${h} map`); });
+  const gateIds = new Set<string>();
+  gates.forEach((g, i) => { if (gateIds.has(g.id)) err(l, `/gates/${i}/id`, `gate "${g.id}" is listed twice`); gateIds.add(g.id); });
+  const zoneAt = (x: number, y: number) => zones.filter((z) => z.rects.some((r) => has(r, x, y)));
+  let overlap = false;
+  for (let y = 0; y < h && !overlap; y++) for (let x = 0; x < w; x++) if (zoneAt(x, y).length > 1) { err(l, "/habitat_zones", `two habitat zones overlap at tile (${x}, ${y}); a tile has one habitat`); overlap = true; break; }
+  const [sx, sy] = d["spawn"] as [number, number];
+  if (sx >= w || sy >= h) err(l, "/spawn", "is outside the map");
+  else {
+    if (blocked.some((r) => has(r, sx, sy)) || gates.some((g) => has(g.rect, sx, sy))) err(l, "/spawn", "is on a blocked or gated tile");
+    if (zoneAt(sx, sy).length > 0) warn(l, "/spawn", "is inside a habitat zone: a new Tamer could meet a wild Beast on the first step");
+  }
+}
+
 // ---- cross-file rules (ENG-002c) -------------------------------------------------------------
 function crossCheck(loaded: Loaded[], report: Report): void {
   const of = (t: EntryType) => loaded.filter((l) => l.entry === t);
@@ -245,6 +279,8 @@ function crossCheck(loaded: Loaded[], report: Report): void {
       }
     }
   }
+
+  for (const l of of("region")) regionChecks(l, habitats, err, warn);
 
   for (const l of of("card")) {
     (l.doc["effects"] as Array<{ type: string; status?: string }> | undefined)?.forEach((e, i) => {

@@ -17,6 +17,7 @@ It prints `ERROR <file> <json path>: <what is wrong>` and exits 1 on any error. 
 | `data/cards/<card_id>.json` | `card.schema.json` | `cost` 0–5, `element` or `"none"`, `target` per combat_rules CR-08, `power`, optional `cooldown`, `effects[]` (`status` / `heal`), `always_available` for Basic Attack |
 | `data/statuses/<status_id>.json` | `status.schema.json` | `kind`: `dot`, `skip_turn` (no `percent`), `damage_taken`, `damage_dealt`, `speed`; `duration_turns` |
 | `data/habitats/<hab_id>.json` | `habitat.schema.json` | `base_chance_percent`, `pity_percent`, `min_steps_after_battle`, `level_range`, `rarity_weights` (rarity is rolled first), `species[{beast, weight}]` |
+| `data/regions/<region_id>.json` | `region.schema.json` | ENG-013a. `size`, `spawn`, `habitat_zones[{habitat, rects}]`, `blocked` rects, `gates[{id, rect, requires_flag}]`, `movement` step-rate limit. Tile origin top-left, y grows down. Checks: habitats exist, rects inside the map, zones do not overlap, spawn walkable |
 | `data/items/<item_id>.json` | `item.schema.json` | `kind` `capsule` or `heal` (`heal_percent`, 100 = full); `shop_price_bc`. Healing Potion price 500 BC is CA |
 | `data/skus/<sku_id>.json` | `sku.schema.json` | `pricing`: `fixed` centavos, or `taming_by_rarity` (price from `economy/taming.json`; `sku_tame` must use it). `sku_starter_beast` ₱300 and `sku_beast_candy` ₱350 are CA |
 | `data/combat/params.json` | `combat_params.schema.json` | the parameters of `combat_rules.md` §22; `active_slots` ≤ 3 and `harvest_levels` [10, 30] are CA |

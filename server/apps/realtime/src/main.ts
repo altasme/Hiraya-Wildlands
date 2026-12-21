@@ -2,7 +2,8 @@ import pg from "pg";
 import { join } from "node:path";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { BattleService } from "../../../packages/battle/src/index.ts";
-import { loadCombatData } from "../../../packages/data/src/index.ts";
+import { loadCombatData, loadWorldData } from "../../../packages/data/src/index.ts";
+import { WorldService } from "../../../packages/world/src/index.ts";
 import { requireEnv, startHealthServer } from "../../health_server.ts";
 import { attachGateway } from "./gateway.ts";
 
@@ -16,10 +17,13 @@ const pool = new pg.Pool({ connectionString: databaseUrl, max: 10, connectionTim
 pool.on("error", (err) => console.error(`realtime: idle database client error: ${err.message}`));
 
 const accounts = new AccountsService(pool, { accessSecret: secret, nameRules: { blockedTerms: [] }, start: { regionId: "unused", x: 0, y: 0 } });
-const battles = new BattleService({ pool, data: loadCombatData(process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data")) });
+const dataDir = process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data");
+const combat = loadCombatData(dataDir);
+const battles = new BattleService({ pool, data: combat });
+const world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles });
 
 const health = startHealthServer("realtime", Number(process.env["PORT"] ?? 3001), databaseUrl);
-const gateway = attachGateway(health.server, { battles, authenticate: (t) => accounts.authenticate(t) });
+const gateway = attachGateway(health.server, { battles, world, authenticate: (t) => accounts.authenticate(t) });
 // CR-20: wild battles idle for 10 minutes end as fled.
 setInterval(() => void battles.expireIdle().catch((e) => console.error("realtime: expireIdle failed:", e)), 60_000).unref();
 process.on("SIGTERM", () => void gateway.close());

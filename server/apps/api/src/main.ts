@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import pg from "pg";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
-import { loadSkuCatalog } from "../../../packages/data/src/index.ts";
+import { loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
 import { NO_BEAST_DATA, PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
 
@@ -28,11 +28,14 @@ const blockedTerms = blockedFile ? readFileSync(blockedFile, "utf8").split(/\r?\
 const pool = new pg.Pool({ connectionString: need("DATABASE_URL"), max: 10, connectionTimeoutMillis: 3000 });
 pool.on("error", (err) => console.error(`api: idle database client error: ${err.message}`));
 
+const dataDir = process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data");
+const startRegion = loadWorldData(dataDir).regions[process.env["START_REGION_ID"] ?? "region_ph_01"];
+if (!startRegion) { console.error("api: START_REGION_ID names no region in data/regions"); process.exit(1); }
 const accounts = new AccountsService(pool, {
   accessSecret: secret,
   nameRules: { blockedTerms },
-  // PLACEHOLDERS: the VS-1 start region and position are not defined yet (D-ENG-019).
-  start: { regionId: process.env["START_REGION_ID"] ?? "region_ph_01", x: 0, y: 0 },
+  // New Tamers appear at the region's spawn tile (ENG-013; the region layout is an ENG placeholder, D-ENG-027).
+  start: { regionId: startRegion.id, x: startRegion.spawn[0], y: startRegion.spawn[1] },
 });
 
 // Payments: only the sandbox provider exists (ENG-007, M0). The real provider arrives with Q-P1 (M4).
@@ -44,7 +47,7 @@ if (providerName === "sandbox") {
   sandbox = new SandboxProvider(need("SANDBOX_WEBHOOK_SECRET"));
   payments = new PaymentsService({
     pool, providers: { sandbox }, activeProvider: "sandbox",
-    skus: loadSkuCatalog(process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data")),
+    skus: loadSkuCatalog(dataDir),
     game: NO_BEAST_DATA,   // replaced by the real species catalog when data/beasts exists (ENG-013)
   });
 } else {

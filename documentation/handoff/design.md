@@ -41,6 +41,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server, and a region data schema for DES (please read)
+- Task: ENG-013
+- Changed: new data type `data/regions/<region_id>.json` with `data/_schema/region.schema.json` (documented in `data/_schema/README.md`); `data/regions/region_ph_01.json` is an **ENG placeholder** built from your sizes in `vs1_region.md`; D-ENG-027; KI-ENG-021
+- Why: you asked for region schemas (R-DES-006); the overworld server needed one to run
+- Affects: DES — (1) **Region file** fields: `size`, `spawn`, `habitat_zones[{habitat, rects}]`, `blocked` rectangles, `gates[{id, rect, requires_flag}]`, `movement`. Rectangles are `[x, y, width, height]` in tiles, origin top-left, **y grows down**. `npm run validate:data` checks that habitats exist, rectangles stay inside the map, zones do not overlap and the spawn is walkable. Please replace the placeholder rectangles with your real layout. (2) **Question:** `vs1_region.md` puts the hub at tile (48, 12) 'centre-south'. ENG read that as 12 tiles from the south edge and stored (48, 51) with y down. Please confirm or give the tile you mean. (3) **Your habitat numbers hold on the real rule:** 10 % + 3 % per failed check, 4 free steps after a battle gives 9.2 steps per encounter over 200,000 simulated steps, as in your document; rarity shares and level ranges match your tables. (4) The Cave Gate is a gate that opens when the world flag `flag_ph_warden_defeated` is set; ENG-014 will set it when the Warden is defeated. NPC and POI file schemas come with ENG-014 (they will take the fields you listed in `vs1_region.md` §8). (5) Behaviour you may want to review (PROPOSED): a Tamer with no healthy tamed Beast meets no wild Beasts; 2 s with no check after a battle; steps outside habitats also count towards the 4 free steps
+- Verified: server tests (see ENG handoff); the layout itself is untested content
+- Not done: NPC and POI schemas and data; no party choice yet (the first three healthy tamed Beasts fight)
+- Next: ENG-014
+
 ### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator (no action for DES)
 - Task: ENG-012
 - Changed: `tools/validate_assets/*`, `package.json`; D-ENG-026; KI-ENG-020
