@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-012 (history/withdrawal/referral UX), DES-013 (playtest plan) or DES-008 phase 2 once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (needs ENG schemas R-DES-006/007/008) or the desk test (playtest plan §9); client answers are the main blocker once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -14,6 +14,7 @@
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
 | R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
 | R-DES-008 | ENG | Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
+| R-DES-009 | ENG | Playtest telemetry: server event log (`battle_end`, `capture`, `encounter`, `purchase`, `harvest`, `recovery`, `quest`, `bc_ledger`, `ui_event`) keyed by pseudonymous tester id; plus a staff-only seeded-account command (Beast levels, BC, capsules) (`vs1_playtest_plan.md` §2, §6) | DES-013 sessions | open |
 | R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
@@ -51,6 +52,20 @@
 - Not done: quest schema and engine; BC rewards; no human play-test
 - Next: ENG-015
 
+### H-DES-0023 — 2026-12-21 — UX: purchase history, withdrawal, referral dashboard (DES-012)
+- Task: DES-012 (3 files + README update in `documentation/design/ux/`)
+- Changed: documentation/design/ux/{purchase_history,withdrawal,referral_dashboard,README}.md, decisions.md (D-DES-021), known_issues.md (KI-DES-025), handoffs
+- Why: M2/M4 screens need states and errors before ENG builds purchases, withdrawals and referral
+- Affects: ENG — withdrawal closed mode when `withdrawals_enabled` is off or `not_configured`; server must return the quote (client never converts BE); referral text generated from `data/economy/referral.json`. ART — none
+- Verified: CA values (10 % fee, ₱1,000 minimum, 5/1/1/1/0.5/0.5, qualifying lists, dashboard fields) checked against GDD §10.5, §11, §12 and `data/economy/*.json`; no BE→PHP rate appears; statuses match D-ENG-020
+- Not done: no wireframe images; open mode of withdrawal unbuildable until Q-E1/Q-A1/Q-P1; client privacy/legal questions open; not play-tested
+### H-DES-0022 — 2026-12-21 — VS-1 playtest plan and survey (DES-013)
+- Task: DES-013 (2 documents in `documentation/design/playtest/`)
+- Changed: documentation/design/playtest/{vs1_playtest_plan,vs1_survey}.md, decisions.md (D-DES-020), known_issues.md (KI-DES-024), handoffs (new request R-DES-009)
+- Why: the exit criteria need 3 outside testers, and nine open values need real-player evidence
+- Affects: ENG — R-DES-009 telemetry and seeded accounts; sandbox-only payments and a TEST BUILD banner. ART — none (placeholder art is acceptable)
+- Verified: bands and model figures come from `progression_decision_summary.md`, `vs1_region.md` §7 and `bc_rewards_analysis.md`; GDD §2.2 exit criteria quoted; no CA value is a test target
+- Not done: no session run; recruitment, dates, consent retention need director approval; desk test not run; Filipino survey TBD
 ### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server, and a region data schema for DES (please read)
 - Task: ENG-013
 - Changed: new data type `data/regions/<region_id>.json` with `data/_schema/region.schema.json` (documented in `data/_schema/README.md`); `data/regions/region_ph_01.json` is an **ENG placeholder** built from your sizes in `vs1_region.md`; D-ENG-027; KI-ENG-021

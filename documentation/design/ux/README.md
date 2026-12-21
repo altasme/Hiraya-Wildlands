@@ -1,6 +1,6 @@
 # VS-1 UX flows (DES-010): conventions
 
-Owner: DES. Date: 2026-12-21. Scope: Tamer creation, capture, taming purchase, harvest confirmation, Trainer Center, Wallet (balances only). Purchase history, withdrawal and referral dashboard are DES-012 (M2).
+Owner: DES. Date: 2026-12-21. Scope: DES-010 (Tamer creation, capture, taming purchase, harvest confirmation, Trainer Center, Wallet balances) and DES-012 (purchase history, withdrawal, referral dashboard).
 Status labels as in the GDD: **CA** CLIENT-APPROVED · **P** PROPOSED · **TBD** · **TR** TECHNICAL REQUIREMENT. A flow that is not CA is a PROPOSED interaction around CA requirements. Strings are placeholders (`ux.<screen>.<key>`), English first; ENG puts them in a string table so they can be translated (Filipino later, TBD).
 
 ## Files
@@ -12,8 +12,11 @@ Status labels as in the GDD: **CA** CLIENT-APPROVED · **P** PROPOSED · **TBD**
 | `harvest.md` | Harvest summary and confirmation | §6.3–6.5 |
 | `trainer_center.md` | Recovery, Healing Potion, Beast Candy | §9 |
 | `wallet.md` | BC and BE balances | §10.1–10.3 |
+| `purchase_history.md` | Purchase history (DES-012) | §11 |
+| `withdrawal.md` | BE withdrawal, closed and open modes (DES-012) | §10.5 |
+| `referral_dashboard.md` | HIRAYA NETWORK dashboard (DES-012) | §12 |
 
-(Six files in one folder = one content group; split stated per CLAUDE.md §3.)
+(Nine files in one folder = one content group; split stated per CLAUDE.md §3.)
 
 ## Rules for every screen
 1. **The server is the authority.** The client shows what the server returns. It never shows a price, reward or result it computed itself (GDD §15). Client hints (e.g. name length) only save a round trip; the server message wins.
