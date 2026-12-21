@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21:** DES progress report: `documentation/design/DES_PROGRESS_REPORT.md`. No action.
 - **2026-12-21 (D-DES-024):** Warden level changed to 7; nothing for ART.
 - **2026-12-21 (Warden check):** balance analysis only; nothing for ART.
 - **2026-12-21 (D-DES-023):** quest system deferred by the director; the keeper NPC question is parked. Nothing for ART.

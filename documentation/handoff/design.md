@@ -50,6 +50,11 @@
 - Not done: 10 element recipes, other 6 Beasts, device performance
 - Next: director review
 
+### H-DES-0029 — 2026-12-21 — Progress report written
+- Task: summary document for the director
+- Changed: documentation/design/DES_PROGRESS_REPORT.md, handoffs
+- Verified: counts from `decisions.md` and `known_issues.md`; validator 61 files, 0 errors; no data or rule changed
+- Not done: nothing new
 ### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for DESIGN)
 - Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
 - Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.
