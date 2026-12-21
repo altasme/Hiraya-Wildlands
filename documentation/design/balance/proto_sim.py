@@ -13,7 +13,7 @@ Run (Python 3.9+, standard library only, deterministic for a given seed):
     python3 -I documentation/design/balance/proto_sim.py duel A B --level 10 --runs 1000 --seed 1
 Uses Python's random.Random(seed) for convenience; the real engine uses named PCG streams (TR).
 """
-import json, os, sys, random, glob, argparse, itertools
+import json, os, sys, random, glob, argparse, itertools, collections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 DATA = os.environ.get("HW_DATA", os.path.join(ROOT, "data"))  # override only for tuning experiments
@@ -68,6 +68,7 @@ class Battle:
         esc_start/esc_step: from round esc_start damage +esc_step % per extra round;
         heal_start/heal_scale/heal_zero: after heal_start heals are heal_scale %, after heal_zero 0."""
         self.rng = rng
+        self.stat = {"dmg": [0, 0], "heal": [0, 0], "hits": 0, "hitpct": 0.0, "floor": 0, "cards": collections.Counter()}
         self.rules = rules or {}
         self.n_active = n_active
         self.sides = [[U(b, l, 0) for b, l in team_a], [U(b, l, 1) for b, l in team_b]]
@@ -107,6 +108,9 @@ class Battle:
         r = self.rules
         if r.get("esc_start") is not None and self.rounds > r["esc_start"]:
             x = x * (100 + r["esc_step"] * (self.rounds - r["esc_start"])) // 100
+        if r.get("ps"):   # experiment: card damage scales with attacker level, ps % per level above 1
+            x = x * (100 + r["ps"] * (att.lvl - 1)) // 100
+        self._floored = x < 1
         return max(1, x)
 
     def expect(self, att, card, dfn):  # AI estimate, mean variance
@@ -129,6 +133,7 @@ class Battle:
     def choose(self, u):
         """AI profile 'aggressive/elemental': highest estimated value among legal actions."""
         s = u.side; en, al = self.enemies(s), self.allies(s)
+        if not en or not al: return (BASIC, None)   # no legal target this moment (see act)
         best, best_v = (BASIC, None), -1.0
         options = [BASIC] + [c for c in u.cards if c["cost"] <= u.ap and u.cd.get(c["id"], 0) == 0]
         for c in options:
@@ -167,18 +172,20 @@ class Battle:
         c, tg = self.choose(u)
         if not tg: return   # no legal target (all enemy actives fainted this round, replacements come next round)
         u.ap -= c["cost"]
+        self.stat["cards"][c["id"]] += 1
         if c["cooldown" if "cooldown" in c else "id"] and c.get("cooldown"):
             u.cd[c["id"]] = c["cooldown"] + 1   # +1: it is decremented at the end of this same turn (CR-07.4)
         for t in tg:
             if c["power"] and t.alive:
-                d = self.damage(u, c, t); t.hp = max(0, t.hp - d); u.dealt += d
+                d = self.damage(u, c, t); real = min(d, t.hp); t.hp = max(0, t.hp - d); u.dealt += d
+                st = self.stat; st["dmg"][u.side] += real; st["hits"] += 1; st["hitpct"] += d / t.maxhp; st["floor"] += self._floored
             for ef in c.get("effects", []):
                 if ef["type"] == "heal":
                     if t.alive:
                         pct = ef["heal_percent"]; r = self.rules
                         if r.get("heal_start") is not None and self.rounds > r["heal_start"]:
                             pct = 0 if (r.get("heal_zero") is not None and self.rounds > r["heal_zero"]) else pct * r["heal_scale"] // 100
-                        t.hp = min(t.maxhp, t.hp + t.maxhp * pct // 100)
+                        before = t.hp; t.hp = min(t.maxhp, t.hp + t.maxhp * pct // 100); self.stat["heal"][u.side] += t.hp - before
                 else:
                     holder = u if ef.get("apply_to") == "self" else t
                     if holder.alive: self.apply_status(holder, ef["status"], u)

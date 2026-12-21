@@ -108,3 +108,6 @@ See `progression.md` §5. Everything else in `data/` is untouched.
 Corrections to this report: §4 "provisional challenger" results hold only for starter order 01/02/03 and are formation-dependent (review §6);
 the stalemate recommendation (round 40 + HP % tie-break) and the progression pacing numbers (1.15 enemies per battle) are in the review.
 `proto_sim.py` gained participant tracking, a variable number of active slots, an experimental `rules` option and a no-target guard; with no rules it reproduces §1–§5 above.
+
+## 9. Follow-up analyses (director review 2)
+`review_runs.py` modes `econ`, `duration`, `bc` add the economy, combat-duration and BC-farming analyses; outputs `balance/out/{econ,duration,bc}.md`; documents `economy_progression_impact.md`, `combat_duration_analysis.md`, `bc_rewards_analysis.md`. `proto_sim.py` now records damage, heal, hits, 1-damage floors and card usage per fight and supports the experimental `ps` (level-scaled damage) rule; with no rules it reproduces the numbers above.

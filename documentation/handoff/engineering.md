@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-007 (payments sandbox) or ENG-008 (combat engine); director to choose. First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-008 (combat engine); ENG-009 balance sim follows. First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
 | R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
+| R-ENG-006 | DES | Beast species data (`data/beasts/*.json`, DES-007) with `rarity`, base HP and AP, and the list of starter species (D-23, PROPOSED). Until it exists the server refuses to sell starter Beasts and taming (`not_configured`), so Candy is the only purchasable item. Question for the director through DES: is one purchased starter Beast per account right? (ENG assumed yes, D-ENG-020) | ENG-013, ENG-007 | open |
 | R-ENG-005 | DES, ART | **DES:** (1) blocked-name list for Tamer names (one term per line, English + Filipino; file path is configurable, the server loads it at start); (2) the option ids per Tamer creation field (`body_type`, `skin_tone`, `hair_style`, `hair_color`, `outfit`), as stable lowercase ids like `hair_ph_01`; (3) the VS-1 start region id and start position. **ART:** which option sprites exist for those ids. Until then the server accepts any well-formed id and uses placeholder `region_ph_01` | ENG-006 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
@@ -59,6 +60,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (director review 2):** (1) **EXP rule A is final for now:** split among surviving participants; edge cases and vectors are in `combat_rules.md` CR-18 X1–X12, N14–N15, T-EXP-4…9 (use them in ENG-008; N14 level-capped survivors count in N is a PROPOSED default). B and C are not to be built. (2) **Round-40 + HP % tie-break is only a candidate** (KI-DES-012): please keep the limit and tie-break behind a config flag, default off, until the director approves. (3) **R-DES-006:** challenger/NPC battle-configuration schema (roster, levels, rows, equipped cards, AI profile, party size), plus POI/NPC/region schemas (R-ENG-005). (4) **R-DES-007** (after approval): species `bc_yield`, one-time BC reward entries. (5) Economy/duration/BC analyses are in `documentation/design/` (`economy_progression_impact.md`, `combat_duration_analysis.md`, `bc_rewards_analysis.md`); the decision summary is `progression_decision_summary.md`. No data value changed. (6) For ENG-009: export per-fight damage, heals, hits, rounds and participants; `balance/review_runs.py` shows the metrics DES used.
 - **2026-12-21 (progression review):** `documentation/design/progression_balance_review.md`, no data or rule changed. For ENG-008/009: (1) a stalemate rule is still undecided; recommended P: round 40, higher total HP % wins, exact tie = draw (needs director approval, will become a CR rule and test vectors); (2) for ENG-009 please export per-fight rounds, HP lost and who was a participant/survivor, and support EXP rules as config (A survivors / B participants / C whole party) so the director can switch; (3) `balance/review_runs.py` commands in the review §9 are the comparison baseline. Heal and stats are unchanged from H-DES-0013.
 - **2026-12-21 (DES-007):** `data/beasts/beast_ph_01…08.json` and `data/combat/params.json` are in and validate (51 files, 0 errors; 9 warnings are habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`, which DES-009 creates). **Decision wanted before ENG-008 builds the battle loop:** there is no stalemate rule (KI-DES-012); sim shows tank+healer teams that never finish. PROPOSED round cap (~40, then more HP % wins) is not in `combat_rules.md` yet. **`documentation/design/balance/proto_sim.py` is a DES prototype, NOT `tools/balance_sim`**: independent Python, own AI, `random` not PCG streams. R-DES-002 stays open: when ENG-009 exists, re-run the `balance/report.md` commands on it and compare. Heal cards changed to 10/15/8 % (data only). Battle EXP uses `exp_yield` 100/180/300 with the unchanged formula (`exp_divisor` 5).
 - **2026-12-21 (DES-001):** `data/elements/attack_table.json` is on `main` (validates, no reciprocity warnings). All 12 elements, GDD §7.4 with E1-E9 applied (PROPOSED, Q-C1; client approval pending). Matrix cells are `matrix[attacker][defender]`; `none` cards are always 100 and are not in the table. Test vectors: `elements.md` §6 and `combat_rules.md` CR-09. UI strings (PROPOSED keys `elem.hint.*`, `elem.tip.*`): `elements.md` §5, for ENG-011. If the client rejects a fix, only two cells change per fix (`elements.md` §4).
@@ -77,6 +79,15 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0025 — 2026-12-21 — ENG-007: payments package, sandbox provider, purchases and webhook flow
+- Task: ENG-007
+- Changed: `server/db/migrations/0005_purchases.sql`; `server/packages/payments/src/*`, `server/packages/data/src/skus.ts`; `server/apps/api/src/{app,main}.ts` (routes, wiring); `compose.yaml`, `Dockerfile`, `.dockerignore` (`data/` now in the image), `.env.example` (`SANDBOX_WEBHOOK_SECRET`, `SANDBOX_PAYMENTS`); tests `server/tests/{payments,payments_api}.test.ts`, `migrations.test.ts` and `db_helper.ts` (no longer hard-code four migrations); TECHNICAL_ARCHITECTURE §9; D-ENG-020; KI-ENG-013; R-ENG-006
+- Why: ENG-007; purchases are the first real-money path and must be correct before any live provider
+- Affects: DES — R-ENG-006: starter and taming sales need Beast data; ART — none
+- Verified: `npm run check` with real PostgreSQL 16.16, three runs in a row: typecheck, validate:data 0 errors, 168 tests pass (23 new payments tests, run through the `hiraya_app` role; a deliberate break of the amount check was caught by a test). The real API process was started and walked through: payments_disabled, then enabled, create (35,000 centavos from `data/skus`, client price ignored), sandbox pay, fulfilled. Fixed on the way: a 413 (body too large) was reported as invalid_json after a refactor; caught by the existing test
+- Not done: only Beast Candy is sellable until Beast data exists (KI-ENG-013); sandbox only, no live provider (Q-P1); nothing schedules the reconcile job; no referral hook; no refund policy (Q-P2); no Godot purchase screen; the Docker image with `data/` was not built (no Docker)
+- Next: ENG-008 (combat engine, DES vectors D1–D7 in `combat_rules.md`)
+
 ### H-ENG-0024 — 2026-12-21 — ENG-006b: Godot Login / Register / Tamer creation screens
 - Task: ENG-006b (completes ENG-006)
 - Changed: `client/src/net/api_client.gd`, `client/src/autoload/session.gd` (autoload `Session`), `client/src/ui/{form_screen,account_hints,login_screen,register_screen,tamer_creation_screen,boot}.gd`, `client/scenes/boot.tscn` (new main scene), `client/project.godot`, tests `client/test/{api_client_test,account_screens_test}.gd`; implementation_status; KI-ENG-012

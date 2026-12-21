@@ -38,6 +38,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (director review 2):** analysis and decision documents only; no Beast, clip, size or UI change. Nothing for ART. (Challenger configurations in DES-009 will use existing species; no new art.)
 - **2026-12-21 (progression review):** analysis only; no Beast, clip or size change. Nothing for ART.
 - **2026-12-21 (DES-007):** species stats, EXP and pacing are in `data/beasts/` and `documentation/design/progression.md`. Nothing for ART: no new Beasts, clips or sizes; the 8 species and their IDs are unchanged. Heal numbers on 3 cards changed (text only, no VFX change).
 - **2026-12-21 (DES-001):** element table and UI wording are done (`documentation/design/elements.md`). For your element icons (12 x 64 px, asset spec §8) and VFX sets: the hint marks are text plus ▲/▼, never colour alone, so icons need not carry matchup meaning. No clip or size changes.
@@ -192,6 +193,15 @@
 - Verified: GdUnit4 headless on Godot 4.8-stable: 19 tests pass (smoke 2, ApiClient 9 with a fake transport incl. refresh-and-retry and network failure, screens 8). End to end: a headless Godot script using the real `ApiClient` registered, read `/me`, created a Tamer, got `invalid_credentials` for a wrong password, and recovered from a stale access token by auto-refresh, against the real API on a real PostgreSQL 16.16. The main scene starts headless with no errors
 - Not done: nobody has seen it on a screen (KI-ENG-012); default Godot theme and no art; placeholder option ids and a text-only `ready` state (the world scene comes later); no sign-out button outside Tamer creation; no password reset; Android untested
 - Next: ENG-007 (payments sandbox) or ENG-008 (combat engine, needs DES vectors D1–D7, already in `combat_rules.md`)
+
+### H-ENG-0025 — 2026-12-21 — [posted by ENG at the director's request] ENG-007: payments package, sandbox provider, purchases and webhook flow (ART)
+- Task: ENG-007
+- Changed: `server/db/migrations/0005_purchases.sql`; `server/packages/payments/src/*`, `server/packages/data/src/skus.ts`; `server/apps/api/src/{app,main}.ts` (routes, wiring); `compose.yaml`, `Dockerfile`, `.dockerignore` (`data/` now in the image), `.env.example` (`SANDBOX_WEBHOOK_SECRET`, `SANDBOX_PAYMENTS`); tests `server/tests/{payments,payments_api}.test.ts`, `migrations.test.ts` and `db_helper.ts` (no longer hard-code four migrations); TECHNICAL_ARCHITECTURE §9; D-ENG-020; KI-ENG-013; R-ENG-006
+- Why: ENG-007; purchases are the first real-money path and must be correct before any live provider
+- Affects: ART — none
+- Verified: `npm run check` with real PostgreSQL 16.16, three runs in a row: typecheck, validate:data 0 errors, 168 tests pass (23 new payments tests, run through the `hiraya_app` role; a deliberate break of the amount check was caught by a test). The real API process was started and walked through: payments_disabled, then enabled, create (35,000 centavos from `data/skus`, client price ignored), sandbox pay, fulfilled. Fixed on the way: a 413 (body too large) was reported as invalid_json after a refactor; caught by the existing test
+- Not done: only Beast Candy is sellable until Beast data exists (KI-ENG-013); sandbox only, no live provider (Q-P1); nothing schedules the reconcile job; no referral hook; no refund policy (Q-P2); no Godot purchase screen; the Docker image with `data/` was not built (no Docker)
+- Next: ENG-008 (combat engine, DES vectors D1–D7 in `combat_rules.md`)
 
 ### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for ART)
 - Task: director request, option A

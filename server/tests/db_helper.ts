@@ -29,20 +29,24 @@ export async function createDatabase(migrations: Migration[] | null = loadMigrat
   u.pathname = `/${name}`;
   const client = new pg.Client({ connectionString: u.toString() });
   await client.connect();
-  if (migrations) {
-    // Migration 0004 creates a cluster-wide role (check, then CREATE), which races when test files migrate in
-    // parallel. A cluster-wide advisory lock serialises migrations across test files. (Not an issue in production:
-    // one migrate run at a time, and migrate() takes its own per-database lock.)
-    const lock = new pg.Client({ connectionString: ADMIN_URL });
-    await lock.connect();
-    try {
-      await lock.query("SELECT pg_advisory_lock(727274)");
-      await migrate(client, migrations);
-    } finally {
-      await lock.end();
-    }
-  }
+  if (migrations) await migrateLocked(client, migrations);
   return { client, url: u.toString(), name };
+}
+
+/**
+ * Migration 0004 creates a cluster-wide role (check, then CREATE), which races when test files migrate in
+ * parallel. A cluster-wide advisory lock serialises migrations across test files. (Not an issue in production:
+ * one migrate run at a time, and migrate() takes its own per-database lock.)
+ */
+export async function migrateLocked(client: pg.Client, migrations: Migration[]) {
+  const lock = new pg.Client({ connectionString: ADMIN_URL });
+  await lock.connect();
+  try {
+    await lock.query("SELECT pg_advisory_lock(727274)");
+    return await migrate(client, migrations);
+  } finally {
+    await lock.end();
+  }
 }
 
 export async function dropDatabase(db: TestDb): Promise<void> {

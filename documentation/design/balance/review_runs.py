@@ -10,7 +10,7 @@ NOT the authoritative engine; every figure is a SIMULATION RESULT of the DES pro
     python3 -I documentation/design/balance/review_runs.py challenger [--runs 40]
 Deterministic: every run is seeded from strings. Time model (ASSUMPTION, TBD): 80 s overhead + 5 s per round.
 """
-import sys, os, random, itertools, argparse
+import sys, os, random, itertools, argparse, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proto_sim as P
 
@@ -304,10 +304,209 @@ def run_challenger2(runs):
         print("  " + "/".join(ch) + ": " + ", ".join("/".join(o) + f" {P.match(P.team(list(o),8),P.team(list(ch),8),runs,'c3')[0]*100:.0f}" for o in itertools.permutations(P.STARTERS)))
 
 
+# ---------------------------------------------------------------- 7. combat duration (director review 2)
+def pct(v, q):
+    v = sorted(v); return v[min(len(v) - 1, int(q * len(v)))]
+
+
+def fights(L, n, tag, rules=None, size=3):
+    allb = [f"{i:02d}" for i in range(1, 9)]
+    rng = random.Random(f"dur:{tag}:{L}"); out = []
+    for k in range(n):
+        while True:
+            a, b = rng.sample(allb, size), rng.sample(allb, size)
+            if sorted(a) != sorted(b): break
+        bt = P.Battle(P.team(a, L), P.team(b, L), random.Random(f"d:{tag}:{L}:{k}"), rules=rules); w = bt.run()
+        out.append((a, b, w, bt))
+    return out
+
+
+def run_duration(n):
+    LV = (1, 5, 10, 15, 20, 25, 30)
+    print("### D1 Battle duration by level (random distinct 3v3 pairs, no limit rule, 60-round cap = draw; n =", n, "per level)")
+    print("| L | mean rounds | median | p90 | >20 rounds % | >=40 % | draws % | dmg per hit as % of target max HP | hits to KO (1/that) | damaging hits per round | heal restored / damage dealt | 1-damage floor % |")
+    print("|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
+    for L in LV:
+        f = fights(L, n, "d1")
+        r = [bt.rounds for *_, bt in f]; hits = sum(bt.stat["hits"] for *_, bt in f)
+        hp = sum(bt.stat["hitpct"] for *_, bt in f) / hits
+        dm = sum(sum(bt.stat["dmg"]) for *_, bt in f); hl = sum(sum(bt.stat["heal"]) for *_, bt in f)
+        fl = sum(bt.stat["floor"] for *_, bt in f)
+        print(f"| {L} | {sum(r)/n:.1f} | {pct(r,.5)} | {pct(r,.9)} | {sum(x>20 for x in r)/n*100:.0f} | {sum(x>=40 for x in r)/n*100:.0f} | {sum(w is None for _,_,w,_ in f)/n*100:.1f} | {hp*100:.1f} | {1/hp:.1f} | {hits/sum(r):.2f} | {hl/dm*100:.0f}% | {fl/hits*100:.1f} |")
+    print("\nMechanism: stats by level, mean over the 8 species (HP, ATK, DEF) and the ATK/DEF ratio that drives card damage (damage = power x ATK / DEF)")
+    print("| L | mean HP | mean ATK | mean DEF | mean ATK / mean DEF | HP vs L1 | ATK vs L1 |\n|--:|--:|--:|--:|--:|--:|--:|")
+    bs = list(P.BEASTS.values()); h1 = sum(P.stat(b, "hp", 1) for b in bs) / 8; a1 = sum(P.stat(b, "atk", 1) for b in bs) / 8
+    for L in LV:
+        h = sum(P.stat(b, "hp", L) for b in bs) / 8; a = sum(P.stat(b, "atk", L) for b in bs) / 8; d = sum(P.stat(b, "def", L) for b in bs) / 8
+        print(f"| {L} | {h:.0f} | {a:.1f} | {d:.1f} | {a/d:.2f} | x{h/h1:.2f} | x{a/a1:.2f} |")
+
+    print("\n### D2 Healing relative to incoming damage (per side, same fights as D1 at L10 and L30)")
+    print("| L | side has healer (01 or 08) | fights | heal restored / damage taken | draws % | mean rounds |\n|--:|---|--:|--:|--:|--:|")
+    for L in (10, 30):
+        f = fights(L, n, "d1")
+        for label, cond in (("yes", True), ("no", False)):
+            hl = dm = c = dr = rd = 0
+            for a, b, w, bt in f:
+                for side, tm in ((0, a), (1, b)):
+                    if (("01" in tm) or ("08" in tm)) == cond:
+                        hl += bt.stat["heal"][side]; dm += bt.stat["dmg"][1 - side]; c += 1; dr += (w is None); rd += bt.rounds
+            print(f"| {L} | {label} | {c} | {hl/max(1,dm)*100:.0f}% | {dr/max(1,c)*100:.0f} | {rd/max(1,c):.1f} |")
+
+    print("\n### D3 Damage output and fight length by team composition (each team vs the same 60 random opposing teams)")
+    TEAMS = {"starters 01/02/03": ["01", "02", "03"], "strikers+control 03/04/05": ["03", "04", "05"], "tanks+healer 06/08/02": ["06", "08", "02"],
+             "caster+control+striker 07/05/03": ["07", "05", "03"], "support+striker+caster 01/03/07": ["01", "03", "07"], "mixed 06/04/07": ["06", "04", "07"]}
+    allb = [f"{i:02d}" for i in range(1, 9)]
+    print("| Team | L | win % | damage dealt per round (% of enemy team max HP) | heal per round (% of own max HP) | mean rounds | draws % |\n|---|--:|--:|--:|--:|--:|--:|")
+    for L in (10, 30):
+        for nm, t in TEAMS.items():
+            rng = random.Random(f"d3:{L}"); w = dmg = hl = rd = dr = cnt = 0
+            while cnt < 60:
+                o = rng.sample(allb, 3)
+                if sorted(o) == sorted(t): continue
+                bt = P.Battle(P.team(t, L), P.team(o, L), random.Random(f"d3:{L}:{nm}:{cnt}")); res = bt.run(); cnt += 1
+                w += (res == 0) + (0.5 if res is None else 0); dr += (res is None); rd += bt.rounds
+                emax = sum(u.maxhp for u in bt.sides[1]); omax = sum(u.maxhp for u in bt.sides[0])
+                dmg += bt.stat["dmg"][0] / emax / bt.rounds; hl += bt.stat["heal"][0] / omax / bt.rounds
+            print(f"| {nm} | {L} | {w/cnt*100:.0f} | {dmg/cnt*100:.1f} | {hl/cnt*100:.1f} | {rd/cnt:.1f} | {dr/cnt*100:.0f} |")
+
+    print("\n### D4 Card and ability interactions (share of all actions; random pairs, L10 and L30)")
+    for L in (10, 30):
+        tot = collections.Counter(); 
+        for *_, bt in fights(L, n, "d1"): tot.update(bt.stat["cards"])
+        t = sum(tot.values())
+        print(f"\nL{L}: " + ", ".join(f"{k.replace('card_','')} {v/t*100:.1f}%" for k, v in tot.most_common(12)))
+        heal = sum(tot[k] for k in ("card_soft_bloom", "card_pollen_mend", "card_bloom_haze")); guard = sum(tot[k] for k in ("card_mud_guard", "card_iron_guard", "card_echo_plate", "card_sprout_guard"))
+        print(f"healing cards {heal/t*100:.1f}% of actions; guard cards {guard/t*100:.1f}%; basic attack {tot['card_basic_attack']/t*100:.1f}%")
+    print("\nPer-species mean damage per hit at L30 against a same-level 'average' target (card power x ATK / DEF, no element), % of target max HP:")
+    avg_def = sum(P.stat(b, "def", 30) for b in P.BEASTS.values()) / 8; avg_hp = sum(P.stat(b, "hp", 30) for b in P.BEASTS.values()) / 8
+    for i, b in P.BEASTS.items():
+        pw = max(P.CARDS[c["id"]]["power"] for c in b["cards"]); hit = pw * P.stat(b, "atk", 30) / avg_def
+        print(f"  {i[-2:]} {b['name']}: best card power {pw}, hit {hit:.0f} = {hit/avg_hp*100:.0f}% of an average L30 HP ({avg_hp:.0f})")
+
+    print("\n### D5 Full-team battles: does depth and fielding matter? (random species, L10 and L25, n =", n, "each)")
+    print("| Setup (A vs B) | L | A win % | mean rounds | draws % |\n|---|--:|--:|--:|--:|")
+    allb = [f"{i:02d}" for i in range(1, 9)]
+    setups = [("A 3 active + 3 bench vs B 3 total", 6, (3, 3), 3), ("A 2 active + 4 bench vs B 3 total", 6, (2, 3), 3),
+              ("A 1 active + 5 bench vs B 3 total", 6, (1, 3), 3), ("A 3 total vs B 3 total (control)", 3, (3, 3), 3)]
+    for L in (10, 25):
+        for nm, na, nact, nb in setups:
+            rng = random.Random(f"d5:{L}"); wa = rd = dr = 0
+            for k in range(n):
+                a = rng.sample(allb, na); b = rng.sample(allb, nb)
+                bt = P.Battle(P.team(a, L), P.team(b, L), random.Random(f"d5:{L}:{nm}:{k}"), n_active=nact); res = bt.run()
+                wa += (res == 0) + (0.5 if res is None else 0); rd += bt.rounds; dr += (res is None)
+            print(f"| {nm} | {L} | {wa/n*100:.0f} | {rd/n:.1f} | {dr/n*100:.1f} |")
+
+    print("\n### D6 Round-40 resolution (rules: cap 40, higher total HP %) with the same seeds as an unlimited (60-round) run")
+    print("| L | fights | end before 40 % | reach 40 % | of those: decided by HP % | HP% margin < 5 pts | 5-20 pts | > 20 pts | exact tie (draw) | tie-break winner = true winner if played on to 60 |\n|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|")
+    for L in (5, 10, 20, 30):
+        f40 = fights(L, n, "d6", rules={"cap": 40, "tiebreak": "pct"}); f60 = fights(L, n, "d6")
+        reach = [(x, y) for x, y in zip(f40, f60) if getattr(x[3], "tiebreak_used", False)]
+        m = [0, 0, 0]; tie = agree = comparable = 0
+        for (a, b, w, bt), (_, _, w60, bt60) in reach:
+            f = [sum(u.hp for u in bt.sides[s]) / sum(u.maxhp for u in bt.sides[s]) for s in (0, 1)]; diff = abs(f[0] - f[1]) * 100
+            if w is None: tie += 1; continue
+            m[0 if diff < 5 else 1 if diff <= 20 else 2] += 1
+            if w60 is not None: comparable += 1; agree += (w60 == w)
+        nr = len(reach)
+        print(f"| {L} | {n} | {(n-nr)/n*100:.1f} | {nr/n*100:.1f} | {(nr-tie)} | {m[0]} | {m[1]} | {m[2]} | {tie} | " + (f"{agree/comparable*100:.0f}% of {comparable}" if comparable else "n/a") + " |")
+
+    print("\n### D7 EXPERIMENT (not a proposal for adoption): damage grows with attacker level, ps % per level above 1 (data unchanged)")
+    print("| ps | L | mean rounds | p90 | >=40 % | draws % | dmg per hit % of target max HP |\n|--:|--:|--:|--:|--:|--:|--:|")
+    for ps in (0, 2, 4):
+        for L in (10, 20, 30):
+            f = fights(L, n, "d7", rules={"ps": ps}) if ps else fights(L, n, "d7")
+            r = [bt.rounds for *_, bt in f]; hits = sum(bt.stat["hits"] for *_, bt in f); hp = sum(bt.stat["hitpct"] for *_, bt in f) / hits
+            print(f"| {ps} | {L} | {sum(r)/n:.1f} | {pct(r,.9)} | {sum(x>=40 for x in r)/n*100:.0f} | {sum(w is None for _,_,w,_ in f)/n*100:.1f} | {hp*100:.1f} |")
+
+
+# ---------------------------------------------------------------- 8. economy impact (director review 2)
+PRICE = {"common": 30000, "rare": 60000, "epic": 150000}                      # taming, centavos (CA GDD 4.5)
+REF10 = {"common": 30000, "rare": 60000, "epic": 150000}                      # PHP reference at harvest L10 (CA 6.4)
+REF30 = {"common": 60000, "rare": 120000, "epic": 375000}                     # PHP reference at harvest L30 (CA 6.4; Epic = Q-E2)
+BE10 = {"common": 1, "rare": 2, "epic": 5}; BE30 = {"common": 2, "rare": 4, "epic": 12}
+
+
+def run_econ():
+    print("### E1 Harvest return multiple (CLIENT-APPROVED numbers; reference value, NOT a payout, no BE->PHP rate implied)")
+    print("| Rarity | taming price | L10 BE / reference | L10 ref / price | L30 BE / reference | L30 ref / price | reference gain at L30 vs price |\n|---|--:|--:|--:|--:|--:|--:|")
+    for r in ("common", "rare", "epic"):
+        print(f"| {r} | PHP {PRICE[r]/100:,.0f} | {BE10[r]} BE / PHP {REF10[r]/100:,.0f} | {REF10[r]/PRICE[r]:.2f}x | {BE30[r]} BE / PHP {REF30[r]/100:,.0f} | {REF30[r]/PRICE[r]:.2f}x | PHP {(REF30[r]-PRICE[r])/100:,.0f} |")
+    print("(Mythic 4.5k -> 13.5k = 3.00x, Legendary 15k -> 45k = 3.00x at L30; L10 is 1.00x everywhere.)")
+    print("\n### E2 Time to the harvest tiers for a team of 3 or 1 active Beasts (EXP only; hours at 30 battles/h; 1.15 enemies per battle)")
+    print("| Content | active | battles to L10 | h | battles to L30 | h | extra hours L10->L30 |\n|---|--:|--:|--:|--:|--:|--:|")
+    scen = [("on-curve, Common-yield enemies", 100), ("on-curve, Rare-yield enemies", 180), ("on-curve, Epic-yield enemies", 300)]
+    res = {}
+    for nm, y in scen:
+        for act in (3, 1):
+            def b(upto): return sum(act * to_next(L) / (ENEMIES_PER_BATTLE * exp_enemy(L, y)) for L in range(1, upto))
+            b10, b30 = b(10), b(30); res[(y, act)] = (b10 / BPH, b30 / BPH)
+            print(f"| {nm} | {act} | {b10:.0f} | {b10/BPH:.1f} | {b30:.0f} | {b30/BPH:.1f} | {(b30-b10)/BPH:.1f} |")
+    print("\n### E3 Reference value realised per hour of levelling a 3-Beast team of one rarity, harvesting at L30 (reference PHP, taming cost netted out)")
+    print("| Pace (on-curve content) | hours to L30 | Common team: gain per hour | Rare team | Epic team |\n|---|--:|--:|--:|--:|")
+    for nm, y in scen:
+        h = res[(y, 3)][1]
+        cells = [f"PHP {3*(REF30[r]-PRICE[r])/100/h:,.0f}" for r in ("common", "rare", "epic")]
+        print(f"| {nm} | {h:.1f} | " + " | ".join(cells) + " |")
+    print("\n### E4 Same, for pacing targets (the director's decision): time to L30 fixed at T hours (3-Beast team, gain per hour netted of price, reference PHP)")
+    print("| T hours | Common team | Rare team | Epic team | EXP-rate multiplier needed vs current (on-curve Common = x1.00) |\n|--:|--:|--:|--:|--:|")
+    base = res[(100, 3)][1]
+    for T in (6, 12, 25, 50, 100):
+        print(f"| {T} | PHP {3*(REF30['common']-PRICE['common'])/100/T:,.0f} | PHP {3*(REF30['rare']-PRICE['rare'])/100/T:,.0f} | PHP {3*(REF30['epic']-PRICE['epic'])/100/T:,.0f} | x{base/T:.2f} |")
+    print("\n### E5 Exposure bound: reference value paid out per PHP spent on taming, if every tamed Beast is harvested at the tier shown")
+    print("| Harvest at | Common | Rare | Epic |\n|---|--:|--:|--:|")
+    print("| L10 | 1.00x | 1.00x | 1.00x |\n| L30 | " + " | ".join(f"{REF30[r]/PRICE[r]:.2f}x" for r in ("common", "rare", "epic")) + " |")
+    print("\n### E6 Throughput invariant under rule A (EXP is conserved: formation does not change total EXP income, apart from lost remainders and fainted shares)")
+    print("L30 Beasts per hour = EXP per hour / 51,910; reference gain per hour = that x (reference at L30 - taming price). 30 battles/h, 1.15 enemies per battle.")
+    print("| Content | EXP per battle | EXP per hour | L30 Beasts per hour | hours per L30 Beast | Common: BE per hour | Common: reference gain per hour | EXP per BE at L10 vs L30 harvest (Common) |\n|---|--:|--:|--:|--:|--:|--:|--:|")
+    for nm, el, y in (("forest L7 Common", 7, 100), ("river L8 Rare", 8, 180), ("cave L12 Rare", 12, 180), ("cave L12 Epic", 12, 300), ("future L20 Rare", 20, 180), ("future L30 Rare", 30, 180)):
+        e = exp_enemy(el, y) * ENEMIES_PER_BATTLE; eh = e * BPH; bph = eh / cum(30)
+        print(f"| {nm} | {e:.0f} | {eh:,.0f} | {bph:.2f} | {1/bph:.1f} | {bph*2:.2f} | PHP {bph*300:,.0f} | {cum(10)/1:.0f} EXP/BE vs {cum(30)/2:,.0f} EXP/BE |")
+    print("Tier 10 pays 1 BE per 1,890 EXP but its reference value equals the taming price (no gain); tier 30 pays 2 BE per 51,910 EXP and is the only tier with a reference gain (PHP 300 per Common Beast).")
+    print("\nBefore the 10% withdrawal fee and with the BE->PHP rate unset (Q-E1); the multiples are a property of the CLIENT-APPROVED tables, independent of EXP pace.")
+
+
+
+# ---------------------------------------------------------------- 9. BC / drops inputs (DES-008 analysis)
+def gap_factor(gap, floor=25): return max(floor, min(100, 100 - 10 * (gap - 5)))
+
+
+def run_bc(n):
+    print("### B1 Attrition per wild battle: team 02/03/01 (L = player level) vs 1-2 wild forest Beasts at enemy level L - gap (n =", n, "per row)")
+    print("HP lost counts all three Beasts; potion = 30 % of one Beast's max HP (P); Trainer Center recovery is free but takes time (GDD 9: 30 s per damaged Beast, 2 min per fainted, P).")
+    print("| Player L | gap | win % | rounds | team HP lost % | potion-equivalents per battle | Beasts fainted per battle | battle time s |\n|--:|--:|--:|--:|--:|--:|--:|--:|")
+    tab = {}
+    for L in (10, 20, 30):
+        for gap in (0, 5, 10, 15):
+            el = L - gap
+            if el < 2: continue
+            rng = random.Random(f"bc:{L}:{gap}"); w = r = lost = pot = fa = 0
+            for k in range(n):
+                foes = [pick_enemy(rng, el)] + ([pick_enemy(rng, el)] if rng.random() < TWO else [])
+                bt = P.Battle(P.team(["02", "03", "01"], L), foes, random.Random(f"bcb:{L}:{gap}:{k}"), n_active=(3, len(foes))); res = bt.run()
+                us = bt.sides[0]; tot = sum(u.maxhp for u in us); hp_lost = sum(u.maxhp - u.hp for u in us)
+                w += (res == 0); r += bt.rounds; lost += hp_lost / tot; fa += sum(not u.alive for u in us)
+                pot += hp_lost / (0.30 * tot / 3)
+            tab[(L, gap)] = (r / n, lost / n)
+            print(f"| {L} | {gap} | {w/n*100:.0f} | {r/n:.1f} | {lost/n*100:.0f} | {pot/n:.2f} | {fa/n:.2f} | {80+5*r/n:.0f} |")
+    print("\n### B2 Capsules per capture (GDD 5.5 P: chance = clamp(base x (200 - hp%) / 100, 5, 95); expected capsules = 1 / chance)")
+    print("| Species base % | rarity | wild at 100 % HP | at 50 % | at 25 % | at 10 % |\n|--:|---|--:|--:|--:|--:|")
+    for base, rar in ((45, "Common"), (30, "Rare"), (15, "Epic")):
+        print(f"| {base} | {rar} | " + " | ".join(f"{1/(max(5,min(95,base*(200-h)//100))/100):.1f}" for h in (100, 50, 25, 10)) + " |")
+    print("\n### B3 Farming index: BC per hour of an L20 team farming enemies at gap g, relative to on-level (gap 0 = 100). Time = 80 s + 5 s per round (B1).")
+    print("| gap | enemy L | O1 flat per battle | O2 proportional to enemy level | O3 = O2 x gap damping (free to gap 5, -10 pts per level, floor 25 %) | team HP lost % |\n|--:|--:|--:|--:|--:|--:|")
+    L = 20; base_t = 80 + 5 * tab[(L, 0)][0]
+    for gap in (0, 5, 10, 15):
+        el = L - gap; t = 80 + 5 * tab[(L, gap)][0]; speed = base_t / t
+        o1 = 100 * speed; o2 = 100 * speed * el / L; o3 = o2 * gap_factor(gap) / 100
+        print(f"| {gap} | {el} | {o1:.0f} | {o2:.0f} | {o3:.0f} | {tab[(L,gap)][1]*100:.0f} |")
+
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("mode")
     ap.add_argument("--seeds", type=int, default=12); ap.add_argument("--runs", type=int, default=2500)
     ap.add_argument("--pairs", type=int, default=400)
     a = ap.parse_args()
     {"exp": run_exp, "dist": lambda: run_dist(a.seeds), "rarity": lambda: run_rarity(a.runs), "stall": lambda: run_stall(a.pairs),
-     "gap": run_gap, "challenger2": lambda: run_challenger2(a.pairs // 4), "challenger": lambda: run_challenger(min(a.runs, 40))}[a.mode]()
+     "gap": run_gap, "bc": lambda: run_bc(a.pairs), "econ": run_econ, "duration": lambda: run_duration(a.pairs), "challenger2": lambda: run_challenger2(a.pairs // 4), "challenger": lambda: run_challenger(min(a.runs, 40))}[a.mode]()

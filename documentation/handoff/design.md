@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 done (DES-007 verified only with the DES prototype sim)
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (from `progression_balance_review.md` §7): round limit, time-to-L30 target, bench incentive. Next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -12,6 +12,8 @@
 |---|---|---|---|---|
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
+| R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
+| R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
 
@@ -40,6 +42,13 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0015 — 2026-12-21 — Director review 2: decision summary, economy impact, duration analysis, BC analysis (no value changed)
+- Task: follow-up to DES-007 (3 new analysis documents + decision summary + DES-008 phase 1 analysis; combat_rules.md CR-18 edge cases; sim/runner/outputs). Over the 3-file limit on purpose: the documents are one analysis set, split in two commits
+- Changed: documentation/design/{progression_decision_summary,economy_progression_impact,combat_duration_analysis,bc_rewards_analysis}.md, documentation/design/{combat_rules,progression,progression_balance_review}.md, documentation/design/balance/{proto_sim.py,review_runs.py,report.md,out/*}, decisions.md (D-DES-013), known_issues.md (KI-DES-012/015/016/017 flagged, KI-DES-018), handoffs
+- Why: director instructions: keep formula and Option A, document edge cases, economy impact, duration analysis, BC/drop analysis, challenger = full configuration, decision summary before implementation
+- Affects: ENG — CR-18 X1-X12, N14-N15 and vectors T-EXP-4…9 for ENG-008 (rule A only); R-DES-006 (challenger schema), R-DES-007 (`bc_yield`). ART — none
+- Verified: sim baseline unchanged with no rules (mirror numbers reproduce); every table in the new documents is from `balance/out/`; `npm run validate:data` unchanged (51 files, 0 errors); economy figures use only CA reference values and prices, no BE→PHP rate
+- Not done: no data, GDD or CA rule changed; round-40 not written as a rule; BC amounts TBD; DES-009 not started; nothing run on the real engine
 ### H-DES-0014 — 2026-12-21 — Progression and balance validation pass (director directive; no value changed)
 - Task: validation of DES-007 (sim tool + 7 raw output files + decision report; 4 files because tool, outputs and report are one analysis)
 - Changed: documentation/design/progression_balance_review.md, documentation/design/balance/{proto_sim.py,review_runs.py,report.md,out/*.md}, documentation/decisions.md (D-DES-012), documentation/known_issues.md (KI-DES-015…017), documentation/handoff/{design,art,engineering}.md
@@ -81,6 +90,15 @@
 - Verified: GdUnit4 headless on Godot 4.8-stable: 19 tests pass (smoke 2, ApiClient 9 with a fake transport incl. refresh-and-retry and network failure, screens 8). End to end: a headless Godot script using the real `ApiClient` registered, read `/me`, created a Tamer, got `invalid_credentials` for a wrong password, and recovered from a stale access token by auto-refresh, against the real API on a real PostgreSQL 16.16. The main scene starts headless with no errors
 - Not done: nobody has seen it on a screen (KI-ENG-012); default Godot theme and no art; placeholder option ids and a text-only `ready` state (the world scene comes later); no sign-out button outside Tamer creation; no password reset; Android untested
 - Next: ENG-007 (payments sandbox) or ENG-008 (combat engine, needs DES vectors D1–D7, already in `combat_rules.md`)
+
+### H-ENG-0025 — 2026-12-21 — [posted by ENG at the director's request] ENG-007: payments package, sandbox provider, purchases and webhook flow (DES request R-ENG-006)
+- Task: ENG-007
+- Changed: `server/db/migrations/0005_purchases.sql`; `server/packages/payments/src/*`, `server/packages/data/src/skus.ts`; `server/apps/api/src/{app,main}.ts` (routes, wiring); `compose.yaml`, `Dockerfile`, `.dockerignore` (`data/` now in the image), `.env.example` (`SANDBOX_WEBHOOK_SECRET`, `SANDBOX_PAYMENTS`); tests `server/tests/{payments,payments_api}.test.ts`, `migrations.test.ts` and `db_helper.ts` (no longer hard-code four migrations); TECHNICAL_ARCHITECTURE §9; D-ENG-020; KI-ENG-013; R-ENG-006
+- Why: ENG-007; purchases are the first real-money path and must be correct before any live provider
+- Affects: DES — R-ENG-006: Beast species data (rarity, HP, AP, starter list) unlocks selling starter Beasts and taming; please also confirm one purchased starter per account
+- Verified: `npm run check` with real PostgreSQL 16.16, three runs in a row: typecheck, validate:data 0 errors, 168 tests pass (23 new payments tests, run through the `hiraya_app` role; a deliberate break of the amount check was caught by a test). The real API process was started and walked through: payments_disabled, then enabled, create (35,000 centavos from `data/skus`, client price ignored), sandbox pay, fulfilled. Fixed on the way: a 413 (body too large) was reported as invalid_json after a refactor; caught by the existing test
+- Not done: only Beast Candy is sellable until Beast data exists (KI-ENG-013); sandbox only, no live provider (Q-P1); nothing schedules the reconcile job; no referral hook; no refund policy (Q-P2); no Godot purchase screen; the Docker image with `data/` was not built (no Docker)
+- Next: ENG-008 (combat engine, DES vectors D1–D7 in `combat_rules.md`)
 
 ### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for DES)
 - Task: director request, option A

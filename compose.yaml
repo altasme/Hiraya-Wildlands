@@ -39,6 +39,9 @@ services:
       DATABASE_URL: postgres://hiraya_app:${HIRAYA_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-hiraya}
       ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?set ACCESS_TOKEN_SECRET in .env (32+ characters)}
       TRUST_PROXY: "1"
+      PAYMENT_PROVIDER: sandbox
+      SANDBOX_WEBHOOK_SECRET: ${SANDBOX_WEBHOOK_SECRET:?set SANDBOX_WEBHOOK_SECRET in .env (16+ characters)}
+      SANDBOX_PAYMENTS: ${SANDBOX_PAYMENTS:-0}
     depends_on:
       migrate:
         condition: service_completed_successfully
