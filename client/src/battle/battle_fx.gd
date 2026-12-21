@@ -26,6 +26,7 @@ signal shown(effect: String)          # emitted as each effect starts (the demo 
 
 var _ctx: Dictionary = {}         # the card being played: {plan, uid, targets, power}
 var _shaking := false
+var _tweens: Array[Tween] = []
 var _textures: Dictionary = {}
 
 # --- entry point -------------------------------------------------------------------------------
@@ -83,7 +84,7 @@ func _physical_attack(attacker: Control, target: Control) -> void:
 	_streak(from, _center(target) if target != null else from + Vector2(dir * 200, 0))
 	if spr == null or speed <= 0.0:
 		return
-	var tw := host.create_tween()
+	var tw := _tween()
 	tw.tween_property(spr, "position:x", spr.position.x + dir * 32.0, 0.30 * speed).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.tween_property(spr, "position:x", spr.position.x, 0.25 * speed).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await tw.finished
@@ -113,7 +114,7 @@ func _swirl_projectile(attacker: Control, target: Control, accent: Color) -> voi
 	var glow := _image("vfx_glow", Vector2.ZERO, accent, true, 0.7)
 	layer.remove_child(glow)
 	pivot.add_child(glow)
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(pivot, "position", _to_layer(to), 0.35 * speed).set_ease(Tween.EASE_IN)
 	tw.tween_method(func(t: float) -> void:
 		for k in leaves.size():
@@ -203,7 +204,7 @@ func _guard(uid: String) -> void:
 	var s := _image("vfx_shield", _center(rig), Color("f3d98a"), false, 1.6)
 	if s != null:
 		s.modulate.a = 0.0
-		var tw := host.create_tween()
+		var tw := _tween()
 		tw.tween_property(s, "modulate:a", 0.85, 0.15 * speed)
 		tw.tween_interval(0.5 * speed)
 		tw.tween_property(s, "modulate:a", 0.0, 0.15 * speed)
@@ -229,7 +230,7 @@ func _defeat(uid: String) -> void:
 	_shake(FxCatalog.shake_for(100, true))
 	_dust(_feet(rig), Color("a58a6a"), 1.3)
 	if spr != null and speed > 0.0:
-		var tw := host.create_tween().set_parallel(true)
+		var tw := _tween().set_parallel(true)
 		tw.tween_property(spr, "modulate", Color(0.45, 0.45, 0.5, 0.0), 0.8 * speed).set_ease(Tween.EASE_IN)
 		tw.tween_property(spr, "position:y", spr.position.y + 26.0, 0.8 * speed)
 		await tw.finished
@@ -252,7 +253,7 @@ func _capture(e: Dictionary) -> void:
 			_mote_to(start, c, Color("f6dc8a") if k % 2 == 0 else Color.WHITE, "vfx_glow" if k % 2 == 0 else "vfx_spark", 0.8, 0.22)
 		if spr != null and speed > 0.0:
 			var base := spr.scale
-			var tw := host.create_tween().set_parallel(true)
+			var tw := _tween().set_parallel(true)
 			tw.tween_property(spr, "scale", base * 0.4, 1.0 * speed).set_ease(Tween.EASE_IN)
 			tw.tween_property(spr, "position:y", spr.position.y - float(_height(spr)) * 0.3, 1.0 * speed)
 			tw.tween_property(spr, "modulate:a", 0.0, 1.0 * speed).set_delay(0.3 * speed)
@@ -266,7 +267,7 @@ func _capture(e: Dictionary) -> void:
 		_ground_ring(c, Color("f3e7cf"), 0.8, false)
 		if spr != null and speed > 0.0:
 			var x := spr.position.x
-			var tw := host.create_tween()
+			var tw := _tween()
 			for k in 3:
 				tw.tween_property(spr, "position:x", x + 8.0, 0.05 * speed)
 				tw.tween_property(spr, "position:x", x - 8.0, 0.05 * speed)
@@ -290,7 +291,7 @@ func _hit_reaction(target: Control, source: Control, mod: int) -> void:
 	if spr == null or speed <= 0.0:
 		return
 	var away := -_dir(target, source) if source != null else 1.0
-	var tw := host.create_tween()
+	var tw := _tween()
 	tw.tween_property(spr, "position:x", spr.position.x + away * 8.0, 0.06 * speed)
 	tw.tween_property(spr, "position:x", spr.position.x, 0.12 * speed)
 
@@ -303,7 +304,7 @@ func _flash(rig: Control, color: Color, _length: float) -> void:
 	if m == null:
 		return
 	m.set_shader_parameter("flash_color", color)
-	var tw := host.create_tween()
+	var tw := _tween()
 	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("flash", v), 0.9, 0.0, 0.10 * speed)
 
 func _shake(p: Dictionary) -> void:
@@ -312,7 +313,7 @@ func _shake(p: Dictionary) -> void:
 		return
 	_shaking = true
 	var amp: float = p.amp
-	var tw := host.create_tween()
+	var tw := _tween()
 	var steps := 6
 	for k in steps:
 		var f := 1.0 - float(k) / steps
@@ -345,7 +346,7 @@ func _float_text(rig: Control, text: String, color: Color, size: int, life: floa
 	l.reset_size()
 	var p := _to_layer(_center(rig)) - Vector2(l.size.x / 2.0, 70.0 - y_off)
 	l.position = p
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(l, "position:y", p.y - 40.0, life * speed).set_ease(Tween.EASE_OUT)
 	tw.tween_property(l, "modulate:a", 0.0, 0.3 * speed).set_delay(maxf(0.0, life - 0.3) * speed)
 	tw.finished.connect(func() -> void: _free(l))
@@ -355,7 +356,7 @@ func _burst(at: Vector2, tint: Color, scale: float, additive: bool) -> void:
 	if s == null:
 		return
 	s.modulate.a = 0.0
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "scale", s.scale * 1.5, 0.20 * speed).set_ease(Tween.EASE_OUT)
 	tw.tween_property(s, "modulate:a", 0.95, 0.04 * speed)
 	tw.tween_property(s, "modulate:a", 0.0, 0.16 * speed).set_delay(0.04 * speed)
@@ -366,7 +367,7 @@ func _glow(at: Vector2, tint: Color, scale: float, life: float) -> void:
 	var s := _image("vfx_glow", at, tint, true, scale * 0.3)
 	if s == null:
 		return
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "scale", Vector2.ONE * scale * 1.1, life * speed)
 	tw.tween_property(s, "modulate:a", 0.0, life * speed).set_delay(life * 0.5 * speed)
 	tw.finished.connect(func() -> void: _free(s))
@@ -379,7 +380,7 @@ func _streak(from: Vector2, to: Vector2) -> void:
 		return
 	s.rotation = (to - from).angle()
 	s.scale = Vector2(maxf(0.5, from.distance_to(to) / 256.0), 1.0)
-	var tw := host.create_tween()
+	var tw := _tween()
 	tw.tween_property(s, "modulate:a", 0.0, 0.25 * speed).from(0.9)
 	tw.finished.connect(func() -> void: _free(s))
 
@@ -391,7 +392,7 @@ func _ground_ring(at: Vector2, tint: Color, scale: float, flat := true) -> void:
 	if flat:
 		s.scale.y *= 0.35        # seen on the ground, not facing the camera
 	var end := Vector2(2.1 * scale, (0.7 if flat else 1.6) * scale)
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "scale", end, 0.5 * speed).set_ease(Tween.EASE_OUT)
 	tw.tween_property(s, "modulate:a", 0.0, 0.5 * speed).from(1.0)
 	tw.finished.connect(func() -> void: _free(s))
@@ -401,7 +402,7 @@ func _dust(at: Vector2, tint: Color, scale: float) -> void:
 	var s := _image("vfx_dust", at - Vector2(0, 14), tint, false, 0.5 * scale)
 	if s == null:
 		return
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "scale", s.scale * 1.8, 0.6 * speed).set_ease(Tween.EASE_OUT)
 	tw.tween_property(s, "position:y", s.position.y - 26.0, 0.6 * speed)
 	tw.tween_property(s, "modulate:a", 0.0, 0.6 * speed).from(0.8)
@@ -413,7 +414,7 @@ func _mote(at: Vector2, tint: Color, tex: String, life: float, scale: float, dri
 	if s == null:
 		return
 	var v := velocity if velocity != Vector2.ZERO else Vector2(0, drift_y)
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "position", s.position + v * life * speed, life * speed)
 	tw.tween_property(s, "modulate:a", 0.0, life * speed).from(0.9)
 	tw.finished.connect(func() -> void: _free(s))
@@ -422,7 +423,7 @@ func _mote_to(from: Vector2, to: Vector2, tint: Color, tex: String, life: float,
 	var s := _image(tex, from, tint, true, scale)
 	if s == null:
 		return
-	var tw := host.create_tween().set_parallel(true)
+	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "position", _to_layer(to), life * speed).set_ease(Tween.EASE_IN)
 	tw.tween_property(s, "modulate:a", 0.0, 0.2 * speed).set_delay(maxf(0.0, life - 0.2) * speed)
 	tw.finished.connect(func() -> void: _free(s))
@@ -430,6 +431,38 @@ func _mote_to(from: Vector2, to: Vector2, tint: Color, tex: String, life: float,
 func _note(what: String) -> void:
 	trace.append(what)
 	shown.emit(what)
+
+func _tween() -> Tween:
+	_tweens = _tweens.filter(func(t: Tween) -> bool: return t.is_valid())
+	var t := host.create_tween()
+	_tweens.append(t)
+	return t
+
+## Stops everything now (a server snapshot arrived, or the screen is leaving): running tweens jump to their end so their waiters resume,
+## effect nodes are removed, and every Beast sprite and the shake root go back to rest.
+func finish_all() -> void:
+	for t in _tweens:
+		if t.is_valid() and t.is_running():
+			t.custom_step(100.0)
+	_tweens.clear()
+	if layer != null and is_instance_valid(layer):
+		for c in layer.get_children():
+			layer.remove_child(c)
+			c.queue_free()
+	live_nodes = 0
+	_shaking = false
+	_ctx = {}
+	if shake_root != null and is_instance_valid(shake_root):
+		shake_root.position = Vector2.ZERO
+	if rig_of.is_valid() and model != null:
+		for uid in model.units:
+			var spr := _sprite(_rig(uid))
+			if spr != null:
+				spr.position = Vector2.ZERO
+				spr.modulate = Color.WHITE
+				var m := spr.material as ShaderMaterial
+				if m != null:
+					m.set_shader_parameter("flash", 0.0)
 
 # --- plumbing ----------------------------------------------------------------------------------
 
