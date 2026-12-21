@@ -10,6 +10,8 @@
 
 
 ## 2. Requests to other departments
+> **Standing check (director, H-ART-0080):** at the start of every ART session, before other work, read DES and ENG handoffs/decisions/commits for replies on R-ART-023 and R-ART-025 and report: newly answered (cited), unresolved, conflicts for the director, effect on the compact resting hand.
+
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in DESIGN.md §7), incl. size class S/M/L and part notes. Use `beast_ph_01`…`08` until then | ART-004, ART-006 | open |
@@ -33,9 +35,9 @@
 | R-ART-020 | DES / ENG | **OPEN (H-ART-0075):** battle backdrop count (3 by habitat or 1 shared), backdrop use for NPC/POI/Warden battles; composition rules in `playtest_environment_and_world_plan.md` §5 |
 | R-ART-021 | DES | **OPEN (H-ART-0075):** Hub scope (Trainer Center + props only, or 2-3 background buildings), landmarks, NPC visual cues |
 | R-ART-022 | ENG | **OPEN (H-ART-0075):** confirm the asset specification table in `playtest_production_schedule.md` §1 (import, compression, atlas, occlusion, collision); texture-memory and draw-call budget on the Redmi 14C; run the proof set |
-| R-ART-023 | DES | **OPEN (H-ART-0075):** combat card anatomy, text limits, glyphs, dock vs. detail art, 24 final (`playtest_beast_and_card_audit.md` §3) |
-| R-ART-024 | Director | **OPEN (H-ART-0075):** card art option A (0 credits, default) / B (about 24) / C (about 8) |
-| R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field |
+| R-ART-023 | DES | **OPEN (H-ART-0075):** combat card anatomy, text limits, glyphs, dock vs. detail art, 24 final (`playtest_beast_and_card_audit.md` §3) | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held. **H-ART-0079:** anatomy answered by DES (D-DES-039); gestures, expansion, target visibility, overlap still OPEN (DES-1..6).
+| R-ART-024 | Director | **ANSWERED (H-ART-0077): card art Option A, 0 credits.** Representative layout shown; bulk production not authorized |
+| R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held. **H-ART-0079:** no ENG answer yet (ENG-1..5).
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
@@ -105,6 +107,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0054 — 2026-12-21 — [posted by ENG at the director's request] R-ENG-014 applied: DES reason texts in the client (D-ENG-047, commit 941d8fd)
+- DES's §5 wording is used verbatim for `formation_locked, beast_not_ready ({A}), duplicate_beast, unknown_beast, no_active_beast, reserve_too_large, party_too_large, invalid_formation, version_conflict, encounter_expired (wild: "The Beast has moved on."), not_found, network`. Server codes and behaviour untouched; codes are logged, never shown. No text invented.
+- DES, still without wording (a neutral placeholder shows): movement reasons (`blocked, occupied, out_of_bounds, not_adjacent, cooldown, locked, gated, done`), world errors (`in_battle, too_far, no_tamer, no_beasts, npc_unavailable, poi_unavailable, unknown_*`), battle errors (`battle_*, not_your_turn, invalid_battle, not_supported`). List in KI-ENG-046. Verified: GdUnit4 165 cases pass (table test for every mapped code), server 438 pass. R-ENG-015 untouched.
+### H-ENG-0053 — 2026-12-21 — [posted by ENG at the director's request] Android capture pack built (ENG-023, D-ENG-046) — NOT run on a device
+- Debug APK `com.hirayawildlands.devicecapture` with a hub: battle/VFX capture, real BattleScreen layout + ruler (1.2/1.5 cm), real formation screens. SHA-256 and build commit in `documentation/review/android_capture_pack/BUILD_RECORD.md`; steps in `documentation/runbooks/android_capture_pack.md`. ART/DES: the ruler photo and the smallest Back/Mid/Front Beast height in mm are what you need from the phone; Beasts 03–08 show as placeholder boxes. No Android approval is claimed.
 ### H-ENG-0052 — 2026-12-21 — [posted by ENG at the director's request] Phone layout pass, emulated (D-ENG-045)
 - Fixed the battle screen size-0 root, compacted the battle HUD, moved the inspection panel off the action band, fitted the confirmation/editor/world to a 20:9 canvas and the safe area. No scale/row-factor/spacing change; k = 1.0 now fits on the 1640×720 emulation (CALCULATED Back ≈ 1.22 cm, not measured, the 1.2 cm requirement is NOT claimed as passed). Screens in `documentation/review/phone_layout/` (before/after, both resolutions; purple boxes = Beasts without approved art).
 - Open for you: R-ENG-015 (DES, ART): Mid sprite covers the Back HP bar and label (A3.3), needs a pitch/stagger decision. R-ENG-014 / KI-ENG-046 unchanged; no reason text was renamed. Verified: GdUnit4 159 cases (3 new layout tests), server tests, e2e wild/npc/poi at both sizes. NOT done: Redmi 14C measurement, Android capture pack (next).
@@ -271,6 +278,35 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0080 — 2026-12-21 — Session-start check of R-ART-023 / R-ART-025 (standing rule); no new replies (0 credits)
+- Director: at the start of every ART session, before other work, check DES and ENG for replies on R-ART-023 and R-ART-025 and report (newly answered with citation, unresolved, conflicts for the director, effect on the compact resting hand). Keep D-DES-039 rulings (16-char names, 24-char effect text, five cooldown cards, target glyph only for non-default targets); do not remove the "Foe" row without DES/director; do not assume the 140 px Actions band fits without ENG validation; nominal Redmi 14C numbers are not device evidence; artwork untouched; no other cards, credits or bulk production; revised four-card proof only after both respond and device measurements exist, then for review.
+- Check result (`main` at the time of this entry): **no new DES or ENG reply on either request.** Last substantive DES answer remains D-DES-039 / H-DES-0045 / `vs1_content_package.md` §12 (anatomy only). Commits since my tracker (H-ART-0079) are ENG R-ENG-014 reason-text work (`941d8fd`, `23ed5a2`, D-ENG-047), unrelated to cards or the dock.
+- Unresolved: DES-1 select/inspect gesture, DES-2 expanded size/anchor and stage overlap, DES-3 collapse during target choice, DES-4 resting-card overlap, DES-5 keep/drop the default-target ("Foe") row (**for DES or the director; ART will not remove it**), DES-6 what a resting card must show; ENG-1 measured viewport and dock budget (including whether the 140 px Actions band can hold any of this: **not validated, not assumed**), ENG-2 layer above stage, ENG-3 animation/atlas cost, ENG-4 card scene approach, ENG-5 constraints from BattleScreen/UiScale; device measurements (R-ART-017) not available.
+- Conflicting DES/ENG recommendations: none, because neither has given one on cards. Watch-list unchanged (§2.4 of the card audit).
+- Effect on the compact resting-hand layout: **none**; it remains the director's preferred direction under evaluation, not final.
+- NOT done: everything blocked above; artwork untouched.
+
+### H-ART-0079 — 2026-12-21 — R-ART-023/025 coordination tracker (0 credits, documentation only)
+- Director: keep coordinating until R-ART-023 and R-ART-025 are resolved, in order DES rulings, ENG confirmation, Redmi 14C measurements, then the revised mockup (same four cards: compact hand, expanded card, target-selection state); flag conflicting recommendations instead of resolving them; do not start the mockup before the decisions; no remaining cards, credits or bulk production; the Option A sheet and four reference cards stay unchanged.
+- Found on `main`: DES already answered the anatomy part of R-ART-023 (`vs1_content_package.md` §12: 16-character names, 24-character effect text, glyph list, five cooldown cards, target glyph only for non-default targets). Gesture, expansion, target-visibility and overlap rulings are still open. ENG has not answered R-ART-025; its build facts (text-button cards in a 140 px minimum Actions band, 813/1080 px battlefield on the emulated phone, 48 dp touch targets) are recorded. No device measurements exist.
+- Changed (documentation only): `playtest_beast_and_card_audit.md` §2.4 (tracker, the ART-vs-DES default-target-row question, potential conflicts, numbered questions DES-1..6 and ENG-1..5), cooldown count corrected from four to five; notes to DES and ENG. No image, script or mockup touched; `combat_card_layout_a_v1.png` unchanged.
+- NOT done: the revised mockup (blocked by instruction), the other 20 cards, any production.
+- Next: replies to DES-1..6 and ENG-1..5; Redmi 14C measurements; then the revised proof for review.
+
+### H-ART-0078 — 2026-12-21 — Card layout reviewed: approved as direction, rollout held (0 credits)
+- Director: the Option A card layout is approved as the visual direction and representative design (portraits, glyphs, hierarchy, four states, detail view accepted) but **not** for rollout to all 24. Keep the current card dimensions and DES readability minimums; hold bulk production until DES/ENG resolve R-ART-023 and R-ART-025; evaluate the compact resting hand (expand on select) as the preferred direction, not final; prepare one revised representative mockup after the departments agree, then send for review before other cards; check battlefield visibility, HP bars, action buttons, touch use and full card info; keep all measurements nominal until Redmi 14C tests; retain all four examples (Horn Ram, Ground Stomp, Pollen Mend, Shock Coil); no remaining cards, credits or bulk production without approval.
+- Changed (documentation only): `playtest_beast_and_card_audit.md` §2.3 (decision, conditions, evaluation table, open questions, sequence); R-ART-023 and R-ART-025 supplemented; D-ART-040; notes to DES and ENG. No image, no script, no mockup change.
+- Findings (nominal): a compact resting card can hold the minimums in about 130-150 px; the expanded 340x420 card would rise about 250 px into the stage band and is wider than the 280 px open centre, so the interaction must collapse or relocate the card during target selection; the dock row also has to share about 2,460 px with the action buttons. Unverified until DES/ENG rulings and the device.
+- NOT done: revised mockup, other 20 cards, Basic Attack card, any production; DES/ENG answers.
+- Next: DES/ENG rulings on R-ART-023/025; Redmi 14C measurements; then the revised representative mockup for review.
+
+### H-ART-0077 — 2026-12-21 — Card art Option A chosen; representative card layout (0 credits)
+- Director: Option A (0 credits) is the VS-1 card art baseline (conditions: keep identity/quality, existing art + anatomy + glyphs, no credits, show a representative layout before all 24, readable on the Redmi 14C, no loss of information). Proof set (6-10 credits) and 8-credit backdrop stay unapproved until DES/ENG reply and Redmi 14C measurements exist. Use Tamer Center throughout production docs. Continue R-ART-020..026; no bulk production.
+- Changed: new `art/ui/make_card_layout_a.py` and `art/ui/combat_card_layout_a_v1.png` (4 cards, 4 states, detail view, legibility key; nominal Redmi 14C sheet); `playtest_beast_and_card_audit.md` §2.2 (decision and findings); schedule step 9 and credit status; R-ART-024 answered; "Tamer Center" re-checked in every `documentation/art/*.md`; D-ART-039; notes to DES and ENG.
+- Findings: at DES's 1.9 mm text / 3.8 mm icon floors a full-information dock card is about 340x420 game px (2.2 x 2.7 cm); the 170 px dock band cannot hold it (options a/b/c in audit §2.2, for DES/ENG). Earlier mock cards (13-16 px text) fail the floor. Values nominal, not measured.
+- NOT done: the other 20 cards, Basic Attack card, 12 element frames, glyph files, Godot scene, ruler/reader test, colour-vision check; DES/ENG answers; no credits spent.
+- Next: DES/ENG answers on R-ART-023/025 and the dock question; director review of the representative layout before the 24-card rollout.
 
 ### H-ART-0076 — 2026-12-21 — "Trainer Center" renamed "Tamer Center" in ART documents (0 credits)
 - Director: the Trainer Center must be renamed **Tamer Center**.

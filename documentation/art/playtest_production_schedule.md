@@ -38,7 +38,7 @@ Calendar dates are **not** given because the pipeline rates (hours per asset) ha
 | 6 | Player Tamer layers (2 body, 3 hair, 2 outfit; recolors procedural) + idle/walk x4 | P0 | ENG rig/shader (E: palette-map owner) | 30-48 | |
 | 7 | 4 NPC Tamers (outfit/hair layers, silhouette cues), exclamation cue, Warden portrait | P0 | step 6 | 30-48 (incl. portrait 3) | |
 | 8 | Battle backdrops: forest final layers, river/lake and cave sets, `stage__shadow` | P0 | Gate 0 (scale), director credit approval (8 requested) | 8-14 | |
-| 9 | Combat cards: frame, gem, glyph set (0 credits), art window per option A | P0 | R-ART-023/024/025 | 0 (A) / about 24 (B) | |
+| 9 | Combat cards: frame, gem, glyph set, art windows, **Option A chosen (0 credits)**; representative layout shown (`ui/combat_card_layout_a_v1.png`), the other 20 wait for approval and DES/ENG answers | P0 | R-ART-023/025 (024 answered) | **0** | |
 | 10 | UI kit finish: status icons, element icons, action icons, HP/AP bars, formation screen art, party panel dim state | P0 | ENG UI scaling | 0-6 | |
 | 11 | Beast integration validation: import, anchors, VFX overlay, contrast on 3 backdrops, Stinkbloom shader, colour-vision check | P0 | steps 8, ENG | 0 | **Gate 3: all 8 Beasts pass on all 3 backdrops on the Redmi 14C** |
 | 12 | Element VFX for the 7 roster elements finalised (some exist); capture, hit, faint, encounter cues | P0 | ENG VFX build | 0-10 | |
@@ -57,7 +57,7 @@ Calendar dates are **not** given because the pipeline rates (hours per asset) ha
 | P1 (menu art 6-12 + card art 8-24) | 14-36 |
 | P2 | 10-25 |
 **Reading:** the P0 package **fits the 185 remaining credits only at the low end**, with no margin for retries on 100+ assets. At the high end the shortfall is about 55 credits (about $4.4 at $0.08/credit); P1/P2 would add 25-60. Four levers exist **without** a new decision on style: (1) kitbash and re-colour (a tree variant is a flip, re-tint and scale of another), (2) paint fewer unique families and reuse across habitats (rock, log, fence), (3) procedural/local composition for ground and atmosphere (0 credits), (4) card art option A. A fifth lever, topping up credits (the plan already assumed 460-610 total for VS-1, KI-ART-003), needs the director. **No credit is spent or committed by this plan.** The ₱8,300 art budget (CA) is not reallocated.
-**Decision requested (R-ART-026, director):** (a) authorize the **8-credit backdrop request** once scale is reconciled, and the **proof set** (about 6-10 credits) once ENG answers E-1..E-3; (b) card art option; (c) whether to top up credits or cut scope if the high end materialises.
+**Director status (H-ART-0077):** card art = Option A, 0 credits. The proof set (about 6-10 credits) and the 8-credit backdrop request are **not approved**: they need separate approval after DES and ENG respond and the Redmi 14C measurements exist. No bulk production authorized. **Decision still requested (R-ART-026, director):** (a) authorize the **8-credit backdrop request** once scale is reconciled, and the **proof set** (about 6-10 credits) once ENG answers E-1..E-3; (b) card art option; (c) whether to top up credits or cut scope if the high end materialises.
 
 ## 5. Placeholder register: every placeholder to be replaced before the external playtest
 | ID | Placeholder today | Replaced by | Tier | Status |

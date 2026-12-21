@@ -17,21 +17,43 @@ const TITLE := "Your formation"
 const LINE := "Positions cannot change once the battle starts."
 const WILD_STAYS := "The Beast will still be here."
 const POSITION_NAMES := {"front": "Front", "mid": "Mid", "back": "Back"}
-## Server reason codes -> player text. DES maps the final wording (U4); these are neutral placeholders.
+## Server reason codes -> player text: DES's approved wording, verbatim (documentation/design/vs1_first_session.md §5, answers R-ENG-014).
+## `{A}` is a species name. The codes stay available for logs; players never see a code. Codes without an approved text are NOT in this table
+## (they fall back to `FALLBACK_TEXT`, a neutral ENG placeholder, and are listed in KI-ENG-046).
 const ERROR_TEXT := {
-	"formation_locked": "Positions cannot change once the battle starts.",
-	"beast_not_ready": "A fainted or resting Beast cannot be placed.",
+	"formation_locked": "Positions can't be changed once the battle has started.",
+	"beast_not_ready": "{A} can't be placed: it is fainted or resting.",
 	"duplicate_beast": "A Beast can hold only one position.",
-	"unknown_beast": "That Beast is not available.",
-	"no_active_beast": "At least one position needs a Beast.",
-	"reserve_too_large": "The reserve holds at most three Beasts.",
-	"party_too_large": "A party holds at most six Beasts.",
-	"invalid_formation": "That formation cannot be used.",
-	"version_conflict": "Your formation changed elsewhere. Reloaded.",
-	"encounter_expired": "That encounter is over.",
-	"not_found": "That encounter is no longer available.",
-	"network": "Cannot reach the server.",
+	"unknown_beast": "That Beast can't be used right now.",
+	"no_active_beast": "Place at least one Beast in a position.",
+	"reserve_too_large": "Your reserve holds up to 3 Beasts.",
+	"party_too_large": "A party holds up to 6 Beasts.",
+	"invalid_formation": "That formation can't be used. Check the positions.",
+	"version_conflict": "Your formation was changed somewhere else. It has been reloaded.",
+	"encounter_expired": "This encounter has ended.",
+	"not_found": "That encounter isn't available any more.",
+	"network": "Can't reach the server. Try again.",
 }
+const ENCOUNTER_EXPIRED_WILD := "The Beast has moved on."      # DES: the wild variant of encounter_expired
+const FALLBACK_TEXT := "That did not work. Try again."          # PLACEHOLDER, not DES wording: used for codes DES has not mapped
+
+## The player-facing text for a reason code. `species` names the Beast for `{A}` (beast_not_ready); `kind` is the encounter kind ("wild" gets its own
+## line for encounter_expired). The technical code is logged, never returned to the player.
+static func error_text(code: String, species := "", kind := "") -> String:
+	if code == "":
+		return ""
+	if code == "encounter_expired" and kind == "wild":
+		return ENCOUNTER_EXPIRED_WILD
+	if not ERROR_TEXT.has(code):
+		print("[reason] %s has no approved player text" % code)
+		return FALLBACK_TEXT
+	var t: String = ERROR_TEXT[code]
+	if t.contains("{A}"):
+		if species == "":
+			print("[reason] %s: Beast unknown, no approved text without a name" % code)
+			return FALLBACK_TEXT
+		t = t.replace("{A}", beast_name(species))
+	return t
 
 var mode: Mode = Mode.EDIT
 var api: Node                                 # ApiClient (MODE_EDIT)
@@ -47,9 +69,6 @@ var _busy := false
 var _root: VBoxContainer
 var _status: Label
 var _body: HBoxContainer
-
-static func error_text(code: String) -> String:
-	return str(ERROR_TEXT.get(code, "That did not work. Try again."))
 
 static func beast_name(species_id: String) -> String:
 	return BattleEventPlayer._pretty(species_id)
@@ -123,10 +142,16 @@ func _rebuild() -> void:
 	_body.add_theme_constant_override("separation", 24)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_root.add_child(_body)
+	var scroll := ScrollContainer.new()               # the lists scroll (touch drag) so Fight / Save / Close stay on screen on a short phone
+	scroll.name = "Scroll"
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_body.add_child(scroll)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_theme_constant_override("separation", 10)
-	_body.add_child(left)
+	scroll.add_child(left)
 	_build_positions(left)
 	_build_reserve(left)
 	if mode == Mode.EDIT or _editing:
@@ -325,9 +350,24 @@ func _on_unassigned(id: String) -> void:
 	_selected = id if _selected != id else ""
 	_after_edit()
 
+## Species of the Beast the player just tried to place (for the {A} of beast_not_ready).
+func _selected_species() -> String:
+	return str(model.beasts[_selected].speciesId) if _selected != "" and model.beasts.has(_selected) else ""
+
+## Species of the first placed Beast that is not ready (the server refused a formation that holds one).
+func _first_unready_species() -> String:
+	var ids: Array = []
+	for p in FormationModel.POSITIONS:
+		ids.append(model.positions[p])
+	ids.append_array(model.reserve)
+	for id in ids:
+		if id != "" and model.beasts.has(id) and not model.is_ready(id):
+			return str(model.beasts[id].speciesId)
+	return ""
+
 func _report(code: String) -> void:
 	if _status != null:
-		_status.text = "" if code == "" else error_text(code)
+		_status.text = error_text(code, _selected_species())
 
 func _after_edit() -> void:
 	if mode == Mode.CONFIRM:
@@ -354,7 +394,7 @@ func _on_fight() -> void:
 func show_error(code: String) -> void:
 	_busy = false
 	if _status != null:
-		_status.text = error_text(code)
+		_status.text = error_text(code, _first_unready_species(), str(setup.get("kind", "")))
 
 ## MODE_EDIT: stores the default formation on the server. Combat never writes this (formation_setup.md §4.4).
 func save_default() -> void:
@@ -369,4 +409,4 @@ func save_default() -> void:
 		_status.text = "Formation saved."
 		saved.emit(r.data.formation)
 	else:
-		_status.text = error_text(str(r.code))
+		_status.text = error_text(str(r.code), _first_unready_species())
