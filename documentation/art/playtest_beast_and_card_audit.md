@@ -122,3 +122,6 @@ Status as of the latest `main`. **Conflicts between departments are flagged here
 
 ## 4. Data changes affecting the card set (H-ART-0083)
 D-DES-041 (director-approved for the playtest): `card_leaf_dart` is now **cost 2, power 14** in `data/cards/card_leaf_dart.json` and `design/cards.md`. The table in §2.1 above was copied before this change and still shows Leaf Dart at cost 1; the data wins. Leaf Dart is not one of the four reference cards; its cost gem and power number are applied when the remaining cards are made (not now).
+
+## 5. Card design assumptions updated (H-ART-0084)
+Director-accepted: compact resting cards are text-and-glyph only (no Beast art); expanded/detail view keeps full Beast artwork; Leaf Dart will use cost 2 and power 14 when produced; H3b (guided-fight hint) is an extra dock requirement with no placement assumed. Written layout proposal: `card_dock_layout_proposal.md`. DES-1..6 and ENG-1..5 stay tracked; no visual proof until ENG confirms viewport and dock constraints and DES resolves the interaction questions.
