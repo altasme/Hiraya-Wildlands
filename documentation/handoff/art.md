@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-004: **M3 approved by the director; beast_ph_01 sliced, rigged (7 parts, 6 clips), portrait and card built and verified (H-ART-0029). Awaiting director review of the rig before ART-010 (other 7 Beasts).** Style change proposal awaiting review: `documentation/art/style_guide_change_proposal_01.md` Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-004: **M3 approved by the director; beast_ph_01 sliced, rigged (7 parts, 6 clips), portrait and card built and verified (H-ART-0029). Director approved the proof (D-ART-008); known limits still open; ART-010 (other 7 Beasts) not started, needs go-ahead.** Style change proposal awaiting review: `documentation/art/style_guide_change_proposal_01.md` Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -55,6 +55,9 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0030 — 2026-12-21 — Director approved beast_ph_01 rig proof
+- Recorded D-ART-008 in `documentation/decisions.md`; updated Current state. No assets changed, 0 credits. NOT done: the H-ART-0029 problems list is unchanged; ART-010 not started
+- Affects: none
 ### H-ART-0029 — 2026-12-21 — beast_ph_01 (PH_Sprigdeer) sliced, rigged, animated (ART-004)
 - Task: ART-004 after director approval of M3. Brief: DES Beast 1 (7 parts: head, ears, crest, torso, front legs, hind legs, tail fan; size class S)
 - Changed: `client/assets/beasts/beast_ph_01/` (`__rig.tscn`, `__parts.png` 1024x223, `__portrait.png` 512x512, `__card.png` 512x720, plus Godot import files), `client/assets/beasts/beast_rig.gd` (relays `anim_event`; copy of the placeholder script, ENG may replace), `client/assets/_pipeline/` (slice_beast_ph_01.py, build_beast_ph_01.gd, check_beast_ph_01.gd, render_beast_ph_01.gd, layout json), `documentation/art/concepts/art004_beast_ph_01_rig_poses.png`, tracker, this file. 0 credits spent (18 of 250). Hours not measured
