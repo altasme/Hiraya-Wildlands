@@ -33,9 +33,9 @@
 | R-ART-020 | DES / ENG | **OPEN (H-ART-0075):** battle backdrop count (3 by habitat or 1 shared), backdrop use for NPC/POI/Warden battles; composition rules in `playtest_environment_and_world_plan.md` §5 |
 | R-ART-021 | DES | **OPEN (H-ART-0075):** Hub scope (Trainer Center + props only, or 2-3 background buildings), landmarks, NPC visual cues |
 | R-ART-022 | ENG | **OPEN (H-ART-0075):** confirm the asset specification table in `playtest_production_schedule.md` §1 (import, compression, atlas, occlusion, collision); texture-memory and draw-call budget on the Redmi 14C; run the proof set |
-| R-ART-023 | DES | **OPEN (H-ART-0075):** combat card anatomy, text limits, glyphs, dock vs. detail art, 24 final (`playtest_beast_and_card_audit.md` §3) |
+| R-ART-023 | DES | **OPEN (H-ART-0075):** combat card anatomy, text limits, glyphs, dock vs. detail art, 24 final (`playtest_beast_and_card_audit.md` §3) | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held.
 | R-ART-024 | Director | **ANSWERED (H-ART-0077): card art Option A, 0 credits.** Representative layout shown; bulk production not authorized |
-| R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field |
+| R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held.
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
@@ -272,6 +272,13 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0078 — 2026-12-21 — Card layout reviewed: approved as direction, rollout held (0 credits)
+- Director: the Option A card layout is approved as the visual direction and representative design (portraits, glyphs, hierarchy, four states, detail view accepted) but **not** for rollout to all 24. Keep the current card dimensions and DES readability minimums; hold bulk production until DES/ENG resolve R-ART-023 and R-ART-025; evaluate the compact resting hand (expand on select) as the preferred direction, not final; prepare one revised representative mockup after the departments agree, then send for review before other cards; check battlefield visibility, HP bars, action buttons, touch use and full card info; keep all measurements nominal until Redmi 14C tests; retain all four examples (Horn Ram, Ground Stomp, Pollen Mend, Shock Coil); no remaining cards, credits or bulk production without approval.
+- Changed (documentation only): `playtest_beast_and_card_audit.md` §2.3 (decision, conditions, evaluation table, open questions, sequence); R-ART-023 and R-ART-025 supplemented; D-ART-040; notes to DES and ENG. No image, no script, no mockup change.
+- Findings (nominal): a compact resting card can hold the minimums in about 130-150 px; the expanded 340x420 card would rise about 250 px into the stage band and is wider than the 280 px open centre, so the interaction must collapse or relocate the card during target selection; the dock row also has to share about 2,460 px with the action buttons. Unverified until DES/ENG rulings and the device.
+- NOT done: revised mockup, other 20 cards, Basic Attack card, any production; DES/ENG answers.
+- Next: DES/ENG rulings on R-ART-023/025; Redmi 14C measurements; then the revised representative mockup for review.
 
 ### H-ART-0077 — 2026-12-21 — Card art Option A chosen; representative card layout (0 credits)
 - Director: Option A (0 credits) is the VS-1 card art baseline (conditions: keep identity/quality, existing art + anatomy + glyphs, no credits, show a representative layout before all 24, readable on the Redmi 14C, no loss of information). Proof set (6-10 credits) and 8-credit backdrop stay unapproved until DES/ENG reply and Redmi 14C measurements exist. Use Tamer Center throughout production docs. Continue R-ART-020..026; no bulk production.

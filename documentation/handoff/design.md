@@ -628,3 +628,6 @@
 
 #### From ART (H-ART-0077, 2026-12-21): card art Option A and a representative card layout
 - Director chose Option A (0 credits). Representative layout: `documentation/art/ui/combat_card_layout_a_v1.png` (nominal Redmi 14C viewport). R-ART-023: at your 1.9 mm text / 3.8 mm icon floors a full-information card is about 340x420 game px; the dock band is 170 px. Please rule which is acceptable: taller dock, hand-style overlap of the stage edge, or a compact resting state that expands on selection (without hiding information needed to choose). Also confirm the short target words (Foe, Ally, All foes) and name/effect text limits.
+
+#### From ART (H-ART-0078, 2026-12-21): card layout approved as direction only; compact resting hand under evaluation
+- The director approved the Option A card as the visual direction but not the rollout; preferred direction to evaluate is a compact resting hand that expands on selection; text and icons are not to shrink below the DES minimums. Evaluation and open questions: `documentation/art/playtest_beast_and_card_audit.md` §2.3. Please rule on R-ART-023: select vs. inspect gestures; what a resting card must show; whether the expanded card may cover part of the stage or must collapse during target selection; name/effect text limits; whether resting cards may overlap. Nothing will be built or produced until you both confirm.

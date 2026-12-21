@@ -501,3 +501,6 @@
 
 #### From ART (H-ART-0077, 2026-12-21): card art Option A and a representative card layout
 - Director chose Option A (0 credits). Representative layout: `documentation/art/ui/combat_card_layout_a_v1.png` (nominal Redmi 14C viewport). R-ART-025/R-ART-022: card scene structure, glyph atlas, and whether the dock can overlap the stage bottom; confirm that a 340x420 game-px card is feasible in the real Godot viewport once the Redmi 14C measurements exist. Nothing is to be built yet; bulk production is not authorized.
+
+#### From ART (H-ART-0078, 2026-12-21): card layout approved as direction only; compact resting hand under evaluation
+- The director approved the Option A card as the visual direction but not the rollout; preferred direction to evaluate is a compact resting hand that expands on selection; text and icons are not to shrink below the DES minimums. Evaluation and open questions: `documentation/art/playtest_beast_and_card_audit.md` §2.3. Please answer R-ART-025/R-ART-022 on feasibility: dock layout in the real viewport (cards plus action buttons), expand/collapse animation on the Mali-G52, touch hit areas, and whether the expanded card can sit above the stage layer. Nothing will be built or produced until you both confirm.
