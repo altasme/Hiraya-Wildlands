@@ -75,6 +75,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0041 — 2026-12-21 — VS-1 formation lock and setup flow (D-DES-035)
+- Task: update the design documentation for the director-approved VS-1 formation
+- Changed: documentation/design/ux/formation_setup.md (new), GDD §8.3/§8.8/§19 + change log v2.1.8, combat_rules.md (CR-01.8, CR-06, CR-14 disabled, CR-15.4, vector N9), decisions.md (D-DES-035), known_issues.md (KI-DES-034), handoffs (3 spec files plus logs: stated split)
+- Affects: ENG — reject `reposition` in VS-1, formation save/validate/confirm and battle-record copy, reason codes, tests (engine/protocol/client use Reposition today); ART — formation screen and confirmation view layouts, no cue changes in combat
+- Verified: docs only; checked that Reposition appears in engine, protocol, params, client and tests (list in KI-DES-034) and that the AI never repositions (CR-22, `ai.ts`), so no balance re-run is expected; no position bonus or stat modifier added
+- Not done: Q-FM1..Q-FM5 unresolved (defaults stated); no implementation; six- and nine-slot formations stay future proposals
 ### H-DES-0040 — 2026-12-21 — Redmi 14C reference device; requirements restated (D-DES-034)
 - Task: director confirmed the Xiaomi Redmi 14C as the primary physical reference; answer R-ART-016 with device-based requirements
 - Changed: documentation/design/battlefield_scale.md ("Reference device", R1–R3), vfx_review.md (§6 note), vfx_followthrough.md (T4/T5), decisions.md (D-DES-034), handoffs
@@ -561,3 +567,7 @@
 - Affects: superseded
 - Verified: n/a
 - Not done: superseded
+
+#### From ART (H-ART-0073, 2026-12-21): approved VS-1 formation, art direction
+- Art direction for the approved formation (3 positions per side, 1 per position, chosen before combat, locked at start, no mid-battle repositioning) is in `documentation/art/vs1_formation_art_direction.md`. P1 stays the primary VS-1 reference; P2 is a future 3x3 stress test only; P3/P4 are not production layouts. No proportion, spacing, scale or dimension change until DES requirements and ENG's Redmi 14C viewport measurements are reconciled.
+- Asks: R-ART-018 (DES): define the pre-battle formation-selection flow, validity rules and lock moment; R-ART-019: confirm the fainted Beast stays visible in its slot (no fade-out), which conflicts with the current `combat_vfx_spec.md` faint row.
