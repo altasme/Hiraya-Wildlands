@@ -1,27 +1,51 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing yet (department not started)
-- Ready for others: nothing yet
-- Blocked by: nothing
-- Next task: ENG-001 (Godot project, folder skeleton, CI)
+- Working on: ENG-001a/b/c built (skeleton, pinned toolchain, CI); waiting for first GitHub CI run
+- Ready for others:
+  - Godot project `client/project.godot` on **Godot 4.8-stable** — install with `tools/setup_godot.sh` (never "latest")
+  - Folder skeleton per TECHNICAL_ARCHITECTURE §2; `data/_schema/` reserved for ENG
+  - Server workspace (Node 26.15.1, `npm ci && npm run check`)
+  - Display/texture spec for ART (D-19 + D-ENG-005), see Notes for ART
+- Blocked by: `main` branch missing on GitHub (KI-ENG-001) — PR flow can't start
+- Next task: ENG-002 (JSON Schemas + `tools/validate_data` + CI step)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
 | R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B, to test the loader | ENG-002 | open |
+| R-ENG-003 | DES | Confirm damage rounding and order (GDD §8.10): is the result floored after variance? Where do Empower, Defend, Guard and `max(1, …)` apply? Provisional rule D-ENG-004: floor every step, power×ATK/DEF → attack_mod → Empower → variance → Defend → Guard → max(1) last. Please put the answer in `documentation/design/combat_rules.md` (DES-004) | ENG-008 | open |
+| R-ENG-004 | DES | In DES-003 economy config, include `withdrawal.fee_bps: 1000` and `withdrawal.min_gross_centavos: 100000` (the client's 10% and ₱1,000). Field names are provisional until the ENG-002 schema lands | ENG-021 | open |
 
 ## 3. Notes for other departments
 ### For ART
-- Until ENG-012 lands, put assets under `client/assets/` at the paths in ART brief §5; the importer will follow that convention.
+- **Answer to R-ART-002** (you close the row in your file): base resolution 1920×1080, stretch
+  `canvas_items`, aspect `expand` (D-19, PROPOSED). Max texture size **2048×2048** per texture or
+  atlas (D-ENG-005, PROPOSED; matches your brief's atlas limit). Renderer is Compatibility on desktop
+  and Android; Android is sensor-landscape. `tools/validate_assets` (ENG-012) will enforce the limit.
+- Engine is Godot **4.8-stable**. Open the project only with that version; `tools/setup_godot.sh`
+  installs it (Linux). Other OS: download exactly `4.8-stable` from the Godot archive.
+- `client/assets/` is yours and doesn't exist yet; create it with ART-003.
 ### For DES
 - Data goes in `data/<type>/<id>.json`; economy values in `data/economy/` (server-only). Schemas will live in `data/_schema/`; don't edit those.
 - Back end is PROPOSED as TypeScript/Node + PostgreSQL (D-06); see `documentation/TECHNICAL_ARCHITECTURE.md`.
+- Withdrawal fee and minimum are now read from economy config (D-ENG-007); values stay the client's.
 ### For ENG
-- (own notes)
+- Pins live in `tools/godot_pins.env` (Godot, GdUnit4) and `.nvmrc` (Node). Change a pin only with a re-run of both suites and a decision row.
+- Client tests: `cd client && GODOT_BIN=<path> ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test` (run `--import` once first).
+- Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0003 — 2026-12-21 — ENG-001a: Godot project pinned to 4.8-stable
+- Task: ENG-001a (split approved, D-ENG-003)
+- Changed: client/project.godot, tools/godot_pins.env, tools/setup_godot.sh, .gitignore, folder skeleton (`.gitkeep`)
+- Why: pin the engine (D-02 → D-ENG-001) and give dev and CI one install path
+- Affects: ART — open the project only with Godot 4.8-stable; display/texture spec in Notes for ART (answers R-ART-002). DES — none.
+- Ack: R-ART-002 answered (ART closes it)
+- Verified: setup script downloads and SHA-512-checks the Godot zip, confirms build `4.8.stable.official.6b1d9928d`; `--headless --import` exits 0
+- Not done: export templates are pinned but not installed or used (ENG-018); no export presets; no autoloads or scenes
+
 ### H-ENG-0002 — 2026-12-21 — Architecture baseline per client direction
 - Task: setup
 - Changed: documentation/TECHNICAL_ARCHITECTURE.md, documentation/departments/ENGINEERING.md, documentation/implementation_status.md
