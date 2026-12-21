@@ -207,6 +207,13 @@
 - Next: ENG-009
 
 
+### H-ART-0061 — 2026-12-21 — Client feedback: Beast enhancement, Mudhorn probe (zero credits)
+- Client: enhance existing Beasts (premium look) without redesign; probe on one Beast first; no extra credits or vendor costs.
+- Delivered: `documentation/art/enhancement/beast_enhancement_plan.md`, `enhance_local_probe.py`, `probe_mudhorn_compare.png`, `probe_mudhorn_local_v1.png`. Approved assets unchanged. **0 credits spent (195 left).**
+- Result: local relight/rim/grain gives only a small lift; anatomy, face, textures and materials cannot be improved without generation or paint-over. Honest verdict: not the premium upgrade yet.
+- Proposed (not approved): up to 3 credits for a reference-guided Mudhorn regeneration at 1536x1152; roll-out ~21 credits only after review. API support for image-conditioned generation is unverified.
+- NOT done: any generated enhancement, Godot/Android check, other 7 Beasts.
+- Next: director approves the 3-credit Mudhorn probe or another route.
 ### H-ART-0060 — 2026-12-21 — Background A approved as visual direction: battlefield production plan (pre-production submission)
 - Director: background A approved as the visual direction only; produce a slot-count-agnostic plan; DES feedback on the 3x3 mockups to be addressed; no extra credits. **0 credits spent (55 of 250, 195 left).** Mockups are not final UI; 3x3 is not a rule; future combat stages not approved.
 - Delivered: `documentation/art/battlefield_production_plan.md` (composition, zones with pixel bands, asset breakdown and dimensions, desktop/Android considerations, estimate, dependencies, DES finding table); mockups `ui/ui_battle_vs1_v4.png`, `ui_battle_vs1_android_v4.png`, `ui_battle_3x3_desktop_v4.png`, `ui_battle_3x3_android_v4.png`, `ui_battlefield_zones_v4.png` (generator `make_v4_battlefield.py`). DES items: status icons + turns on plates, no sprite/plate overlap, FRONT/MID/BACK labels, default-target marker, turn strip window + scroll + "+N".
