@@ -52,6 +52,7 @@ services:
     command: ["node", "server/apps/realtime/src/main.ts"]
     environment:
       PORT: "3001"
+      ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?set ACCESS_TOKEN_SECRET in .env (32+ characters)}
       DATABASE_URL: postgres://hiraya_app:${HIRAYA_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-hiraya}
     depends_on:
       migrate:

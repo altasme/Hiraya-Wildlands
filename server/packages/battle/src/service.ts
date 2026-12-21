@@ -1,0 +1,165 @@
+// Battle service (ENG-010a): stores every battle, applies player commands through the core engine, plays the AI side,
+// and writes a snapshot + log row per resolved action in one transaction (CR-20). Transport-agnostic: the realtime
+// gateway (ENG-010b) calls this. The server decides everything; the client only sends commands (CLAUDE.md §4).
+import type pg from "pg";
+import {
+  applyCommand, chooseCommand, createBattle, legalActions, stateRng,
+  type AiProfile, type BattleConfig, type BattleEvent, type BattleResult, type BattleState, type CombatData, type Command, type LegalAction,
+} from "../../core/src/index.ts";
+
+export class BattleError extends Error {
+  readonly code: string;
+  readonly status: number;
+  constructor(code: string, status: number, message: string) {
+    super(message);
+    this.code = code;
+    this.status = status;
+  }
+}
+export interface BattleView { id: string; kind: string; status: "active" | "ended"; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
+/** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
+export type BattleContext = { npc: string } | { poi: string };
+export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; /** the final state: current HP of every unit */ state: BattleState; at: Date }
+export interface BattleDeps {
+  pool: pg.Pool; data: CombatData; now?: () => Date;
+  /** runs inside the transaction that ends a battle, so what it writes (defeat flags, rematch times) commits or rolls back with the result */
+  onEnd?: (c: pg.PoolClient, e: BattleEnded) => Promise<void>; /** wild battles idle this long end as fled (CR-20, PROPOSED 10 min) */ wildIdleMs?: number }
+export const WILD_IDLE_MS = 10 * 60 * 1000;
+
+interface Row { id: string; account_id: string; context: BattleContext | null; kind: string; status: "active" | "ended"; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
+type Entry = { seq: number; actor: "player" | "ai" | "system"; command: unknown; events: BattleEvent[] };
+const MAX_AI_STEPS = 1000;
+
+export class BattleService {
+  private readonly pool: pg.Pool;
+  private readonly data: CombatData;
+  private readonly now: () => Date;
+  private readonly wildIdleMs: number;
+  private readonly onEnd: BattleDeps["onEnd"];
+  constructor(d: BattleDeps) {
+    this.pool = d.pool;
+    this.data = d.data;
+    this.now = d.now ?? (() => new Date());
+    this.wildIdleMs = d.wildIdleMs ?? WILD_IDLE_MS;
+    this.onEnd = d.onEnd;
+  }
+
+  /** Creates a battle for the account (called by the encounter manager, ENG-013). The account controls the `player` side; the AI the `enemy` side. */
+  async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive", context: BattleContext | null = null): Promise<{ view: BattleView; events: BattleEvent[] }> {
+    if (config.kind === "pvp") throw new BattleError("not_supported", 400, "PvP rooms are not built yet");
+    let created;
+    try { created = createBattle(config, this.data); } catch (e) { throw new BattleError("invalid_battle", 400, (e as Error).message); }
+    const state = created.state;
+    const entries: Entry[] = [];
+    const events = [...created.events];
+    this.playAi(state, aiProfile, entries, events);
+    const c = await this.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const ins = await c.query(
+        `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, result, updated_at, context)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+        [accountId, config.kind, aiProfile, config, state, state.seq, state.result ? "ended" : "active", state.result, this.now(), context],
+      ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle in progress") : e; });
+      const id = ins.rows[0].id as string;
+      await this.log(c, id, entries);
+      if (state.result) await this.ended(c, { id, account_id: accountId, kind: config.kind, context }, state.result, state);
+      await c.query("COMMIT");
+      return { view: this.view(id, config.kind, state), events };
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
+
+  /** The account's live battle, if any (the client asks this after a reconnect). */
+  async active(accountId: string): Promise<BattleView | null> {
+    await this.expireIdle();
+    const r = await this.pool.query<Row>("SELECT * FROM battles WHERE account_id = $1 AND status = 'active'", [accountId]);
+    return r.rows[0] ? this.fromRow(r.rows[0]) : null;
+  }
+
+  /** Snapshot for resuming (CR-20). Only the owner can read a battle. */
+  async resume(accountId: string, battleId: string): Promise<BattleView> {
+    await this.expireIdle();
+    const r = await this.pool.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId]);
+    if (!r.rows[0]) throw new BattleError("not_found", 404, "no such battle");
+    return this.fromRow(r.rows[0]);
+  }
+
+  /** Applies one player command, then plays the AI until the player is up again or the battle ends. Stale commands are rejected. */
+  async command(accountId: string, battleId: string, cmd: Command): Promise<{ view: BattleView; events: BattleEvent[] }> {
+    const c = await this.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const r = await c.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2 FOR UPDATE", [battleId, accountId]);
+      const row = r.rows[0];
+      if (!row) throw new BattleError("not_found", 404, "no such battle");
+      if (row.status === "ended") throw new BattleError("battle_over", 409, "the battle has ended");
+      const state = row.state;
+      if (!state.current || state.units[state.current]?.side !== "player") throw new BattleError("not_your_turn", 409, "it is not your turn");
+      const applied = applyCommand(state, cmd, this.data);
+      if (!applied.ok) throw new BattleError(applied.code, applied.code === "stale_command" ? 409 : 400, applied.message);
+      const entries: Entry[] = [{ seq: state.seq, actor: "player", command: cmd, events: applied.events }];
+      const events = [...applied.events];
+      const next = applied.state;
+      this.playAi(next, row.ai_profile, entries, events);
+      await this.save(c, row.id, next);
+      await this.log(c, row.id, entries);
+      if (next.result) await this.ended(c, row, next.result, next);
+      await c.query("COMMIT");
+      return { view: this.view(row.id, row.kind, next), events };
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
+
+  /** CR-20: a wild battle idle for longer than the limit ends as fled. NPC battles are kept until the player returns. Returns the ids ended. */
+  async expireIdle(): Promise<string[]> {
+    const cutoff = new Date(this.now().getTime() - this.wildIdleMs);
+    const ended: string[] = [];
+    const c = await this.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const r = await c.query<Row>("SELECT * FROM battles WHERE status = 'active' AND kind = 'wild' AND updated_at < $1 FOR UPDATE SKIP LOCKED", [cutoff]);
+      for (const row of r.rows) {
+        const result: BattleResult = { outcome: "fled", rewards: null, captured: null };
+        const state: BattleState = { ...row.state, result, current: null, seq: row.state.seq + 1 };
+        await this.save(c, row.id, state);
+        await this.log(c, row.id, [{ seq: row.state.seq, actor: "system", command: { type: "timeout" }, events: [{ type: "battle_end", result }] }]);
+        await this.ended(c, row, result, state);
+        ended.push(row.id);
+      }
+      await c.query("COMMIT");
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+    return ended;
+  }
+
+  // ---- internals ---------------------------------------------------------------------------------------------------
+
+  /** Plays the enemy side until the player is up or the battle ends. Mutates `state` (own copy). */
+  private playAi(state: BattleState, profile: AiProfile, entries: Entry[], events: BattleEvent[]): void {
+    let s = state;
+    for (let i = 0; i < MAX_AI_STEPS && !s.result && s.current && s.units[s.current]!.side === "enemy"; i++) {
+      const cmd = chooseCommand(s, this.data, profile, stateRng(s.rng));   // draws from the `ai` stream, saved in the state
+      const r = applyCommand(s, cmd, this.data);
+      if (!r.ok) throw new Error(`AI produced an illegal command: ${r.code} ${r.message}`);   // engine bug, not a client error
+      entries.push({ seq: s.seq, actor: "ai", command: cmd, events: r.events });
+      events.push(...r.events);
+      s = r.state;
+    }
+    if (!s.result && s.current && s.units[s.current]!.side === "enemy") throw new Error("AI loop did not settle");
+    Object.assign(state, s);
+  }
+
+  private async ended(c: pg.PoolClient, row: Pick<Row, "id" | "account_id" | "kind" | "context">, result: BattleResult, state: BattleState): Promise<void> {
+    if (this.onEnd) await this.onEnd(c, { battleId: row.id, accountId: row.account_id, kind: row.kind, context: row.context, result, state, at: this.now() });
+  }
+
+  private view(id: string, kind: string, state: BattleState): BattleView {
+    return { id, kind, status: state.result ? "ended" : "active", seq: state.seq, state, legal: legalActions(state, this.data), result: state.result };
+  }
+  private fromRow(r: Row): BattleView { return this.view(r.id, r.kind, r.state); }
+
+  private async save(c: pg.PoolClient, id: string, s: BattleState): Promise<void> {
+    await c.query("UPDATE battles SET state = $2, seq = $3, status = $4, result = $5, updated_at = $6 WHERE id = $1", [id, s, s.seq, s.result ? "ended" : "active", s.result, this.now()]);
+  }
+  private async log(c: pg.PoolClient, id: string, entries: Entry[]): Promise<void> {
+    for (const e of entries) await c.query("INSERT INTO battle_log (battle_id, seq, actor, command, events) VALUES ($1, $2, $3, $4, $5)", [id, e.seq, e.actor, e.command, JSON.stringify(e.events)]);
+  }
+}

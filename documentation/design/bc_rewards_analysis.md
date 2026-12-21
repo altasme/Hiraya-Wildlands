@@ -1,6 +1,6 @@
 # BC and drop rewards — analysis (DES-008, phase 1; director review 2, item 5)
 
-Owner: DES. Date: 2026-12-21. **Analysis and a proposed structure only.** No BC amount is final, no data file is written, EXP is untouched
+Owner: DES. Date: 2026-12-21. **Director approved the §4 structure on 2026-12-21 (D-DES-014); amounts, `bc_yield`, capsule price and prices stay TBD/PROPOSED.** Original status: analysis and a proposed structure only. No BC amount is final, no data file is written, EXP is untouched
 (the director decided: no EXP level-gap scaling). Labels: **CA** · **P** PROPOSED · **SIM** (prototype, `review_runs.py bc`, `balance/out/bc.md`) · **TBD** · **DECISION**.
 Goal (from the director): remove risk-free low-level farming **without penalising exploration or collection**.
 
@@ -51,7 +51,7 @@ Making the reward proportional to the enemy's level (O2) already removes the inc
 | O5 | One-time bonuses: first defeat of a species, first capture of a species, first visit of a landmark/POI, quest steps | no farm possible (once) | **rewards exploration and collection directly** | **adopt, never damped** |
 | O6 | Drops independent of gap | farmable | neutral | adopt only with damped **chance** (§5) |
 
-## 4. Proposed structure (P, all amounts TBD; "R" = BC for one on-level battle at the player's level band)
+## 4. Structure — APPROVED by the director 2026-12-21 (D-DES-014); amounts TBD (P, all amounts TBD; "R" = BC for one on-level battle at the player's level band)
 1. **Base battle BC (O2):** per defeated wild enemy, `bc = floor(enemy_level × species.bc_yield ÷ 5)`; `bc_yield` is a per-species data field (Common < Rare < Epic), set in DES-008 data. No BC for fleeing, defeat, or captured enemies? **TBD** (a capture gives the Beast; proposed: a captured enemy pays no BC).
 2. **Gap damping on repeat battle BC only (O3):** `m = clamp(100 − 10 × (gap − 5), 25, 100) %` with `gap = average active level − enemy level`; floor 25 % so low areas stay worth something. Rounding down; `bc ≥ 1`.
 3. **Never damped (exploration and collection protected):**

@@ -190,6 +190,10 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 - The realtime service stores the state snapshot and `seq` after every command (TR, GDD §8.11).
 - Balance simulator (`tools/balance_sim`) runs the same package headless: N seeded AI-vs-AI battles.
 
+> **Implemented in ENG-008 (2026-12-21):** `server/packages/core/src/combat/{types,rng,formulas,engine}.ts`. API: `createBattle(config, data)`, `legalActions(state, data)`, `applyCommand(state, command, data)`; each returns a new state and an event list, the input is never changed. `BattleState` is plain JSON (RNG stream positions included), so a battle can be stored, resumed and replayed from seed + commands. Decisions: D-ENG-021. Open: KI-ENG-014…016.
+
+> **Implemented in ENG-010 (2026-12-21):** `server/packages/battle` (BattleService, migration 0006 `battles` + `battle_log`) and `server/apps/realtime/src/{gateway,protocol,main}.ts` (WebSocket `/ws`; messages are listed at the top of `protocol.ts`: `auth`, `battle_resume`, `battle_command`; replies `auth_ok`, `battle_none`, `battle_state`, `battle_events`, `error`). Decisions: D-ENG-024. Open: KI-ENG-017/018.
+
 ## 6. Encounter manager (`core/encounter` + realtime service)
 - Client sends `move_step {x, y}` per tile. Server validates adjacency and max step rate (anti
   speed-hack), updates position, and if inside a habitat runs the check (GDD §5.1) on the player's
@@ -198,6 +202,12 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
   `encounter_start {battle_id, cue}`.
 - Discovery: `POST /poi/{id}/interact` → conditions → outcome. NPC sight: client reports sight
   enter; server checks geometry and the NPC's `world_flags` before starting.
+
+> **Implemented in ENG-013 (2026-12-21):** pure rules in `server/packages/core/src/encounter` (`checkStep`, `takeStep`, `encounterCheck`, `rollWild`), `server/packages/world` (`WorldService.step`), migration 0007 (`tamer_world`: persisted `encounter` stream, pity, quiet-period steps; `world_flags`), data `data/regions/*.json`. Realtime messages `world_resume`, `move_step`, replies `world_state`, `move_ok`, `move_reject`, `encounter_start` are listed at the top of `protocol.ts`. POIs and NPC sight are ENG-014. Decisions: D-ENG-027. Open: KI-ENG-021…023.
+
+> **Implemented in ENG-014 (2026-12-21):** `core/encounter/npc.ts` (sight cone, patrol place, availability), `WorldService.{interactNpc,interactPoi,snapshot,onBattleEnd}`, migration 0008 (`battles.context`, `npc_state`, `poi_state`), `data/npcs`, `data/pois`. Messages `npc_interact`, `poi_interact`; `encounter_start` now carries `source` (`habitat`, `npc_sight`, `npc`, `poi`); `world_state` lists NPCs and POIs with positions and availability. The discovery route is the WebSocket message `poi_interact` (not `POST /poi/{id}/interact`). Decisions: D-ENG-028. Open: KI-ENG-024.
+
+> **Implemented in ENG-015 (2026-12-21):** `server/packages/collection` (`CollectionService`: capture → `captured` Beast in the battle-ending transaction, `list`, `starters`), `createGameCatalog` in `packages/data` (payments now knows the real species), migration 0009 (`beasts.source_battle_id`), API `GET /beasts`, `GET /starters`. Decisions: D-ENG-029. Open: KI-ENG-025.
 
 ## 7. Beast progression (`core/progression`)
 `awardExp(beast, amount) → {beast, levelUps[], unlockedCards[]}`, stat recompute from species data,
@@ -316,3 +326,7 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 - `client`: GdUnit4 headless for UI logic and the battle event player.
 - `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every push and PR (`validate_data` and `check_handoff` exist; `validate_assets` is ENG-012). `check_handoff` compares the pushed range with its base and fails if a department's owned paths changed without its handoff file (ownership table in `tools/check_handoff/check.ts`).
 - Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.
+
+**ENG-016 note.** `collection/harvest.ts` runs harvest as one ledger action: lock Beast row, insert `harvests` row (append-only, `beast_id` unique), set state `harvested`, credit BE. A retry with the same idempotency key replays the stored result. The client sends `expectedBeMicro` and `confirm: true`; a changed reward gives `reward_changed`.
+
+**ENG-017 note.** Recovery timers live in `recoveries` (one running row per Beast); `complete_due_recoveries(account)` (migration 0011) applies due ones and is called by the Trainer Center read, item use, and party selection. The Healing Potion purchase is the ledger action `buy_healing_potion` (BC debit + inventory in one transaction).

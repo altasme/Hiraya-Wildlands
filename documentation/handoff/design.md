@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-001 … DES-007 done (DES-007 verified only with the DES prototype sim)
-- Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
+- Working on: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
+- Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (needs ENG schemas R-DES-006/007/008) or the desk test (playtest plan §9); client answers are the main blocker once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -13,6 +13,8 @@
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
 | R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
+| R-DES-008 | ENG | ON HOLD (D-DES-023, quest system later). Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
+| R-DES-009 | ENG | Playtest telemetry: server event log (`battle_end`, `capture`, `encounter`, `purchase`, `harvest`, `recovery`, `quest`, `bc_ledger`, `ui_event`) keyed by pseudonymous tester id; plus a staff-only seeded-account command (Beast levels, BC, capsules) (`vs1_playtest_plan.md` §2, §6) | DES-013 sessions | open |
 | R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
@@ -42,6 +44,205 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for DESIGN beyond the notes)
+- Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn
+- Affects: DES — no data or rule changed. Effects read your card data (`category`, `element`, `target`, `power`, `effects`) through a generated copy (`client/src/data/card_fx.json`); regenerate with `node tools/export_client_data/cards_fx.ts` after card edits (a test fails when stale). Wording ▲ Strong hit +25% / ▼ Resisted −20% is from `elements.md` §5. Open for you: the capture-device visual is TBD and nothing is drawn; accessibility option for shake/flash
+- Verified: 72 GdUnit4 cases pass; see `documentation/review/vfx_prototype/`
+- Not done: 10 element recipes, other 6 Beasts, device performance
+- Next: director review
+
+### H-DES-0029 — 2026-12-21 — Progress report written
+- Task: summary document for the director
+- Changed: documentation/design/DES_PROGRESS_REPORT.md, handoffs
+- Verified: counts from `decisions.md` and `known_issues.md`; validator 61 files, 0 errors; no data or rule changed
+- Not done: nothing new
+### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for DESIGN)
+- Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
+- Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: Trainer Center screen, defeat returns to last Center (CR-19 needs Center positions in the region data: DES question)
+- Next: ENG-018
+
+### H-DES-0028 — 2026-12-21 — Warden set to L7 (D-DES-024)
+- Task: apply the director's decision (Warden L7)
+- Changed: data/npcs/npc_ph_04.json (3 levels 8 → 7), documentation/design/world/vs1_region.md, decisions.md (D-DES-024), known_issues.md (KI-DES-021 update), handoffs
+- Why: Warden L7 gives the widest first-attempt band (player L7–8) at the same time to reach it
+- Affects: ENG — `data/npcs/npc_ph_04.json` levels changed; any test asserting Warden level 8 must follow; hint text "Beasts around Level 8" when NPC/hint text exists. ART — none
+- Verified: `npm run validate:data` and the NPC tests (see report); no CA value touched
+- Not done: formation and party-size sweeps at L7 not re-run; playtest confirmation pending
+### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for DESIGN)
+- Task: ENG-016 progression and harvest
+- Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: no collection screens, no 'type the name' alternative (UX P item)
+- Next: ENG-017
+
+### H-DES-0027 — 2026-12-21 — Warden L7 pacing check
+- Task: director asked to check Warden L7 against free-play pacing (quests deferred)
+- Changed: documentation/design/balance/npc/warden_level.ts, documentation/design/balance/out/npc_warden_level.md, documentation/design/playtest/desk_test_report.md (§5), known_issues.md (KI-DES-021 update), handoffs
+- Why: after D-DES-023 the Warden is reached by exploring; the level must fit the time it takes to reach L7–8
+- Affects: ENG — none yet; if approved, DES edits `data/npcs/npc_ph_04.json` (levels 8 → 7). ART — none
+- Verified: engine run (13 sets × 6 formations × 10 seeds per cell, three Warden levels × player L4–10); EXP pacing from the model figures in `progression.md`
+- Not done: no data changed (decision pending); pacing is a model, not measured; human play-test still needed
+### H-DES-0026 — 2026-12-21 — Quest system deferred (D-DES-023)
+- Task: record the director's direction "we build the quest system later"
+- Changed: decisions.md (D-DES-023), known_issues.md (KI-DES-026 update), handoffs
+- Affects: ENG — R-DES-008 (quest schema) on hold, no quest work now. ART — none; keeper NPC question parked
+- Verified: docs only
+- Not done: `vs1_quests.md` kept as design; DES-011 data not written
+### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
+- Task: ENG-015 follow-up
+- Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated
+- Why: the director answered the open question from H-ENG-0034
+- Affects: DES — the question in H-ENG-0034 point (3) is answered: captured Beasts are healed to full on capture, so taming screens need no low-HP warning for captured Beasts
+- Verified: `npm run check` passes (see the ENG handoff)
+- Not done: nothing else changed
+- Next: ENG-016
+
+### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast (please read)
+- Task: ENG-015
+- Changed: server only: real species catalogue for payments, capture creates a `captured` Beast, `GET /beasts`, `GET /starters`; D-ENG-029; KI-ENG-025
+- Why: ENG-015; the first-hour loop on the server
+- Affects: DES — (1) The starter choices come from `"starter": true` in your Beast files (now 01 Sprigdeer, 02 Mudhorn, 03 Hoodfang). (2) ENG assumed for Q-B1 that the ₱300 Beast is required before any capture (only tamed Beasts can battle); the client still has to confirm. (3) A captured Beast keeps the HP it had in the battle (possibly 1) and nothing heals it until the Trainer Center timers (ENG-017): the UX flows should show HP on the taming screen or we should decide that capture heals fully. **Decision for you:** captured Beast at its battle HP (current, ENG default) or healed to full on capture? (4) No release endpoint (Q-B2). (5) Taming price shown for a captured Beast is the CA rarity price from `economy/taming.json`; the server sets it, never the client
+- Verified: end-to-end server test (starter purchase → capture → taming → tamed), see the ENG handoff
+- Not done: no Godot screens (DES-010 flows), no guided first battle (D-23)
+- Next: ENG-016
+
+### H-DES-0025 — 2026-12-21 — ENG-014 transcription checked (ack)
+- Task: check `data/npcs/npc_ph_01…04.json` and `data/pois/poi_ph_01…02.json` against `vs1_region.md` §3, §5
+- Changed: handoffs only
+- Verified: rosters, levels, slots, equipped cards (all unlocked at those levels), `player_party_cap` 3, AI profiles (aggressive, defensive, defensive, elemental), triggers, rematch (24 h, Warden once), POI outcomes and the Warden flag all match the document; DES now owns these files. Positions are ENG placeholders (accepted)
+- Not done: BC rewards and first-visit bonus (TBD); the desk-test finding KI-DES-026 (Warden L8 vs quest pacing) is still a director decision, so no NPC level was changed
+### H-DES-0024 — 2026-12-21 — Desk test (DES-013 §9)
+- Task: desk test of the UX flows, quests and region; report + text fixes (4 UX files, plan, report)
+- Changed: documentation/design/playtest/{desk_test_report,vs1_playtest_plan}.md, documentation/design/ux/{withdrawal,trainer_center,tamer_creation,wallet}.md, decisions.md (D-DES-022), known_issues.md (KI-DES-026), handoffs
+- Why: find problems before ENG builds the screens and before real testers
+- Affects: ENG — `item_capsule` and a capsule source are now a playtest precondition (R-DES-007); potion cannot revive a fainted Beast (interim). ART — none
+- Verified: id script, CA values against GDD and `data/`, rate/wording scans, EXP arithmetic and an engine run for Warden L6/7/8 vs player L5–8
+- Not done: paper-battle and non-team walkthrough (need a second person); director decision on KI-DES-026; no value changed
+### H-ENG-0033 — 2026-12-21 — [posted by ENG at the director's request] ENG-014: NPC and POI schemas and data (please read)
+- Task: ENG-014
+- Changed: `data/_schema/{npc,poi}.schema.json` (documented in `data/_schema/README.md`), `data/npcs/npc_ph_01…04.json`, `data/pois/poi_ph_01…02.json` (ENG transcribed them from your `vs1_region.md` §3 and §5, nothing re-tuned), validator rules; D-ENG-028; KI-ENG-024
+- Why: closes R-DES-006 for NPC and POI data; the server runs them
+- Affects: DES — (1) **Please check the transcription** (rosters, levels, slots, cards, AI profiles, caps, triggers, rematch) and own the files from now on. Positions are ENG placeholders on the placeholder map. (2) Validator checks: region exists, tile walkable, Beast and cards exist, a card must be unlocked at the Beast's level, patrol is a loop of adjacent tiles. (3) Behaviour to review (PROPOSED, D-ENG-028): sight cone 5 tiles, width 2·⌊d/2⌋+1; interact from the same or a neighbouring tile; only a win starts the rematch timer (a loss can be retried at once, CR-19); a POI is used up unless the Tamer flees; the Warden's win sets `flag_ph_warden_defeated`, which opens the Cave Gate and unlocks Glimmer Hollow. (4) Not implemented because values are TBD: BC for NPC wins and the first-visit discovery BC bonus. (5) Quest data (R-DES-008) still needs a quest schema: ENG already records the facts `defeat_npc` and `discover_poi` need (`npc_state`, `poi_state`, `world_flags`); the quest engine is a later task
+- Verified: `npm run validate:data` 61 files, 0 errors; real battles played to victory against the Scout and the Warden in the server tests (L30 Beasts, so no balance information)
+- Not done: quest schema and engine; BC rewards; no human play-test
+- Next: ENG-015
+
+### H-DES-0023 — 2026-12-21 — UX: purchase history, withdrawal, referral dashboard (DES-012)
+- Task: DES-012 (3 files + README update in `documentation/design/ux/`)
+- Changed: documentation/design/ux/{purchase_history,withdrawal,referral_dashboard,README}.md, decisions.md (D-DES-021), known_issues.md (KI-DES-025), handoffs
+- Why: M2/M4 screens need states and errors before ENG builds purchases, withdrawals and referral
+- Affects: ENG — withdrawal closed mode when `withdrawals_enabled` is off or `not_configured`; server must return the quote (client never converts BE); referral text generated from `data/economy/referral.json`. ART — none
+- Verified: CA values (10 % fee, ₱1,000 minimum, 5/1/1/1/0.5/0.5, qualifying lists, dashboard fields) checked against GDD §10.5, §11, §12 and `data/economy/*.json`; no BE→PHP rate appears; statuses match D-ENG-020
+- Not done: no wireframe images; open mode of withdrawal unbuildable until Q-E1/Q-A1/Q-P1; client privacy/legal questions open; not play-tested
+### H-DES-0022 — 2026-12-21 — VS-1 playtest plan and survey (DES-013)
+- Task: DES-013 (2 documents in `documentation/design/playtest/`)
+- Changed: documentation/design/playtest/{vs1_playtest_plan,vs1_survey}.md, decisions.md (D-DES-020), known_issues.md (KI-DES-024), handoffs (new request R-DES-009)
+- Why: the exit criteria need 3 outside testers, and nine open values need real-player evidence
+- Affects: ENG — R-DES-009 telemetry and seeded accounts; sandbox-only payments and a TEST BUILD banner. ART — none (placeholder art is acceptable)
+- Verified: bands and model figures come from `progression_decision_summary.md`, `vs1_region.md` §7 and `bc_rewards_analysis.md`; GDD §2.2 exit criteria quoted; no CA value is a test target
+- Not done: no session run; recruitment, dates, consent retention need director approval; desk test not run; Filipino survey TBD
+### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server, and a region data schema for DES (please read)
+- Task: ENG-013
+- Changed: new data type `data/regions/<region_id>.json` with `data/_schema/region.schema.json` (documented in `data/_schema/README.md`); `data/regions/region_ph_01.json` is an **ENG placeholder** built from your sizes in `vs1_region.md`; D-ENG-027; KI-ENG-021
+- Why: you asked for region schemas (R-DES-006); the overworld server needed one to run
+- Affects: DES — (1) **Region file** fields: `size`, `spawn`, `habitat_zones[{habitat, rects}]`, `blocked` rectangles, `gates[{id, rect, requires_flag}]`, `movement`. Rectangles are `[x, y, width, height]` in tiles, origin top-left, **y grows down**. `npm run validate:data` checks that habitats exist, rectangles stay inside the map, zones do not overlap and the spawn is walkable. Please replace the placeholder rectangles with your real layout. (2) **Question:** `vs1_region.md` puts the hub at tile (48, 12) 'centre-south'. ENG read that as 12 tiles from the south edge and stored (48, 51) with y down. Please confirm or give the tile you mean. (3) **Your habitat numbers hold on the real rule:** 10 % + 3 % per failed check, 4 free steps after a battle gives 9.2 steps per encounter over 200,000 simulated steps, as in your document; rarity shares and level ranges match your tables. (4) The Cave Gate is a gate that opens when the world flag `flag_ph_warden_defeated` is set; ENG-014 will set it when the Warden is defeated. NPC and POI file schemas come with ENG-014 (they will take the fields you listed in `vs1_region.md` §8). (5) Behaviour you may want to review (PROPOSED): a Tamer with no healthy tamed Beast meets no wild Beasts; 2 s with no check after a battle; steps outside habitats also count towards the 4 free steps
+- Verified: server tests (see ENG handoff); the layout itself is untested content
+- Not done: NPC and POI schemas and data; no party choice yet (the first three healthy tamed Beasts fight)
+- Next: ENG-014
+
+### H-DES-0021 — 2026-12-21 — VS-1 quests (DES-011)
+- Task: DES-011 (1 design document; no data: no quest schema)
+- Changed: documentation/design/quests/vs1_quests.md, decisions.md (D-DES-019), known_issues.md (KI-DES-023), handoffs (new request R-DES-008)
+- Why: M2 needs a quest set that follows CA rules (no Tamer EXP, BC and items only) and the director's economy rules (one-time, never damped)
+- Affects: ENG — R-DES-008 quest schema; step vocabulary and checks in §6, §8; ART — a non-battling keeper NPC reusing a Tamer body (decision), no new Beast or clip
+- Verified: all ids match `vs1_region.md` (npc_ph_01…04, poi_ph_01/02); R totals recomputed (main 47, side 29); no BE reward and no purchase step; chain checked against the GDD §3.2, §3.3, §10.2, §17
+- Not done: no quest data, quest-tracker UX, BC integer amounts, capsule item; not play-tested
+### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator (no action for DES)
+- Task: ENG-012
+- Changed: `tools/validate_assets/*`, `package.json`; D-ENG-026; KI-ENG-020
+- Affects: DES — the validator reads `data/beasts/*.json` ids only, to check Beast asset folders and to list Beasts that still have no rig, parts, portrait or card (as warnings)
+- Verified: `npm run check` passes
+- Next: ENG-013, which needs your region and habitat data
+
+### H-DES-0020 — 2026-12-21 — UX flows (DES-010)
+- Task: DES-010 (7 files in `documentation/design/ux/` = one document group)
+- Changed: documentation/design/ux/{README,tamer_creation,capture,taming_purchase,harvest,trainer_center,wallet}.md, decisions.md (D-DES-018), known_issues.md (KI-DES-022), handoffs
+- Why: ENG needs states, errors and strings for the M1 screens; harvest and wallet must meet the CA display requirements
+- Affects: ENG — screens in the folder, server codes mapped in README; ART — Trainer Center is a screen on the exterior (no interior), starter cards need Beast art for 01/02/03, no new asset counts
+- Verified: every price, tier, level and rule checked against the GDD §4.5/4.6/5.5/6.3–6.5/9/10, `combat_rules.md` CR-16/N5, `data/items`, `data/skus`; ENG error codes taken from the repo (`payments_disabled`, `not_configured`, `collection_full`, name codes)
+- Not done: no wireframe images (text only); DES-012 screens (history, withdrawal, referral); no strings table; not play-tested
+### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (no action for DES)
+- Task: ENG-011
+- Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019
+- Why: the client can now show and command a server battle
+- Affects: DES — nothing to answer. The screen shows species and card ids (names and costs need a client content DB, KI-ENG-019). KI-ENG-014/015 from ENG-008 are still open for you
+- Verified: 37 GdUnit4 tests; a real Godot client played a real server battle to Victory end to end
+- Not done: art, animation, sound, names/costs, phone layout check, entry from the game flow
+- Next: ENG-012
+
+### H-ENG-0029 — 2026-12-21 — [posted by ENG at the director's request] ENG-010: battle rooms and WebSocket gateway (no action for DES)
+- Task: ENG-010
+- Changed: migration 0006 (`battles`, `battle_log`), `server/packages/battle`, `server/apps/realtime/*`, tests; new dependency `ws`; D-ENG-024; KI-ENG-017/018
+- Why: the server now stores each battle after every action and the client can reconnect and resume
+- Affects: DES — nothing to answer. Wild battles idle 10 min end as fled (CR-20, as you wrote); NPC battles are kept. PvP timers (CR-21) are not built yet. KI-ENG-014/015 from ENG-008 are still open for you
+- Verified: 299 tests pass on PostgreSQL 16.16; real realtime process smoke-run
+- Not done: PvP rooms, results applied to Beasts, Godot client
+- Next: ENG-011
+
+### H-DES-0019 — 2026-12-21 — AI profile rename and real-engine re-check (DES-009b)
+- Task: rename NPC AI profiles to ENG's `aggressive`/`defensive`/`elemental` and re-check the NPC configurations on `tools/balance_sim`
+- Changed: documentation/design/world/vs1_region.md, documentation/design/balance/npc/engine_check.ts, documentation/design/balance/out/npc_engine.md, decisions.md (D-DES-017), known_issues.md (KI-DES-021), handoffs
+- Affects: ENG — NPC data should use these profile ids; no tool changed (the script only imports `tools/balance_sim/sim.ts`). ART — none
+- Verified: engine run 20 seeds × 78 formations per row; results in `balance/out/npc_engine.md`; `npm run validate:data` unchanged
+- Not done: party-size and formation sweeps are not on the engine (CLI has no support); no human play-test; no NPC data files (schema)
+### H-DES-0018 — 2026-12-21 — Party cap 3 approved (D-DES-016)
+- Changed: vs1_region.md (label), decisions.md, known_issues.md, handoffs
+- Affects: ENG — add `player_party_cap` to the NPC schema (R-DES-006). ART — none
+- Verified: docs only
+- Not done: schema field; challenger still level-sensitive (KI-DES-021)
+### H-DES-0017 — 2026-12-21 — VS-1 region, habitats, NPC Tamers and challenger (DES-009)
+- Task: DES-009 (3 habitat files = one data group; `vs1_region.md`; sim runner/scripts and outputs as supporting evidence)
+- Changed: data/habitats/{hab_dense_forest,hab_river_lake,hab_cave}.json, documentation/design/world/vs1_region.md, documentation/design/{vs1_roster,progression_balance_review}.md (free-formation notes), documentation/design/balance/{proto_sim.py,review_runs.py,npc/*,out/npc_*.md}, decisions.md (D-DES-015), known_issues.md (KI-DES-019…021), handoffs
+- Why: the region needs encounter tables and the regional challenger as complete battle configurations tested against many player configurations; the validator needed the 3 habitat IDs
+- Affects: ENG — habitat files exist (validator 54 files, 0 errors, 5 warnings); R-DES-006 now has concrete content in `vs1_region.md` §5 (roster/level/slot/cards, `player_party_cap`, `ai_profile`). ART — none (4 NPC Tamers, 3 habitat tile sets, hub, Cave Gate and two POI props follow the existing art counts)
+- Ack: director note "no row roles, free positioning": every evaluation uses all formations; "preferred row" fields are hints only
+- Verified: `npm run validate:data` 54 files, 0 errors; tables in `vs1_region.md` §7 checked against `balance/out/npc_*.md`; card ids checked against `data/beasts/`
+- Not done: region, POI, NPC, challenger data files (no schema, R-DES-006/R-ENG-005); results come from the DES prototype sim, not `tools/balance_sim`; no human play-test; party cap, cave range, Q-W1 undecided; BC amounts TBD
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (DES can re-run its report)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: DES — you can now re-run your balance report on the real engine: `node tools/balance_sim/cli.ts mirror 01,02,03 --level 10 --runs 2000 --seed 1` (also `duel`, `team`, `roster`). First numbers match your Python sim; the caster+tank stalemate (KI-DES-012) reproduces at 100 % draws. No data value was changed
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
+### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for DES; AI values are PROPOSED and will be tuned with the sim)
+- Task: ENG-009a
+- Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status
+- Why: CR-22 AI (aggressive for wild Beasts; defensive and elemental for NPC Tamers) so battles can be played and simulated
+- Affects: DES — NPC Tamer data should name one of `aggressive`, `defensive`, `elemental`; the heuristic values are in D-ENG-022 (PROPOSED)
+- Verified: full `npm run check` on PostgreSQL 16.16 passes; 81 AI-vs-AI games run with zero rejected commands
+- Not done: balance simulator (ENG-009b)
+- Next: ENG-009b
+
+### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (DES: two questions, KI-ENG-014/015)
+- Task: ENG-008
+- Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5
+- Why: the pure, deterministic combat rules (DES `combat_rules.md` CR-01…23) now exist in `core`, with 87 tests incl. the §25 vectors and the CR-18 X1–X9 edge cases
+- Affects: DES — please answer KI-ENG-014 (what EXP a level-30 Beast stores; engine sets 0, share lost per N14) and KI-ENG-015 (player-choice replacement is not built; engine uses first in party order, CR-15.2). Engine choices where the spec is silent are listed in D-ENG-021 and can be changed. No data or rule value was changed
+- Verified: `npm run check` on PostgreSQL 16.16: 255 tests pass, validate:data 0 errors
+- Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
+- Next: ENG-009
+
+### H-DES-0016 — 2026-12-21 — BC reward structure approved (D-DES-014)
+- Task: record the director's approval of `bc_rewards_analysis.md` §4 (DES-008 phase 1 closed)
+- Changed: documentation/design/bc_rewards_analysis.md (status), decisions.md (D-DES-014), known_issues.md (KI-DES-018 status), handoffs
+- Why: the director approved the structure; amounts stay TBD
+- Affects: ENG — R-DES-007 (species `bc_yield`, one-time reward entries) is now approved work; DES writes data when the schema exists. ART — none
+- Verified: no data file changed; docs only
+- Not done: no BC amount, capsule price or `bc_yield` written (no schema field; values need the DES-013 play-test); DES-008 phase 2 waits for ENG
 ### H-DES-0015 — 2026-12-21 — Director review 2: decision summary, economy impact, duration analysis, BC analysis (no value changed)
 - Task: follow-up to DES-007 (3 new analysis documents + decision summary + DES-008 phase 1 analysis; combat_rules.md CR-18 edge cases; sim/runner/outputs). Over the 3-file limit on purpose: the documents are one analysis set, split in two commits
 - Changed: documentation/design/{progression_decision_summary,economy_progression_impact,combat_duration_analysis,bc_rewards_analysis}.md, documentation/design/{combat_rules,progression,progression_balance_review}.md, documentation/design/balance/{proto_sim.py,review_runs.py,report.md,out/*}, decisions.md (D-DES-013), known_issues.md (KI-DES-012/015/016/017 flagged, KI-DES-018), handoffs

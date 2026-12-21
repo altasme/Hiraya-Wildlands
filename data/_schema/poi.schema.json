@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/poi.schema.json",
+  "title": "Discovery point: data/pois/<poi_id>.json (ENG-014). GDD §5.3: the Tamer interacts, the server checks the conditions and resolves the outcome",
+  "type": "object",
+  "required": ["id", "name", "region", "pos", "outcome", "repeat"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/poi_id" },
+    "name": { "$ref": "common.schema.json#/$defs/display_name" },
+    "comment": { "$ref": "common.schema.json#/$defs/comment" },
+    "region": { "$ref": "common.schema.json#/$defs/region_id" },
+    "pos": {
+      "description": "PLACEHOLDER until DES lays out the map (KI-ENG-021)",
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }], "items": false
+    },
+    "requires_flag": { "$ref": "common.schema.json#/$defs/flag_id", "description": "Condition: a world flag the Tamer must hold (e.g. the Cave Gate is open)" },
+    "outcome": {
+      "description": "Only a fixed wild encounter exists in VS-1 (GDD §5.3 also lists quest discoveries and items: later)",
+      "type": "object",
+      "required": ["kind", "beast", "level", "capture_allowed"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "wild_encounter" },
+        "beast": { "$ref": "common.schema.json#/$defs/beast_id" },
+        "level": { "$ref": "common.schema.json#/$defs/positive_int" },
+        "capture_allowed": { "type": "boolean" }
+      }
+    },
+    "repeat": {
+      "description": "'once' per account, or again after a cooldown. A POI is used up only when its battle ends in anything but a flee",
+      "oneOf": [
+        { "type": "object", "required": ["mode"], "additionalProperties": false, "properties": { "mode": { "const": "once" } } },
+        {
+          "type": "object", "required": ["mode", "cooldown_seconds"], "additionalProperties": false,
+          "properties": { "mode": { "const": "cooldown" }, "cooldown_seconds": { "type": "integer", "minimum": 1 } }
+        }
+      ]
+    }
+  }
+}

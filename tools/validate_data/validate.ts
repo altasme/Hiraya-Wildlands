@@ -14,7 +14,7 @@ export interface Report { errors: Issue[]; warnings: Issue[]; filesChecked: numb
 
 const SCHEMA_BASE = "https://hiraya-wildlands.local/schema/";
 
-type EntryType = "beast" | "card" | "status" | "habitat" | "item" | "sku";
+type EntryType = "beast" | "card" | "status" | "habitat" | "item" | "sku" | "region" | "npc" | "poi";
 
 interface Rule {
   entry?: EntryType; // one file per entry: file name must equal the entry id
@@ -67,6 +67,9 @@ const ENTRY_FOLDERS: Record<string, Rule> = {
   cards: { entry: "card", schema: "card.schema.json" },
   statuses: { entry: "status", schema: "status.schema.json" },
   habitats: { entry: "habitat", schema: "habitat.schema.json" },
+  regions: { entry: "region", schema: "region.schema.json" },
+  npcs: { entry: "npc", schema: "npc.schema.json" },
+  pois: { entry: "poi", schema: "poi.schema.json" },
   items: { entry: "item", schema: "item.schema.json", ca: checkItem },
   skus: { entry: "sku", schema: "sku.schema.json", ca: checkSku },
 };
@@ -77,6 +80,7 @@ const FILE_RULES: Record<string, Rule> = {
   "elements/attack_table.json": { schema: "attack_table.schema.json", warn: attackTableReciprocity },
   "economy/taming.json": { schema: "economy.schema.json#/$defs/taming", ca: checkTaming },
   "economy/harvest.json": { schema: "economy.schema.json#/$defs/harvest", ca: checkHarvest },
+  "economy/recovery.json": { schema: "economy.schema.json#/$defs/recovery" },
   "economy/withdrawal.json": { schema: "economy.schema.json#/$defs/withdrawal", ca: checkWithdrawal },
   "economy/conversion.json": { schema: "economy.schema.json#/$defs/conversion", warn: conversionNotice },
   "economy/referral.json": { schema: "economy.schema.json#/$defs/referral", ca: checkReferral, warn: referralNotice },
@@ -173,6 +177,92 @@ export function validateData(dataDir: string): Report {
   return report;
 }
 
+// ---- region rules (ENG-013a): rectangles stay inside the map, zones do not overlap, the spawn is walkable ----------------------
+type RectT = [number, number, number, number];
+function regionChecks(
+  l: Loaded, habitats: Map<string, Loaded>,
+  err: (l: Loaded, path: string, message: string) => void, warn: (l: Loaded, path: string, message: string) => void,
+): void {
+  const d = l.doc;
+  const [w, h] = d["size"] as [number, number];
+  const inMap = (r: RectT) => r[0] + r[2] <= w && r[1] + r[3] <= h;
+  const has = (r: RectT, x: number, y: number) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
+  const zones = d["habitat_zones"] as Array<{ habitat: string; rects: RectT[] }>;
+  const blocked = d["blocked"] as RectT[];
+  const gates = d["gates"] as Array<{ id: string; rect: RectT }>;
+  zones.forEach((z, i) => {
+    if (habitats.size === 0) warn(l, `/habitat_zones/${i}/habitat`, `habitat "${z.habitat}" cannot be checked yet: no habitat files exist`);
+    else if (!habitats.has(z.habitat)) err(l, `/habitat_zones/${i}/habitat`, `habitat "${z.habitat}" does not exist`);
+    z.rects.forEach((r, j) => { if (!inMap(r)) err(l, `/habitat_zones/${i}/rects/${j}`, `reaches outside the ${w} x ${h} map`); });
+  });
+  blocked.forEach((r, i) => { if (!inMap(r)) err(l, `/blocked/${i}`, `reaches outside the ${w} x ${h} map`); });
+  gates.forEach((g, i) => { if (!inMap(g.rect)) err(l, `/gates/${i}/rect`, `reaches outside the ${w} x ${h} map`); });
+  const gateIds = new Set<string>();
+  gates.forEach((g, i) => { if (gateIds.has(g.id)) err(l, `/gates/${i}/id`, `gate "${g.id}" is listed twice`); gateIds.add(g.id); });
+  const zoneAt = (x: number, y: number) => zones.filter((z) => z.rects.some((r) => has(r, x, y)));
+  let overlap = false;
+  for (let y = 0; y < h && !overlap; y++) for (let x = 0; x < w; x++) if (zoneAt(x, y).length > 1) { err(l, "/habitat_zones", `two habitat zones overlap at tile (${x}, ${y}); a tile has one habitat`); overlap = true; break; }
+  const [sx, sy] = d["spawn"] as [number, number];
+  if (sx >= w || sy >= h) err(l, "/spawn", "is outside the map");
+  else {
+    if (blocked.some((r) => has(r, sx, sy)) || gates.some((g) => has(g.rect, sx, sy))) err(l, "/spawn", "is on a blocked or gated tile");
+    if (zoneAt(sx, sy).length > 0) warn(l, "/spawn", "is inside a habitat zone: a new Tamer could meet a wild Beast on the first step");
+  }
+}
+
+// ---- NPC and POI rules (ENG-014): placed on walkable tiles of an existing region, rosters follow the Beast files ------------------
+type Err = (l: Loaded, path: string, message: string) => void;
+function walkable(region: Loaded, x: number, y: number): "outside" | "blocked" | "ok" {
+  const [w, h] = region.doc["size"] as [number, number];
+  if (x >= w || y >= h) return "outside";
+  const hit = (r: RectT) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
+  const blocked = region.doc["blocked"] as RectT[];
+  const gates = region.doc["gates"] as Array<{ rect: RectT }>;
+  return blocked.some(hit) || gates.some((g) => hit(g.rect)) ? "blocked" : "ok";
+}
+function placeCheck(l: Loaded, path: string, tile: [number, number], regions: Map<string, Loaded>, err: Err): void {
+  const region = regions.get(String(l.doc["region"]));
+  if (!region) { if (regions.size > 0) err(l, "/region", `region "${String(l.doc["region"])}" does not exist`); return; }
+  const w = walkable(region, tile[0], tile[1]);
+  if (w === "outside") err(l, path, `(${tile[0]}, ${tile[1]}) is outside the map`);
+  else if (w === "blocked") err(l, path, `(${tile[0]}, ${tile[1]}) is on a blocked or gated tile`);
+}
+function npcChecks(l: Loaded, regions: Map<string, Loaded>, beasts: Map<string, Loaded>, levelCap: number | undefined, err: Err, warn: Err): void {
+  const d = l.doc;
+  placeCheck(l, "/pos", d["pos"] as [number, number], regions, err);
+  const patrol = d["patrol"] as { route: Array<[number, number]> } | undefined;
+  if (patrol) {
+    patrol.route.forEach((t, i) => {
+      placeCheck(l, `/patrol/route/${i}`, t, regions, err);
+      const n = patrol.route[(i + 1) % patrol.route.length]!;
+      if (Math.abs(n[0] - t[0]) + Math.abs(n[1] - t[1]) !== 1) err(l, `/patrol/route/${i}`, `the next tile (${n[0]}, ${n[1]}) is not one step away (the route is a loop, so the last tile must be next to the first)`);
+    });
+    const p = d["pos"] as [number, number];
+    if (patrol.route[0]![0] !== p[0] || patrol.route[0]![1] !== p[1]) err(l, "/pos", "must be the first tile of the patrol route");
+  }
+  const slots = new Set<string>();
+  (d["roster"] as Array<{ beast: string; level: number; slot: string; cards: string[] }>).forEach((r, i) => {
+    if (slots.has(r.slot)) err(l, `/roster/${i}/slot`, `slot "${r.slot}" is used twice`);
+    slots.add(r.slot);
+    if (levelCap !== undefined && r.level > levelCap) err(l, `/roster/${i}/level`, `is above level_cap ${levelCap}`);
+    const b = beasts.get(r.beast);
+    if (!b) { if (beasts.size > 0) err(l, `/roster/${i}/beast`, `beast "${r.beast}" does not exist`); return; }
+    const owned = new Map((b.doc["cards"] as Array<{ id: string; unlock_level: number }>).map((c) => [c.id, c.unlock_level]));
+    r.cards.forEach((c, j) => {
+      const unlock = owned.get(c);
+      if (unlock === undefined) err(l, `/roster/${i}/cards/${j}`, `${r.beast} has no card "${c}"`);
+      else if (unlock > r.level) err(l, `/roster/${i}/cards/${j}`, `"${c}" unlocks at level ${unlock}, but the Beast is level ${r.level}`);
+    });
+    if (new Set(r.cards).size !== r.cards.length) err(l, `/roster/${i}/cards`, "lists a card twice");
+  });
+  if (d["challenges_on_sight"] === false && d["sight_range"] !== undefined) warn(l, "/sight_range", "has no effect: this NPC does not challenge on sight");
+}
+function poiChecks(l: Loaded, regions: Map<string, Loaded>, beasts: Map<string, Loaded>, err: Err): void {
+  placeCheck(l, "/pos", l.doc["pos"] as [number, number], regions, err);
+  const o = l.doc["outcome"] as { beast: string };
+  if (!beasts.has(o.beast) && beasts.size > 0) err(l, "/outcome/beast", `beast "${o.beast}" does not exist`);
+}
+
 // ---- cross-file rules (ENG-002c) -------------------------------------------------------------
 function crossCheck(loaded: Loaded[], report: Report): void {
   const of = (t: EntryType) => loaded.filter((l) => l.entry === t);
@@ -244,6 +334,16 @@ function crossCheck(loaded: Loaded[], report: Report): void {
         if (w > 0 && !present.has(r)) err(l, `/rarity_weights/${r}`, `is ${w} but no ${r} species is listed; a ${r} roll would find no Beast`);
       }
     }
+  }
+
+  for (const l of of("region")) regionChecks(l, habitats, err, warn);
+  const regions = new Map(of("region").map((l) => [String(l.doc["id"]), l]));
+  for (const l of of("npc")) npcChecks(l, regions, beasts, levelCap, err, warn);
+  for (const l of of("poi")) poiChecks(l, regions, beasts, err);
+  // A gate whose flag nothing can ever set is a closed door for good.
+  const settable = new Set(of("npc").map((l) => (l.doc["on_defeat"] as { set_flag?: string } | undefined)?.set_flag).filter((f): f is string => typeof f === "string"));
+  for (const l of of("region")) {
+    (l.doc["gates"] as Array<{ id: string; requires_flag: string }>).forEach((g, i) => { if (!settable.has(g.requires_flag)) warn(l, `/gates/${i}/requires_flag`, `no NPC sets ${g.requires_flag} when defeated, so gate ${g.id} cannot open yet (quests may set it later)`); });
   }
 
   for (const l of of("card")) {

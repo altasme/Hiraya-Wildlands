@@ -3,6 +3,8 @@
 import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
 import type pg from "pg";
 import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
+import { CollectionError, HarvestError, RecoveryError, type CollectionService, type HarvestService, type RecoveryService } from "../../../packages/collection/src/index.ts";
+import { walletView } from "../../../packages/ledger/src/index.ts";
 import { PurchaseError, type PaymentsService, type SandboxProvider } from "../../../packages/payments/src/index.ts";
 
 export interface AppOptions {
@@ -10,6 +12,11 @@ export interface AppOptions {
   accounts: AccountsService;
   /** Purchases and webhooks. Omit to run without payments (routes answer 404). */
   payments?: PaymentsService;
+  /** The Tamer's Beasts and the starter choices (ENG-015). Omit to run without them (routes answer 404). */
+  collection?: CollectionService;
+  /** Harvest preview and confirmation (ENG-016). Omit to run without it (routes answer 404). */
+  harvest?: HarvestService;
+  recovery?: RecoveryService;
   /** Dev only: enables POST /sandbox/pay, which plays the sandbox provider's "paid" webhook for your own purchase. */
   sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
@@ -37,6 +44,7 @@ export function createApp(opts: AppOptions): RequestListener {
       if (err instanceof AuthError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof ValidationError) return send(res, 400, { error: { code: err.code, message: err.message, field: err.field } });
       if (err instanceof PurchaseError) return send(res, err.status, { error: { code: err.code, message: err.message } });
+      if (err instanceof CollectionError || err instanceof HarvestError || err instanceof RecoveryError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof HttpError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       console.error("api: unhandled error", err);
       send(res, 500, { error: { code: "internal", message: "something went wrong" } });
@@ -89,6 +97,30 @@ export function createApp(opts: AppOptions): RequestListener {
         const b = await body(req);
         return send(res, 201, { tamer: await accounts.createTamer(ctx, b["name"], b["appearance"]) });
       }
+      case "GET /beasts": {
+        const ctx = await auth(req);
+        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId) });
+      }
+      case "GET /wallet": {
+        return send(res, 200, { wallet: await walletView(pool, (await auth(req)).accountId) });
+      }
+      case "GET /recovery": {
+        return send(res, 200, { center: await recoverySvc().center((await auth(req)).accountId) });
+      }
+      case "POST /recovery/start": {
+        const ctx = await auth(req);
+        return send(res, 200, await recoverySvc().start(ctx.accountId, await body(req)));
+      }
+      case "POST /items/healing-potion/buy": {
+        const ctx = await auth(req);
+        limit(limits.purchase, ctx.accountId);
+        const r = await recoverySvc().buyPotion(ctx.accountId, { idemKey: (await body(req))["idemKey"] });
+        return send(res, 200, r);
+      }
+      case "GET /starters": {
+        await auth(req);
+        return send(res, 200, { starters: collectionSvc().starters() });
+      }
       case "POST /purchases": {
         const pay = payments();
         const ctx = await auth(req);
@@ -110,6 +142,30 @@ export function createApp(opts: AppOptions): RequestListener {
       default: {
         const mPurchase = /^GET \/purchases\/([^/]+)$/.exec(route);
         if (mPurchase) return send(res, 200, { purchase: await payments().getPurchase((await auth(req)).accountId, mPurchase[1]!) });
+        const mPreview = /^GET \/beasts\/([^/]+)\/harvest-preview$/.exec(route);
+        if (mPreview) return send(res, 200, { preview: await harvestSvc().preview((await auth(req)).accountId, mPreview[1]!) });
+        const mHarvest = /^POST \/beasts\/([^/]+)\/harvest$/.exec(route);
+        if (mHarvest) {
+          const ctx = await auth(req);
+          limit(limits.purchase, ctx.accountId);
+          const b = await body(req);
+          // The press-and-hold confirmation (GDD §6.5) is the client's; the server insists the request says it was given.
+          if (b["confirm"] !== true) throw new HttpError(400, "confirmation_required", "harvesting is permanent: send confirm: true after the player confirms");
+          const r = await harvestSvc().harvest(ctx.accountId, mHarvest[1]!, { idemKey: b["idemKey"], expectedBeMicro: b["expectedBeMicro"] });
+          return send(res, 200, { harvest: r.result, replayed: r.replayed });
+        }
+        const mUse = /^POST \/beasts\/([^/]+)\/use-item$/.exec(route);
+        if (mUse) {
+          const ctx = await auth(req);
+          limit(limits.purchase, ctx.accountId);
+          return send(res, 200, { used: await recoverySvc().useItem(ctx.accountId, mUse[1]!, (await body(req))["itemId"]) });
+        }
+        const mCards = /^PUT \/beasts\/([^/]+)\/cards$/.exec(route);
+        if (mCards) {
+          const ctx = await auth(req);
+          const b = await body(req);
+          return send(res, 200, { beast: await collectionSvc().equip(ctx.accountId, mCards[1]!, b["cards"] as string[]) });
+        }
         const mHook = /^POST \/webhooks\/([a-z0-9_-]{1,32})$/.exec(route);
         if (mHook) {
           const raw = await readRaw(req);
@@ -126,6 +182,19 @@ export function createApp(opts: AppOptions): RequestListener {
   function payments(): PaymentsService {
     if (!opts.payments) throw new HttpError(404, "not_found", "no such route");
     return opts.payments;
+  }
+
+  function recoverySvc(): RecoveryService {
+    if (!opts.recovery) throw new HttpError(404, "not_found", "no such route");
+    return opts.recovery;
+  }
+  function harvestSvc(): HarvestService {
+    if (!opts.harvest) throw new HttpError(404, "not_found", "no such route");
+    return opts.harvest;
+  }
+  function collectionSvc(): CollectionService {
+    if (!opts.collection) throw new HttpError(404, "not_found", "no such route");
+    return opts.collection;
   }
 
   async function auth(req: IncomingMessage): Promise<AuthContext> {

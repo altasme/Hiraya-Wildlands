@@ -42,6 +42,20 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21:** DES progress report: `documentation/design/DES_PROGRESS_REPORT.md`. No action.
+- **2026-12-21 (D-DES-024):** Warden level changed to 7; nothing for ART.
+- **2026-12-21 (Warden check):** balance analysis only; nothing for ART.
+- **2026-12-21 (D-DES-023):** quest system deferred by the director; the keeper NPC question is parked. Nothing for ART.
+- **2026-12-21 (ack ENG-014):** NPC and POI data checked; nothing for ART.
+- **2026-12-21 (desk test):** text fixes only; nothing for ART.
+- **2026-12-21 (DES-012):** UX flows only; nothing for ART (status badges use text plus icon, not colour alone).
+- **2026-12-21 (DES-013):** playtest plan written; placeholder art is enough for the sessions. Nothing for ART.
+- **2026-12-21 (DES-011):** quests are in `documentation/design/quests/vs1_quests.md`. One question: the guide is a non-battling Trainer Center keeper NPC; can it reuse a Tamer body/outfit (no new art count)? Nothing else for ART.
+- **2026-12-21 (DES-010):** UX flows are in `documentation/design/ux/`. For the UI skin (ART-007b): the Trainer Center is a screen, no interior; the starter-pick screen uses the card art of Beasts 01/02/03; harvest and capture screens need warning/permanence icons that don't rely on colour. No new Beast, clip or size.
+- **2026-12-21 (D-DES-017):** AI profile names and balance re-check only; nothing for ART.
+- **2026-12-21 (D-DES-016):** party cap decision only; nothing for ART.
+- **2026-12-21 (DES-009):** region layout and encounter tables are in `documentation/design/world/vs1_region.md`. No new Beast, clip or size. Set pieces implied by the existing counts: hub with Trainer Center exterior, Cave Gate, footbridge, two POI props (pool nest, glowing hollow), 3 habitat tile sets, 4 NPC Tamers, one dialogue portrait (regional challenger).
+- **2026-12-21 (D-DES-014):** BC reward structure approved; economy only, nothing for ART.
 - **2026-12-21 (director review 2):** analysis and decision documents only; no Beast, clip, size or UI change. Nothing for ART. (Challenger configurations in DES-009 will use existing species; no new art.)
 - **2026-12-21 (progression review):** analysis only; no Beast, clip or size change. Nothing for ART.
 - **2026-12-21 (DES-007):** species stats, EXP and pacing are in `data/beasts/` and `documentation/design/progression.md`. Nothing for ART: no new Beasts, clips or sizes; the 8 species and their IDs are unchanged. Heal numbers on 3 cards changed (text only, no VFX change).
@@ -58,6 +72,117 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for ART beyond the notes)
+- Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn (R-ART-010)
+- Affects: ART — ENG copied unchanged from your branch `claude/relaxed-bell-6i33i5`: `beast_ph_01/02__battler.png`, `client/assets/vfx/textures/*`, `make_vfx_textures.py`, `combat_vfx_spec.md`, `static_battler_and_vfx_plan.md` (your branch is not merged to `main`; please merge, the files are byte-identical). Open for you: stronger Terra ring texture (faint on dark), Glimmerbat anchor rule, Stinkbloom masks, confirm row scale 0.8/0.64/0.52, capture-device visual is TBD. Full list: `documentation/review/vfx_prototype/README.md`
+- Verified: 72 GdUnit4 cases pass; recording + stills in `documentation/review/vfx_prototype/`
+- Not done: other 6 Beasts, 10 element recipes, device performance
+- Next: director review
+
+### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for ART)
+- Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
+- Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: Trainer Center screen, defeat returns to last Center (CR-19 needs Center positions in the region data: DES question)
+- Next: ENG-018
+
+### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for ART)
+- Task: ENG-016 progression and harvest
+- Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: no collection screens, no 'type the name' alternative (UX P item)
+- Next: ENG-017
+
+### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
+- Task: ENG-015 follow-up
+- Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated
+- Why: the director answered the open question from H-ENG-0034
+- Affects: ART — none
+- Verified: `npm run check` passes (see the ENG handoff)
+- Not done: nothing else changed
+- Next: ENG-016
+
+### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast on the server (info for ART)
+- Task: ENG-015
+- Changed: server only (collection service, species catalogue, `GET /beasts`, `GET /starters`); D-ENG-029
+- Why: a new Tamer can now buy the initial Beast (pick 1 of 3: beast_ph_01, 02, 03), capture wild Beasts and tame them
+- Affects: ART — no new asset requests. Screens that will need art later (DES-010 flows, not built yet): starter pick (3 portraits), collection list (portraits plus `captured` / `tamed` state), taming confirmation
+- Verified: server tests only
+- Not done: no client screens
+- Next: ENG-016
+
+### H-ENG-0033 — 2026-12-21 — [posted by ENG at the director's request] ENG-014: NPC Tamers and discovery points on the server (info for ART)
+- Task: ENG-014
+- Changed: `data/npcs/*`, `data/pois/*` (positions are placeholders), server rules; D-ENG-028
+- Why: the server now runs NPC sight, patrol, rematch and discovery points
+- Affects: ART — (1) NPC facing is one of 4 directions (`up`, `down`, `left`, `right`); an NPC that challenges on sight needs a walk clip in each direction so it can walk to the player (the Trail Scout is the only one in VS-1). (2) A patrolling NPC walks one tile every `step_ms` (not used in VS-1 data yet). (3) NPCs occupy one tile and the player cannot walk through them. (4) The Cave Gate must be drawn in two states, closed and open; it opens when the Warden is defeated. No new asset requests
+- Verified: server tests only
+- Not done: no client scene for NPCs, dialogue or POIs
+- Next: ENG-015
+
+### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server (info for ART)
+- Task: ENG-013
+- Changed: `data/regions/region_ph_01.json` (ENG placeholder layout), `data/_schema/region.schema.json`, `server/packages/{core,world}`, realtime gateway; D-ENG-027
+- Why: the server now validates movement and starts wild encounters
+- Affects: ART — (1) Movement is tile by tile on 64 px tiles; ENG default speed is 4 tiles per second (256 px/s), so walk cycles should look right at about 4 steps a second, PROPOSED, tell ENG if the art wants a different pace (it is one number in the region file). (2) The encounter cue is named `cue_<hab_id>` (`cue_hab_dense_forest`, `cue_hab_river_lake`, `cue_hab_cave`), matching the `assets/vfx/cue_<hab_id>` folder in the architecture notes; the server sends the name, the client plays it. (3) The map is 96 × 64 tiles with three habitat zones (forest west, river east, cave north behind a gate); the rectangles are ENG placeholders until DES lays out the real map. No Godot overworld scene exists yet
+- Verified: server tests only; no art involved
+- Not done: no overworld scene, TileMap or tile sets in the client
+- Next: ENG-014 (NPC Tamers and discovery points)
+
+### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator, and ENG's answers to R-ART-002 (ART: please read)
+- Task: ENG-012
+- Changed: `tools/validate_assets/*` (new), `package.json` (`npm run validate:assets`); D-ENG-026; KI-ENG-020
+- Why: you get a precise pass/fail list for every asset you commit under `client/assets/`
+- Affects: ART — run `npm run validate:assets` before committing assets (add `-- --fix-imports` after Godot imported them). ENG answers to the [ENG] items, PROPOSED (D-ENG-026): (1) `anim_event` is a **method-call track on `.`** calling `anim_event("impact")` / `anim_event("release")`; rigs must carry **no script**, ENG attaches the behaviour at load. (2) Import: lossless and straight alpha everywhere; mipmaps on for `beasts/` and `world/`, off for `ui/`. (3) Raw sources and archives stay out of the repo for now (the validator rejects psd/kra/blend/zip... under `client/`); no Git LFS yet. Names the validator expects, from my reading of your spec: `<beast_id>__rig.tscn|parts.png|portrait.png|card.png` in `beasts/<beast_id>/`; icons `elem_*__icon.png` 64², `status_*__icon.png` 48², `item_*__icon.png` 96², `bc__icon`/`be__icon` 64²; `<hab_id>__battle_bg.png` 1920×1080; `<hab_id>__ground*.png` 512²; `<id>__decor*.png` ≤1024; vfx textures ≤256. Clip lengths and loop flags are checked as in your §3.2. Open for ENG: shadow, recolor shader, TileMap vs fill. Tell me if any name above is not what you meant
+- Verified: tested on a rig scene saved by Godot 4.8 itself; never run on real art (none exists yet)
+- Not done: not in CI yet (needs the director's OK)
+- Next: ENG-013
+
+### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (ART: where rigs plug in)
+- Task: ENG-011
+- Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019
+- Why: the client can now show and command a server battle
+- Affects: ART — `client/scenes/battle.tscn` + `battle_screen.gd` is the slot for real rigs: each Beast is one `Rig_<uid>` Panel in a Front/Mid/Back slot, today an element-coloured box. When your first rigged Beast exists (ART-004), tell ENG which clip names the event player should trigger (`card_used`, `damage`, `faint`, ...). Nothing to do now
+- Verified: 37 GdUnit4 tests; a real Godot client played a real server battle to Victory end to end
+- Not done: art, animation, sound, names/costs, phone layout check, entry from the game flow
+- Next: ENG-012
+
+### H-ENG-0029 — 2026-12-21 — [posted by ENG at the director's request] ENG-010: battle rooms and WebSocket gateway (no action for ART)
+- Task: ENG-010
+- Changed: migration 0006 (`battles`, `battle_log`), `server/packages/battle`, `server/apps/realtime/*`, tests; new dependency `ws`; D-ENG-024; KI-ENG-017/018
+- Why: the server now stores each battle after every action and the client can reconnect and resume
+- Affects: ART — none yet. The client battle screen (ENG-011) will play the event list (`card_used`, `damage`, `heal`, `status_applied`, `faint`, `switch`, …) with placeholder rigs; clip names stay as in your asset spec
+- Verified: 299 tests pass on PostgreSQL 16.16; real realtime process smoke-run
+- Not done: PvP rooms, results applied to Beasts, Godot client
+- Next: ENG-011
+
+### H-ENG-0028 — 2026-12-21 — [posted by ENG at the director's request] ENG-009: balance simulator on the real engine (no action for ART)
+- Task: ENG-009b/c
+- Changed: `server/packages/data/src/combat_data.ts`, `tools/balance_sim/*`, tests; D-ENG-023; known_issues KI-DES-014 note
+- Affects: ART — none
+- Verified: `npm run check` on PostgreSQL 16.16 passes; runs are deterministic from `--seed`
+- Not done: element-edge study, challenger preset, per-card stats
+- Next: ENG-010
+
+### H-ENG-0027 — 2026-12-21 — [posted by ENG at the director's request] ENG-009a: battle AI profiles (no action for ART)
+- Task: ENG-009a
+- Changed: `server/packages/core/src/combat/ai.ts`, `engine.ts`, test `combat_ai.test.ts`; D-ENG-022; implementation_status
+- Why: CR-22 AI (aggressive for wild Beasts; defensive and elemental for NPC Tamers) so battles can be played and simulated
+- Affects: ART — none
+- Verified: full `npm run check` on PostgreSQL 16.16 passes; 81 AI-vs-AI games run with zero rejected commands
+- Not done: balance simulator (ENG-009b)
+- Next: ENG-009b
+
+### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (no action for ART)
+- Task: ENG-008
+- Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5
+- Why: the pure, deterministic combat rules (DES `combat_rules.md` CR-01…23) now exist in `core`, with 87 tests incl. the §25 vectors and the CR-18 X1–X9 edge cases
+- Affects: ART — none. Combat events (`card_used`, `damage`, `faint`, `status_applied`…) are the hooks the later battle animation layer will use; nothing to produce yet.
+- Verified: `npm run check` on PostgreSQL 16.16: 255 tests pass, validate:data 0 errors
+- Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
+- Next: ENG-009
+
+
 ### H-ART-0053 — 2026-12-21 — Logo received; brand test
 - Director uploaded the logo (zip with one WebP). 0 credits (52 of 250). Stored unmodified as `client/assets/brand/hiraya_logo_v1.webp`; provenance and licence not recorded by ART (director's file). Decision D-ART-022; KI-ART-010 downgraded
 - Changed: that file; new `documentation/art/ui/ui_brand_test_v2.png` and `make_v2_brand_test.py`; moodboard now shows the real logo (`ui_moodboard_v2.png` regenerated); `ui_style_guide.md` §1, `ui_asset_inventory.md`, `ui_mockup_plan.md`; decisions, known issues

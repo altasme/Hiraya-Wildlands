@@ -1,0 +1,20 @@
+{
+  "id": "region_ph_01",
+  "name": "PH_Region One",
+  "comment": "ENG PLACEHOLDER LAYOUT (D-ENG-027, ENG-013a): rectangles derived from the sizes and distances in documentation/design/world/vs1_region.md so the overworld server can be built and tested. DES owns the real layout and may replace every rectangle. The DES doc gives the hub as tile (48, 12) 'centre-south': read as 12 tiles from the south edge, stored here with y growing down, so the hub is (48, 51). Tile speed is TBD (ENG/ART): 4 steps per second with a burst of 4 is an ENG default. The Cave Gate flag is set when PH_Warden is defeated (ENG-014).",
+  "size": [96, 64],
+  "spawn": [48, 51],
+  "habitat_zones": [
+    { "habitat": "hab_dense_forest", "rects": [[10, 24, 30, 40]] },
+    { "habitat": "hab_river_lake", "rects": [[60, 24, 28, 36]] },
+    { "habitat": "hab_cave", "rects": [[33, 0, 30, 24]] }
+  ],
+  "blocked": [
+    [33, 24, 12, 1],
+    [51, 24, 12, 1]
+  ],
+  "gates": [
+    { "id": "gate_ph_cave", "rect": [45, 24, 6, 1], "requires_flag": "flag_ph_warden_defeated" }
+  ],
+  "movement": { "max_steps_per_second": 4, "burst_steps": 4 }
+}

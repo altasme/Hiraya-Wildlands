@@ -184,6 +184,8 @@ tested with the distribution rule (§2).
 ## 6. Challenger balance
 
 Target (**P**): starters vs regional challenger 40–60%. **SIM** findings (`balance/out/challenger.md`, `challenger2.md`):
+> **Correction 2026-12-21:** there are no row roles; every formation is legal. Where this section says "recommended" or "reasonable" order, read "one of the six formations"; the DES-009 evaluation (`world/vs1_region.md`) tests all formations of each team set.
+
 1. **Formation decides the result.** With variance only 90–110%, fights are close to deterministic: the same challenger gives the starters 0% to 100% depending on the
    starter row order (`03` Hoodfang in front scored 0% against all three of the best candidates). A single "win %" is meaningless unless the **player formation** is defined.
 2. **No same-level composition holds 35–65% at all of L5, L8 and L10** with the recommended order 02/03/01 (0 of 60). Starter win rate vs the best candidates moves

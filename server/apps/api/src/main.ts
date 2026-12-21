@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs";
 import pg from "pg";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
-import { loadSkuCatalog } from "../../../packages/data/src/index.ts";
-import { NO_BEAST_DATA, PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
+import { CollectionService, HarvestService, RecoveryService } from "../../../packages/collection/src/index.ts";
+import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
+import { PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
 
 function need(name: string): string {
@@ -28,31 +29,38 @@ const blockedTerms = blockedFile ? readFileSync(blockedFile, "utf8").split(/\r?\
 const pool = new pg.Pool({ connectionString: need("DATABASE_URL"), max: 10, connectionTimeoutMillis: 3000 });
 pool.on("error", (err) => console.error(`api: idle database client error: ${err.message}`));
 
+const dataDir = process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data");
+const startRegion = loadWorldData(dataDir).regions[process.env["START_REGION_ID"] ?? "region_ph_01"];
+if (!startRegion) { console.error("api: START_REGION_ID names no region in data/regions"); process.exit(1); }
 const accounts = new AccountsService(pool, {
   accessSecret: secret,
   nameRules: { blockedTerms },
-  // PLACEHOLDERS: the VS-1 start region and position are not defined yet (D-ENG-019).
-  start: { regionId: process.env["START_REGION_ID"] ?? "region_ph_01", x: 0, y: 0 },
+  // New Tamers appear at the region's spawn tile (ENG-013; the region layout is an ENG placeholder, D-ENG-027).
+  start: { regionId: startRegion.id, x: startRegion.spawn[0], y: startRegion.spawn[1] },
 });
 
 // Payments: only the sandbox provider exists (ENG-007, M0). The real provider arrives with Q-P1 (M4).
 // Selling still needs the payments_enabled feature flag, which only the database owner can switch on.
 const providerName = process.env["PAYMENT_PROVIDER"] ?? "sandbox";
+const combat = loadCombatData(dataDir);
+const skus = loadSkuCatalog(dataDir);
 let payments: PaymentsService | undefined;
 let sandbox: SandboxProvider | undefined;
 if (providerName === "sandbox") {
   sandbox = new SandboxProvider(need("SANDBOX_WEBHOOK_SECRET"));
   payments = new PaymentsService({
     pool, providers: { sandbox }, activeProvider: "sandbox",
-    skus: loadSkuCatalog(process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data")),
-    game: NO_BEAST_DATA,   // replaced by the real species catalog when data/beasts exists (ENG-013)
+    skus,
+    game: createGameCatalog(combat),   // real species data: starter picks and taming prices (ENG-015)
   });
 } else {
   console.error(`api: unknown PAYMENT_PROVIDER "${providerName}"`);
   process.exit(1);
 }
 const server = createServer(createApp({
-  pool, accounts, payments, trustProxy: process.env["TRUST_PROXY"] === "1",
+  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus }),
+  recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
+  harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1",
   ...(process.env["SANDBOX_PAYMENTS"] === "1" && sandbox ? { sandbox } : {}),   // dev-only "pay" button
 }));
 const port = Number(process.env["PORT"] ?? 3000);
