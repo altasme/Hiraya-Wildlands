@@ -24,3 +24,5 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-004] MINOR [ENG] CI workflow verified by running each job's commands in a clean copy locally; it has not yet run on GitHub Actions — open
 - [KI-ENG-004] closed — CI ran green on GitHub Actions (run 50735520573, both jobs)
 - [KI-ENG-005] MAJOR [Director] The DES session (`claude/stoic-bohr-s18sby`) and this ENG branch each imported the baseline as separate root commits (`b43a356`, `328d870`; identical file trees), so the branches share no history. Proposed fix: create `main` at `b43a356`, and rebase the ENG commits onto it — open
+- [KI-ENG-001] closed — `main` created at `b43a356` (D-ENG-009)
+- [KI-ENG-005] closed — ENG commits rebased onto `b43a356`. DES branch already shares that root. ART branch (`claude/relaxed-galileo-0f2r49`) still has its own root `551728c` (identical tree): ART must rebase onto `main` — open for ART
