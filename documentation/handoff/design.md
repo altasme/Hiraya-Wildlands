@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-012 (history/withdrawal/referral UX) or DES-008 phase 2 (needs ENG schema); a desk test (plan §9) can run now once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (needs ENG schemas R-DES-006/007/008) or the desk test (playtest plan §9); client answers are the main blocker once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0023 — 2026-12-21 — UX: purchase history, withdrawal, referral dashboard (DES-012)
+- Task: DES-012 (3 files + README update in `documentation/design/ux/`)
+- Changed: documentation/design/ux/{purchase_history,withdrawal,referral_dashboard,README}.md, decisions.md (D-DES-021), known_issues.md (KI-DES-025), handoffs
+- Why: M2/M4 screens need states and errors before ENG builds purchases, withdrawals and referral
+- Affects: ENG — withdrawal closed mode when `withdrawals_enabled` is off or `not_configured`; server must return the quote (client never converts BE); referral text generated from `data/economy/referral.json`. ART — none
+- Verified: CA values (10 % fee, ₱1,000 minimum, 5/1/1/1/0.5/0.5, qualifying lists, dashboard fields) checked against GDD §10.5, §11, §12 and `data/economy/*.json`; no BE→PHP rate appears; statuses match D-ENG-020
+- Not done: no wireframe images; open mode of withdrawal unbuildable until Q-E1/Q-A1/Q-P1; client privacy/legal questions open; not play-tested
 ### H-DES-0022 — 2026-12-21 — VS-1 playtest plan and survey (DES-013)
 - Task: DES-013 (2 documents in `documentation/design/playtest/`)
 - Changed: documentation/design/playtest/{vs1_playtest_plan,vs1_survey}.md, decisions.md (D-DES-020), known_issues.md (KI-DES-024), handoffs (new request R-DES-009)

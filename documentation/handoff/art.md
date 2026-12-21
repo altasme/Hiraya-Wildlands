@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-012):** UX flows only; nothing for ART (status badges use text plus icon, not colour alone).
 - **2026-12-21 (DES-013):** playtest plan written; placeholder art is enough for the sessions. Nothing for ART.
 - **2026-12-21 (DES-011):** quests are in `documentation/design/quests/vs1_quests.md`. One question: the guide is a non-battling Trainer Center keeper NPC; can it reuse a Tamer body/outfit (no new art count)? Nothing else for ART.
 - **2026-12-21 (DES-010):** UX flows are in `documentation/design/ux/`. For the UI skin (ART-007b): the Trainer Center is a screen, no interior; the starter-pick screen uses the card art of Beasts 01/02/03; harvest and capture screens need warning/permanence icons that don't rely on colour. No new Beast, clip or size.
