@@ -4,7 +4,7 @@
 - Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
-- Blocked by: KI-ART-008 (API key can't be used by ART yet: director must rotate and store it as an environment secret) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
+- Blocked by: KI-ART-008 (director says the key secret is fixed; the new session must verify it with the free check in H-ART-0008) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
@@ -43,6 +43,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0008 — 2026-12-21 — API key setup status for the next session
+- Task: setup (no generation run)
+- Changed: documentation/handoff/art.md, documentation/art/session_handoff.md, documentation/known_issues.md
+- Why: director stored a key as a network secret, but it was saved for host `api.gamelabstudio.com` with header `Authorization`; the API docs say host `api.gamelabstudio.co`, header `X-API-Key`. Director says it is fixed and is starting a new session
+- Affects: ENG, DES — none
+- Verified: nothing about the new setting (it was changed after this session started); the old setting was read with get_environment
+- Not done: the first auth check and any generation. Next session: (1) `curl` GET `https://api.gamelabstudio.co/v1/jobs/00000000-0000-0000-0000-000000000000` with a placeholder `X-API-Key` header (free; a 404/422 means auth worked, 401 means the secret is wrong, a proxy 403 means the host isn't allowed); (2) one low-quality painted-style test image (0.5 credit), logged in the tracker; (3) then ART-001. Never print or store the key
+
 ### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Data validator on `main` (no action for ART)
 - Task: ENG-002a/b
 - Changed: `data/_schema/`, `tools/validate_data/`, CI step; `tsconfig.json`, `package.json`
