@@ -1,14 +1,12 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-001a/b/c built (skeleton, pinned toolchain, CI); waiting for first GitHub CI run
-- Ready for others:
-  - Godot project `client/project.godot` on **Godot 4.8-stable** — install with `tools/setup_godot.sh` (never "latest")
-  - Folder skeleton per TECHNICAL_ARCHITECTURE §2; `data/_schema/` reserved for ENG
-  - Server workspace (Node 26.15.1, `npm ci && npm run check`)
-  - Display/texture spec for ART (D-19 + D-ENG-005), see Notes for ART
-- Blocked by: `main` branch missing on GitHub (KI-ENG-001) — PR flow can't start
-- Next task: ENG-002 (JSON Schemas + `tools/validate_data` + CI step)
+- Working on: nothing in progress — ENG-001a/b/c DONE (CI green, run 50735520573). Session handed over 2026-12-21
+- Ready for others: Godot 4.8-stable project `client/` (install via `tools/setup_godot.sh`); `data/_schema/` reserved;
+  server workspace (Node 26.15.1, `npm ci && npm run check`); display/texture answer for ART (Notes for ART)
+- Blocked by: **director decision** on creating `main` (KI-ENG-001/005). DES-001/003 and ART-003 wait on ENG-001 merging
+- Next task: ENG-002 (JSON Schemas + `tools/validate_data` + CI step) — start immediately; does not need `main`
+- Branch: `claude/vibrant-allen-93uzbr` (D-ENG-008). Resume checklist: Notes for ENG → "Next session"
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
@@ -32,11 +30,46 @@
 - Back end is PROPOSED as TypeScript/Node + PostgreSQL (D-06); see `documentation/TECHNICAL_ARCHITECTURE.md`.
 - Withdrawal fee and minimum are now read from economy config (D-ENG-007); values stay the client's.
 ### For ENG
+**Next session — resume checklist (written at handover, 2026-12-21)**
+1. `git fetch origin` and read the other branches' handoffs: DES `claude/stoic-bohr-s18sby`, ART
+   `claude/relaxed-galileo-0f2r49`. All three branches start from separate but identical baseline
+   commits (`b43a356` DES, `551728c` ART, `328d870` ENG; same tree) — KI-ENG-005.
+2. Pending director answer: create `main` at `b43a356`, rebase ENG commits onto it, force-push the ENG
+   branch. Do not create `main` or force-push without that answer (CLAUDE.md §3; session may push only its own branch).
+3. Toolchain in a fresh container: Node 26.15.1 is not the default (container had 22.x) — download
+   `node-v26.15.1-linux-x64.tar.xz` from nodejs.org, check SHASUMS256, put `bin/` on PATH. Godot:
+   `tools/setup_godot.sh` (prints the binary path). Then `npm ci && npm run check` and the client test command below.
+4. CI status: `gh api 'repos/altasme/Hiraya-Wildlands/actions/runs?branch=claude/vibrant-allen-93uzbr&per_page=3'`.
+5. **Items addressed to ENG on other branches (not yet acked):**
+   - DES-004 `documentation/design/combat_rules.md` (DES branch) answers R-ENG-003 in substance. Its order
+     differs from provisional D-ENG-004: base → attack_mod → **variance → Empower** → **Guard → Defend** →
+     max(1) last, floor every step (vectors D1–D6, §25). Adopt the DES order: append a decision row
+     superseding D-ENG-004, close R-ENG-003, close KI-ENG-002, fix TECHNICAL_ARCHITECTURE §5. Details N1–N13 are PROPOSED (D-DES-005): keep in data/config.
+   - ART `documentation/art/asset_spec.md` v0.1 (ART branch) answers R-ENG-001 and re-opens R-ART-002
+     with a wider list of **[ENG]** items: resolution/stretch, 2048 max texture, import/compression,
+     Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill. Answer each in Notes for ART.
+6. ENG-002 scope (R-DES-001): schemas for beast, card, element attack table, habitat, economy (+ status,
+   sku as needed) per GDD Appendix B and combat_rules §22; `tools/validate_data` reporting file + field;
+   CI step. Economy schema must allow `be_to_php` and referral basis to be **unset** (`not_configured`),
+   and include `withdrawal.fee_bps` / `min_gross_centavos` (R-ENG-004). Likely >3 files → split
+   ENG-002a (schemas) / 002b (validator + CI) and say so. Validator library choice is PROPOSED — log it.
+7. Every commit: update this file (state + one log entry), decisions/known_issues as needed, push.
+
+**Standing notes**
 - Pins live in `tools/godot_pins.env` (Godot, GdUnit4) and `.nvmrc` (Node). Change a pin only with a re-run of both suites and a decision row.
 - Client tests: `cd client && GODOT_BIN=<path> ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test` (run `--import` once first).
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0008 — 2026-12-21 — Session handover
+- Task: handover (next session runs on a different model)
+- Changed: documentation/handoff/engineering.md
+- Why: director is switching the ENG session; resume checklist written in Notes for ENG
+- Affects: none (no code or schema change)
+- Ack: seen, not yet acted on — DES-004 combat_rules.md (answers R-ENG-003), ART asset_spec v0.1 (answers R-ENG-001, re-opens R-ART-002)
+- Verified: branch pushed and in sync with origin; CI last run green at e1cf88c
+- Not done: `main` / rebase decision pending; ENG-002 not started; D-ENG-004 not yet superseded
+
 ### H-ENG-0007 — 2026-12-21 — ENG-001 green on GitHub; branch histories diverge
 - Task: ENG-001 (close-out)
 - Changed: documentation/implementation_status.md, documentation/known_issues.md, documentation/handoff/engineering.md
