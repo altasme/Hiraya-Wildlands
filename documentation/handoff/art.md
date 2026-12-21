@@ -289,6 +289,7 @@
 - Changed: new `art/card_dock_layout_proposal.md` (assumptions, resting-card content, two nominal size variants R1 about 340x150-170 and R2 about 340x200-220, dock row budget, H3b requirements and candidate zones without a choice, states, checklist, gates); audit §5. All figures NOMINAL.
 - Key nominal finding to validate: four cards plus all action buttons need about 2060-2290 px of about 2270 available, leaving no room in the same row for the log or H3b; so a second tier, stacked buttons, slight card overlap or a moved log is likely needed. ENG must rule (the 140 px Actions band is not assumed to suffice). This is a dependency, not a conflict.
 - Check at this entry: no further DES/ENG answer beyond H-ART-0083 (not re-reported per the reporting policy).
+- **Director (follow-up): this entry (H-ART-0084) and `card_dock_layout_proposal.md` are the retained current proposal record and planning reference.** Retained as-is: compact text-and-glyph resting direction (preferred, not final); full Beast art in the expanded view; four reference cards, Option A sheet and the "Foe" row (unmodified); H3b as a required dock consideration with no placement chosen; all dimensions and space calculations nominal until verified on the Redmi 14C. Session-start check at this point: nothing new on `main` (no report needed).
 - NOT done: visual proof, other cards, production.
 
 ### H-ART-0083 — 2026-12-21 — Check result: DES clarification and D-DES-041 (0 credits, documentation only)
