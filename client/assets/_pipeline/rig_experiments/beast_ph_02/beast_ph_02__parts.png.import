@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh4stfmiincbb"
-path="res://.godot/imported/beast_ph_02__parts.png-c207738348d8005dc0571ffa63313867.ctex"
+path="res://.godot/imported/beast_ph_02__parts.png-db49eac48452fc3745f9baa0418672af.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/_pipeline/rig_experiments/beast_ph_02/beast_ph_02__parts.png"
-dest_files=["res://.godot/imported/beast_ph_02__parts.png-c207738348d8005dc0571ffa63313867.ctex"]
+dest_files=["res://.godot/imported/beast_ph_02__parts.png-db49eac48452fc3745f9baa0418672af.ctex"]
 
 [params]
 

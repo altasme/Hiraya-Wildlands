@@ -73,6 +73,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0040 — 2026-12-21 — [posted by ENG at the director's request] Removed 66 generated `.import` files ENG committed by mistake
+- Task: fix handoff CI on `180cfa4`. That commit accidentally added Godot-generated `.import` files (default settings, mipmaps off) for your assets: `_pipeline/placeholder_kit`, `rig_experiments`, `beasts/beast_ph_03`–`08`, `brand`, `vfx/textures/vfx_ringground`. They failed `validate:assets` (20 errors).
+- Affects: ART — no PNG or spec changed. Godot regenerates `.import` on open; to track one, commit it with the mipmaps rule from asset_spec §1 (`node tools/validate_assets/cli.ts --fix-imports`).
+- Verified: validate_assets 0 errors, 8 warnings (missing rig/parts for Beasts 06–08, yours)
+- Not done: nothing pending for ART from this entry
+- Next: none
 ### H-ENG-0039 — 2026-12-21 — [posted by ENG at the director's request] VFX review follow-up (D-ENG-034)
 - Task: regression tests, interruption handling, device checklist; no server or rule change
 - Affects: ART — please answer R-ENG-007 in `handoff/engineering.md` §2: Terra ring contrast, Glimmerbat anchor, Stinkbloom masks, merge your branch to `main`, `_licenses.md` rows, import settings for `vfx/textures`, row-scale confirmation. Expansion is gated on your review (director, D-ENG-034)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qc8p672wx756"
-path="res://.godot/imported/outfit_ph_a__right.png-cbc85572d331a09bb2ffd17edfed0669.ctex"
+path="res://.godot/imported/outfit_ph_a__right.png-2a8a2a96fac3cbec2320b63b1f0fca22.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/_placeholder/tamer/outfit/outfit_ph_a__right.png"
-dest_files=["res://.godot/imported/outfit_ph_a__right.png-cbc85572d331a09bb2ffd17edfed0669.ctex"]
+source_file="res://assets/_pipeline/placeholder_kit/tamer/outfit/outfit_ph_a__right.png"
+dest_files=["res://.godot/imported/outfit_ph_a__right.png-2a8a2a96fac3cbec2320b63b1f0fca22.ctex"]
 
 [params]
 

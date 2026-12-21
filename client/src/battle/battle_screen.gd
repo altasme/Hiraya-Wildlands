@@ -13,6 +13,9 @@ const ELEMENT_COLORS := {
 	"elem_volt": Color("d8c443"), "elem_arcane": Color("8a62c8"), "elem_venom": Color("9a4cae"),
 }
 const DEFAULT_COLOR := Color("8a8a8a")
+## Species whose approved battler art is shown. The director limited the first validation to these two (D-ENG-034): ART has delivered
+## all eight, but the others stay boxes until the review gates close. Adding a species here is the only change needed.
+const BATTLER_SPECIES := ["beast_ph_01", "beast_ph_02"]
 const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
 ## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
 const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
@@ -334,6 +337,8 @@ func _rig_for(uid: String) -> Panel:
 	return rig
 
 func _battler(species: String) -> Texture2D:
+	if not BATTLER_SPECIES.has(species):
+		return null
 	if not _textures.has(species):
 		var path := BATTLER_PATH % [species, species]
 		_textures[species] = load(path) if ResourceLoader.exists(path) else null

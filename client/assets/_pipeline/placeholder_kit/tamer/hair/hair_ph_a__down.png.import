@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cri24lfncdjox"
-path="res://.godot/imported/hair_ph_a__down.png-b6074f56c5e8be58400ffe8a1de1dac8.ctex"
+path="res://.godot/imported/hair_ph_a__down.png-92337e53b2d96318db1cb66e3f4ca4d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/_placeholder/tamer/hair/hair_ph_a__down.png"
-dest_files=["res://.godot/imported/hair_ph_a__down.png-b6074f56c5e8be58400ffe8a1de1dac8.ctex"]
+source_file="res://assets/_pipeline/placeholder_kit/tamer/hair/hair_ph_a__down.png"
+dest_files=["res://.godot/imported/hair_ph_a__down.png-92337e53b2d96318db1cb66e3f4ca4d2.ctex"]
 
 [params]
 

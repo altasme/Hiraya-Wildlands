@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be7abey0r63u3"
-path="res://.godot/imported/hab_river__ground_a.png-7850c4ea3a7e6ef9fc42563b32fff29c.ctex"
+path="res://.godot/imported/hab_river__ground_a.png-bcfdfc6c0ef3e006a55af0392ebf6857.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/_placeholder/world/hab_river/hab_river__ground_a.png"
-dest_files=["res://.godot/imported/hab_river__ground_a.png-7850c4ea3a7e6ef9fc42563b32fff29c.ctex"]
+source_file="res://assets/_pipeline/placeholder_kit/world/hab_river/hab_river__ground_a.png"
+dest_files=["res://.godot/imported/hab_river__ground_a.png-bcfdfc6c0ef3e006a55af0392ebf6857.ctex"]
 
 [params]
 
