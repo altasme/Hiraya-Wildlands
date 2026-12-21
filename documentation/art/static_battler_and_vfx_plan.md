@@ -19,7 +19,7 @@ No generation credits are spent on rigging or animation. ENG owns the Godot prot
 ## 2. What drives an effect (must match the combat rules, no invented effects)
 The effect shown is chosen only from data the combat engine already produces: the card's `category` (standard, elemental, bypass, defensive, support, other),
 `element` (12 values or `none`), `target`, `power` and `effects[]` (status, heal), and the resolved events (hit, effectiveness 125/80/100, damage, status
-applied/expired, defeat, capture). A card with element `none` (Basic Attack) shows the **physical** effect. Effectiveness changes only intensity (125 = larger,
+applied/expired, faint, capture). A card with element `none` (Basic Attack) shows the **physical** effect. Effectiveness changes only intensity (125 = larger,
 80 = smaller, plus the UI wording from `elements.md`), never the element. Nothing in this plan changes damage, AP or status rules.
 
 ## 3. Reusable effect catalog (design for ENG to build from; names are proposals)
@@ -35,9 +35,9 @@ Each effect is one parametrised scene or particle preset, tinted by an element a
 | `fx_status_<name>` | persistent aura or icon: Burn embers, Poison bubbles, Stun stars, Slow drips | statuses from `data/statuses/` | tick pulse on damage-over-time |
 | `fx_heal` | soft green-white sparkles rising | heal effects | amount band |
 | `fx_hit_flash` | 80-120 ms white-to-tint flash shader on the target | any damage | strength from effectiveness |
-| `fx_screen_shake` | small camera shake | damage; larger on 125 and on defeat | magnitude, 120-200 ms |
+| `fx_screen_shake` | small camera shake | damage; larger on 125 and on faint | magnitude, 120-200 ms |
 | `fx_damage_number` | rising number, colour by effectiveness (UI task, ENG/DES wording) | damage dealt | value, effectiveness |
-| `fx_defeat` | tint to grey, sink 20-30 px, fade; optional dust of the Beast's own colour | defeat event | 0.6-1.0 s |
+| `fx_faint` | tint to grey, sink 20-30 px, fade; optional dust of the Beast's own colour | faint event | 0.6-1.0 s |
 | `fx_capture` | light motes gather from the Beast and spiral into the capture device, Beast shrinks and fades | capture event | success/fail variant (a failed capture is a hit-style shake plus a "break" burst) |
 Reuse rule: effects are not forced onto every Beast. A Beast may add one signature tint or particle (Mudhorn dust rings, Stinkbloom spores, Glimmerbat crystal
 glints) by overriding parameters, never by changing the shared scenes.

@@ -26,3 +26,11 @@ Owner: ART. **Estimates only, no assets produced yet beyond the review mockups.*
 Estimated total (very rough): ~200 UI image files; **0–30 credits** excluding card art; **24–48 more** if card art is generated. Time not measured; previous measured rates (generation seconds only) do not include review. ENG handoff format (PROPOSED): `client/assets/ui/` with `theme.tres`, 9-patch PNGs with margins recorded in `_ui_manifest.md`, `icons/<name>_<size>.png`; names stable and lowercase. **ENG's validator (`tools/validate_assets`) does not yet know the `ui/` folder (dependency).**
 
 v0.2 additions: logo-derived brand assets (logo received: `documentation/art/brand_source/hiraya_logo_v1.webp` (game copy: `client/assets/brand/hiraya__logo_v1.png`, lossless PNG); still needed: a true-alpha cutout for light surfaces, a compact emblem and a small wordmark for headers, from the original art); Android layout variants for each screen (design time, no credits); two-density icon sets (1x and 2x, for 2.625 px/dp phones); luminous-line texture (1) and facet-pattern overlay (1). Production waits for director approval (D-ART-021).
+
+## v0.3 additions (H-ART-0056, PROPOSED)
+| Asset | Status | Notes |
+|---|---|---|
+| `ui/ui_vfx_corrections_v2.png` | mockup done | DES C1-C14 presentation (status strip, Defend/Guard, Use Capsule, faint, party dimming) |
+| Status icons (guard, defend, empower, poison, burn, slow, stun) 7 x 64 px | spec only, not built | shapes in the mockup; build after approval |
+| Battle background x3 concepts, 1 chosen + final | NOT started | needs credit approval; replaces the SR-01 forest crop as battle backdrop; no final environment batch before approval |
+

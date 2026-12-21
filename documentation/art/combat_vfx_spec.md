@@ -16,7 +16,7 @@ an effect is chosen only from the card data (`category`, `element`, `target`, `e
 | `vfx_streak.png` | 256x64 | motion streak toward the target |
 | `vfx_speck.png` | 64² | debris chip (Terra, Mecha, physical) |
 | `vfx_leaf.png` | 96x48 | leaf (Flora, Aero leaves) |
-| `vfx_dust.png` | 192² | dust puff (Terra, ground contact, defeat) |
+| `vfx_dust.png` | 192² | dust puff (Terra, ground contact, faint) |
 | `vfx_shield.png` | 192x224 | Guard sheen (an arch outline, not a ball or capsule) |
 These are procedural placeholders in flat shapes; they are the first pass, not the final painted look. Use additive blend for glow, spark, burst and ring and normal
 (alpha) blend for dust, speck, leaf and slash. A painted upgrade is optional later and would need credits (not requested).
@@ -31,13 +31,13 @@ These are procedural placeholders in flat shapes; they are the first pass, not t
 | Elemental attack | per element recipe in §3: windup glow, projectile or wave travelling to the target, impact | 0.35 travel, 0.25 impact | `elemental` category; tint from the element accent |
 | Area attack | `vfx_ring` spreading under all targets plus the element recipe's impact on each target, staggered 0.06 | 0.5 | `target = all_enemies` or `all_allies` |
 | Hit reaction | white-to-tint flash shader on the target (strength by effectiveness), 6-10 px recoil away from the attacker and back | 0.10 flash, 0.18 recoil | applied on the `hit`/damage event |
-| Screen shake | camera offset, 120 ms (normal), 180 ms (effectiveness 125 or defeat); amplitude 4-6 px, 8-10 px | 0.12-0.18 | one cap on simultaneous shakes; option to disable (accessibility, ENG/DES) |
+| Screen shake | camera offset, 120 ms (normal), 180 ms (effectiveness 125 or faint); amplitude 4-6 px, 8-10 px | 0.12-0.18 | one cap on simultaneous shakes; option to disable (accessibility, ENG/DES) |
 | Damage feedback | damage number rises 40 px and fades; colour/size by effectiveness: neutral cream, 125 larger gold-white, 80 smaller grey; wording from `elements.md` | 0.7 | numbers are ENG/DES UI; art supplies the colour tokens only |
 | Guard | `vfx_shield` sheen over the Beast, element none, soft cream-gold, fades after 0.8 s; the persistent status icon is UI | 0.8 | status Guard and Defend |
 | Empower | 4-6 rising `vfx_glow` motes | 0.8 | status Empower |
 | Status aura | one looping low-key aura per status: Burn embers (`vfx_glow` orange), Poison bubbles (`vfx_glow` green/purple), Stun stars (`vfx_spark` circling the head), Slow drips | loop while held | keep below 12 particles per Beast |
 | Heal | 6-8 `vfx_spark` or `vfx_glow` rising in soft green-white | 0.8 | |
-| Defeat | desaturate and tint grey, sink 20-30 px, fade to 0; `vfx_dust` puff in the Beast's body colour | 0.8 | battler stays static; no rig |
+| Faint | desaturate and tint grey, sink 20-30 px, fade to 0; `vfx_dust` puff in the Beast's body colour | 0.8 | battler stays static; no rig |
 | Capture (success) | motes (`vfx_glow`, `vfx_spark`) gather from the Beast and converge on one point; the battler shrinks to about 0.4 and fades to 0 | 1.0 | **capture-device visual is TBD: draw no ball, capsule or device; the convergence point is empty** until DES/director define it |
 | Capture (fail) | battler shakes 3x (8 px) and a `vfx_ring` "break" pulse; returns to idle | 0.6 | uses the hit-style shake plus ring, as `asset_spec.md` §3.2 suggests for a failed capture |
 Layering order, back to front: ground dust, target battler, hit flash, elemental impact, attacker, damage numbers, screen UI.
@@ -65,7 +65,7 @@ Element `none` uses the physical set. Effectiveness changes scale and flash stre
 2. Basic Attack: physical set (nudge, streak, impact, hit flash, small shake, damage number).
 3. Ground Stomp (`card_ground_stomp`, Terra, `all_enemies`): Terra recipe with ring and dust, hit reaction on Sprigdeer; Terra vs Flora is 80 (resisted), so the smaller version (data check in `data/elements/attack_table.json`).
 4. Mud Guard (`defensive`): Guard sheen on Mudhorn.
-5. Defeat of Sprigdeer, then a capture attempt (success and fail) with no device drawn.
+5. Faint of Sprigdeer, then a capture attempt (success and fail) with no device drawn.
 Report fps, particle count and draw calls on Windows and Android in the handoff. ART makes no performance claim.
 
 ## 5. Stinkbloom (confirmed allowance: subtle shader-based core pulsing and petal movement)
@@ -76,3 +76,19 @@ Static battler plus a small shader on the same texture: (a) core pulse: a radial
 - Colour-blind check of element accents in effects is not done.
 - Android performance is unmeasured; proposed budget (ENG to confirm or replace): at most 40 live particles per effect, 120 for the whole screen, no full-screen post-processing except the flash on the target.
 - Screen-shake and flash intensity need an accessibility option (ENG/DES).
+
+## 7. Corrections from the DES review (PROPOSED, H-ART-0056; `documentation/design/vfx_review.md` C1-C14)
+Mockup: `documentation/art/ui/ui_vfx_corrections_v2.png` (generator `make_v2_vfx_corrections.py`). Presentation only; DES owns meaning. **No new texture is added to the library before approval**; ENG can build the strip from simple shapes/icons below.
+| DES | Correction | Visual spec (PROPOSED) |
+|---|---|---|
+| C9, V1-V11 | "Use Capsule" wording; no container | Button "Use Capsule xN", log "Capsule used: captured!" / "It broke free!". Never throw/ball/toss in text, code names or briefs. Build-up = neutral light motes + one ring on the target, constant length for both outcomes; the capsule appearance is Q-V1 and is NOT drawn. |
+| C10 | Single roll, no multi-shake | Remove the 3x shake. Failure: ring fades, text "It broke free!" (no recoil). Success: motes converge, Beast fades, text "Captured! (needs taming)". |
+| C11 | Others leave | On success other wild Beasts retreat and fade sideways (not the faint cue, no EXP text). |
+| C1 | Defend vs Guard distinct | Defend: ground stance (gold-light ring + down-chevrons) with chevron icon, no count (until its next turn). Guard: hexagonal shield outline (teal) + hex icon with turn number. Different shape AND icon; both visible when stacked. |
+| C2, C3 | Persistent status strip incl. Empower | Per Beast: circular dark icon, status-coloured rim, turn badge (server number). Empower: double-up arrows, gold, 2 turns, no "consumed" flash. Strip shown for the acting/targeted Beast, full list in the detail panel (Q-VFX-2 open: phone legibility not tested). |
+| C8 | Poison, Burn, Slow, Stun, skipped turn | Poison: droplet+bubbles icon (violet); Burn: flame (orange); Slow: hourglass (blue) and later position in the turn bar; Stun: burst icon (yellow), small bursts circling the head, banner "Stunned: turn skipped". Poison/Burn ticks: small number with the status icon beside it, no strength tag. Shape-coded, not colour-only. |
+| C4, C14 | Damage notes, contrast | Dark outline on every number; small text note "Guarded"/"Defending"/"Strong +25%"/"Resisted -20%" under it (mark+text). |
+| C6, C7 | "Faint", player Beast stays | Beast greys and sinks; party panel keeps it dimmed with a "Fainted" badge. Wild/NPC Beasts may fade. "Defeat" = Tamer losing only. |
+| DES §6 | Rows | Row scale 0.8/0.64/0.52 is depth only; Front/Mid/Back label always visible; default target has gold corner brackets (not bigger size). |
+| C12 | No internals | Never show `roll`, `chance`, `variance`. |
+Not checked: colour-blind simulation, phone legibility of the strip at 0.52 scale, motion.
