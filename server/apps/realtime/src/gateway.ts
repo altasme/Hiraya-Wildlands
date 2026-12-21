@@ -75,13 +75,22 @@ export function attachGateway(server: Server, deps: GatewayDeps): Gateway {
             send(view ? { type: "battle_state", ref: msg.ref, view } : { type: "battle_none", ref: msg.ref });
             return;
           }
-          if (msg.type === "world_resume" || msg.type === "move_step") {
-            if (!deps.world) { send({ type: "error", ref: msg.ref, code: "not_supported", message: "the overworld is not enabled" }); return; }
-            if (msg.type === "world_resume") { send({ type: "world_state", ref: msg.ref, ...(await deps.world.position(accountId)) }); return; }
-            const r = await deps.world.step(accountId, msg.x, msg.y);
+          if (msg.type === "world_resume" || msg.type === "move_step" || msg.type === "npc_interact" || msg.type === "poi_interact") {
+            const world = deps.world;
+            if (!world) { send({ type: "error", ref: msg.ref, code: "not_supported", message: "the overworld is not enabled" }); return; }
+            const started = (m: object, b: { view: { id: string }; events: unknown[] }) => send({ type: "encounter_start", ref: msg.ref, ...m, battleId: b.view.id, view: b.view, events: b.events });
+            if (msg.type === "world_resume") { send({ type: "world_state", ref: msg.ref, ...(await world.snapshot(accountId)) }); return; }
+            if (msg.type === "npc_interact") { const r = await world.interactNpc(accountId, msg.npcId); started({ source: "npc", npcId: msg.npcId }, r.battle); return; }
+            if (msg.type === "poi_interact") {
+              const r = await world.interactPoi(accountId, msg.poiId);
+              if (r.type === "discovery") started({ source: "poi", poiId: r.poiId, wild: r.wild }, r.battle);
+              return;
+            }
+            const r = await world.step(accountId, msg.x, msg.y);
             if (r.type === "moved") send({ type: "move_ok", ref: msg.ref, x: r.x, y: r.y });
             else if (r.type === "rejected") send({ type: "move_reject", ref: msg.ref, reason: r.reason, x: r.x, y: r.y });
-            else send({ type: "encounter_start", ref: msg.ref, x: r.x, y: r.y, habitat: r.habitat, cue: r.cue, battleId: r.battle.view.id, view: r.battle.view, events: r.battle.events });
+            else if (r.type === "challenge") started({ source: "npc_sight", npcId: r.npcId, x: r.x, y: r.y }, r.battle);
+            else started({ source: "habitat", x: r.x, y: r.y, habitat: r.habitat, cue: r.cue, wild: r.wild }, r.battle);
             return;
           }
           const r = await deps.battles.command(accountId, msg.battleId, msg.command);

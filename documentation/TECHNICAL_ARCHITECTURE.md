@@ -205,6 +205,8 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 
 > **Implemented in ENG-013 (2026-12-21):** pure rules in `server/packages/core/src/encounter` (`checkStep`, `takeStep`, `encounterCheck`, `rollWild`), `server/packages/world` (`WorldService.step`), migration 0007 (`tamer_world`: persisted `encounter` stream, pity, quiet-period steps; `world_flags`), data `data/regions/*.json`. Realtime messages `world_resume`, `move_step`, replies `world_state`, `move_ok`, `move_reject`, `encounter_start` are listed at the top of `protocol.ts`. POIs and NPC sight are ENG-014. Decisions: D-ENG-027. Open: KI-ENG-021…023.
 
+> **Implemented in ENG-014 (2026-12-21):** `core/encounter/npc.ts` (sight cone, patrol place, availability), `WorldService.{interactNpc,interactPoi,snapshot,onBattleEnd}`, migration 0008 (`battles.context`, `npc_state`, `poi_state`), `data/npcs`, `data/pois`. Messages `npc_interact`, `poi_interact`; `encounter_start` now carries `source` (`habitat`, `npc_sight`, `npc`, `poi`); `world_state` lists NPCs and POIs with positions and availability. The discovery route is the WebSocket message `poi_interact` (not `POST /poi/{id}/interact`). Decisions: D-ENG-028. Open: KI-ENG-024.
+
 ## 7. Beast progression (`core/progression`)
 `awardExp(beast, amount) → {beast, levelUps[], unlockedCards[]}`, stat recompute from species data,
 harvest eligibility `harvestTier(beast) → null | 10 | 30` (GDD §6.3). Applied server-side at battle end.

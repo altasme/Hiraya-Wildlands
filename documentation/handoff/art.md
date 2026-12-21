@@ -57,6 +57,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0033 — 2026-12-21 — [posted by ENG at the director's request] ENG-014: NPC Tamers and discovery points on the server (info for ART)
+- Task: ENG-014
+- Changed: `data/npcs/*`, `data/pois/*` (positions are placeholders), server rules; D-ENG-028
+- Why: the server now runs NPC sight, patrol, rematch and discovery points
+- Affects: ART — (1) NPC facing is one of 4 directions (`up`, `down`, `left`, `right`); an NPC that challenges on sight needs a walk clip in each direction so it can walk to the player (the Trail Scout is the only one in VS-1). (2) A patrolling NPC walks one tile every `step_ms` (not used in VS-1 data yet). (3) NPCs occupy one tile and the player cannot walk through them. (4) The Cave Gate must be drawn in two states, closed and open; it opens when the Warden is defeated. No new asset requests
+- Verified: server tests only
+- Not done: no client scene for NPCs, dialogue or POIs
+- Next: ENG-015
+
 ### H-ENG-0032 — 2026-12-21 — [posted by ENG at the director's request] ENG-013: overworld server (info for ART)
 - Task: ENG-013
 - Changed: `data/regions/region_ph_01.json` (ENG placeholder layout), `data/_schema/region.schema.json`, `server/packages/{core,world}`, realtime gateway; D-ENG-027

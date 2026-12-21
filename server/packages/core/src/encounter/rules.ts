@@ -15,11 +15,12 @@ export function habitatAt(region: RegionDef, x: number, y: number): string | nul
 }
 
 /** Is the move from (fx, fy) to (tx, ty) one legal tile step? Tile steps are 4-directional (PROPOSED, D-ENG-027). */
-export function checkStep(region: RegionDef, from: { x: number; y: number }, to: { x: number; y: number }, flags: ReadonlySet<string>): StepCheck {
+export function checkStep(region: RegionDef, from: { x: number; y: number }, to: { x: number; y: number }, flags: ReadonlySet<string>, occupied: readonly { x: number; y: number }[] = []): StepCheck {
   if (!Number.isInteger(to.x) || !Number.isInteger(to.y) || to.x < 0 || to.y < 0 || to.x >= region.size[0] || to.y >= region.size[1]) return { ok: false, reason: "out_of_bounds" };
   if (Math.abs(to.x - from.x) + Math.abs(to.y - from.y) !== 1) return { ok: false, reason: "not_adjacent" };
   if (region.blocked.some((r) => inRect(r, to.x, to.y))) return { ok: false, reason: "blocked" };
   if (region.gates.some((g) => !flags.has(g.requires_flag) && inRect(g.rect, to.x, to.y))) return { ok: false, reason: "gated" };
+  if (occupied.some((o) => o.x === to.x && o.y === to.y)) return { ok: false, reason: "occupied" };
   return { ok: true };
 }
 

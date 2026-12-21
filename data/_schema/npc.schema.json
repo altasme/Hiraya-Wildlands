@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/npc.schema.json",
+  "title": "NPC Tamer: data/npcs/<npc_id>.json (ENG-014). GDD §5.4: a placed Tamer with a complete battle configuration, an optional sight trigger and patrol, and a rematch rule",
+  "type": "object",
+  "required": ["id", "name", "region", "pos", "facing", "challenges_on_sight", "roster", "player_party_cap", "ai_profile", "rematch"],
+  "additionalProperties": false,
+  "$defs": {
+    "tile": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+      "items": false
+    }
+  },
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/npc_id" },
+    "name": { "$ref": "common.schema.json#/$defs/display_name" },
+    "comment": { "$ref": "common.schema.json#/$defs/comment" },
+    "region": { "$ref": "common.schema.json#/$defs/region_id" },
+    "pos": { "$ref": "#/$defs/tile", "description": "Standing tile, or the first tile of the patrol. PLACEHOLDER until DES lays out the map (KI-ENG-021)" },
+    "facing": { "enum": ["up", "down", "left", "right"], "description": "Direction of the sight cone while standing still" },
+    "challenges_on_sight": { "type": "boolean", "description": "GDD §5.4: some NPC Tamers challenge on line of sight; the others wait to be talked to" },
+    "sight_range": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Tiles; default 5 (GDD §5.4, P). The cone is 1 tile wide at 1 tile and grows by one tile on each side every 2 tiles" },
+    "patrol": {
+      "description": "Optional loop of adjacent tiles the NPC walks, one tile per step_ms. The position is a pure function of the server clock",
+      "type": "object",
+      "required": ["route", "step_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "route": { "type": "array", "minItems": 2, "maxItems": 64, "items": { "$ref": "#/$defs/tile" } },
+        "step_ms": { "type": "integer", "minimum": 250, "maximum": 60000 }
+      }
+    },
+    "roster": {
+      "description": "The NPC's team, Front to Back (CR-01)",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["beast", "level", "slot", "cards"],
+        "additionalProperties": false,
+        "properties": {
+          "beast": { "$ref": "common.schema.json#/$defs/beast_id" },
+          "level": { "$ref": "common.schema.json#/$defs/positive_int" },
+          "slot": { "enum": ["front", "mid", "back"] },
+          "cards": { "type": "array", "maxItems": 3, "items": { "$ref": "common.schema.json#/$defs/card_id" } }
+        }
+      }
+    },
+    "player_party_cap": { "type": "integer", "minimum": 1, "maximum": 3, "description": "At most this many of the player's Beasts fight (CLIENT-APPROVED cap 3, D-DES-016)" },
+    "ai_profile": { "enum": ["aggressive", "defensive", "elemental"] },
+    "requires_flag": { "$ref": "common.schema.json#/$defs/flag_id", "description": "The NPC can be fought only when the Tamer has this world flag" },
+    "rematch": {
+      "oneOf": [
+        { "type": "object", "required": ["mode"], "additionalProperties": false, "properties": { "mode": { "const": "once" } } },
+        {
+          "type": "object", "required": ["mode", "cooldown_seconds"], "additionalProperties": false,
+          "properties": { "mode": { "const": "cooldown" }, "cooldown_seconds": { "type": "integer", "minimum": 1 } }
+        }
+      ]
+    },
+    "on_defeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "set_flag": { "$ref": "common.schema.json#/$defs/flag_id" } }
+    }
+  }
+}

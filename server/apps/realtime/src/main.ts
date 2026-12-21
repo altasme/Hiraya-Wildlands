@@ -19,8 +19,9 @@ pool.on("error", (err) => console.error(`realtime: idle database client error: $
 const accounts = new AccountsService(pool, { accessSecret: secret, nameRules: { blockedTerms: [] }, start: { regionId: "unused", x: 0, y: 0 } });
 const dataDir = process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data");
 const combat = loadCombatData(dataDir);
-const battles = new BattleService({ pool, data: combat });
-const world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles });
+let world: WorldService;   // the battle service ends battles inside the world's rules (defeat flags, rematch times), the world service starts battles
+const battles = new BattleService({ pool, data: combat, onEnd: (c, e) => world.onBattleEnd(c, e) });
+world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles });
 
 const health = startHealthServer("realtime", Number(process.env["PORT"] ?? 3001), databaseUrl);
 const gateway = attachGateway(health.server, { battles, world, authenticate: (t) => accounts.authenticate(t) });
