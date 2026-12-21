@@ -41,6 +41,12 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0019 — 2026-12-21 — AI profile rename and real-engine re-check (DES-009b)
+- Task: rename NPC AI profiles to ENG's `aggressive`/`defensive`/`elemental` and re-check the NPC configurations on `tools/balance_sim`
+- Changed: documentation/design/world/vs1_region.md, documentation/design/balance/npc/engine_check.ts, documentation/design/balance/out/npc_engine.md, decisions.md (D-DES-017), known_issues.md (KI-DES-021), handoffs
+- Affects: ENG — NPC data should use these profile ids; no tool changed (the script only imports `tools/balance_sim/sim.ts`). ART — none
+- Verified: engine run 20 seeds × 78 formations per row; results in `balance/out/npc_engine.md`; `npm run validate:data` unchanged
+- Not done: party-size and formation sweeps are not on the engine (CLI has no support); no human play-test; no NPC data files (schema)
 ### H-DES-0018 — 2026-12-21 — Party cap 3 approved (D-DES-016)
 - Changed: vs1_region.md (label), decisions.md, known_issues.md, handoffs
 - Affects: ENG — add `player_party_cap` to the NPC schema (R-DES-006). ART — none
