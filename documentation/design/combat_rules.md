@@ -54,6 +54,7 @@ SPD 9 + floor(6×4/10) = **11**; the table uses SPD 12 instead so CR-03 can show
 6. **Wild side:** 1 wild Beast in Front; with 15% chance (`encounter` stream, decided at encounter
    creation) 2 Beasts in Front and Mid. Wild Beasts start at full HP with `starting_ap`.
 7. **NPC side:** team from NPC data (1–6 Beasts, up to 3 active, formation from data).
+8. **Formation lock [DIR, D-DES-035]:** the formation the player confirms (`documentation/design/ux/formation_setup.md`) is copied into the battle; positions are **locked** for the whole battle in VS-1. The saved formation is never changed by combat. The server validates the formation at Save and at battle start.
 
 **Example:** party [A (fainted), B, C, D]; saved formation Front A, Mid B, Back empty → A is fainted,
 so Front gets the first battle-ready reserve in party order: C. Result: Front C, Mid B, Back empty;
@@ -125,7 +126,7 @@ On its turn, a Beast takes **one** of these actions:
 | Basic Attack | 0 | all | always (a legal target always exists while the battle is running) |
 | Defend | 0 | all | always |
 | Switch | 1 | all | AP ≥ 1; at least one battle-ready reserve |
-| Reposition | 1 | all | AP ≥ 1; adjacent row exists (CR-14) |
+| Reposition | 1 | **not available in VS-1** (DIR, D-DES-035; CR-14 disabled) | rejected with a reason code (for example `formation_locked`) |
 | Essence Capsule | 0 | wild only | capsule in inventory; collection not full; a wild Beast on the field |
 | Flee | 0 | wild only | always in wild battles |
 
@@ -270,7 +271,8 @@ of A's round-2 turn, Defend ends.
 **Example:** B (Mid, 3 AP) switches with reserve C (2 AP, never active). B pays 1 → reserve with
 2 AP. C enters Mid and doesn't act in this round. Next round C's turn start: 2 + 2 = 4 AP.
 
-## CR-14 Reposition — P
+## CR-14 Reposition — P · **DISABLED IN VS-1 (DIR, D-DES-035)**
+> Director decision 2026-12-21: formations are arranged before combat and locked during combat. This rule is kept below as a record and for future stages (open question, not decided); it must not be executable in VS-1 (`reposition` is rejected). Switch (CR-13) and faint refill (CR-15) are unchanged and move no position.
 1. Cost 1 AP; uses the turn. The acting Beast swaps rows with the active ally in an **adjacent**
    row (Front↔Mid, Mid↔Back). Front↔Back isn't adjacent.
 2. **[new P]** If the adjacent row is empty, the Beast moves into it.
@@ -290,6 +292,7 @@ hasn't acted this round, it still acts in its normal place.
    fainted (Switch needs a living acting Beast), and GDD defeat ("all party Beasts fainted") could
    never be reached.
 3. Fainted Beasts stay at 0 HP after battle (CA) until recovered (GDD §9).
+4. **[DIR, D-DES-035] No movement:** surviving Beasts never change position when a Beast faints (rows do not collapse); the refill in item 2 is the only way a position is occupied again; the saved formation is never changed by combat.
 
 **Example:** round 3, X faints. Enemy side: Front empty, Mid Y, reserve Z. Round 4 start: Z goes to
 Front. Y is still at Mid. Order is computed with Z included.
@@ -423,7 +426,7 @@ or switch in VS-1 [new P].
 | N6 | Order of Empower → Guard → Defend after variance; one final `max(1, …)` | CR-10 |
 | N7 | Status timing: count down at the holder's turn end, not in the turn applied; DoT min 1 | CR-11 |
 | N8 | Switched-out Beasts keep statuses, paused | CR-13 |
-| N9 | Reposition into an empty adjacent row | CR-14 |
+| N9 | Reposition into an empty adjacent row | CR-14 (**disabled in VS-1**: vector now expects rejection, D-DES-035) |
 | N10 | Faint replacement at next round start | CR-15 |
 | N11 | A captured Beast gives EXP as if defeated | CR-16, CR-18 |
 | N12 | Level-up raises current HP by the max-HP gain | CR-18 |
@@ -470,3 +473,4 @@ or switch in VS-1 [new P].
 | Date | Change |
 |---|---|
 | 2026-12-21 | DES-004: created |
+| 2026-12-21 | D-DES-035: formation locked in combat; Reposition (CR-14) disabled in VS-1; CR-01.8 and CR-15.4 added; vector N9 now expects rejection. Director decision, no client-approved item changed |

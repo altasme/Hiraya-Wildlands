@@ -9,6 +9,8 @@ config/name="Hiraya Wildlands"
 config/version="0.0.1"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/main_scene="res://scenes/boot.tscn"
+run/main_scene.vfx_preview="res://scenes/vfx_demo.tscn"
+run/main_scene.device_preview="res://scenes/device_capture.tscn"
 
 [autoload]
 
@@ -27,3 +29,4 @@ window/handheld/orientation=4
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=1
+textures/vram_compression/import_etc2_astc=true

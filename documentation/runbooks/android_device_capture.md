@@ -1,6 +1,6 @@
 # Runbook: physical Android capture and performance run (VFX battle UI)
 
-Status: **PREPARED, NOT RUN.** No Android device or emulator is available to ENG's container, so there is **no Android legibility
+Status: **APK BUILT, NOT RUN ON A DEVICE.** No Android device or emulator is available to ENG's container, so there is **no Android legibility
 or performance result** yet. Everything measured so far is `CONTAINER` or `EMULATION` (layout only, see `documentation/review/vfx_android/`).
 Primary device CONFIRMED by the director (2026-12-21): **Xiaomi Redmi 14C** (official spec: 6.88 in, 1640 × 720, 260 PPI, MediaTek Helio G81-Ultra, Mali-G52 MC2). RAM (director states 8 GB; the phone's MemTotal is still recorded), OS/HyperOS version and display settings are NOT assumed: read them from the phone first (§0b). A tablet is optional. The same phone is used for the readability AND the performance tests; the VS-1 three-active-Beast layout is the primary benchmark and 3×3 a separate future stress test. Also record the Godot stretch configuration (the scene prints canvas, window and density) and the landscape viewport. Owner of the run: the director or whoever holds the device; ENG reads the report.
 
@@ -15,12 +15,14 @@ Primary device CONFIRMED by the director (2026-12-21): **Xiaomi Redmi 14C** (off
 `tools/android_capture.sh <package> <out_dir> pre` writes `device_facts.txt`: model, Android and HyperOS/MIUI version, **actual RAM (MemTotal)**, `wm size`, `wm density`, refresh rate, font scale, animation scales, battery saver, battery level/temperature and thermal state. Results are valid only with this file attached. Also note: charger connected or not, brightness, room temperature, case on/off, other apps closed.
 Expected on this phone (spec, to be confirmed by the file): 1640 × 720 (about 20:9), density about 260 dpi → UiScale density about 1.6 (Android reports its own DPI; the screen prints the value it used). At this size a 28 dp icon is about 45 px on screen and 12 sp text about 20 px.
 
-## 1. Build (one-time; export presets do not exist yet, ENG-018)
-1. Godot **4.8-stable** editor, Android export templates and Android SDK/JDK installed (Editor Settings → Export → Android).
-2. Project → Export → Add… Android. Use a **debug keystore** (Godot can generate one). Do not use or create a release key.
-3. Resources tab: *Export all resources* and add the filter `test/fixtures/*.json` (the recorded battles are loaded from there).
-4. Project Settings → Application → Run → Main Scene = `res://scenes/device_capture.tscn` (do not commit this change; set it in the export copy only).
-5. Orientation: sensor landscape. Export APK (debug). Record: Godot version, debug/release, date.
+## 1. Build (reproducible; details in `documentation/runbooks/export_builds.md`)
+```bash
+tools/setup_godot.sh --templates
+export ANDROID_SDK_ROOT=/path/to/sdk JAVA_HOME=/path/to/jdk
+tools/export_builds.sh android_capture   # build/android/hiraya_device_capture_debug.apk, package com.hirayawildlands.devicecapture
+```
+The preset "Android Device Capture (Redmi 14C)" (`client/export_presets.cfg`) is debug-signed with a local debug key (never committed), arm64-v8a, landscape, INTERNET only, recorded-battle fixtures included, main scene = `device_capture.tscn`. ENG built and signature-checked this APK in the container (2026-12-21); it has NOT been installed or run on the Redmi 14C. Record: Godot version, debug build, date, `sha256sum` of the APK.
+Install with `adb install -r build/android/hiraya_device_capture_debug.apk`; for the other package name use `com.hirayawildlands.devicecapture` in `tools/android_capture.sh`.
 
 ## 2. Run (use `tools/android_capture.sh`: `pre`, then `run`, then `post`)
 Test order (all landscape, the actual Godot Android build, never the emulator):

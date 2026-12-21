@@ -52,6 +52,10 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0045 — 2026-12-21 — [posted by ENG at the director's request] Android debug APK export preset + Web preview build (D-ENG-038)
+- Task: director: add the Android export preset; establish a browser preview. Files: `client/export_presets.cfg` (5 presets: Web Preview/VFX Demo/Device Capture, Android Debug, Android Device Capture), `tools/export_builds.sh`, `tools/web_preview/serve.ts`, `client/web/shell.html`, `client/src/net/web_config.gd` (+3 one-line call sites), `project.godot` (ETC2/ASTC import, two feature-tag main scenes), runbooks `export_builds.md`, `web_preview.md`, `android_device_capture.md`, pack `documentation/review/web_preview/`. No signing material in the repo; debug and release separated (no release preset).
+- Verified: Android APK built headless and `apksigner verify` passes (arm64-v8a, INTERNET only, fixtures included), rebuilt from a clean editor-settings dir via the script; Web build runs in desktop Chromium: login, register (API 201), Tamer creation, all recorded battles at 1640x720 with density 1.625 (EMULATION), WS proxy reachable. Frame times on the container are software GL only.
+- NOT done: install/run on the Redmi 14C (needs the phone), any device measurement, an authenticated realtime/battle session from the browser (the client has no world scene), staging URL, release signing, tofu glyphs `▶ ▼` on Web (ART/ENG font decision). Do not read the web runs as Redmi 14C validation.
 ### H-ENG-0044 — 2026-12-21 — [posted by ENG at the director's request] Redmi 14C (8 GB) confirmed as the primary physical reference; R-ART-016/017 and the scale audit marked
 - Task: director confirmation. Marked R-ART-016 and R-ART-017 (art.md) and added section 8 to `art/readability/scale_audit_v6.md`: the 144.6 / 156 / 165 px/cm figures are assumptions, not Redmi 14C measurements; same device for readability and performance; VS-1 three-active-Beast is the primary benchmark, 3x3 a future stress test; no scale, spacing or proportion change.
 - Paper estimate only (NOT measured): about 260 PPI, 102.5 device px/cm, canvas about 2460x1080, 153.7 canvas px/cm. R-ART-017 stays OPEN: ENG still has to measure rendered pixels, density, viewport and stretch on the phone; runbook `android_device_capture.md` and `tools/android_capture.sh` record them (the 8 GB RAM is the director's statement; the phone's MemTotal is recorded too).
@@ -71,6 +75,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0041 — 2026-12-21 — VS-1 formation lock and setup flow (D-DES-035)
+- Task: update the design documentation for the director-approved VS-1 formation
+- Changed: documentation/design/ux/formation_setup.md (new), GDD §8.3/§8.8/§19 + change log v2.1.8, combat_rules.md (CR-01.8, CR-06, CR-14 disabled, CR-15.4, vector N9), decisions.md (D-DES-035), known_issues.md (KI-DES-034), handoffs (3 spec files plus logs: stated split)
+- Affects: ENG — reject `reposition` in VS-1, formation save/validate/confirm and battle-record copy, reason codes, tests (engine/protocol/client use Reposition today); ART — formation screen and confirmation view layouts, no cue changes in combat
+- Verified: docs only; checked that Reposition appears in engine, protocol, params, client and tests (list in KI-DES-034) and that the AI never repositions (CR-22, `ai.ts`), so no balance re-run is expected; no position bonus or stat modifier added
+- Not done: Q-FM1..Q-FM5 unresolved (defaults stated); no implementation; six- and nine-slot formations stay future proposals
 ### H-DES-0040 — 2026-12-21 — Redmi 14C reference device; requirements restated (D-DES-034)
 - Task: director confirmed the Xiaomi Redmi 14C as the primary physical reference; answer R-ART-016 with device-based requirements
 - Changed: documentation/design/battlefield_scale.md ("Reference device", R1–R3), vfx_review.md (§6 note), vfx_followthrough.md (T4/T5), decisions.md (D-DES-034), handoffs

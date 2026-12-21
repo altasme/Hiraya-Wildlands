@@ -44,6 +44,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
 | v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
 | v2.1.6 | 2026-12-21 | DES VFX review: §19 adds Q-V1 (capture device appearance). No rule or value changed |
+| v2.1.8 | 2026-12-21 | §8.3 formation setup and lock (DIRECTOR-APPROVED VS-1, D-DES-035); §8.8 Reposition not available in VS-1; §19 adds Q-FM3. No client-approved item changed |
 | v2.1.7 | 2026-12-21 | §8.3 note: director approved in principle a future staged formation ladder (D-DES-031). No rule or value changed; VS-1 values stay |
 
 ---
@@ -442,6 +443,9 @@ Mid (second), Back (third).
 | Reserve | Remaining party Beasts (up to 3) |
 | Wild battles | 1 wild Beast (P: 15% chance of 2, placed Front then Mid) |
 | NPC battles | NPC team per data (1–6 Beasts, up to 3 active) |
+| Formation setup | Before combat the player chooses the 3 active Beasts and their positions (free, no row roles) and confirms; server validates and saves it (**DIRECTOR-APPROVED VS-1, D-DES-035**; `documentation/design/ux/formation_setup.md`) |
+| Formation in combat | **Locked** once combat starts: no repositioning, row swap or rearrangement in VS-1 (**DIRECTOR-APPROVED, D-DES-035**). Surviving Beasts never move; a fainted Beast's position is vacated and refilled only by the existing replacement rule (CR-15) |
+| Position effect | Target priority only; **no position bonus, stat modifier or restriction** (EXISTING) |
 
 > **Future (DIRECTOR, approved in principle, D-DES-031; NOT in force):** staged ladder, board capacity as a data ceiling: Stage 0 (VS-1, the values above) 3 slots / 3 active / party 6; Stage 1 6 slots (2 per row) / 4 active / party 6; Stage 2 9 slots (3 per row) / 6 active / party 9. Stages 1–2 are proposals needing separate design, balance, technical and playtest validation. Front → Mid → Back priority and reserves-in-party-panel are preserved. See `documentation/design/formation_3x3_evaluation.md`.
 
@@ -481,7 +485,7 @@ on the `combat` stream (TR: deterministic from battle seed). SPD changes take ef
 ## 8.8 Actions on a Beast's turn — P
 One of: use an equipped card · Defend (−50% damage taken until its next turn) · Switch (1 AP: swap
 with a reserve Beast into the same row; incoming Beast acts next round) · Reposition (1 AP: swap rows
-with an adjacent active ally) · Essence Capsule (wild battles, §5.5) · Flee (wild battles only, P: 75%
+with an adjacent active ally; **not available in VS-1**, formation is locked in combat, D-DES-035) · Essence Capsule (wild battles, §5.5) · Flee (wild battles only, P: 75%
 success, uses the turn).
 
 ## 8.9 Status effects — P (VS-1 set)
@@ -813,6 +817,7 @@ Options, recommendations (PROPOSED) and the interim build for every question:
 | Q-P2 | Payments | A taming payment is refunded or charged back after the Beast was tamed, used or harvested: what happens to the Beast (and to Beast Candy / cosmetics already used)? No automatic rule until the client decides |
 | Q-A1 | Accounts | Account verification method and provider for withdrawals |
 | Q-T1 | Platform | Target platforms (proposal D-03) |
+| Q-FM3 | Battle formation | Director decided that VS-1 formations are arranged before combat and **locked during combat** (no repositioning). The brief stresses "formation management": does the client expect in-battle formation changes? (CA unaffected: three rows, Front → Mid → Back priority, per-Beast AP) |
 | Q-V1 | Capture | Appearance and activation of the Essence Capsule (CA: activated, not thrown; nothing else decided) |
 
 ---

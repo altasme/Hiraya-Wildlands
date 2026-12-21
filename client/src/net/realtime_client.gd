@@ -35,6 +35,8 @@ var _reconnect_pending := false      # set while a retry is scheduled or running
 
 func _init() -> void:
 	var env := OS.get_environment("HIRAYA_WS_URL")
+	if env == "":
+		env = WebConfig.get_value("HIRAYA_WS_URL")
 	url = env if env != "" else str(ProjectSettings.get_setting("hiraya/ws_url", DEFAULT_URL))
 
 func _new_peer() -> Object:
