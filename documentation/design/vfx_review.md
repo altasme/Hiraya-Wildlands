@@ -6,7 +6,7 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 **Authority:** DES is authoritative for rules and functional behaviour. **No rule was changed to fit the prototype.** Where the prototype disagrees with a rule, the prototype is corrected (or the question goes to the director).
 
 ## 1. Verdict
-> Follow-through status (verified/outstanding per correction, questions, event changes): `vfx_followthrough.md`.
+> Follow-through status (verified/outstanding per correction, questions, event changes): `vfx_followthrough.md`. **Round 2 result (2026-12-21, D-DES-032): corrected build conditionally approved for VS-1 desktop; Android usability blocked; expansion not authorized** (`vfx_followthrough.md` §9).
 
 | Area | Verdict |
 |---|---|
@@ -121,7 +121,7 @@ How nine could arise, none of them approved: 3 rows × 3 slots per row (changes 
 | Q-V1 | Appearance of the capture device (concept, origin, name of the activation) within the constraints of §5 | **client / director** | no device drawn; "Capsule activated" |
 | Q-VFX-1 | ~~Where is the Tamer in battle?~~ **ANSWERED by the director 2026-12-21: the Tamer is off-screen during battle** (D-DES-026). The capsule's origin is therefore the player side of the screen (V6); no Tamer figure, hand or arm is drawn | director | closed |
 | Q-VFX-2 | Is a status strip (icon + turns) per Beast acceptable on a phone at 0.52 scale? | ART, ENG | strip shown for the acting and targeted Beast only, full list in the detail panel |
-| Q-VFX-3 | Can the `damage` event carry a flag for "target was Guarded/Defending" so C4 needs no client inference? | ENG | derive the note from the target's displayed statuses and `defending` state |
+| Q-VFX-3 | ~~Can the `damage` event carry a flag for "target was Guarded/Defending"?~~ **CLOSED 2026-12-21: ENG added `guarded` and `defending`; DES accepted with conditions (`vfx_followthrough.md` §9.2)** | ENG | derive the note from the target's displayed statuses and `defending` state |
 | Q-VFX-4 | Is the nine-Beast exploration meant to change slots per row? | director | The director calls 3×3 an intended concept; **under formal evaluation in `formation_3x3_evaluation.md`**. Rules unchanged: 3 slots per side for VS-1 until a separate decision. Presentation may be built slot-count-agnostic (1–3 per row) |
 | Q-VFX-5 | Name of the activation verb in Filipino/English UI ("Use Capsule") | director | "Use Capsule" |
 
@@ -158,3 +158,4 @@ No new open question; no approval needed beyond §9.
 |---|---|
 | 2026-12-21 | Created from the ENG-018 prototype review |
 | 2026-12-21 | §11 reconciliation with ART review H-ART-0054 (D-DES-027) |
+| 2026-12-21 | Round 2 re-review of the corrected build: see `vfx_followthrough.md` §9 (D-DES-032) |

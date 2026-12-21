@@ -2,6 +2,8 @@
 
 Companion to `vfx_review.md` (findings C1–C14, requirements V1–V11). Written 2026-12-21 per the director's follow-through directive. **Confirmed rule** = CLIENT-APPROVED or documented DES rule. **Proposed visual** = PROPOSED presentation. No combat rule is changed here (D-DES-028).
 
+> **ROUND 2 (2026-12-21, D-DES-032): ENG delivered the corrected build and review pack. §9 below is the current result and supersedes the status columns of §2 and §8.1. Final assessment: CONDITIONALLY APPROVED for VS-1 on desktop/Windows; Android usability BLOCKED; device performance NOT VERIFIED; library expansion NOT authorized.**
+
 ## 0. Result of this check
 Evidence examined: `main` at this date. The only VFX code/recording is still the ENG-018 prototype (`documentation/review/vfx_prototype/`, client commit `2954053`). `battle_screen.gd:394` still reads "Throw Capsule"; `battle_event_player.gd:117` still reads "Capsule thrown". **No corrected implementation has been delivered, so no correction can be marked verified.** The prototype remains **NOT APPROVED for expansion** (re-review gate closed).
 
@@ -43,7 +45,7 @@ Verified: **none**. Approved as acceptable already (no change needed): A1–A12 
 |---|---|---|---|
 | 1 | Tamer position in battle | **Off-screen**; capsule origin = player side of the screen; no Tamer figure, hand or arm | ANSWERED by the director (D-DES-026) |
 | 2 | Can the damage event show Guard/Defend reduction? | Not as sent: it carries `amount, hp, elementMod, variance`. **Event change requested (PROPOSED):** add `mitigation` (list of `{source: "defend"\|"guard", pct}`) or booleans `guarded`, `defending`. Fallback until then: derive from the target's displayed statuses. The server/core must remain the only source of the numbers | OPEN, ENG to confirm feasibility (Q-VFX-3, R-DES-010) |
-| 3 | Are status icons and remaining turns legible at 0.52 back-row scale on Android landscape? | Cannot be answered from stills. **Test required on a real Android landscape device or an emulator at device DPI**. Proposed pass criteria: icon at least 7 mm on screen, turn digit at least 12 sp, readable at arm length. Fallback if it fails: status strip for acting/targeted Beast only plus the detail panel (Q-VFX-2) | TBD, ENG/ART test, DES judges |
+| 3 | Are status icons and remaining turns legible at 0.52 back-row scale on Android landscape? | Cannot be answered from stills. **Test required on a real Android landscape device or an emulator at device DPI**. Proposed pass criteria (REVISED in §9.3, the first "icon 7 mm" figure was a DES error): status icon at least 24 dp (about 3.8 mm), text and turn digit at least 12 sp (about 1.9 mm em), inspect tap target at least 48 dp (about 7.6 mm); measured on a physical Android landscape phone| TBD, ENG/ART test, DES judges |
 | 4 | Exact capture chance or a band? | **Client/director has not answered.** UI continues to use a band; the exact figure is not shown | TBD (taste, P) |
 | 5 | Approved capture-device appearance | **None approved.** No container design, shape, material or throw/arc motion is approved. Only the name and "activated" are approved (CA) | TBD (Q-V1, client) |
 No client answer was invented.
@@ -100,8 +102,68 @@ Requested (R-DES-010, PROPOSED event changes, no rule change): `damage` carries 
 ### 8.4 Recommendation
 **Prototype NOT ready for expansion.** ENG must deliver (a) corrected build, (b) recording of the six scenarios, (c) event log with the same run, (d) Android landscape legibility capture. DES then marks each C-item PASS/FAIL in §8.1. Exact capture chance and capsule appearance stay unresolved.
 
+## 9. Re-review, round 2: ENG corrected build (2026-12-21)
+**Evidence reviewed:** `documentation/review/vfx_corrections/` (README, `event_log.md` 480 lines, 11 screenshots, recording 89.6 s, which I sampled every 1.25 s across all six battles) and the client source (`client/src/battle/`, grep for wording and for `roll`/`chance`/`variance`). **Not done by DES:** the Godot tests were not re-run (no Godot in this container), no physical device was used, no desktop screenshot is treated as Android evidence.
+Status words: VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED.
+
+### 9.1 C1–C14
+| ID | Status | Evidence | Remaining discrepancy | Blocks approval? |
+|---|---|---|---|---|
+| C1 Defend ≠ Guard | **VERIFIED** | Shots 01/02, recording: Defend = ring at the feet + word + hollow-square marker, no number; Guard = shield + badge with turns; both show when stacked | Defend and capture-fail both use a pale low ring (see §9.5 note); text differs | no |
+| C2 Status strip with turns | **PARTIALLY VERIFIED** | Icon shape + name + server turns present (shots 01, 04, 11; log snapshots match the strip) | Phone legibility fails (§9.3); numbers update at batch end (§9.4) | **Android only** |
+| C3 Empower 2 turns | **VERIFIED** | Log: `status_applied remaining 2` → snapshot 2 → 1 → `status_expired`; badge 2 → 1 → gone; no consumed flash | none | no |
+| C4 Guard/Defend named | **VERIFIED** | "Guarded + Defending" on stacked hit (shot 01) from server flags; flags checked against the engine (§9.2) | flag semantics note (§9.2) | no |
+| C5 Strength text from data | **VERIFIED** | `fx_catalog.gd:91-94` builds `+%d%%`/`−%d%%` from `elementMod`; log shows +25 / −20 | none | no |
+| C6 Faint vs defeat | **VERIFIED** | Log text "faints"; "Defeat…" only on the Tamer's loss (shot 06); no "defeat" for a Beast | none | no |
+| C7 Player Beast stays, dimmed | **VERIFIED** | Shots 05/06: "Fainted" label, party panel lists it dimmed; recording shows it greying | party panel is a plain text strip: functional, not final UI | no |
+| C8 Poison/Burn/Slow/Stun/skip | **PARTIALLY VERIFIED** | Poison tick "Poison −6" (shot 04), Stun cue and "Stunned: turn skipped" on `turn_skipped`, turn-order bar | **Slow** has two VS-1 cards (`card_murk_charge`, `card_murk_spray`) but no recording; **Burn** has no VS-1 card (data check) so its cue is badge/text only | Slow recording needed before VS-1 playtest; not a design blocker |
+| C9 "Use Capsule" | **VERIFIED** | Client source: no "throw/thrown" string (only in tests that assert absence); UI "Use Capsule (N)", "Capsule used: …", "Capsule activated" | none | no |
+| C10 One roll, no wobble | **VERIFIED** | Log: one `capture_attempt`; fail = ring + "It broke free!", sprite x constant (test) and shot 10; same build-up both outcomes | none | no |
+| C11 Others leave | **VERIFIED** | Log `wild_leaves:wild_f`; recording: second Beast retreats and fades, not the faint cue, no EXP text | none | no |
+| C12 No internals | **VERIFIED (static)** | No client code reads `roll`/`chance`/`variance`; no player-facing text contains them in all six battles | values are still transmitted (§9.4) | no (see §9.4) |
+| C13 README/recording | **VERIFIED** | 89.6 s recording matches "about 90 s"; stale guard label gone (statuses cleared on faint and capture) | fixtures show Guard on both wild Beasts, a fixture artefact | no |
+| C14 Contrast | **PARTIALLY VERIFIED** | Ground ring wired; outline 8 px; burst capped | Terra ring only on the dark field; "Poison −6" muted green on brown fur is low contrast; colour-blind check not done | no (later) |
+Count: **VERIFIED 11 (C1, C3–C7, C9–C13) · PARTIALLY VERIFIED 3 (C2, C8, C14) · NOT VERIFIED 0 · BLOCKED: Android legibility (part of C2).**
+
+### 9.2 `guarded` and `defending` on the `damage` event (Q-VFX-3)
+Read against `server/packages/core/src/combat/engine.ts:261-269`, `formulas.ts`, CR-10/CR-12 and `data/statuses/`:
+- `defending` = `t.defending` at the moment of the hit. Defend lasts until the start of the Beast's next turn (CR-12; cleared at `engine.ts:340`). **Correct.**
+- `guarded` = `taken.length > 0`, i.e. the target had at least one `damage_taken` status. Today only `status_guard` has `damage_taken` (×70/100, two turns). **Correct for VS-1.**
+- The amount, formula, order of floors and every other event are unchanged; the flags are information only. The log shows correct stacking (`guarded:true, defending:true`, amount 1 after both floors, minimum 1). DoT events carry no flags and are not reduced by Guard in this model, consistent with CR-11.
+- **Decision: ACCEPTED (additive protocol change), with conditions:** (1) define `guarded` in the protocol notes as "a reducing `damage_taken` status (percent below 100) applied to this hit"; a future vulnerability status (percent above 100) must not set it, so the formula should be `taken.some(p => p < 100)` or the field should become a mitigation list when more sources exist; (2) flags are display-only: the client never recomputes or adjusts amounts; (3) the client fallback (no flags → displayed state) may stay for old logs but the server field is authoritative; (4) naming accepted as `guarded`, `defending`. R-DES-010 item 1 is done; Q-VFX-3 closed.
+
+### 9.3 Mobile status-badge legibility
+- ENG's arithmetic is right (22 px icon and 18 px text on a 1920×1080 canvas on a six-inch 16:9 phone ≈ 14.4 px/mm → about 1.5 mm and 1.3 mm). **Not a measurement; no physical device was used. Android usability is NOT verified.**
+- **DES correction of its own proposed criteria.** The earlier "icon ≥ 7 mm" was inconsistent with "text ≥ 12 sp" (7 mm is a tap-target size, about 100 px, not an icon size). REVISED PROPOSED criteria: status icon ≥ 24 dp (about 3.8 mm), text and turn digit ≥ 12 sp (about 1.9 mm em, about 27 px at the same density), inspect tap target ≥ 48 dp (about 7.6 mm). To be confirmed on a device.
+- Against the revised criteria the build is still about 2.5× too small (icon) and 1.5× too small (text): **it cannot be accepted for Android as built.**
+- **Is the fallback mandatory?** The fallback (strip only on the acting and targeted Beasts, details in an inspection panel) reduces clutter but does not fix size, so it does not pass anything by itself. DES position: **size increase is mandatory; the fallback is mandatory for the back row (0.52) and for any state with more than two badges**, unless a physical-device test shows the full strip fits at the revised sizes. Tapping a Beast opens the inspection panel listing every status with turns.
+- **Is more device testing required? Yes.** Required before any Android approval: a capture of the build on a physical Android landscape phone (and one tablet if supported), with the badge sizes measured on screen, the back-row scenario of shot 11, and a reader test at arm's length. Desktop screenshots, container renders and theoretical sizes do not count.
+- Windows desktop: the strip at this size is acceptable for a closed VS-1 test on a monitor.
+
+### 9.4 Remaining limitations: blockers vs later
+| Limitation | Implication | Class |
+|---|---|---|
+| Durations update only at the end-of-batch snapshot and on `status_applied`/`status_expired` (KI-ENG-032) | The number is correct at the player's decision point; during the enemy-turn animation a badge can lag by one tick (for example "Stun 1" while the skip is shown). It never shows a value the server did not send. Wording and rules stay accurate | **Later** (scheduled): add a tick event or `remaining` on the relevant events. Condition: never invent a countdown on the client |
+| `roll`, `chance`, `variance` still sent to the client (KI-DES-030, R-DES-010) | Not displayed (C12 verified statically), but a modified client or a log could show them. `chance` would expose the exact capture figure that the director has not approved showing; `roll` exposes the RNG result | **Not a blocker for the closed VS-1 playtest. Must be fixed before any public or payment-enabled build:** strip or replace with a band server-side. DES accepts a static test scan as the interim guard |
+| Windows and Android performance not measured on a device (KI-ENG-029); draw calls 41 → 61 | Container figures (software GL: 20.3 ms average, 61 draw calls) are not device results; the status strips added 20 draw calls | **Blocker for any claim about device performance and for the Android playtest.** Not a blocker for design approval of the behaviours. ENG runs R-ENG-009 on a real device |
+| Slow has no recording although two VS-1 cards apply it | The cue is untested in motion | Needed before the VS-1 playtest; not a design blocker |
+| Colour-blind check, Terra ring on a light field, Poison text contrast | Presentation polish | Later |
+
+### 9.5 Notes
+- The capture-fail ring and the Defend ring are both pale and low; they are told apart by position (wild target vs own Beast) and by their words. Acceptable; ART should still avoid identical colour treatment (condition 8.2.1 of round 1 is only partly met).
+- The log and screens show raw IDs ("beast_ph_02 (yours)"): interim and acceptable pre-localisation; player-facing names come with the data.
+- ART's `ui_vfx_corrections_v2.png` is realised functionally, not visually (placeholder boxes for four of six Beasts, text strip party panel). Acceptable for this review.
+
+### 9.6 Final assessment
+**CONDITIONALLY APPROVED for VS-1 (desktop/Windows closed test).** The corrected presentation represents the existing rules and the server events accurately; every rule-bearing correction is verified. Conditions: (1) `guarded` semantics fixed as in §9.2; (2) a Slow recording; (3) the Android items below are met before any Android test.
+**BLOCKED for Android usability:** badge size and the back-row fallback (§9.3), and a physical-device capture.
+**NOT VERIFIED:** Windows and Android performance (§9.4).
+**Before public or payment builds:** strip `roll`/`chance`/`variance`.
+**VFX library expansion: NOT authorized.** DES recommends no expansion until the Android legibility capture and the device performance checklist pass; the director decides. No combat rule or value was changed, and the capture chance and device appearance remain unresolved (Q-V1, exact chance).
+
 ## 7. Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Created (D-DES-028) |
 | 2026-12-21 | §8 re-review round 1: no build; mockup pre-check; R-DES-010 (D-DES-029) |
+| 2026-12-21 | §9 round 2: corrected build reviewed; conditionally approved; Android blocked; criteria revised (D-DES-032) |
