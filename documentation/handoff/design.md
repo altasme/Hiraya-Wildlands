@@ -1,7 +1,7 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-002 and DES-004 done (documentation only)
+- Working on: nothing in progress; DES-002 and DES-004 done (documentation only). Session quick start: `documentation/design/SESSION_HANDOFF.md`
 - Ready for others: `documentation/design/client_questions.md` (all §19 questions + Q-P2); `documentation/design/combat_rules.md` (CR-01…CR-23, worked examples, test vectors §25 for ENG-008); GDD v2.1.2
 - Blocked by: ENG-001 for DES-001 and DES-003 (they write `data/`; held per D-DES-002). Client answers per the question log
 - Next task: DES-001 + DES-003 once ENG-001 merges; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
@@ -30,6 +30,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0005 — 2026-12-21 — Session handoff for the next DES session
+- Task: session handoff (director request: next session runs on a different model)
+- Changed: documentation/design/SESSION_HANDOFF.md (new), documentation/handoff/design.md
+- Why: the next DES session shares no memory; this collects branch state, director decisions, done/not-done and the next task in one place
+- Affects: none (DES-internal)
+- Ack: none
+- Verified: commit IDs and next IDs checked against git log, decisions.md and known_issues.md
+- Not done: DES-005 not started; the director hasn't yet answered "start DES-005 now or wait for ENG-001"
 ### H-DES-0004 — 2026-12-21 — Combat specification (DES-004)
 - Task: DES-004
 - Changed: documentation/design/combat_rules.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§8 pointer, v2.1.2), documentation/decisions.md (D-DES-005)
