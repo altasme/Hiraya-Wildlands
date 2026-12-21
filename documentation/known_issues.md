@@ -17,10 +17,28 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-10] MINOR [Director] Uploaded CLAUDE.md lists other projects (LWB, GoB); repo CLAUDE.md adapted — confirm director name — open
 - [KI-11] closed — v2 "Legal Gate LG-1" removed as a development blocker per client direction 2026-12-21 (D-14)
 
+## ENG (2026-12-21)
+- [KI-ENG-001] MAJOR [Director] `main` does not exist on GitHub; the handoff protocol (PRs to `main`, other departments pulling `main`) can't start until the baseline is on `main` (D-ENG-008) — open
+- [KI-ENG-002] MAJOR [DES] Damage rounding/order in GDD §8.10 ambiguous; provisional floor-every-step rule D-ENG-004 until R-ENG-003 is answered — open
+- [KI-ENG-003] MINOR [ENG] GdUnit4 v6.2.3 lists support up to Godot 4.8.dev7, not 4.8-stable. Verified locally: suite runs on 4.8-stable, passing tests exit 0, a failing test exits 100. Upgrade when a release lists 4.8-stable — open
+- [KI-ENG-004] MINOR [ENG] CI workflow verified by running each job's commands in a clean copy locally; it has not yet run on GitHub Actions — open
+- [KI-ENG-004] closed — CI ran green on GitHub Actions (run 50735520573, both jobs)
+- [KI-ENG-005] MAJOR [Director] The DES session (`claude/stoic-bohr-s18sby`) and this ENG branch each imported the baseline as separate root commits (`b43a356`, `328d870`; identical file trees), so the branches share no history. Proposed fix: create `main` at `b43a356`, and rebase the ENG commits onto it — open
+- [KI-ENG-001] closed — `main` exists (created by DES at `4bb15f2`); ENG merged into it (D-ENG-009)
+- [KI-ENG-005] closed for ENG and DES — ENG commits rebased onto `b43a356`, the DES root. ART branch (`claude/relaxed-galileo-0f2r49`) still has its own root `551728c` (identical tree): ART must rebase onto `main` — open for ART
 ## Game Design
 - [KI-DES-001] MINOR [Director] Branch protocol deviation: this DES session works on `claude/stoic-bohr-s18sby` (environment-assigned), not `des/<slug>`; the GitHub remote had no commits and no `main`, so no PR can be opened. Baseline docs were imported unchanged as commit 1 on this branch. Follow D-21 again once `main` exists (D-DES-003) — open
 - [KI-DES-002] MAJOR [CLIENT] Refund/chargeback of a taming after the Beast was tamed, used or harvested has no policy (Q-P2). Interim D-DES-004: record + flag for review, no automatic Beast change — open
 - [KI-DES-003] MINOR [DES] DES-001 and DES-003 held until ENG-001 merges (D-DES-002); R-ENG-002 (sample beast/card/habitat JSON) is held for the same reason — open
+
+## ART (2026-12-21)
+- [KI-ART-001] MINOR [DIR] Branch-name deviation: this ART session uses `claude/relaxed-galileo-0f2r49`, not `art/<slug>` (handoff README §4), per director direction (D-ART-002). The GitHub repo had no `main` and no commits; ART pushed a baseline import of the director's documentation zip on this branch. If ENG imports the same files, identical add/add files merge cleanly — accepted deviation, open until `main` exists
+- [KI-ART-002] MAJOR [CLIENT] GameLabStudio Pro limits and license unverified: `gamelabstudio.co` is unreachable from the cloud session; third-party listings say $20/month, ~250 credits. Credits per operation, max resolution, transparency, style reference, inpainting, license and rights after cancellation are unknown. Director checklist: `documentation/art/production_plan.md` §2.3 (R-ART-003) — open
+- [KI-ART-003] MAJOR [CLIENT] Likely art capacity gap: estimated 613–649 generation operations for the VS-1 art scope (766–811 with 25% contingency) vs ~250 credits for one $20 Pro month (~40% of scope at 1 credit/op). PROPOSED options A–E in `documentation/art/production_plan.md` §6. Recommended: A — spend the first month on the pipeline proof (ART-004/005), measure, then re-quote. Fewer Beasts and lower quality not offered (client direction) — open
+- [KI-ART-004] MAJOR [ART] Cutout rigs need separated parts with hidden areas filled; generated images are flat. Needs the tool's edit/inpaint operations or a paint-over artist (not budgeted). Measured in ART-004 — open
+- [KI-ART-005] MINOR [CLIENT] Client direction of 2026-12-21 says "Tamer Center"; the CLIENT-APPROVED name is "Trainer Center" (D-16). ART keeps "Trainer Center" until the client confirms — open
+- [KI-ART-006] MINOR [DIR] ART brief §2/§6 describe painted masters from vendor painters; D-ART-001 makes GameLabStudio Pro (AI-assisted) the production tool. Director to update the brief wording; ART follows D-ART-001 meanwhile — open
+- [KI-07] update — per-Beast cost now depends on GameLabStudio credits per op (KI-ART-002/003); estimate 33 ops per Beast, to be measured in ART-004
 - [KI-DES-001] update — `main` created by DES on 2026-12-21 at `a7188e3` per D-DES-006; DES now merges each task into `main`. Still open for ENG/ART: their branches have unrelated baseline commits (KI-ENG-005) and need a rebase or merge onto `main` by their sessions
 - [KI-DES-004] MINOR [Director] CLAUDE.md §3 and handoff README §4 still say "never push to `main`; open a PR". D-DES-006 overrides this for DES; director to update those files (DES can't edit them) — open
 - [KI-DES-005] MINOR [DIR] D-DES-007 lets DES edit the ART/ENG handoff files, but those files are also edited on their own branches (not yet on `main`), so a rebase can conflict in *Notes for ART/ENG*; the "From DES" block is self-contained and can be kept from either side — open

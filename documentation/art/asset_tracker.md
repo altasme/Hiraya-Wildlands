@@ -1,0 +1,53 @@
+# Asset Tracker — Hiraya Wildlands VS-1
+
+Owner: ART. Updated at every handoff. Planning numbers come from `production_plan.md` §4 and are **estimates**
+until ART-004 measures real values. Every actual is the amount billed or the hours logged, never a guess.
+
+Status: `planned` · `prompted` · `generating` · `QA` · `editing` · `rigging` · `in repo` · `done` (meets brief §8 DoD)
+Credits are GameLabStudio credits. ₱ is the amount actually billed. Op hours are the operator's time in the tool. ART hours are this department's session time.
+
+## 1. Budget
+| Line | Budget | Spent | Committed | Remaining | Source |
+|---|---:|---:|---:|---:|---|
+| Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
+| GameLabStudio Pro subscription | $20 (scope TBD: one month or monthly, R-ART-003 item 7) | $0 | $20 | — | Client direction 2026-12-21 |
+| Pro credits (unverified ~250/month) | 250 | 0 | — | 250 | third-party listing, KI-ART-002 |
+| Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
+
+## 2. Per-asset tracker
+| Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---|
+| style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | planned | 20 | 0 | 0 | 0 | 0 | — | no |
+| beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | planned (awaits R-ART-001) | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_04 | Beast 4: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_05 | Beast 5: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_06 | Beast 6: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_07 | Beast 7: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_08 | Beast 8: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| tamer_base | Tamer paper-doll proof: 1 body, 1 hair, 1 outfit, 1 accessory, 4-dir idle and walk | ART-005 | planned | 48 | 0 | 0 | 0 | 0 | part fills | no |
+| tamer_options | Extra creation options (counts TBD by DES, R-ART-004) | ART-005+ | planned | 0–36 | 0 | 0 | 0 | 0 | — | no |
+| npc_tamers | 4 NPC Tamers incl. regional challenger (outfit + hair layers) | ART-009 | planned | 48 | 0 | 0 | 0 | 0 | — | no |
+| hab_forest | Dense forest: ground, decor, battle background | ART-009 | planned | 33 | 0 | 0 | 0 | 0 | tiling | no |
+| hab_river | River/lake: ground, decor, water edges, battle background | ART-009 | planned | 38 | 0 | 0 | 0 | 0 | tiling | no |
+| hab_cave | Cave: ground, decor, crystals, battle background | ART-009 | planned | 33 | 0 | 0 | 0 | 0 | tiling | no |
+| region_shared | Paths, transitions, shared decor | ART-009 | planned | 5 | 0 | 0 | 0 | 0 | tiling | no |
+| trainer_center | Trainer Center exterior (interior TBD, R-ART-004) | ART-009 | planned | 6 | 0 | 0 | 0 | 0 | — | no |
+| poi_x2 | 2 discovery POIs | ART-009 | planned | 10 | 0 | 0 | 0 | 0 | — | no |
+| vfx_elem | Element VFX textures for 7 elements (5 CA habitat elements + Arcane, Volt proposed) | ART-008 | planned | 32 | 0 | 0 | 0 | 0 | Godot particles | no |
+| vfx_misc | Neutral hit, capture, 3 encounter cues | ART-008/011 | planned | 13 | 0 | 0 | 0 | 0 | Godot particles | no |
+| ui_battle | Battle UI kit | ART-007 | planned | 54 | 0 | 0 | 0 | 0 | 9-slice cleanup | no |
+| ui_economy | Economy UI + currency and item icons | ART-007b | planned | 29 | 0 | 0 | 0 | 0 | 9-slice cleanup | no |
+| **Total** | | | | **633–669** | **0** | **0** | **0** | **0** | | |
+
+The total includes the 20-op style reference set, which `production_plan.md` §4 leaves out (that table gives 613–649).
+
+## 3. Measured rates (fill from ART-004)
+| Measure | Estimate | Actual |
+|---|---:|---:|
+| Ops per Beast (full set) | 33 | — |
+| Credits per op (by type) | unknown | — |
+| Operator hours per Beast | — | — |
+| ART hours per Beast (rig + 6 clips + import) | — | — |
+| Cost per Beast (₱, all-in) | — | — |

@@ -23,9 +23,9 @@ Owner: Engineering (ENG). Companion to GDD v2.1 §15. Labels as in GDD §0.1:
 
 | Decision | Choice | Status |
 |---|---|---|
-| Client | Godot 4.x (pinned), GDScript | CA engine / TR pin |
+| Client | Godot **4.8-stable** (build `4.8.stable.official.6b1d9928d`), GDScript; tests GdUnit4 v6.2.3. Pins in `tools/godot_pins.env` (D-ENG-001) | CA engine / TR pin |
 | Client role | Presentation and input only. No game rules, no balances computed locally | TR (follows CA §14.3 server authority) |
-| Server language | TypeScript on Node.js LTS | P (D-06) |
+| Server language | TypeScript on Node.js LTS — pinned **26.15.1** in `.nvmrc` (D-ENG-002) | P (D-06) |
 | Database | PostgreSQL | P |
 | Transport | REST for request/response; WebSocket for world presence and battles | P |
 | Rules | One implementation, server-side, in `server/packages/core` (pure, deterministic, integer math) | TR |
@@ -62,6 +62,9 @@ client renders events the server sends. Client approval of this choice is reques
 /data/                        content and economy JSON                    DES
 /data/_schema/                JSON Schemas                                ENG
 /tools/                       validate_data, validate_assets, balance_sim, check_handoff   ENG
+  godot_pins.env              pinned Godot/GdUnit4 versions + SHA-512s (one source for dev and CI)
+  setup_godot.sh              installs the pins into /.tools/ (git-ignored); --templates adds export templates
+/package.json, /tsconfig.json, /.nvmrc   npm workspaces (server/packages/*, server/apps/*), TS config, Node pin
 /documentation/               specs, handoffs, decisions
 /.github/workflows/           CI                                          ENG
 ```
@@ -97,6 +100,15 @@ client renders events the server sends. Client approval of this choice is reques
 | `BattleEventPlayer` | Plays server battle events in order (move, card, damage, status, faint, capture) |
 | UI screens | Collection, BeastDetail, Taming, Harvest, TrainerCenter, Shop, Wallet (BC/BE), PurchaseHistory, Withdrawal, ReferralDashboard, QuestLog, Settings |
 
+### 3.3 Display and textures (D-19, D-ENG-005)
+| Setting | Value | Status |
+|---|---|---|
+| Base resolution | 1920×1080 | P (D-19) |
+| Stretch mode / aspect | `canvas_items` / `expand` | P (D-19) |
+| Renderer (desktop and mobile) | Compatibility (`gl_compatibility`), widest Android support for 2D | P (D-ENG-005) |
+| Android orientation | sensor landscape | P (D-ENG-005; platforms are P, D-03) |
+| Max texture size | 2048×2048 per texture or atlas; enforced by `tools/validate_assets` (ENG-012) | P (D-ENG-005) |
+
 Rule (TR): screens send commands (`Api` or `Realtime`) and render server responses. No screen
 changes a balance, a Beast state or a battle state on its own.
 
@@ -127,9 +139,13 @@ recovery_jobs(id, account_id, beast_id, ready_at, status)
 capture_log(id, account_id, battle_id, species_id, chance, roll, success, created_at)
 harvests(id, account_id, beast_id unique, tier 10|30, rarity, be_micro, created_at)
 
--- ledgers (append-only; UPDATE/DELETE revoked for the app role)
-ledger_bc(id bigserial, account_id, amount bigint, reason, source_type, source_id, idem_key unique, created_at)
-ledger_be(id bigserial, account_id, amount_micro bigint, kind CHECK (kind IN ('available','hold')), reason, source_type, source_id, idem_key unique, created_at)
+-- ledgers (append-only; UPDATE/DELETE revoked for the app role). Idempotency: D-ENG-006, §8.
+ledger_txn(id uuid pk, account_id, action text, idem_key uuid, request_hash bytea, result jsonb, created_at,
+           UNIQUE (account_id, idem_key))                  -- one row per business action
+ledger_bc(id bigserial, txn_id fk ledger_txn, entry_no smallint, account_id, amount bigint, reason, source_type, source_id, created_at,
+          UNIQUE (txn_id, entry_no))
+ledger_be(id bigserial, txn_id fk ledger_txn, entry_no smallint, account_id, amount_micro bigint, kind CHECK (kind IN ('available','hold')), reason, source_type, source_id, created_at,
+          UNIQUE (txn_id, entry_no))
 balances(account_id pk, bc bigint, be_available_micro bigint, be_hold_micro bigint, version int)  -- cache, reconciled
 
 purchases(id uuid, account_id, sku_id, target_id, price_centavos, status CHECK (status IN ('created','pending','paid','fulfilled','failed','expired','refunded','reversed')),
@@ -140,7 +156,7 @@ withdrawals(id uuid, account_id, be_micro, gross_centavos, fee_centavos, net_cen
 referral_codes(account_id pk, code unique)
 referral_edges(child_id pk, sponsor_id, created_at)                 -- one permanent sponsor
 referral_ancestry(descendant_id, ancestor_id, depth 1..6, pk(descendant_id, depth))
-ledger_commission(id, beneficiary_id, buyer_id, purchase_id, level, rate_bps, amount_centavos, status CHECK (status IN ('pending','available','paid','reversed')), created_at)
+ledger_commission(id, txn_id fk ledger_txn, entry_no, beneficiary_id, buyer_id, purchase_id, level, rate_bps, amount_centavos, status CHECK (status IN ('pending','available','paid','reversed')), created_at)
 
 battles(id uuid, account_id, kind wild|npc|pvp, seed bigint, state jsonb, seq int, status, created_at, updated_at)
 audit_log(id, actor, action, target, details jsonb, created_at)      -- admin actions
@@ -156,6 +172,11 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
   `ai`, `loot`, each derived from the battle seed. State includes stream positions, so a battle replays
   exactly from seed + commands (TR).
 - Integer math only (TR). Percentages as integers (125 = ×1.25).
+- **Rounding — PROVISIONAL (D-ENG-004, pending DES via R-ENG-003; not a design decision):** GDD §8.10 leaves
+  the variance step unrounded and does not say where Empower, Defend, Guard and `max(1, …)` sit.
+  Until DES confirms, the engine rounds down (`floor`) after every multiply/divide, in this order:
+  `power×ATK/max(1,DEF)` → element `attack_mod` → Empower → variance → Defend → Guard → `max(1, …)` last.
+  The order and rounding live in one function so a DES answer changes one place and its tests.
 - Commands: `UseCard`, `Defend`, `Switch`, `Reposition`, `UseCapsule`, `Flee`.
 - Pipeline per command: validate (turn owner, AP, target legality, card equipped and off cooldown)
   → pay AP → resolve effects → damage formula (GDD §8.10) → statuses → faint checks → win/lose →
@@ -181,13 +202,22 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 harvest eligibility `harvestTier(beast) → null | 10 | 30` (GDD §6.3). Applied server-side at battle end.
 
 ## 8. Inventory and currency (`packages/ledger`)
-Every money-like change is one DB transaction:
-1. Begin; `SELECT … FROM balances WHERE account_id = $1 FOR UPDATE`.
-2. Check sufficiency (e.g. BC ≥ price).
-3. Insert ledger entry(ies) with an `idem_key` (client-generated UUID per user action; unique index
-   makes retries safe).
-4. Update `balances` cache and `version`; apply the item/Beast change in the same transaction.
-5. Commit; emit `wallet_changed` to the client.
+Every money-like change is one DB transaction (idempotency design: D-ENG-006, TR):
+1. Begin; insert `ledger_txn (account_id, action, idem_key, request_hash)` with
+   `ON CONFLICT (account_id, idem_key) DO NOTHING`. `idem_key` is a client-generated UUID per user
+   action (server-generated for webhooks/jobs, e.g. derived from `provider_ref`); `request_hash` is a
+   hash of the action and its server-resolved parameters.
+2. If the row already existed: same `request_hash` → return its stored `result` (retry is a no-op);
+   different hash → reject `idempotency_key_reused`. Nothing else is written.
+3. `SELECT … FROM balances WHERE account_id = $1 FOR UPDATE`; check sufficiency (e.g. BC ≥ price).
+4. Insert all ledger entries of the action under that `txn_id`, numbered `entry_no` 1..n
+   (e.g. withdrawal hold = BE `available −x` entry 1 + BE `hold +x` entry 2; a purchase fulfilment
+   can write BC, BE and commission entries in one txn). `UNIQUE (txn_id, entry_no)` stops duplicates
+   inside the action; `UNIQUE (account_id, idem_key)` stops duplicate actions.
+5. Update `balances` cache and `version`; apply the item/Beast change; store `result` on the txn row.
+6. Commit; emit `wallet_changed` to the client.
+Concurrent retries: the second insert in step 1 blocks on the unique index until the first commits,
+then takes step 2.
 Nightly reconciliation: `SUM(ledger) == balances` per account; mismatches go to `audit_log` and alert.
 Issuance report: BE issued per day by rarity/tier, BE withdrawn, BE outstanding (GDD §10.6).
 
@@ -228,7 +258,9 @@ interface PayoutProvider {
 Flow (TR; GDD §10.5): `POST /withdrawals {be_amount, idem_key}` → checks: `withdrawals_enabled`,
 account `verification_status = verified` (method TBD, Q-A1), available BE, `be_to_php` configured
 (TBD Q-E1 — endpoint returns `not_configured` until it is) → `gross = be_to_php(be)`; reject if
-gross < ₱1,000 → `fee = floor(gross × 1000 / 10000)` (10%) → `net = gross − fee` → BE moved
+gross < `EconomyConfig.withdrawal.min_gross_centavos` (CA value ₱1,000 = 100000) →
+`fee = floor(gross × EconomyConfig.withdrawal.fee_bps / 10000)` (CA value 10% = 1000 bps; D-ENG-007 moves
+it to config, the policy is unchanged) → `net = gross − fee` → BE moved
 `available → hold` → `createPayout` → webhook `paid`: hold debited (final) · `failed`: hold
 released → player sees status. All steps in `withdrawals` + `ledger_be` with references.
 
