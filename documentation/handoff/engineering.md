@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
-- Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
+- Working on: nothing open. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-008 (combat engine); ENG-009 balance sim follows. First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-009 (AI profiles + `tools/balance_sim`); then ENG-010 (battle rooms). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` (closes most of KI-ENG-013). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -79,6 +79,15 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0026 — 2026-12-21 — ENG-008: combat engine (pure, deterministic, DES rules CR-01…CR-23)
+- Task: ENG-008 (core engine + tests; 5 source/test groups in one package because rules, RNG and tests are one unit)
+- Changed: `server/packages/core/src/combat/{types,rng,formulas,engine,index}.ts`, `server/packages/core/src/index.ts`, tests `server/packages/core/test/{combat_helpers,combat_formulas,combat_engine}.test.ts`; D-ENG-021; KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5 note
+- Why: ENG-008; the server-authoritative rules must exist and replay exactly before AI, rooms or any client battle screen
+- Affects: DES — KI-ENG-014 (EXP at the level cap) and KI-ENG-015 (replacement choice) need an answer; the engine applied the spec's X1–X12 edge cases; ART — none
+- Verified: `npm run check` with real PostgreSQL 16.16: typecheck clean, validate:data 0 errors, 255 tests pass (87 new). Covered: DES vectors T-DMG D1–D7, T-ELM-1, T-STS-1/2/3, T-ORD-1/2, T-AP-1, T-CAP-1…5, T-EXP-1…3 and X1/X3/X5/X7/X9, T-LVL-1, N12, T-CD-1, T-HEAL-1, replacement (N1), Defend timing, Switch, Reposition, flee, capture, rejections (stale seq, not your turn, illegal), no-mutation of input state, same seed + commands = identical states and events, JSON round trip mid-battle. A purity test still forbids clock, `Math.random`, `node:` and IO in `core`
+- Not done: no AI (ENG-009); player-choice replacement (auto first-in-party, KI-ENG-015); no loader from `/data` (tests read files directly); no round limit (D-DES-012 pending); no PvP timers; no Godot battle screen; `GameCatalog` for payments still `NO_BEAST_DATA`; DES X8/N14 (capped Beast share) follows the spec as written
+- Next: ENG-009 (AI profiles + balance sim)
+
 ### H-ENG-0025 — 2026-12-21 — ENG-007: payments package, sandbox provider, purchases and webhook flow
 - Task: ENG-007
 - Changed: `server/db/migrations/0005_purchases.sql`; `server/packages/payments/src/*`, `server/packages/data/src/skus.ts`; `server/apps/api/src/{app,main}.ts` (routes, wiring); `compose.yaml`, `Dockerfile`, `.dockerignore` (`data/` now in the image), `.env.example` (`SANDBOX_WEBHOOK_SECRET`, `SANDBOX_PAYMENTS`); tests `server/tests/{payments,payments_api}.test.ts`, `migrations.test.ts` and `db_helper.ts` (no longer hard-code four migrations); TECHNICAL_ARCHITECTURE §9; D-ENG-020; KI-ENG-013; R-ENG-006

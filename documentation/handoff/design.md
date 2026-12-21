@@ -41,6 +41,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0026 — 2026-12-21 — [posted by ENG at the director's request] ENG-008: combat engine (DES: two questions, KI-ENG-014/015)
+- Task: ENG-008
+- Changed: `server/packages/core/src/combat/*`, `server/packages/core/test/combat_*`; decisions D-ENG-021; known_issues KI-ENG-014…016; implementation_status; TECHNICAL_ARCHITECTURE §5
+- Why: the pure, deterministic combat rules (DES `combat_rules.md` CR-01…23) now exist in `core`, with 87 tests incl. the §25 vectors and the CR-18 X1–X9 edge cases
+- Affects: DES — please answer KI-ENG-014 (what EXP a level-30 Beast stores; engine sets 0, share lost per N14) and KI-ENG-015 (player-choice replacement is not built; engine uses first in party order, CR-15.2). Engine choices where the spec is silent are listed in D-ENG-021 and can be changed. No data or rule value was changed
+- Verified: `npm run check` on PostgreSQL 16.16: 255 tests pass, validate:data 0 errors
+- Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
+- Next: ENG-009
+
 ### H-DES-0016 — 2026-12-21 — BC reward structure approved (D-DES-014)
 - Task: record the director's approval of `bc_rewards_analysis.md` §4 (DES-008 phase 1 closed)
 - Changed: documentation/design/bc_rewards_analysis.md (status), decisions.md (D-DES-014), known_issues.md (KI-DES-018 status), handoffs

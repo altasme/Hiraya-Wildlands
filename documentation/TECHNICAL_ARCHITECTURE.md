@@ -190,6 +190,8 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 - The realtime service stores the state snapshot and `seq` after every command (TR, GDD §8.11).
 - Balance simulator (`tools/balance_sim`) runs the same package headless: N seeded AI-vs-AI battles.
 
+> **Implemented in ENG-008 (2026-12-21):** `server/packages/core/src/combat/{types,rng,formulas,engine}.ts`. API: `createBattle(config, data)`, `legalActions(state, data)`, `applyCommand(state, command, data)`; each returns a new state and an event list, the input is never changed. `BattleState` is plain JSON (RNG stream positions included), so a battle can be stored, resumed and replayed from seed + commands. Decisions: D-ENG-021. Open: KI-ENG-014…016.
+
 ## 6. Encounter manager (`core/encounter` + realtime service)
 - Client sends `move_step {x, y}` per tile. Server validates adjacency and max step rate (anti
   speed-hack), updates position, and if inside a habitat runs the check (GDD §5.1) on the player's

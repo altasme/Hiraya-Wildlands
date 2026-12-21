@@ -1,6 +1,6 @@
 // Battle-level tests for the combat engine (ENG-008). Vectors from documentation/design/combat_rules.md §25 where noted.
 import { describe, expect, it } from "vitest";
-import { applyCommand, expPerEnemy, legalActions, stateRng, type BattleState } from "../src/index.ts";
+import { applyCommand, createBattle, expPerEnemy, legalActions, stateRng, type BattleState } from "../src/index.ts";
 import { battle, DATA_FIXTURE, ofType, play, reject, scripted, unit, type NoSeq } from "./combat_helpers.ts";
 
 type Cfg = Parameters<typeof battle>[0];
@@ -383,6 +383,35 @@ describe("end of battle and rewards (CR-18)", () => {
     const s = battle({ player: [unit("a", "sp_a")], enemy: [unit("y", "sp_y", 5, { cards: ["nuke"] })], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }).state;
     const r = play(s, { type: "card", uid: "y", cardId: "nuke" });
     expect(r.state.result).toEqual({ outcome: "defeat", rewards: null, captured: null });
+  });
+});
+
+describe("exp edge cases (CR-18 X1-X9)", () => {
+  const T = expPerEnemy(5, 50, DATA_FIXTURE.params.exp_divisor);
+  const win = (player: ReturnType<typeof unit>[], formation: Cfg["playerFormation"], kind: Cfg["kind"] = "npc") => {
+    const s = battle({ kind, player, enemy: [unit("x", "sp_slow")], playerFormation: formation, enemyFormation: { front: "x" } }).state;
+    return play(s, { type: "card", uid: "a", cardId: "nuke" }).state.result!;
+  };
+  it("X1: one survivor takes the whole total", () => {
+    expect(win([unit("a", "sp_a", 5, { cards: ["nuke"] })], { front: "a" }).rewards).toEqual({ totalExp: T, expEach: T, recipients: ["a"] });
+  });
+  it("X3/X5: a participant switched out and alive counts; a reserve that never entered does not", () => {
+    const s = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b", 5, { cards: ["nuke"] }), unit("c", "sp_z")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } }).state;
+    const t = play(s, { type: "switch", uid: "a", reserveUid: "b" }).state;     // a is out and alive; b is in; c never enters
+    const done = passTo(t, "b");
+    expect(done.current).toBe("b");
+    const r = play(done, { type: "card", uid: "b", cardId: "nuke" }).state.result!;
+    expect(r.rewards!.recipients).toEqual(["a", "b"]);
+  });
+  it("X7: when the total is smaller than the number of survivors everyone gets 0", () => {
+    const tiny = { ...DATA_FIXTURE, species: { ...DATA_FIXTURE.species, sp_slow: { ...DATA_FIXTURE.species.sp_slow!, exp_yield: 4 } } };
+    const cfg = { kind: "npc" as const, seed: 1, player: [unit("a", "sp_a", 5, { cards: ["nuke"] }), unit("b", "sp_b")], enemy: [unit("x", "sp_slow", 1)], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x" } };
+    const s = createBattle(cfg, tiny).state;
+    const r = applyCommand(s, { type: "card", uid: "a", cardId: "nuke", seq: s.seq }, tiny);
+    expect(r.ok && r.state.result!.rewards).toEqual({ totalExp: 0, expEach: 0, recipients: ["a", "b"] });
+  });
+  it("X9: PvP victories pay no EXP", () => {
+    expect(win([unit("a", "sp_a", 5, { cards: ["nuke"] })], { front: "a" }, "pvp").rewards).toBeNull();
   });
 });
 

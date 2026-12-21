@@ -371,7 +371,7 @@ function checkEnd(s: BattleState, data: CombatData, ev: BattleEvent[]): void {
 function end(s: BattleState, data: CombatData, ev: BattleEvent[], outcome: "victory" | "defeat" | "fled" | "captured", capturedUid: string | null): void {
   let rewards = null;
   let captured = null;
-  if (outcome === "victory" || outcome === "captured") {
+  if ((outcome === "victory" || outcome === "captured") && s.kind !== "pvp") {   // CR-18 X9: no EXP in PvP
     // CR-18: every defeated enemy (and the captured one, N11) counts; wild Beasts that flee after a capture give nothing.
     const defeated = s.party.enemy.filter((uid) => s.units[uid]!.fainted || uid === capturedUid).map((uid) => s.units[uid]!);
     const totalExp = defeated.reduce((sum, u) => sum + expPerEnemy(u.level, u.expYield, data.params.exp_divisor), 0);
