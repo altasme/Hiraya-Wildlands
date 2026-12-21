@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-010):** UX flows are in `documentation/design/ux/`. For the UI skin (ART-007b): the Trainer Center is a screen, no interior; the starter-pick screen uses the card art of Beasts 01/02/03; harvest and capture screens need warning/permanence icons that don't rely on colour. No new Beast, clip or size.
 - **2026-12-21 (D-DES-017):** AI profile names and balance re-check only; nothing for ART.
 - **2026-12-21 (D-DES-016):** party cap decision only; nothing for ART.
 - **2026-12-21 (DES-009):** region layout and encounter tables are in `documentation/design/world/vs1_region.md`. No new Beast, clip or size. Set pieces implied by the existing counts: hub with Trainer Center exterior, Cave Gate, footbridge, two POI props (pool nest, glowing hollow), 3 habitat tile sets, 4 NPC Tamers, one dialogue portrait (regional challenger).
