@@ -95,6 +95,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0046 — 2026-12-21 — DD-1 hold, DD-2 starter parity pass, BC economy table, guided first battle (D-DES-040)
+- Task: director "DD-1 HOLD, DD-2 APPROVED TO PROCEED". One spec/evidence group (2 documents + scripts and outputs) plus records; `data/` NOT changed
+- Changed: documentation/design/starter_parity.md, bc_economy_vs1.md (new); balance/starter/{parity.ts,bc_session.ts,make_after.py}, balance/npc/warden_level.ts (`DATA_DIR`), balance/out/{starter_parity_*,bc_session}.md; small pointers in vs1_content_package.md, vs1_content_acceptance.md, vs1_first_session.md; decisions.md D-DES-040, known_issues.md KI-DES-043…046, handoffs
+- Affects: ENG — nothing to build yet (DD-1 and DD-2 are proposals); when approved: BC schema, capsule shop, kit, first-encounter rule, early band, Leaf Dart/Sprigdeer data. ART — Leaf Dart cost gem would change 1→2 if approved; no art change
+- Verified: engine runs only (tools/balance_sim, real data, 30 runs per cell, 500–600 simulated accounts); Warden sweep re-run on the patched copy. NOT verified: human play, phone, hint cards, real capture flow, wild two-Beast fights (not built)
+- Not done: director review of DD-1/DD-2a…f; applying S-1/S-2 to `data/`; re-run on final data; Warden formation sweeps at L7 (KI-DES-021)
 ### H-DES-0045 — 2026-12-21 — VS-1 content package audit, acceptance checklist, first-session plan (D-DES-039)
 - Task: director direction "first playtest only with the complete VS-1 content package"; audit, finalise specs, resolve blockers, review formation, acceptance checklist, dependencies. One spec group (3 documents + 1 item file); split stated, no code touched
 - Changed: documentation/design/vs1_content_package.md, vs1_first_session.md, vs1_content_acceptance.md (new); data/items/item_essence_capsule.json (new, price PROPOSED); decisions.md (D-DES-039), known_issues.md (KI-DES-038…042), handoffs

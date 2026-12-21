@@ -6,7 +6,7 @@ import { loadCombatData } from "../../../../server/packages/data/src/index.ts";
 import { simulate } from "../../../../tools/balance_sim/sim.ts";
 
 const runs = Number(process.argv[2] ?? 10);
-const data = loadCombatData(join(import.meta.dirname, "..", "..", "..", "..", "data"));
+const data = loadCombatData(process.env.DATA_DIR ?? join(import.meta.dirname, "..", "..", "..", "..", "data"));
 const id = (n: string) => `beast_ph_${n}`;
 const perms = (a: string[]): string[][] => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p]));
 const starters = ["01", "02", "03"];

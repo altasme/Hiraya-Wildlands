@@ -17,7 +17,7 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | 3 | Choose the starter (Sprigdeer, Mudhorn or Hoodfang) and complete the sandbox ₱300 purchase | CA price; flow Q-B1 interim |
 | 4 | Starter kit arrives: 3 Essence Capsules + 1 Healing Potion (P, `vs1_content_package.md` §6) | DD-1 |
 | 5 | Land in the hub: H1 | §3 |
-| 6 | Walk to the forest; first encounter: H2–H5 | habitat data |
+| 6 | Walk to the forest; the first encounter is the **guided fight** (fixed L2 wild Beast the starter beats, `starter_parity.md` §6; PROPOSED): H2–H5 | habitat data, DD-2b |
 | 7 | First capture: H5, H6; then tame (optional, sandbox) | CR-16, `ux/capture.md` |
 | 8 | Faint or low HP: H7; Trainer Center: H8 | `ux/` |
 | 9 | Optional Tamers: Scout (forest), Angler (river), Prospector (cave road) | `world/vs1_region.md` |
@@ -32,12 +32,13 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | H1 | first time in the hub | "Welcome, Tamer. Wild Beasts live in the habitats around town. Start with the forest to the west." |
 | H2 | first encounter opens | "A wild Beast is here. Check your formation, then press Fight. You can also press Not now; the Beast will wait." |
 | H3 | first turn of the first battle | "Every Beast has Attack Points (AP). Cards cost AP; Basic Attack and Defend are free. AP refills a little each turn." |
+| H3b | the card dock opens in the guided fight | "This Beast is weak to your element. Use your first card." (names the card; PROPOSED, DD-2b) |
 | H4 | first hit with an element advantage or resistance | "Elements matter. A matching advantage hits harder, a resistance hits softer. Details are on each card." |
 | H5 | wild Beast first drops under half HP, and the player owns a capsule | "A weakened Beast is easier to capture. Use an Essence Capsule on your turn." |
 | H6 | first successful capture | "Captured! To fight with this Beast it must be tamed. Taming is optional and has a price shown before you confirm. This build uses simulated payments." |
 | H7 | first Beast faints | "Fainted Beasts rest at the Trainer Center. It is free and takes a little time." |
 | H8 | first visit to the Trainer Center | "Rest your Beasts here. You can also buy Essence Capsules and Healing Potions with BC." |
-| H9 | first Tamer battle opens | "Tamer battles: you bring up to 3 Beasts, you cannot capture, and you cannot flee. Losing costs nothing; try again." |
+| H9 | first Tamer battle opens | "Tamer battles: a Tamer brings up to 3 Beasts, so bring 3 of your own. You cannot capture and you cannot flee. Losing costs nothing; try again." |
 | H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 8 do best." (recommended-level hint, never a block) |
 | H11 | first level-up that unlocks a card | "New card unlocked! Cards come with levels." |
 | H12 | first Beast reaches Level 10 | "Harvesting is optional and permanent: the Beast is removed. Read the confirmation carefully before you decide." |

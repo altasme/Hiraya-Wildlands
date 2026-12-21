@@ -21,7 +21,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | B-3 | Each Beast reads at 64 px (silhouette) and by element colour | ART review | ART | OPEN |
 | B-4 | Capture works on every species (chance 5–95 %, one roll) | server tests T-CAP-1…5 + one run per species | ENG | OPEN |
 | B-5 | Taming creates a battle-ready Beast; price by rarity; sandbox only | payment tests + manual | ENG | OPEN |
-| B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES | **BLOCKED** (DD-2: today 20–41 % solo at L2–6, `vs1_content_package.md` §8a) |
+| B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES | **BLOCKED** until DD-2a…c are approved and applied (`starter_parity.md`: the proposed package gives a certain first win and 3–4 losses in the first ten for all starters) |
 
 ## C. Cards and combat
 | ID | MUST | Check | Owner | Status |

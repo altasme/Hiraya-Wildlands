@@ -193,9 +193,10 @@ This was not visible earlier because all balance runs used three-Beast teams. **
 | B. Starter parity pass: retune the three starters' L1 numbers (P values, DES-owned) so each wins ≥ 55 % solo vs equal-level forest Beasts; re-run Warden/NPC sweeps | fixes the cause | DES work; invalidates NPC/Warden sweeps until re-run; **recommended** |
 | C. Forest levels L1–4 for the first hours | softer | changes the economy analysis; Sprigdeer still loses |
 | D. Accept and rely on flee/no penalty | none | worst first impression for novices |
-**Recommendation:** B, then A. B is DES's next task (§10). Until B is done, the playtest build is **not** ready for novices.
+**Recommendation:** B, then A. **Done as a proposal (D-DES-040):** see `starter_parity.md`. Until the director approves it and it is applied, the playtest build is **not** ready for novices.
 
 ## 9. Director decisions requested (all with a default)
+**Update (D-DES-040):** DD-1 is on **HOLD**; the complete BC table and worked examples are in `bc_economy_vs1.md`. DD-2 is **approved to proceed**; results, proposed changes and the onboarding flow are in `starter_parity.md` (decisions DD-2a…DD-2f there). The rows below keep their original text.
 | ID | Decision | Default if no answer |
 |---|---|---|
 | DD-1 | Approve the §6 amounts (capsule 100 BC, starter kit, `bc_yield`, NPC/POI first rewards) as playtest starting values | build from §6; recalibrate after the dry run |
