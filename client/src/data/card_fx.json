@@ -75,7 +75,7 @@
    "category": "elemental",
    "element": "elem_flora",
    "target": "priority",
-   "power": 9,
+   "power": 14,
    "effects": []
   },
   "card_mud_guard": {
