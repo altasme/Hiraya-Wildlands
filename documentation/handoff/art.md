@@ -10,7 +10,7 @@
 
 
 ## 2. Requests to other departments
-> **Standing check (director, H-ART-0080):** at the start of every ART session, before other work, read DES and ENG handoffs/decisions/commits for replies on R-ART-023 and R-ART-025 and report: newly answered (cited), unresolved, conflicts for the director, effect on the compact resting hand.
+> **Standing check (director, H-ART-0080, refined H-ART-0082):** first step of every ART session until R-ART-023 and R-ART-025 are resolved: read DES and ENG handoffs/decisions/commits for replies. **Report to the director only when** DES or ENG gives a new answer/decision, changes an earlier recommendation, a conflict or new dependency emerges, Redmi 14C measurements become available, or new information materially changes the compact resting hand; cite the request number, decision or commit and the impact on the card design. Otherwise stay silent. The "Foe" row stays unchanged until DES explicitly rules; no revised proof before DES/ENG decisions and device measurements; no more cards, credits or bulk production without approval.
 
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
@@ -281,6 +281,10 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0082 — 2026-12-21 — Reporting policy for the R-ART-023/025 standing check (0 credits)
+- Director: keep the session-start check until both requests are resolved; report only on a new DES/ENG answer, a changed recommendation, a conflict or new dependency, Redmi 14C measurements, or a material change to the compact resting hand (cite request/decision/commit and card impact); "Foe" row unchanged until DES explicitly rules; compact hand preferred, not final; no revised proof before decisions and measurements; no more cards, credits or bulk production.
+- Check at this entry: nothing new on `main` since H-ART-0081. Policy text updated in the Requests section header. No other change.
 
 ### H-ART-0081 — 2026-12-21 — Session-start check; DES-5 clarified, "Foe" row held for DES (0 credits)
 - Director: wait for DES to rule on the "Foe" row (D-DES-039 settles the glyph, not the text label); keep the row unchanged in the Option A sheet; include DES-5 in the outstanding questions; continue the session-start checks; revised four-card proof only after DES and ENG respond and Redmi 14C measurements exist; compact resting hand preferred but not final; no more cards, credits or bulk production.
