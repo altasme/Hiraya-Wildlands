@@ -70,6 +70,7 @@ Missing art → placeholder from `client/assets/_placeholder/` and a warning; ne
 | ENG-016 | Progression (EXP, levels, card unlocks, equip); harvest with eligibility + BE credit + confirmation UI | M2 |
 | ENG-017 | Trainer Center timers, Healing Potion (BC), Beast Candy (purchase); Wallet screen | M2 |
 | ENG-018 | Windows + Android exports; on-device checklist; VS-1 build on Vultr | M2 |
+| ENG-019 | Strip `roll`, `chance`, `variance` from client-facing battle events (gateway) before any public/payment build; not a closed-VS-1 blocker | before public |
 | ENG-019 | Zones, presence broadcast, remote Tamers; 10–20 CCU load test | M3 |
 | ENG-020 | Referral: codes, edges, ancestry, commission ledger, dashboard API + screen (`referral_enabled`) | M4 |
 | ENG-021 | Withdrawals: verification hook, holds, payout interface, status screen (`withdrawals_enabled`) | M4 |

@@ -381,3 +381,173 @@ func test_the_battlefield_layout_can_change_without_touching_the_art_or_hud() ->
 	s._place_slots()
 	assert_bool(slot.position != before).is_true()
 	assert_object(s.find_child("Status", true, false)).is_not_null()      # HUD untouched
+
+# --- Android UI (D-DES-032): sizes, back-row fallback, inspection panel, safe area -----------------------------------------------
+
+const PHONE_DENSITIES := [1.0, 2.0, 2.625, 3.0]
+
+func test_ui_sizes_meet_the_phone_minimums_at_every_density() -> void:
+	for d in PHONE_DENSITIES:
+		var u := UiScale.new()
+		u.canvas_per_dp = d
+		assert_bool(u.to_dp(u.icon_px()) >= 24.0).override_failure_message("icon at density %s" % d).is_true()
+		assert_bool(u.to_dp(float(u.text_px())) >= 12.0).override_failure_message("text at density %s" % d).is_true()
+		assert_bool(u.to_dp(u.tap_px()) >= 48.0).override_failure_message("tap at density %s" % d).is_true()
+		assert_bool(u.to_dp(u.button_h()) >= 48.0).is_true()
+	assert_float(UiScale.compute(1920.0, 2400.0, 2.625)).is_equal_approx(2.1, 0.01)       # 1920 canvas on a 2400 px wide phone: canvas px per dp
+	assert_float(UiScale.compute(2400.0, 2400.0, 2.625)).is_equal_approx(2.625, 0.001)    # a 1080-tall phone: canvas is as wide as the screen
+
+func test_safe_area_margins_keep_the_hud_off_the_notch() -> void:
+	var m := UiScale.safe_margins(Rect2i(100, 0, 2200, 1000), Vector2i(2400, 1080), 1.0)
+	assert_float(m.left).is_equal(100.0)
+	assert_float(m.right).is_equal(100.0)
+	assert_float(m.top).is_equal(0.0)
+	assert_float(m.bottom).is_equal(80.0)
+	var z := UiScale.safe_margins(Rect2i(0, 0, 1920, 1080), Vector2i(1920, 1080), 1.0)
+	assert_float(z.left + z.right + z.top + z.bottom).is_equal(0.0)                      # desktop: no margin
+	assert_float(UiScale.safe_margins(Rect2i(), Vector2i(1920, 1080), 1.0).left).is_equal(0.0)
+
+func _phone_screen(density: float) -> BattleScreen:
+	var s := await _ready_screen(0.0, 3)
+	s.ui.canvas_per_dp = density
+	s._place_slots()
+	return s
+
+func _crowded_view(back: bool) -> Dictionary:
+	var v: Dictionary = data.battles[3].first.duplicate(true)
+	var mine := str(v.state.rows.player.front)
+	var foe := str(v.state.rows.enemy.front)
+	var spare := str(v.state.rows.enemy.mid) if v.state.rows.enemy.mid != null else ""
+	if back:
+		v.state.rows.player = {"front": null, "mid": null, "back": mine}
+	v.state.units[mine].statuses = {}
+	for id in ["status_guard", "status_poison", "status_slow"]:
+		v.state.units[mine].statuses[id] = {"remaining": 2, "fresh": false}
+	v.state.units[mine].defending = true
+	v.state.current = foe          # the foe is acting, so the player's Beast is neither acting nor (by default) the target
+	return v
+
+func test_back_row_with_many_statuses_shows_a_chip_and_the_full_strip_only_when_acting_or_targeted() -> void:
+	var s := await _phone_screen(2.625)
+	var v := _crowded_view(true)
+	var mine := str(v.state.rows.player.back)
+	s._on_state(v)
+	assert_bool(s.strip_shown(mine, "back")).is_false()
+	var strip := _strip(s, mine)
+	assert_str((strip.get_child(0) as Label).text).is_equal("4 statuses · tap")       # 3 statuses + Defend: nothing is dropped silently
+	assert_int(strip.get_child_count()).is_equal(1)
+	s._focus[mine] = true                                                              # an event is about this Beast now
+	s._refresh()
+	assert_bool(s.strip_shown(mine, "back")).is_true()
+	assert_int(_strip(s, mine).get_child_count()).is_equal(4)
+	s._focus = {}
+	v.state.current = mine                                                             # it is the acting Beast
+	s._on_state(v)
+	assert_bool(s.strip_shown(mine, "back")).is_true()
+
+func test_front_and_mid_with_at_most_two_markers_always_show_the_strip() -> void:
+	var s := await _ready_screen(0.0, 0)
+	var v := _view_with({"status_guard": 2})
+	v.state.current = str(v.state.rows.enemy.front)
+	s._on_state(v)
+	var mine := str(v.state.rows.player.front)
+	assert_bool(s.strip_shown(mine, "front")).is_true()
+	assert_bool(s.strip_shown(mine, "mid")).is_true()
+	var v3 := _view_with({"status_guard": 2, "status_poison": 3, "status_slow": 2})
+	v3.state.current = str(v3.state.rows.enemy.front)
+	s._on_state(v3)
+	assert_bool(s.strip_shown(mine, "front")).is_false()          # more than two markers: fallback applies in every row
+
+func test_the_inspection_panel_lists_every_status_with_the_servers_turns() -> void:
+	var s := await _phone_screen(2.625)
+	var v := _crowded_view(true)
+	var mine := str(v.state.rows.player.back)
+	s._on_state(v)
+	var tap := s.find_child("Rig_%s" % mine, true, false).find_child("Inspect", true, false) as Button
+	assert_object(tap).is_not_null()
+	tap.pressed.emit()
+	var panel := s.find_child("InspectPanel", true, false) as Control
+	assert_bool(panel != null and panel.visible).is_true()
+	for want in ["Guard: 2 turns left", "Poison: 2 turns left", "Slow: 2 turns left", "Defend: until its next turn"]:
+		var found := false
+		for l in panel.find_children("*", "Label", true, false):
+			if (l as Label).text == want:
+				found = true
+		assert_bool(found).override_failure_message(want).is_true()
+	var close := panel.find_child("InspectClose", true, false) as Button
+	assert_bool(s.ui.to_dp(close.custom_minimum_size.y) >= 48.0).is_true()
+	close.pressed.emit()
+	assert_bool(panel.visible).is_false()
+	tap.pressed.emit()                                             # a second tap on the same Beast also closes it
+	assert_bool(panel.visible).is_true()
+	tap.pressed.emit()
+	assert_bool(panel.visible).is_false()
+
+func test_inspection_tap_targets_and_buttons_are_at_least_48_dp_on_a_phone() -> void:
+	var s := await _phone_screen(2.625)
+	var v: Dictionary = data.battles[3].first
+	s._on_state(v)
+	for tap in s.find_children("Inspect", "Button", true, false):
+		assert_bool(s.ui.to_dp((tap as Button).custom_minimum_size.x) >= 48.0).is_true()
+		assert_bool(s.ui.to_dp((tap as Button).custom_minimum_size.y) >= 48.0).is_true()
+	for b in s.find_child("Actions", true, false).get_children():
+		assert_bool(s.ui.to_dp((b as Button).custom_minimum_size.y) >= 48.0).is_true()
+
+func test_badges_use_the_phone_sizes() -> void:
+	var s := await _phone_screen(2.625)
+	var v := _view_with({"status_guard": 2})
+	v.state.current = str(v.state.rows.enemy.front)
+	s._on_state(v)
+	var b := _strip(s, str(v.state.rows.player.front)).get_child(0) as StatusBadge
+	assert_bool(b.icon / 2.625 >= 24.0).is_true()
+	assert_bool(float(b.font_size) / 2.625 >= 12.0).is_true()
+
+func test_labels_do_not_overlap_the_art_on_a_phone() -> void:
+	var s := await _phone_screen(2.625)
+	s._on_state(data.battles[3].first)
+	var slot := s.find_child("Slot_player_front", true, false) as Control
+	assert_bool(slot.size.y >= s._label_h() + 440.0 * BattleScreen.ROW_SCALE.front * s._art_k - 0.5).is_true()
+	assert_bool(s._label_h() > 100.0).is_true()                      # bigger text needs more room under the feet
+	assert_bool(slot.position.y >= -0.5).override_failure_message("the front slot starts above the stage").is_true()   # art + label fit the stage
+	var ratio := float(BattleScreen.ROW_SCALE.back) / float(BattleScreen.ROW_SCALE.front)
+	assert_bool(is_equal_approx(ratio, 0.65)).is_true()              # depth ratios untouched: one factor for all rows
+
+# --- Slow recorded in a real battle (battle 6) ---------------------------------------------------------------------------------
+
+func test_slow_is_applied_shown_with_turns_and_changes_the_turn_order() -> void:
+	var s := await _ready_screen(0.02, 6)
+	var steps: Array = data.battles[6].steps
+	var seen: Array[String] = []
+	var orders: Array = []
+	for st in steps:
+		await s._on_events("vfx_demo", st.events, st.after)
+		var b := _strip(s, "wild_h").find_child("Badge_status_slow", true, false) as StatusBadge
+		seen.append(b.text if b != null else "")
+		orders.append(s.find_child("Order", true, false).get_children().filter(func(c: Node) -> bool: return c.name.begins_with("Order_")).map(func(c: Node) -> String: return str(c.name)))
+	assert_array(seen.slice(0, 2)).is_equal(["Slow 1", ""])          # applied for 2 turns; 1 left after the foe's turn; gone when the server says so
+	assert_array(s.fx.trace).contains(["status:status_slow"])
+	assert_bool(s.fx.texts.has("Slowed")).is_true()
+	assert_array(orders[0]).is_equal(["Order_volt", "Order_wild_h"])
+	assert_array(orders[1]).is_equal(["Order_wild_h", "Order_volt"])    # Slow ended: the faster foe is first again; the bar follows the server
+
+# --- contrast and colour-blind readability ------------------------------------------------------------------------------------
+
+func test_status_text_is_readable_on_dark_brown_and_pale_fur() -> void:
+	var furs := {"brown": Color("8a5a30"), "mud brown": Color("6b4426"), "pale": Color("d9b98a"), "cream": Color("f3e7cf"), "green": Color("5fa83a")}
+	for id in FxCatalog.STATUS:
+		for fur in furs:
+			var ratio := FxCatalog.contrast_ratio(FxCatalog.status_text_color(id), FxCatalog.plate_over(furs[fur]))
+			assert_bool(ratio >= 4.5).override_failure_message("%s text on %s fur: %.2f" % [id, fur, ratio]).is_true()
+
+func test_every_status_is_told_apart_without_colour() -> void:
+	var shapes := {}
+	var labels := {}
+	for id in FxCatalog.STATUS:
+		shapes[FxCatalog.STATUS[id].shape] = true
+		labels[FxCatalog.STATUS[id].label] = true
+	shapes[FxCatalog.DEFEND.shape] = true
+	labels[FxCatalog.DEFEND.label] = true
+	assert_int(shapes.size()).is_equal(FxCatalog.STATUS.size() + 1)     # a distinct icon shape for every status and for Defend
+	assert_int(labels.size()).is_equal(FxCatalog.STATUS.size() + 1)     # and a distinct word
+	# the strength tag carries a mark and words, not only colour
+	assert_bool(FxCatalog.strength_tag(125).begins_with("▲") and FxCatalog.strength_tag(80).begins_with("▼")).is_true()

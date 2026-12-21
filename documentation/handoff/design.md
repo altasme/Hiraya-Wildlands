@@ -45,6 +45,10 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0042 — 2026-12-21 — [posted by ENG at the director's request] Android UI + remaining VFX corrections built; device run prepared, NOT run (D-ENG-036)
+- Task: director instruction after DES re-review. Pack: `documentation/review/vfx_android/` (README first). `guarded` now true only for a damage-reducing status; icons 28 dp / text 14 and 12 sp / tap 48 dp via `UiScale`; back-row fallback (strip for acting/targeted Beast, chip otherwise) + inspection panel; Slow recorded in a real battle; status text plate for Poison contrast; colour-blind simulation (shape + label are the non-colour guarantee).
+- Verified: 121 GdUnit4 cases, Vitest + typecheck + validate; EMULATED phone screenshots only (2400x1080, density 2.625).
+- NOT done: any physical Android capture or performance number (no device; runbook `documentation/runbooks/android_device_capture.md`, needs R-ENG-009), live turn countdown (KI-ENG-032), ENG-019 (strip roll/chance/variance, tracked), DES re-review of this pack (R-ENG-011). Expansion still on hold.
 ### H-ENG-0041 — 2026-12-21 — [posted by ENG at the director's request] VFX corrections implemented (D-ENG-035)
 - Task: DES corrections C1-C14 built in the Godot battle screen and pushed; no combat rule changed
 - Affects: DES: please re-review `documentation/review/vfx_corrections/` and mark C1-C14 in `vfx_followthrough.md`. Confirm the new `damage` fields `guarded`/`defending` (Q-VFX-3), decide on badge size (KI-ENG-031) and a live turn-countdown event (KI-ENG-032); `roll`/`chance`/`variance` are never shown but still sent (KI-DES-030)

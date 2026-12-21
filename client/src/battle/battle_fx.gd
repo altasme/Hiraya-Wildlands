@@ -188,7 +188,7 @@ func _dot(e: Dictionary) -> void:
 	var c := _center(target)
 	for k in 5:
 		_mote(c + Vector2(randf_range(-50, 50), randf_range(0, 60)), col, "vfx_speck", 0.7, 0.45, -70.0)
-	_float_text(target, "%s −%d" % [FxCatalog.status_label(id), int(e.damage)], col, 30, 0.9)
+	_float_text(target, "%s −%d" % [FxCatalog.status_label(id), int(e.damage)], FxCatalog.status_text_color(id), 30, 0.9, 0.0, true)
 	await _wait(0.3)
 
 func _heal(e: Dictionary) -> void:
@@ -221,7 +221,7 @@ func _affliction(uid: String, id: String) -> void:
 	for k in 6:
 		var up := id != "status_slow"                       # Slow sinks, the others rise
 		_mote(c + Vector2(randf_range(-60, 60), randf_range(-30, 50)), col, "vfx_spark" if id == "status_stun" else "vfx_glow", 0.7, 0.25, -90.0 if up else 90.0)
-	_float_text(rig, FxCatalog.status_past(id), col, 26, 0.9, 40.0)
+	_float_text(rig, FxCatalog.status_past(id), FxCatalog.status_text_color(id), 26, 0.9, 40.0, true)
 	await _wait(0.35)
 
 ## The Beast loses its turn (Stun). Shown on its turn as text, so it cannot be missed or mistaken for lag.
@@ -230,7 +230,7 @@ func _skipped(e: Dictionary) -> void:
 	if rig == null:
 		return
 	_note("turn_skipped:%s" % e.status)
-	_float_text(rig, "%s: turn skipped" % FxCatalog.status_past(str(e.status)), FxCatalog.status_color(str(e.status)), 32, 1.0)
+	_float_text(rig, "%s: turn skipped" % FxCatalog.status_past(str(e.status)), FxCatalog.status_text_color(str(e.status)), 32, 1.0, 0.0, true)
 	_flash(rig, FxCatalog.status_color(str(e.status)), 0.4)
 	await _wait(0.6)
 
@@ -417,7 +417,7 @@ func _damage_number(rig: Control, amount: int, mod: int, reduction := "") -> voi
 		_note("reduction_note:%s" % reduction)
 		_float_text(rig, reduction, Color("c9d6e0"), 20, 0.9, y)
 
-func _float_text(rig: Control, text: String, color: Color, size: int, life: float, y_off := 0.0) -> void:
+func _float_text(rig: Control, text: String, color: Color, size: int, life: float, y_off := 0.0, plate := false) -> void:
 	texts.append(text)
 	if speed <= 0.0 or layer == null:
 		return
@@ -428,6 +428,15 @@ func _float_text(rig: Control, text: String, color: Color, size: int, life: floa
 	l.add_theme_color_override("font_outline_color", Color("2b2118"))
 	l.add_theme_constant_override("outline_size", 8)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if plate:                                   # dark plate behind status text: readable on brown or pale fur alike
+		var box := StyleBoxFlat.new()
+		box.bg_color = FxCatalog.TEXT_PLATE
+		box.set_corner_radius_all(8)
+		box.content_margin_left = 10
+		box.content_margin_right = 10
+		box.content_margin_top = 2
+		box.content_margin_bottom = 2
+		l.add_theme_stylebox_override("normal", box)
 	layer.add_child(l)
 	_track(l)
 	l.reset_size()

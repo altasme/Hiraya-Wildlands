@@ -3,8 +3,7 @@
 class_name StatusBadge
 extends Control
 
-const ICON := 22.0
-const FONT_SIZE := 18
+const SHAPE_PAD := 2.0
 const SHAPES := {
 	"shield": [Vector2(0.1, 0.1), Vector2(0.9, 0.1), Vector2(0.9, 0.55), Vector2(0.5, 0.95), Vector2(0.1, 0.55)],
 	"chevrons": [Vector2(0.5, 0.05), Vector2(0.95, 0.5), Vector2(0.7, 0.5), Vector2(0.7, 0.95), Vector2(0.3, 0.95), Vector2(0.3, 0.5), Vector2(0.05, 0.5)],
@@ -18,9 +17,14 @@ var id := ""                     # status id, or "defend"
 var shape := "shield"
 var text := ""
 var color := Color.WHITE
+var icon := 24.0                 # px on the canvas: at least 24 dp on a phone (UiScale)
+var font_size := 18
 
 ## `turns` < 0 means "no turn count" (Defend lasts until the Beast's next turn, not a number of turns).
-func setup(status_id: String, label: String, shape_name: String, tint: Color, turns: int) -> void:
+func setup(status_id: String, label: String, shape_name: String, tint: Color, turns: int, ui: UiScale = null) -> void:
+	if ui != null:
+		icon = ui.icon_px()
+		font_size = ui.text_px()
 	id = status_id
 	shape = shape_name
 	color = tint
@@ -28,20 +32,21 @@ func setup(status_id: String, label: String, shape_name: String, tint: Color, tu
 	name = "Badge_%s" % status_id
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var f := ThemeDB.fallback_font
-	custom_minimum_size = Vector2(ICON + 5.0 + f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x, ICON + 2.0)
+	custom_minimum_size = Vector2(icon + 6.0 + f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x, icon + 2.0)
 	queue_redraw()
 
 func _draw() -> void:
 	var o := Vector2(1, 1)
 	if shape == "brace":
-		draw_rect(Rect2(o + Vector2(1, 1), Vector2(ICON - 2, ICON - 2)), color, false, 3.0)        # hollow square: not a status, a stance
+		draw_rect(Rect2(o + Vector2(1, 1), Vector2(icon - 2, icon - 2)), color, false, maxf(3.0, icon / 8.0))        # hollow square: not a status, a stance
 	elif SHAPES.has(shape):
 		var pts := PackedVector2Array()
 		for p in SHAPES[shape]:
-			pts.append(o + p * ICON)
+			pts.append(o + p * icon)
 		draw_colored_polygon(pts, color)
 		pts.append(pts[0])
 		draw_polyline(pts, Color("2b2118"), 1.5)
 	var f := ThemeDB.fallback_font
-	draw_string_outline(f, Vector2(ICON + 5.0, ICON - 3.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, 4, Color("2b2118"))
-	draw_string(f, Vector2(ICON + 5.0, ICON - 3.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, Color("f3e7cf"))
+	var base := Vector2(icon + 6.0, icon * 0.5 + font_size * 0.36)
+	draw_string_outline(f, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color("2b2118"))
+	draw_string(f, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color("f3e7cf"))

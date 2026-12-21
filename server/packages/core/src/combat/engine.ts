@@ -264,9 +264,9 @@ function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data
         taken, defending: t.defending ? data.params.defend_percent : null,
       });
       t.hp = Math.max(0, t.hp - amount);
-      // `guarded` / `defending`: which reductions were in effect for this hit, so the client can NAME them (DES C4). Information only; the
-      // amount above is the only number and it is unchanged.
-      ev.push({ type: "damage", uid: t.uid, source: a.uid, amount, hp: t.hp, elementMod: mod, variance, guarded: taken.length > 0, defending: t.defending });
+      // `guarded`: a damage-reducing status (percent below 100) applied to this hit; a future vulnerability status (above 100) does not set it.
+      // `defending`: the separate Defend flag. Both let the client NAME the reduction (DES C4, D-DES-032). Information only; `amount` is unchanged.
+      ev.push({ type: "damage", uid: t.uid, source: a.uid, amount, hp: t.hp, elementMod: mod, variance, guarded: taken.some((pct) => pct < 100), defending: t.defending });
       if (t.hp === 0) faint(s, t, ev);
     }
     if (t.fainted) continue;

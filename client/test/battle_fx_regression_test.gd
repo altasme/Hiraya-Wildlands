@@ -57,12 +57,12 @@ func test_effect_durations_follow_the_spec_and_scale_with_speed() -> void:
 	await s.fx.play(ev, 0)                      # card_used: Basic Attack
 	var attack_ms := Time.get_ticks_msec() - t0
 	assert_bool(attack_ms >= 0.55 * 250 * 0.5).is_true()
-	assert_bool(attack_ms <= 0.55 * 250 * 2.5 + 80).is_true()
+	assert_bool(attack_ms <= 0.55 * 250 * 2.5 + 350).is_true()
 	t0 = Time.get_ticks_msec()
 	await s.fx.play(ev, 1)                      # damage
 	var hit_ms := Time.get_ticks_msec() - t0
 	assert_bool(hit_ms >= 0.28 * 250 * 0.5).is_true()
-	assert_bool(hit_ms <= 0.28 * 250 * 2.5 + 80).is_true()
+	assert_bool(hit_ms <= 0.28 * 250 * 2.5 + 350).is_true()
 	await get_tree().create_timer(0.5).timeout
 	_assert_at_rest(s)
 

@@ -19,7 +19,6 @@ const BATTLER_SPECIES := ["beast_ph_01", "beast_ph_02"]
 const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
 ## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
 const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
-const ROW_LABEL_H := 64.0
 ## Battlefield geometry, kept apart from the art and the HUD so each can be changed alone (ART is redesigning the battle background).
 ## `col`: distance of each row from the centre line (share of the stage width); `ground`: feet line (share of the stage height).
 const LAYOUT := {
@@ -63,10 +62,20 @@ var _environment: TextureRect
 var _party: HBoxContainer
 var _order: HBoxContainer
 var layout: Dictionary = LAYOUT.duplicate(true)
+## Sizes for a phone (UiScale): icons >= 24 dp, text >= 12 sp, tap targets >= 48 dp. Set again by tests to emulate a density.
+var ui := UiScale.new()
+var _root: VBoxContainer
+var _art_k := 1.0                   # shrinks all rows together when the screen is short (phones); the 0.8 / 0.64 / 0.52 ratios stay
+var _inspect_panel: PanelContainer
+var _inspected := ""                # uid shown in the inspection panel, or ""
+var _focus: Dictionary = {}         # uids acting or targeted by the event being presented: their status strips are shown (back-row fallback)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui = UiScale.from_viewport(get_viewport())
 	_build_layout()
+	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
 	fx = BattleFx.new()
 	fx.host = self
 	fx.layer = _fx_layer
@@ -102,17 +111,20 @@ func _build_layout() -> void:
 	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_bg)
 	var root := VBoxContainer.new()
+	root.name = "Hud"
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 12)
 	add_child(root)
+	_root = root
 	_status = Label.new()
 	_status.name = "Status"
-	_status.add_theme_font_size_override("font_size", 28)
+	_status.add_theme_font_size_override("font_size", maxi(28, ui.small_px() + 8))
 	root.add_child(_status)
 	_party = HBoxContainer.new()                  # party panel: every Beast the player brought, fainted ones dimmed (never hidden)
 	_party.name = "Party"
 	_party.add_theme_constant_override("separation", 8)
 	root.add_child(_party)
+	_party.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_order = HBoxContainer.new()                  # turn-order bar: the server's order for the round, so a Slow shows up in it
 	_order.name = "Order"
 	_order.add_theme_constant_override("separation", 10)
@@ -162,6 +174,7 @@ func _build_layout() -> void:
 	_log.name = "Log"
 	_log.custom_minimum_size = Vector2(0, 150)
 	_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_log.add_theme_font_size_override("font_size", ui.small_px())
 	root.add_child(_log)
 	_actions = HFlowContainer.new()
 	_actions.name = "Actions"
@@ -169,6 +182,22 @@ func _build_layout() -> void:
 	_actions.add_theme_constant_override("h_separation", 12)
 	_actions.add_theme_constant_override("v_separation", 12)
 	root.add_child(_actions)
+
+## Keeps the HUD inside the display's safe area (notch, rounded corners, gesture bar). A no-op on a desktop window.
+func _apply_safe_area() -> void:
+	if _root == null or not is_inside_tree():
+		return
+	var win := DisplayServer.window_get_size()
+	var to_canvas := get_viewport().get_visible_rect().size.x / maxf(1.0, float(win.x))
+	var m := UiScale.safe_margins(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), to_canvas)
+	_root.offset_left = m.left
+	_root.offset_top = m.top
+	_root.offset_right = -m.right
+	_root.offset_bottom = -m.bottom
+
+## Height under each Beast for name, HP bar, info and one row of status badges. Grows with the phone sizes so labels never overlap the art.
+func _label_h() -> float:
+	return float(ui.small_px()) * 1.45 * 3.0 + maxf(18.0, ui.tap_px() * 0.2) + 14.0
 
 ## Shows `tex` behind the stage, or the plain fallback colour when `tex` is null. Layout and HUD are not touched.
 func set_environment(tex: Texture2D) -> void:
@@ -184,14 +213,25 @@ func _place_slots() -> void:
 		return
 	var col: Dictionary = layout.col
 	var ground: Dictionary = layout.ground
+	var lh := _label_h()
+	h -= float(ui.icon_px()) * 2.0 + 12.0                # room under the feet line for the two-badge strip that hangs below each slot
+	# One factor for every row, so the depth ratios stay as approved: the largest k at which each row's art plus its label still fits
+	# between the top of the stage and its feet line (phones have little height left after the bigger HUD).
+	_art_k = 1.0
+	for row in BattleEventPlayer.ROWS:
+		_art_k = minf(_art_k, (float(ground[row]) * h - lh - 8.0) / (440.0 * float(ROW_SCALE[row])))
+	_art_k = clampf(_art_k, 0.4, 1.0)
+	# A slot is as wide as the gap to its neighbour, so labels of neighbouring Beasts never overlap (art may overhang, labels may not).
+	var gap := minf(float(col.mid) - float(col.front), float(col.back) - float(col.mid)) * w
+	var slot_w := minf(380.0, gap - 8.0)
 	for side in BattleEventPlayer.SIDES:
 		for row in BattleEventPlayer.ROWS:
 			var slot: Control = _slots["%s/%s" % [side, row]]
 			var cx := w * 0.5 + (-1.0 if side == "player" else 1.0) * w * float(col[row])
 			var bottom := h * float(ground[row])
-			var sh := ROW_LABEL_H + 440.0 * float(ROW_SCALE[row])
-			slot.position = Vector2(cx - 190.0, bottom - sh)
-			slot.size = Vector2(380.0, sh)
+			var sh := lh + 440.0 * float(ROW_SCALE[row]) * _art_k
+			slot.position = Vector2(cx - slot_w / 2.0, bottom - sh)
+			slot.size = Vector2(slot_w, sh)
 
 ## Plays a recorded battle the way the gateway sent it: the first view, then for each step its events and the view after them.
 ## Used by the VFX demo and the tests. `steps` is [{events, after}].
@@ -252,6 +292,7 @@ func _play_batch(item: Dictionary) -> void:
 			await fx.play(events, i)
 			if gen != _gen:
 				return          # a snapshot arrived meanwhile and already drew the truth
+		_note_focus(e)
 		model.apply_event(e)
 		if e.type == "capture_attempt" and bool(e.success):
 			_gone[str(e.target)] = true
@@ -264,11 +305,18 @@ func _play_batch(item: Dictionary) -> void:
 			if gen != _gen:
 				return
 	_view = item.view
+	_focus = {}
 	model.sync(item.view)
 	_refresh()
 	_busy = not _queue.is_empty()
 	if _queue.is_empty():
 		_after_update()
+
+## The Beasts an event is about (actor, target): their status strips are shown while it plays, even in the back row.
+func _note_focus(e: Dictionary) -> void:
+	for key in ["uid", "source", "target"]:
+		if e.has(key) and e[key] != null:
+			_focus[str(e[key])] = true
 
 ## A battle that already ended in a capture (resumed after a reconnect): the caught Beast is not shown.
 func _hide_captured(view: Dictionary) -> void:
@@ -323,6 +371,8 @@ func _refresh() -> void:
 			_fill(rig, uid, row)
 	_refresh_party()
 	_refresh_order()
+	if _inspected != "" and _inspect_panel != null and _inspect_panel.visible and model.units.has(_inspected):
+		_build_inspect_panel()
 
 func _rig_for(uid: String) -> Panel:
 	if _rigs.has(uid):
@@ -340,7 +390,6 @@ func _rig_for(uid: String) -> Panel:
 	var mark := Label.new()                       # explicit default-target marker (DES §6.2); invisible, not removed, so rows never shift
 	mark.name = "TargetMark"
 	mark.text = "▼ Target"
-	mark.add_theme_font_size_override("font_size", 16)
 	mark.add_theme_color_override("font_color", Color("ffd86a"))
 	mark.add_theme_color_override("font_outline_color", Color("2b2118"))
 	mark.add_theme_constant_override("outline_size", 5)
@@ -385,15 +434,30 @@ func _rig_for(uid: String) -> Panel:
 	v.add_child(hp)
 	var info := Label.new()
 	info.name = "Info"
-	info.add_theme_font_size_override("font_size", 14)
 	v.add_child(info)
 	var strip := HFlowContainer.new()             # persistent status badges with the server's remaining turns (DES C2)
 	strip.name = "Strip"
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.add_theme_constant_override("h_separation", 8)
 	strip.add_theme_constant_override("v_separation", 0)
-	strip.custom_minimum_size = Vector2(0, 22)
-	v.add_child(strip)
+	# Hangs below the slot instead of inside the label column: a wrapped strip (3+ badges in a narrow slot) must never squeeze the art.
+	rig.add_child(strip)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	strip.anchor_top = 1.0
+	strip.anchor_bottom = 1.0
+	strip.offset_top = 0.0
+	strip.offset_bottom = 0.0
+	strip.grow_vertical = Control.GROW_DIRECTION_END
+	var tap := Button.new()                       # the whole Beast is one inspection tap target (>= 48 dp on both sides, see _fill)
+	tap.name = "Inspect"
+	tap.flat = true
+	tap.focus_mode = Control.FOCUS_NONE
+	tap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tap.mouse_filter = Control.MOUSE_FILTER_STOP
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		tap.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	tap.pressed.connect(func() -> void: _inspect(uid))
+	rig.add_child(tap)
 	_rigs[uid] = rig
 	return rig
 
@@ -409,17 +473,30 @@ func _fill(rig: Panel, uid: String, row: String) -> void:
 	var u: Dictionary = model.units[uid]
 	var spr := rig.find_child("Sprite", true, false) as Sprite2D
 	if spr != null:
-		spr.scale = Vector2.ONE * float(ROW_SCALE[row])
+		spr.scale = Vector2.ONE * float(ROW_SCALE[row]) * _art_k
 		spr.modulate = Color(0.45, 0.45, 0.5) if u.fainted else Color.WHITE
 	else:
 		(rig.find_child("Body", true, false) as ColorRect).color = ELEMENT_COLORS.get(u.element, DEFAULT_COLOR).darkened(0.35 if u.fainted else 0.0)
 	(rig.find_child("NameLabel", true, false) as Label).text = "%s · PH %s L%d%s" % [row.capitalize(), u.species.trim_prefix("beast_ph_"), u.level, "  (turn)" if uid == model.current else ""]
-	(rig.find_child("TargetMark", true, false) as Label).modulate.a = 1.0 if uid == default_target() else 0.0
+	var mark := rig.find_child("TargetMark", true, false) as Label
+	mark.modulate.a = 1.0 if uid == default_target() else 0.0
+	mark.add_theme_font_size_override("font_size", ui.small_px())
+	var nl := rig.find_child("NameLabel", true, false) as Label
+	nl.add_theme_font_size_override("font_size", ui.small_px())
+	nl.clip_text = true                                   # a long name is cut with an ellipsis, never widens the slot over its neighbour
+	nl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var hp := rig.find_child("HpBar", true, false) as ProgressBar
 	hp.max_value = u.max_hp
 	hp.value = u.hp
-	(rig.find_child("Info", true, false) as Label).text = "HP %d/%d  AP %d" % [u.hp, u.max_hp, u.ap]
-	_fill_strip(rig.find_child("Strip", true, false) as Control, u)
+	hp.custom_minimum_size = Vector2(0, maxf(18.0, ui.tap_px() * 0.2))
+	var info := rig.find_child("Info", true, false) as Label
+	info.text = "HP %d/%d  AP %d" % [u.hp, u.max_hp, u.ap]
+	info.add_theme_font_size_override("font_size", ui.small_px())
+	info.clip_text = true
+	info.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var tap := rig.find_child("Inspect", true, false) as Control
+	tap.custom_minimum_size = Vector2(ui.tap_px(), ui.tap_px())
+	_fill_strip(rig.find_child("Strip", true, false) as Control, u, uid, row)
 
 ## The foe a card without a chosen target hits first: the first occupied enemy row, Front then Mid then Back (CR-08). Highlighted so
 ## the priority is explicit and not left to the size of the sprite.
@@ -432,20 +509,131 @@ func default_target() -> String:
 			return uid
 	return ""
 
+## Number of status markers a Beast has: each status plus the Defend flag.
+static func marker_count(u: Dictionary) -> int:
+	return u.statuses.size() + (1 if u.defending else 0)
+
+## Does this Beast show its full status strip? Back-row fallback (DES D-DES-032): the Back row, or any Beast with more than two markers, shows the
+## strip only while it is acting or targeted (or being inspected); the rest of the time a compact "N statuses" chip says there is more, and the
+## inspection panel lists every status with its turns. Front and Mid with at most two markers always show them.
+func strip_shown(uid: String, row: String) -> bool:
+	var u: Dictionary = model.units[uid]
+	var n := marker_count(u)
+	if n == 0:
+		return false
+	if row != "back" and n <= 2:
+		return true
+	return uid == model.current or uid == default_target() or _focus.has(uid) or uid == _inspected
+
 ## Defend marker + one badge per status, with the turns the server reported. Guard, Defend and Empower stay on screen for as long as the
-## server says they last (DES C1/C2/C3).
-func _fill_strip(strip: Control, u: Dictionary) -> void:
+## server says they last (DES C1/C2/C3). Nothing is dropped: a hidden strip is replaced by a chip, and the inspection panel has all of it.
+func _fill_strip(strip: Control, u: Dictionary, uid: String, row: String) -> void:
 	for c in strip.get_children():
 		strip.remove_child(c)
 		c.queue_free()
+	var n := marker_count(u)
+	if n == 0:
+		return
+	if not strip_shown(uid, row):
+		var chip := Label.new()
+		chip.name = "StripChip"
+		chip.text = ("%d statuses · tap" % n) if n > 1 else "1 status · tap"
+		chip.add_theme_font_size_override("font_size", ui.small_px())
+		chip.add_theme_color_override("font_outline_color", Color("2b2118"))
+		chip.add_theme_constant_override("outline_size", 4)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		strip.add_child(chip)
+		return
 	if u.defending:
-		var d := StatusBadge.new()
-		d.setup("defend", FxCatalog.DEFEND.label, FxCatalog.DEFEND.shape, FxCatalog.DEFEND.color, -1)
-		strip.add_child(d)
+		strip.add_child(_badge("defend", FxCatalog.DEFEND.label, FxCatalog.DEFEND.shape, FxCatalog.DEFEND.color, -1))
 	for id in u.statuses:
-		var b := StatusBadge.new()
-		b.setup(id, FxCatalog.status_label(id), str(FxCatalog.STATUS.get(id, {}).get("shape", "shield")), FxCatalog.status_color(id), int(u.status_turns.get(id, 0)))
-		strip.add_child(b)
+		strip.add_child(_badge(id, FxCatalog.status_label(id), str(FxCatalog.STATUS.get(id, {}).get("shape", "shield")), FxCatalog.status_color(id), int(u.status_turns.get(id, 0))))
+
+func _badge(id: String, label: String, shape: String, tint: Color, turns: int) -> StatusBadge:
+	var b := StatusBadge.new()
+	b.setup(id, label, shape, tint, turns, ui)
+	return b
+
+# --- inspection panel ----------------------------------------------------------------------------------------------
+
+## Tapping a Beast lists everything about it: row, HP, AP, Defend and every status with the turns the server reported. This is where the
+## statuses hidden by the back-row fallback are read in full. Tap targets are at least 48 dp.
+func _inspect(uid: String) -> void:
+	if not model.units.has(uid):
+		return
+	if _inspected == uid and _inspect_panel != null and _inspect_panel.visible:
+		_close_inspect()
+		return
+	_inspected = uid
+	_build_inspect_panel()
+	_refresh()
+
+func _close_inspect() -> void:
+	_inspected = ""
+	if _inspect_panel != null:
+		_inspect_panel.visible = false
+	_refresh()
+
+func _build_inspect_panel() -> void:
+	if _inspect_panel == null:
+		_inspect_panel = PanelContainer.new()
+		_inspect_panel.name = "InspectPanel"
+		_inspect_panel.set_anchors_preset(Control.PRESET_CENTER)
+		add_child(_inspect_panel)
+	_inspect_panel.visible = true
+	for c in _inspect_panel.get_children():
+		_inspect_panel.remove_child(c)
+		c.queue_free()
+	var u: Dictionary = model.units[_inspected]
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	_inspect_panel.add_child(v)
+	var row := ""
+	for r in BattleEventPlayer.ROWS:
+		if model.rows[u.side][r] == _inspected:
+			row = r.capitalize()
+	var title := Label.new()
+	title.name = "InspectTitle"
+	title.text = "%s PH %s · L%d · %s" % ["Your" if u.side == "player" else "Foe", u.species.trim_prefix("beast_ph_"), u.level, row if row != "" else ("Fainted" if u.fainted else "Reserve")]
+	title.add_theme_font_size_override("font_size", ui.text_px() + 4)
+	v.add_child(title)
+	var vitals := Label.new()
+	vitals.text = "HP %d/%d   AP %d/%d" % [u.hp, u.max_hp, u.ap, u.max_ap]
+	vitals.add_theme_font_size_override("font_size", ui.text_px())
+	v.add_child(vitals)
+	if marker_count(u) == 0:
+		var none := Label.new()
+		none.name = "InspectNone"
+		none.text = "No status effects"
+		none.add_theme_font_size_override("font_size", ui.text_px())
+		v.add_child(none)
+	if u.defending:
+		v.add_child(_inspect_line("defend", FxCatalog.DEFEND.label, FxCatalog.DEFEND.shape, FxCatalog.DEFEND.color, -1, "Defend: until its next turn"))
+	for id in u.statuses:
+		var turns := int(u.status_turns.get(id, 0))
+		v.add_child(_inspect_line(id, FxCatalog.status_label(id), str(FxCatalog.STATUS.get(id, {}).get("shape", "shield")), FxCatalog.status_color(id), turns,
+			"%s: %d turn%s left" % [FxCatalog.status_label(id), turns, "" if turns == 1 else "s"]))
+	var close := Button.new()
+	close.name = "InspectClose"
+	close.text = "Close"
+	close.custom_minimum_size = Vector2(maxf(240.0, ui.tap_px() * 3.0), ui.button_h())
+	close.add_theme_font_size_override("font_size", ui.text_px())
+	close.pressed.connect(_close_inspect)
+	v.add_child(close)
+
+func _inspect_line(id: String, label: String, shape: String, tint: Color, turns: int, text: String) -> Control:
+	var h := HBoxContainer.new()
+	h.name = "InspectLine_%s" % id
+	h.add_theme_constant_override("separation", 12)
+	var ic := _badge(id, "", shape, tint, turns)       # the icon only; the sentence says the rest
+	ic.text = ""
+	ic.custom_minimum_size = Vector2(ui.icon_px() + 4.0, ui.icon_px() + 2.0)
+	h.add_child(ic)
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", ui.text_px())
+	h.add_child(l)
+	return h
 
 ## Turn order of the round as the server sent it (`round_start.order`); the Beast acting now is marked. Fainted or departed Beasts drop out.
 func _refresh_order() -> void:
@@ -454,7 +642,7 @@ func _refresh_order() -> void:
 		c.queue_free()
 	var head := Label.new()
 	head.text = "Turn order:"
-	head.add_theme_font_size_override("font_size", 16)
+	head.add_theme_font_size_override("font_size", ui.small_px())
 	_order.add_child(head)
 	for uid in model.order:
 		if not model.units.has(uid) or model.units[uid].fainted or _gone.has(uid):
@@ -463,7 +651,7 @@ func _refresh_order() -> void:
 		var l := Label.new()
 		l.name = "Order_%s" % uid
 		l.text = "%sPH %s %s" % ["▶ " if uid == model.current else "", u.species.trim_prefix("beast_ph_"), "(you)" if u.side == "player" else "(foe)"]
-		l.add_theme_font_size_override("font_size", 16)
+		l.add_theme_font_size_override("font_size", ui.small_px())
 		_order.add_child(l)
 
 ## Party panel: all of the player's Beasts. Fainted ones stay, dimmed and labelled (they are not lost, GDD §9); reserves are marked.
@@ -488,7 +676,7 @@ func _refresh_party() -> void:
 		var l := Label.new()
 		var tag := "Fainted" if u.fainted else ("On stage" if on_stage.has(uid) else "Reserve")
 		l.text = "PH %s L%d  HP %d/%d  %s" % [u.species.trim_prefix("beast_ph_"), u.level, u.hp, u.max_hp, tag]
-		l.add_theme_font_size_override("font_size", 16)
+		l.add_theme_font_size_override("font_size", ui.small_px())
 		p.add_child(l)
 		p.modulate = Color(1, 1, 1, 0.45) if u.fainted else Color.WHITE
 		_party.add_child(p)
@@ -517,7 +705,8 @@ func _clear_actions() -> void:
 func _button(text: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(240, 64)
+	b.custom_minimum_size = Vector2(maxf(240.0, ui.tap_px() * 3.0), ui.button_h())     # tap target >= 48 dp
+	b.add_theme_font_size_override("font_size", ui.text_px())
 	b.pressed.connect(on_press)
 	_actions.add_child(b)
 	return b

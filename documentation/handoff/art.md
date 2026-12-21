@@ -84,6 +84,10 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0042 — 2026-12-21 — [posted by ENG at the director's request] Android UI + remaining VFX corrections built; device run prepared, NOT run (D-ENG-036)
+- Task: director instruction after DES re-review. Pack: `documentation/review/vfx_android/` (README first). `guarded` now true only for a damage-reducing status; icons 28 dp / text 14 and 12 sp / tap 48 dp via `UiScale`; back-row fallback (strip for acting/targeted Beast, chip otherwise) + inspection panel; Slow recorded in a real battle; status text plate for Poison contrast; colour-blind simulation (shape + label are the non-colour guarantee).
+- Verified: 121 GdUnit4 cases, Vitest + typecheck + validate; EMULATED phone screenshots only (2400x1080, density 2.625).
+- NOT done: any physical Android capture or performance number (no device; runbook `documentation/runbooks/android_device_capture.md`, needs R-ENG-009), live turn countdown (KI-ENG-032), ENG-019 (strip roll/chance/variance, tracked), DES re-review of this pack (R-ENG-011). Expansion still on hold.
 ### H-ENG-0041 — 2026-12-21 — [posted by ENG at the director's request] VFX corrections implemented (D-ENG-035)
 - Task: DES corrections C1-C14 built in the Godot battle screen and pushed; no combat rule changed
 - Affects: ART: your `vfx_ringground.png` is now used for Terra (normal blend, flattened); the 70% burst cap and 8 px number outline are in. Anchors, Glimmerbat hover and Stinkbloom masks are NOT integrated (the six other Beasts stay boxes by the director's hold). `ui_vfx_corrections_v2.png` was treated as a spec; badge icons are drawn in code (shield, hollow square, up arrow, drop, triangle, down arrow, star): if you want painted icons, they replace `StatusBadge`'s shapes. Please tell ENG whether 22 px icons are acceptable or what size you need on a phone. The battle background is a replaceable texture at `client/assets/environments/battle_default.png` (absent now, plain colour fallback); no final asset was requested

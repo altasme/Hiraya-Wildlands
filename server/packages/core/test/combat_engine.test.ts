@@ -1,6 +1,6 @@
 // Battle-level tests for the combat engine (ENG-008). Vectors from documentation/design/combat_rules.md §25 where noted.
 import { describe, expect, it } from "vitest";
-import { applyCommand, createBattle, expPerEnemy, legalActions, stateRng, type BattleState } from "../src/index.ts";
+import { applyCommand, createBattle, expPerEnemy, legalActions, stateRng, type BattleState, type CombatData } from "../src/index.ts";
 import { battle, DATA_FIXTURE, ofType, play, reject, scripted, unit, type NoSeq } from "./combat_helpers.ts";
 
 type Cfg = Parameters<typeof battle>[0];
@@ -214,6 +214,18 @@ describe("statuses (CR-11)", () => {
     expect([plain.guarded, plain.defending]).toEqual([false, false]);
     expect([guarded.guarded, guarded.defending]).toEqual([true, false]);
     expect([defending.guarded, defending.defending]).toEqual([false, true]);
+    // a status that raises damage taken (percent above 100) is NOT "guarded": only a reducing status sets the flag
+    const vuln: CombatData = { ...DATA_FIXTURE, statuses: { ...DATA_FIXTURE.statuses, status_guard: { ...DATA_FIXTURE.statuses.status_guard!, percent: 130 } } };
+    const run = (state: BattleState, cmd: NoSeq, rng?: ReturnType<typeof scripted>) => {
+      const r = applyCommand(state, { ...cmd, seq: state.seq } as Parameters<typeof applyCommand>[1], vuln, rng ? { rng } : {});
+      if (!r.ok) throw new Error(r.code);
+      return r;
+    };
+    const s0 = createBattle({ kind: "npc", seed: 1, player: [unit("a", "sp_slow", 5, { cards: ["guard_self"] })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, vuln, { rng: scripted({ combat: [10, 10, 10] }, stateRng(duel().rng)) }).state;
+    let t0 = run(s0, { type: "basic_attack", uid: "y" }).state;
+    t0 = run(t0, { type: "card", uid: "a", cardId: "guard_self" }).state;
+    const vulnHit = ofType(run(t0, { type: "basic_attack", uid: "y" }, scripted({ combat: [10] }, stateRng(t0.rng))).events, "damage")[0]!;
+    expect(vulnHit.guarded).toBe(false);
     expect(guarded.amount).toBeLessThan(plain.amount);
     expect(defending.amount).toBeLessThan(plain.amount);
   });
@@ -469,4 +481,11 @@ describe("determinism (TECHNICAL_ARCHITECTURE §5)", () => {
     const other = battle({ seed: 43, player: [unit("a", "sp_a"), unit("b", "sp_b")], enemy: [unit("x", "sp_x"), unit("y", "sp_y")], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x", mid: "y" } });
     expect(run(other.state, 200).events).not.toEqual(run(setup().state, 200).events);
   });
+});
+
+// ENG-019 (tracked, D-ENG-036): the client-facing damage event still carries `roll`, `chance` and `variance` (useful for the VFX review
+// and tests, but they expose the rules). Strip them from the payload the gateway sends before any public or payment build.
+// NOT a blocker for the closed VS-1 test. Replace this todo with a test that the gateway payload has none of those keys.
+describe("client-facing events (ENG-019)", () => {
+  it.todo("the gateway event payload has no roll, chance or variance fields");
 });

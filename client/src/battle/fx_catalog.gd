@@ -43,6 +43,28 @@ static func load_default() -> FxCatalog:
 			c.cards = j.cards
 	return c
 
+## Status text drawn over a Beast sits on a dark plate so it reads on fur of any colour (DES C14, Poison green on brown). The text colour is
+## lightened; `contrast_ratio` (WCAG relative luminance) is what the tests check against brown and light fur.
+const TEXT_PLATE := Color(0.10, 0.07, 0.05, 0.82)
+
+static func status_text_color(id: String) -> Color:
+	return status_color(id).lightened(0.35)
+
+static func _lin(c: float) -> float:
+	return c / 12.92 if c <= 0.03928 else pow((c + 0.055) / 1.055, 2.4)
+
+static func luminance(c: Color) -> float:
+	return 0.2126 * _lin(c.r) + 0.7152 * _lin(c.g) + 0.0722 * _lin(c.b)
+
+static func contrast_ratio(a: Color, b: Color) -> float:
+	var la := luminance(a)
+	var lb := luminance(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+## `under` seen through the plate.
+static func plate_over(under: Color) -> Color:
+	return under.lerp(Color(TEXT_PLATE.r, TEXT_PLATE.g, TEXT_PLATE.b), TEXT_PLATE.a)
+
 static func status_label(id: String) -> String:
 	return str(STATUS.get(id, {}).get("label", BattleEventPlayer._pretty(id)))
 

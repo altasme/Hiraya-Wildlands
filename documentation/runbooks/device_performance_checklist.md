@@ -32,7 +32,18 @@ The director has not said which devices exist. Which phone counts as the minimum
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | Linux container, Xvfb + Mesa llvmpipe, 4 vCPU, 1920×1080 | software rasterizer | demo scene, debug | 17.57 | 19.49 | 21.74 | 98.95 | 41 | 11 | **CONTAINER (not a device)** |
 | — | Windows | — | — | — | — | — | — | — | — | DEVICE: not run |
-| — | Android | — | — | — | — | — | — | — | — | DEVICE: not run |
+| — | Android phone (R-ENG-009: device not named) | — | — | — | — | — | — | — | — | DEVICE: not run (see `android_device_capture.md`) |
+| — | Android tablet (if available) | — | — | — | — | — | — | — | — | DEVICE: not run |
 
 ## Other items for the ENG-018 on-device checklist (outside the VFX scope, listed so they are not forgotten)
 Touch target sizes, safe areas and notch, landscape lock, background/foreground return (battle resume), network loss mid-battle, WebSocket reconnect, text legibility, memory after 10 battles, install size.
+
+## Android UI legibility rows (PROPOSED criteria: icon ≥ 24 dp, text ≥ 12 sp, tap ≥ 48 dp; see `android_device_capture.md`)
+| Check | Result |
+|---|---|
+| Status icons readable at arm's length (all 8 statuses + Defend) | NOT RUN |
+| Status turns readable | NOT RUN |
+| Back row fallback (chip, acting/target strip) readable | NOT RUN |
+| Inspection panel tap targets ≥ 48 dp, reachable by thumb | NOT RUN |
+| Safe area / notch / gesture bar clear | NOT RUN |
+| Colour-blind: shapes + labels distinct | Simulated only (Machado protan/deutan/tritan on the emulated screenshot, see `vfx_android/`); no person tested |
