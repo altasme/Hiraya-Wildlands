@@ -5,7 +5,7 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 
 | System | Milestone | Status | Tests | Task |
 |---|---|---|---|---|
-| Monorepo skeleton + CI | M0 | BUILT — CI not yet run on GitHub (KI-ENG-004) | client: 2 GdUnit4 (engine pin, D-19 display); server: 6 Vitest (core purity guard); both pass locally on the pinned toolchain | ENG-001a/b/c |
+| Monorepo skeleton + CI | M0 | DONE — CI green on GitHub (run 50735520573) | client: 2 GdUnit4 (engine pin, D-19 display); server: 6 Vitest (core purity guard); both pass locally on the pinned toolchain | ENG-001a/b/c |
 | Schemas + data validator | M0 | NOT STARTED | — | ENG-002 |
 | Handoff CI check | M0 | NOT STARTED | — | ENG-003 |
 | Compose + DB migrations | M0 | NOT STARTED | — | ENG-004 |
@@ -28,7 +28,6 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 | Live payments + history + admin | M4 | NOT STARTED | — | ENG-022 |
 | PvP | M5 | NOT STARTED | — | ENG-023 |
 
-**Not done (2026-12-21):** everything except the ENG-001 skeleton. ENG-001 becomes DONE when CI is
-green on GitHub. Pinned toolchain: Godot 4.8-stable + GdUnit4 v6.2.3 (`tools/godot_pins.env`),
+**Not done (2026-12-21):** everything except the ENG-001 skeleton (no gameplay, scenes or services yet). Pinned toolchain: Godot 4.8-stable + GdUnit4 v6.2.3 (`tools/godot_pins.env`),
 Node 26.15.1 (`.nvmrc`). Architecture corrections recorded (ledger idempotency D-ENG-006, withdrawal
 fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents only, no code yet.

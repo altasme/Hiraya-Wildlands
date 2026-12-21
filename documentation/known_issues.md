@@ -22,3 +22,5 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-002] MAJOR [DES] Damage rounding/order in GDD §8.10 ambiguous; provisional floor-every-step rule D-ENG-004 until R-ENG-003 is answered — open
 - [KI-ENG-003] MINOR [ENG] GdUnit4 v6.2.3 lists support up to Godot 4.8.dev7, not 4.8-stable. Verified locally: suite runs on 4.8-stable, passing tests exit 0, a failing test exits 100. Upgrade when a release lists 4.8-stable — open
 - [KI-ENG-004] MINOR [ENG] CI workflow verified by running each job's commands in a clean copy locally; it has not yet run on GitHub Actions — open
+- [KI-ENG-004] closed — CI ran green on GitHub Actions (run 50735520573, both jobs)
+- [KI-ENG-005] MAJOR [Director] The DES session (`claude/stoic-bohr-s18sby`) and this ENG branch each imported the baseline as separate root commits (`b43a356`, `328d870`; identical file trees), so the branches share no history. Proposed fix: create `main` at `b43a356`, and rebase the ENG commits onto it — open

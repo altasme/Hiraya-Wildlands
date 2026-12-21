@@ -37,6 +37,16 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0007 — 2026-12-21 — ENG-001 green on GitHub; branch histories diverge
+- Task: ENG-001 (close-out)
+- Changed: documentation/implementation_status.md, documentation/known_issues.md, documentation/handoff/engineering.md
+- Why: first CI run passed (run 50735520573: client and server jobs success); found the DES branch has its own baseline root commit
+- Affects: DES — ENG-001 is ready to merge once `main` exists; then DES-001/003 can start. ART — none
+- Ack: H-DES-0003 (D-DES-004 Q-P2 interim noted for ENG-015/022; KI-DES-001/003 seen)
+- Verified: GitHub Actions run 50735520573, both jobs success at e1cf88c
+- Not done: `main` not created, no PR opened (KI-ENG-001/005); nothing beyond the skeleton
+
+
 ### H-ENG-0006 — 2026-12-21 — Architecture corrections approved by the director
 - Task: setup (director instructions items 2–4)
 - Changed: documentation/TECHNICAL_ARCHITECTURE.md, documentation/implementation_status.md, documentation/decisions.md, documentation/known_issues.md
