@@ -1,8 +1,10 @@
 // tools/validate_assets (ENG-012a): checks client/assets against documentation/art/asset_spec.md (ART-002 v0.1, PROPOSED).
 // Errors = a MUST of the spec that a script can check; warnings = missing or unverifiable things. `_placeholder/` is the
-// fallback for a missing final (spec §9). Rig scenes and import settings are checked by rigs.ts / imports.ts (ENG-012b).
+// fallback for a missing final (spec §9). Rig scenes are checked by rigs.ts, texture import settings by imports.ts (ENG-012b).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
+import { checkImport, fixImport } from "./imports.ts";
+import { checkRig } from "./rigs.ts";
 import { borderIsTransparent, readAlpha, readPngInfo } from "./png.ts";
 
 export interface Issue { file: string; message: string }
@@ -42,7 +44,7 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-export function validateAssets(assetsDir: string, dataDir: string): Report {
+export function validateAssets(assetsDir: string, dataDir: string, opts: { fixImports?: boolean } = {}): Report {
   const errors: Issue[] = [], warnings: Issue[] = [];
   const err = (file: string, message: string) => errors.push({ file, message });
   const warn = (file: string, message: string) => warnings.push({ file, message });
@@ -56,7 +58,13 @@ export function validateAssets(assetsDir: string, dataDir: string): Report {
 
   for (const { abs, rel } of files) {
     const name = basename(rel);
-    if (name === "_licenses.md" || name === ".gitkeep" || name.endsWith(".import") || name.endsWith(".uid")) continue;
+    if (name.endsWith(".import")) {
+      const pngRel = rel.slice(0, -".import".length);
+      if (opts.fixImports && fixImport(abs, pngRel)) warn(rel, "import settings rewritten to match the spec");
+      for (const m of checkImport(readFileSync(abs, "utf8"), pngRel)) err(rel, m);
+      continue;
+    }
+    if (name === "_licenses.md" || name === ".gitkeep" || name.endsWith(".uid")) continue;
     checked++;
     const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "";
     if (SOURCE_EXT.has(ext)) { err(rel, `source or archive files do not belong under client/ (spec §1): keep them in art_source/ or outside the repo`); continue; }
@@ -77,6 +85,7 @@ export function validateAssets(assetsDir: string, dataDir: string): Report {
     if (!isPlaceholder && licenses !== null && !licenses.includes(name) && !licenses.includes(rel)) err(rel, `no row in _licenses.md (spec §2: one row per asset)`);
     if (!isPlaceholder && licenses === null) warn(rel, `_licenses.md is missing, so the source and license of this asset are not recorded`);
 
+    if (name.endsWith("__rig.tscn")) for (const i of checkRig(readFileSync(abs, "utf8"), owner)) err(rel, i.message);
     if (ext === ".png") checkPng(abs, rel, owner, kind, err, warn);
   }
 

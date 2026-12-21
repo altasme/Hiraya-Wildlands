@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-012 (asset validator) done. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-012 (`tools/validate_assets` + import presets per ART spec), then M2 (ENG-013 overworld). Small follow-ups: real species `GameCatalog` for payments from `data/beasts`; a client content DB so battle names and card costs show. Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-013 (overworld: movement, step reporting, server validation, habitat checks with pity, encounter start; M2). Needs DES region data (`vs1_region.md`, habitats) — check it first. Small follow-ups: real species `GameCatalog` for payments from `data/beasts`; a client content DB so battle names and card costs show. Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -82,6 +82,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0031 — 2026-12-21 — ENG-012: tools/validate_assets and answers to the [ENG] items
+- Task: ENG-012 (a: validator core, b: rig + import checks; 12 files over two sub-tasks, mostly tests)
+- Changed: `tools/validate_assets/{png,validate,rigs,imports,cli}.ts`, tests `tools/validate_assets/test/*` and a rig scene saved by Godot (`test/fixtures/beast_ph_99__rig.tscn`), `package.json` (`validate:assets`, added to `check`); D-ENG-026; KI-ENG-020; implementation_status
+- Why: ENG-012; ART production should get a precise pass/fail list from day one, before the first real asset lands
+- Verified: `npm run check` on PostgreSQL 16.16 passes (typecheck, validate_data, validate_assets, all tests); 21 new tests: PNG reader on all row filters, every naming/size/padding/license/placeholder rule, a real Godot-written rig accepted and each mutation of it rejected with a clear message, import settings checked and fixed
+- Not done: never run on real art (there is none yet); not added to the CI workflow (needs director OK, KI-ENG-020); shadow, recolor shader, TileMap-vs-fill decisions still open; VRAM compression waits for an Android memory measurement
+- Next: ENG-013
+
 ### H-ENG-0030 — 2026-12-21 — ENG-011: Godot battle screen with placeholder rigs, RealtimeClient, BattleEventPlayer
 - Task: ENG-011 (a: RealtimeClient + BattleEventPlayer + fixture; b: BattleScreen + scene + e2e; 12 files over two sub-tasks, mostly tests and the fixture)
 - Changed: `client/src/net/realtime_client.gd`, `client/src/battle/{battle_event_player,battle_screen}.gd`, `client/scenes/battle.tscn`, tests `client/test/{realtime_client,battle_event_player,battle_screen}_test.gd`, `client/test/fixtures/battle_sequence.json`, `tools/battle_fixture.ts` (+ Godot `.uid` files); D-ENG-025; KI-ENG-019; implementation_status

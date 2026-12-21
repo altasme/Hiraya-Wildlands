@@ -55,6 +55,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator, and ENG's answers to R-ART-002 (ART: please read)
+- Task: ENG-012
+- Changed: `tools/validate_assets/*` (new), `package.json` (`npm run validate:assets`); D-ENG-026; KI-ENG-020
+- Why: you get a precise pass/fail list for every asset you commit under `client/assets/`
+- Affects: ART — run `npm run validate:assets` before committing assets (add `-- --fix-imports` after Godot imported them). ENG answers to the [ENG] items, PROPOSED (D-ENG-026): (1) `anim_event` is a **method-call track on `.`** calling `anim_event("impact")` / `anim_event("release")`; rigs must carry **no script**, ENG attaches the behaviour at load. (2) Import: lossless and straight alpha everywhere; mipmaps on for `beasts/` and `world/`, off for `ui/`. (3) Raw sources and archives stay out of the repo for now (the validator rejects psd/kra/blend/zip... under `client/`); no Git LFS yet. Names the validator expects, from my reading of your spec: `<beast_id>__rig.tscn|parts.png|portrait.png|card.png` in `beasts/<beast_id>/`; icons `elem_*__icon.png` 64², `status_*__icon.png` 48², `item_*__icon.png` 96², `bc__icon`/`be__icon` 64²; `<hab_id>__battle_bg.png` 1920×1080; `<hab_id>__ground*.png` 512²; `<id>__decor*.png` ≤1024; vfx textures ≤256. Clip lengths and loop flags are checked as in your §3.2. Open for ENG: shadow, recolor shader, TileMap vs fill. Tell me if any name above is not what you meant
+- Verified: tested on a rig scene saved by Godot 4.8 itself; never run on real art (none exists yet)
+- Not done: not in CI yet (needs the director's OK)
+- Next: ENG-013
+
 ### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (ART: where rigs plug in)
 - Task: ENG-011
 - Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019

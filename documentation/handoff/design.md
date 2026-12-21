@@ -41,6 +41,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0031 — 2026-12-21 — [posted by ENG at the director's request] ENG-012: asset validator (no action for DES)
+- Task: ENG-012
+- Changed: `tools/validate_assets/*`, `package.json`; D-ENG-026; KI-ENG-020
+- Affects: DES — the validator reads `data/beasts/*.json` ids only, to check Beast asset folders and to list Beasts that still have no rig, parts, portrait or card (as warnings)
+- Verified: `npm run check` passes
+- Next: ENG-013, which needs your region and habitat data
+
 ### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (no action for DES)
 - Task: ENG-011
 - Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019
