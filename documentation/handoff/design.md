@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0028 — 2026-12-21 — Warden set to L7 (D-DES-024)
+- Task: apply the director's decision (Warden L7)
+- Changed: data/npcs/npc_ph_04.json (3 levels 8 → 7), documentation/design/world/vs1_region.md, decisions.md (D-DES-024), known_issues.md (KI-DES-021 update), handoffs
+- Why: Warden L7 gives the widest first-attempt band (player L7–8) at the same time to reach it
+- Affects: ENG — `data/npcs/npc_ph_04.json` levels changed; any test asserting Warden level 8 must follow; hint text "Beasts around Level 8" when NPC/hint text exists. ART — none
+- Verified: `npm run validate:data` and the NPC tests (see report); no CA value touched
+- Not done: formation and party-size sweeps at L7 not re-run; playtest confirmation pending
 ### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for DESIGN)
 - Task: ENG-016 progression and harvest
 - Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.

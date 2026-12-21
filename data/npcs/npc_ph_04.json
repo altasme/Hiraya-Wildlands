@@ -12,7 +12,7 @@
   "roster": [
     {
       "beast": "beast_ph_03",
-      "level": 8,
+      "level": 7,
       "slot": "front",
       "cards": [
         "card_venom_spit",
@@ -21,7 +21,7 @@
     },
     {
       "beast": "beast_ph_06",
-      "level": 8,
+      "level": 7,
       "slot": "mid",
       "cards": [
         "card_plate_bash",
@@ -30,7 +30,7 @@
     },
     {
       "beast": "beast_ph_04",
-      "level": 8,
+      "level": 7,
       "slot": "back",
       "cards": [
         "card_tail_lash",

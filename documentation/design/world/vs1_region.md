@@ -104,14 +104,15 @@ DES uses the engine's three profiles and defines none of its own (the earlier DE
 | Cap / AI / level | 3 / `defensive` / player L8 |
 
 ### 5.4 PH_Warden — the regional challenger (opens the Cave Gate)
+> Level note: §6–§7 below were measured with the Warden at L8. The level is now L7 (D-DES-024); the new sweep is `balance/out/npc_warden_level.md`. The §7 tables for the formation and party-size sweeps are DES-sim results at L8 and have **not** been re-run at L7.
 | Field | Value |
 |---|---|
 | id / name | `npc_ph_04` PH_Gate Warden (generic title, no group reference) |
 | Where / trigger | in front of the Cave Gate; interact (no sight trigger); once per account |
-| Roster | **Front** 03 Hoodfang L8 (`card_venom_spit`, `card_fang_strike`) · **Mid** 06 Scalewall L8 (`card_plate_bash`, `card_iron_guard`) · **Back** 04 Sailback L8 (`card_tail_lash`, `card_splash_dash`) |
+| Roster | **Front** 03 Hoodfang **L7** (`card_venom_spit`, `card_fang_strike`) · **Mid** 06 Scalewall **L7** (`card_plate_bash`, `card_iron_guard`) · **Back** 04 Sailback **L7** (`card_tail_lash`, `card_splash_dash`). Changed from L8 to L7 on the director's decision, D-DES-024 |
 | Elements | Venom, Mecha, Aqua; counters nothing in the starter trio, so the fight is won by composition, not by element |
 | Cap / AI | 3 / `elemental` |
-| Expected player level | 8 (band 8 ± 1) |
+| Expected player level | **8** (7–8 is the 30–60 % band: engine 33 % at L7, 57 % at L8, 79 % at L9; `playtest/desk_test_report.md` §5). Recommended-level hint text: "Beasts around Level 8" |
 | Reward | first-defeat BC (TBD), EXP, opens the Cave Gate |
 | Note | The Warden's formation is part of the configuration: other orders of the same three Beasts give 4 % to 91 % player win rates (§7). Any change needs a re-test |
 
