@@ -48,7 +48,7 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 | **C9** | S2 | **Capture wording violates a CLIENT-APPROVED rule.** GDD §5.5 (CA): capsules are **activated, not thrown**. The UI has a button "Throw Capsule" (`battle_screen.gd:355`) and a log line "Capsule thrown: …" (`battle_event_player.gd:117`) | Use "Use Capsule" / "Capsule used: captured!" / "It broke free!". Never "throw", "ball", "toss" in UI, code names, tests or ART briefs |
 | **C10** | S2 | **Capture "fail" uses a three-shake wobble** of the Beast. Horizontal 8 px shakes are the same motion as the hit recoil (A7), and a counted wobble implies several checks. The rule is **one roll** (CR-16.3) | Failure: a distinct cue that is not a damage recoil and not a count (e.g. a short ring that fades). If any shake exists it must be identical for success and failure until the result is revealed |
 | **C11** | S3 | On capture success the **other wild Beast(s) must leave** (CR-16.4); the prototype only removes the captured one | Show the others leaving (retreat/fade); never as faint, no EXP |
-| **C12** | S3 | The event stream sends `chance` and `roll` for `capture_attempt` | UI must not show either (band only, UX `capture.md`). ENG: consider stripping `roll` from client events (S3, technical) |
+| **C12** | S3 | The event stream sends `chance` and `roll` for `capture_attempt`, and `variance` for every hit | UI must not show any of them (capture chance as a band only, UX `capture.md`; variance never, A4). ENG: consider stripping `roll` and `variance` from client events (S3, technical) |
 | **C13** | S3 | The README says the recording is about 55 s; it is 33 s. The "capture success" screenshot shows an enemy with a leftover `guard` label | Fix the README; clear statuses on capture/faint display |
 | **C14** | S3 | Terra ring is faint on a dark background (ENG notes this) and the resisted grey number is low-contrast | ART/ENG: raise contrast; check colour-blind accents (ENG already lists it) |
 
@@ -67,7 +67,7 @@ Owner: DES. Date: 2026-12-21. Status of this document: **PROPOSED** (functional 
 **What is approved (CA):** the item is the **Essence Capsule**; it is **activated during the capture process, not thrown** (GDD §5.5, Appendix A). **Everything else about its look is not approved.** DES does not design the capsule; DES sets these constraints so ART and ENG do not invent or imply a mechanic.
 | # | Requirement | Reason |
 |---|---|---|
-| V1 | The capsule is an **item** (icon 96×96 in the ART spec, inventory name "Essence Capsule", count shown). On use it is **activated**: appears or opens, then affects the target. No throw arc, no projectile flight from the player | CA |
+| V1 | The capsule is an **item** (icon per the ART asset spec §8, inventory name "Essence Capsule", count shown). On use it is **activated**: appears or opens, then affects the target. No throw arc, no projectile flight from the player | CA |
 | V2 | Nothing in the picture, name, text or code says "ball", "throw", "toss", "catch ball" | CA; also avoids the signature look of existing franchises (DESIGN.md §4) |
 | V3 | **No wobble-count / click sequence.** The result is one roll, so the animation is one beat: activate, brief build-up of **constant length**, reveal. The build-up must not foreshadow success or failure | CR-16.3 (single roll); no implied multi-stage mechanic |
 | V4 | One visual language for **both** outcomes up to the reveal; only the reveal differs | outcome must stay unknowable until the server answers |
@@ -119,7 +119,7 @@ How nine could arise, none of them approved: 3 rows × 3 slots per row (changes 
 | Q-V1 | Appearance of the capture device (concept, origin, name of the activation) within the constraints of §5 | **client / director** | no device drawn; "Capsule activated" |
 | Q-VFX-1 | Where is the Tamer in battle (off-screen or an on-stage figure)? It sets the capsule's origin (V6) | director, ART | off-screen, from the player side |
 | Q-VFX-2 | Is a status strip (icon + turns) per Beast acceptable on a phone at 0.52 scale? | ART, ENG | strip shown for the acting and targeted Beast only, full list in the detail panel |
-| Q-VFX-3 | Can the client event carry the reduction (Guard/Defend) so C4 can be shown without client maths? | ENG | show a generic "Guarded"/"Defending" note from the statuses and the `defend` state |
+| Q-VFX-3 | Can the `damage` event carry a flag for "target was Guarded/Defending" so C4 needs no client inference? | ENG | derive the note from the target's displayed statuses and `defending` state |
 | Q-VFX-4 | Is the nine-Beast exploration meant to change slots per row? | director | no: 3 slots per side stays |
 | Q-VFX-5 | Name of the activation verb in Filipino/English UI ("Use Capsule") | director | "Use Capsule" |
 
