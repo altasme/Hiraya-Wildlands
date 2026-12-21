@@ -13,10 +13,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm run validate:data && npm test",
+    "validate:data": "node tools/validate_data/cli.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "ajv": "8.20.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }
