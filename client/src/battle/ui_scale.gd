@@ -21,6 +21,9 @@ static func density() -> float:
 	var forced := OS.get_environment("HIRAYA_UI_DENSITY")
 	if forced != "":
 		return maxf(0.5, forced.to_float())
+	var web := WebConfig.get_value("HIRAYA_UI_DENSITY")    # browser preview only; scales like a real phone (compute), not like a forced 1080-tall one
+	if web != "":
+		return maxf(0.5, web.to_float())
 	if OS.has_feature("android"):
 		return maxf(0.5, float(DisplayServer.screen_get_dpi()) / 160.0)
 	return 1.0

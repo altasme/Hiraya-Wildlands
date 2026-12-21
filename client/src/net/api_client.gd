@@ -17,6 +17,8 @@ var refresh_token: String = ""
 
 func _init() -> void:
 	var env := OS.get_environment("HIRAYA_API_URL")
+	if env == "":
+		env = WebConfig.get_value("HIRAYA_API_URL")
 	base_url = env if env != "" else str(ProjectSettings.get_setting("hiraya/api_base_url", DEFAULT_BASE_URL))
 
 func set_tokens(pair: Dictionary) -> void:
