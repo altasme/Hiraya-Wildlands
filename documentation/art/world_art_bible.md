@@ -14,10 +14,10 @@
 2. **Approved facts (CA, GDD v2.1):** painted 2D top-down RPG, not pixel art, original identity (§14.1); 3/4 overworld (P, D-17); regions each
    have an environmental identity, landmarks, NPC Tamers, quests (§3.1); environment types: forests, caves and mineral areas, rivers/lakes/
    coasts, volcanic, frozen, "future specialized habitats" (§3.1); POIs: shrines, nests, crystals, abandoned structures, hidden areas (§5.3);
-   NPC Tamers near roads, camps, bridges, settlements, landmarks (§5.4); Trainer Center exists (GDD §9).
+   NPC Tamers near roads, camps, bridges, settlements, landmarks (§5.4); Tamer Center exists (GDD §9).
 3. **Scope:** VS-1 habitats (forest, river/lake, cave) are the only ones with production plans. Volcanic, frozen, coastal and anything
    "future" are **concept direction only, no asset commitment** (§6). Architecture (§3) is a P visual language, with no VS-1 asset commitment
-   beyond the Trainer Center exterior and 2 POIs already counted (`design/world/vs1_art_counts.md`).
+   beyond the Tamer Center exterior and 2 POIs already counted (`design/world/vs1_art_counts.md`).
 
 ## 1. World visual identity (P)
 ### 1.1 One-line identity
@@ -124,7 +124,7 @@ Each structure is therefore "a shelter nature has partly reclaimed", with moss, 
 | Houses/buildings | Single raised floor, pitched thatch roof, open porch, lantern hook | future concept; props only if DES places NPCs at a camp |
 | Bridges/roads | Rope-and-plank bridges, log bridges, stepping stones; roads as worn earth with edge stones; boardwalk over wet ground | bridge/road use depends on DES-009 map `[DES]` |
 | Camps/outposts | Lean-to tarp or leaf roof, fire ring, logs, crates, rope lines | allowed as environmental props if DES approves; no implied faction |
-| **Trainer Center** | Exterior only (CA existence; exterior-only per DES). Visually the most welcoming structure: warmest lantern light, clear entrance and a readable silhouette; sized ≈ 1.5–2× a house | **1 asset, already counted** (ART-009) |
+| **Tamer Center** | Exterior only (CA existence; exterior-only per DES). Visually the most welcoming structure: warmest lantern light, clear entrance and a readable silhouette; sized ≈ 1.5–2× a house | **1 asset, already counted** (ART-009) |
 | Research facilities | Visual concept: a covered field station of timber and canvas with instruments and notebooks, plain and practical. **No implication of an organisation** | concept only, 0 assets |
 | Ancient ruins | Moss-covered stone footings, fallen blocks, roots through walls; **invented forms only**, no real temple/burial/ritual architecture | concept; may be 1 of the 2 POIs if DES chooses |
 | Shrines/discovery locations | Visual cue only: a small clearing with a distinctive stone or tree, a faint glow or offering-free altar; must not copy a real shrine, burial or sacred form | the 2 POIs per DES-009; look TBD `[DES]` |
@@ -250,7 +250,7 @@ All effects: must not reduce path, landmark or Tamer readability; respect a per-
 | W-1 | Region name/identity, mood, first-impression goal | DES (D-1) | open |
 | W-2 | Encounter-zone appearance | DES (D-2) | open |
 | W-3 | POI identity and look | DES (D-3) | open |
-| W-4 | Roads/bridges/camps/Trainer Center placement | DES (D-4) | open |
+| W-4 | Roads/bridges/camps/Tamer Center placement | DES (D-4) | open |
 | W-5 | Any in-world history that environment traces may reference | DES (D-6) | open, **ART assumes none** |
 | W-6 | Day/night or weather requirement | DES/ENG | TBD |
 | W-7 | Rendering/effects techniques and budgets | ENG (E-5, E-6) | open |

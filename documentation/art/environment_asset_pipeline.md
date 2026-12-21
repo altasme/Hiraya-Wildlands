@@ -38,7 +38,7 @@ Dimensions are **final 1× game sizes at 1080p** (Tamer ≈ 112 px = 1.0). "Mast
 | F7 | Flowers, mushrooms | 32–96 px | 2× | L1/L2 | 4 | none | glow variants on a separate additive layer |
 | F8 | Rocks and formations | 96–512 px | 2× | L2 (+L3 for stalactites) | 5 | polygon around base | cave: stalagmites/crystals, tops as L3 |
 | F9 | Water and shoreline | water tiles 512×512, shoreline strips, reeds 96–256 px | 2× | L0/L2 | 2 + 3 | edge polygon (deep blocked) | deep vs shallow value rule (standards §4) |
-| F10 | Structures | house ≈ 400–600 px wide, Trainer Center ≈ 700–900 px; split into `base` and `top` | 2× | L2 + L3 | per DES | footprint polygon | **only Trainer Center exterior and 2 POIs committed in VS-1** |
+| F10 | Structures | house ≈ 400–600 px wide, Tamer Center ≈ 700–900 px; split into `base` and `top` | 2× | L2 + L3 | per DES | footprint polygon | **only Tamer Center exterior and 2 POIs committed in VS-1** |
 | F11 | Bridges, roads, fences | bridge 128–256 px wide spans, fence segments 64 px | 2× | L1/L2 | 2 | walkable deck, blocked rails | visible edges (standards §5) |
 | F12 | Props | 48–192 px (logs, crates, lanterns, markers) | 2× | L2 | 8 | small footprint | unlabelled, no text |
 | F13 | Landmarks | 512–1024 px (≤ 1024 on longest side, asset_spec §6) | 2× | L2 (+L3) | 1 per habitat | footprint polygon | one per area, highest contrast |
@@ -88,7 +88,7 @@ Planning only. Credits = ops × 1 credit (API measured at 1). ₱ is not stated:
 | Props + decals | 8–12 | decals can be generated several per sheet |
 | Landmark | 3–6 | hero asset |
 | Atmosphere overlays | 3–5 | |
-| **Per habitat (rough)** | **~34–57** | for the 3 VS-1 habitats ≈ 100–170 credits, **before** the Trainer Center, 2 POIs, battle backgrounds and Beasts, already estimated in `production_plan.md` §4 |
+| **Per habitat (rough)** | **~34–57** | for the 3 VS-1 habitats ≈ 100–170 credits, **before** the Tamer Center, 2 POIs, battle backgrounds and Beasts, already estimated in `production_plan.md` §4 |
 This must reconcile with the production_plan's existing ART-009 estimate; if it doesn't, a `[CLIENT]` item under KI-ART-003 is raised. ART-013 measures reality.
 
 ## 8. Acceptance (a world asset is "production-ready" only when…)
@@ -123,7 +123,7 @@ Status of every row: **proposal**. ART applies none of these to `asset_spec.md` 
 |---|---|---|
 | P-1 | ENG review of §10 and standards E-1…E-6 | ENG |
 | P-2 | Habitat IDs for set naming | DES |
-| P-3 | Structure list beyond Trainer Center and POIs | DES |
+| P-3 | Structure list beyond Tamer Center and POIs | DES |
 | P-4 | Raw/source storage (`art_source/` LFS) | ENG (R-ART-002) |
 | P-5 | Credit and ₱ costs measured by ART-013 | ART |
 | P-6 | Director approval | DIR |

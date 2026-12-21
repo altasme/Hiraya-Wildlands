@@ -13,7 +13,7 @@ Status: PROPOSED. ART-013 is **not started** and will not start until the direct
 No image generated, no asset created, `client/assets/` still does not exist. Credits used in total: 1 (T-001).
 
 ## 2. Outstanding dependencies
-**DES (none answered; ART used PROPOSED/TBD defaults):** D-1 region identity · D-2 encounter-zone look · D-3 POI identity · D-4 placement of roads, bridges, camps, Trainer Center · D-5 any settlement in VS-1 · D-6 any lore environment traces may reference (ART assumes none) · habitat IDs for asset naming.
+**DES (none answered; ART used PROPOSED/TBD defaults):** D-1 region identity · D-2 encounter-zone look · D-3 POI identity · D-4 placement of roads, bridges, camps, Tamer Center · D-5 any settlement in VS-1 · D-6 any lore environment traces may reference (ART assumes none) · habitat IDs for asset naming.
 **ENG (none answered; every technical convention is a proposal):** E-1 ground method · E-2 y-sort, occlusion and fade of overhead layers · E-3 who authors collision · E-4 camera zoom and minimum device · E-5 lighting/particles on Android · E-6 texture memory budget · pipeline addendum A-1…A-7 · R-ART-002 raw/source storage.
 **Director:** approve the four documents; reference-access option (a/b/c); Option A and remaining R-ART-003 items (older, still open).
 

@@ -26,7 +26,7 @@ Approve NATUREBOUND FUTURISM; supply the logo; confirm font family; confirm rari
 Contrast and legibility on real Android panels (outdoor brightness); touch-target and safe-area test on 20:9 and 16:9 phones; font licence, ₱ glyph, Godot import; 9-patch scaling at 2.625 px/dp; baked glow/shadow textures vs runtime cost; colour-blind simulation of the 12 elements on the final icons; 3×3 readability at phone size.
 
 ## Next (after approval, not started)
-Capture and taming flow, starter pick, Trainer Center, harvest result, referral dashboard, open-mode withdrawal (only if DES unblocks), login/main menu with the logo, Android layouts for the remaining screens, then the production asset set and ENG handoff (`client/assets/ui/` with theme and manifest).
+Capture and taming flow, starter pick, Tamer Center, harvest result, referral dashboard, open-mode withdrawal (only if DES unblocks), login/main menu with the logo, Android layouts for the remaining screens, then the production asset set and ENG handoff (`client/assets/ui/` with theme and manifest).
 
 ## Dependencies
 **DES:** capsule source and appearance (KI-DES-026); 3×3 / party size / targeting / AP rules; quest tracker (KI-DES-023); settings flow; referral privacy (KI-DES-025); Q-E1/Q-A1/Q-P1; the Hoodfang rarity example (docs say Rare, data says Common; mockups follow data); the full battle action list. **ENG:** theme import, 9-patch, `ui/` validator rules, font import, phone reflow and safe areas, `art.battler` support (R-ART-011). **Director:** a true-alpha logo cutout and emblem/wordmark variants for light surfaces.

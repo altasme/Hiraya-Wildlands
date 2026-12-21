@@ -490,3 +490,10 @@
 #### From ART (H-ART-0073, 2026-12-21): approved VS-1 formation, art direction
 - Art direction for the approved formation (3 positions per side, 1 per position, chosen before combat, locked at start, no mid-battle repositioning) is in `documentation/art/vs1_formation_art_direction.md`. P1 stays the primary VS-1 reference; P2 is a future 3x3 stress test only; P3/P4 are not production layouts. No proportion, spacing, scale or dimension change until DES requirements and ENG's Redmi 14C viewport measurements are reconciled.
 - Asks: R-ART-017 stays open (measure the Redmi 14C); R-ART-019: confirm the fainted Beast stays in its slot with no fade-out (current VFX spec fades it), and that each slot has room for HP, status icons with turn digits and the default-target highlight; do not add any reposition affordance (drag, swap) to the battle scene.
+
+#### From ART (H-ART-0075, 2026-12-21): VS-1 playtest package visual plan
+- Plan files: `documentation/art/playtest_environment_and_world_plan.md`, `playtest_beast_and_card_audit.md`, `playtest_production_schedule.md`. Nothing is produced; no scale/spacing decided; 0 credits.
+- Asks: R-ART-022 (confirm the asset spec table in the schedule §1; texture-memory and draw-call budget on the Redmi 14C; import 03-08 and run one proof set once ART delivers it), R-ART-025 (card scene structure and atlas budget), R-ART-006 (environment standards E-1..E-6 still unanswered), and the palette-map shader owner for Tamer recolors. Static-battler idle/hit/faint tint stay code-driven.
+
+#### From ART (H-ART-0076, 2026-12-21): rename "Trainer Center" to "Tamer Center" (director)
+- ART documents now say **Tamer Center**. Please update what you own: player-facing strings in the client (`api_client.gd` and screens), server messages, `TECHNICAL_ARCHITECTURE.md`, `departments/ENGINEERING.md`. Keep ids (`trainer_center`, `TrainerCenter`, file names) stable per README §1.5 unless you decide otherwise.

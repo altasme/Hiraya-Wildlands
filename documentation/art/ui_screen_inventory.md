@@ -12,7 +12,7 @@ Owner: ART. Functional source for every row is the DES doc named; ART adds only 
 | 6 | Taming purchase (confirm, waiting, success, errors) | `taming_purchase.md` | PLAN | Server price; one sheet reused for starter and Beast Candy |
 | 7 | Beast collection + Beast detail (Tamed vs Captured) | `taming_purchase.md`, `harvest.md` | **MOCK** `ui_collection_mockup_v2.png` | Captured = “can't battle yet”; Harvest unlocks at L10 |
 | 8 | Harvest confirmation (permanent, hold to confirm, result) | `harvest.md` | PARTIAL in the collection mock; PLAN for result screen | Must show Beast, rarity, level, BE, permanence, not recoverable; BE reward from server; ₱ reference value labelled “not a payout” |
-| 9 | Trainer Center (recovery, Healing Potion, Beast Candy) | `trainer_center.md` | PLAN | Shop tab reserved and empty; potion on fainted Beast unresolved (KI-DES-026) |
+| 9 | Tamer Center (recovery, Healing Potion, Beast Candy) | `trainer_center.md` | PLAN | Shop tab reserved and empty; potion on fainted Beast unresolved (KI-DES-026) |
 | 10 | Wallet (BC and BE) | `wallet.md` | **MOCK** `ui_wallet_mockup_v2.png` | Separate icons and colours; no PHP figure for BE (Q-E1) |
 | 11 | Purchase history + receipt detail | `purchase_history.md` | **MOCK** (list in wallet mock); receipt detail PLAN | Statuses with glyphs; no “total spent”; refund wording Q-P2 |
 | 12 | Withdrawal | `withdrawal.md` | **MOCK** closed mode; open mode PLAN (blocked) | Open mode blocked by Q-E1, Q-A1, Q-P1; **no rate or example amount anywhere** |
