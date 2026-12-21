@@ -1,0 +1,44 @@
+# Decision Register — Hiraya Wildlands
+
+Append only. New entries: `D-<DEPT>-###` (ART, ENG, DES) or `D-CLI-###` for client decisions.
+Status labels (client direction 2026-12-21):
+**CLIENT-APPROVED** · **PROPOSED** (dev suggestion, needs approval; build prototypes to it) ·
+**TBD** (undecided, question in GDD §19) · **TECHNICAL REQUIREMENT** (doesn't change mechanics).
+Developer assumptions are never CLIENT-APPROVED. To approve or change an item, append a new row
+referencing it; never edit an old row.
+
+| ID | Decision | Status | Owner | Source |
+|---|---|---|---|---|
+| D-01 | Title "Hiraya Wildlands"; MMORPG; Godot client; Web2; painted 2D top-down | CLIENT-APPROVED | Client | GDD v1 |
+| D-02 | Pin the latest Godot 4.x stable at M0; record exact version here | TECHNICAL REQUIREMENT | ENG | — |
+| D-03 | Platforms: Windows + Android landscape | PROPOSED | Client | not in v1 |
+| D-04 | Build sequence M0–M5 (GDD §18); VS-1 contents per client direction | CLIENT-APPROVED (contents) / PROPOSED (sequence, counts) | Client | Direction 2026-12-21 §4 |
+| D-05 | Client is presentation only; all rules server-side in `server/packages/core` | TECHNICAL REQUIREMENT | ENG | GDD v1 §14.3 |
+| D-06 | Server in TypeScript/Node.js LTS + PostgreSQL; REST + WebSocket | PROPOSED | ENG | TECHNICAL_ARCHITECTURE §1 |
+| D-07 | Element table read as one attack table; "weak against" = defensive view; −20% when defender is strong vs attacker | PROPOSED | DES | GDD §7.2 |
+| D-07a | Fixes E1–E9: add missing reciprocals, remove nothing (GDD §7.3) | PROPOSED — awaiting client (Q-C1) | DES | GDD §7.3 |
+| D-08 | +25% / −20% / neutral modifiers | CLIENT-APPROVED | Client | GDD v1 §6.3 |
+| D-09 | Combat, stats, EXP, AP, cards, turn order, status values (GDD §4.3, §6.2, §8) | PROPOSED | DES | GDD §8 |
+| D-10 | Capture as in-battle Essence Capsule action; capsules are BC consumables; HP-scaled chance 5–95% | PROPOSED | DES | GDD §5.5 |
+| D-11 | Harvest: L10–29 → L10 reward, L30 → L30 reward; cap 30; highest tier only | PROPOSED — Q-B4 | DES | GDD §6.3 |
+| D-12 | PHP taming prices, ₱300 initial Beast, Beast Candy ₱350, harvest rewards, withdrawal (10% fee, ₱1,000 min), six-level referral 5/1/1/1/0.5/0.5 | CLIENT-APPROVED | Client | GDD v1, Direction 2026-12-21 |
+| D-13 | Epic L30 reward kept as written (12 BE, ₱3,750) pending Q-E2 | TBD | Client | GDD §6.4 |
+| D-14 | ~~Legal Gate LG-1~~ removed as a development blocker per client direction. Production activation of payments, withdrawals and referral is controlled by server feature flags set by the client | CLIENT-APPROVED | Client | Direction 2026-12-21 §1 |
+| D-15 | Content data: one JSON file per entry under `data/<type>/`; schemas in `data/_schema/`; economy values in `data/economy/` (server only) | TECHNICAL REQUIREMENT | ENG | GDD App. B |
+| D-16 | Recovery location keeps the v1 name "Trainer Center" (v2 rename withdrawn) | CLIENT-APPROVED | Client | GDD v1 §8 |
+| D-17 | Overworld 3/4 top-down; battle side view; Beasts appear only in battle/UI | PROPOSED | ART | GDD §14.2 |
+| D-18 | Beasts as painted cutout rigs; clips `idle`, `attack`, `cast`, `hit`, `faint`, `capture` | PROPOSED | ART | GDD §14.3 |
+| D-19 | Base resolution 1920×1080, stretch `canvas_items`, aspect `expand` | PROPOSED | ENG | ART brief |
+| D-20 | Three departments, folder ownership, handoff protocol | PROPOSED | Director | handoff/README.md |
+| D-21 | Each dept pushes its own branch and opens PRs to `main`; never pushes to `main` | PROPOSED | Director | CLAUDE.md §3 |
+| D-22 | Rarity base-stat lift +0/5/10/15/20%; encounter weights per habitat | PROPOSED | DES | GDD §4.4 |
+| D-23 | Initial Beast: pick 1 of 3 starters, pay ₱300, created `tamed` at L1 | PROPOSED — Q-B1 | DES | GDD §4.6 |
+| D-24 | Collection capacity 100 in VS-1 | PROPOSED — Q-B2 | DES | GDD §4.7 |
+| D-25 | Habitat additions for Volt, Aero, Umbra, Lux, Arcane | PROPOSED — Q-W1 | DES | GDD §5.2 |
+| D-26 | Harvest confirmation: summary screen + 1.5 s press-and-hold | PROPOSED | DES | GDD §6.5 |
+| D-27 | PvP sync: server-authoritative, 30 s timer, 60 s reconnect, sequence numbers | PROPOSED | ENG | GDD §8.12 |
+| D-28 | Trainer Center: 2 min per fainted Beast, 30 s per damaged Beast | PROPOSED | DES | GDD §9 |
+| D-29 | Referral commission rounding: floor per recipient in centavos | PROPOSED — Q-R7 | ENG | GDD §12 |
+| D-30 | Money storage: BC integer, BE micro-units (1 BE = 1,000,000), PHP centavos | TECHNICAL REQUIREMENT | ENG | GDD §10.4 |
+| D-31 | Development and VS-1 use a sandbox payment adapter; no live money until a provider is chosen (Q-P1) | TECHNICAL REQUIREMENT | ENG | GDD §16 |
+| D-32 | BE→PHP conversion is not assumed; `be_to_php` is config and withdrawals return `not_configured` until the client sets it | TECHNICAL REQUIREMENT | ENG | GDD §10.5, Q-E1 |
