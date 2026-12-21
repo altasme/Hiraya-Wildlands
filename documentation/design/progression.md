@@ -59,6 +59,10 @@ D-22 lift). Growth totals are about 24–25.
 `exp_yield`: Common 100, Rare 180, Epic 300. Capture base %: Common 45, Rare 30, Epic 15 (CR-16).
 All species: `max_ap` 6, three cards unlocked at L1/5/12 (KI-DES-008 still open).
 
+> **Update 2026-12-21:** the pacing figures in this section counted one enemy per battle; with the 1.15 enemies per battle used in
+> `progression_balance_review.md` they are about 15 % faster (three Beasts to L10 in ~49 forest battles). The director kept the EXP formula and Option A (survivors);
+> see `progression_decision_summary.md`. The L30 target is a director decision (KI-DES-015).
+
 ## 4. Time targets (PROPOSED)
 
 Assumption: ~30 battles per hour of play (one wild enemy per battle; 15% chance of two, `wild_two_chance_percent`).
