@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- ART-004: **M3 approved by the director; beast_ph_01 sliced, rigged (7 parts, 6 clips), portrait and card built and verified (H-ART-0029). Director approved the proof (D-ART-008); known limits still open; ART-010 (other 7 Beasts) not started, needs go-ahead.** Style change proposal awaiting review: `documentation/art/style_guide_change_proposal_01.md` Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-004: **M3 approved by the director; beast_ph_01 sliced, rigged (7 parts, 6 clips), portrait and card built and verified (H-ART-0029). Director approved the proof (D-ART-008); known limits still open; ART-010 started: Mudhorn T1/T2 done, **blocked: API says Insufficient credits (H-ART-0031)**.** Style change proposal awaiting review: `documentation/art/style_guide_change_proposal_01.md` Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -55,6 +55,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0031 — 2026-12-21 — ART-010 started: Mudhorn thumbnails T1, T2; BLOCKED on credits
+- Task: ART-010 (Beasts 02-08), stage 1 = three silhouette thumbnails per Beast. Prompts for all 7 are in `documentation/art/prompts/art010_thumbnail_prompts.py` (STYLE BLOCK v2 + AVOID BLOCK v2 + the Beast's DES brief; no franchise terms)
+- Changed: `documentation/art/concepts/art010_beast_ph_02_thumbnails_T1_T2.jpg`, the prompts file, tracker, this file. Credits: 2 spent (jobs a5172a53-1675-47fd-89ee-d4a01587bf91, 63a421a1-308d-44ca-be41-3930fa1e76f2), our count 20 of 250
+- BLOCKER: the third call returned `{"detail":"Insufficient credits"}` (HTTP 402 per the API docs) although our ledger says about 230 left. I stopped, spent nothing more and did not retry. Possible causes (unknown, not verified): the account balance differs from the 250/month assumption, credits used outside this session, or the key now belongs to another account. The director must check the balance at gamelabstudio.co
+- Result so far: T1 (standing, level head) and T2 (charging, head down) read as a Tamaraw-like young buffalo with shoulder hump, stones and mud, V horns; friendly faces; clearly different postures. T3 (sitting) NOT generated. Nothing selected: director chooses
+- NOT done: T3 for Mudhorn; thumbnails for Beasts 03-08 (18 more credits at 3 each); no masters, slicing or rigs for any of them
+- Affects: none
 ### H-ART-0030 — 2026-12-21 — Director approved beast_ph_01 rig proof
 - Recorded D-ART-008 in `documentation/decisions.md`; updated Current state. No assets changed, 0 credits. NOT done: the H-ART-0029 problems list is unchanged; ART-010 not started
 - Affects: none
