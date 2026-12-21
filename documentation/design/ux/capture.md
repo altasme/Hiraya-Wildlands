@@ -34,7 +34,7 @@ Capsule panel:
 | No capsules | Capsule button disabled, label "No capsules"; tooltip "Buy capsules at the shop" with the shop location (price TBD, DES-008) |
 | Collection full (`collection_full`) | button disabled, "Your collection is full (100 Beasts)" |
 | Target is an NPC Tamer's Beast | the button is hidden in Tamer battles (never capturable, CR-16) |
-| Request sent | panel locked, capsule spins; server result decides (never optimistic) |
+| Request sent | panel locked, a neutral activation cue of constant length; the server result decides (never optimistic). Appearance of the capsule: `vfx_review.md` §5 (Q-V1), nothing is thrown |
 | Failure | "It broke free!", capsule count reduced, battle continues; no extra delay > 1.5 s |
 | Disconnect during capture | on reconnect the battle snapshot shows the real result (§8.11); the capsule is never refunded or lost twice (idempotent per command seq) |
 | Wild battle expired while away | counted as flee (§5.6), no capture |

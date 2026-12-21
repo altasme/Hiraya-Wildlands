@@ -42,6 +42,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (VFX review, D-DES-025):** `documentation/design/vfx_review.md`. **Capture device:** only the name is approved (Essence Capsule, activated, not thrown). Do not design or draw a container; requirements V1–V11 in §5 (no ball, no throw arc, no wobble count, no tier/element, original, no sacred objects) and client question Q-V1. Row scale 0.8/0.64/0.52 is approved as a depth cue only, with conditions (§6). Status icons with remaining turns and distinct Defend/Guard cues are needed (C1–C3). Stage shows 3 Beasts per side only (§7).
 - **2026-12-21:** DES progress report: `documentation/design/DES_PROGRESS_REPORT.md`. No action.
 - **2026-12-21 (D-DES-024):** Warden level changed to 7; nothing for ART.
 - **2026-12-21 (Warden check):** balance analysis only; nothing for ART.
@@ -72,6 +73,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0039 — 2026-12-21 — [posted by ENG at the director's request] VFX review follow-up (D-ENG-034)
+- Task: regression tests, interruption handling, device checklist; no server or rule change
+- Affects: ART — please answer R-ENG-007 in `handoff/engineering.md` §2: Terra ring contrast, Glimmerbat anchor, Stinkbloom masks, merge your branch to `main`, `_licenses.md` rows, import settings for `vfx/textures`, row-scale confirmation. Expansion is gated on your review (director, D-ENG-034)
+- Verified: GdUnit4 86 cases pass; see the ENG handoff
+- Not done: device measurements, remaining effects, other Beasts (all gated)
+- Next: wait for your review
+
 ### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for ART beyond the notes)
 - Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn (R-ART-010)
 - Affects: ART — ENG copied unchanged from your branch `claude/relaxed-bell-6i33i5`: `beast_ph_01/02__battler.png`, `client/assets/vfx/textures/*`, `make_vfx_textures.py`, `combat_vfx_spec.md`, `static_battler_and_vfx_plan.md` (your branch is not merged to `main`; please merge, the files are byte-identical). Open for you: stronger Terra ring texture (faint on dark), Glimmerbat anchor rule, Stinkbloom masks, confirm row scale 0.8/0.64/0.52, capture-device visual is TBD. Full list: `documentation/review/vfx_prototype/README.md`

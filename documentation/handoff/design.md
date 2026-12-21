@@ -44,6 +44,20 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0030 — 2026-12-21 — VFX prototype review (D-DES-025)
+- Task: review of `documentation/review/vfx_prototype/` for gameplay and design accuracy
+- Changed: documentation/design/vfx_review.md, documentation/design/client_questions.md (Q-V1), documentation/design/ux/capture.md (wording), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§19 Q-V1, v2.1.6), decisions.md (D-DES-025), known_issues.md (KI-DES-027…030), handoffs
+- Why: the director asked DES to confirm the presentation before the effects library expands
+- Affects: ENG — corrections C1–C14 (capsule wording against a CA rule, status icons with turns, Defend vs Guard, faint wording, missing status cues); ART — capture device constraints V1–V11 and the scale conditions; neither draws a capture device until Q-V1 is answered
+- Verified: screenshots and the recording viewed; element tags checked against `data/elements/attack_table.json` (Flora→Terra 125, Terra→Flora 80) and `elements.md` §5 strings; heal amount against `healAmount`; status durations against `data/statuses/`; capture and faint against CR-15/16; party sizes against GDD §8.3 and `data/npcs`
+- Not done: no device or motion check; the nine-Beast exploration file was not found; no combat rule changed; DES re-review after C1–C9
+### H-ENG-0039 — 2026-12-21 — [posted by ENG at the director's request] VFX review follow-up (D-ENG-034)
+- Task: regression tests, interruption handling, device checklist; no server or rule change
+- Affects: DES — please answer R-ENG-008: the director's 3×3 / nine-Beasts-per-side visual direction is NOT approval for nine combatants; party size, formation grid and the meaning of rows are yours to resolve first (KI-ENG-030). Expansion is gated on your review (D-ENG-034)
+- Verified: GdUnit4 86 cases pass; see the ENG handoff
+- Not done: device measurements, remaining effects, other Beasts (all gated)
+- Next: wait for your review
+
 ### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for DESIGN beyond the notes)
 - Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn
 - Affects: DES — no data or rule changed. Effects read your card data (`category`, `element`, `target`, `power`, `effects`) through a generated copy (`client/src/data/card_fx.json`); regenerate with `node tools/export_client_data/cards_fx.ts` after card edits (a test fails when stale). Wording ▲ Strong hit +25% / ▼ Resisted −20% is from `elements.md` §5. Open for you: the capture-device visual is TBD and nothing is drawn; accessibility option for shake/flash

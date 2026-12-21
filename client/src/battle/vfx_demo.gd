@@ -14,6 +14,7 @@ var _shots := 0
 var _frames := 0
 var _ms_sum := 0.0
 var _ms_max := 0.0
+var _frame_ms: Array[float] = []
 var _fps_min := 9999.0
 var _draw_calls_max := 0
 var _report := ""
@@ -36,6 +37,7 @@ func _process(delta: float) -> void:
 	if not _running:
 		return
 	_frames += 1
+	_frame_ms.append(delta * 1000.0)
 	_ms_sum += delta * 1000.0
 	_ms_max = maxf(_ms_max, delta * 1000.0)
 	_fps_min = minf(_fps_min, Engine.get_frames_per_second())
@@ -44,6 +46,7 @@ func _process(delta: float) -> void:
 func _play() -> void:
 	_running = true
 	_peak_nodes = 0; _total_nodes = 0
+	_frame_ms.clear()
 	_frames = 0; _ms_sum = 0.0; _ms_max = 0.0; _fps_min = 9999.0; _draw_calls_max = 0
 	var f := FileAccess.open(FIXTURE, FileAccess.READ)
 	var data: Dictionary = JSON.parse_string(f.get_as_text())
@@ -70,8 +73,19 @@ func _play() -> void:
 	_peak_nodes = maxi(_peak_nodes, _screen.fx.peak_nodes)
 	_total_nodes += _screen.fx.total_spawned
 	_running = false
-	_report = "frames %d, avg %.2f ms, worst frame %.2f ms, min fps %.0f, max draw calls %d, peak fx nodes %d, total fx nodes %d" % [
-		_frames, _ms_sum / maxf(1.0, _frames), _ms_max, _fps_min, _draw_calls_max, _peak_nodes, _total_nodes]
+	_frame_ms.sort()
+	var p95 := _frame_ms[int(_frame_ms.size() * 0.95)] if not _frame_ms.is_empty() else 0.0
+	var p99 := _frame_ms[int(_frame_ms.size() * 0.99)] if not _frame_ms.is_empty() else 0.0
+	# `device` says WHERE the numbers come from. A software rasterizer (llvmpipe, SwiftShader) is a container measurement, not a device one.
+	_report = "device=%s | os=%s | gpu=%s | frames %d, avg %.2f ms, p95 %.2f ms, p99 %.2f ms, worst %.2f ms, max draw calls %d, peak fx nodes %d, total fx nodes %d" % [
+		OS.get_model_name(), OS.get_name(), RenderingServer.get_video_adapter_name(), _frames, _ms_sum / maxf(1.0, _frames), p95, p99, _ms_max,
+		_draw_calls_max, _peak_nodes, _total_nodes]
+	var l := Label.new()          # visible on a device with no console
+	l.text = "VFX_DEMO_REPORT " + _report
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(1700, 0)
+	l.position = Vector2(20, 940)
+	add_child(l)
 	print("VFX_DEMO_REPORT ", _report)
 	if _capture_dir != "" or OS.get_environment("HIRAYA_VFX_BENCH") != "":
 		get_tree().quit()

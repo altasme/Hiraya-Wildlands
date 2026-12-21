@@ -33,6 +33,10 @@ var _slots: Dictionary = {}         # "player/front" -> Control
 var _stage: Control
 var _shake_root: Control
 var _fx_layer: Control
+var _gen := 0                       # bumped by every authoritative snapshot; playback of older batches stops
+var _queue: Array = []              # batches waiting to be played, oldest first
+var _playing := false
+var _latest_seq := 0                # highest `seq` received (played or queued)
 var _gone: Dictionary = {}          # uid -> true: a captured Beast stays off the field
 var _textures: Dictionary = {}
 var _log: Label
@@ -156,17 +160,42 @@ func show_recorded(first: Dictionary, steps: Array) -> void:
 
 # --- server messages ---------------------------------------------------------------
 
+## A full snapshot from the server (first view, resume after a reconnect). It is authoritative: anything still playing is stopped,
+## queued events are dropped, and the picture jumps to the snapshot.
 func _on_state(view: Dictionary) -> void:
+	_gen += 1
+	_queue.clear()
+	if fx != null:
+		fx.finish_all()
 	_view = view
 	_battle_id = str(view.id)
 	_gone = {}
 	model.load_view(view)
+	_latest_seq = model.seq
 	_hide_captured(view)
+	_busy = false
 	_refresh()
 	_after_update()
 
+## A batch of events and the view after them. Batches are played one at a time, in the order they arrive. A batch whose result the screen
+## already has or is already going to show (same or older `seq`, e.g. a resend after a reconnect) is ignored.
 func _on_events(battle_id: String, events: Array, view: Dictionary) -> void:
-	_battle_id = battle_id
+	var seq := int(view.state.seq)
+	if seq <= _latest_seq:
+		return
+	_latest_seq = seq
+	_queue.append({"battle_id": battle_id, "events": events, "view": view})
+	if _playing:
+		return
+	_playing = true
+	while not _queue.is_empty():
+		await _play_batch(_queue.pop_front())
+	_playing = false
+
+func _play_batch(item: Dictionary) -> void:
+	var gen := _gen
+	var events: Array = item.events
+	_battle_id = item.battle_id
 	_busy = true
 	_clear_actions()
 	_set_status("...")
@@ -179,17 +208,22 @@ func _on_events(battle_id: String, events: Array, view: Dictionary) -> void:
 		if fx != null and speed_scale > 0.0 and is_inside_tree():
 			fx.speed = speed_scale
 			await fx.play(events, i)
+			if gen != _gen:
+				return          # a snapshot arrived meanwhile and already drew the truth
 		model.apply_event(e)
 		if e.type == "capture_attempt" and bool(e.success):
 			_gone[str(e.target)] = true
 		_refresh()
 		if d.hold > 0.0 and speed_scale > 0.0 and is_inside_tree():
 			await get_tree().create_timer(minf(d.hold, 0.25) * speed_scale if fx != null else d.hold * speed_scale).timeout
-	_view = view
-	model.sync(view)
+			if gen != _gen:
+				return
+	_view = item.view
+	model.sync(item.view)
 	_refresh()
-	_busy = false
-	_after_update()
+	_busy = not _queue.is_empty()
+	if _queue.is_empty():
+		_after_update()
 
 ## A battle that already ended in a capture (resumed after a reconnect): the caught Beast is not shown.
 func _hide_captured(view: Dictionary) -> void:

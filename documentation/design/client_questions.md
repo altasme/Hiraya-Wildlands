@@ -48,6 +48,7 @@ Q-P2 (added 2026-12-21, referenced by `TECHNICAL_ARCHITECTURE.md` §9).
 | **Q-P2** | **Refund of a taming payment after the Beast was tamed or used** | ENG-015 (M2), ENG-022 (M4) | Record + flag for operator review; no automatic Beast change | TBD — **new** |
 | Q-A1 | Account verification method/provider for withdrawals | ENG-021 (M4) | Verification flag only | TBD |
 | Q-T1 | Target platforms | ENG-018 (M2) | Windows + Android landscape (D-03) | TBD |
+| **Q-V1** | Essence Capsule appearance and activation (CA: activated, not thrown; nothing else decided) | ART/ENG VFX (M2) | No device drawn; "Capsule activated" light motes; constraints in `vfx_review.md` §5 | TBD — **new** |
 
 **Answers wanted first** (they block M0/M1 design work): Q-E2, Q-W1, Q-C1, Q-B4, Q-C2.
 
@@ -278,6 +279,15 @@ Q-P2 (added 2026-12-21, referenced by `TECHNICAL_ARCHITECTURE.md` §9).
 - **Recommendation (P):** decide with Q-P1. The payout provider may offer verification; choose
   before M4. Withdrawals stay behind `withdrawals_enabled` until then.
 
+### Q-V1 — What does the Essence Capsule look like and how does it activate? (new)
+- **CA facts:** the item is the **Essence Capsule**; it is **activated during the capture process, not thrown** (GDD §5.5, Appendix A). No appearance, shape, colour, origin point or animation has been approved.
+- **Options (for the client to choose or replace):**
+  a. A small object held and **opened/activated at the player's side of the battle**, releasing an energy that settles on the wild Beast (no arc, no flight).
+  b. A **field effect** only: a glyph or ring forms on the wild Beast; the capsule item exists in the inventory but is not shown as a device in battle.
+  c. A device **placed** on the ground at the Beast's feet (activated, then it resolves).
+- **Recommendation (P):** (b) or (a): least risk of looking like a thrown ball and cheapest for ART. Whatever is chosen follows the 11 requirements in `documentation/design/vfx_review.md` §5 (one roll, no wobble count, no tier or element, original design, no sacred objects).
+- **Interim:** no device is drawn; light motes on the target; text "Capsule activated" and "Captured!" or "It broke free!".
+
 ### Q-T1 — Target platforms
 - **Recommendation (P):** Windows + Android landscape (D-03), with one codebase and both exports
   from M2.
@@ -301,4 +311,5 @@ These aren't questions in GDD §19 but are developer suggestions (never CA until
 ## Change log
 | Date | Change |
 |---|---|
+| 2026-12-21 | Q-V1 added (capture device appearance) after the VFX prototype review |
 | 2026-12-21 | DES-002: created; every §19 question with options, recommendation and interim; Q-P2 added |
