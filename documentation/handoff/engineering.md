@@ -106,6 +106,7 @@
 - Validated (tests, container): effect timing scales with speed and matches the ART spec within tolerance; presentation runs before the display model changes (a Beast faints while still on the field); effect order inside a card; interrupted animation leaves nothing behind (no effect nodes, shake root and sprites at rest, no later changes); repeated and older batches ignored; back-to-back batches play in order with the same trace as sequential play; every recorded step ends on the server snapshot, including HP, AP, fainted, statuses, rows; capture outcome and caught Beast hidden after resume; server wins when it disagrees with events. GdUnit4 86 cases, 0 failures; `npm run check` passes
 - Provisional: the whole VFX look and timing (ART's PROPOSED values), Flora and Terra recipes, row scale, ▲/▼ wording
 - Blocked: Windows and Android measurements (no hardware identified: the director must name devices); ART items (requests R-ENG-007); party-size / 3×3 question (R-ENG-008, KI-ENG-030); capture-device visual
+- Found by CI after merge: ART's merge put all 8 battlers on `main`, so the screen would have shown all 8 (the loader went by file existence). Fixed with an explicit `BATTLER_SPECIES` list (Sprigdeer, Mudhorn only) in `battle_screen.gd`; adding a species is one line once the gates close
 - Not done by design: remaining element effects, status auras, idle animation, sound, settings controls, other six Beasts
 - Next: wait for DES and ART reviews, then submit the scoped expansion plan; meanwhile ENG-018 export presets
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxd5m3duens4q"
-path="res://.godot/imported/beast_ph_04__parts.png-2a973ec66cba9bb36a89b8fccad587f9.ctex"
+path="res://.godot/imported/beast_ph_04__parts.png-d6ead3494fe85b67719abad05edce28f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/_placeholder/beasts/beast_ph_04/beast_ph_04__parts.png"
-dest_files=["res://.godot/imported/beast_ph_04__parts.png-2a973ec66cba9bb36a89b8fccad587f9.ctex"]
+source_file="res://assets/_pipeline/placeholder_kit/beasts/beast_ph_04/beast_ph_04__parts.png"
+dest_files=["res://.godot/imported/beast_ph_04__parts.png-d6ead3494fe85b67719abad05edce28f.ctex"]
 
 [params]
 

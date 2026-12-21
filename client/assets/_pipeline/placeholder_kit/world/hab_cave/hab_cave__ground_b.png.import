@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyfdikm5ylend"
-path="res://.godot/imported/hab_cave__ground_b.png-bcf3864cec4480d1aed7442b0a57ec91.ctex"
+path="res://.godot/imported/hab_cave__ground_b.png-f8ab41f48ec122cefab0f37d9eb71b69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/_placeholder/world/hab_cave/hab_cave__ground_b.png"
-dest_files=["res://.godot/imported/hab_cave__ground_b.png-bcf3864cec4480d1aed7442b0a57ec91.ctex"]
+source_file="res://assets/_pipeline/placeholder_kit/world/hab_cave/hab_cave__ground_b.png"
+dest_files=["res://.godot/imported/hab_cave__ground_b.png-f8ab41f48ec122cefab0f37d9eb71b69.ctex"]
 
 [params]
 
