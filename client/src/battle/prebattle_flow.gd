@@ -14,6 +14,7 @@ var api: Node                      # ApiClient: the party's Beasts (names, level
 var host: Control                  # where the screen is added
 var screen: FormationScreen
 var battle_id := ""
+var battle_id_last := ""          # the encounter of the last confirmation view (so the world can say which one is waiting)
 var _busy := false
 
 func start(client: RealtimeClient, api_client: Node, parent: Control) -> void:
@@ -22,6 +23,7 @@ func start(client: RealtimeClient, api_client: Node, parent: Control) -> void:
 	host = parent
 	rt.battle_state.connect(_on_view)
 	rt.battle_opened.connect(_on_view)
+	rt.encounter_started.connect(func(m: Dictionary) -> void: _on_view(m.view))   # a step, NPC or discovery point started it
 	rt.battle_events.connect(_on_events)
 	rt.battle_cancelled.connect(_on_cancelled)
 	rt.server_error.connect(_on_error)
@@ -33,6 +35,7 @@ func _on_view(view: Dictionary) -> void:
 	if battle_id == str(view.id) and screen != null:
 		return
 	battle_id = str(view.id)
+	battle_id_last = battle_id
 	if str(view.get("phase", "")) == "pending":
 		rt.open_battle(battle_id, "open")        # same encounter every time; idempotent
 		return

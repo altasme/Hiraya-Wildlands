@@ -20,8 +20,14 @@ func _go(next: String) -> void:
 		"login": _current = _screen(LoginScreen.new())
 		"register": _current = _screen(RegisterScreen.new())
 		"tamer_creation": _current = _screen(TamerCreationScreen.new())
-		"ready": _show_message("Welcome, %s. (The world arrives in a later task.)" % str(session.tamer.get("name", "Tamer")))
+		"ready": _show_world()
 		_: _show_message("Unknown state: " + next)
+
+func _show_world() -> void:
+	var w := WorldScene.new()
+	w.api = session.api
+	add_child(w)
+	_current = w
 
 func _screen(s: FormScreen) -> FormScreen:
 	s.session = session

@@ -55,7 +55,7 @@ static func beast_name(species_id: String) -> String:
 	return BattleEventPlayer._pretty(species_id)
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui = UiScale.from_viewport(get_viewport())
 	_start = model.duplicate_model() if model != null else null
 	_rebuild()
@@ -99,8 +99,13 @@ func _rebuild() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
+	var backdrop := ColorRect.new()
+	backdrop.name = "Backdrop"
+	backdrop.color = Color("20262c")               # placeholder: opaque, so whatever hosts the screen stays hidden behind it
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
 	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 24)
 	add_child(margin)

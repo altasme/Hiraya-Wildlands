@@ -12,6 +12,10 @@ signal battle_none
 signal battle_events(battle_id: String, events: Array, view: Dictionary)
 signal server_error(code: String, message: String, ref: String)
 signal battle_opened(view: Dictionary)     # the pre-battle confirmation of a pending encounter is open (view.setup holds what may be shown)
+signal world_state(snapshot: Dictionary)                      # position, NPCs and discovery points of the region (server values)
+signal move_ok(x: int, y: int)
+signal move_reject(reason: String, x: int, y: int)
+signal encounter_started(message: Dictionary)                 # a step, NPC or discovery point started an encounter; message.view is the setup view
 signal battle_cancelled(battle_id: String, persisted: bool)   # persisted = a wild encounter stays and returns to Pending (same encounter, no reroll)
 
 enum State { DISCONNECTED, CONNECTING, AUTHENTICATING, READY }
@@ -124,6 +128,21 @@ func retry_in_flight() -> bool:
 func _send_in_flight() -> void:
 	_send(_with_ref({"type": "battle_command", "battleId": _in_flight.battleId, "command": _in_flight.command}, str(_in_flight.ref)))
 
+# --- world (ENG-013b protocol: world_resume, move_step, npc_interact, poi_interact) -----------------------------------
+
+func world_resume(ref := "") -> void:
+	_send(_with_ref({"type": "world_resume"}, ref))
+
+## Asks to step to the ADJACENT tile (x, y). The server decides; the answer is move_ok / move_reject / encounter_started.
+func move_step(x: int, y: int, ref := "") -> void:
+	_send(_with_ref({"type": "move_step", "x": x, "y": y}, ref))
+
+func npc_interact(npc_id: String, ref := "") -> void:
+	_send(_with_ref({"type": "npc_interact", "npcId": npc_id}, ref))
+
+func poi_interact(poi_id: String, ref := "") -> void:
+	_send(_with_ref({"type": "poi_interact", "poiId": poi_id}, ref))
+
 ## Opens the pre-battle confirmation of a pending encounter. Idempotent: the same encounter every time.
 func open_battle(battle_id: String, ref := "") -> void:
 	_send(_with_ref({"type": "battle_open", "battleId": battle_id}, ref))
@@ -205,6 +224,14 @@ func handle_text(text: String) -> void:
 			if not _in_flight.is_empty() and str(m.battleId) == str(_in_flight.battleId):
 				_in_flight = {}
 			battle_events.emit(str(m.battleId), m.events, m.view)
+		"world_state":
+			world_state.emit(m)
+		"move_ok":
+			move_ok.emit(int(m.x), int(m.y))
+		"move_reject":
+			move_reject.emit(str(m.get("reason", "")), int(m.x), int(m.y))
+		"encounter_start":
+			encounter_started.emit(m)
 		"battle_opened":
 			battle_opened.emit(m.view)
 		"battle_cancelled":

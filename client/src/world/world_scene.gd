@@ -1,0 +1,273 @@
+# ENG-021 (KI-ENG-040). MINIMUM world scene: it exists to host and test the encounter flow end to end, nothing more. It shows a flat PLACEHOLDER grid
+# around the Tamer (no terrain: the server does not send tiles; blocked tiles come back as move_reject), markers for the NPCs and discovery points
+# the server lists, four step buttons and an Interact button per NPC/POI. Every rule stays on the server: a step is a request, an encounter is the
+# server's answer, and the pre-battle confirmation (PreBattleFlow + FormationScreen) and the battle screen are hosted here unchanged.
+# Not a world: no art, no camera, no collision, no pathing, no new mechanics.
+class_name WorldScene
+extends Control
+
+signal exited                                    # the player left (for tests and the boot scene)
+
+const VIEW_W := 17
+const VIEW_H := 9
+const TILE := 56
+const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
+
+var api: Node                                    # ApiClient
+var rt: RealtimeClient
+var flow: PreBattleFlow
+var snapshot: Dictionary = {}
+var pos := Vector2i.ZERO
+var waiting_id := ""                             # a wild encounter that is Pending after "Not now": same encounter, resume it from here
+var ui := UiScale.new()
+
+var _map: Control
+var _status: Label
+var _list: VBoxContainer
+var _resume: Button
+var _pad: Control
+var _battle: BattleScreen
+var _stepping := false                           # one step request at a time
+var _ready_once := false
+var _bg: ColorRect
+var _root: Control
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui = UiScale.from_viewport(get_viewport())
+	_build()
+	if rt == null:
+		rt = RealtimeClient.new()
+		rt.token_provider = func() -> String: return api.access_token
+		add_child(rt)
+	rt.authenticated.connect(_on_authenticated)
+	rt.world_state.connect(_on_world_state)
+	rt.move_ok.connect(_on_move_ok)
+	rt.move_reject.connect(_on_move_reject)
+	rt.server_error.connect(_on_error)
+	rt.closed.connect(func(_c: int, _r: String) -> void: _set_status("Connection lost. Reconnecting..."))
+	flow = PreBattleFlow.new()
+	add_child(flow)
+	flow.start(rt, api, self)
+	flow.battle_started.connect(_on_battle_started)
+	flow.left.connect(_on_left)
+	flow.failed.connect(_on_failed)
+	rt.battle_state.connect(_on_battle_state)
+	rt.encounter_started.connect(_on_encounter_started)
+	if rt.is_ready():
+		_on_authenticated()
+	elif rt.state == RealtimeClient.State.DISCONNECTED:
+		rt.open()
+
+## A step that started an encounter was committed by the server first: the message carries the tile the Tamer now stands on.
+func _on_encounter_started(m: Dictionary) -> void:
+	if m.has("x") and m.has("y"):
+		pos = Vector2i(int(m.x), int(m.y))
+	_stepping = false
+	_refresh()
+
+func _on_authenticated() -> void:
+	rt.world_resume("world")
+	rt.resume("resume")                          # a pending or open encounter, or a running battle, comes back as battle_state
+
+# ---- build ------------------------------------------------------------------------------------------------------------------------
+
+func _build() -> void:
+	_bg = ColorRect.new()
+	_bg.color = Color("20262c")
+	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_bg)
+	var root := HBoxContainer.new()
+	_root = root
+	root.name = "Root"
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_theme_constant_override("separation", 24)
+	add_child(root)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.add_child(left)
+	var tag := Label.new()
+	tag.text = "PLACEHOLDER WORLD VIEW (test host for the encounter flow, no terrain or art)"
+	tag.add_theme_font_size_override("font_size", ui.small_px())
+	left.add_child(tag)
+	_map = Control.new()
+	_map.name = "Map"
+	_map.custom_minimum_size = Vector2(VIEW_W * TILE, VIEW_H * TILE)
+	_map.draw.connect(_draw_map)
+	left.add_child(_map)
+	_status = Label.new()
+	_status.name = "Status"
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.add_theme_font_size_override("font_size", ui.text_px())
+	left.add_child(_status)
+	var right := VBoxContainer.new()
+	right.custom_minimum_size = Vector2(ui.tap_px() * 6.0, 0)
+	root.add_child(right)
+	_pad = GridContainer.new()
+	_pad.name = "Pad"
+	(_pad as GridContainer).columns = 2
+	right.add_child(_pad)
+	for d in ["up", "down", "left", "right"]:
+		var b := Button.new()
+		b.name = "Step_" + d
+		b.text = d.capitalize()
+		b.custom_minimum_size = Vector2(ui.tap_px() * 2.5, ui.button_h())
+		b.add_theme_font_size_override("font_size", ui.text_px())
+		b.pressed.connect(step.bind(d))
+		_pad.add_child(b)
+	_resume = Button.new()
+	_resume.name = "ResumeEncounter"
+	_resume.text = "Resume encounter"
+	_resume.visible = false
+	_resume.custom_minimum_size = Vector2(0, ui.button_h())
+	_resume.add_theme_font_size_override("font_size", ui.text_px())
+	_resume.pressed.connect(resume_encounter)
+	right.add_child(_resume)
+	_list = VBoxContainer.new()
+	_list.name = "Nearby"
+	right.add_child(_list)
+
+# ---- input ------------------------------------------------------------------------------------------------------------------------
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if not (e is InputEventKey and e.pressed and not e.echo):
+		return
+	match (e as InputEventKey).keycode:
+		KEY_UP, KEY_W: step("up")
+		KEY_DOWN, KEY_S: step("down")
+		KEY_LEFT, KEY_A: step("left")
+		KEY_RIGHT, KEY_D: step("right")
+
+func _locked() -> bool:
+	return _battle != null or (flow != null and flow.screen != null)
+
+## One step to an adjacent tile. The server may refuse (blocked, too fast, in a confirmation or battle); nothing is predicted here.
+func step(dir: String) -> void:
+	if _stepping or _locked():
+		return
+	_stepping = true
+	var to: Vector2i = pos + DIRS[dir]
+	rt.move_step(to.x, to.y, "step")
+
+func interact_npc(id: String) -> void:
+	if not _locked():
+		rt.npc_interact(id, "npc")
+
+func interact_poi(id: String) -> void:
+	if not _locked():
+		rt.poi_interact(id, "poi")
+
+## Reopens the Pending wild encounter: asks the server for the live encounter, which comes back as the same one.
+func resume_encounter() -> void:
+	rt.resume("resume")
+
+# ---- server answers -----------------------------------------------------------------------------------------------------------------
+
+func _on_world_state(m: Dictionary) -> void:
+	snapshot = m
+	pos = Vector2i(int(m.x), int(m.y))
+	_stepping = false
+	_set_status("At (%d, %d)." % [pos.x, pos.y])
+	_refresh()
+
+func _on_move_ok(x: int, y: int) -> void:
+	pos = Vector2i(x, y)
+	_stepping = false
+	_set_status("At (%d, %d)." % [x, y])
+	_refresh()
+
+func _on_move_reject(reason: String, x: int, y: int) -> void:
+	pos = Vector2i(x, y)
+	_stepping = false
+	_set_status("Cannot go there (%s)." % reason)       # the server's code, shown as is: no approved wording exists for movement
+	_refresh()
+
+func _on_error(code: String, message: String, ref: String) -> void:
+	if ref in ["step", "npc", "poi"]:
+		_stepping = false
+		_set_status("%s: %s" % [code, message])        # e.g. in_battle, too_far: server codes, not player-facing copy
+		_refresh()
+
+func _on_left(persisted: bool) -> void:
+	waiting_id = flow.battle_id_last if persisted else ""
+	_set_status("The encounter is waiting. You can resume it." if persisted else "Cancelled.")
+	_refresh()
+
+func _on_failed(code: String) -> void:
+	waiting_id = ""
+	_set_status(FormationScreen.error_text(code))
+	_refresh()
+
+## A battle that is already running (the app was restarted mid-battle): hosted by the battle screen, not by the confirmation.
+func _on_battle_state(view: Dictionary) -> void:
+	if str(view.get("status", "")) == "active" and _battle == null:
+		_on_battle_started(str(view.id), [], view)
+
+func _on_battle_started(_id: String, _events: Array, _view: Dictionary) -> void:
+	waiting_id = ""
+	_battle = BattleScreen.new()
+	_root.visible = false                        # the battle screen owns the display while a battle runs
+	add_child(_battle)
+	_battle.start(rt)
+	_battle.finished.connect(func(_r: Dictionary) -> void:
+		_battle.queue_free()
+		_battle = null
+		_root.visible = true
+		rt.world_resume("world")
+		_set_status("Battle over."))
+	_refresh()
+
+# ---- view -------------------------------------------------------------------------------------------------------------------------
+
+func _set_status(t: String) -> void:
+	if _status != null:
+		_status.text = t
+
+func _refresh() -> void:
+	if _map == null:
+		return
+	_map.queue_redraw()
+	_resume.visible = waiting_id != ""
+	for c in _list.get_children():
+		_list.remove_child(c)
+		c.queue_free()
+	for n in snapshot.get("npcs", []):
+		if _near(n):
+			_add_interact("NPC %s" % BattleEventPlayer._pretty(str(n.id)), bool(n.available), interact_npc.bind(str(n.id)), "Npc_" + str(n.id))
+	for p in snapshot.get("pois", []):
+		if _near(p):
+			_add_interact("Point %s" % BattleEventPlayer._pretty(str(p.id)), bool(p.available), interact_poi.bind(str(p.id)), "Poi_" + str(p.id))
+
+func _near(o: Dictionary) -> bool:
+	return absi(int(o.x) - pos.x) <= VIEW_W / 2 and absi(int(o.y) - pos.y) <= VIEW_H / 2
+
+func _add_interact(text: String, available: bool, cb: Callable, node_name: String) -> void:
+	var b := Button.new()
+	b.name = node_name
+	b.text = "Interact: " + text
+	b.disabled = not available
+	b.custom_minimum_size = Vector2(0, ui.button_h())
+	b.add_theme_font_size_override("font_size", ui.small_px())
+	b.pressed.connect(cb)
+	_list.add_child(b)
+
+func _draw_map() -> void:
+	var origin := pos - Vector2i(VIEW_W / 2, VIEW_H / 2)
+	var font := ThemeDB.fallback_font
+	for gy in VIEW_H:
+		for gx in VIEW_W:
+			var r := Rect2(gx * TILE, gy * TILE, TILE - 2, TILE - 2)
+			_map.draw_rect(r, Color(0.16, 0.2, 0.24) if (gx + gy) % 2 == 0 else Color(0.18, 0.22, 0.26))
+	for n in snapshot.get("npcs", []):
+		_mark(origin, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
+	for p in snapshot.get("pois", []):
+		_mark(origin, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)
+	_mark(origin, pos, Color(0.4, 0.85, 0.45), "T", font)
+
+func _mark(origin: Vector2i, tile: Vector2i, color: Color, letter: String, font: Font) -> void:
+	var g := tile - origin
+	if g.x < 0 or g.y < 0 or g.x >= VIEW_W or g.y >= VIEW_H:
+		return
+	var r := Rect2(g.x * TILE + 6, g.y * TILE + 6, TILE - 14, TILE - 14)
+	_map.draw_rect(r, color)
+	_map.draw_string(font, r.position + Vector2(r.size.x * 0.3, r.size.y * 0.72), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.BLACK)
