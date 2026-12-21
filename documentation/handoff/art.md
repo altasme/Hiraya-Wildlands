@@ -53,6 +53,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0024 — 2026-12-21 — Concept C-003: 3/4 top-down comparison
+- Task: director question "what does 3/4 view look like?" (answered with an image)
+- Changed: documentation/art/concepts/forest_with_players_c3_three_quarter.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
+- Why: lets the director compare C-002 (near-overhead) with a 3/4 view before choosing the camera angle (D-17 is PROPOSED)
+- Affects: none. Credits: 1 (job 2f6de151-c12e-4366-b94c-5610ccb1e991; total 11 of 250, 239 left)
+- Verified (visual): trunks, roots, rocks and characters show their fronts; ground stays flat; no horizon; players and path readable
+- Concerns: the tool's leaf clusters and characters have strong stepped edges that read close to pixel art (not allowed, GDD §14.1); one character is a generic pointed-hat wizard (tool output, not a design); not built from reusable assets
+- Not done: the director's camera decision; pixel-edge check; ART-004
+
 ### H-ART-0023 — 2026-12-21 — Concept C-002: true top-down correction of C-001
 - Task: director correction ("Isn't it a top down RPG?")
 - Changed: documentation/art/concepts/forest_with_players_c2_topdown.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
