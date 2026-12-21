@@ -37,6 +37,15 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0004 — 2026-12-21 — ENG-001b: Node workspace + core purity guard
+- Task: ENG-001b
+- Changed: package.json, package-lock.json, tsconfig.json, .nvmrc, server/packages/core/src/index.ts, server/packages/core/test/purity.test.ts
+- Why: server workspace on pinned Node 26.15.1 (D-ENG-002); a test that fails if core uses Math.random, the clock or IO
+- Affects: none
+- Verified: `npm ci && npm run check` on Node 26.15.1 — typecheck clean, 6/6 tests pass; adding `Math.random()` to a core file makes the test fail
+- Not done: no ESLint rule yet (the test stands in); no per-package package.json (added when a package needs its own deps)
+
+
 ### H-ENG-0003 — 2026-12-21 — ENG-001a: Godot project pinned to 4.8-stable
 - Task: ENG-001a (split approved, D-ENG-003)
 - Changed: client/project.godot, tools/godot_pins.env, tools/setup_godot.sh, .gitignore, folder skeleton (`.gitkeep`)
