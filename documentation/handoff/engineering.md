@@ -56,6 +56,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: IDs `beast_ph_01`–`08` are permanent content IDs. Elements in use: Flora ×2, Terra, Venom, Aqua, Volt, Mecha, Arcane. Rarity 4 Common / 3 Rare / 1 Epic. Good test teams for ENG-008/009: starters (Flora/Terra/Venom cycle) and the §5 matchup table. Volt/Arcane habitats depend on Q-W1 (D-25); no schema change.
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit (KI-ENG-005): rebase or merge onto `main`.
   - **R-ENG-003 answered:** `documentation/design/combat_rules.md` CR-10. Order: base → attack_mod → variance → Empower → Guard → Defend → one final `max(1, …)`; floor every step. Vectors D1–D7 in §25. Supersede D-ENG-004.

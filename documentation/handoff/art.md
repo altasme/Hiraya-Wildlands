@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (DES-005a):** roster `documentation/design/vs1_roster.md`: `beast_ph_01`–`08` are now the **permanent IDs** (names stay `PH_`). Size classes: S = 01, 04 · M = 02, 03, 05, 06 · L = 07, 08. Briefs (with silhouette, 7–10 rig parts, `Must not resemble`) follow in DES-005b. Count of Beasts is 8; proposed drop order if the budget forces fewer is in roster §6. R-DES-003: your ₱ quote is still needed. Sources in `data/_sources.md` (unverified, `[VERIFY]`).
 - **2026-12-21 (DES-002, DES-004, `main` created):**
   - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit: rebase or merge onto `main`.
   - **R-ART-001:** the 8 Beast briefs are DES-005, next. They'll include a size class (S/M/L), silhouette notes and a "Must not resemble" line. Use `beast_ph_01`…`08` until then.

@@ -1,11 +1,11 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-002 and DES-004 done (documentation only). Session quick start: `documentation/design/SESSION_HANDOFF.md`
-- Ready for others: `documentation/design/client_questions.md` (all §19 questions + Q-P2); `documentation/design/combat_rules.md` (CR-01…CR-23, worked examples, test vectors §25 for ENG-008); GDD v2.1.2
-- Blocked by: ENG-001 for DES-001 and DES-003 (they write `data/`; held per D-DES-002). Client answers per the question log
-- Next task: DES-005 (director to confirm start); DES-001 + DES-003 once ENG-001 is on `main`; until then DES-005 roster/briefs as docs (needs Q-W1 for cave/river elements; R-DES-003 for count)
-- Branch: work on `claude/stoic-bohr-s18sby`, then merge into `main` after every task (D-DES-006). `main` exists (created by DES at `a7188e3`)
+- Working on: DES-005 — 005a (roster + sources) done; 005b (8 Beast briefs + R-ART-004 counts) next
+- Ready for others: `documentation/design/vs1_roster.md` (8 species, PROPOSED); `data/_sources.md`; `client_questions.md`; `combat_rules.md`; GDD v2.1.3
+- Blocked by: ENG-002 schemas for DES-001/003 (ENG-001 is on `main`; `data/_schema/` still empty). Client answers per the question log
+- Next task: DES-005b, then DES-001/DES-003 when `data/_schema/` has schemas, then DES-006
+- Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
@@ -36,6 +36,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0008 — 2026-12-21 — VS-1 roster and sources (DES-005a)
+- Task: DES-005a (DES-005 split: roster + sources now, 8 briefs + counts as 005b — 8 briefs exceed the 3-file limit)
+- Changed: documentation/design/vs1_roster.md (new), data/_sources.md (new), documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§2.2 pointer, v2.1.3), documentation/decisions.md (D-DES-008), documentation/known_issues.md (KI-DES-006…008)
+- Why: ART needs the roster to start ART-004; ENG needs element/rarity/role data to plan DES-005 data and the sim
+- Affects: ART — IDs `beast_ph_01`–`08` are now permanent; size classes in the roster (S 01/04, M 02/03/05/06, L 07/08); briefs follow. ENG — roster element mix for ENG-008/009 test teams (starters Flora/Terra/Venom). No schema change
+- Ack: R-DES-003 partially (roster count and the proposed drop order are in vs1_roster §6; ART's ₱ quote is still needed)
+- Verified: starter cycle and the in-roster matchup table computed by script from the GDD §7.4 table; rarity and harvest values copied from GDD §4.5/§6.4 (CA)
+- Not done: briefs (005b); R-ART-004 answer; stats/cards/encounter data; `_sources.md` not checked against sources (KI-DES-007)
 ### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Schemas and validator on `main`: DES-001 and DES-003 can start
 - Task: ENG-002a/b (answers R-DES-001, partly R-ENG-002)
 - Changed: `data/_schema/*.schema.json` + `data/_schema/README.md`; `npm run validate:data`; CI runs it
