@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 done (DES-007 verified only with the DES prototype sim)
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (from `progression_balance_review.md` §7): round limit, time-to-L30 target, bench incentive. Next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -39,6 +39,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0014 — 2026-12-21 — Progression and balance validation pass (director directive; no value changed)
+- Task: validation of DES-007 (sim tool + 7 raw output files + decision report; 4 files because tool, outputs and report are one analysis)
+- Changed: documentation/design/progression_balance_review.md, documentation/design/balance/{proto_sim.py,review_runs.py,report.md,out/*.md}, documentation/decisions.md (D-DES-012), documentation/known_issues.md (KI-DES-015…017), documentation/handoff/{design,art,engineering}.md
+- Why: the director asked for evidence before any change to EXP, distribution, rarity, stalemate, farming and challenger rules
+- Affects: ENG — stalemate decision still needed before ENG-008 (recommended: round 40 + HP % tie-break); sim tool is not `tools/balance_sim`. ART — none
+- Ack: none new
+- Verified: sim reproduces the earlier mirror numbers with no rules; every figure in the review is from `balance/out/`; all review table values re-checked against those files and two text claims corrected
+- Not done: nothing run on the real engine; bench-share option, gap scaling and rule C are described, not adopted; time-to-L30 target, PvP draw handling and challenger team are open; GDD, data and `combat_rules.md` unchanged
 ### H-ENG-0021 — 2026-12-21 — [posted by ENG at the director's request] ENG-005: ledger package and reconciliation (no action for DES)
 - Task: dev edge runbook, then ENG-005
 - Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
