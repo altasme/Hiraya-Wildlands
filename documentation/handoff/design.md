@@ -44,6 +44,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0032 — 2026-12-21 — Reconcile ART VFX review (D-DES-027)
+- Task: reconcile `documentation/art/vfx_prototype_review.md` with `vfx_review.md`
+- Changed: documentation/design/vfx_review.md (§11), decisions.md (D-DES-027), handoffs (From DES)
+- Affects: ART — softer Guard shield allowed if Guard/Defend stay distinct; fix KI-DES-026 reference to Q-V1/KI-DES-030; ENG — R-ART-012 and outline approved
+- Verified: docs only; no rule or value changed
+- Not done: DES re-review after ENG fixes C1–C9; Q-V1 open
 ### H-DES-0031 — 2026-12-21 — Tamer is off-screen in battle (D-DES-026)
 - Task: record the director's answer to Q-VFX-1
 - Changed: documentation/design/vfx_review.md (Q-VFX-1 closed, V6), decisions.md (D-DES-026), handoffs

@@ -137,7 +137,22 @@ Not requiring approval (DES authority, PROPOSED): corrections C1–C14, requirem
 - **Do not:** draw any capture container; call it a throw; expand the other ten element recipes until C1–C9 are done and DES re-reviews; add a visible effect that a rule does not have (crit, accuracy, row bonuses); change the number of stage slots.
 - **Re-review:** DES re-checks after C1–C9 with a new recording that includes Guard + Defend stacking, a Poison tick, a Stun skip, a player-side faint and a capture with two wild Beasts.
 
-## 11. Change log
+## 11. Reconciliation with the ART review (H-ART-0054, `documentation/art/vfx_prototype_review.md`)
+ART reviewed stills only (not the recording, nothing run in Godot). DES watched the recording (33 s; ART and the README say 55 s, C13). Positions below are PROPOSED presentation rules; no combat rule changes.
+| ART point | DES position |
+|---|---|
+| Physical / Flora / heal / Terra ring consistent; Flora burst capped at ~70% of target height | **Approved** (presentation only). Strength stays shown by the ▲/▼ tag and text, never by burst size alone (A3). |
+| Terra ring: new `vfx_ringground.png`, normal blend, ENG change R-ART-012 | **Approved**, ENG presentation change only. |
+| Guard shield: flat gold oval; soften, opacity ~0.5, tint by element | **Approved with conditions.** Softening is fine. Guard and Defend must stay distinguishable (C1) and Guard keeps a persistent icon + turns (C2). An element tint must not encode anything (not a strength cue) and must not make Guard and Defend look alike; if unsure use a neutral tint. |
+| Damage numbers: 2 px dark outline/shadow; font [VERIFY] | **Approved**, same as C14 (contrast). Tag keeps mark + text, not colour alone. |
+| Capture/defeat not reviewable | Agreed. The capsule device is **Q-V1 / KI-DES-030** (ART cites KI-DES-026, which is the desk-test findings entry; ART to correct the reference). No device is drawn. |
+| Wide/tall sprites (Sailback ~2x slot, Hoodfang tall) | Slot width is presentation only; each side keeps **3 slots** (§7). A wide sprite may overlap slot margins but must not imply extra slots; size class does not change row. Min ~1.5 cm back-row on phone (§6). |
+| "Terra misses fliers?" (Glimmerbat) | **No such rule exists.** Element modifier only; no flying/ground rule. ART/ENG must not draw a "miss" read. A flier-miss mechanic would be a new rule: director decision, not made. |
+| Accessibility (shake/flash), colour-blind | Open. DES requirement: every cue has a non-colour, non-flash alternative (text/mark/icon); shake and flash switchable. Owner ENG/ART. |
+No new open question; no approval needed beyond §9.
+
+## 12. Change log
 | Date | Change |
 |---|---|
 | 2026-12-21 | Created from the ENG-018 prototype review |
+| 2026-12-21 | §11 reconciliation with ART review H-ART-0054 (D-DES-027) |
