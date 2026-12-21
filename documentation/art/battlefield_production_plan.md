@@ -2,6 +2,8 @@
 
 Status: **background A is approved as the visual direction only** (director). This plan is the pre-production submission: nothing here is final art, the mockups are not final UI, and the 3×3 layout is a proposed formation concept, not a combat rule (active 3, party 6, NPC cap 3 unchanged; formation framework approved in principle, future stages not approved for implementation). **No credits were spent for this submission** (55 of 250 used, 195 left; the 6-credit approval for concepts is closed with 3 used).
 
+> **UPDATE H-ART-0073 (director, VS-1 formation decision):** the approved VS-1 production target is **3 positions per side (Front/Mid/Back), 1 Beast each, 3 active per side; formation chosen before combat and locked once combat starts; no mid-battle repositioning.** The 3x3 layouts and mockups in this plan (P2) are a **future stress test only**; P1 is the primary VS-1 visual reference subject to validation; P3/P4 are diagnostics, not production layouts. Nothing in this plan changes Beast proportions, spacing, scale or dimensions. See `vs1_formation_art_direction.md`.
+
 ## 1. Final battlefield composition (slot-count-agnostic)
 Reference images: `documentation/art/ui/ui_battlefield_zones_v4.png` (zones), `ui_battle_vs1_v4.png`, `ui_battle_vs1_android_v4.png` (VS-1, 3 active per side), `ui_battle_3x3_desktop_v4.png`, `ui_battle_3x3_android_v4.png` (3×3 ceiling).
 | Zone (1080 px canvas) | Height band | Content | Rules for the painted art |

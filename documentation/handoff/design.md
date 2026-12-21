@@ -557,3 +557,7 @@
 - Affects: superseded
 - Verified: n/a
 - Not done: superseded
+
+#### From ART (H-ART-0073, 2026-12-21): approved VS-1 formation, art direction
+- Art direction for the approved formation (3 positions per side, 1 per position, chosen before combat, locked at start, no mid-battle repositioning) is in `documentation/art/vs1_formation_art_direction.md`. P1 stays the primary VS-1 reference; P2 is a future 3x3 stress test only; P3/P4 are not production layouts. No proportion, spacing, scale or dimension change until DES requirements and ENG's Redmi 14C viewport measurements are reconciled.
+- Asks: R-ART-018 (DES): define the pre-battle formation-selection flow, validity rules and lock moment; R-ART-019: confirm the fainted Beast stays visible in its slot (no fade-out), which conflicts with the current `combat_vfx_spec.md` faint row.
