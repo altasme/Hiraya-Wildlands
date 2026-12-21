@@ -1,0 +1,131 @@
+# ENG-006b. HTTP client for the Hiraya API (presentation layer only: it sends commands and returns server results).
+# Every call returns {ok, status, data, code, message, field}. Tokens live here; Session persists the refresh token.
+class_name ApiClient
+extends Node
+
+signal tokens_changed
+signal session_expired
+
+const DEFAULT_BASE_URL := "http://localhost/api"
+
+var base_url: String = DEFAULT_BASE_URL
+## Replaceable for tests: (method: String, url: String, headers: PackedStringArray, body: String) -> {status: int, text: String}.
+## status 0 means the network failed.
+var transport: Callable = Callable(self, "_http_transport")
+var access_token: String = ""
+var refresh_token: String = ""
+
+func _init() -> void:
+	var env := OS.get_environment("HIRAYA_API_URL")
+	base_url = env if env != "" else str(ProjectSettings.get_setting("hiraya/api_base_url", DEFAULT_BASE_URL))
+
+func set_tokens(pair: Dictionary) -> void:
+	access_token = str(pair.get("accessToken", ""))
+	refresh_token = str(pair.get("refreshToken", ""))
+	tokens_changed.emit()
+
+func clear_tokens() -> void:
+	access_token = ""
+	refresh_token = ""
+	tokens_changed.emit()
+
+# --- endpoints -------------------------------------------------------------
+
+func register(email: String, password: String) -> Dictionary:
+	var r := await _call("POST", "/auth/register", {"email": email, "password": password}, false)
+	if r.ok:
+		set_tokens(r.data)
+	return r
+
+func login(email: String, password: String) -> Dictionary:
+	var r := await _call("POST", "/auth/login", {"email": email, "password": password}, false)
+	if r.ok:
+		set_tokens(r.data)
+	return r
+
+func logout() -> Dictionary:
+	var r := await _call("POST", "/auth/logout", null, true)
+	clear_tokens()
+	return r
+
+func me() -> Dictionary:
+	return await _call("GET", "/me", null, true)
+
+func name_available(name: String) -> Dictionary:
+	return await _call("GET", "/tamer/name-available?name=" + name.uri_encode(), null, true)
+
+func create_tamer(tamer_name: String, appearance: Dictionary) -> Dictionary:
+	return await _call("POST", "/tamer", {"name": tamer_name, "appearance": appearance}, true)
+
+## Exchanges the refresh token for a new pair. Returns true on success.
+func refresh() -> bool:
+	if refresh_token == "":
+		return false
+	var r := await _call("POST", "/auth/refresh", {"refreshToken": refresh_token}, false)
+	if r.ok:
+		set_tokens(r.data)
+		return true
+	if r.status == 401:
+		clear_tokens()
+		session_expired.emit()
+	return false
+
+# --- internals -------------------------------------------------------------
+
+func _call(method: String, path: String, body: Variant, auth: bool) -> Dictionary:
+	var r := await _send(method, path, body, auth)
+	if auth and r.status == 401 and refresh_token != "":
+		if await refresh():
+			r = await _send(method, path, body, auth)
+		else:
+			session_expired.emit()
+	return r
+
+func _send(method: String, path: String, body: Variant, auth: bool) -> Dictionary:
+	var headers := PackedStringArray(["accept: application/json"])
+	var payload := ""
+	if body != null:
+		headers.append("content-type: application/json")
+		payload = JSON.stringify(body)
+	if auth and access_token != "":
+		headers.append("authorization: Bearer " + access_token)
+	var raw: Dictionary = await transport.call(method, base_url + path, headers, payload)
+	return parse_response(int(raw.get("status", 0)), str(raw.get("text", "")))
+
+## Turns a status and body into the result dictionary. Static so it can be tested without a transport.
+static func parse_response(status: int, text: String) -> Dictionary:
+	var out := {"ok": false, "status": status, "data": null, "code": "", "message": "", "field": ""}
+	if status == 0:
+		out.code = "network"
+		out.message = "Cannot reach the server."
+		return out
+	var parsed: Variant = null
+	if text != "":
+		parsed = JSON.parse_string(text)
+	if status >= 200 and status < 300:
+		out.ok = true
+		out.data = parsed
+		return out
+	if parsed is Dictionary and (parsed as Dictionary).get("error") is Dictionary:
+		var e: Dictionary = parsed.error
+		out.code = str(e.get("code", "error"))
+		out.message = str(e.get("message", "Something went wrong."))
+		out.field = str(e.get("field", ""))
+	else:
+		out.code = "http_%d" % status
+		out.message = "Unexpected server response (%d)." % status
+	return out
+
+func _http_transport(method: String, url: String, headers: PackedStringArray, body: String) -> Dictionary:
+	var http := HTTPRequest.new()
+	add_child(http)
+	var methods := {"GET": HTTPClient.METHOD_GET, "POST": HTTPClient.METHOD_POST}
+	var err := http.request(url, headers, methods.get(method, HTTPClient.METHOD_GET), body)
+	if err != OK:
+		http.queue_free()
+		return {"status": 0, "text": ""}
+	var res: Array = await http.request_completed
+	http.queue_free()
+	if int(res[0]) != HTTPRequest.RESULT_SUCCESS:
+		return {"status": 0, "text": ""}
+	return {"status": int(res[1]), "text": (res[3] as PackedByteArray).get_string_from_utf8()}
