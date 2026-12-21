@@ -89,12 +89,15 @@ describeDb("battle service (ENG-010a)", () => {
     expect(await code(svc.start(acct, cfg({ seed: 8 })))).toBe("battle_in_progress");
   });
 
-  it("two commands with the same seq at once: one wins, one is stale", async () => {
+  it("two identical commands at once: applied once, the duplicate gets the stored result; a different command with that seq is stale", async () => {
     const acct = await newAccount(db().client);
     const { view } = await svc.start(acct, cfg());
     const cmd: Command = { type: "defend", uid: view.state.current!, seq: view.seq };
-    const res = await Promise.all([code(svc.command(acct, view.id, cmd)), code(svc.command(acct, view.id, cmd))]);
-    expect(res.sort()).toEqual(["no_error", "stale_command"]);
+    const [x, y] = await Promise.all([svc.command(acct, view.id, cmd), svc.command(acct, view.id, cmd)]);
+    expect(x.events).toEqual(y.events);
+    expect(x.view.seq).toBe(y.view.seq);
+    expect((await svc.resume(acct, view.id)).seq).toBe(x.view.seq);   // applied once
+    expect(await code(svc.command(acct, view.id, { type: "flee", uid: view.state.current!, seq: view.seq }))).toBe("stale_command");
   });
 
   it("logs every action with contiguous seq, and the log replays to the stored state", async () => {

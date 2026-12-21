@@ -143,6 +143,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect((await rows(a))[0]).toMatchObject({ id, status: "expired", phase: null });
     expect(await code(battles.confirm(a, id))).toBe("encounter_expired");
     expect(await battles.active(a)).toBeNull();
+    expect((await q("SELECT count(*)::int AS n FROM battle_settlements WHERE battle_id = $1", [id]))[0].n).toBe(0);   // an expired encounter settles nothing
     expect((await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [id]))[0].n).toBe(0);   // never played: no EXP, no loot, no defeat
   });
 
@@ -206,6 +207,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const ended = await rows(a);
     expect(ended).toHaveLength(1);
     expect(ended[0]).toMatchObject({ status: "ended", phase: null });
+    expect((await q("SELECT count(*)::int AS n FROM battle_settlements WHERE battle_id = $1", [id]))[0].n).toBe(1);   // settled exactly once (0015)
     const logN = (await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [id]))[0].n;
     expect(await code(battles.confirm(a, id))).toBe("no_error");               // idempotent: returns the finished battle
     expect(await code(battles.command(a, id, { type: "defend", uid: "x", seq: won.seq }))).not.toBe("no_error");   // no command can be applied (and rewarded) again

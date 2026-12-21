@@ -29,6 +29,8 @@ export const WILD_IDLE_MS = 10 * 60 * 1000;
 interface Row { id: string; account_id: string; context: BattleContext | null; kind: string; status: "setup" | "active" | "ended" | "expired"; phase: "pending" | "setup" | null; habitat: string | null; created_at: Date; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
 type Entry = { seq: number; actor: "player" | "ai" | "system"; command: unknown; events: BattleEvent[] };
 const MAX_AI_STEPS = 1000;
+/** key-sorted copy so a jsonb round trip compares equal */
+const canon = (v: unknown): unknown => Array.isArray(v) ? v.map(canon) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, canon(x)])) : v;
 
 export class BattleService {
   private readonly pool: pg.Pool;
@@ -183,8 +185,10 @@ export class BattleService {
       const r = await c.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2 FOR UPDATE", [battleId, accountId]);
       const row = r.rows[0];
       if (!row) throw new BattleError("not_found", 404, "no such battle");
-      if (row.status === "ended") throw new BattleError("battle_over", 409, "the battle has ended");
       if (row.status === "setup") throw new BattleError("battle_not_started", 409, "confirm the formation first");
+      const again = await this.replayed(c, row, cmd);   // a retry after a lost response: the original result, nothing applied twice
+      if (again) { await c.query("COMMIT"); return again; }
+      if (row.status === "ended") throw new BattleError("battle_over", 409, "the battle has ended");
       // Positions are locked once combat begins (D-DES-035): refused by the engine too, but named here so no path can reorder a started battle.
       const state = row.state;
       if (!state.current || state.units[state.current]?.side !== "player") throw new BattleError("not_your_turn", 409, "it is not your turn");
@@ -245,7 +249,22 @@ export class BattleService {
   }
 
   private async ended(c: pg.PoolClient, row: Pick<Row, "id" | "account_id" | "kind" | "context">, result: BattleResult, state: BattleState): Promise<void> {
+    // The settlement row is the idempotency key (migration 0015): only the transaction that inserts it runs the settlement hooks (EXP/HP, capture Beast, NPC/POI state).
+    const first = await c.query("INSERT INTO battle_settlements (battle_id, account_id, outcome, result, settled_at) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (battle_id) DO NOTHING", [row.id, row.account_id, result.outcome, result, this.now()]);
+    if (first.rowCount !== 1) return;
     if (this.onEnd) await this.onEnd(c, { battleId: row.id, accountId: row.account_id, kind: row.kind, context: row.context, result, state, at: this.now() });
+  }
+
+  /** A retried command (same seq, same content) that was already applied gets the stored events back instead of an error or a second application. */
+  private async replayed(c: pg.PoolClient, row: Row, cmd: Command): Promise<{ view: BattleView; events: BattleEvent[] } | null> {
+    const seq = (cmd as { seq?: unknown }).seq;
+    if (typeof seq !== "number" || seq >= row.seq) return null;
+    const logged = await c.query<{ seq: number; actor: string; command: unknown; events: BattleEvent[] }>("SELECT seq, actor, command, events FROM battle_log WHERE battle_id = $1 AND seq >= $2 ORDER BY seq", [row.id, seq]);
+    const first = logged.rows[0];
+    if (!first || first.seq !== seq || first.actor !== "player" || JSON.stringify(canon(first.command)) !== JSON.stringify(canon(cmd))) return null;
+    const events: BattleEvent[] = [...first.events];
+    for (const e of logged.rows.slice(1)) { if (e.actor === "player") break; events.push(...e.events); }
+    return { view: this.fromRow(row), events };
   }
 
   private view(id: string, kind: string, state: BattleState): BattleView {

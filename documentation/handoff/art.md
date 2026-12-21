@@ -95,6 +95,8 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0048 — 2026-12-21 — [posted by ENG at the director's request] Idempotent battle resolution and settlement (D-ENG-041)
+- Server only: a retried final command returns the original result and every battle settles (EXP, capture, NPC/POI state) exactly once via a keyed settlement record; harvest was already idempotent. No design or art values changed.
 ### H-ENG-0047 — 2026-12-21 — [posted by ENG at the director's request] U1 encounter persistence implemented on the server (D-ENG-040)
 - Cancel of a wild habitat encounter now returns the same encounter (id, species, level, seed) to Pending; no reroll, counters untouched. Expiry (zone exit, 10 min, NPC/POI start) follows DES §9.5 as approved in D-DES-038; the four-step spacing applies after expiry. NPC/POI cancel leaves state unchanged. Client screens not built yet (KI-ENG-041). Tests: 10 new server tests, 428 pass. No art or design values changed.
 ### H-ENG-0046 — 2026-12-21 — [posted by ENG at the director's request] VS-1 formation: saved formation, setup/confirm/cancel, server-side lock (D-ENG-039)
