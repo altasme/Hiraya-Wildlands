@@ -1,28 +1,74 @@
 # Handoff — Game Art & Animation Production
 
 ## 1. Current state
-- Working on: nothing yet (department not started)
-- Ready for others: nothing yet
-- Blocked by: nothing
-- Next task: ART-001 (style guide v0) and ART-002 (asset spec sheet)
+- Working on: ART-006 part 1 (GameLabStudio Pro production plan) and ART-002 (asset spec v0.1), both drafted
+- Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
+  `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
+- Blocked by: R-ART-003 (director must verify GameLabStudio Pro limits and terms) · R-ART-001 (Beast briefs) ·
+  ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
+- Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
+- Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
+- Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
-| R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in ART brief §7) | ART-004, ART-006 | open |
-| R-ART-002 | ENG | Confirm base resolution, stretch mode and max texture size | ART-002 | open |
+| R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in DESIGN.md §7), incl. size class S/M/L and part notes. Use `beast_ph_01`…`08` until then | ART-004, ART-006 | open |
+| R-ART-002 | ENG | Confirm the **[ENG]** items in `documentation/art/asset_spec.md` | ART-002 v1.0 | **partly answered** (H-ENG-0008): 1920×1080, `canvas_items`/`expand`, max texture 2048×2048, Godot 4.8-stable, Compatibility renderer. Still open: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill |
+| R-ART-003 | DIR | Verify GameLabStudio Pro in the account and Terms: checklist in `production_plan.md` §2.3 (credits, cost per op, resolution, transparency, style reference, inpaint, license, rollover, $20 scope, operator) | ART-004, ART-006 | open |
+| R-ART-004 | DES | VS-1 counts not in GDD §2.2: Tamer creation options (bodies/hairs/outfits), NPC dialogue portraits yes/no, Trainer Center interior yes/no | ART-005, ART-009, tracker | open |
 
 ## 3. Notes for other departments
 ### For DES
-- Every Beast must pass a silhouette test (readable as a solid black shape at 64 px). Design briefs
-  should describe silhouette and body plan, not only colors.
+- Every Beast must pass a silhouette test (readable as a solid black shape at 64 px). Briefs should describe
+  silhouette and body plan, not only colors, and give a size class (S 360 / M 420 / L 480 px battle height).
+- Art is now produced with GameLabStudio Pro (AI-assisted, D-ART-001). "Must not resemble" lines in briefs matter
+  more than before: generated output can drift toward existing franchises.
 ### For ENG
-- Beast rigs will be `.tscn` scenes with an AnimationPlayer whose clips are named exactly
-  `idle`, `attack`, `cast`, `hit`, `faint`, `capture`, under `client/assets/beasts/<beast_id>/`. Origin at the feet, facing right.
+- Asset spec v0.1 is at `documentation/art/asset_spec.md`. The rig contract (§3.1) adds `Marker2D` nodes `fx_hit`,
+  `fx_cast`, `fx_status` and method keys `anim_event("impact")` / `anim_event("release")` in `attack` / `cast`.
+  Tell me if you'd rather use another hook.
+- Clips stay exactly `idle`, `attack`, `cast`, `hit`, `faint`, `capture` (+ optional `victory`). A failed capture
+  uses `hit` + VFX; no 7th clip.
+- I'll put nothing under `client/` until ENG-001 has merged.
 ### For ART
-- (own notes)
+- Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 ## 4. Log
+### H-ART-0005 — 2026-12-21 — Merged to main; ENG answer to R-ART-002 logged
+- Task: housekeeping (director: "always merge to main")
+- Changed: documentation/handoff/art.md. Merge of `claude/relaxed-galileo-0f2r49` into `main` (conflicts in decisions.md, known_issues.md, GDD, design.md, art.md resolved: shared files keep both departments' rows; the GDD and design.md are DES's versions; art.md is ART's)
+- Why: director standing rule; `main` was created by DES at `a7188e3` (D-DES-006)
+- Affects: ENG — ART files are now on `main` (`documentation/art/`). KI-ART-001's "no `main`" caveat no longer applies; the branch name deviation remains
+- Ack: H-ENG-0008 (R-ART-002 answered in part: resolution, stretch, 2048 max texture, Godot 4.8-stable); H-DES-0006 (R-ART-001 goes to DES-005; R-ART-004 open)
+- Verified: `git ls-remote origin refs/heads/main` = merge head after push; no conflict markers left in the shared files
+- Not done: ART-001 style guide; Option A approval; R-ART-003; remaining [ENG] items; ART-003 (needs ENG-001 on `main`)
+
+### H-ART-0004 — 2026-12-21 — Session handoff note
+- Task: session handoff
+- Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
+- Why: the session is ending; the next ART session needs the director direction, the pending answers and the environment facts in one place
+- Affects: none
+- Verified: paths and IDs cross-checked against the repo files
+- Not done: same as H-ART-0003; Option A approval and R-ART-003 still awaited
+
+### H-ART-0003 — 2026-12-21 — GameLabStudio Pro production plan, asset spec v0.1, tracker
+- Task: ART-006 (part 1), ART-002; baseline import
+- Changed: documentation/art/production_plan.md, documentation/art/asset_tracker.md, documentation/art/asset_spec.md,
+  documentation/handoff/art.md, documentation/decisions.md (D-ART-001…004), documentation/known_issues.md
+  (KI-ART-001…006, KI-07 update). Separate earlier commit: unmodified import of the director's 15 baseline documentation files
+- Why: client direction 2026-12-21 — GameLabStudio Pro is the art tool with a $20 subscription budget; verify limits;
+  document gaps; branch deviation; fix the R-ART-001 template reference
+- Affects: ENG — review asset_spec [ENG] items (R-ART-002); `validate_assets` (ENG-012) should check the rig
+  contract in asset_spec §3.1–3.2. DES — R-ART-004 counts; briefs need a size class. DIR — R-ART-003 checklist;
+  `[CLIENT]` items KI-ART-002, KI-ART-003, KI-ART-005; brief wording KI-ART-006
+- Ack: R-ENG-001 (answered by asset_spec v0.1, pending ENG confirmation); R-DES-003 (estimate of 33 ops per Beast;
+  ₱ quote waits for R-ART-003 and ART-004)
+- Verified: estimate arithmetic cross-checked between plan §4 and tracker totals. The vendor site couldn't be reached;
+  Pro figures come from third-party listings only (sources in production_plan §2.1)
+- Not done: Pro Plan verification; ₱ cost per Beast; style guide (ART-001); placeholders (ART-003, waits on ENG-001);
+  any generated or rigged asset; `client/assets/_licenses.md` (created with the first asset)
+
 ### H-ART-0002 — 2026-12-21 — Paths and clip list updated
 - Task: setup
 - Changed: documentation/departments/ART.md, documentation/handoff/art.md
