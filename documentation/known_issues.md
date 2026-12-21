@@ -16,3 +16,9 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-09] MINOR [CLIENT] Platforms not stated in v1 (Q-T1) — open
 - [KI-10] MINOR [Director] Uploaded CLAUDE.md lists other projects (LWB, GoB); repo CLAUDE.md adapted — confirm director name — open
 - [KI-11] closed — v2 "Legal Gate LG-1" removed as a development blocker per client direction 2026-12-21 (D-14)
+
+## ENG (2026-12-21)
+- [KI-ENG-001] MAJOR [Director] `main` does not exist on GitHub; the handoff protocol (PRs to `main`, other departments pulling `main`) can't start until the baseline is on `main` (D-ENG-008) — open
+- [KI-ENG-002] MAJOR [DES] Damage rounding/order in GDD §8.10 ambiguous; provisional floor-every-step rule D-ENG-004 until R-ENG-003 is answered — open
+- [KI-ENG-003] MINOR [ENG] GdUnit4 v6.2.3 lists support up to Godot 4.8.dev7, not 4.8-stable. Verified locally: suite runs on 4.8-stable, passing tests exit 0, a failing test exits 100. Upgrade when a release lists 4.8-stable — open
+- [KI-ENG-004] MINOR [ENG] CI workflow verified by running each job's commands in a clean copy locally; it has not yet run on GitHub Actions — open

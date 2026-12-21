@@ -37,6 +37,15 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 ## 4. Log
+### H-ENG-0006 — 2026-12-21 — Architecture corrections approved by the director
+- Task: setup (director instructions items 2–4)
+- Changed: documentation/TECHNICAL_ARCHITECTURE.md, documentation/implementation_status.md, documentation/decisions.md, documentation/known_issues.md
+- Why: ledger rows need a per-action idempotency key that allows several entries (D-ENG-006); withdrawal fee/minimum move to economy config (D-ENG-007); damage rounding provisional (D-ENG-004)
+- Affects: DES — answer R-ENG-003 (rounding) and include the R-ENG-004 fields in DES-003. ART — none.
+- Verified: n/a (documents)
+- Not done: none of this is coded yet (ENG-004/005/008/021); D-ENG-004 stays provisional until DES answers
+
+
 ### H-ENG-0005 — 2026-12-21 — ENG-001c: CI runs both suites
 - Task: ENG-001c
 - Changed: .github/workflows/ci.yml, client/test/smoke_test.gd (+ .uid)
