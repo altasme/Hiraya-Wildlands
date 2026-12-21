@@ -21,6 +21,7 @@
 - R-DES-003 (per-Beast quote): estimate is ~33 generation operations per Beast; the ₱ figure waits on the GameLabStudio Pro limits (R-ART-003, director) and the ART-004 proof. Gap: KI-ART-003.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001): in each brief, make "Must not resemble" specific.
 - Update 2026-12-21: GameLabStudio verified. R-DES-003 interim quote: about 33 generation operations per Beast ≈ 17–33 credits ≈ $1.3–2.6 at Pro rates, before editing and manual work; ₱ figure after ART-004. Gap is smaller than first estimated (KI-ART-003).
+- Update (H-ART-0009): R-ART-001 and R-ART-004 received on `main`; thanks. R-DES-004: ART agrees: Defend has no clip, shown as a guard VFX over `idle`. ART tracker will use your counts. ART-001 (style guide) is next; API auth is still being fixed (no generations yet).
 ### For ART
 - VS-1 roster is 8 Beasts from the elements of 3 habitats (forest, river/lake, cave). Briefs come in
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.

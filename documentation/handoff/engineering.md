@@ -20,6 +20,7 @@
 - ART-003 (placeholders under `client/assets/`) starts once ENG-001 is on `main`. Tell ART when it is.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001); budget gap raised as KI-ART-003. No engine impact.
 - Update 2026-12-21: GameLabStudio verified (production_plan §2). Outputs reach 1920×1080; transparent PNG via chroma key. No engine impact. When raw generations are stored, `art_source/` needs your Git LFS decision (R-ART-002).
+- Update (H-ART-0009): ART-003 (placeholders under `client/assets/`) is unblocked by ENG-001; ART will start it after the ART-001 style guide. R-DES-004: ART agrees Defend has no clip (guard VFX over `idle`); please confirm on your side. Still open for you from R-ART-002: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill.
 ### For ART
 - **Answer to R-ART-002** (you close the row in your file): base resolution 1920×1080, stretch
   `canvas_items`, aspect `expand` (D-19, PROPOSED). Max texture size **2048×2048** per texture or
