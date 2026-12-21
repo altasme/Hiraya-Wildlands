@@ -4,8 +4,7 @@
 - Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
-- Blocked by: KI-ART-008 (director says the key secret is fixed; the new session must verify it with the free check in H-ART-0008) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
-  ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
+- Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -45,6 +44,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0011 — 2026-12-21 — API auth verified; first test image (T-001)
+- Task: setup + one style test
+- Changed: documentation/handoff/art.md, documentation/art/asset_tracker.md, documentation/known_issues.md
+- Why: director rotated the key; auth check passed; director approved up to 1 credit for one test
+- Affects: DIR — API images cost 1 credit each (no quality parameter); plan's 0.5 estimate applies to Studio only (unverified)
+- Verified: `POST /v1/generate/image`, 512x512, transparent_bg + chroma key; job completed in ~25 s, 1 credit debited, output RGBA PNG; the chroma-key download (magenta) and the auto background-removed download both came back. Visual check: original deer-fox forest creature, painterly, clean silhouette; the removed-background version has a faint light halo at the edges. Image kept in the session scratchpad only (not committed; art_source/LFS decision R-ART-002 pending)
+- Not done: ART-001 style guide; palette/seed notes for repeatability (API returned no seed); halo cleanup; Option A approval; the main merge (main is ahead of this branch)
+
 ### H-ART-0008 — 2026-12-21 — API key setup status for the next session
 - Task: setup (no generation run)
 - Changed: documentation/handoff/art.md, documentation/art/session_handoff.md, documentation/known_issues.md

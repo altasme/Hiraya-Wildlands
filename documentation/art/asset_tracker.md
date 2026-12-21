@@ -11,7 +11,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 0 | — | 250 | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 1 | — | 249 | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
@@ -48,7 +48,7 @@ The total includes the 20-op style reference set, which `production_plan.md` §4
 | Measure | Estimate | Actual |
 |---|---:|---:|
 | Ops per Beast (full set) | 33 | — |
-| Credits per op (by type) | image 0.5–1 (verified); generative fill unknown | — |
+| Credits per op (by type) | image 0.5–1 (verified); generative fill unknown | API `generate/image` 512x512 transparent: **1** (no quality parameter in the API; 0.5 low may be Studio-only). Test T-001, job 80074b0b, 2026-12-21 |
 | Operator hours per Beast | — | — |
 | ART hours per Beast (rig + 6 clips + import) | — | — |
 | Cost per Beast (₱, all-in) | — | — |
