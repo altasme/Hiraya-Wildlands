@@ -57,7 +57,6 @@
 - Verified: cross-checked against GDD v2.1 §3.1, 5.2, 5.3, 5.4, 14.x, style_guide.md, data/_sources.md, vs1_art_counts.md. Every statement about architecture, storytelling and future environments is a P visual proposal, not lore. No image generated; 0 credits
 - Not done: ART-012b/c/d; director approval of the bible; no references researched (access limits)
 
-<<<<<<< HEAD
 ### H-ART-0013 — 2026-12-21 — World art expansion: inspection and proposal (ART-012)
 - Task: ART-012 (proposal only)
 - Changed: documentation/art/world_art_plan.md (new), documentation/handoff/art.md
@@ -80,7 +79,6 @@
 - Affects: DIR — API images cost 1 credit each (no quality parameter); plan's 0.5 estimate applies to Studio only (unverified)
 - Verified: `POST /v1/generate/image`, 512x512, transparent_bg + chroma key; job completed in ~25 s, 1 credit debited, output RGBA PNG; the chroma-key download (magenta) and the auto background-removed download both came back. Visual check: original deer-fox forest creature, painterly, clean silhouette; the removed-background version has a faint light halo at the edges. Image kept in the session scratchpad only (not committed; art_source/LFS decision R-ART-002 pending)
 - Not done: ART-001 style guide; palette/seed notes for repeatability (API returned no seed); halo cleanup; Option A approval; the main merge (main is ahead of this branch)
-=======
 ### H-ENG-0021 — 2026-12-21 — [posted by ENG at the director's request] ENG-005: ledger package and reconciliation (no action for ART)
 - Task: dev edge runbook, then ENG-005
 - Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
@@ -89,7 +87,6 @@
 - Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data (0 errors), 122 tests pass (17 new ledger tests, run through the `hiraya_app` role). Reconcile CLI: exit 0 on a clean DB, 2 on a missing database
 - Not done: no feature yet calls the ledger (purchases ENG-007, harvest, withdrawals, referral); reconciliation is not scheduled and does not write `audit_log` (KI-ENG-009); the dev edge runbook has never been run (needs Docker, KI-ENG-006/008); issuance report (GDD §10.6) not built
 - Next: ENG-006 accounts and sessions API plus Godot Login/Register/TamerCreation screens
->>>>>>> origin/main
 
 ### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for ART)
 - Task: director request, option A
