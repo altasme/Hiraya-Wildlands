@@ -3,10 +3,15 @@
 import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
 import type pg from "pg";
 import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
+import { PurchaseError, type PaymentsService, type SandboxProvider } from "../../../packages/payments/src/index.ts";
 
 export interface AppOptions {
   pool: pg.Pool;
   accounts: AccountsService;
+  /** Purchases and webhooks. Omit to run without payments (routes answer 404). */
+  payments?: PaymentsService;
+  /** Dev only: enables POST /sandbox/pay, which plays the sandbox provider's "paid" webhook for your own purchase. */
+  sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
   trustProxy?: boolean;
   now?: () => number;
@@ -24,12 +29,14 @@ export function createApp(opts: AppOptions): RequestListener {
     loginEmail: new RateLimiter(10, 15 * 60_000, now), // per email: slows password guessing across addresses
     refresh: new RateLimiter(60, 15 * 60_000, now),
     tamer: new RateLimiter(30, hour, now),
+    purchase: new RateLimiter(60, hour, now),
   };
 
   return (req, res) => {
     handle(req, res).catch((err: unknown) => {
       if (err instanceof AuthError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof ValidationError) return send(res, 400, { error: { code: err.code, message: err.message, field: err.field } });
+      if (err instanceof PurchaseError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       if (err instanceof HttpError) return send(res, err.status, { error: { code: err.code, message: err.message } });
       console.error("api: unhandled error", err);
       send(res, 500, { error: { code: "internal", message: "something went wrong" } });
@@ -82,9 +89,43 @@ export function createApp(opts: AppOptions): RequestListener {
         const b = await body(req);
         return send(res, 201, { tamer: await accounts.createTamer(ctx, b["name"], b["appearance"]) });
       }
-      default:
+      case "POST /purchases": {
+        const pay = payments();
+        const ctx = await auth(req);
+        limit(limits.purchase, ctx.accountId);
+        const b = await body(req);
+        return send(res, 201, { purchase: await pay.createPurchase(ctx.accountId, { skuId: b["skuId"], targetId: b["targetId"], idemKey: b["idemKey"] }) });
+      }
+      case "POST /sandbox/pay": {
+        const pay = payments();
+        if (!opts.sandbox) throw new HttpError(404, "not_found", "no such route");
+        const ctx = await auth(req);
+        const b = await body(req);
+        const found = typeof b["purchaseId"] === "string" ? await pay.providerRef(ctx.accountId, b["purchaseId"]) : null;
+        if (!found || found.provider !== "sandbox") throw new HttpError(404, "not_found", "no such sandbox purchase");
+        const ev = opts.sandbox.simulate(found.ref, "paid");
+        const r = await pay.handleWebhook("sandbox", ev.headers, ev.rawBody);
+        return send(res, 200, { outcome: r.outcome });
+      }
+      default: {
+        const mPurchase = /^GET \/purchases\/([^/]+)$/.exec(route);
+        if (mPurchase) return send(res, 200, { purchase: await payments().getPurchase((await auth(req)).accountId, mPurchase[1]!) });
+        const mHook = /^POST \/webhooks\/([a-z0-9_-]{1,32})$/.exec(route);
+        if (mHook) {
+          const raw = await readRaw(req);
+          const headers: Record<string, string> = {};
+          for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string") headers[k] = v;
+          const r = await payments().handleWebhook(mHook[1]!, headers, raw);
+          return send(res, r.httpStatus, { outcome: r.outcome });
+        }
         throw new HttpError(404, "not_found", "no such route");
+      }
     }
+  }
+
+  function payments(): PaymentsService {
+    if (!opts.payments) throw new HttpError(404, "not_found", "no such route");
+    return opts.payments;
   }
 
   async function auth(req: IncomingMessage): Promise<AuthContext> {
@@ -118,8 +159,7 @@ function clientIp(req: IncomingMessage, trustProxy: boolean): string {
   return req.socket.remoteAddress ?? "unknown";
 }
 
-async function body(req: IncomingMessage): Promise<Record<string, unknown>> {
-  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) throw new HttpError(415, "unsupported_media_type", "send application/json");
+async function readRaw(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const c of req) {
@@ -127,9 +167,15 @@ async function body(req: IncomingMessage): Promise<Record<string, unknown>> {
     if (size > MAX_BODY) throw new HttpError(413, "body_too_large", "request body too large");
     chunks.push(c as Buffer);
   }
+  return Buffer.concat(chunks);
+}
+
+async function body(req: IncomingMessage): Promise<Record<string, unknown>> {
+  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) throw new HttpError(415, "unsupported_media_type", "send application/json");
+  const raw = await readRaw(req);   // may throw 413; must not be swallowed by the JSON catch below
   let parsed: unknown;
   try {
-    parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    parsed = JSON.parse(raw.toString("utf8"));
   } catch {
     throw new HttpError(400, "invalid_json", "body is not valid JSON");
   }

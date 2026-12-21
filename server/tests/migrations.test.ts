@@ -3,13 +3,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DIR, loadMigrations, migrate } from "../db/migrate.ts";
-import { createDatabase, describeDb, dropDatabase } from "./db_helper.ts";
+import { createDatabase, describeDb, dropDatabase, migrateLocked } from "./db_helper.ts";
 
 describe("loadMigrations", () => {
   const tmp = () => mkdtempSync(join(tmpdir(), "hw-mig-"));
   it("loads the repo migrations in order with checksums", () => {
     const m = loadMigrations();
-    expect(m.map((x) => x.version)).toEqual(["0001", "0002", "0003", "0004"]);
+    expect(m.map((x) => x.version)).toEqual(m.map((_, i) => String(i + 1).padStart(4, "0")));
+    expect(m.length).toBeGreaterThanOrEqual(5);
     expect(new Set(m.map((x) => x.checksum)).size).toBe(m.length);
   });
   it("rejects a badly named file, a gap and a duplicate number", () => {
@@ -34,10 +35,10 @@ describeDb("migrate (real Postgres)", () => {
       const first = await migrate(db.client);
       expect(first.applied).toEqual(loadMigrations().map((m) => m.name));
       const rows = (await db.client.query("SELECT version, checksum FROM schema_migrations ORDER BY version")).rows;
-      expect(rows.map((r) => r.version)).toEqual(["0001", "0002", "0003", "0004"]);
+      expect(rows.map((r) => r.version)).toEqual(loadMigrations().map((m) => m.version));
       const second = await migrate(db.client);
       expect(second.applied).toEqual([]);
-      expect(second.alreadyApplied).toHaveLength(4);
+      expect(second.alreadyApplied).toHaveLength(loadMigrations().length);
     } finally { await dropDatabase(db); }
   });
 
@@ -46,9 +47,9 @@ describeDb("migrate (real Postgres)", () => {
     cpSync(DEFAULT_DIR, dir, { recursive: true });
     const db = await createDatabase(null);
     try {
-      await migrate(db.client, loadMigrations(dir));
+      await migrateLocked(db.client, loadMigrations(dir));
       writeFileSync(join(dir, "0002_beasts_inventory.sql"), "-- edited\nSELECT 1;");
-      await expect(migrate(db.client, loadMigrations(dir))).rejects.toThrow(/0002_beasts_inventory.sql was changed after it was applied/);
+      await expect(migrateLocked(db.client, loadMigrations(dir))).rejects.toThrow(/0002_beasts_inventory.sql was changed after it was applied/);
     } finally { await dropDatabase(db); rmSync(dir, { recursive: true }); }
   });
 
@@ -57,9 +58,10 @@ describeDb("migrate (real Postgres)", () => {
     cpSync(DEFAULT_DIR, dir, { recursive: true });
     const db = await createDatabase(null);
     try {
-      await migrate(db.client, loadMigrations(dir));
-      rmSync(join(dir, "0004_app_role.sql"));
-      await expect(migrate(db.client, loadMigrations(dir))).rejects.toThrow(/0004_app_role.sql was applied but its file is missing/);
+      await migrateLocked(db.client, loadMigrations(dir));
+      const last = loadMigrations(dir).at(-1)!.name;
+      rmSync(join(dir, last));
+      await expect(migrateLocked(db.client, loadMigrations(dir))).rejects.toThrow(new RegExp(`${last} was applied but its file is missing`));
     } finally { await dropDatabase(db); rmSync(dir, { recursive: true }); }
   });
 
@@ -70,7 +72,7 @@ describeDb("migrate (real Postgres)", () => {
     writeFileSync(join(dir, "0002_bad.sql"), "CREATE TABLE half_done (id int); SELECT * FROM does_not_exist;");
     const db = await createDatabase(null);
     try {
-      await expect(migrate(db.client, loadMigrations(dir))).rejects.toThrow(/0002_bad.sql failed and was rolled back/);
+      await expect(migrateLocked(db.client, loadMigrations(dir))).rejects.toThrow(/0002_bad.sql failed and was rolled back/);
       const tables = (await db.client.query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")).rows.map((r) => r.table_name);
       expect(tables).toContain("ok_table");
       expect(tables).not.toContain("half_done");

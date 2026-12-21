@@ -255,6 +255,7 @@ Flow (TR):
 7. Refund/chargeback → `refunded`/`reversed` + compensating entries (Beast taming reversal policy is
    TBD, Q-P2) + commission reversals.
 Adapters: `SandboxProvider` (M0, VS-1), then the client's chosen provider (M4, Q-P1).
+Implementation (ENG-007, D-ENG-020): `server/packages/payments` (`PaymentsService`, `SandboxProvider`, `GameCatalog` interface) and `server/packages/data/src/skus.ts` (prices read from `data/skus` and `data/economy/taming.json`); migration 0005 (`purchases`, append-only `purchase_log` and `payment_events`, `feature_flags`). Routes (no `/api` prefix): `POST /purchases {skuId, targetId, idemKey}`, `GET /purchases/:id`, `POST /webhooks/:provider` (raw body, no login, signature only), dev-only `POST /sandbox/pay` (`SANDBOX_PAYMENTS=1`). Fulfilment runs as a ledger action keyed by the purchase id, so it happens exactly once; a failed fulfilment leaves the purchase `paid` and `reconcilePending()` retries it. A paid webhook whose amount differs from the price is stored and flagged, never fulfilled. A refund is recorded for review; nothing is taken back automatically (Q-P2). The referral hook (§11) is not wired (ENG-020).
 `payments_enabled` flag controls live providers.
 
 ## 10. Withdrawals
