@@ -44,6 +44,8 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.4 | 2026-12-21 | DES-006: §8.6 and §8.9 point to `documentation/design/cards.md` and `data/cards/`, `data/statuses/` (24 PROPOSED cards + Basic Attack, 6 statuses); status values unchanged |
 | v2.1.5 | 2026-12-21 | DES-001/003: §7.4 points to `data/elements/attack_table.json` and `documentation/design/elements.md`; §10 and App. B point to `documentation/design/economy_config.md` and `data/economy/`. No value changed |
 | v2.1.6 | 2026-12-21 | DES VFX review: §19 adds Q-V1 (capture device appearance). No rule or value changed |
+| v2.1.11 | 2026-12-21 | §5.1 step 3: encounter lifecycle values approved by the director (D-DES-038). No client-approved item changed; §19 Q-FM3 (client) stays open |
+| v2.1.10 | 2026-12-21 | §5.1 step 3: pending wild encounter persisted; cancel never rerolls (DIRECTOR-APPROVED, D-DES-037). No client-approved item changed |
 | v2.1.9 | 2026-12-21 | §8.3 formation rows updated with director answers (Switch allowed in the same position, cancel/return before confirming, enemy preview limits, fainted-Beast wording; D-DES-036). No client-approved item changed; §19 Q-FM3 (client) stays open |
 | v2.1.8 | 2026-12-21 | §8.3 formation setup and lock (DIRECTOR-APPROVED VS-1, D-DES-035); §8.8 Reposition not available in VS-1; §19 adds Q-FM3. No client-approved item changed |
 | v2.1.7 | 2026-12-21 | §8.3 note: director approved in principle a future staged formation ladder (D-DES-031). No rule or value changed; VS-1 values stay |
@@ -220,7 +222,7 @@ environmental conditions, encounter effects, related quests/discovery conditions
    `base_chance_percent` (P: 10%) + `pity_percent` (P: +3% per failed check, resets on encounter).
    Minimum spacing (P): no check in the first 4 steps after any battle.
 3. On success the server rolls rarity, then species, then level (habitat `level_range`), creates a
-   pending wild encounter and tells the client.
+   pending wild encounter and tells the client. **The pending encounter is persisted on the server with a stable identity; cancelling or exiting the pre-battle confirmation never rerolls or replaces it, and the player may resume it (DIRECTOR-APPROVED, D-DES-037 and D-DES-038: lifecycle, expiry and idempotent resolution, `ux/formation_setup.md` §9).**
 4. Client plays the encounter cue (particles, lighting change, sound, VFX — CA list), P: ≤1.0 s,
    then transitions to the battle interface.
 5. Battle (§8) with wild-battle options: capture and flee available.

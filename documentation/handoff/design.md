@@ -82,6 +82,18 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0044 — 2026-12-21 — Encounter lifecycle, U2–U6 approved (D-DES-038)
+- Task: record the director's approval and clarifications
+- Changed: documentation/design/ux/formation_setup.md (§2, §5, §8, §9), combat_rules.md (CR-01.9, CR-20), GDD §5.1 + change log v2.1.11, decisions.md (D-DES-038), known_issues.md (KI-DES-037), handoffs
+- Affects: ENG — wild encounter persistence (cancel → pending, battle seed at creation, one unresolved encounter, 10-minute/leave-zone expiry, four-step spacing, idempotent atomic resolution and reward settlement); U4 reason-code list; U5 timing; U6 confirm of corrected formation. ART — U2 silhouette with "?", U3 copy, U5 refill cue after the fade
+- Verified: docs only; no combat rule or value changed; cancellation vs expiration table added
+- Not done: ENG implementation (KI-DES-036 open); client question (GDD §19 Q-FM3) open and separate; final reason-code list, localised copy, silhouette look, expiry notification, telemetry fields
+### H-DES-0043 — 2026-12-21 — Encounter persistence after cancel; U2–U6 defaults (D-DES-037)
+- Task: document the director's U1 decision; prepare recommended defaults for U2–U6
+- Changed: documentation/design/ux/formation_setup.md (§2, §8, new §9), combat_rules.md (CR-01.9, CR-20), GDD §5.1 + change log v2.1.10, decisions.md (D-DES-037), known_issues.md (KI-DES-036), handoffs
+- Affects: ENG — wild cancel must keep the encounter (same id, attributes, battle seed), expiry per §9 once approved; D-ENG-039 currently deletes the setup battle; ART — confirmation view copy and unknown-entry look are implementation-level
+- Verified: docs only; read `server/tests/formation.test.ts` and D-ENG-039 to find the conflict; GDD §5.1 already says "pending wild encounter"; no combat rule or value changed
+- Not done: director approval of the §9 lifecycle values, the U2 field list and U6 behaviour; client expectation question (GDD §19 Q-FM3) stays open and separate; no implementation
 ### H-DES-0042 — 2026-12-21 — Formation answers applied; fainted wording reconciled (D-DES-036)
 - Task: apply the director's answers to Q-FM1–Q-FM5; reconcile fainted-Beast wording
 - Changed: documentation/design/ux/formation_setup.md (§2, §4, §8), combat_rules.md (CR-01.8, CR-13.5, CR-15.5), vfx_review.md (C7 reconciliation), GDD §8.3 + change log v2.1.9, decisions.md (D-DES-036), known_issues.md (KI-DES-035), handoffs
