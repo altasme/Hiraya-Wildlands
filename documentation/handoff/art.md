@@ -49,6 +49,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0015 — 2026-12-21 — ART-012b Environment Art Standards v0.1
+- Task: ART-012b
+- Changed: documentation/art/environment_art_standards.md (new), documentation/handoff/art.md
+- Why: director-approved sequence; standards must work for forest, river/lake and cave (§14 maps every rule to all three)
+- Affects: ENG — **please review and answer E-1…E-6** (ground method, y-sort/occlusion/fade, collision authoring, camera/min device, lighting/particles, texture budget); all technical conventions are PROPOSALS, none are adopted. DES — D-2 (encounter-zone look), D-4 (roads/bridges/camps placement)
+- Verified: checked against asset_spec §5–7, GDD §5.1, ART brief §5, world_art_bible. No image generated; 0 credits
+- Not done: ART-012c/d; ENG review; director approval
+
 ### H-ART-0014 — 2026-12-21 — ART-012a World Art Bible v0.1 (includes VS-1 regional bible)
 - Task: ART-012a
 - Changed: documentation/art/world_art_bible.md (new), documentation/handoff/art.md
