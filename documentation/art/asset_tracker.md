@@ -20,13 +20,13 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
 | style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
 | beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | **proof built, awaiting director review (H-ART-0029)**: T2 and M3 approved; 7 parts, rig, 6 clips, portrait, card in `client/assets/beasts/beast_ph_01/`; automated checks pass; seams and hidden-area fills are automatic (proof quality), no hand paint-over; hours not measured | 33 | 7 | 0 | 0 | 0 | part fills | no |
-| beast_ph_02 | Beast 2: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_03 | Beast 3: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_04 | Beast 4: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_05 | Beast 5: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_06 | Beast 6: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_07 | Beast 7: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
-| beast_ph_08 | Beast 8: full set | ART-010/011 | planned | 33 | 0 | 0 | 0 | 0 | part fills | no |
+| beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette approved: Sailback T3** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette approved: Scalewall re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |
+| beast_ph_07 | Beast 7: full set | ART-010/011 | **silhouette approved: Glimmerbat T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette approved: Stinkbloom re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |
 | tamer_base | Tamer paper-doll proof: 1 body, 1 hair, 1 outfit, 1 accessory, 4-dir idle and walk | ART-005 | planned | 48 | 0 | 0 | 0 | 0 | part fills | no |
 | tamer_options | Extra creation options (counts TBD by DES, R-ART-004) | ART-005+ | planned | 0–36 | 0 | 0 | 0 | 0 | — | no |
 | npc_tamers | 4 NPC Tamers incl. regional challenger (outfit + hair layers) | ART-009 | planned | 48 | 0 | 0 | 0 | 0 | — | no |
