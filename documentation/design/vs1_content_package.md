@@ -224,6 +224,15 @@ ART requests to DES still shown OPEN on ART's table: R-ART-001 and R-ART-004 wer
 ## 11. Next tasks (DES)
 N1 starter parity pass (S1 option B) with engine re-runs · N2 answer R-ART-005/008/009 line by line · N3 tile-level region layout · N4 Beast/NPC/habitat display-name decision with sources `[VERIFY]` (KI-DES-007) · N5 re-run the Warden formation and party-size sweeps at L7 on the engine (KI-DES-021).
 
+## 12. Answers to ART's playtest-package requests (H-ART-0075; added after merging `main`)
+All **P**; none changes a rule. ART may build on them; the director may change any.
+| ID | Answer |
+|---|---|
+| R-ART-020 backdrops | **3 backdrops, one per habitat** (forest, river/lake, cave), no shared fallback. A battle uses the backdrop of the zone where it starts: wild encounters by habitat; Scout = forest; Angler and Eel Pool = river; Prospector, Warden and Glimmer Hollow = cave. The hub has no encounters and no battles. The open centre of at least 280 game px (P, `battlefield_scale.md` R2) stays empty; positions and scale are unchanged until ENG's Redmi 14C measurements |
+| R-ART-021 hub scope | P0: Trainer Center exterior with a shop-counter prop, the three exit roads (forest west, river east via bridge, cave gate north) with signposts, spawn point. P1 (only if credits remain): two background buildings. No other NPC in the hub (the keeper in the quests is held with the quest system). NPC visual cues proposed by ART are accepted if they are function-based (hat, pack, tool); no named-group motif (DESIGN.md §4) |
+| R-ART-023 card anatomy | A card shows: **name** (longest is 15 characters with the `PH_` prefix, so a 16-character limit; shown without the prefix if DD-3 says so), **AP cost 0–3**, **element**, **power number** (none on pure buffs/heals), **target glyph** for non-default targets, **effect strip** (status or heal), **cooldown badge**. Effect text limit 24 characters ("Heal 15% max HP"). **Five** cards have cooldowns, not four: Ground Stomp 1, Bloom Haze 1, Shock Coil 2, Iron Guard 2, Rune Boon 2 (data). Target glyphs needed: `row_back`, `any`, `ally`, `all_allies`, `all_enemies` (`priority` is the default and needs none; `self` is unused by cards). Effect glyphs: Guard, Heal, Poison, Slow, Stun, Empower (Burn is a status badge only; no VS-1 card applies it). Elements: 7 (Flora, Terra, Venom, Aqua, Volt, Mecha, Arcane) plus none for Basic Attack. Cost gems for 0–3 (Basic Attack is 0; no card costs 4–5 in VS-1). "Guard on self" cards show the Guard glyph plus the attack, as ART says. **Dock vs detail:** the combat dock must show name, cost, element, target and effect glyphs, cooldown; card art is **not required in the dock** (legibility first) and may appear in the collection/detail view. **24 is final for the playtest; the level-20 slot stays empty** (KI-DES-008 default) |
+| R-ART-024 (director) | DES view only: option A (no new card art) is enough for play. DES does not decide credits |
+
 ## Change log
 | Date | Change |
 |---|---|

@@ -100,6 +100,7 @@
 - Changed: documentation/design/vs1_content_package.md, vs1_first_session.md, vs1_content_acceptance.md (new); data/items/item_essence_capsule.json (new, price PROPOSED); decisions.md (D-DES-039), known_issues.md (KI-DES-038…042), handoffs
 - Affects: ENG — capsule shop, starter kit, BC reward schema/settlement, species names in UI, hint cards, reason-code texts (R-ENG-014 answered), telemetry (R-DES-009), real region map. ART — habitat identities, NPC text, Trainer Center/Gate/POI props, formation wireframes
 - Verified: `npm run validate:data` 63 files, 0 errors, 5 warnings; scripts over data: 24 cards each used once, NPC rosters use only unlocked cards; engine runs (`tools/balance_sim`, my throwaway script) for S1; formation screenshots and client strings read. NOT run: Godot, server tests, any device
+- Also answered ART R-ART-020/021/023 (master §12; five cards have cooldowns, not four)
 - Not done: director decisions DD-1…DD-6; S1 fix (starter parity pass); tile-level region layout; line-by-line answers to R-ART-005/008/009; ENG/ART builds; Filipino text; no human playtest
 ### H-DES-0044 — 2026-12-21 — Encounter lifecycle, U2–U6 approved (D-DES-038)
 - Task: record the director's approval and clarifications
