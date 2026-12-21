@@ -68,13 +68,16 @@ Located in PH_Hub. Exterior only for art (R-ART-004 answer); services are menus.
 A Tamer battle has no capture and no flee (P). Rewards: BC (amounts TBD, first defeat is never damped, D-DES-014), EXP by rule A to surviving participants, defeated flag; rematch: ordinary NPCs after 24 h, regional challenger once (P).
 Common fields per NPC: roster (species, level, formation slot Front → Back, equipped cards), `player_party_cap`, element composition, `ai_profile`, trigger, rewards.
 
-`player_party_cap` (P, **DECISION**, KI-DES-020): the player brings at most this many Beasts. Evidence (§7): bench depth decides Tamer fights (challenger 3 Beasts: a player with 3 Beasts wins 46 %, with 6 Beasts 100 %). No NPC roster fits both a 3-Beast and a 6-Beast player, so VS-1 uses **cap 3** for all NPC Tamers. The player's full party is unchanged outside Tamer battles.
+`player_party_cap` (**CLIENT-APPROVED cap 3, D-DES-016**, KI-DES-020): the player brings at most this many Beasts. Evidence (§7): bench depth decides Tamer fights (challenger 3 Beasts: a player with 3 Beasts wins 46 %, with 6 Beasts 100 %). No NPC roster fits both a 3-Beast and a 6-Beast player, so VS-1 uses **cap 3** for all NPC Tamers. The player's full party is unchanged outside Tamer battles.
 
-### AI profiles (named, P)
-| Profile | Behaviour |
-|---|---|
-| `ai_simple` | each turn: if an ally is below 50 % HP and a heal card is affordable, heal it; otherwise use the strongest affordable damage card on the **front** enemy; never guards, never uses status cards deliberately, never uses Defend |
-| `ai_tactical` | scores each affordable card by expected damage (element, Guard, Empower included) plus status values (Poison, Slow, Stun, Guard, Empower, heal restored); prefers a kill; chooses `any`-target cards on the best target; falls back to Basic Attack; no Defend. This is the sim heuristic of `balance/proto_sim.py` |
+### AI profiles (ENG's engine names, D-ENG-022; D-DES-017)
+DES uses the engine's three profiles and defines none of its own (the earlier DES-sim names `ai_simple`/`ai_tactical` are retired). Heuristics are ENG's (PROPOSED): `aggressive` maximises expected damage (wild Beasts); `defensive` doubles heal and Guard value and Defends below half HP; `elemental` weights damage by the element multiplier squared.
+| NPC | `ai_profile` | Why |
+|---|---|---|
+| PH_Trail Scout | `aggressive` | simplest behaviour for the first Tamer fight; result is the same under all three (77 %) |
+| PH_River Angler | `defensive` | angler fights patiently; 67–70 % under any profile |
+| PH_Cave Prospector | `defensive` | 70 %; `aggressive` leaves a formation gap (85 % of sets winnable) |
+| PH_Gate Warden | `elemental` | the challenger should use matchups; 50 % vs an elemental player |
 
 ### 5.1 PH_Scout — forest, optional, introduces Tamer battles
 | Field | Value |
@@ -83,7 +86,7 @@ Common fields per NPC: roster (species, level, formation slot Front → Back, eq
 | Where / trigger | forest road 20 tiles from the hub; `challenges_on_sight` true (5-tile cone, P) |
 | Roster | **Front** 08 Stinkbloom L4 (cards: `card_petal_slap`) · **Mid** 02 Mudhorn L4 (`card_horn_ram`) (cards unlock at L1/5/12, so only the first card exists at L4; Basic Attack always) |
 | Elements | Flora, Terra; vs starters Flora/Terra/Venom: neutral to resisted (Venom beats Flora, Flora beats Terra) |
-| `player_party_cap` / AI | 3 / `ai_simple` |
+| `player_party_cap` / AI | 3 / `aggressive` |
 | Expected player level | 4 |
 
 ### 5.2 PH_Angler — river, optional
@@ -91,14 +94,14 @@ Common fields per NPC: roster (species, level, formation slot Front → Back, eq
 |---|---|
 | Roster | **Front** 04 Sailback L6 (`card_tail_lash`, `card_splash_dash`) · **Mid** 03 Hoodfang L6 (`card_venom_spit`, `card_fang_strike`) · **Back** 05 Sparkeel L6 (`card_static_bite`, `card_shock_coil`) |
 | Elements | Aqua, Venom, Volt |
-| Cap / AI / level | 3 / `ai_simple` / player L6 |
+| Cap / AI / level | 3 / `defensive` / player L6 |
 
 ### 5.3 PH_Prospector — cave road, optional
 | `npc_ph_03` PH_Cave Prospector | cave road outside the gate, interact |
 |---|---|
 | Roster | **Front** 04 Sailback L8 · **Mid** 02 Mudhorn L8 · **Back** 06 Scalewall L8 (first two cards of each: tail_lash/splash_dash, horn_ram/mud_guard, plate_bash/iron_guard) |
 | Elements | Aqua, Terra, Mecha |
-| Cap / AI / level | 3 / `ai_simple` / player L8 |
+| Cap / AI / level | 3 / `defensive` / player L8 |
 
 ### 5.4 PH_Warden — the regional challenger (opens the Cave Gate)
 | Field | Value |
@@ -107,7 +110,7 @@ Common fields per NPC: roster (species, level, formation slot Front → Back, eq
 | Where / trigger | in front of the Cave Gate; interact (no sight trigger); once per account |
 | Roster | **Front** 03 Hoodfang L8 (`card_venom_spit`, `card_fang_strike`) · **Mid** 06 Scalewall L8 (`card_plate_bash`, `card_iron_guard`) · **Back** 04 Sailback L8 (`card_tail_lash`, `card_splash_dash`) |
 | Elements | Venom, Mecha, Aqua; counters nothing in the starter trio, so the fight is won by composition, not by element |
-| Cap / AI | 3 / `ai_tactical` |
+| Cap / AI | 3 / `elemental` |
 | Expected player level | 8 (band 8 ± 1) |
 | Reward | first-defeat BC (TBD), EXP, opens the Cave Gate |
 | Note | The Warden's formation is part of the configuration: other orders of the same three Beasts give 4 % to 91 % player win rates (§7). Any change needs a re-test |
@@ -133,7 +136,7 @@ Overall: mean player win **51 %**, **100 %** of team sets have a winning formati
 | Check | Result |
 |---|---|
 | Player level (challenger L8) | L6 12 % · L7 29 % · L8 48 % · L9 79 % · L10 87 % · L11 97 % (steep: **about 25 points per level**) |
-| Challenger AI | `ai_tactical` 51 % player win; `ai_simple` 65 % (the profile matters) |
+| Challenger AI (DES sim, retired names) | tactical 51 % player win; simple 65 % (the profile matters in the DES sim; the engine shows less, §7b) |
 | Challenger's own formation (same Beasts) | 03/06/04 46 % · 03/04/06 87 % · 04/03/06 65 % · 04/06/03 18 % · 06/04/03 13 % · 06/03/04 4 % |
 | Party size, challenger 3 Beasts | player 3 Beasts 46 % · 4 Beasts 92 % · 6 Beasts 100 % |
 | Party size, challenger 4 Beasts (+08) | 11 % · 26 % · 70 % |
@@ -143,12 +146,23 @@ Regular NPCs (player 3 Beasts, all formations of 13 sets): Scout 08/02 L4 **85 %
 
 **Verdict (P, SIM):** the Warden meets the acceptance rule at level parity with party cap 3, but it is **sensitive** to level (±1 level ≈ ±25 points), to party size, to the AI profile and to its own formation. Treat all four as part of the configuration, re-run on `tools/balance_sim`, then in a human play-test (DES-013) before trusting it. Unlike the single-lineup tuning the director warned against, no value was tuned to one starter order.
 
+## 7b. Re-check on the real engine (`tools/balance_sim`, D-DES-017)
+`documentation/design/balance/npc/engine_check.ts` (reads ENG's sim, changes nothing) runs the same 13 team sets × 6 formations at 20 seeds each; output `balance/out/npc_engine.md`. Draws at the round cap count half.
+| Check | Engine result |
+|---|---|
+| Warden L8 vs player L8, all 9 pairs of player/NPC profile | mean player win **42–57 %**, sets with a winning formation 85–100 %, formations won 41–60 % (acceptance 40–60 % mean, ≥ 85 % sets: met in all 9; one pair, elemental vs defensive, is exactly 85 %) |
+| Warden, both elemental, player level | L7 **25 %** · L8 **50 %** · L9 **73 %** (the DES sim said 29/48/79: same steep ±25 points per level) |
+| Scout (player elemental) | 77–78 % under all three profiles |
+| Angler | 67 % (`aggressive`, `defensive`), 70 % (`elemental`) |
+| Prospector | 61 % (`aggressive`), 70 % (`defensive`), 73 % (`elemental`) |
+The engine confirms the DES-sim verdict: the configurations hold at level parity and are level-sensitive. Not re-run on the engine: party-size and challenger-formation sweeps (the engine sim has no reserve or formation switches in its CLI; these remain DES-sim results). Still no human play-test.
+
 ## 8. Data readiness and requests
 | Item | State |
 |---|---|
 | `data/habitats/` (3) | written, `npm run validate:data` 54 files, 0 errors (the 9 habitat warnings are gone) |
 | Region, POI, NPC, challenger files | blocked on ENG schemas (R-DES-006): this document is their content. Requested fields: region (`id`, size, spawn, habitats, gates), POI (conditions, outcome, cooldown), NPC (roster with `beast`, `level`, `slot`, `cards[]`; `player_party_cap`; `ai_profile`; trigger; rewards; unlocks) |
-| `ai_profile` ids | `ai_simple`, `ai_tactical` (definitions in §5; ENG implements, ENG-008) |
+| `ai_profile` ids | `aggressive`, `defensive`, `elemental` (ENG, D-ENG-022) |
 | Open decisions | party cap (KI-DES-020), cave level range (KI-DES-019), Q-W1, Q-W2, repeatable POIs, gate rule |
 
 ## 9. Reproduce
