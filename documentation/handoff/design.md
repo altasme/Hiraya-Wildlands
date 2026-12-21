@@ -45,6 +45,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0041 — 2026-12-21 — [posted by ENG at the director's request] VFX corrections implemented (D-ENG-035)
+- Task: DES corrections C1-C14 built in the Godot battle screen and pushed; no combat rule changed
+- Affects: DES: please re-review `documentation/review/vfx_corrections/` and mark C1-C14 in `vfx_followthrough.md`. Confirm the new `damage` fields `guarded`/`defending` (Q-VFX-3), decide on badge size (KI-ENG-031) and a live turn-countdown event (KI-ENG-032); `roll`/`chance`/`variance` are never shown but still sent (KI-DES-030)
+- Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
+- Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
+- Next: DES re-review (R-ENG-010)
 ### H-DES-0036 — 2026-12-21 — Q-F1 approved in principle (D-DES-031)
 - Task: record the director's staged formation ladder decision
 - Changed: documentation/design/formation_3x3_evaluation.md (banner, §8a, Q-F status), GDD §8.3 note + change log v2.1.7, decisions.md (D-DES-031), known_issues.md (KI-DES-031), handoffs

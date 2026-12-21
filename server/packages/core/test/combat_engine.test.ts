@@ -201,6 +201,22 @@ describe("statuses (CR-11)", () => {
     const plain = hit(false), guarded = hit(true);
     expect(guarded).toBeLessThan(plain);
   });
+  it("a damage event names the reductions that were in effect (Guard, Defend) without changing the amount (DES C4)", () => {
+    const hit = (cards: string[], act: (s: BattleState) => BattleState) => {
+      const s = battle({ player: [unit("a", "sp_slow", 5, { cards })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, scripted({ combat: [10, 10, 10] }, stateRng(duel().rng))).state;
+      let t = play(s, { type: "basic_attack", uid: "y" }).state;
+      t = act(t);
+      return ofType(play(t, { type: "basic_attack", uid: "y" }, scripted({ combat: [10] }, stateRng(t.rng))).events, "damage")[0]!;
+    };
+    const plain = hit([], (t) => play(t, { type: "basic_attack", uid: "a" }).state);
+    const guarded = hit(["guard_self"], (t) => play(t, { type: "card", uid: "a", cardId: "guard_self" }).state);
+    const defending = hit([], (t) => play(t, { type: "defend", uid: "a" }).state);
+    expect([plain.guarded, plain.defending]).toEqual([false, false]);
+    expect([guarded.guarded, guarded.defending]).toEqual([true, false]);
+    expect([defending.guarded, defending.defending]).toEqual([false, true]);
+    expect(guarded.amount).toBeLessThan(plain.amount);
+    expect(defending.amount).toBeLessThan(plain.amount);
+  });
   it("Stun: the stunned Beast still regenerates AP, is skipped once, then acts next round", () => {
     let s = duel({}, ["stun_any"]);
     s = play(s, { type: "card", uid: "a", cardId: "stun_any", target: "x" }).state;   // x is up next in round 1 -> it is skipped

@@ -19,6 +19,18 @@ const SHAPES := {
 	"elem_umbra": "wave", "elem_lux": "burst", "elem_arcane": "swirl", "elem_venom": "wave", "elem_flora": "swirl", "elem_mecha": "bolt",
 }
 const DESIGNED := ["elem_terra", "elem_flora"]
+## Status presentation (DES review C2/C8). `shape` names the badge icon drawn by StatusBadge; the colour only helps, it is never the only
+## cue (icon shape + name + turns). Turns left are the SERVER's numbers; nothing here counts them. Ids and durations come from data/statuses/.
+const STATUS := {
+	"status_guard": {"label": "Guard", "past": "Guarded", "shape": "shield", "color": Color("f3d98a")},
+	"status_empower": {"label": "Empower", "past": "Empowered", "shape": "chevrons", "color": Color("f6a85a")},
+	"status_poison": {"label": "Poison", "past": "Poisoned", "shape": "drop", "color": Color("9ad24a")},
+	"status_burn": {"label": "Burn", "past": "Burning", "shape": "flame", "color": Color("e4572e")},
+	"status_slow": {"label": "Slow", "past": "Slowed", "shape": "down", "color": Color("7fb4d8")},
+	"status_stun": {"label": "Stun", "past": "Stunned", "shape": "star", "color": Color("f0e070")},
+}
+## Defend is not a status (CR-12): it is the Beast's own flag, shown with its own marker.
+const DEFEND := {"label": "Defend", "shape": "brace", "color": Color("c9d6e0")}
 
 var cards: Dictionary = {}
 
@@ -30,6 +42,15 @@ static func load_default() -> FxCatalog:
 		if j is Dictionary:
 			c.cards = j.cards
 	return c
+
+static func status_label(id: String) -> String:
+	return str(STATUS.get(id, {}).get("label", BattleEventPlayer._pretty(id)))
+
+static func status_past(id: String) -> String:
+	return str(STATUS.get(id, {}).get("past", BattleEventPlayer._pretty(id)))
+
+static func status_color(id: String) -> Color:
+	return STATUS.get(id, {}).get("color", PHYSICAL_TINT)
 
 static func accent(element: String) -> Color:
 	return ACCENTS.get(element, PHYSICAL_TINT)
@@ -65,11 +86,23 @@ static func strength(element_mod: int) -> String:
 		return "resisted"
 	return "neutral"
 
-## Wording from documentation/design/elements.md §5 (PROPOSED): the mark AND text, never colour alone.
+## Wording from documentation/design/elements.md §5 (PROPOSED): the mark AND text, never colour alone. The percentage is built from the
+## server's `elementMod` (125 -> +25%, 80 -> -20%), so a future change of the table cannot leave a wrong number on screen (DES C5).
 static func strength_tag(element_mod: int) -> String:
 	match strength(element_mod):
-		"strong": return "▲ Strong hit +25%"
-		"resisted": return "▼ Resisted −20%"
+		"strong": return "▲ Strong hit +%d%%" % (element_mod - 100)
+		"resisted": return "▼ Resisted −%d%%" % (100 - element_mod)
+	return ""
+
+## The small note under a damage number when the target was reducing damage (DES C4). It only NAMES the state the target already showed
+## (a Guard status / the Defend flag from the display model); it never computes the reduction.
+static func reduction_note(guarded: bool, defending: bool) -> String:
+	if guarded and defending:
+		return "Guarded + Defending"
+	if guarded:
+		return "Guarded"
+	if defending:
+		return "Defending"
 	return ""
 
 ## Presentation scale from the server's effectiveness: strong a little larger, resisted a little smaller (ART §3 last line).

@@ -60,7 +60,7 @@ func test_the_attack_battle_picks_effects_from_card_data_and_events() -> void:
 	assert_array(t).contains(["physical_attack", "physical_impact", "hit_flash", "shake:small"])
 	assert_array(t).contains(["elemental_attack:elem_flora", "elemental_impact:elem_flora"])     # Leaf Dart (Flora swirl)
 	assert_array(t).contains(["shake:large"])                                                   # a 125 hit
-	assert_array(t).contains(["ring", "dust"])                                                  # Ground Stomp (Terra, all enemies)
+	assert_array(t).contains(["ring:ground", "dust"])                                                  # Ground Stomp (Terra, all enemies): ART ground ring
 	assert_array(t).contains(["guard"])
 	assert_array(t).contains(["heal"])
 	assert_bool(t.any(func(x: String) -> bool: return x.begins_with("elemental_impact:elem_terra:area"))).is_true()
@@ -95,10 +95,10 @@ func test_capture_fail_then_success_and_the_caught_beast_leaves_the_field() -> v
 	# the screen drew no capture device: only motes and a ring (no node named after a capsule or ball)
 	assert_object(s.find_child("*apsule*", true, false)).is_null()
 
-func test_defeat_plays_before_the_beast_leaves_the_field() -> void:
+func test_faint_plays_before_the_beast_leaves_the_field() -> void:
 	var b: Dictionary = data.battles[2]
 	var s := await _play(b)
-	assert_array(s.fx.trace).contains(["defeat"])
+	assert_array(s.fx.trace).contains(["faint"])
 	assert_bool(s.find_child("Rig_wild_d", true, false).visible).is_false()
 	assert_bool(s.model.units["wild_d"].fainted).is_true()
 

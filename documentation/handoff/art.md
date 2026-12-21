@@ -83,6 +83,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0041 — 2026-12-21 — [posted by ENG at the director's request] VFX corrections implemented (D-ENG-035)
+- Task: DES corrections C1-C14 built in the Godot battle screen and pushed; no combat rule changed
+- Affects: ART: your `vfx_ringground.png` is now used for Terra (normal blend, flattened); the 70% burst cap and 8 px number outline are in. Anchors, Glimmerbat hover and Stinkbloom masks are NOT integrated (the six other Beasts stay boxes by the director's hold). `ui_vfx_corrections_v2.png` was treated as a spec; badge icons are drawn in code (shield, hollow square, up arrow, drop, triangle, down arrow, star): if you want painted icons, they replace `StatusBadge`'s shapes. Please tell ENG whether 22 px icons are acceptable or what size you need on a phone. The battle background is a replaceable texture at `client/assets/environments/battle_default.png` (absent now, plain colour fallback); no final asset was requested
+- Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
+- Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
+- Next: DES re-review (R-ENG-010)
 ### H-ENG-0040 — 2026-12-21 — [posted by ENG at the director's request] Removed 66 generated `.import` files ENG committed by mistake
 - Task: fix handoff CI on `180cfa4`. That commit accidentally added Godot-generated `.import` files (default settings, mipmaps off) for your assets: `_pipeline/placeholder_kit`, `rig_experiments`, `beasts/beast_ph_03`–`08`, `brand`, `vfx/textures/vfx_ringground`. They failed `validate:assets` (20 errors).
 - Affects: ART — no PNG or spec changed. Godot regenerates `.import` on open; to track one, commit it with the mipmaps rule from asset_spec §1 (`node tools/validate_assets/cli.ts --fix-imports`).

@@ -78,18 +78,18 @@ func test_instant_speed_skips_all_drawing_but_keeps_the_trace() -> void:
 # --- event ordering -----------------------------------------------------------------------------
 
 func test_presentation_runs_before_the_display_model_changes() -> void:
-	var b: Dictionary = data.battles[2]            # basic attack that defeats the foe
+	var b: Dictionary = data.battles[2]            # basic attack that makes the foe faint
 	var s := await _ready_screen(0.05, 2)
 	var seen := {}
 	s.fx.shown.connect(func(what: String) -> void:
 		if what.begins_with("damage_number") and not seen.has("dmg"):
 			seen["dmg"] = int(s.model.units["wild_d"].hp)
-		if what == "defeat":
-			seen["fainted_at_defeat"] = bool(s.model.units["wild_d"].fainted)
+		if what == "faint":
+			seen["fainted_at_faint"] = bool(s.model.units["wild_d"].fainted)
 			seen["still_fielded"] = s.model.rows.enemy.front == "wild_d")
 	await s._on_events("vfx_demo", b.steps[0].events, b.steps[0].after)
 	assert_int(seen["dmg"]).is_equal(int(b.first.state.units.wild_d.hp))      # old HP while the number flies
-	assert_bool(seen["fainted_at_defeat"]).is_false()                         # faint animation plays while it is still there
+	assert_bool(seen["fainted_at_faint"]).is_false()                         # faint animation plays while it is still there
 	assert_bool(seen["still_fielded"]).is_true()
 	_assert_matches_server(s, b.steps[0].after)
 
@@ -214,7 +214,10 @@ func test_status_changes_shown_equal_the_servers() -> void:
 	var s := await _ready_screen(0.03, 0)
 	for st in b.steps:
 		await s._on_events("vfx_demo", st.events, st.after)
-	var info := (s.find_child("Rig_mud", true, false).find_child("Info", true, false) as Label).text
-	var want: Array = b.steps[-1].after.state.units.mud.statuses.keys()
-	for status in want:
-		assert_str(info).contains(str(status).trim_prefix("status_"))
+	var strip := s.find_child("Rig_mud", true, false).find_child("Strip", true, false) as Control
+	var sv: Dictionary = b.steps[-1].after.state.units.mud.statuses
+	assert_int(strip.get_child_count() - (1 if s.model.units["mud"].defending else 0)).is_equal(sv.size())
+	for status in sv:
+		var badge := strip.find_child("Badge_%s" % status, true, false) as StatusBadge
+		assert_object(badge).is_not_null()
+		assert_str(badge.text).is_equal("%s %d" % [FxCatalog.status_label(str(status)), int(sv[status].remaining)])      # the server's turns

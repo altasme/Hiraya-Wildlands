@@ -20,6 +20,16 @@ const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
 ## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
 const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
 const ROW_LABEL_H := 64.0
+## Battlefield geometry, kept apart from the art and the HUD so each can be changed alone (ART is redesigning the battle background).
+## `col`: distance of each row from the centre line (share of the stage width); `ground`: feet line (share of the stage height).
+const LAYOUT := {
+	"col": {"front": 0.15, "mid": 0.27, "back": 0.38},
+	"ground": {"front": 0.97, "mid": 0.86, "back": 0.76},
+}
+## The battle environment is a replaceable asset: any texture dropped at this path is shown behind the stage, and nothing else changes.
+## Absent = the plain colour below (the fallback that always works). Never hardcode an environment into the scene.
+const ENVIRONMENT_PATH := "res://assets/environments/battle_default.png"
+const FALLBACK_BG := Color("20262c")
 
 var rt: RealtimeClient
 var model := BattleEventPlayer.new()
@@ -48,6 +58,11 @@ var _actions: HFlowContainer
 var _overlay: PanelContainer
 var _log_lines: Array[String] = []
 var _pending_pick: Dictionary = {}  # an action waiting for the player's target choice
+var _bg: ColorRect
+var _environment: TextureRect
+var _party: HBoxContainer
+var _order: HBoxContainer
+var layout: Dictionary = LAYOUT.duplicate(true)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -81,10 +96,11 @@ func _connect(c: RealtimeClient) -> void:
 # --- layout ------------------------------------------------------------------
 
 func _build_layout() -> void:
-	var bg := ColorRect.new()
-	bg.color = Color("20262c")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	_bg = ColorRect.new()
+	_bg.name = "Background"
+	_bg.color = FALLBACK_BG
+	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_bg)
 	var root := VBoxContainer.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 12)
@@ -93,12 +109,30 @@ func _build_layout() -> void:
 	_status.name = "Status"
 	_status.add_theme_font_size_override("font_size", 28)
 	root.add_child(_status)
+	_party = HBoxContainer.new()                  # party panel: every Beast the player brought, fainted ones dimmed (never hidden)
+	_party.name = "Party"
+	_party.add_theme_constant_override("separation", 8)
+	root.add_child(_party)
+	_order = HBoxContainer.new()                  # turn-order bar: the server's order for the round, so a Slow shows up in it
+	_order.name = "Order"
+	_order.add_theme_constant_override("separation", 10)
+	root.add_child(_order)
 	var world := Control.new()          # the battlefield: the shake moves everything inside `ShakeRoot`, never the UI around it
 	world.name = "World"
 	world.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	world.custom_minimum_size = Vector2(0, 560)
 	world.clip_contents = true
 	root.add_child(world)
+	_environment = TextureRect.new()
+	_environment.name = "Environment"
+	_environment.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_environment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_environment.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_environment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_environment.visible = false
+	world.add_child(_environment)
+	if ResourceLoader.exists(ENVIRONMENT_PATH):
+		set_environment(load(ENVIRONMENT_PATH))
 	_shake_root = Control.new()
 	_shake_root.name = "ShakeRoot"
 	_shake_root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -136,6 +170,11 @@ func _build_layout() -> void:
 	_actions.add_theme_constant_override("v_separation", 12)
 	root.add_child(_actions)
 
+## Shows `tex` behind the stage, or the plain fallback colour when `tex` is null. Layout and HUD are not touched.
+func set_environment(tex: Texture2D) -> void:
+	_environment.texture = tex
+	_environment.visible = tex != null
+
 ## Stage geometry: the player's Beasts stand left, the foe's right; Front is nearest the centre and largest, Mid and Back step
 ## outwards and up (depth). Positions are presentation only; the rows themselves come from the server.
 func _place_slots() -> void:
@@ -143,8 +182,8 @@ func _place_slots() -> void:
 	var h := _stage.size.y
 	if w <= 0.0 or h <= 0.0:
 		return
-	var col := {"front": 0.19, "mid": 0.33, "back": 0.45}       # distance from the centre line, share of the width
-	var ground := {"front": 0.97, "mid": 0.86, "back": 0.76}    # feet line, share of the height
+	var col: Dictionary = layout.col
+	var ground: Dictionary = layout.ground
 	for side in BattleEventPlayer.SIDES:
 		for row in BattleEventPlayer.ROWS:
 			var slot: Control = _slots["%s/%s" % [side, row]]
@@ -216,6 +255,9 @@ func _play_batch(item: Dictionary) -> void:
 		model.apply_event(e)
 		if e.type == "capture_attempt" and bool(e.success):
 			_gone[str(e.target)] = true
+			for uid in model.units:                          # the other wild Beasts left (CR-16.4): none stays on the field
+				if model.units[uid].side == "enemy":
+					_gone[uid] = true
 		_refresh()
 		if d.hold > 0.0 and speed_scale > 0.0 and is_inside_tree():
 			await get_tree().create_timer(minf(d.hold, 0.25) * speed_scale if fx != null else d.hold * speed_scale).timeout
@@ -279,6 +321,8 @@ func _refresh() -> void:
 				slot.add_child(rig)
 			rig.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			_fill(rig, uid, row)
+	_refresh_party()
+	_refresh_order()
 
 func _rig_for(uid: String) -> Panel:
 	if _rigs.has(uid):
@@ -293,6 +337,16 @@ func _rig_for(uid: String) -> Panel:
 	rig.add_child(v)
 	# Holder is the art area. `Anchor` (feet, bottom centre) and the sprite are Node2Ds so tweens (nudge, recoil, sink) are not
 	# undone by container layout.
+	var mark := Label.new()                       # explicit default-target marker (DES §6.2); invisible, not removed, so rows never shift
+	mark.name = "TargetMark"
+	mark.text = "▼ Target"
+	mark.add_theme_font_size_override("font_size", 16)
+	mark.add_theme_color_override("font_color", Color("ffd86a"))
+	mark.add_theme_color_override("font_outline_color", Color("2b2118"))
+	mark.add_theme_constant_override("outline_size", 5)
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(mark)
 	var holder := Control.new()
 	holder.name = "Holder"
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -333,6 +387,13 @@ func _rig_for(uid: String) -> Panel:
 	info.name = "Info"
 	info.add_theme_font_size_override("font_size", 14)
 	v.add_child(info)
+	var strip := HFlowContainer.new()             # persistent status badges with the server's remaining turns (DES C2)
+	strip.name = "Strip"
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_theme_constant_override("h_separation", 8)
+	strip.add_theme_constant_override("v_separation", 0)
+	strip.custom_minimum_size = Vector2(0, 22)
+	v.add_child(strip)
 	_rigs[uid] = rig
 	return rig
 
@@ -352,13 +413,90 @@ func _fill(rig: Panel, uid: String, row: String) -> void:
 		spr.modulate = Color(0.45, 0.45, 0.5) if u.fainted else Color.WHITE
 	else:
 		(rig.find_child("Body", true, false) as ColorRect).color = ELEMENT_COLORS.get(u.element, DEFAULT_COLOR).darkened(0.35 if u.fainted else 0.0)
-	(rig.find_child("NameLabel", true, false) as Label).text = "PH %s  L%d%s" % [u.species.trim_prefix("beast_ph_"), u.level, "  (turn)" if uid == model.current else ""]
+	(rig.find_child("NameLabel", true, false) as Label).text = "%s · PH %s L%d%s" % [row.capitalize(), u.species.trim_prefix("beast_ph_"), u.level, "  (turn)" if uid == model.current else ""]
+	(rig.find_child("TargetMark", true, false) as Label).modulate.a = 1.0 if uid == default_target() else 0.0
 	var hp := rig.find_child("HpBar", true, false) as ProgressBar
 	hp.max_value = u.max_hp
 	hp.value = u.hp
-	var info := rig.find_child("Info", true, false) as Label
-	var st := ", ".join(u.statuses.map(func(s: String) -> String: return s.trim_prefix("status_")))
-	info.text = "HP %d/%d  AP %d%s%s" % [u.hp, u.max_hp, u.ap, "  [defend]" if u.defending else "", ("  " + st) if st != "" else ""]
+	(rig.find_child("Info", true, false) as Label).text = "HP %d/%d  AP %d" % [u.hp, u.max_hp, u.ap]
+	_fill_strip(rig.find_child("Strip", true, false) as Control, u)
+
+## The foe a card without a chosen target hits first: the first occupied enemy row, Front then Mid then Back (CR-08). Highlighted so
+## the priority is explicit and not left to the size of the sprite.
+func default_target() -> String:
+	if model.rows.is_empty():
+		return ""
+	for row in BattleEventPlayer.ROWS:
+		var uid: String = model.rows["enemy"][row]
+		if uid != "" and not _gone.has(uid):
+			return uid
+	return ""
+
+## Defend marker + one badge per status, with the turns the server reported. Guard, Defend and Empower stay on screen for as long as the
+## server says they last (DES C1/C2/C3).
+func _fill_strip(strip: Control, u: Dictionary) -> void:
+	for c in strip.get_children():
+		strip.remove_child(c)
+		c.queue_free()
+	if u.defending:
+		var d := StatusBadge.new()
+		d.setup("defend", FxCatalog.DEFEND.label, FxCatalog.DEFEND.shape, FxCatalog.DEFEND.color, -1)
+		strip.add_child(d)
+	for id in u.statuses:
+		var b := StatusBadge.new()
+		b.setup(id, FxCatalog.status_label(id), str(FxCatalog.STATUS.get(id, {}).get("shape", "shield")), FxCatalog.status_color(id), int(u.status_turns.get(id, 0)))
+		strip.add_child(b)
+
+## Turn order of the round as the server sent it (`round_start.order`); the Beast acting now is marked. Fainted or departed Beasts drop out.
+func _refresh_order() -> void:
+	for c in _order.get_children():
+		_order.remove_child(c)
+		c.queue_free()
+	var head := Label.new()
+	head.text = "Turn order:"
+	head.add_theme_font_size_override("font_size", 16)
+	_order.add_child(head)
+	for uid in model.order:
+		if not model.units.has(uid) or model.units[uid].fainted or _gone.has(uid):
+			continue
+		var u: Dictionary = model.units[uid]
+		var l := Label.new()
+		l.name = "Order_%s" % uid
+		l.text = "%sPH %s %s" % ["▶ " if uid == model.current else "", u.species.trim_prefix("beast_ph_"), "(you)" if u.side == "player" else "(foe)"]
+		l.add_theme_font_size_override("font_size", 16)
+		_order.add_child(l)
+
+## Party panel: all of the player's Beasts. Fainted ones stay, dimmed and labelled (they are not lost, GDD §9); reserves are marked.
+func _refresh_party() -> void:
+	if _party == null:
+		return
+	for c in _party.get_children():
+		_party.remove_child(c)
+		c.queue_free()
+	var on_stage := {}
+	for r in BattleEventPlayer.ROWS:
+		on_stage[model.rows["player"][r]] = true
+	var foe_reserve := 0
+	for uid in model.units:
+		var u: Dictionary = model.units[uid]
+		if u.side == "enemy":
+			if not on_stage.has(uid) and not u.fainted and not model.rows["enemy"].values().has(uid) and not _gone.has(uid):
+				foe_reserve += 1
+			continue
+		var p := PanelContainer.new()
+		p.name = "Party_%s" % uid
+		var l := Label.new()
+		var tag := "Fainted" if u.fainted else ("On stage" if on_stage.has(uid) else "Reserve")
+		l.text = "PH %s L%d  HP %d/%d  %s" % [u.species.trim_prefix("beast_ph_"), u.level, u.hp, u.max_hp, tag]
+		l.add_theme_font_size_override("font_size", 16)
+		p.add_child(l)
+		p.modulate = Color(1, 1, 1, 0.45) if u.fainted else Color.WHITE
+		_party.add_child(p)
+	if foe_reserve > 0:
+		var f := Label.new()
+		f.name = "FoeReserve"
+		f.text = "Foe reserve: %d" % foe_reserve
+		_party.add_child(f)
 
 func _set_status(t: String) -> void:
 	_status.text = t
@@ -391,7 +529,7 @@ func _add_action_button(action: Dictionary) -> void:
 		"defend": _button("Defend", _choose.bind(action))
 		"switch": _button("Switch...", _choose.bind(action))
 		"reposition": _button("Move...", _choose.bind(action))
-		"capsule": _button("Throw Capsule", _choose.bind(action))
+		"capsule": _button("Use Capsule (%d)" % model.capsules, _choose.bind(action))
 		"flee": _button("Flee", _choose.bind(action))
 
 ## The player pressed an action. If it needs a choice (target, reserve, row), show the choices; otherwise send it.
@@ -443,5 +581,5 @@ func _result_text(r: Dictionary) -> String:
 	if r.rewards != null:
 		parts.append("EXP %d each for %d Beast(s)" % [int(r.rewards.expEach), r.rewards.recipients.size()])
 	if r.captured != null:
-		parts.append("Caught a level %d %s" % [int(r.captured.level), str(r.captured.speciesId)])
+		parts.append("Captured a level %d %s: needs taming" % [int(r.captured.level), str(r.captured.speciesId)])
 	return ", ".join(parts)
