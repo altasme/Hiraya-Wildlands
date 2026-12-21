@@ -57,6 +57,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0049 — 2026-12-21 — Scalewall and Stinkbloom approved; static assets built (all eight masters approved)
+- Director approved both as is (D-ART-019). 0 credits (52 of 250 used, 198 left). Scalewall M 420 px (battler 707×436, portrait box 690,250,1000,560 head close-up); Stinkbloom 420 px (battler 287×436, portrait box 150,10,650,510 flower close-up, faceless kept); 512×720 SR-01 cards for both
+- Changed: `client/assets/beasts/beast_ph_06/` and `beast_ph_08/` (3 PNG each), tracker, decisions, this file
+- Notes: Scalewall's domed shell still reads partly tortoise and has rounded toes; accepted. Stinkbloom is tall and narrow with weak static battle presence; relies on the shader pulse and spore VFX. Stinkbloom core/petal mask images for the shader allowance are NOT yet made. Size classes and crops are PROPOSED. Not engine-tested
+- NOT done: Stinkbloom masks; engine validation (ENG prototype R-ART-010); Flora/Venom contrast check; the director's gameplay-sequence review before expansion
+- Affects: ENG can now use static battlers for all eight Beasts
 ### H-ART-0048 — 2026-12-21 — Sailback and Glimmerbat approved; static assets built
 - Director approved master M1 for Sailback and Glimmerbat (D-ART-018). 0 credits (still 52 of 250). Built with `make_static_beast_assets.py`: Sailback M class 420 px (battler 901×436), Glimmerbat L class 480 px (battler 639×496), plus 512² head portraits and 512×720 SR-01 forest cards. Portrait boxes Sailback 730,190,1024,484 and Glimmerbat 500,180,780,460 (checked visually; Glimmerbat crop clips the wing edge slightly)
 - Changed: `client/assets/beasts/beast_ph_04/` and `beast_ph_07/` (3 PNG each), tracker, decisions, this file

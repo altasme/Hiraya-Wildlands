@@ -24,9 +24,9 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1; master M1 approved (D-ART-016); battler, portrait, card built (H-ART-0044); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette + painted master M1 approved: Sailback T3** (D-ART-018); static battler/portrait/card built, no rig, not engine-tested | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1; master M1 approved (D-ART-017); battler, portrait, card built (H-ART-0046); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
-| beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette approved: Scalewall re-roll T2; painted master M1 generated, awaiting director review** (H-ART-0047); static battler, no rig | 33 | 7 | 0 | 0 | 0 | part fills | no |
+| beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette + painted master M1 approved: Scalewall re-roll T2** (D-ART-019); static battler/portrait/card built, no rig, not engine-tested | 33 | 7 | 0 | 0 | 0 | part fills | no |
 | beast_ph_07 | Beast 7: full set | ART-010/011 | **silhouette + painted master M1 approved: Glimmerbat T1** (D-ART-018); static battler/portrait/card built, no rig, not engine-tested | 33 | 4 | 0 | 0 | 0 | part fills | no |
-| beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette approved: Stinkbloom re-roll T2; painted master M1 generated, awaiting director review** (H-ART-0047); static battler, no rig | 33 | 7 | 0 | 0 | 0 | part fills | no |
+| beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette + painted master M1 approved: Stinkbloom re-roll T2** (D-ART-019); static battler/portrait/card built, no rig, not engine-tested | 33 | 7 | 0 | 0 | 0 | part fills | no |
 | tamer_base | Tamer paper-doll proof: 1 body, 1 hair, 1 outfit, 1 accessory, 4-dir idle and walk | ART-005 | planned | 48 | 0 | 0 | 0 | 0 | part fills | no |
 | tamer_options | Extra creation options (counts TBD by DES, R-ART-004) | ART-005+ | planned | 0–36 | 0 | 0 | 0 | 0 | — | no |
 | npc_tamers | 4 NPC Tamers incl. regional challenger (outfit + hair layers) | ART-009 | planned | 48 | 0 | 0 | 0 | 0 | — | no |
