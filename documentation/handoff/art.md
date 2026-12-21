@@ -8,13 +8,13 @@
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
-- Branch: `claude/relaxed-galileo-0f2r49` (not `art/<slug>`, D-ART-002 / KI-ART-001). No PR opened; GitHub had no `main`
+- Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in DESIGN.md §7), incl. size class S/M/L and part notes. Use `beast_ph_01`…`08` until then | ART-004, ART-006 | open |
-| R-ART-002 | ENG | Confirm the **[ENG]** items in `documentation/art/asset_spec.md`: resolution and stretch, 2048 max texture, import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill | ART-002 v1.0 | open |
+| R-ART-002 | ENG | Confirm the **[ENG]** items in `documentation/art/asset_spec.md` | ART-002 v1.0 | **partly answered** (H-ENG-0008): 1920×1080, `canvas_items`/`expand`, max texture 2048×2048, Godot 4.8-stable, Compatibility renderer. Still open: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill |
 | R-ART-003 | DIR | Verify GameLabStudio Pro in the account and Terms: checklist in `production_plan.md` §2.3 (credits, cost per op, resolution, transparency, style reference, inpaint, license, rollover, $20 scope, operator) | ART-004, ART-006 | open |
 | R-ART-004 | DES | VS-1 counts not in GDD §2.2: Tamer creation options (bodies/hairs/outfits), NPC dialogue portraits yes/no, Trainer Center interior yes/no | ART-005, ART-009, tracker | open |
 
@@ -35,6 +35,15 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 ## 4. Log
+### H-ART-0005 — 2026-12-21 — Merged to main; ENG answer to R-ART-002 logged
+- Task: housekeeping (director: "always merge to main")
+- Changed: documentation/handoff/art.md. Merge of `claude/relaxed-galileo-0f2r49` into `main` (conflicts in decisions.md, known_issues.md, GDD, design.md, art.md resolved: shared files keep both departments' rows; the GDD and design.md are DES's versions; art.md is ART's)
+- Why: director standing rule; `main` was created by DES at `a7188e3` (D-DES-006)
+- Affects: ENG — ART files are now on `main` (`documentation/art/`). KI-ART-001's "no `main`" caveat no longer applies; the branch name deviation remains
+- Ack: H-ENG-0008 (R-ART-002 answered in part: resolution, stretch, 2048 max texture, Godot 4.8-stable); H-DES-0006 (R-ART-001 goes to DES-005; R-ART-004 open)
+- Verified: `git ls-remote origin refs/heads/main` = merge head after push; no conflict markers left in the shared files
+- Not done: ART-001 style guide; Option A approval; R-ART-003; remaining [ENG] items; ART-003 (needs ENG-001 on `main`)
+
 ### H-ART-0004 — 2026-12-21 — Session handoff note
 - Task: session handoff
 - Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
