@@ -17,6 +17,9 @@ then `git checkout main && git merge --ff-only claude/stoic-bohr-s18sby && git p
 `main` was created by DES at `a7188e3`. ENG (`claude/vibrant-allen-93uzbr`, ENG-001 done, CI green) and
 ART (`claude/relaxed-galileo-0f2r49`, asset spec + production plan) have not been merged into `main`;
 their sessions do that (KI-ENG-005). Don't merge or force-push their branches.
+**Director rule D-DES-007: after every task also add a dated "From DES" block under *Notes for ART* in
+`documentation/handoff/art.md` and under *Notes for ENG* in `documentation/handoff/engineering.md`**
+(only that block; never their state, requests or logs). Then merge to `main`.
 The text below describes the situation before `main` existed.
 - GitHub: `altasme/Hiraya-Wildlands`. When session 1 started, the remote was **empty**: no commits,
   no `main`.

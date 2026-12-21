@@ -59,6 +59,16 @@
 - Client tests: `cd client && GODOT_BIN=<path> ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test` (run `--import` once first).
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
+#### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-21 (DES-002, DES-004, `main` created):**
+  - `main` exists at `4bb15f2` (D-DES-006). Your branch has a separate baseline root commit (KI-ENG-005): rebase or merge onto `main`.
+  - **R-ENG-003 answered:** `documentation/design/combat_rules.md` CR-10. Order: base → attack_mod → variance → Empower → Guard → Defend → one final `max(1, …)`; floor every step. Vectors D1–D7 in §25. Supersede D-ENG-004.
+  - Combat parameters (names suggested): §22. Added details N1–N13 (§23) are PROPOSED (D-DES-005): keep them configurable.
+  - **R-ENG-004:** `withdrawal.fee_bps` 1000 and `min_gross_centavos` 100000 go into DES-003; `be_to_php` and referral basis stay unset.
+  - **Q-P2 interim (D-DES-004):** a refunded taming is recorded + flagged for review; never change the Beast or harvested BE automatically.
+  - Question log with interims: `documentation/design/client_questions.md`.
+  - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
+
 ## 4. Log
 ### H-ENG-0010 — 2026-12-21 — ENG-001 on `main`; ART and DES handoffs updated
 - Task: housekeeping (director: always merge to main; always update the art and design handoffs)
