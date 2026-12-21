@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- Pending: ART-012 world-art expansion PROPOSAL (`documentation/art/world_art_plan.md`) awaiting director approval of sequence, ART-013 credit cap, reference-access option
+- ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -17,6 +17,9 @@
 | R-ART-002 | ENG | Confirm the **[ENG]** items in `documentation/art/asset_spec.md` | ART-002 v1.0 | **partly answered** (H-ENG-0008): 1920×1080, `canvas_items`/`expand`, max texture 2048×2048, Godot 4.8-stable, Compatibility renderer. Still open: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill |
 | R-ART-003 | DIR | Mostly answered by the vendor pages (production_plan §2). Left: (1) rotate the chat-exposed API key and store the new one as a network secret for `api.gamelabstudio.co`, header `X-API-Key`, in the environment settings; (2) is $20 one month or per month, inside the ₱8,300?; (3) generative-fill cost and bundle prices from the Studio; (4) who operates Studio edits; (5) approve Option A | ART-004, ART-006 | open |
 | R-ART-004 | DES | VS-1 counts not in GDD §2.2: Tamer creation options (bodies/hairs/outfits), NPC dialogue portraits yes/no, Trainer Center interior yes/no | ART-005, ART-009, tracker | open |
+| R-ART-005 | DES | World questions D-1…D-6: region identity; encounter-zone appearance; the 2 POIs; placement of roads/bridges/camps/Trainer Center; any VS-1 settlement; lore environment traces may reference (ART assumes none); habitat IDs for naming. See `world_art_bible.md` §9 | ART-012a–c, ART-013 | open |
+| R-ART-006 | ENG | Review `environment_art_standards.md` (E-1 ground method, E-2 y-sort/occlusion/fade, E-3 collision authoring, E-4 camera/min device, E-5 lighting/particles on Android, E-6 texture budget) and `environment_asset_pipeline.md` §10 addendum A-1…A-7 | ART-013, asset_spec v1.0 | open |
+| R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
 ### For DES
@@ -49,6 +52,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0018 — 2026-12-21 — ART-012 review and ART-013 execution plan presented
+- Task: ART-012 review
+- Changed: documentation/art/art012_review.md (new), documentation/handoff/art.md (requests R-ART-005/006/007)
+- Why: director required a review before ART-013
+- Affects: DES — R-ART-005; ENG — R-ART-006; DIR — R-ART-007. Conflicts found: C-1 world cost model vs production_plan (94 ops baseline), C-2 proof vs ART-009 allocation, C-3 ART-004 priority
+- Verified: cross-read of all four documents against production_plan §4 and asset_spec; no generation, 0 credits
+- Not done: ART-013 (waits), director approval, any DES/ENG answer
+
 ### H-ART-0017 — 2026-12-21 — ART-012d Reference and research system v0.1
 - Task: ART-012d
 - Changed: documentation/art/prompts/reference_log.md (new), documentation/art/prompts/style_refs.md (pointer section), documentation/handoff/art.md
