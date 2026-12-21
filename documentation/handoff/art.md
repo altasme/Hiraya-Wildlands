@@ -5,7 +5,7 @@
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
 - Blocked by: R-ART-003 (4 items left). API auth is verified (H-ART-0011); R-ART-001 and ENG-001 appear delivered on `main`, to confirm
-- Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
+- ART-004 started: beast_ph_01 thumbnails awaiting director pick (H-ART-0025). Style refs SR-01…07 run (H-ART-0020); credits spent 8 of 250. ART-003 placeholder kit done (`client/assets/_placeholder/`, H-ART-0019). ART-012a–d done (documents only, PROPOSED). Review and ART-013 plan: `documentation/art/art012_review.md`. **ART-013 not started; waits for director approval**
 - Next task: director approves the style guide and the 20-credit style_refs run; then run it (SR-01…20); then ART-004 (1 Beast end to end, briefs are in `documentation/design/beast_briefs/`)
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
 - Branch: `claude/relaxed-galileo-0f2r49`, merged into `main` (director standing rule, D-DES-006: "always merge to main"). Merge commits `4e30912`, `8a62023`. No PR opened
@@ -54,6 +54,17 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0025 — 2026-12-21 — D-ART-007 (3/4 camera) recorded; ART-004 step 1: Sprigdeer silhouette thumbnails
+- Task: ART-004 (beast_ph_01 PH_Sprigdeer), brief `documentation/design/beast_briefs/beast_ph_01.md`
+- Changed: documentation/decisions.md (D-ART-007), documentation/art/concepts/art004_beast_ph_01_thumbnails.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md; merged `main` (conflict in decisions.md only, kept both sides)
+- Why: director: "Yes, record 3/4 and start ART-004"; ART brief §6 step 2 = 3 silhouette thumbnails, 64 px test, director picks one
+- Affects: none (3/4 matches asset_spec and standards; no spec text changed). Credits: 3 (jobs aaedc77f-9d16-4fb1-af47-b3c38ecc0d0e, fca1e2e7-695c-4596-afeb-fb8c2d1eb730, 15b4d19a-82b5-4f3a-9eff-8643cdb8edcf; each 768×768 transparent, 1 credit; total 14 of 250, 236 left)
+- Prompts: STYLE/AVOID v2 + one shared subject paragraph (mouse-deer-inspired, warm brown body, leaf-fan crest and tail, side view facing right) + a pose line: T1 low alert crouch with tall upright crest; T2 tall elegant stance with swept plume crest and raised tail fan; T3 timid hunched with drooping crest and curled tail
+- Verified (visual + 64 px test): three clearly different silhouettes; all face right, tiny tusks, leaf crest and tail, no text; chroma-key cutouts clean (my soft key, no fringe visible on light ground). 64 px black test: T2 most readable (tall, plume and tail), T1 reads as a low quadruped with a crest, T3 is the lumpiest. Rig suitability: T2 has legs not crossing and crest, tail and head clear of the torso; T1 and T3 have overlapping legs
+- Risk notes: T2 is the most deer-like (brief says "not a realistic deer", "no big-eyed cartoon fawn"): it has fawn-like spots; remove the spots and keep the arched back and leaf plume. Body detail is more refined than the simpler look (fur shading still moderate)
+- Recommendation (ART): T2, with spots removed. Director picks one
+- Not done: the pick; the painted master and everything after (parts, rig, 6 clips, portrait, card); cost and hours totals; ART-005; ART-013
+
 ### H-ART-0024 — 2026-12-21 — Concept C-003: 3/4 top-down comparison
 - Task: director question "what does 3/4 view look like?" (answered with an image)
 - Changed: documentation/art/concepts/forest_with_players_c3_three_quarter.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
