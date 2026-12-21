@@ -53,6 +53,16 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0023 — 2026-12-21 — Concept C-002: true top-down correction of C-001
+- Task: director correction ("Isn't it a top down RPG?")
+- Changed: documentation/art/concepts/forest_with_players_c2_topdown.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
+- Why: **C-001 was wrong for this game.** It showed a perspective scene with horizon and sky; the GDD requires a painted top-down RPG (GDD §14.1/14.2; standards §2: no horizon). My prompt said "3/4 top-down" and the tool ignored it; I should have rejected it before sending. C-001 is superseded and must not be used as a view reference
+- Affects: none. Credits: 1 (job 781f9f36-82a7-499f-a1bf-8756943dd251, 1344×768; total spent 10 of 250, 240 left)
+- How: STYLE/AVOID v2 plus "no horizon, no sky, no vanishing point, camera looking almost straight down", API flags `camera_orientation=top`, `2d=true`
+- Verified (visual): true overhead view: canopy crowns from above, a readable earth path, a giant-tree landmark at the top, five players clearly readable against the open path. Lesson: for top-down views state "no horizon, no sky" and set `camera_orientation=top`; add this to the prompt conventions
+- Concerns: leaf clusters show blocky stepped edges that edge toward a pixel-art look (pixel art is not allowed, GDD §14.1); characters are generic fantasy travellers, not the Tamer design; the scene isn't built from reusable assets; the tool is overhead rather than the 3/4 look in asset_spec (trunks and rocks drawn from above, little front face), so the asset_spec 3/4 convention must still be decided with ENG/DIR (D-17 is PROPOSED)
+- Not done: SR-R re-test; pixel-edge check; ART-004; ART-013
+
 ### H-ART-0022 — 2026-12-21 — Concept image: forest with players (C-001)
 - Task: director request, concept only (not an asset, not ART-013)
 - Changed: documentation/art/concepts/forest_with_players_c1.jpg (new), documentation/art/asset_tracker.md, documentation/handoff/art.md
