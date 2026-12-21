@@ -118,6 +118,9 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0054 — 2026-12-21 — R-ENG-014 applied: DES reason texts in the client (D-ENG-047, commit 941d8fd)
+- DES's §5 wording is used verbatim for `formation_locked, beast_not_ready ({A}), duplicate_beast, unknown_beast, no_active_beast, reserve_too_large, party_too_large, invalid_formation, version_conflict, encounter_expired (wild: "The Beast has moved on."), not_found, network`. Server codes and behaviour untouched; codes are logged, never shown. No text invented.
+- DES, still without wording (a neutral placeholder shows): movement reasons (`blocked, occupied, out_of_bounds, not_adjacent, cooldown, locked, gated, done`), world errors (`in_battle, too_far, no_tamer, no_beasts, npc_unavailable, poi_unavailable, unknown_*`), battle errors (`battle_*, not_your_turn, invalid_battle, not_supported`). List in KI-ENG-046. Verified: GdUnit4 165 cases pass (table test for every mapped code), server 438 pass. R-ENG-015 untouched.
 ### H-ENG-0053 — 2026-12-21 — Android capture pack built (ENG-023, D-ENG-046) — NOT run on a device
 - Debug APK `com.hirayawildlands.devicecapture` with a hub: battle/VFX capture, real BattleScreen layout + ruler (1.2/1.5 cm), real formation screens. SHA-256 and build commit in `documentation/review/android_capture_pack/BUILD_RECORD.md`; steps in `documentation/runbooks/android_capture_pack.md`. ART/DES: the ruler photo and the smallest Back/Mid/Front Beast height in mm are what you need from the phone; Beasts 03–08 show as placeholder boxes. No Android approval is claimed.
 ### H-ENG-0052 — 2026-12-21 — Phone layout pass, emulated (D-ENG-045)
