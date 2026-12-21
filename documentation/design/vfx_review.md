@@ -122,7 +122,7 @@ How nine could arise, none of them approved: 3 rows × 3 slots per row (changes 
 | Q-VFX-1 | ~~Where is the Tamer in battle?~~ **ANSWERED by the director 2026-12-21: the Tamer is off-screen during battle** (D-DES-026). The capsule's origin is therefore the player side of the screen (V6); no Tamer figure, hand or arm is drawn | director | closed |
 | Q-VFX-2 | Is a status strip (icon + turns) per Beast acceptable on a phone at 0.52 scale? | ART, ENG | strip shown for the acting and targeted Beast only, full list in the detail panel |
 | Q-VFX-3 | Can the `damage` event carry a flag for "target was Guarded/Defending" so C4 needs no client inference? | ENG | derive the note from the target's displayed statuses and `defending` state |
-| Q-VFX-4 | Is the nine-Beast exploration meant to change slots per row? | director | no: 3 slots per side stays |
+| Q-VFX-4 | Is the nine-Beast exploration meant to change slots per row? | director | The director calls 3×3 an intended concept; **under formal evaluation in `formation_3x3_evaluation.md`**. Rules unchanged: 3 slots per side for VS-1 until a separate decision. Presentation may be built slot-count-agnostic (1–3 per row) |
 | Q-VFX-5 | Name of the activation verb in Filipino/English UI ("Use Capsule") | director | "Use Capsule" |
 
 ## 9. Changes that require client or director approval

@@ -45,6 +45,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-DES-0035 — 2026-12-21 — 3×3 battlefield evaluation (D-DES-030)
+- Task: director-requested formal evaluation of nine positions per side
+- Changed: documentation/design/formation_3x3_evaluation.md (new), balance/grid_abstract.py + out/grid_abstract.md (abstract model), vfx_review.md (Q-VFX-4), decisions.md, known_issues.md (KI-DES-031), handoffs
+- Affects: ENG — engine hard-codes one unit per row; generalisation only after approval; ART — build the stage slot-count-agnostic (1–3 per row), VS-1 shows one per row
+- Verified: rules read from combat_rules.md, GDD §8.3, engine.ts; abstract model run (not the engine)
+- Not done: engine run, playtest, device legibility, economy re-run, card re-costing; nothing approved (Q-F1..F6)
 ### H-DES-0034 — 2026-12-21 — VFX re-review round 1 (D-DES-029)
 - Task: re-review gate with the six scenarios
 - Changed: documentation/design/vfx_followthrough.md (§8), decisions.md (D-DES-029), handoffs, request R-DES-010
