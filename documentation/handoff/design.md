@@ -50,6 +50,7 @@
 - Changed: documentation/design/formation_3x3_evaluation.md (new), balance/grid_abstract.py + out/grid_abstract.md (abstract model), vfx_review.md (Q-VFX-4), decisions.md, known_issues.md (KI-DES-031), handoffs
 - Affects: ENG — engine hard-codes one unit per row; generalisation only after approval; ART — build the stage slot-count-agnostic (1–3 per row), VS-1 shows one per row
 - Verified: rules read from combat_rules.md, GDD §8.3, engine.ts; abstract model run (not the engine)
+- Also: §12 reviews ART's 3×3 mockups (H-ART-0058): layout study only, not approved; HP-only plates fail C2
 - Not done: engine run, playtest, device legibility, economy re-run, card re-costing; nothing approved (Q-F1..F6)
 ### H-DES-0034 — 2026-12-21 — VFX re-review round 1 (D-DES-029)
 - Task: re-review gate with the six scenarios

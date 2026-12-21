@@ -109,5 +109,18 @@ With up to three Beasts per row, these gaps appear:
 | Q-F6 | Is "Auto/repeat last card" acceptable if boards grow? | director | none |
 The earlier "nine per side" exploration is now treated as an **intended concept under evaluation, not a rule** (KI-DES-031 replaces KI-DES-029's "file not found").
 
-## 11. Not done
+## 12. Review of ART's 3×3 mockups (H-ART-0058, `documentation/art/ui/ui_battle_3x3_{desktop,android,bg_compare}_v3.png`)
+ART labels them "PROPOSED, not a combat rule, extra positions have no defined targeting, movement or AP": correct and kept. DES findings (presentation only, no rule change):
+| # | Finding | DES position |
+|---|---|---|
+| 1 | Nine cells per side drawn with all nine occupied | Acceptable as an **exploration**. It must not appear in VS-1 screens or marketing as a rule (VS-1 = 1 slot per row, 3 active, party 6) |
+| 2 | Plates show HP only; statuses, AP and turns need tap-to-inspect | **Fails** the tracker requirements (C2, GDD §14.5: statuses with remaining turns on the field). Minimum for any grid: a persistent status icon with turn badge for every Beast, or for the acting and targeted Beast plus a detail panel (Q-VFX-2). Not decided until the Android legibility test |
+| 3 | Beasts overlap the cell below and cover HP plates (middle and lower cells) | Overlap hides state. Plates must stay visible; reduce sprite size or stagger cells |
+| 4 | Row names Front/Mid/Back and the default target marker are absent | Required (vfx_review §6): row labels always visible, default target marked |
+| 5 | Target = tap + confirm ring | Reasonable for dense boards; it adds a tap per decision, which is the cost already counted in §5. Confirm only when the choice is ambiguous |
+| 6 | Beasts about 100–150 px tall on a 2340×1080 canvas; legibility "NOT tested on a real phone" | Agreed; device test is a gate (§7, §8) |
+| 7 | Which axis is the row | The mockup lays rows as columns of depth (Front nearest the enemy). Keep that: it matches Front-first priority; the three cells inside a row stack vertically |
+Verdict: **useful as a layout study, not approved as a direction.** Until Q-F1 is answered, ART continues to build slot-count-agnostic layouts and VS-1 shows one slot per row.
+
+## 13. Not done
 No engine run (the engine cannot place more than one unit per row); numbers in §5 are from an abstract model. No playtest, device legibility test, economy re-run or card re-costing. Nothing is approved.
