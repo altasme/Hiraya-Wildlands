@@ -32,14 +32,14 @@ Shown when `withdrawals_enabled` is off or the server answers `not_configured`. 
 │ Available: 12.5 BE                         │
 │ Amount to withdraw  [ 10 ] BE   [Max]      │
 │ ────────────────────────────────────────── │
-│ Gross             ₱ 3,000   (server quote) │
-│ Fee (10%)        −₱   300                  │
-│ You receive       ₱ 2,700                  │
+│ Gross             ₱ x,xxx   (server quote) │
+│ Fee (10%)        −₱   xxx                  │
+│ You receive       ₱ x,xxx                  │
 │ Quote expires in 04:32                     │
 │ [ Cancel ]                    [ Continue ] │
 └────────────────────────────────────────────┘
 ```
-Numbers above are illustrative of layout only; no rate is implied.
+The placeholders `x,xxx` stand for server values; **no example uses real figures, because any BE-and-₱ pair would imply a rate (Q-E1)**. Desk test DT-02 removed an earlier example that implied ₱300 per BE.
 
 ### Status list (Withdrawals tab)
 | Status | Text (P) | BE |

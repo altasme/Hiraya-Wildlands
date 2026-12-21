@@ -9,7 +9,7 @@ Beasts do not regenerate after battle (CA). At the Center the player may **Start
 1. Interact with the building → Trainer Center screen listing party and collection Beasts with HP bars and state badges (Healthy / Damaged / Fainted / Recovering mm:ss).
 2. Tap **Recover all damaged** (default) or select Beasts → **Start**.
 3. The screen can be closed. A small timer chip appears on the party bar; a toast when done.
-4. Beasts in recovery can't enter battle (P). Items can complete it instantly: Healing Potion (500 BC) or Beast Candy (₱350).
+4. Beasts in recovery can't enter battle (P). Items shorten it: Beast Candy (₱350) restores a Beast fully at once; Healing Potion (500 BC) restores 30 % of max HP to a Beast that is **not fainted** (P, interim: a potion cannot revive a fainted Beast; the GDD is silent, so this is a client question, see KI-DES-026).
 
 ## Wireframe
 ```
@@ -38,7 +38,8 @@ Using an item: pick the Beast → "Use Healing Potion? 30 → 46 HP" (the server
 | Not enough BC | "Not enough BC (need 500, you have 320)." Buy disabled |
 | `payments_disabled` | Candy disabled: "Purchases are not available yet." |
 | Item has no effect (Beast already full) | "PH_X is already at full health." no item consumed |
-| Recovering Beast chosen for Potion | allowed, finishes recovery instantly (P) |
+| Potion on a fainted Beast | disabled: "PH_X has fainted. Use the Trainer Center or Beast Candy." (P, KI-DES-026) |
+| Potion on a damaged Beast that is recovering | allowed; the recovery timer is recalculated from the new HP (server) |
 | Offline | "Can't reach the game. Recovery keeps running." The server clock decides, not the device |
 | Defeated in battle | arrive at the last Center with the Beasts fainted; a "Welcome back" banner (no penalty, CR-19) |
 | Recovery complete while away | next login shows "All recovered" |

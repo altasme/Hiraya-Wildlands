@@ -8,7 +8,7 @@ Status: GDD §3.2 (CA options list; P counts), §4.6 (₱300 CA, flow P/Q-B1). B
 3. **Name**: text field, live hints, "Check" is not needed (server answers on Create).
 4. **Create** → server creates the Tamer at `region_ph_01` (spawn in PH_Hub).
 5. **Starter Beast** (P, D-23, Q-B1): "Choose your first Beast" with the 3 starters (Flora/Terra/Venom: 01 Sprigdeer, 02 Mudhorn, 03 Hoodfang). Tap a card to inspect (element, role text, 3 card names); **Choose** → confirm "Buy PH_Sprigdeer for ₱300?" → payment (see `taming_purchase.md` §payment sheet) → the Beast is created `tamed`, L1.
-6. Short guided first battle (a wild forest Beast, tutorial prompts; DES-011 quest text).
+6. The guided first battle is the first step of quest `quest_ph_m01` (a wild forest Beast, tutorial prompts); creation ends by starting M01, so the battle is defined once, in `quests/vs1_quests.md`.
 7. Land in the hub with the Beast in the party.
 
 Skip rule (P): the starter pick is **required** before leaving the hub (Q-B3 interim: capture needs a battle-ready Beast; encounter checks are off with none, CR-01). If payments are disabled the player may enter the world without a Beast and sees the persistent notice "Buy your first Beast when purchases open" (no encounters happen).

@@ -20,6 +20,7 @@ Nothing here changes a rule. It says what to measure, how, with whom, and which 
 | Windows build and Android APK | ENG | exit criteria |
 | A **seeded test account** tool (a staff-only command to set Beast levels, give BC, give capsules) | ENG | session B |
 | Feature flags: `payments_enabled` on **sandbox only**; `withdrawals_enabled` off | ENG | safety |
+| `item_capsule` and a capsule source (shop price or grant); without it capture cannot be tested past the first catch (desk test DT-04) | DES-008 phase 2, ENG | capture, quests |
 Until these exist the plan can run only as a **paper/desk test** (§9), which is useful but does not satisfy the exit criteria.
 
 ## 3. What each open item needs from the test
@@ -97,6 +98,7 @@ Reports (DES): a one-page summary per tester and a pooled table matching §3. Pr
 Exit criteria are met when: 3 outside testers complete the loop (one on each platform at least once), reconciliation runs clean after each session, the combat automated tests pass, and no S0/S1 remains open.
 
 ## 9. Desk test (can run now, before a playable build)
+**Status 2026-12-21:** partly run by DES alone: see `desk_test_report.md` (ID, value, wording and pacing checks done; the two-person checks are still open).
 Using `tools/balance_sim` and `documentation/design/ux/`: (1) walk the six flows with a non-team reader against the wireframes; (2) read the quest chain aloud; (3) have two people play a paper battle with the cards table to check readability; (4) check the BC/potion/capsule arithmetic with real R ratios. Output: S2/S3 issues only; no exit-criteria credit.
 
 ## 10. Roles and schedule (P)

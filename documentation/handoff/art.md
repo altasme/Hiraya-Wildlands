@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (desk test):** text fixes only; nothing for ART.
 - **2026-12-21 (DES-012):** UX flows only; nothing for ART (status badges use text plus icon, not colour alone).
 - **2026-12-21 (DES-013):** playtest plan written; placeholder art is enough for the sessions. Nothing for ART.
 - **2026-12-21 (DES-011):** quests are in `documentation/design/quests/vs1_quests.md`. One question: the guide is a non-battling Trainer Center keeper NPC; can it reuse a Tamer body/outfit (no new art count)? Nothing else for ART.

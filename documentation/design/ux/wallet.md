@@ -17,7 +17,7 @@ Earned only through Harvest. Shown with up to 6 decimals, trailing zeros trimmed
 ┌ Wallet ────────────────────────────────────────┐
 │ ┌ BC ────────────┐  ┌ BE ──────────────────┐   │
 │ │ 1,250 BC       │  │ 3 BE                 │   │
-│ │ Earned in play │  │ Earned by harvesting │   │
+│ │ Gained in play │  │ From harvesting      │   │
 │ │ [Activity]     │  │ [Activity]           │   │
 │ └────────────────┘  │ [Withdraw – soon]    │   │
 │                     └──────────────────────┘   │

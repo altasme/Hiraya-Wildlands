@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0024 — 2026-12-21 — Desk test (DES-013 §9)
+- Task: desk test of the UX flows, quests and region; report + text fixes (4 UX files, plan, report)
+- Changed: documentation/design/playtest/{desk_test_report,vs1_playtest_plan}.md, documentation/design/ux/{withdrawal,trainer_center,tamer_creation,wallet}.md, decisions.md (D-DES-022), known_issues.md (KI-DES-026), handoffs
+- Why: find problems before ENG builds the screens and before real testers
+- Affects: ENG — `item_capsule` and a capsule source are now a playtest precondition (R-DES-007); potion cannot revive a fainted Beast (interim). ART — none
+- Verified: id script, CA values against GDD and `data/`, rate/wording scans, EXP arithmetic and an engine run for Warden L6/7/8 vs player L5–8
+- Not done: paper-battle and non-team walkthrough (need a second person); director decision on KI-DES-026; no value changed
 ### H-DES-0023 — 2026-12-21 — UX: purchase history, withdrawal, referral dashboard (DES-012)
 - Task: DES-012 (3 files + README update in `documentation/design/ux/`)
 - Changed: documentation/design/ux/{purchase_history,withdrawal,referral_dashboard,README}.md, decisions.md (D-DES-021), known_issues.md (KI-DES-025), handoffs
