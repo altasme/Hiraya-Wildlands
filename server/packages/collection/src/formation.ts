@@ -1,6 +1,6 @@
 // Saved formation and its server-side rules (D-DES-035; documentation/design/ux/formation_setup.md §3-§5).
 // - The player arranges up to 3 active Beasts (front, mid, back; one each) and an ordered reserve BEFORE combat and saves it.
-// - Saving is refused while the account has a live battle (`formation_locked`): the lock lives in the database, not in client controls.
+// - Saving is refused once combat has begun (`formation_locked`; an encounter that is only pending or in confirmation does not lock the saved default): the lock lives in the database, not in client controls.
 // - A battle copies the resolved formation into its own config; combat never writes this table. Faint/refill/Switch change only the battle.
 // - Position ids come from POSITIONS so a later stage can add positions; VS-1 has exactly front, mid, back and no position bonuses.
 import type pg from "pg";
@@ -27,7 +27,7 @@ export interface FormationView {
   /** entries that are no longer battle-ready and were replaced for this view (CR-01.3); the saved row itself is unchanged */
   corrections: Array<{ position: PositionId; was: string; now: string | null }>;
   beasts: FormationBeast[];
-  /** true while a battle is live: Save is refused with `formation_locked` */
+  /** true once combat has begun (server accepted Confirm): Save is refused with `formation_locked`. Before that, while an encounter is pending or its confirmation is open, the default may still be edited (formation_setup.md §9.4). */
   locked: boolean;
 }
 
@@ -90,7 +90,7 @@ export class FormationService {
     const beasts = await tamedBeasts(this.pool, accountId);
     const saved = (await this.pool.query<SavedRow>("SELECT positions, reserve, version FROM formations WHERE account_id = $1", [accountId])).rows[0] ?? null;
     const r = resolveFormation(beasts, saved);
-    const live = (await this.pool.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount! > 0;
+    const live = (await this.pool.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId])).rowCount! > 0;
     return {
       ...r, version: saved?.version ?? 0, saved: saved !== null, locked: live,
       beasts: beasts.map((b) => ({ id: b.id, speciesId: b.species_id, level: b.level, hp: b.hp, ready: isReady(b) })),
@@ -104,7 +104,7 @@ export class FormationService {
     try {
       await c.query("BEGIN");
       await c.query("SELECT id FROM accounts WHERE id = $1 FOR UPDATE", [accountId]);   // serialises concurrent saves and the battle-start read
-      const live = await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId]);
+      const live = await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId]);
       if (live.rowCount! > 0) throw new FormationError("formation_locked", "formation cannot change while a battle is in progress", 409);
       const beasts = await tamedBeasts(c, accountId);
       const byId = new Map(beasts.map((b) => [b.id, b]));

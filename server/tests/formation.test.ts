@@ -142,16 +142,16 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
     const v = r.battle.view;
     expect(v).toMatchObject({ status: "setup", legal: [] });
     expect(r.battle.events).toEqual([]);                                                   // nothing has been played
-    expect((await formation.get(a)).locked).toBe(true);
+    expect((await formation.get(a)).locked).toBe(false);                            // a battle that has not started does not lock the saved default (formation_setup.md §9.4)
     expect(await code(battles.command(a, v.id, { type: "defend", uid: v.state.current!, seq: v.seq }))).toBe("battle_not_started");
-    expect(await code(formation.save(a, { positions: { front: ids[3]! }, reserve: [] }))).toBe("formation_locked");
+    expect(await code(formation.save(a, { positions: { front: ids[3]! }, reserve: [] }))).toBe("no_error");
     await battles.cancel(a, v.id);                                                         // cancel before confirmation
     expect(await battles.active(a)).toBeNull();
     expect((await db().client.query("SELECT count(*)::int AS n FROM battles WHERE id = $1", [v.id])).rows[0].n).toBe(0);
     expect((await db().client.query("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [v.id])).rows[0].n).toBe(0);
     expect(await code(battles.cancel(a, v.id))).toBe("not_found");
     expect((await formation.get(a)).locked).toBe(false);
-    expect((await formation.save(a, { positions: { front: ids[3]! }, reserve: [] })).version).toBe(2);   // editable again, no rewards or flags were written
+    expect((await formation.save(a, { positions: { front: ids[3]! }, reserve: [] })).version).toBe(3);   // editable again, no rewards or flags were written
     expect((await db().client.query("SELECT count(*)::int AS n FROM npc_state WHERE account_id = $1", [a])).rows[0].n).toBe(0);
   });
 

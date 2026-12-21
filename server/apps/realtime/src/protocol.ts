@@ -26,6 +26,8 @@ export type ClientMessage =
   | { type: "battle_command"; ref: string | null; battleId: string; command: Command }
   /** Confirms the formation for a battle in setup (optionally the one chosen for this battle) and locks it; cancels a battle that has not started. */
   | { type: "battle_confirm"; ref: string | null; battleId: string; formation?: Partial<Record<RowName, string | null>> }
+  /** Opens the pre-battle confirmation for a pending encounter (same encounter id; idempotent). */
+  | { type: "battle_open"; ref: string | null; battleId: string }
   | { type: "battle_cancel"; ref: string | null; battleId: string }
   | { type: "world_resume"; ref: string | null }
   | { type: "move_step"; ref: string | null; x: number; y: number }
@@ -77,6 +79,7 @@ export function parseMessage(text: string): ClientMessage | { error: string } {
       for (const [k, v] of Object.entries(f)) { if (!ROW_NAMES.includes(k) || !(v === null || str(v))) return { error: "invalid_message" }; out[k as RowName] = v as string | null; }
       return { type: "battle_confirm", ref, battleId: j["battleId"], formation: out };
     }
+    case "battle_open": return str(j["battleId"]) ? { type: "battle_open", ref, battleId: j["battleId"] } : { error: "invalid_message" };
     case "battle_cancel": return str(j["battleId"]) ? { type: "battle_cancel", ref, battleId: j["battleId"] } : { error: "invalid_message" };
     case "world_resume": return { type: "world_resume", ref };
     case "move_step": {

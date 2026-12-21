@@ -98,9 +98,14 @@ export function attachGateway(server: Server, deps: GatewayDeps): Gateway {
             send({ type: "battle_events", ref: msg.ref, battleId: msg.battleId, events: r.events, view: r.view });
             return;
           }
+          if (msg.type === "battle_open") {
+            const view = await deps.battles.open(accountId, msg.battleId);
+            send({ type: "battle_opened", ref: msg.ref, battleId: msg.battleId, view });
+            return;
+          }
           if (msg.type === "battle_cancel") {
-            await deps.battles.cancel(accountId, msg.battleId);
-            send({ type: "battle_cancelled", ref: msg.ref, battleId: msg.battleId });
+            const r = await deps.battles.cancel(accountId, msg.battleId);
+            send({ type: "battle_cancelled", ref: msg.ref, battleId: msg.battleId, persisted: r.persisted });
             return;
           }
           const r = await deps.battles.command(accountId, msg.battleId, msg.command);

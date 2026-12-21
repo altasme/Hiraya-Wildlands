@@ -13,6 +13,9 @@ import {
 import { formationForBattle, POSITIONS as POSITION_IDS } from "../../collection/src/index.ts";
 import { defaultLoadout } from "../../data/src/index.ts";
 
+/** PROPOSED (formation_setup.md §9.5b, needs director approval): an unconfirmed wild encounter expires after 10 minutes. */
+export const ENCOUNTER_PENDING_MS = 10 * 60 * 1000;
+
 export class WorldError extends Error {
   readonly code: string;
   readonly status: number;
@@ -63,7 +66,7 @@ type PartyRow = { id: string; species_id: string; level: number; hp: number; equ
 /** The player's side for a battle: rows in engine order (active Beasts in position order, then reserve), the saved formation corrected for Beasts that are not battle-ready (D-DES-035). */
 type Party = { rows: PartyRow[]; formation: Partial<Record<(typeof POSITION_IDS)[number], string>>; active: string[] };
 const NO_PARTY: Party = { rows: [], formation: {}, active: [] };
-type Plan = { config: BattleConfig; ai: AiProfile; context: BattleContext | null };
+type Plan = { config: BattleConfig; ai: AiProfile; context: BattleContext | null; /** a wild habitat encounter: persisted until resolved or expired (U1) */ habitat?: string };
 const sec = (a: Availability): { available: boolean; reason?: string; retryAtMs?: number } =>
   a.ok ? { available: true } : { available: false, reason: a.reason, ...(a.retryAtMs !== undefined ? { retryAtMs: a.retryAtMs } : {}) };
 
@@ -135,7 +138,7 @@ export class WorldService {
     const out = await this.tx(async (c) => this.stepTx(c, accountId, x, y, nowMs));
     if (!out.plan) return out.result;
     // The step and the roll are committed first; a failure to start the battle loses this one encounter, never the state.
-    const battle = await this.d.battles.start(accountId, out.plan.config, out.plan.ai, out.plan.context, this.setupOpts());
+    const battle = await this.d.battles.start(accountId, out.plan.config, out.plan.ai, out.plan.context, this.setupOpts(out.plan));
     return out.after(battle);
   }
 
@@ -149,6 +152,7 @@ export class WorldService {
       if (t.region_id !== npc.region) throw new WorldError("too_far", 409, "that NPC is in another region");
       const at = npcPlace(npc, nowMs);
       if (!withinReach({ x: t.pos_x, y: t.pos_y }, at)) throw new WorldError("too_far", 409, "move next to the NPC first");
+      await this.expirePending(c, accountId);   // PROPOSED expiry (c): starting an NPC challenge ends a pending wild encounter
       await this.noActiveBattle(c, accountId);
       const av = npcAvailability(npc, (await this.used(c, "npc_state", "npc_id", accountId)).get(npc.id) ?? NEVER, await this.flags(c, accountId), nowMs);
       if (!av.ok) throw new WorldError("npc_unavailable", 409, `this NPC cannot be fought now (${av.reason})`);
@@ -159,7 +163,7 @@ export class WorldService {
       await this.saveRng(c, accountId, w.encounter_rng);
       return { config, ai: npc.ai_profile, context: { npc: npc.id } } as Plan;
     });
-    return { type: "challenge", npcId, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts()) };
+    return { type: "challenge", npcId, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts(plan)) };
   }
 
   /** The Tamer investigates a discovery point (GDD §5.3). */
@@ -172,6 +176,7 @@ export class WorldService {
       const t = await this.lock(c, accountId);
       if (t.region_id !== poi.region) throw new WorldError("too_far", 409, "that place is in another region");
       if (!withinReach({ x: t.pos_x, y: t.pos_y }, { x: poi.pos[0], y: poi.pos[1] })) throw new WorldError("too_far", 409, "move next to it first");
+      await this.expirePending(c, accountId);   // PROPOSED expiry (c), same for a discovery point
       await this.noActiveBattle(c, accountId);
       const av = poiAvailability(poi, (await this.used(c, "poi_state", "poi_id", accountId, "uses")).get(poi.id) ?? NEVER, await this.flags(c, accountId), nowMs);
       if (!av.ok) throw new WorldError("poi_unavailable", 409, `nothing to find here now (${av.reason})`);
@@ -182,7 +187,7 @@ export class WorldService {
       await this.saveRng(c, accountId, w.encounter_rng);
       return { config, ai: "aggressive", context: { poi: poi.id } } as Plan;
     });
-    return { type: "discovery", poiId, wild, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts()) };
+    return { type: "discovery", poiId, wild, battle: await this.d.battles.start(accountId, plan.config, plan.ai, plan.context, this.setupOpts(plan)) };
   }
 
   // ---- internals -------------------------------------------------------------------------------------------------------
@@ -205,6 +210,14 @@ export class WorldService {
   }
   private async noActiveBattle(c: pg.PoolClient, accountId: string): Promise<void> {
     if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount) throw new WorldError("in_battle", 409, "finish the battle first");
+  }
+  /** The account's pending wild encounter (created, shown or cancelled, confirmation not open), if any. */
+  private async pendingEncounter(c: pg.PoolClient, accountId: string): Promise<{ id: string; habitat: string; created_at: Date } | null> {
+    return (await c.query<{ id: string; habitat: string; created_at: Date }>("SELECT id, habitat, created_at FROM battles WHERE account_id = $1 AND status = 'setup' AND phase = 'pending' AND habitat IS NOT NULL", [accountId])).rows[0] ?? null;
+  }
+  /** Ends a pending wild encounter as `expired`: no rewards, EXP, defeat or counters. PROPOSED rules, formation_setup.md §9.5. */
+  private async expirePending(c: pg.PoolClient, accountId: string): Promise<void> {
+    await c.query("UPDATE battles SET status = 'expired', phase = NULL, updated_at = now() WHERE account_id = $1 AND status = 'setup' AND phase = 'pending' AND habitat IS NOT NULL", [accountId]);
   }
   private async flags(q: pg.Pool | pg.PoolClient, accountId: string): Promise<Set<string>> {
     return new Set((await q.query<{ key: string }>("SELECT key FROM world_flags WHERE account_id = $1", [accountId])).rows.map((r) => r.key));
@@ -237,7 +250,9 @@ export class WorldService {
     const here = { x: t.pos_x, y: t.pos_y };
     const reject = (reason: StepRejection | "too_fast") => ({ result: { type: "rejected" as const, reason, ...here }, after: () => ({ type: "moved" as const, x, y }) });
 
-    await this.noActiveBattle(c, accountId);
+    // A pending wild encounter does not stop the Tamer from walking; an open confirmation or a started battle does (formation_setup.md §9).
+    const pending = await this.pendingEncounter(c, accountId);
+    if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND (status = 'active' OR (status = 'setup' AND phase = 'setup'))", [accountId])).rowCount) throw new WorldError("in_battle", 409, "finish the battle first");
     const flags = await this.flags(c, accountId);
     const check = checkStep(region, here, { x, y }, flags, this.npcTiles(region, nowMs));
     if (!check.ok) return reject(check.reason);
@@ -246,10 +261,17 @@ export class WorldService {
     if (!taken.allowed) return reject("too_fast");
     await c.query("UPDATE tamers SET pos_x = $2, pos_y = $3 WHERE account_id = $1", [accountId, x, y]);
 
+    // PROPOSED expiry (a): leaving the habitat zone the encounter was created in ends it. While it stays pending in its zone no new check runs and the counters do not move.
+    let holdsEncounter = false;
+    if (pending) {
+      // PROPOSED expiry (b): 10 minutes without Confirm (also swept by BattleService.expireIdle); the four-step spacing then applies like after any ended encounter.
+      if (habitatAt(region, x, y) === pending.habitat && nowMs - pending.created_at.getTime() < ENCOUNTER_PENDING_MS) holdsEncounter = true;
+      else await this.expirePending(c, accountId);
+    }
     const w = await this.worldRow(c, accountId);
     let state: EncounterState = { pity: w.pity, stepsSinceBattle: w.steps_since_battle };
-    // A battle that ended since the last step restarts the quiet period; for 2 s after it there is no check and no NPC sight (GDD §5.6).
-    const endedAt = (await c.query<{ t: Date | null }>("SELECT max(updated_at) AS t FROM battles WHERE account_id = $1 AND status = 'ended'", [accountId])).rows[0]!.t;
+    // A battle that ended or an encounter that expired since the last step restarts the quiet period; for 2 s after it there is no check and no NPC sight (GDD §5.6).
+    const endedAt = (await c.query<{ t: Date | null }>("SELECT max(updated_at) AS t FROM battles WHERE account_id = $1 AND status IN ('ended', 'expired')", [accountId])).rows[0]!.t;
     let seen = w.battle_seen_at;
     if (endedAt && (!seen || endedAt.getTime() > seen.getTime())) { state = afterBattle(state); seen = endedAt; }
     const immune = endedAt !== null && nowMs - endedAt.getTime() < POST_BATTLE_IMMUNITY_MS;
@@ -266,6 +288,7 @@ export class WorldService {
         if (npc.region !== region.id || !npc.challenges_on_sight) continue;
         if (!npcAvailability(npc, used.get(npc.id) ?? NEVER, flags, nowMs).ok) continue;
         if (!inSight(region, npcPlace(npc, nowMs), { x, y }, npc.sight_range ?? DEFAULT_SIGHT_RANGE, flags)) continue;
+        if (holdsEncounter) { await this.expirePending(c, accountId); holdsEncounter = false; }   // PROPOSED expiry (c)
         plan = { config: this.npcConfig(npc, party, stateRng(rng).roll("encounter", 2 ** 32)), ai: npc.ai_profile, context: { npc: npc.id } };
         after = (battle) => ({ type: "challenge", x, y, npcId: npc.id, battle });
         break;
@@ -275,14 +298,16 @@ export class WorldService {
     // 2. the habitat check
     const habId = habitatAt(region, x, y);
     const hab = habId ? this.d.world.habitats[habId] : undefined;
-    if (!plan && hab && !immune) {
+    if (holdsEncounter) {
+      // the same encounter is still waiting: no new check, no pity or step change, nothing rerolled
+    } else if (!plan && hab && !immune) {
       if (party.rows.length > 0) {
         const r = encounterCheck(state, hab, stateRng(rng));
         state = r.state;
         if (r.triggered) {
           const wild = rollWild(hab, this.d.world.speciesRarity, stateRng(rng));
           const seed = stateRng(rng).roll("encounter", 2 ** 32);
-          plan = { config: await this.wildConfig(c, accountId, party, wild, seed, true), ai: "aggressive", context: null };
+          plan = { config: await this.wildConfig(c, accountId, party, wild, seed, true), ai: "aggressive", context: null, habitat: hab.id };
           after = (battle) => ({ type: "encounter", x, y, habitat: hab.id, cue: `cue_${hab.id}`, wild, battle });
         }
       }
@@ -293,7 +318,10 @@ export class WorldService {
     return { result: { type: "moved", x, y }, ...(plan ? { plan } : {}), after };
   }
 
-  private setupOpts(): { setup: boolean } { return { setup: this.d.formationSetup === true }; }
+  private setupOpts(plan: Plan): { setup: boolean; persistent?: { habitat: string } } {
+    const setup = this.d.formationSetup === true;
+    return setup && plan.habitat ? { setup, persistent: { habitat: plan.habitat } } : { setup };
+  }
 
   /** The Tamer's saved formation resolved for a battle (D-DES-035): the saved positions and reserve, corrected for Beasts that are not battle-ready; the auto-fill when nothing is saved. The battle copies it. */
   private async party(c: pg.PoolClient, accountId: string): Promise<Party> {

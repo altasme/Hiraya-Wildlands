@@ -16,7 +16,7 @@ export class BattleError extends Error {
     this.status = status;
   }
 }
-export interface BattleView { id: string; kind: string; status: "setup" | "active" | "ended"; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
+export interface BattleView { id: string; kind: string; status: "setup" | "active" | "ended"; /** only in setup: `pending` = shown or cancelled (the encounter persists), `setup` = confirmation open */ phase: "pending" | "setup" | null; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
 /** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
 export type BattleContext = { npc: string } | { poi: string };
 export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; /** the final state: current HP of every unit */ state: BattleState; at: Date }
@@ -26,7 +26,7 @@ export interface BattleDeps {
   onEnd?: (c: pg.PoolClient, e: BattleEnded) => Promise<void>; /** wild battles idle this long end as fled (CR-20, PROPOSED 10 min) */ wildIdleMs?: number }
 export const WILD_IDLE_MS = 10 * 60 * 1000;
 
-interface Row { id: string; account_id: string; context: BattleContext | null; kind: string; status: "setup" | "active" | "ended"; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
+interface Row { id: string; account_id: string; context: BattleContext | null; kind: string; status: "setup" | "active" | "ended" | "expired"; phase: "pending" | "setup" | null; habitat: string | null; created_at: Date; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
 type Entry = { seq: number; actor: "player" | "ai" | "system"; command: unknown; events: BattleEvent[] };
 const MAX_AI_STEPS = 1000;
 
@@ -45,14 +45,14 @@ export class BattleService {
   }
 
   /** Creates a battle for the account (called by the encounter manager, ENG-013). The account controls the `player` side; the AI the `enemy` side. */
-  async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive", context: BattleContext | null = null, opts: { setup?: boolean } = {}): Promise<{ view: BattleView; events: BattleEvent[] }> {
+  async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive", context: BattleContext | null = null, opts: { setup?: boolean; /** a wild habitat encounter persists when cancelled (U1) */ persistent?: { habitat: string } } = {}): Promise<{ view: BattleView; events: BattleEvent[] }> {
     if (config.kind === "pvp") throw new BattleError("not_supported", 400, "PvP rooms are not built yet");
     let created;
     try { created = createBattle(config, this.data); } catch (e) { throw new BattleError("invalid_battle", 400, (e as Error).message); }
     const state = created.state;
     const entries: Entry[] = [];
     const events = [...created.events];
-    if (opts.setup) return this.startSetup(accountId, config, aiProfile, context, state);
+    if (opts.setup) return this.startSetup(accountId, config, aiProfile, context, state, opts.persistent ?? null);
     this.playAi(state, aiProfile, entries, events);
     const c = await this.pool.connect();
     try {
@@ -70,13 +70,26 @@ export class BattleService {
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
   }
 
-  /** The battle waits for the player's formation confirmation (documentation/design/ux/formation_setup.md §2): stored as 'setup', nothing has been played or logged. */
-  private async startSetup(accountId: string, config: BattleConfig, aiProfile: AiProfile, context: BattleContext | null, state: BattleState): Promise<{ view: BattleView; events: BattleEvent[] }> {
+  /** The battle waits for the player's formation confirmation (formation_setup.md §2): stored as 'setup', nothing has been played or logged.
+   *  A persistent (wild habitat) encounter starts as 'pending' and survives Cancel; NPC and discovery-point battles start with the confirmation open and are deleted on Cancel. */
+  private async startSetup(accountId: string, config: BattleConfig, aiProfile: AiProfile, context: BattleContext | null, state: BattleState, persistent: { habitat: string } | null): Promise<{ view: BattleView; events: BattleEvent[] }> {
+    const phase = persistent ? "pending" : "setup";
     const ins = await this.pool.query(
-      `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, result, updated_at, context) VALUES ($1, $2, $3, $4, $5, $6, 'setup', NULL, $7, $8) RETURNING id`,
-      [accountId, config.kind, aiProfile, config, state, state.seq, this.now(), context],
-    ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle in progress") : e; });
-    return { view: { id: ins.rows[0].id as string, kind: config.kind, status: "setup", seq: state.seq, state, legal: [], result: null }, events: [] };
+      `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, phase, habitat, result, updated_at, created_at, context) VALUES ($1, $2, $3, $4, $5, $6, 'setup', $7, $8, NULL, $9, $9, $10) RETURNING id`,
+      [accountId, config.kind, aiProfile, config, state, state.seq, phase, persistent?.habitat ?? null, this.now(), context],
+    ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle or an unresolved encounter") : e; });
+    return { view: { id: ins.rows[0].id as string, kind: config.kind, status: "setup", phase: phase as "pending" | "setup", seq: state.seq, state, legal: [], result: null }, events: [] };
+  }
+
+  /** Opens the confirmation of a pending encounter (pending -> setup). Idempotent; the encounter is the same one every time. */
+  async open(accountId: string, battleId: string): Promise<BattleView> {
+    await this.expireIdle();
+    const r = await this.pool.query<Row>("UPDATE battles SET phase = 'setup' WHERE id = $1 AND account_id = $2 AND status = 'setup' RETURNING *", [battleId, accountId]);
+    if (r.rows[0]) return this.fromRow(r.rows[0]);
+    const cur = await this.pool.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId]);
+    if (!cur.rows[0]) throw new BattleError("not_found", 404, "no such battle");
+    if (cur.rows[0].status === "expired") throw new BattleError("encounter_expired", 410, "this encounter is over");
+    return this.fromRow(cur.rows[0]);   // already started: returned unchanged
   }
 
   /**
@@ -91,6 +104,7 @@ export class BattleService {
       const r = await c.query<Row>("SELECT * FROM battles WHERE id = $1 AND account_id = $2 FOR UPDATE", [battleId, accountId]);
       const row = r.rows[0];
       if (!row) throw new BattleError("not_found", 404, "no such battle");
+      if (row.status === "expired") throw new BattleError("encounter_expired", 410, "this encounter is over");
       if (row.status !== "setup") { await c.query("ROLLBACK"); return { view: this.fromRow(row), events: [] }; }
       const config: BattleConfig = formation ? this.withFormation(row.config, formation) : row.config;
       let created;
@@ -99,7 +113,7 @@ export class BattleService {
       const entries: Entry[] = [];
       const events = [...created.events];
       this.playAi(state, row.ai_profile, entries, events);
-      await c.query("UPDATE battles SET config = $2, state = $3, seq = $4, status = $5, result = $6, updated_at = $7 WHERE id = $1",
+      await c.query("UPDATE battles SET config = $2, state = $3, seq = $4, status = $5, phase = NULL, result = $6, updated_at = $7 WHERE id = $1",
         [row.id, config, state, state.seq, state.result ? "ended" : "active", state.result, this.now()]);
       await this.log(c, row.id, entries);
       if (state.result) await this.ended(c, row, state.result, state);
@@ -108,12 +122,19 @@ export class BattleService {
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
   }
 
-  /** Cancels a battle before it was confirmed: it is deleted, with no result, rewards, defeat flags or log. A started battle cannot be cancelled (use Flee in a wild battle). */
-  async cancel(accountId: string, battleId: string): Promise<void> {
-    const r = await this.pool.query("DELETE FROM battles WHERE id = $1 AND account_id = $2 AND status = 'setup'", [battleId, accountId]);
-    if (r.rowCount === 1) return;
-    const exists = await this.pool.query("SELECT 1 FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId]);
-    if (!exists.rowCount) throw new BattleError("not_found", 404, "no such battle");
+  /**
+   * Cancel before confirmation. A wild habitat encounter PERSISTS (U1): it goes back to 'pending' and the same encounter, species, level and seed come back on resume;
+   * nothing is rerolled and nothing is granted. An NPC or discovery-point battle holds no rolled content and is simply deleted (no flag, no use).
+   * A started battle cannot be cancelled. Repeated cancels are idempotent.
+   */
+  async cancel(accountId: string, battleId: string): Promise<{ persisted: boolean }> {
+    const kept = await this.pool.query("UPDATE battles SET phase = 'pending' WHERE id = $1 AND account_id = $2 AND status = 'setup' AND habitat IS NOT NULL", [battleId, accountId]);
+    if (kept.rowCount === 1) return { persisted: true };
+    const gone = await this.pool.query("DELETE FROM battles WHERE id = $1 AND account_id = $2 AND status = 'setup'", [battleId, accountId]);
+    if (gone.rowCount === 1) return { persisted: false };
+    const row = (await this.pool.query<Row>("SELECT status FROM battles WHERE id = $1 AND account_id = $2", [battleId, accountId])).rows[0];
+    if (!row) throw new BattleError("not_found", 404, "no such battle");
+    if (row.status === "expired") throw new BattleError("encounter_expired", 410, "this encounter is over");
     throw new BattleError("formation_locked", 409, "the battle has started and cannot be cancelled");
   }
 
@@ -188,7 +209,10 @@ export class BattleService {
     const c = await this.pool.connect();
     try {
       await c.query("BEGIN");
-      await c.query("DELETE FROM battles WHERE status = 'setup' AND updated_at < $1", [cutoff]);   // an abandoned setup has no consequences: it just goes away
+      // PROPOSED expiry (formation_setup.md §9.5b): an unconfirmed wild encounter ends as `expired` after the same 10 minutes; no rewards, EXP or defeat, no onEnd.
+      const exp = await c.query<{ id: string }>("UPDATE battles SET status = 'expired', phase = NULL, updated_at = $2 WHERE status = 'setup' AND habitat IS NOT NULL AND created_at < $1 RETURNING id", [cutoff, this.now()]);
+      ended.push(...exp.rows.map((x) => x.id));
+      await c.query("DELETE FROM battles WHERE status = 'setup' AND habitat IS NULL AND updated_at < $1", [cutoff]);   // an abandoned NPC/POI setup has no consequences: it just goes away
       const r = await c.query<Row>("SELECT * FROM battles WHERE status = 'active' AND kind = 'wild' AND updated_at < $1 FOR UPDATE SKIP LOCKED", [cutoff]);
       for (const row of r.rows) {
         const result: BattleResult = { outcome: "fled", rewards: null, captured: null };
@@ -225,11 +249,11 @@ export class BattleService {
   }
 
   private view(id: string, kind: string, state: BattleState): BattleView {
-    return { id, kind, status: state.result ? "ended" : "active", seq: state.seq, state, legal: legalActions(state, this.data), result: state.result };
+    return { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state, legal: legalActions(state, this.data), result: state.result };
   }
   private fromRow(r: Row): BattleView {
     const v = this.view(r.id, r.kind, r.state);
-    return r.status === "setup" ? { ...v, status: "setup", legal: [] } : v;   // a battle in setup has no actions yet
+    return r.status === "setup" ? { ...v, status: "setup", phase: r.phase, legal: [] } : v;   // a battle in setup has no actions yet
   }
 
   private async save(c: pg.PoolClient, id: string, s: BattleState): Promise<void> {
