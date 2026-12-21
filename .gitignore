@@ -13,3 +13,4 @@ coverage/
 # Local env and secrets
 .env
 .env.*
+!.env.example

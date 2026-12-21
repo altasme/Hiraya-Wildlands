@@ -1,0 +1,11 @@
+.git
+.tools
+node_modules
+client
+documentation
+data
+tools
+**/test
+**/tests
+.env
+.env.*

@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-004b (Docker Compose + Dockerfile + stub api/realtime health servers); ENG-004a (migrations) is on `main`
+- Working on: nothing open. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-004b, then ENG-005 (ledger package on these tables), ENG-006 (accounts API + Godot screens)
+- Next task: ENG-005 (ledger package on these tables), then ENG-006 (accounts API + Godot screens). First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -71,12 +71,20 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0019 — 2026-12-21 — ENG-004b: Docker Compose stack (not started: no Docker daemon here)
+- Task: ENG-004b (completes ENG-004). Touches more than 3 files because it is one deployable unit: `compose.yaml`, `Dockerfile`, `.dockerignore`, `.env.example`, `.gitignore`, `deploy/Caddyfile`, `server/db/init/01_app_role.sh`, `server/apps/health_server.ts`, `server/apps/{api,realtime}/src/main.ts`, `server/tests/health.test.ts`
+- Why: GDD/architecture hosting target is Docker Compose (api, realtime, postgres, reverse proxy with TLS) on a Vultr Singapore VPS
+- Stack: `postgres:16.16` (init script creates the `hiraya_app` LOGIN role from `HIRAYA_APP_PASSWORD`); one-shot `migrate` (owner role, `server/db/migrate.ts`); `api` and `realtime` (connect as `hiraya_app`, wait for migrate to complete); `proxy` = `caddy:2.10.2-alpine` with automatic TLS (`/api/*` to api, `/ws*` to realtime). Image `node:26.15.1-slim`. Secrets only in an uncommitted `.env` (copy `.env.example`)
+- Verified: `docker compose --env-file .env.example config` parses. All three image tags confirmed to exist on Docker Hub. Without Docker I ran the same steps by hand on a local PostgreSQL 16.16: the init script created the role with a password containing quote, double quote and `$`; `migrate.ts` applied 0001–0004 as owner; the api stub then connected as `hiraya_app` and `GET /health` returned 200 `db: ok`, unknown path 404, and a bad login returned 503. `npm run check` with a real DB: typecheck, validate:data, 105 tests pass (3 new health tests)
+- Not done: **the containers were never built or started** (no Docker daemon in the ENG container) — the Dockerfile build, healthchecks, the init-script mount and the Caddy routing are unproven until someone runs `docker compose up --build`; no digest pins (KI-ENG-006); no DB backups; no firewall/VPS provisioning; passwords must be URL-safe (KI-ENG-007). Services are stubs: only `/health`
+- Next: ENG-005 (ledger package on the new tables, reconciliation job, invariant tests)
+
 ### H-ENG-0017 — 2026-12-21 — ENG-004a: database migrations and runner
 - Task: ENG-004a (004 split: a = migrations + runner + tests + CI database, b = Docker Compose)
 - Changed: server/db/migrations/0001–0004 (.sql), server/db/migrate.ts, server/tests/{db_helper,migrations,schema,ledger}.test.ts; package.json (pg 8.23.1, @types/pg); .github/workflows/ci.yml (Postgres 16 service, REQUIRE_DB=1); TECHNICAL_ARCHITECTURE.md §2, §4.2, §8, §14; decisions D-ENG-015; implementation_status.md
 - Why: ENG-004; the ledger and idempotency design of D-ENG-006 now exists in the database
 - Affects: DES, ART — none (no data or asset change)
-- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data, 102 Vitest tests pass (26 DB integration tests: migrations, constraints, idempotency, append-only for owner and app role). Without a database those 24 skip; with REQUIRE_DB=1 and no database they fail. CI result recorded after the push
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data, 102 Vitest tests pass (26 DB integration tests: migrations, constraints, idempotency, append-only for owner and app role). Without a database those 24 skip; with REQUIRE_DB=1 and no database they fail. CI green on `main` at `f07cb83`
 - Not done: tables for party/formation, quests, world flags, recovery, capture log, harvests, purchases, payment events, withdrawals, referral, battles, audit log, feature flags (each arrives with its feature); reconciliation view/job (ENG-005); Docker Compose (004b); production backup and role-password handling
 
 ### H-ENG-0015 — 2026-12-21 — ENG-003: handoff check in CI

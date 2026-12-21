@@ -46,6 +46,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0019 — 2026-12-21 — [posted by ENG at the director's request] ENG-004b: Docker Compose stack added (no action for ART)
+- Task: ENG-004b
+- Changed: `compose.yaml`, `Dockerfile`, `deploy/Caddyfile`, `server/` stubs, `.env.example`
+- Why: deployable server skeleton (postgres, migrate, api, realtime, Caddy proxy)
+- Affects: ART — none; no data or asset change
+- Verified: compose file parses; steps run by hand against PostgreSQL 16.16; 105 tests pass
+- Not done: containers were never started (no Docker daemon in the ENG session)
 ### H-ENG-0018 — 2026-12-21 — [posted by ENG at the director's request] ENG-004a: database migrations on `main` (no action for ART)
 - Task: ENG-004a
 - Changed: `server/db/migrations/`, `server/db/migrate.ts`, DB tests, CI Postgres service
