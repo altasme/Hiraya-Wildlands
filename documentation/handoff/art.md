@@ -213,6 +213,12 @@
 - Next: ENG-009
 
 
+### H-ART-0066 — 2026-12-21 — Roster enhancement applied for Beasts 01, 03, 04, 05, 06, 07 (0 credits)
+- Director: "Apply all but 08". Rebuilt battler, portrait and card with `make_static_beast_assets.py` from `enhancement/roster/enh_<id>.png` on the SR-01 card background. Size classes kept: 01 and 04 = 360 px, 03/05/06 = 420, 07 = 480. Battlers: 01 369x376, 03 321x436, 04 718x376, 05 509x436, 06 668x436, 07 693x496. Portrait boxes: 01 700,130,1104,534; 03 180,0,819,639; 04 1180,90,1500,410; 05 900,310,1304,714; 06 1060,420,1488,848; 07 840,130,1340,630. Old files are in the git history. **0 credits** (64/250 used, 186 left).
+- Validator: 0 errors. Beast 08 Stinkbloom is unchanged (pose drift; retry not approved).
+- Silhouette changes to watch: Sparkeel arch more open, Glimmerbat wings wider, Sailback sail taller. Ground anchors not re-measured in `battler_anchor_spec.md`.
+- NOT done: Stinkbloom decision, battle-size/Android readability, view on battle background A, Godot import, the style-guide change proposal, anchor re-measure, rig/part files (still absent), ENG pickup.
+- Next: Stinkbloom decision (retry 1 credit or keep), then a battlefield readability test with all enhanced Beasts.
 ### H-ART-0065 — 2026-12-21 — Roster enhancement candidates for Beasts 01, 03-08 (7 credits)
 - Director: "Improve the others as well". 7 generations, no retries. **Credits 64/250 used, 186 left.** All approved Beast files (except Mudhorn, H-ART-0064) are unchanged: candidates are staged for review.
 - Delivered: `documentation/art/enhancement/roster/` (enh_01, 03-08 cutouts, raw, cmp_all.png), `prompts/enh02_roster_gen.py`, plan section 9 with per-Beast verdict.
