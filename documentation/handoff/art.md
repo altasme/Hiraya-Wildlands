@@ -240,6 +240,11 @@
 - Next: ENG-009
 
 
+### H-ART-0074 — 2026-12-21 — Director clarifications: wait for DES/ENG (0 credits)
+- Director: wait for DES and ENG before layouts; formation screen directions accepted (tap-to-assign, optional drag, rearrange before confirm, nothing during combat); fainted Beast dimmed and visible in the party panel, battlefield fade-out is DES/ENG's call and ART creates no contradictory treatment; the 0.84-1.12 cm Back row is not validated; no scale proposal before Redmi 14C and Godot measurements; layout proposals must also explore spacing and UI, not only enlargement.
+- Changed: `art/vs1_formation_art_direction.md` section 7 (supersedes the fainted-state wording); D-ART-036. No other change. R-ART-019 stays open.
+- NOT done: layouts (blocked on DES specs and ENG measurements), wireframe, any art.
+
 ### H-ART-0073 — 2026-12-21 — Approved VS-1 formation: art direction updated (0 credits)
 - Director: VS-1 is 3 active Beasts per side in 3 positions (Front/Mid/Back), 1 per position; formation selected before combat and locked at combat start; no mid-battle repositioning. Art requirements 1-7 given; P1 retained as the primary three-active reference subject to validation, P2 future 3x3 stress test only, P3/P4 not production layouts. No change to proportions, spacing, scale or dimensions until DES requirements and ENG's Godot measurements are reconciled.
 - Changed: new `documentation/art/vs1_formation_art_direction.md` (rule, mockup statuses, per-requirement direction, formation-selection UI direction, sequence); status banner in `battlefield_production_plan.md`; R-ART-018 and R-ART-019 added; D-ART-035; "From ART (H-ART-0073)" notes in `handoff/design.md` and `handoff/engineering.md`.

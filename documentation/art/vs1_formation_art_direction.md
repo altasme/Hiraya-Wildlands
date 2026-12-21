@@ -39,3 +39,11 @@ DES: define readability requirements (done in `battlefield_scale.md`) and the fo
 
 ## 6. NOT done
 No layout, scale, spacing or art changed; no formation-selection mockup; no fainted-state art or VFX test; no measurement on the device; no DES or ENG reply to the requests above; 3x3 assets untouched.
+
+## 7. Director clarifications (H-ART-0074, 2026-12-21)
+- **Wait:** no revised production layouts until DES and ENG respond. No credits, no change to Beast scale, proportions, spacing or battlefield dimensions.
+- **Formation screen:** tap-to-assign and optional drag-and-drop are accepted directions; rearranging before confirmation is allowed; no repositioning or swapping controls during combat.
+- **Fainted state (supersedes the stronger wording in section 3, row 5):** the fainted Beast stays visible and dimmed in the **party panel**. On the battlefield, fade-out behaviour is a DES/ENG matter: ART must **not** create a new, contradictory fainted-state treatment. The grey/settle/badge/no-fade ideas in section 3 are suggestions to DES only, not a spec; `combat_vfx_spec.md` stays as is until DES and ENG decide.
+- **Back-row readability:** the nominal 0.84-1.12 cm Back row is below DES's proposed 1.2 cm minimum; **the current layout is not validated**. Scale changes are not proposed until actual Redmi 14C measurements and ENG's Godot viewport results exist.
+- **Sequence:** (1) DES formation and fainted-state specs; (2) ENG viewport and Android measurements; (3) reconcile the 1.2 cm minimum with battlefield width and spacing; (4) ART prepares 2-3 VS-1 layout proposals.
+- **Proposal scope (when unblocked):** enlarging Beasts is not assumed to be the only fix. Explore layout, column spacing, staggering, UI plate/status placement and open-centre width as well, while keeping silhouettes readable and un-overlapped.
