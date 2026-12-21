@@ -34,6 +34,12 @@ describe("start of battle", () => {
   it("refuses to start with no battle-ready player Beast", () => {
     expect(() => battle({ player: [unit("a", "sp_a", 5, { hp: 0 })], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } })).toThrow();
   });
+  it("limits the player to 3 Beasts in NPC battles only (D-DES-016)", () => {
+    const four = ["a", "b", "c", "d"].map((u) => unit(u, "sp_a"));
+    const cfg = { seed: 1, player: four, enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } };
+    expect(() => battle({ ...cfg, kind: "npc" })).toThrow(/at most 3/);
+    expect(() => battle({ ...cfg, kind: "wild" })).not.toThrow();
+  });
   it("rejects bad setups: duplicate uid, unknown species, too many cards", () => {
     expect(() => battle({ player: [unit("a", "sp_a"), unit("a", "sp_b")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } })).toThrow();
     expect(() => battle({ player: [unit("a", "nope")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } })).toThrow();

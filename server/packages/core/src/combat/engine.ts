@@ -8,6 +8,9 @@ import {
   type LegalAction, type Rng, type RowName, type Side, type Unit, type UnitSetup,
 } from "./types.ts";
 
+/** D-DES-016 (director-approved): the player brings at most 3 Beasts into NPC Tamer battles. */
+export const NPC_PLAYER_PARTY_CAP = 3;
+
 export interface EngineOptions { /** Replace the state-backed RNG (tests script draws with this). */ rng?: Rng }
 type Fail = { ok: false; code: string; message: string };
 const fail = (code: string, message: string): Fail => ({ ok: false, code, message });
@@ -39,6 +42,7 @@ function makeUnit(setup: UnitSetup, side: Side, data: CombatData): Unit {
 }
 
 export function createBattle(config: BattleConfig, data: CombatData, opts: EngineOptions = {}): { state: BattleState; events: BattleEvent[] } {
+  if (config.kind === "npc" && config.player.length > NPC_PLAYER_PARTY_CAP) throw new Error(`NPC battles allow at most ${NPC_PLAYER_PARTY_CAP} player Beasts (D-DES-016)`);
   const units: Record<string, Unit> = {};
   const party: Record<Side, string[]> = { player: [], enemy: [] };
   for (const [side, list] of [["player", config.player], ["enemy", config.enemy]] as const) {
