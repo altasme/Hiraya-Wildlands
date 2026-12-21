@@ -23,7 +23,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1; master M1 approved (D-ART-012); **simplified rig built, awaiting director review (H-ART-0040)** | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1; master M1 approved (D-ART-016); battler, portrait, card built (H-ART-0044); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette approved: Sailback T3** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
-| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1; painted master M1 generated, awaiting director review** (H-ART-0045); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
+| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1; master M1 approved (D-ART-017); battler, portrait, card built (H-ART-0046); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette approved: Scalewall re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |
 | beast_ph_07 | Beast 7: full set | ART-010/011 | **silhouette approved: Glimmerbat T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
 | beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette approved: Stinkbloom re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |

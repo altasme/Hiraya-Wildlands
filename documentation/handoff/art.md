@@ -57,6 +57,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0046 — 2026-12-21 — Sparkeel master M1 approved; static battler, portrait, card
+- Director: "Approve M1" (Sparkeel), recorded as D-ART-017. Built its static assets from the approved master with `make_static_beast_assets.py`. 0 credits (48 of 250)
+- Changed: `client/assets/beasts/beast_ph_05/` (`beast_ph_05__battler.png` 537x436 = 420 px creature height plus padding, `__portrait.png` 512x512 head close-up, `__card.png` 512x720, Godot import files), `documentation/decisions.md`, tracker, this file
+- Time (container clock, lower bound): about 2 minutes including three portrait crops (the first showed the whole body, the next two put the head off-centre because it sits near the master's right edge; the third keeps the head at the lower right)
+- Findings: (1) WIDE BEASTS: the arch is 537 px wide at 420 px high, the widest Beast so far; ENG's layout must allow roughly 1.3 x height in width for Sparkeel and about 1.5 x for Mudhorn (622 px); (2) the portrait crop is Beast-specific, so portrait boxes need a quick look per Beast (about one extra run); (3) the card floats the eel above the ground, fine for a floating Beast; (4) the card is a proof composite on an SR-01 crop, and a blue-slate Beast on a green forest card reads fine but a river background would lose contrast
+- NOT verified in Godot; not tested against effects; no other Beast; no ENG files touched
+- Affects: ENG (new input `beast_ph_05__battler.png`, anchor at the body centre for a floating Beast)
 ### H-ART-0045 — 2026-12-21 — ART-011 Sparkeel painted master M1 (for review; static-battler pipeline)
 - Task: director chose Sparkeel as the next master. Method as Hoodfang: image-to-image from the approved T1 thumbnail, STYLE v2 and AVOID v2 blocks, battle prompt (agile, mysterious, focused predator, narrowed intent eye, lowered brow, slightly sharper head, closed mouth, no teeth, no smile; electrical accents kept thin and restrained per the director's note). **1 credit** (job b08e81c6-f585-4ebd-979d-5e07c11f0965), no retry; **48 of 250 used, 202 left by our ledger**
 - Changed: `documentation/art/masters/beast_ph_05__master_m1.png` (1024x768 RGBA, cleaned edge, bbox 118,42-967,727), `documentation/art/concepts/art011_beast_ph_05_master_m1_review.jpg`, `documentation/art/prompts/art011_sparkeel_master_gen.py`, tracker, this file. Nothing under `client/` touched
