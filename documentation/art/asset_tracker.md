@@ -11,7 +11,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 45 | — | 205 by our ledger (sum of `credits_debited`); the director's dashboard read 250 after the 402 (H-ART-0032), so the dashboard may lag API usage | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 46 | — | 204 by our ledger (sum of `credits_debited`); the director's dashboard read 250 after the 402 (H-ART-0032), so the dashboard may lag API usage | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
@@ -20,7 +20,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
 | style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
 | beast_ph_01 | Beast 1: thumbnails, master, parts, rig, 6 clips, portrait, card (**pipeline proof**) | ART-004/011 | **proof built, awaiting director review (H-ART-0029)**: T2 and M3 approved; 7 parts, rig, 6 clips, portrait, card in `client/assets/beasts/beast_ph_01/`; automated checks pass; seams and hidden-area fills are automatic (proof quality), no hand paint-over; hours not measured | 33 | 7 | 0 | 0 | 0 | part fills | no |
-| beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1; painted master M1 generated, awaiting director review** (H-ART-0037); no slicing/rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
 | beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette approved: Sailback T3** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
 | beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
