@@ -19,7 +19,7 @@ export class CollectionService {
   private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog };
   constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog }) { this.d = d; }
 
-  /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast. */
+  /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast, healed to full (director, D-ENG-030). */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
     const cap = e.result.captured;
     if (e.result.outcome !== "captured" || !cap) return;
@@ -29,7 +29,7 @@ export class CollectionService {
     await c.query(
       `INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via, source_battle_id)
        VALUES ($1, $2, 'captured', $3, $4, $5, 'capture', $6) ON CONFLICT (source_battle_id) DO NOTHING`,
-      [e.accountId, cap.speciesId, cap.level, Math.max(1, cap.hp), sp.max_ap, e.battleId]);
+      [e.accountId, cap.speciesId, cap.level, statsAt(sp, cap.level).hp, sp.max_ap, e.battleId]);
   }
 
   /** The whole collection, oldest first. */

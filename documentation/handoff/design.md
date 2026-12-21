@@ -43,6 +43,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
+- Task: ENG-015 follow-up
+- Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated
+- Why: the director answered the open question from H-ENG-0034
+- Affects: DES — the question in H-ENG-0034 point (3) is answered: captured Beasts are healed to full on capture, so taming screens need no low-HP warning for captured Beasts
+- Verified: `npm run check` passes (see the ENG handoff)
+- Not done: nothing else changed
+- Next: ENG-016
+
 ### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast (please read)
 - Task: ENG-015
 - Changed: server only: real species catalogue for payments, capture creates a `captured` Beast, `GET /beasts`, `GET /starters`; D-ENG-029; KI-ENG-025

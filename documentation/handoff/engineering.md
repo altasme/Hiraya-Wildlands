@@ -88,6 +88,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0035 — 2026-12-21 — ENG-015 follow-up: captured Beasts healed to full (director decision)
+- Task: ENG-015 follow-up (2 files)
+- Changed: `server/packages/collection/src/service.ts`, `server/tests/collection.test.ts`; D-ENG-030; KI-ENG-025
+- Why: the director chose "heal to full"
+- Verified: the capture test now captures a 1 HP wild Beast and checks HP equals max HP; `npm run check` passes
+- Not done: unchanged from H-ENG-0034
+- Next: ENG-016
+
 ### H-ENG-0034 — 2026-12-21 — ENG-015: capture to collection, taming, the initial Beast
 - Task: ENG-015 (one task: catalogue + capture hook + routes; 9 files plus tests and docs)
 - Changed: `server/packages/data/src/game_catalog.ts`, `server/packages/collection/src/*` (new), `server/packages/core/src/combat/types.ts` (`starter?`), `server/apps/api/src/{app,main}.ts`, `server/apps/realtime/src/main.ts`, `server/db/migrations/0009_capture.sql`, test `server/tests/collection.test.ts`; D-ENG-029; KI-ENG-013 resolved, KI-ENG-025; implementation_status; TECHNICAL_ARCHITECTURE

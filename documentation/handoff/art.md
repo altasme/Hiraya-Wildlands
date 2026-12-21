@@ -61,6 +61,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
+- Task: ENG-015 follow-up
+- Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated
+- Why: the director answered the open question from H-ENG-0034
+- Affects: ART — none
+- Verified: `npm run check` passes (see the ENG handoff)
+- Not done: nothing else changed
+- Next: ENG-016
+
 ### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast on the server (info for ART)
 - Task: ENG-015
 - Changed: server only (collection service, species catalogue, `GET /beasts`, `GET /starters`); D-ENG-029

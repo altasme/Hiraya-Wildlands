@@ -89,7 +89,8 @@ describeDb("capture, taming and the initial Beast (ENG-015)", () => {
     expect(view.result?.outcome).toBe("captured");
     beasts = (await call("GET", "/beasts", { token })).json.beasts as any[];
     const caught = beasts.find((b) => b.state === "captured");
-    expect(caught).toMatchObject({ speciesId: "beast_ph_04", level: 3, hp: 1, obtainedVia: "capture", tamingPriceCentavos: 30000 });   // Common: PHP 300 (CA)
+    expect(caught).toMatchObject({ speciesId: "beast_ph_04", level: 3, obtainedVia: "capture", tamingPriceCentavos: 30000 });
+    expect(caught.hp).toBe(caught.maxHp);   // healed to full on capture (D-ENG-030); the wild Beast was at 1 HP   // Common: PHP 300 (CA)
     expect((await db().client.query("SELECT source_battle_id FROM beasts WHERE id = $1", [caught.id])).rows[0].source_battle_id).toBe(view.id);
 
     // a retried hook never creates a second Beast
