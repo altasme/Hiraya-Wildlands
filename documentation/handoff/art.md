@@ -213,6 +213,11 @@
 - Next: ENG-009
 
 
+### H-ART-0064 — 2026-12-21 — Mudhorn v2 approved: battler, portrait, card rebuilt (0 credits)
+- Director: "Approve v2". Built with `_pipeline/make_static_beast_assets.py` (M class 420 px, as before) from `enhancement/mudhorn/mudhorn_enh_j2_cutout.png`: `beast_ph_02__battler.png` (582x436, was 622x436), `__portrait.png` 512x512 (head box 1020,100,1477,557), `__card.png` 512x720 on the SR-01 forest background. Previous versions kept in the git history (commit before this one). 0 credits (57/250, 193 left; 1 of the 3 approved credits unused).
+- Validator: 0 errors. Anchor: ground contact of the new battler differs slightly (feet are at the bottom with 8 px padding, same rule); body anchor in `battler_anchor_spec.md` not re-measured.
+- NOT done: battle-size/Android readability, view on battle background A, Godot import, style-guide change proposal (D-ART-028 pending), the other 7 Beasts, ENG pickup (rig experiment for Mudhorn in `_pipeline` still shows the old look).
+- Next: pick the next Beast for the same treatment (credits to be approved), or test Mudhorn on the battlefield first.
 ### H-ART-0063 — 2026-12-21 — Mudhorn enhancement v2 following the director's direction image (1 credit)
 - Director: follow the supplied reference, keep horns and bulk. One generation (2 references). **Credits 57/250 used, 193 left; 1 of the 3 approved credits unused.**
 - Delivered: `enhancement/mudhorn/J2.png`, `mudhorn_enh_j2_cutout.png` (1477x1096), `cmp_J2.png`, `direction_ref.png`, `prompts/enh01_mudhorn_gen2.py`, plan section 8.
