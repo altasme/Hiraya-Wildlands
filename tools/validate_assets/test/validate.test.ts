@@ -76,6 +76,11 @@ describe("validateAssets", () => {
     expect(m).toMatch(/master\.psd: source or archive files/);
     expect(m).toMatch(/elem_flora__icon\.png: no row in _licenses\.md/);
   });
+  it("accepts shared vfx textures by their own naming and ignores ART's _pipeline scripts", () => {
+    const r = run({ "vfx/textures/vfx_burst.png": png(64, 64), "vfx/textures/vfx_leaf.png": png(96, 48), "_pipeline/make_vfx_textures.py": "print(1)\n" });
+    expect(msgs(r)).toEqual([]);
+    expect(msgs(run({ "vfx/textures/Burst.png": png(64, 64) })).join("\n")).toContain("lowercase snake_case");
+  });
   it("warns when _licenses.md is missing", () => {
     const r = run({ "ui/icons/elem_flora__icon.png": png(64, 64, { alpha: () => 255 }) });
     expect(r.errors).toEqual([]);

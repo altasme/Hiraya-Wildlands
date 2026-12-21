@@ -1,4 +1,5 @@
-# ENG-011b. Battle screen with PLACEHOLDER rigs (coloured boxes, no art yet). Presentation only: it shows the server's
+# ENG-011b / VFX prototype. Battle screen: approved static battler art where it exists (Sprigdeer, Mudhorn), a coloured box for any other
+# species, and combat presentation by BattleFx. Presentation only: it shows the server's
 # snapshot, plays the server's events one by one, and sends the player's choice as a command. It decides nothing.
 # The player's side is on the left, the enemy's on the right, Front/Mid/Back rows from the centre outwards.
 class_name BattleScreen
@@ -12,17 +13,28 @@ const ELEMENT_COLORS := {
 	"elem_volt": Color("d8c443"), "elem_arcane": Color("8a62c8"), "elem_venom": Color("9a4cae"),
 }
 const DEFAULT_COLOR := Color("8a8a8a")
+const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
+## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
+const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
+const ROW_LABEL_H := 64.0
 
 var rt: RealtimeClient
 var model := BattleEventPlayer.new()
 ## Multiplies the hold time between events; tests set 0 so playback is instant.
 var speed_scale := 1.0
+## Combat presentation (hit flash, shake, effects). Tests that only care about logic can set it to null.
+var fx: BattleFx
 
 var _view: Dictionary = {}
 var _battle_id := ""
 var _busy := false
 var _rigs: Dictionary = {}          # uid -> Panel
 var _slots: Dictionary = {}         # "player/front" -> Control
+var _stage: Control
+var _shake_root: Control
+var _fx_layer: Control
+var _gone: Dictionary = {}          # uid -> true: a captured Beast stays off the field
+var _textures: Dictionary = {}
 var _log: Label
 var _status: Label
 var _actions: HFlowContainer
@@ -33,6 +45,13 @@ var _pending_pick: Dictionary = {}  # an action waiting for the player's target 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_layout()
+	fx = BattleFx.new()
+	fx.host = self
+	fx.layer = _fx_layer
+	fx.shake_root = _shake_root
+	fx.model = model
+	fx.catalog = FxCatalog.load_default()
+	fx.rig_of = func(uid: String) -> Control: return _rigs.get(uid)
 	if rt != null:
 		_connect(rt)
 
@@ -67,22 +86,37 @@ func _build_layout() -> void:
 	_status.name = "Status"
 	_status.add_theme_font_size_override("font_size", 28)
 	root.add_child(_status)
-	var field := HBoxContainer.new()
-	field.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	field.add_theme_constant_override("separation", 80)
-	root.add_child(field)
-	for side in ["player", "enemy"]:
-		var col := VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_theme_constant_override("separation", 16)
-		field.add_child(col)
-		for row in BattleEventPlayer.ROWS:
+	var world := Control.new()          # the battlefield: the shake moves everything inside `ShakeRoot`, never the UI around it
+	world.name = "World"
+	world.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	world.custom_minimum_size = Vector2(0, 560)
+	world.clip_contents = true
+	root.add_child(world)
+	_shake_root = Control.new()
+	_shake_root.name = "ShakeRoot"
+	_shake_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shake_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world.add_child(_shake_root)
+	_stage = Control.new()
+	_stage.name = "Stage"
+	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_stage.mouse_filter = Control.MOUSE_FILTER_PASS
+	_shake_root.add_child(_stage)
+	# draw order back to front: back rows first, so nearer Beasts overlap farther ones
+	for row in ["back", "mid", "front"]:
+		for side in ["player", "enemy"]:
 			var slot := Control.new()
 			slot.name = "Slot_%s_%s" % [side, row]
-			slot.custom_minimum_size = Vector2(0, 200)
-			slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			col.add_child(slot)
+			slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_stage.add_child(slot)
 			_slots["%s/%s" % [side, row]] = slot
+	_fx_layer = Control.new()
+	_fx_layer.name = "FxLayer"
+	_fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shake_root.add_child(_fx_layer)
+	_stage.resized.connect(_place_slots)
+	_place_slots()
 	_log = Label.new()
 	_log.name = "Log"
 	_log.custom_minimum_size = Vector2(0, 150)
@@ -95,12 +129,39 @@ func _build_layout() -> void:
 	_actions.add_theme_constant_override("v_separation", 12)
 	root.add_child(_actions)
 
+## Stage geometry: the player's Beasts stand left, the foe's right; Front is nearest the centre and largest, Mid and Back step
+## outwards and up (depth). Positions are presentation only; the rows themselves come from the server.
+func _place_slots() -> void:
+	var w := _stage.size.x
+	var h := _stage.size.y
+	if w <= 0.0 or h <= 0.0:
+		return
+	var col := {"front": 0.19, "mid": 0.33, "back": 0.45}       # distance from the centre line, share of the width
+	var ground := {"front": 0.97, "mid": 0.86, "back": 0.76}    # feet line, share of the height
+	for side in BattleEventPlayer.SIDES:
+		for row in BattleEventPlayer.ROWS:
+			var slot: Control = _slots["%s/%s" % [side, row]]
+			var cx := w * 0.5 + (-1.0 if side == "player" else 1.0) * w * float(col[row])
+			var bottom := h * float(ground[row])
+			var sh := ROW_LABEL_H + 440.0 * float(ROW_SCALE[row])
+			slot.position = Vector2(cx - 190.0, bottom - sh)
+			slot.size = Vector2(380.0, sh)
+
+## Plays a recorded battle the way the gateway sent it: the first view, then for each step its events and the view after them.
+## Used by the VFX demo and the tests. `steps` is [{events, after}].
+func show_recorded(first: Dictionary, steps: Array) -> void:
+	_on_state(first)
+	for st in steps:
+		await _on_events(str(first.id), st.events, st.after)
+
 # --- server messages ---------------------------------------------------------------
 
 func _on_state(view: Dictionary) -> void:
 	_view = view
 	_battle_id = str(view.id)
+	_gone = {}
 	model.load_view(view)
+	_hide_captured(view)
 	_refresh()
 	_after_update()
 
@@ -108,19 +169,35 @@ func _on_events(battle_id: String, events: Array, view: Dictionary) -> void:
 	_battle_id = battle_id
 	_busy = true
 	_clear_actions()
-	for e in events:
-		model.apply_event(e)
+	_set_status("...")
+	for i in events.size():
+		var e: Dictionary = events[i]
 		var d := model.describe(e)
 		if d.text != "":
 			_add_log(d.text)
+		# Presentation first, then the display model catches up (a fainting Beast must still be on screen while it falls).
+		if fx != null and speed_scale > 0.0 and is_inside_tree():
+			fx.speed = speed_scale
+			await fx.play(events, i)
+		model.apply_event(e)
+		if e.type == "capture_attempt" and bool(e.success):
+			_gone[str(e.target)] = true
 		_refresh()
 		if d.hold > 0.0 and speed_scale > 0.0 and is_inside_tree():
-			await get_tree().create_timer(d.hold * speed_scale).timeout
+			await get_tree().create_timer(minf(d.hold, 0.25) * speed_scale if fx != null else d.hold * speed_scale).timeout
 	_view = view
 	model.sync(view)
 	_refresh()
 	_busy = false
 	_after_update()
+
+## A battle that already ended in a capture (resumed after a reconnect): the caught Beast is not shown.
+func _hide_captured(view: Dictionary) -> void:
+	var r: Variant = view.get("result")
+	if r is Dictionary and r.get("outcome") == "captured":
+		for uid in model.units:
+			if model.units[uid].side == "enemy":
+				_gone[uid] = true
 
 func _on_error(code: String, message: String, _ref: String) -> void:
 	_set_status("Server: %s" % message)
@@ -154,7 +231,7 @@ func _refresh() -> void:
 	for side in BattleEventPlayer.SIDES:
 		for row in BattleEventPlayer.ROWS:
 			var uid: String = model.rows[side][row]
-			if uid == "":
+			if uid == "" or _gone.has(uid):
 				continue
 			var rig := _rig_for(uid)
 			rig.visible = true
@@ -163,40 +240,79 @@ func _refresh() -> void:
 				if rig.get_parent() != null:
 					rig.get_parent().remove_child(rig)
 				slot.add_child(rig)
-			rig.set_anchors_preset(Control.PRESET_FULL_RECT)
-			_fill(rig, uid)
+			rig.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			_fill(rig, uid, row)
 
 func _rig_for(uid: String) -> Panel:
 	if _rigs.has(uid):
 		return _rigs[uid]
 	var rig := Panel.new()
 	rig.name = "Rig_%s" % uid
-	var box := ColorRect.new()
-	box.name = "Body"
-	box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rig.add_child(box)
+	rig.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 2)
 	rig.add_child(v)
+	# Holder is the art area. `Anchor` (feet, bottom centre) and the sprite are Node2Ds so tweens (nudge, recoil, sink) are not
+	# undone by container layout.
+	var holder := Control.new()
+	holder.name = "Holder"
+	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(holder)
+	var u: Dictionary = model.units[uid]
+	var tex := _battler(str(u.species))
+	if tex != null:
+		var anchor := Node2D.new()
+		anchor.name = "Anchor"
+		holder.add_child(anchor)
+		var spr := Sprite2D.new()
+		spr.name = "Sprite"
+		spr.texture = tex
+		spr.centered = false
+		spr.offset = Vector2(-tex.get_width() / 2.0, -tex.get_height())
+		spr.flip_h = u.side == "enemy"           # the art faces right; the foe faces the player
+		var m := ShaderMaterial.new()
+		m.shader = BattleFx.FLASH_SHADER
+		spr.material = m
+		anchor.add_child(spr)
+		holder.resized.connect(func() -> void: anchor.position = Vector2(holder.size.x / 2.0, holder.size.y - 4.0))
+	else:
+		var box := ColorRect.new()          # species without approved battler art yet
+		box.name = "Body"
+		box.set_anchors_preset(Control.PRESET_FULL_RECT)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(box)
 	var name_label := Label.new()
 	name_label.name = "NameLabel"
 	v.add_child(name_label)
 	var hp := ProgressBar.new()
 	hp.name = "HpBar"
 	hp.show_percentage = false
-	hp.custom_minimum_size = Vector2(0, 22)
+	hp.custom_minimum_size = Vector2(0, 18)
 	v.add_child(hp)
 	var info := Label.new()
 	info.name = "Info"
+	info.add_theme_font_size_override("font_size", 14)
 	v.add_child(info)
 	_rigs[uid] = rig
 	return rig
 
-func _fill(rig: Panel, uid: String) -> void:
+func _battler(species: String) -> Texture2D:
+	if not _textures.has(species):
+		var path := BATTLER_PATH % [species, species]
+		_textures[species] = load(path) if ResourceLoader.exists(path) else null
+	return _textures[species]
+
+func _fill(rig: Panel, uid: String, row: String) -> void:
 	var u: Dictionary = model.units[uid]
-	(rig.get_node("Body") as ColorRect).color = ELEMENT_COLORS.get(u.element, DEFAULT_COLOR).darkened(0.35 if u.fainted else 0.0)
+	var spr := rig.find_child("Sprite", true, false) as Sprite2D
+	if spr != null:
+		spr.scale = Vector2.ONE * float(ROW_SCALE[row])
+		spr.modulate = Color(0.45, 0.45, 0.5) if u.fainted else Color.WHITE
+	else:
+		(rig.find_child("Body", true, false) as ColorRect).color = ELEMENT_COLORS.get(u.element, DEFAULT_COLOR).darkened(0.35 if u.fainted else 0.0)
 	(rig.find_child("NameLabel", true, false) as Label).text = "PH %s  L%d%s" % [u.species.trim_prefix("beast_ph_"), u.level, "  (turn)" if uid == model.current else ""]
 	var hp := rig.find_child("HpBar", true, false) as ProgressBar
 	hp.max_value = u.max_hp

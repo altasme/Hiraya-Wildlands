@@ -64,6 +64,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for ART beyond the notes)
+- Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn (R-ART-010)
+- Affects: ART — ENG copied unchanged from your branch `claude/relaxed-bell-6i33i5`: `beast_ph_01/02__battler.png`, `client/assets/vfx/textures/*`, `make_vfx_textures.py`, `combat_vfx_spec.md`, `static_battler_and_vfx_plan.md` (your branch is not merged to `main`; please merge, the files are byte-identical). Open for you: stronger Terra ring texture (faint on dark), Glimmerbat anchor rule, Stinkbloom masks, confirm row scale 0.8/0.64/0.52, capture-device visual is TBD. Full list: `documentation/review/vfx_prototype/README.md`
+- Verified: 72 GdUnit4 cases pass; recording + stills in `documentation/review/vfx_prototype/`
+- Not done: other 6 Beasts, 10 element recipes, device performance
+- Next: director review
+
 ### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for ART)
 - Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
 - Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.

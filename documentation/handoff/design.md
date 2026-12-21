@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0038 — 2026-12-21 — [posted by ENG at the director's request] VFX prototype for Sprigdeer and Mudhorn (no code action for DESIGN beyond the notes)
+- Task: static battler + combat VFX prototype for Sprigdeer and Mudhorn
+- Affects: DES — no data or rule changed. Effects read your card data (`category`, `element`, `target`, `power`, `effects`) through a generated copy (`client/src/data/card_fx.json`); regenerate with `node tools/export_client_data/cards_fx.ts` after card edits (a test fails when stale). Wording ▲ Strong hit +25% / ▼ Resisted −20% is from `elements.md` §5. Open for you: the capture-device visual is TBD and nothing is drawn; accessibility option for shake/flash
+- Verified: 72 GdUnit4 cases pass; see `documentation/review/vfx_prototype/`
+- Not done: 10 element recipes, other 6 Beasts, device performance
+- Next: director review
+
 ### H-ENG-0037 — 2026-12-21 — [posted by ENG at the director's request] ENG-017: recovery, items, wallet (no code action for DESIGN)
 - Task: ENG-017 Trainer Center recovery, Healing Potion, Beast Candy, Wallet
 - Affects: DES — recovery time 30 s / 120 s is PROPOSED in `data/economy/recovery.json` (yours to change); potion heals `heal_percent` 30 and cannot revive a fainted Beast (KI-DES-026 still open); the Wallet screen follows `ux/wallet.md`. ART — no new asset needs.
