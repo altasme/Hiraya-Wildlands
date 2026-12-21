@@ -101,6 +101,7 @@ Status as of the latest `main`. **Conflicts between departments are flagged here
 | Step | Item | Owner | Status |
 |---|---|---|---|
 | 1 | Anatomy, text limits, glyph list, card count | DES | **ANSWERED** (`design/vs1_content_package.md` §12, D-DES-039, PROPOSED): name 16 characters, effect text 24 characters ("Heal 15% max HP"), cost 0-3, power number (none on pure buffs/heals), target glyph **only for non-default targets**, effect strip, cooldown badge; five cooldown cards; target glyphs needed: `row_back`, `any`, `ally`, `all_allies`, `all_enemies`; effect glyphs Guard, Heal, Poison, Slow, Stun, Empower; 7 elements plus none for Basic Attack; option A is enough for play (DES view) |
+| 1 | Card art visible in the combat dock? | DES | **ANSWERED** (DES note in `handoff/art.md`, D-DES-039 update): **card art is not required in the combat dock**. Supports a compact resting card without the art window; art stays for the detail/collection view. Not yet a ruling on what the resting card must show (DES-6) |
 | 1 | Select vs. inspect gesture | DES | **OPEN** |
 | 1 | Expanded-card behaviour (size, anchor, may it cover the stage, collapse during target selection) | DES | **OPEN** |
 | 1 | Target-selection visibility rule | DES | **OPEN** (existing DES rules: stage open centre at least 280 px, plates and tap areas uncovered, A3) |
@@ -118,3 +119,6 @@ Status as of the latest `main`. **Conflicts between departments are flagged here
 | R-ART-023 | DES | Confirm card anatomy (cost, element, effect strip, cooldown), maximum name/effect text length on the Redmi 14C, which cards need which glyphs, whether art is visible in the combat dock or only in the collection/detail view, and that the level-20 slot stays empty (24 final) |
 | R-ART-024 | Director | **ANSWERED (H-ART-0077): Option A, 0 credits** |
 | R-ART-025 | ENG | Card scene structure (layered frame, art-window mask, glyph atlas), texture-atlas budget; the presentation `clip` exists only in `cards.md` (R-DES-005) |
+
+## 4. Data changes affecting the card set (H-ART-0083)
+D-DES-041 (director-approved for the playtest): `card_leaf_dart` is now **cost 2, power 14** in `data/cards/card_leaf_dart.json` and `design/cards.md`. The table in §2.1 above was copied before this change and still shows Leaf Dart at cost 1; the data wins. Leaf Dart is not one of the four reference cards; its cost gem and power number are applied when the remaining cards are made (not now).

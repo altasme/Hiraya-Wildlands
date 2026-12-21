@@ -283,6 +283,13 @@
 - Next: ENG-009
 
 
+### H-ART-0083 — 2026-12-21 — Check result: DES clarification and D-DES-041 (0 credits, documentation only)
+- Director: "Check DES and ENG for replies."
+- **Newly found, DES:** (1) a DES note in this handoff (D-DES-039 update, already on `main` before my tracker; I had listed it as open, my miss): **card art is not required in the combat dock**. Impact: supports the compact resting card without an art window; the art window stays for the detail/collection view. It is not yet a ruling on what a resting card must show (DES-6 stays open). (2) **D-DES-041** (`0aa0596` chain, commit `01bbb3a`): `card_leaf_dart` is now cost 2 / power 14 (director-approved). Impact: cost gem and power on that card only; not a reference card; audit §4 records it; no layout effect.
+- **ENG:** no answer on R-ART-025 (ENG-1..5); ENG's D-DES-041 build request concerns the guided first fight and starter data, not the dock. Its spec mentions a hint H3b shown "when the card dock first opens in a guided fight", which confirms a dock-level hint also needs room (new dependency to watch; no layout change).
+- Still unresolved: DES-1 gesture, DES-2 expanded size/stage overlap, DES-3 collapse during target choice, DES-4 resting overlap, DES-5 "Foe" row (unchanged), DES-6 resting content; ENG-1..5; no Redmi 14C measurements. Conflicts DES vs ENG: none. Compact resting hand: preferred, not final.
+- Changed: audit tracker row added, audit §4; no artwork touched.
+
 ### H-ART-0082 — 2026-12-21 — Reporting policy for the R-ART-023/025 standing check (0 credits)
 - Director: keep the session-start check until both requests are resolved; report only on a new DES/ENG answer, a changed recommendation, a conflict or new dependency, Redmi 14C measurements, or a material change to the compact resting hand (cite request/decision/commit and card impact); "Foe" row unchanged until DES explicitly rules; compact hand preferred, not final; no revised proof before decisions and measurements; no more cards, credits or bulk production.
 - Check at this entry: nothing new on `main` since H-ART-0081. Policy text updated in the Requests section header. No other change.
