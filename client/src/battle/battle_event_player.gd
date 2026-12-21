@@ -8,13 +8,14 @@ extends RefCounted
 const SIDES := ["player", "enemy"]
 const ROWS := ["front", "mid", "back"]
 
-var units: Dictionary = {}     # uid -> {side, species, element, level, hp, max_hp, ap, max_ap, statuses: Array[String], fainted, defending}
+var units: Dictionary = {}     # uid -> {side, species, element, level, hp, max_hp, ap, max_ap, statuses: Array[String], status_turns: {id: remaining}, fainted, defending}
 var rows: Dictionary = {}      # side -> {front, mid, back} -> uid or ""
 var current: String = ""
 var round_no: int = 0
 var order: Array = []
 var result: Variant = null     # BattleResult dictionary once ended
 var seq: int = 0
+var capsules: int = 0          # Essence Capsules left, as the server counts them (one is used on every attempt, success or not)
 
 func load_view(view: Dictionary) -> void:
 	var st: Dictionary = view.state
@@ -23,7 +24,8 @@ func load_view(view: Dictionary) -> void:
 		var u: Dictionary = st.units[uid]
 		units[uid] = {
 			"side": u.side, "species": u.speciesId, "element": str(u.element), "level": int(u.level), "hp": int(u.hp), "max_hp": int(u.maxHp),
-			"ap": int(u.ap), "max_ap": int(u.maxAp), "statuses": u.statuses.keys(), "fainted": bool(u.fainted), "defending": bool(u.defending),
+			"ap": int(u.ap), "max_ap": int(u.maxAp), "statuses": u.statuses.keys(), "status_turns": _turns(u.statuses),
+			"fainted": bool(u.fainted), "defending": bool(u.defending),
 		}
 	rows = {}
 	for side in SIDES:
@@ -36,6 +38,14 @@ func load_view(view: Dictionary) -> void:
 	order = st.order.duplicate()
 	result = st.result
 	seq = int(st.seq)
+	capsules = int(st.get("capsules", 0))
+
+## Remaining turns exactly as the server reports them (snapshot: `statuses.<id>.remaining`). The client never counts turns down itself.
+static func _turns(statuses: Dictionary) -> Dictionary:
+	var out := {}
+	for id in statuses:
+		out[id] = int(statuses[id].get("remaining", 0))
+	return out
 
 ## The authoritative snapshot wins: call after the last event of a message.
 func sync(view: Dictionary) -> void:
@@ -70,8 +80,10 @@ func apply_event(e: Dictionary) -> void:
 		"status_applied":
 			if not units[e.uid].statuses.has(e.status):
 				units[e.uid].statuses.append(e.status)
+			units[e.uid].status_turns[e.status] = int(e.get("remaining", 0))     # the server's number at the moment it was applied
 		"status_expired":
 			units[e.uid].statuses.erase(e.status)
+			units[e.uid].status_turns.erase(e.status)
 		"defend":
 			units[e.uid].defending = true
 		"switch":
@@ -84,15 +96,18 @@ func apply_event(e: Dictionary) -> void:
 			units[e.uid].hp = 0
 			units[e.uid].fainted = true
 			units[e.uid].statuses = []
+			units[e.uid].status_turns = {}
 			for side in SIDES:
 				for r in ROWS:
 					if rows[side][r] == e.uid:
 						rows[side][r] = ""
+		"capture_attempt":
+			capsules = maxi(0, capsules - 1)      # consumed either way (CR-16.2); the snapshot at the end of the batch has the server's count
 		"battle_end":
 			result = e.result
 			current = ""
 		_:
-			pass   # turn_skipped, capture_attempt, flee_attempt change nothing by themselves
+			pass   # turn_skipped, flee_attempt change nothing by themselves
 
 ## A short line for the battle log and how long (seconds) the screen should hold on it. Text only; art comes later.
 func describe(e: Dictionary) -> Dictionary:
@@ -104,17 +119,17 @@ func describe(e: Dictionary) -> Dictionary:
 		"turn_start": t = ""; hold = 0.0
 		"ap_regen": t = ""; hold = 0.0
 		"dot": t = "%s takes %d from %s" % [name_of(str(e.uid)), int(e.damage), _pretty(str(e.status))]
-		"turn_skipped": t = "%s is %s and loses the turn" % [name_of(str(e.uid)), _pretty(str(e.status))]
+		"turn_skipped": t = "%s is %s: turn skipped" % [name_of(str(e.uid)), FxCatalog.status_past(str(e.status)).to_lower()]
 		"card_used": t = "%s uses %s" % [name_of(str(e.uid)), _pretty(str(e.cardId))]
 		"damage": t = "%s takes %d damage" % [name_of(str(e.uid)), int(e.amount)]; hold = 0.6
 		"heal": t = "%s recovers %d" % [name_of(str(e.uid)), int(e.amount)]
 		"status_applied": t = "%s gets %s" % [name_of(str(e.uid)), _pretty(str(e.status))]
 		"status_expired": t = "%s wears off on %s" % [_pretty(str(e.status)), name_of(str(e.uid))]
-		"defend": t = "%s defends" % name_of(str(e.uid))
+		"defend": t = "%s defends until its next turn" % name_of(str(e.uid))
 		"switch": t = "%s is swapped for %s" % [name_of(str(e["out"])), name_of(str(e["in"]))]
 		"reposition": t = "%s moves to the %s row" % [name_of(str(e.uid)), str(e.to)]
 		"faint": t = "%s faints" % name_of(str(e.uid)); hold = 0.8
-		"capture_attempt": t = "Capsule thrown: %s" % ("caught!" if e.success else "it broke free"); hold = 0.8
+		"capture_attempt": t = "Capsule used: %s" % ("captured!" if e.success else "it broke free!"); hold = 0.8
 		"flee_attempt": t = "You got away" if e.success else "You could not get away"
 		"battle_end": t = _end_text(e.result); hold = 0.8
 		_: pass

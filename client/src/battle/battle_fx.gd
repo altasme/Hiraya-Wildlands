@@ -21,6 +21,7 @@ var trace: Array[String] = []     # what was shown, in order: tests assert on th
 var live_nodes := 0               # effect nodes alive now
 var peak_nodes := 0               # most effect nodes alive at once (performance observation)
 var total_spawned := 0
+var texts: Array[String] = []     # every text shown to the player, in order (tests check nothing secret ever appears: roll, chance, variance)
 
 signal shown(effect: String)          # emitted as each effect starts (the demo uses it to aim screenshots)
 
@@ -40,8 +41,9 @@ func play(events: Array, i: int) -> void:
 		"dot": await _dot(e)
 		"heal": await _heal(e)
 		"status_applied": await _status(e)
-		"defend": await _guard(str(e.uid))
-		"faint": await _defeat(str(e.uid))
+		"turn_skipped": await _skipped(e)
+		"defend": await _defend(str(e.uid))
+		"faint": await _faint(str(e.uid))
 		"capture_attempt": await _capture(e)
 		"turn_start": _ctx = {}
 
@@ -133,7 +135,7 @@ func _area(attacker: Control, targets: Array[String], element: String, accent: C
 		var r := _rig(t)
 		if r == null:
 			continue
-		_ground_ring(_feet(r), accent, 1.0)
+		_ground_ring(_feet(r), accent.lightened(0.15) if element == "elem_terra" else accent, 1.0, true, element == "elem_terra")
 		if element == "elem_terra":
 			_dust(_feet(r), accent.darkened(0.2), 1.0)
 		if n < targets.size() - 1:
@@ -155,28 +157,39 @@ func _damage(e: Dictionary) -> void:
 	var accent := FxCatalog.accent(str(plan.get("element", "none")))
 	var point := _center(target)
 	if kind == "elemental" and not bool(plan.get("area", false)):
-		_burst(point, accent, scale * 1.1, true)
+		_burst(point, accent, _capped(scale * 1.1, target), true)
 		_note("elemental_impact:%s" % plan.element)
 	elif kind == "elemental":
 		_note("elemental_impact:%s:area" % plan.element)
-		_burst(point, accent, scale * 0.8, true)
+		_burst(point, accent, _capped(scale * 0.8, target), true)
 	else:
 		_phys_impact(point, scale, int(_ctx.get("power", 0)), _feet(target))
 		_note("physical_impact")
 	_hit_reaction(target, source, mod)
 	var shake := FxCatalog.shake_for(mod, false)
 	_shake(shake)
-	_damage_number(target, int(e.amount), mod, false)
+	# The server names the reductions in effect (`guarded`, `defending`). An older server that does not is covered by the target's displayed state.
+	var u: Dictionary = model.units.get(str(e.uid), {}) if model != null else {}
+	var guarded: bool = bool(e.guarded) if e.has("guarded") else u.get("statuses", []).has("status_guard")
+	var defending: bool = bool(e.defending) if e.has("defending") else bool(u.get("defending", false))
+	_damage_number(target, int(e.amount), mod, FxCatalog.reduction_note(guarded, defending))
 	await _wait(0.28)
 
+## A poison or burn tick. It must not look like an attack (DES C8): no strength tag, a smaller "Name -N" text in the status colour rather
+## than a big plain number, and the status's own motes. `damage` is the server's number.
 func _dot(e: Dictionary) -> void:
 	var target := _rig(str(e.uid))
 	if target == null:
 		return
-	_flash(target, Color("e0a060"), 0.5)
-	_damage_number(target, int(e.damage), 100, false)
-	_note("dot_tick")
-	await _wait(0.25)
+	var id := str(e.status)
+	var col := FxCatalog.status_color(id)
+	_flash(target, col, 0.5)
+	_note("dot_tick:%s" % id)
+	var c := _center(target)
+	for k in 5:
+		_mote(c + Vector2(randf_range(-50, 50), randf_range(0, 60)), col, "vfx_speck", 0.7, 0.45, -70.0)
+	_float_text(target, "%s −%d" % [FxCatalog.status_label(id), int(e.damage)], col, 30, 0.9)
+	await _wait(0.3)
 
 func _heal(e: Dictionary) -> void:
 	var target := _rig(str(e.uid))
@@ -190,17 +203,53 @@ func _heal(e: Dictionary) -> void:
 	_float_text(target, "+%d" % int(e.amount), Color("b9f0c2"), 40, 0.8)
 	await _wait(0.4)
 
+## A status was applied. The lasting cue is the badge with its turns (BattleScreen); this is the moment of application only.
 func _status(e: Dictionary) -> void:
 	match str(e.status):
 		"status_guard": await _guard(str(e.uid))
 		"status_empower": await _empower(str(e.uid))
-		_: pass       # poison, burn, slow, stun auras are NOT implemented in this prototype
+		_: await _affliction(str(e.uid), str(e.status))
+
+## Poison, Burn, Slow, Stun taking hold: coloured motes plus the status name (text, not colour alone).
+func _affliction(uid: String, id: String) -> void:
+	var rig := _rig(uid)
+	if rig == null:
+		return
+	_note("status:%s" % id)
+	var col := FxCatalog.status_color(id)
+	var c := _center(rig)
+	for k in 6:
+		var up := id != "status_slow"                       # Slow sinks, the others rise
+		_mote(c + Vector2(randf_range(-60, 60), randf_range(-30, 50)), col, "vfx_spark" if id == "status_stun" else "vfx_glow", 0.7, 0.25, -90.0 if up else 90.0)
+	_float_text(rig, FxCatalog.status_past(id), col, 26, 0.9, 40.0)
+	await _wait(0.35)
+
+## The Beast loses its turn (Stun). Shown on its turn as text, so it cannot be missed or mistaken for lag.
+func _skipped(e: Dictionary) -> void:
+	var rig := _rig(str(e.uid))
+	if rig == null:
+		return
+	_note("turn_skipped:%s" % e.status)
+	_float_text(rig, "%s: turn skipped" % FxCatalog.status_past(str(e.status)), FxCatalog.status_color(str(e.status)), 32, 1.0)
+	_flash(rig, FxCatalog.status_color(str(e.status)), 0.4)
+	await _wait(0.6)
+
+## Defend (CR-12): the Beast braces until its next turn. A low flat ring at its feet and the word, NOT the shield used by Guard.
+func _defend(uid: String) -> void:
+	var rig := _rig(uid)
+	if rig == null:
+		return
+	_note("defend")
+	_ground_ring(_feet(rig), Color("c9d6e0"), 0.9)
+	_float_text(rig, "Defend", Color("c9d6e0"), 28, 0.9, 30.0)
+	await _wait(0.4)
 
 func _guard(uid: String) -> void:
 	var rig := _rig(uid)
 	if rig == null:
 		return
 	_note("guard")
+	_float_text(rig, "Guard", Color("f3d98a"), 28, 0.9, 30.0)
 	var s := _image("vfx_shield", _center(rig), Color("f3d98a"), false, 1.6)
 	if s != null:
 		s.modulate.a = 0.0
@@ -216,64 +265,96 @@ func _empower(uid: String) -> void:
 	if rig == null:
 		return
 	_note("empower")
+	_float_text(rig, "Empower", Color("f6a85a"), 28, 0.9, 30.0)      # the lasting cue is the badge with its turns, not this flash
 	var c := _feet(rig)
 	for k in 5:
 		_mote(c + Vector2(randf_range(-70, 70), -randf_range(0, 80)), Color("f6dc8a"), "vfx_glow", 0.8, 0.25, -120.0)
 	await _wait(0.4)
 
-func _defeat(uid: String) -> void:
+## A Beast faints (DES C6/C7). "Defeat" is only for the Tamer losing. A foe or wild Beast fades out; one of the player's Beasts sinks and
+## greys but stays visible (the party panel keeps it, dimmed): it is not lost, only at 0 HP until recovered.
+func _faint(uid: String) -> void:
 	var rig := _rig(uid)
 	var spr := _sprite(rig)
-	_note("defeat")
+	_note("faint")
 	if rig == null:
 		return
+	var mine: bool = model != null and model.units.has(uid) and model.units[uid].side == "player"
 	_shake(FxCatalog.shake_for(100, true))
-	_dust(_feet(rig), Color("a58a6a"), 1.3)
+	_float_text(rig, "Fainted", Color("d8d8d8"), 30, 1.0)
+	if not mine:
+		_dust(_feet(rig), Color("a58a6a"), 1.3)
 	if spr != null and speed > 0.0:
 		var tw := _tween().set_parallel(true)
-		tw.tween_property(spr, "modulate", Color(0.45, 0.45, 0.5, 0.0), 0.8 * speed).set_ease(Tween.EASE_IN)
-		tw.tween_property(spr, "position:y", spr.position.y + 26.0, 0.8 * speed)
+		tw.tween_property(spr, "modulate", Color(0.45, 0.45, 0.5, 0.85 if mine else 0.0), 0.8 * speed).set_ease(Tween.EASE_IN)
+		tw.tween_property(spr, "position:y", spr.position.y + (14.0 if mine else 26.0), 0.8 * speed)
 		await tw.finished
 		spr.modulate = Color.WHITE
-		spr.position.y -= 26.0
+		spr.position.y -= 14.0 if mine else 26.0
 	await _wait(0.0)
 
-## Capture: NO capture device is drawn (the design does not exist yet, director constraint). Light motes converge on an empty point.
+## Capture. NO capture device is drawn (Q-V1 is open; DES: "Capsule activated"). One beat for both outcomes (CR-16.3, single roll): the
+## same constant build-up of light motes converging on the target, THEN the reveal. Nothing before the reveal hints at the result and
+## nothing is counted or wobbled. Failure: a ring and "It broke free!". Success: the Beast is drawn in and "Captured!"; the other wild
+## Beasts leave (CR-16.4), never as a faint.
 func _capture(e: Dictionary) -> void:
 	var rig := _rig(str(e.target))
 	if rig == null:
 		return
 	var spr := _sprite(rig)
 	var c := _center(rig)
+	_note("capture:activate")
+	_float_text(rig, "Capsule activated", Color("f3e7cf"), 24, 1.0, -40.0)
+	for k in 10:
+		var a := randf() * TAU
+		var start := c + Vector2(cos(a), sin(a)) * randf_range(70, 130)
+		_mote_to(start, c, Color("f6dc8a") if k % 2 == 0 else Color.WHITE, "vfx_glow" if k % 2 == 0 else "vfx_spark", 0.6, 0.22)
+	await _wait(0.65)                       # constant build-up: the same for success and failure
 	if bool(e.success):
 		_note("capture:success")
-		for k in 10:
-			var a := randf() * TAU
-			var start := c + Vector2(cos(a), sin(a)) * randf_range(70, 130)
-			_mote_to(start, c, Color("f6dc8a") if k % 2 == 0 else Color.WHITE, "vfx_glow" if k % 2 == 0 else "vfx_spark", 0.8, 0.22)
+		_float_text(rig, "Captured!", Color("f6dc8a"), 40, 1.1)
+		var leavers := _wild_others(str(e.target))
+		for l in leavers:
+			_note("wild_leaves:%s" % l)
 		if spr != null and speed > 0.0:
 			var base := spr.scale
 			var tw := _tween().set_parallel(true)
-			tw.tween_property(spr, "scale", base * 0.4, 1.0 * speed).set_ease(Tween.EASE_IN)
-			tw.tween_property(spr, "position:y", spr.position.y - float(_height(spr)) * 0.3, 1.0 * speed)
-			tw.tween_property(spr, "modulate:a", 0.0, 1.0 * speed).set_delay(0.3 * speed)
+			tw.tween_property(spr, "scale", base * 0.4, 0.8 * speed).set_ease(Tween.EASE_IN)
+			tw.tween_property(spr, "position:y", spr.position.y - float(_height(spr)) * 0.3, 0.8 * speed)
+			tw.tween_property(spr, "modulate:a", 0.0, 0.8 * speed).set_delay(0.2 * speed)
+			var back: Array = []
+			for l in leavers:
+				var ls := _sprite(_rig(l))
+				if ls == null:
+					continue
+				back.append([ls, ls.position.x])
+				tw.tween_property(ls, "position:x", ls.position.x + 160.0, 0.9 * speed).set_ease(Tween.EASE_IN)      # they retreat away from the player
+				tw.tween_property(ls, "modulate:a", 0.0, 0.7 * speed).set_delay(0.2 * speed)
 			await tw.finished
 			spr.scale = base
 			spr.position.y += float(_height(spr)) * 0.3
 			spr.modulate.a = 1.0
+			for b in back:
+				b[0].position.x = b[1]
+				b[0].modulate.a = 1.0
 		await _wait(0.0)
 	else:
 		_note("capture:fail")
 		_ground_ring(c, Color("f3e7cf"), 0.8, false)
-		if spr != null and speed > 0.0:
-			var x := spr.position.x
-			var tw := _tween()
-			for k in 3:
-				tw.tween_property(spr, "position:x", x + 8.0, 0.05 * speed)
-				tw.tween_property(spr, "position:x", x - 8.0, 0.05 * speed)
-			tw.tween_property(spr, "position:x", x, 0.05 * speed)
-			await tw.finished
-		await _wait(0.0)
+		_float_text(rig, "It broke free!", Color("f3e7cf"), 34, 1.0)
+		await _wait(0.5)
+
+## Other Beasts of the target's side still on the field: they leave when a capture succeeds (they are not fainted and give no EXP).
+func _wild_others(target_uid: String) -> Array[String]:
+	var out: Array[String] = []
+	if model == null or not model.units.has(target_uid):
+		return out
+	var side: String = model.units[target_uid].side
+	for r in BattleEventPlayer.ROWS:
+		var uid: String = model.rows[side][r]
+		if uid != "" and uid != target_uid and not bool(model.units[uid].fainted):
+			out.append(uid)
+	return out
 
 # --- building blocks -----------------------------------------------------------------------------
 
@@ -321,17 +402,23 @@ func _shake(p: Dictionary) -> void:
 	tw.tween_property(shake_root, "position", Vector2.ZERO, 0.01)
 	tw.finished.connect(func() -> void: _shaking = false)
 
-func _damage_number(rig: Control, amount: int, mod: int, _heal: bool) -> void:
+func _damage_number(rig: Control, amount: int, mod: int, reduction := "") -> void:
 	_note("damage_number:%d:%d" % [amount, mod])
 	var strength := FxCatalog.strength(mod)
 	var size := 56 if strength == "strong" else (34 if strength == "resisted" else 44)
-	var color := Color("fff0b0") if strength == "strong" else (Color("b8b8b8") if strength == "resisted" else Color("f3e7cf"))
+	var color := Color("fff0b0") if strength == "strong" else (Color("c8c8c8") if strength == "resisted" else Color("f3e7cf"))
 	_float_text(rig, str(amount), color, size, 0.7)
+	var y := 78.0
 	var tag := FxCatalog.strength_tag(mod)
 	if tag != "":
-		_float_text(rig, tag, color, 22, 0.9, 78.0)
+		_float_text(rig, tag, color, 22, 0.9, y)
+		y += 26.0
+	if reduction != "":
+		_note("reduction_note:%s" % reduction)
+		_float_text(rig, reduction, Color("c9d6e0"), 20, 0.9, y)
 
 func _float_text(rig: Control, text: String, color: Color, size: int, life: float, y_off := 0.0) -> void:
+	texts.append(text)
 	if speed <= 0.0 or layer == null:
 		return
 	var l := Label.new()
@@ -384,14 +471,25 @@ func _streak(from: Vector2, to: Vector2) -> void:
 	tw.tween_property(s, "modulate:a", 0.0, 0.25 * speed).from(0.9)
 	tw.finished.connect(func() -> void: _free(s))
 
-func _ground_ring(at: Vector2, tint: Color, scale: float, flat := true) -> void:
-	_note("ring")
-	var s := _image("vfx_ring", at, tint.lightened(0.25), true, 0.3 * scale)
+## ART R-ART-012(e): an elemental burst never grows past about 70% of the target's height at its biggest, so a Strong hit stays readable
+## around the Beast instead of hiding it. Presentation only; `scale` came from the server's `elementMod`.
+func _capped(scale: float, target: Control) -> float:
+	var spr := _sprite(target)
+	var tex := _tex("vfx_burst")
+	if spr == null or tex == null:
+		return scale
+	return minf(scale, 0.7 * _height(spr) / (float(tex.get_height()) * 0.9 * 1.5))
+
+## `ground` = ART's Terra ring (`vfx_ringground`, R-ART-012a): normal blend, with its own dark outline and bright rim so it reads on dark and
+## light ground. Other rings (Defend, capture failure) keep the soft additive `vfx_ring`.
+func _ground_ring(at: Vector2, tint: Color, scale: float, flat := true, ground := false) -> void:
+	_note("ring:ground" if ground else "ring")
+	var s := _image("vfx_ringground" if ground else "vfx_ring", at, tint if ground else tint.lightened(0.25), not ground, (0.4 if ground else 0.3) * scale)
 	if s == null:
 		return
 	if flat:
-		s.scale.y *= 0.35        # seen on the ground, not facing the camera
-	var end := Vector2(2.1 * scale, (0.7 if flat else 1.6) * scale)
+		s.scale.y *= 0.45 if ground else 0.35        # seen on the ground, not facing the camera
+	var end := Vector2(1.3 * scale, 0.5 * scale) if ground else Vector2(2.1 * scale, (0.7 if flat else 1.6) * scale)
 	var tw := _tween().set_parallel(true)
 	tw.tween_property(s, "scale", end, 0.5 * speed).set_ease(Tween.EASE_OUT)
 	tw.tween_property(s, "modulate:a", 0.0, 0.5 * speed).from(1.0)

@@ -3,7 +3,7 @@
 Scope exactly as directed: **Sprigdeer (`beast_ph_01`) and Mudhorn (`beast_ph_02`)** only, one representative elemental effect family, no rigs, no combat-rule or server changes. Nothing is expanded to the other six Beasts or the other eleven elements until you approve this.
 
 ## How to see it
-- Recording: `vfx_sequence.mp4` (1280×720, 30 fps, about 55 s: attack battle, capture fail then success, defeat). Rendered with Godot's movie writer on a software GL driver, so it shows timing and look, not device speed.
+- Recording: `vfx_sequence.mp4` (1280×720, 30 fps, about 33 s: attack battle, capture fail then success, a foe faints; corrected 2026-12-21 (DES C13)). Rendered with Godot's movie writer on a software GL driver, so it shows timing and look, not device speed.
 - Stills: `screenshots/` (physical impact, Flora impact with a 125 hit, Terra ring, guard, heal, capture fail, capture success, defeat).
 - Playable in Godot: open `client/` and run `res://scenes/vfx_demo.tscn` (Space replays, Esc quits). It plays three battles **recorded from the real combat engine** (`client/test/fixtures/vfx_sequence.json`, made by `node tools/vfx_fixture.ts`) through the real `BattleScreen`. The same screen still works live against the server (unchanged protocol).
 - Screenshots or a recording of your own: `HIRAYA_VFX_CAPTURE=<dir> godot --path client res://scenes/vfx_demo.tscn` (screenshots, needs a display such as `xvfb-run`), or add `--write-movie out.avi --fixed-fps 30` with `HIRAYA_VFX_BENCH=1`.

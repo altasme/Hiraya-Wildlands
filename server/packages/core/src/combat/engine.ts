@@ -258,12 +258,15 @@ function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data
     if (card.power > 0) {
       const mod = elementMod(data.attackTable, card.element, t.element);
       const variance = data.params.variance_min + rng.roll("combat", data.params.variance_max - data.params.variance_min + 1);
+      const taken = percents(t, "damage_taken", data);
       const amount = damage({
         power: card.power, atk: a.atk, def: t.def, elementMod: mod, variance, dealt,
-        taken: percents(t, "damage_taken", data), defending: t.defending ? data.params.defend_percent : null,
+        taken, defending: t.defending ? data.params.defend_percent : null,
       });
       t.hp = Math.max(0, t.hp - amount);
-      ev.push({ type: "damage", uid: t.uid, source: a.uid, amount, hp: t.hp, elementMod: mod, variance });
+      // `guarded` / `defending`: which reductions were in effect for this hit, so the client can NAME them (DES C4). Information only; the
+      // amount above is the only number and it is unchanged.
+      ev.push({ type: "damage", uid: t.uid, source: a.uid, amount, hp: t.hp, elementMod: mod, variance, guarded: taken.length > 0, defending: t.defending });
       if (t.hp === 0) faint(s, t, ev);
     }
     if (t.fainted) continue;

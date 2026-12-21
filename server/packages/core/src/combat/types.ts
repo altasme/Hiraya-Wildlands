@@ -134,7 +134,7 @@ export type BattleEvent =
   | { type: "dot"; uid: string; status: string; damage: number; hp: number }
   | { type: "turn_skipped"; uid: string; status: string }
   | { type: "card_used"; uid: string; cardId: string; cost: number }
-  | { type: "damage"; uid: string; source: string; amount: number; hp: number; elementMod: number; variance: number }
+  | { type: "damage"; uid: string; source: string; amount: number; hp: number; elementMod: number; variance: number; guarded: boolean; defending: boolean }
   | { type: "heal"; uid: string; amount: number; hp: number }
   | { type: "status_applied"; uid: string; status: string; remaining: number }
   | { type: "status_expired"; uid: string; status: string }
