@@ -43,6 +43,11 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0025 — 2026-12-21 — ENG-014 transcription checked (ack)
+- Task: check `data/npcs/npc_ph_01…04.json` and `data/pois/poi_ph_01…02.json` against `vs1_region.md` §3, §5
+- Changed: handoffs only
+- Verified: rosters, levels, slots, equipped cards (all unlocked at those levels), `player_party_cap` 3, AI profiles (aggressive, defensive, defensive, elemental), triggers, rematch (24 h, Warden once), POI outcomes and the Warden flag all match the document; DES now owns these files. Positions are ENG placeholders (accepted)
+- Not done: BC rewards and first-visit bonus (TBD); the desk-test finding KI-DES-026 (Warden L8 vs quest pacing) is still a director decision, so no NPC level was changed
 ### H-DES-0024 — 2026-12-21 — Desk test (DES-013 §9)
 - Task: desk test of the UX flows, quests and region; report + text fixes (4 UX files, plan, report)
 - Changed: documentation/design/playtest/{desk_test_report,vs1_playtest_plan}.md, documentation/design/ux/{withdrawal,trainer_center,tamer_creation,wallet}.md, decisions.md (D-DES-022), known_issues.md (KI-DES-026), handoffs
