@@ -146,4 +146,4 @@ Same paths, names, sizes, origins, markers and clip names as finals. Flat-color 
 |---|---|
 | [ENG] rows above | R-ART-002 (ENG) |
 | Size class and part list per Beast | R-ART-001 (DES briefs) |
-| Final output resolution the tool can produce | R-ART-003 (director: GameLabStudio Pro limits) |
+| ~~Final output resolution the tool can produce~~ | Resolved 2026-12-21: up to 1920×1080 at the same credit cost (production_plan §2.1). Painted-look quality still to be proven by the ART-001 style test |

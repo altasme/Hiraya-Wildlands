@@ -1,10 +1,10 @@
 # Handoff — Game Art & Animation Production
 
 ## 1. Current state
-- Working on: ART-006 part 1 (GameLabStudio Pro production plan) and ART-002 (asset spec v0.1), both drafted
+- Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
-- Blocked by: R-ART-003 (director must verify GameLabStudio Pro limits and terms) · R-ART-001 (Beast briefs) ·
+- Blocked by: KI-ART-008 (API key can't be used by ART yet: director must rotate and store it as an environment secret) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | R-ART-001 | DES | Beast briefs for the 8 VS-1 Beasts (template in DESIGN.md §7), incl. size class S/M/L and part notes. Use `beast_ph_01`…`08` until then | ART-004, ART-006 | open |
 | R-ART-002 | ENG | Confirm the **[ENG]** items in `documentation/art/asset_spec.md` | ART-002 v1.0 | **partly answered** (H-ENG-0008): 1920×1080, `canvas_items`/`expand`, max texture 2048×2048, Godot 4.8-stable, Compatibility renderer. Still open: import/compression, Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill |
-| R-ART-003 | DIR | Verify GameLabStudio Pro in the account and Terms: checklist in `production_plan.md` §2.3 (credits, cost per op, resolution, transparency, style reference, inpaint, license, rollover, $20 scope, operator) | ART-004, ART-006 | open |
+| R-ART-003 | DIR | Mostly answered by the vendor pages (production_plan §2). Left: (1) rotate the chat-exposed API key and store the new one as a network secret for `api.gamelabstudio.co`, header `X-API-Key`, in the environment settings; (2) is $20 one month or per month, inside the ₱8,300?; (3) generative-fill cost and bundle prices from the Studio; (4) who operates Studio edits; (5) approve Option A | ART-004, ART-006 | open |
 | R-ART-004 | DES | VS-1 counts not in GDD §2.2: Tamer creation options (bodies/hairs/outfits), NPC dialogue portraits yes/no, Trainer Center interior yes/no | ART-005, ART-009, tracker | open |
 
 ## 3. Notes for other departments
@@ -43,6 +43,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0007 — 2026-12-21 — GameLabStudio docs, pricing and Terms read; plan updated
+- Task: ART-006 (part 1) update
+- Changed: documentation/art/production_plan.md, asset_tracker.md, asset_spec.md, session_handoff.md, documentation/decisions.md (D-ART-005), documentation/known_issues.md (KI-ART-002/003 updates, KI-ART-008, KI-ART-009), documentation/handoff/art.md, plus "From ART" notes in the engineering and design handoffs
+- Why: director supplied the GameLabStudio docs link; the environment `hiraya-wildlands-art` (director-approved) allows `gamelabstudio.co`, so the vendor pages could be read
+- Findings: Pro $20/mo = 250 credits, never expire; artwork 0.5–1 credit; resolution up to 1920×1080 at the same cost; transparent output, references and tileable textures exist; full commercial rights, no resale of raw outputs as packs, no non-infringement warranty. Estimated full VS-1 scope ≈ 460–610 credits ≈ $37–49 (planning case), so the gap is smaller than first estimated. Unknown: generative-fill cost; painted-style quality (tool leans pixel art)
+- Affects: ENG — none yet; if ART later commits raw generations, `art_source/` needs a Git LFS decision (R-ART-002). DES — R-DES-003: ~33 ops/Beast ≈ 17–33 credits ≈ $1.3–2.6 per Beast at Pro rates before editing and manual work; ₱ figure after the ART-004 measurement. DIR — R-ART-003 left items, KI-ART-008
+- Verified: figures quoted from the vendor pages read on 2026-12-21; capacity arithmetic re-checked in production_plan §4. No generation was run (no key available to ART)
+- Not done: any generation; painted-style test; API key setup; ART-001 style guide; per-Beast ₱ quote; Option A approval
+
 ### H-ENG-0010 — 2026-12-21 — [posted by ENG at the director's request] ENG-001 is on `main`
 - Task: ENG-001a/b/c, merged to `main` (`5f6cfad`); CI green on GitHub (Godot client and server jobs)
 - Changed: `client/` (Godot 4.8-stable project), `tools/godot_pins.env`, `tools/setup_godot.sh`, `.github/workflows/ci.yml`, Node/TypeScript workspace, docs/decisions.md (D-ENG-001…010)

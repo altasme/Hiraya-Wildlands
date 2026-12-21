@@ -19,6 +19,7 @@
 - ART work is on `main` (`documentation/art/`). Open for you: R-ART-001 (Beast briefs with size class S/M/L; DES-005) and R-ART-004 (Tamer creation option counts, NPC dialogue portraits, Trainer Center interior).
 - R-DES-003 (per-Beast quote): estimate is ~33 generation operations per Beast; the ₱ figure waits on the GameLabStudio Pro limits (R-ART-003, director) and the ART-004 proof. Gap: KI-ART-003.
 - Art is now made with GameLabStudio Pro (AI-assisted, D-ART-001): in each brief, make "Must not resemble" specific.
+- Update 2026-12-21: GameLabStudio verified. R-DES-003 interim quote: about 33 generation operations per Beast ≈ 17–33 credits ≈ $1.3–2.6 at Pro rates, before editing and manual work; ₱ figure after ART-004. Gap is smaller than first estimated (KI-ART-003).
 ### For ART
 - VS-1 roster is 8 Beasts from the elements of 3 habitats (forest, river/lake, cave). Briefs come in
   DES-005; until then use placeholder IDs `beast_ph_01` … `beast_ph_08`.

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Owner | ART |
-| Status | DRAFT — Pro Plan figures **UNVERIFIED** (§2); capacity gap raised as KI-ART-003 `[CLIENT]` |
+| Status | DRAFT v2 — Pro Plan pricing, credit costs, API and license terms **read from the vendor site on 2026-12-21** (§2); some limits still unknown (§2.2); capacity gap narrowed, still `[CLIENT]` (KI-ART-003) |
 | Client direction | 2026-12-21: GameLabStudio Pro Plan is the art production tool; available subscription budget **$20**; scope unchanged (8 Beasts); no silent quality or content cuts (D-ART-001) |
 | Related | `asset_tracker.md` (per-asset numbers) · `asset_spec.md` (sizes, names, rigs) · ART brief §7 stop rule |
 
@@ -12,71 +12,81 @@ Labels follow GDD §0.1. Everything in this plan that isn't the client direction
 ---
 
 ## 1. Summary
-1. **The Pro Plan figures are unverified.** This session couldn't open the vendor site: `gamelabstudio.co` doesn't resolve from the cloud
-   session. The only figures come from third-party listings: **Pro = $20/month, about 250 credits/month**. The
-   credit cost of one generation, the output resolution, transparency, editing tools and the license text are
-   all unknown. The director, as the account holder, has to confirm them (§2.3).
-2. **The full scope needs about 610–650 generation operations** (§4), before a 25% contingency. Even at 1 credit per
-   operation, that is about 2.5 months of Pro credits. **One $20 month is likely to cover about 40% of the scope**,
-   less if an image costs more than 1 credit.
-3. **The tool alone doesn't produce Godot-ready assets.** Cutout rigs need separated parts with the hidden areas
-   filled in. Tilesets need seamless edges. UI needs 9-slice-clean frames. All three take editing operations and manual
-   hours, which are tracked separately (§5).
-4. **Recommendation (PROPOSED):** spend the first $20 month on the **pipeline proof**: 1 Beast fully
-   through the pipeline (ART-004), the Tamer proof (ART-005) and the style tests. Measure the real credits and hours per asset, then
-   re-quote the remaining scope from those measurements. The options are in §6. Fewer Beasts and lower quality aren't among them (client direction).
+1. **Pro Plan facts are now verified from the vendor's own pages** (§2): $20/month, 250 credits/month, credits never expire,
+   API + MCP included, full commercial rights. Artwork costs **0.5 credit (low quality) to 1 credit (standard)** per image,
+   not the flat 1 credit assumed earlier. Resolutions up to 1920×1080 cost the same.
+2. **The full scope needs about 613–649 generation operations** (§4), before a 25% contingency. At 0.5–1 credit each that is
+   **about 307–649 credits (383–811 with contingency), or roughly $25–52 ($31–65) at the Pro rate of $0.08/credit**.
+   One $20 month (250 credits) covers roughly 40–80% of the scope. Credits don't expire, so the rest can be bought over M0–M2.
+3. **Still unknown:** the credit cost of Studio **generative fill** (the only documented way to repair or separate rig parts;
+   the REST API documents no edit endpoint), credit-bundle prices, and whether uploaded references are used for training (§2.2).
+   Rig-part separation (KI-ART-004) is the biggest quality risk, not credits.
+4. **Style risk:** the tool's own examples and free tools lean toward pixel art. Hiraya is painted 2D, not pixel art (GDD §14.1, CA).
+   The first spend is a style test (ART-001) to prove a painted look is reachable before any Beast is committed.
+5. **Recommendation (PROPOSED):** Option A, spend the first Pro month on the style tests, the pipeline proof (ART-004) and the Tamer proof
+   (ART-005); measure real credits and hours; then buy the rest. Fewer Beasts and lower quality aren't options (client direction).
 
-## 2. GameLabStudio Pro — what is known
+## 2. GameLabStudio Pro — verified facts (read 2026-12-21)
+Sources (vendor): https://gamelabstudio.co/pricing · https://gamelabstudio.co/terms (last updated 2026-05-06) ·
+https://gamelabstudio.co/faq · https://gamelabstudio.co/docs/api · https://gamelabstudio.co/docs/developers/* · https://gamelabstudio.co/docs/account/credits-and-job-costs
+(The vendor writes "Gamelabs Studio".) Prices and terms can change (Terms §11): re-check before each purchase.
 
-### 2.1 Reported by third parties (unverified)
-| Item | Reported value | Source |
-|---|---|---|
-| Plans | Indie $10/mo · **Pro $20/mo** · Studio $50/mo; one-time credit bundles also listed | topai.tools listing; Slashdot listing |
-| Pro credits | ~250 credits/month (Indie ~120, Studio ~650) | Slashdot listing |
-| Free trial | 10 or 20 credits (sources disagree) | Product Hunt, AlternativeTo |
-| Commercial use | "Full commercial rights, no attribution required" | AlternativeTo (directory summary, **not the license text**) |
-| Vendor site | `gamelabstudio.co` (per Slashdot) | not reachable from this session |
+### 2.1 Plans and credits
+| Item | Value |
+|---|---|
+| Plans | Free trial 20 credits · Indie $10/mo, 120 credits · **Pro $20/mo, 250 credits ($0.080/credit)** · Studio $50/mo, 650 credits ($0.077/credit) |
+| Credit rollover | **Credits never expire**, including after cancelling |
+| Included in all plans | Studio + MCP + API access, full commercial rights, human tech support |
+| Artwork | 0.5 credit (low quality); 1 credit (standard). High quality: price not stated |
+| Spritesheet | 1 credit regardless of frames |
+| Animation (video) | 4 s low = 1 credit; standard 4; high 6; 8 s costs twice (the API example shows 6) |
+| Resolutions | 128², 256², 512², 1024², 1280×720, 1920×1080 and other ratios; **same credit cost at higher resolution** |
+| Bundles | One-time credit bundles exist; prices not retrieved |
+| Failed jobs | Documented as retryable; refund behaviour not stated |
 
-Sources: https://slashdot.org/software/p/Gamelabs-Studio/ · https://topai.tools/t/gamelabstudio-co ·
-https://alternativeto.net/software/gamelabs-studio/about/ · https://www.producthunt.com/posts/gamelabs-studio
-(searched 2026-12-21). The listings call the product "Gamelabs Studio".
+### 2.2 Capabilities relevant to Hiraya
+| Capability | Finding |
+|---|---|
+| Transparent output | Yes: `transparent_bg` + `chroma_key_hex`; color-to-alpha and despill controls; check halos on light and dark backgrounds |
+| Reference images | Yes: upload references to keep style and views consistent; palettes per project/asset |
+| Tileable textures | Yes ("Texture" preset; tileable and horizontally tileable). Not combinable with isometric/3/4 top-down projection modes, so ground textures are generated flat and checked |
+| Camera/subject orientation | Yes: `camera_orientation`, `subject_orientation_in_frame` (needed for 4-direction Tamer) |
+| Editing | Studio Image Editor with layers, selections and **generative fill**. **No edit endpoint is documented in the REST API**, so fills are done by an operator in Studio (or MCP, unchecked) |
+| Layered/PSD output | Not stated; assume none |
+| Animation and spritesheets | Exist (video → spritesheet). **Not used for Beasts**: our clips are Godot cutout animation (D-18). May serve VFX frames later |
+| Style | Docs and examples emphasise pixel art. A painted look has to be proven (ART-001 style test) |
+| API | `https://api.gamelabstudio.co/v1/...`, header `X-API-Key`. `POST /generate/image` (multipart: prompt, images, transparent_bg, chroma_key_hex, width, height, centered, 2d, isometric, orientation), `/generate/video`, `/generate/spritesheet`, `GET /jobs/{id}`, `GET /assets/{id}/download`. Errors 401, 402 (no credits), 403. Artifact URLs may be temporary: download promptly |
+| Unknown | Credit cost of generative fill; high-quality artwork price; bundle prices; whether prompts or uploaded references train models (Terms §3 says usage data is used "to improve reliability"); refund on failed jobs; rate limits |
 
-### 2.2 Not known (each one changes this plan)
-- Credits per operation: image generation, image edit or inpaint, background removal, upscale, sprite sheet or animation, tileset.
-- Maximum output resolution. A Beast master is ~960 px tall (asset_spec §3); card art is 512×720.
-- Transparent PNG output, or a background-removal tool.
-- **Style reference or consistent-character features**, which 8 Beasts in one cohesive style depend on.
-- Image-to-image editing, inpainting and outpainting, which separating rig parts depends on.
-- Layered output (PSD), which is unlikely; parts are then separated by editing (§5).
-- License text: commercial use, output ownership, whether rights survive cancelling the plan, whether
-  uploaded references are used for training, and whether credits roll over.
+### 2.3 License (Terms §7–§8, 2026-05-06). Plain reading, **not legal advice [VERIFY with counsel]**
+- You retain rights to the outputs you generate, subject to the terms and third-party rights. Commercial use in games is explicitly allowed; no fee, no royalty, no attribution.
+- **Not allowed:** reselling or sublicensing raw generated assets as standalone asset packs or stock; claiming outputs are entirely human-made where disclosure is required by law; infringing uses.
+- **No warranty** that outputs are free from infringement (§14). The client carries the originality risk, so intake QA and the director's sign-off per Beast stay mandatory.
+- Practical effect: a game that includes the assets is fine. The `art_source/` raw generations must not be redistributed as packs.
+- Legal protection (copyright) of AI-generated output varies by country; unresolved here. Also check whether stores or platforms require AI disclosure.
+- Save a dated copy of the Terms with each purchase (they can change).
 
-### 2.3 Director verification checklist (request R-ART-003)
-Please check in the GameLabStudio account and its Terms, then paste the answers into the ART handoff or this file:
-1. Pro credits per month, and whether unused credits roll over.
-2. Credit cost of each operation in §2.2, and the max resolution per tool.
-3. Transparent output or background removal: yes/no.
-4. Style reference or consistent-character tool: yes/no, and how many references it accepts.
-5. Inpaint or edit-region tool: yes/no.
-6. License: commercial use; ownership; rights after cancellation; training on uploads; any attribution.
-7. Is the $20 **one month**, or a monthly amount? Does it come out of the ₱8,300 art budget (GDD §18.1, CA)?
-   GDD §18.1 already lists "GameLabStudio art ₱1,700" under feasibility.
-8. Who runs the generations (§3)?
+### 2.4 Director checklist (R-ART-003), what is left
+1. **API key access for this session.** The credential form wasn't available here. The director adds the key in the environment settings (Network secrets for host `api.gamelabstudio.co`, header `X-API-Key`), then starts a new session. Never paste it in chat. A key was uploaded as a file in chat on 2026-12-21: **rotate it and use the new one.**
+2. Is $20 one month or per month, and is it inside the ₱8,300 art budget (GDD §18.1)?
+3. Generative fill credit cost (shown in the Studio dialog) and bundle prices.
+4. Who operates Studio for editing steps (§3).
 
 ## 3. Workflow and roles (PROPOSED, D-ART-003)
-This session has no GameLabStudio account and can't reach the site, so it can't run generations.
+The REST API (§2.2) lets this ART session submit image jobs and download results itself, **once the API key is available to it** (§2.4 item 1). Studio-only steps (generative fill, the Image Editor) still need an operator.
 | Step | Who | Output |
 |---|---|---|
 | 1. Brief → prompt pack (prompt, negative prompt, references, settings, target size, attempts budget) | ART session | `documentation/art/prompts/<asset_id>.md` |
-| 2. Generate in GameLabStudio | **Operator** (director or a person he names) | raw outputs + the prompt actually used |
-| 3. Upload raw outputs | Operator | `art_source/<asset_id>/` (Git LFS, after ENG-001) or a shared folder |
+| 2. Generate | **ART session via API** when the key is available; otherwise the operator in Studio | raw outputs + the prompt, seed and credits actually used |
+| 3. Store raw outputs | ART session (API downloads; artifact URLs are temporary) or operator upload | `art_source/<asset_id>/` (Git LFS, ENG decision) |
 | 4. Intake QA (brief match, silhouette at 64 px, palette, **franchise resemblance**, license) | ART session | pass/fail + edit list |
-| 5. Edit pass (part separation, fills, seams) | Operator in the tool, plus manual work where the tool can't | edited outputs |
+| 5. Edit pass (part separation, fills, seams) | **Operator in Studio** (generative fill has no documented API), plus manual work where the tool can't | edited outputs |
 | 6. Slice, atlas, rig, 6 clips, import, validate | ART session | `client/assets/...` |
 | 7. Log credits, operator hours, ART hours, license | ART session | `asset_tracker.md`, `client/assets/_licenses.md` |
 
-API or automation access wasn't checked. If the account offers it, steps 2 and 3 could be scripted, which would
-need the director's approval and a credential.
+Rules for API use: a spend cap per session set by the director (the first call checks `credits_debited`; every job's credits are logged in the
+tracker); prefer low quality (0.5 credit) to explore and standard (1 credit) for approved finals; never put the key in the repo, logs or prompts;
+poll queued jobs slowly; retry only transient errors.
 
 ## 4. Scope and generation estimate (PROPOSED planning numbers)
 An **operation** is one tool action that produces one output: generate, edit, background-remove or upscale. Counts include
@@ -94,14 +104,15 @@ rejected attempts. These are planning guesses until ART-004 measures them.
 | **Total** | | **613–649** |
 | With 25% contingency | | **766–811** |
 
-**Capacity at Pro ≈ 250 credits/month (unverified):**
-| Credits per op | Ops one $20 month covers | Share of scope (613–649) | Months of Pro for full scope, no contingency |
-|---:|---:|---:|---:|
-| 1 | 250 | 39–41% | 2.5–2.6 |
-| 2 | 125 | 19–20% | 4.9–5.2 |
-| 4 | 62 | 10% | 9.8–10.4 |
+**Capacity at Pro (250 credits/month, $20; credits never expire), using verified credit costs:**
+| Case | Credits for 613–649 ops | With 25% contingency | Pro months | Money at $0.08/credit |
+|---|---:|---:|---:|---:|
+| All low quality (0.5 credit/op) | 307–325 | 383–406 | 1.2–1.6 | $25–26 ($31–33) |
+| Mixed: half exploring at 0.5, half finals at 1 | 460–487 | 575–609 | 1.8–2.4 | $37–39 ($46–49) |
+| All standard (1 credit/op) | 613–649 | 766–811 | 2.5–3.2 | $49–52 ($61–65) |
 
-The Beasts alone (264 ops) exceed one month at 1 credit per op.
+Planning figure: the **mixed case, about 460–610 credits ≈ $37–49**. Generative-fill cost isn't known; the table counts each edit as an image op.
+One $20 month covers roughly 40–80% of the scope. The Beasts alone (264 ops, 132–264 credits) fit in one month.
 
 **Scope items the listed scope doesn't mention but VS-1 needs:**
 - **Battle backgrounds per habitat.** Battles are side view, so a background is needed for each habitat.
@@ -122,15 +133,15 @@ All three are included in the estimate above. Two items are still open: the Trai
 | Paint-over artist (only if needed) | fixes the tool can't make | external, **not budgeted** | ₱, needs director approval first |
 | Git LFS storage for `art_source/` | raw masters are large | ENG decision | — |
 
-## 6. Options for the gap (`[CLIENT]` decision, KI-ART-003). All PROPOSED
-These options assume the third-party figures. They get re-costed with real numbers after ART-004.
-| Option | What | Cost (Pro at $20/mo, unverified) | Effect |
+## 6. Options for the remaining gap (`[CLIENT]` decision, KI-ART-003). All PROPOSED
+Figures use the verified Pro prices (§2.1) and the planning case in §4. They get re-costed after ART-004.
+| Option | What | Cost | Effect |
 |---|---|---|---|
-| **A (recommended first step)** | Spend the $20 month on the proof: style tests, 1 Beast end to end (ART-004), Tamer proof (ART-005); measure the real ops and hours per asset; then choose B, C or D | $20 | Real numbers; no commitment before data |
-| B | Subscribe to Pro for the months the full scope needs | about 3–4 months at 1 credit/op ≈ $60–80 | Full scope; spread over M0–M2 |
-| C | Studio plan for the heavy production month(s) (~650 credits listed) | $50/month | Fewer months; check the per-credit price |
-| D | Pro plus one-time credit bundles for peaks | unknown | Flexible |
-| E | Budget a paint-over artist for the rig-part fills, if the tool's editing can't do them | unknown; quote after ART-004 | Protects rig quality |
+| **A (recommended first step)** | Spend the first Pro month ($20, 250 credits) on style tests (ART-001), 1 Beast end to end (ART-004) and the Tamer proof (ART-005); measure real credits and hours; then choose B, C or D | $20 | Real numbers; proves a painted look before committing |
+| B | Stay on Pro for about 2–3 months across M0–M2 | about $40–60 | Full scope, spread out; credits carry over |
+| C | One Studio month (650 credits) for the heavy production month | $50 | Covers most of the scope at once |
+| D | Pro plus a one-time credit bundle for peaks | bundle prices unknown | Flexible |
+| E | A paint-over artist for rig-part fills, only if generative fill can't separate parts cleanly | unknown; quote after ART-004 | Protects rig quality (KI-ART-004) |
 
 All money spent on art counts against the ₱8,300 art budget (CA) unless the director says otherwise. Charges are recorded
 in the PHP amount actually billed; this plan doesn't assume an exchange rate.
@@ -149,5 +160,5 @@ in the PHP amount actually billed; this plan doesn't assume an exchange rate.
 |---|---|
 | Output resembles an existing creature franchise (models are trained on them) | Prompts exclude franchise names and styles; intake QA checks for resemblance; director signs off on each Beast |
 | Style drift across 8 Beasts | Style reference set from ART-001; the same seed and settings recorded per asset; consistency pass |
-| Ownership and protection of AI output is legally uncertain | Record tool, plan, date, prompt and license per asset in `client/assets/_licenses.md`. **[VERIFY with counsel]** before treating any output as an owned final asset |
+| Ownership and protection of AI output is legally uncertain; the vendor gives no non-infringement warranty (Terms §14) | Record tool, plan, date, prompt and license per asset in `client/assets/_licenses.md`. **[VERIFY with counsel]** before treating any output as an owned final asset. Don't resell raw outputs as packs (Terms §8) |
 | Plan terms change, or rights end on cancellation | Save a dated copy of the Terms when verifying (§2.3 item 6) |

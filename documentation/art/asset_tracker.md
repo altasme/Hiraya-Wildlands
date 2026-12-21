@@ -4,14 +4,15 @@ Owner: ART. Updated at every handoff. Planning numbers come from `production_pla
 until ART-004 measures real values. Every actual is the amount billed or the hours logged, never a guess.
 
 Status: `planned` · `prompted` · `generating` · `QA` · `editing` · `rigging` · `in repo` · `done` (meets brief §8 DoD)
-Credits are GameLabStudio credits. ₱ is the amount actually billed. Op hours are the operator's time in the tool. ART hours are this department's session time.
+Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amount actually billed. Op hours are the operator's time in the tool. ART hours are this department's session time.
 
 ## 1. Budget
 | Line | Budget | Spent | Committed | Remaining | Source |
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
-| GameLabStudio Pro subscription | $20 (scope TBD: one month or monthly, R-ART-003 item 7) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (unverified ~250/month) | 250 | 0 | — | 250 | third-party listing, KI-ART-002 |
+| GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 0 | — | 250 | gamelabstudio.co/pricing, 2026-12-21 |
+| Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
 ## 2. Per-asset tracker
@@ -47,7 +48,7 @@ The total includes the 20-op style reference set, which `production_plan.md` §4
 | Measure | Estimate | Actual |
 |---|---:|---:|
 | Ops per Beast (full set) | 33 | — |
-| Credits per op (by type) | unknown | — |
+| Credits per op (by type) | image 0.5–1 (verified); generative fill unknown | — |
 | Operator hours per Beast | — | — |
 | ART hours per Beast (rig + 6 clips + import) | — | — |
 | Cost per Beast (₱, all-in) | — | — |
