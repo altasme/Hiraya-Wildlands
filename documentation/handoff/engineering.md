@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-011 (Godot `Battle.tscn` + `BattleEventPlayer`, `RealtimeClient.gd`; protocol in `server/apps/realtime/src/protocol.ts`). Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-012 (`tools/validate_assets` + import presets per ART spec), then M2 (ENG-013 overworld). Small follow-ups: real species `GameCatalog` for payments from `data/beasts`; a client content DB so battle names and card costs show. Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -82,6 +82,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0030 — 2026-12-21 — ENG-011: Godot battle screen with placeholder rigs, RealtimeClient, BattleEventPlayer
+- Task: ENG-011 (a: RealtimeClient + BattleEventPlayer + fixture; b: BattleScreen + scene + e2e; 12 files over two sub-tasks, mostly tests and the fixture)
+- Changed: `client/src/net/realtime_client.gd`, `client/src/battle/{battle_event_player,battle_screen}.gd`, `client/scenes/battle.tscn`, tests `client/test/{realtime_client,battle_event_player,battle_screen}_test.gd`, `client/test/fixtures/battle_sequence.json`, `tools/battle_fixture.ts` (+ Godot `.uid` files); D-ENG-025; KI-ENG-019; implementation_status
+- Why: ENG-011; the player needs to see and command the server's battles, and the client must stay presentation-only
+- Verified: GdUnit4 37 tests pass (18 new): socket auth/resume/command frames, signal dispatch, backoff reconnect and no-retry codes, command builder, every one of 52 steps of a recorded real battle replays to the server's snapshot, every event has a description, screen shows one button per legal action and sends the right command, target pick step, result + Continue, stale-command resume, resume after reconnect. End to end with the real Godot client (headless): real realtime process + real PostgreSQL, a wild battle played to Victory through `BattleScreen`; the database shows the battle ended with 17 log rows. `npm run check` still green
+- Not done: no art, animation or sound; no names or card costs (no client content DB); nothing starts a battle from the game yet, so the scene is not in the boot flow; no phone/touch layout check and no screenshot; fixture lacks switch/reposition/dot/defend/capture/flee events (hand-written tests cover them); PvP
+- Next: ENG-012
+
 ### H-ENG-0029 — 2026-12-21 — ENG-010: battle rooms, snapshots per action, WebSocket gateway
 - Task: ENG-010 (a: battle service + migration, b: WebSocket gateway; 8 files over two sub-tasks plus package files `package.json`/`package-lock.json`/`compose.yaml` for the `ws` dependency and the realtime secret)
 - Changed: `server/db/migrations/0006_battles.sql`; `server/packages/battle/src/{service,index}.ts`; `server/apps/realtime/src/{protocol,gateway,main}.ts`; tests `server/tests/{battle,realtime}.test.ts`; `package.json`, `package-lock.json` (new dependency `ws` 8.23.4, dev `@types/ws`); `compose.yaml` (realtime gets `ACCESS_TOKEN_SECRET`); D-ENG-024; KI-ENG-017/018; implementation_status; TECHNICAL_ARCHITECTURE note

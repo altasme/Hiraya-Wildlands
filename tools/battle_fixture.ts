@@ -15,8 +15,14 @@ let { state } = createBattle({
   kind: "wild", seed: 3, capsules: 1, player: party(["06", "02", "03"], "p", 10), enemy: party(["08", "05"], "e", 10),
   playerFormation: { front: "p0", mid: "p1" }, enemyFormation: { front: "e0", mid: "e1" },
 }, data);
-const first = view(state);
 const rng = stateRng(state.rng);
+// Like BattleService.start: the enemy plays until it is the player's turn, then the client gets the first view.
+while (!state.result && state.units[state.current!]!.side === "enemy") {
+  const r = applyCommand(state, chooseCommand(state, data, "aggressive", rng), data);
+  if (!r.ok) throw new Error(r.code);
+  state = r.state;
+}
+const first = view(state);
 const steps: { command: unknown; events: BattleEvent[]; before: unknown; after: unknown }[] = [];
 for (let i = 0; i < 400 && !state.result; i++) {
   const before = view(state);

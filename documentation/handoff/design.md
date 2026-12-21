@@ -41,6 +41,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0030 — 2026-12-21 — [posted by ENG at the director's request] ENG-011: Godot battle screen (placeholder rigs) (no action for DES)
+- Task: ENG-011
+- Changed: `client/src/net/realtime_client.gd`, `client/src/battle/*`, `client/scenes/battle.tscn`, tests and a recorded-battle fixture; D-ENG-025; KI-ENG-019
+- Why: the client can now show and command a server battle
+- Affects: DES — nothing to answer. The screen shows species and card ids (names and costs need a client content DB, KI-ENG-019). KI-ENG-014/015 from ENG-008 are still open for you
+- Verified: 37 GdUnit4 tests; a real Godot client played a real server battle to Victory end to end
+- Not done: art, animation, sound, names/costs, phone layout check, entry from the game flow
+- Next: ENG-012
+
 ### H-ENG-0029 — 2026-12-21 — [posted by ENG at the director's request] ENG-010: battle rooms and WebSocket gateway (no action for DES)
 - Task: ENG-010
 - Changed: migration 0006 (`battles`, `battle_log`), `server/packages/battle`, `server/apps/realtime/*`, tests; new dependency `ws`; D-ENG-024; KI-ENG-017/018

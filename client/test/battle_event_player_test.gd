@@ -40,7 +40,7 @@ func test_every_recorded_event_has_a_description() -> void:
 
 func _tiny_view() -> Dictionary:
 	var u := func(side: String, hp: int) -> Dictionary:
-		return {"side": side, "speciesId": "beast_ph_01", "level": 5, "hp": hp, "maxHp": 40, "ap": 4, "maxAp": 6, "statuses": {}, "fainted": false, "defending": false}
+		return {"side": side, "speciesId": "beast_ph_01", "level": 5, "hp": hp, "maxHp": 40, "ap": 4, "maxAp": 6, "element": "elem_flora", "statuses": {}, "fainted": false, "defending": false}
 	return {"state": {
 		"units": {"p0": u.call("player", 40), "p1": u.call("player", 40), "e0": u.call("enemy", 40)},
 		"rows": {"player": {"front": "p0", "mid": null, "back": null}, "enemy": {"front": "e0", "mid": null, "back": null}},
