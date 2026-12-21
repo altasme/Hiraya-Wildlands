@@ -11,7 +11,13 @@ This file is a quick start. The binding sources are still `CLAUDE.md`,
 > `documentation/handoff/README.md`, all three handoff files, `documentation/decisions.md` and
 > `documentation/known_issues.md`. Continue on branch `claude/stoic-bohr-s18sby`.
 
-## 2. Repository and branch situation (unusual — read)
+## 2. Repository and branch situation (updated: `main` exists, merge rule D-DES-006)
+**Director rule: always merge to `main`.** After each task, commit on `claude/stoic-bohr-s18sby`, push,
+then `git checkout main && git merge --ff-only claude/stoic-bohr-s18sby && git push origin main`.
+`main` was created by DES at `a7188e3`. ENG (`claude/vibrant-allen-93uzbr`, ENG-001 done, CI green) and
+ART (`claude/relaxed-galileo-0f2r49`, asset spec + production plan) have not been merged into `main`;
+their sessions do that (KI-ENG-005). Don't merge or force-push their branches.
+The text below describes the situation before `main` existed.
 - GitHub: `altasme/Hiraya-Wildlands`. When session 1 started, the remote was **empty**: no commits,
   no `main`.
 - Work is on **`claude/stoic-bohr-s18sby`**, not `des/<slug>`. This is an approved environment

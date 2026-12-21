@@ -30,3 +30,5 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ART-005] MINOR [CLIENT] Client direction of 2026-12-21 says "Tamer Center"; the CLIENT-APPROVED name is "Trainer Center" (D-16). ART keeps "Trainer Center" until the client confirms — open
 - [KI-ART-006] MINOR [DIR] ART brief §2/§6 describe painted masters from vendor painters; D-ART-001 makes GameLabStudio Pro (AI-assisted) the production tool. Director to update the brief wording; ART follows D-ART-001 meanwhile — open
 - [KI-07] update — per-Beast cost now depends on GameLabStudio credits per op (KI-ART-002/003); estimate 33 ops per Beast, to be measured in ART-004
+- [KI-DES-001] update — `main` created by DES on 2026-12-21 at `a7188e3` per D-DES-006; DES now merges each task into `main`. Still open for ENG/ART: their branches have unrelated baseline commits (KI-ENG-005) and need a rebase or merge onto `main` by their sessions
+- [KI-DES-004] MINOR [Director] CLAUDE.md §3 and handoff README §4 still say "never push to `main`; open a PR". D-DES-006 overrides this for DES; director to update those files (DES can't edit them) — open
