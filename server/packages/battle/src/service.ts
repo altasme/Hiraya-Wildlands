@@ -19,7 +19,7 @@ export class BattleError extends Error {
 export interface BattleView { id: string; kind: string; status: "active" | "ended"; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
 /** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
 export type BattleContext = { npc: string } | { poi: string };
-export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; at: Date }
+export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; /** the final state: current HP of every unit */ state: BattleState; at: Date }
 export interface BattleDeps {
   pool: pg.Pool; data: CombatData; now?: () => Date;
   /** runs inside the transaction that ends a battle, so what it writes (defeat flags, rematch times) commits or rolls back with the result */
@@ -63,7 +63,7 @@ export class BattleService {
       ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle in progress") : e; });
       const id = ins.rows[0].id as string;
       await this.log(c, id, entries);
-      if (state.result) await this.ended(c, { id, account_id: accountId, kind: config.kind, context }, state.result);
+      if (state.result) await this.ended(c, { id, account_id: accountId, kind: config.kind, context }, state.result, state);
       await c.query("COMMIT");
       return { view: this.view(id, config.kind, state), events };
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
@@ -103,7 +103,7 @@ export class BattleService {
       this.playAi(next, row.ai_profile, entries, events);
       await this.save(c, row.id, next);
       await this.log(c, row.id, entries);
-      if (next.result) await this.ended(c, row, next.result);
+      if (next.result) await this.ended(c, row, next.result, next);
       await c.query("COMMIT");
       return { view: this.view(row.id, row.kind, next), events };
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
@@ -122,7 +122,7 @@ export class BattleService {
         const state: BattleState = { ...row.state, result, current: null, seq: row.state.seq + 1 };
         await this.save(c, row.id, state);
         await this.log(c, row.id, [{ seq: row.state.seq, actor: "system", command: { type: "timeout" }, events: [{ type: "battle_end", result }] }]);
-        await this.ended(c, row, result);
+        await this.ended(c, row, result, state);
         ended.push(row.id);
       }
       await c.query("COMMIT");
@@ -147,8 +147,8 @@ export class BattleService {
     Object.assign(state, s);
   }
 
-  private async ended(c: pg.PoolClient, row: Pick<Row, "id" | "account_id" | "kind" | "context">, result: BattleResult): Promise<void> {
-    if (this.onEnd) await this.onEnd(c, { battleId: row.id, accountId: row.account_id, kind: row.kind, context: row.context, result, at: this.now() });
+  private async ended(c: pg.PoolClient, row: Pick<Row, "id" | "account_id" | "kind" | "context">, result: BattleResult, state: BattleState): Promise<void> {
+    if (this.onEnd) await this.onEnd(c, { battleId: row.id, accountId: row.account_id, kind: row.kind, context: row.context, result, state, at: this.now() });
   }
 
   private view(id: string, kind: string, state: BattleState): BattleView {

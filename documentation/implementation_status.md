@@ -33,3 +33,4 @@ Status: NOT STARTED · IN PROGRESS · BUILT (code exists) · DONE (built + teste
 **Not done (2026-12-21):** everything except the ENG-001 skeleton (no gameplay, scenes or services yet). Pinned toolchain: Godot 4.8-stable + GdUnit4 v6.2.3 (`tools/godot_pins.env`),
 Node 26.15.1 (`.nvmrc`). Architecture corrections recorded (ledger idempotency D-ENG-006, withdrawal
 fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents only, no code yet.
+| Progression + harvest | M2 | BUILT (server + Godot confirmation screen, not wired into a scene) — EXP/level-ups/HP saved after battles, card unlocks, equip endpoint, harvest preview/confirm with ledger BE credit and append-only record; 15 server tests + 12 GdUnit4 tests. No collection screens, no feature flag (KI-ENG-026/027) |

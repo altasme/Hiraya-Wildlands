@@ -95,7 +95,7 @@ describeDb("capture, taming and the initial Beast (ENG-015)", () => {
 
     // a retried hook never creates a second Beast
     const c = await pool.connect();
-    try { await collection.onBattleEnd(c, { battleId: view.id, accountId: u.accountId, kind: "wild", context: null, result: view.result!, at: new Date() }); } finally { c.release(); }
+    try { await collection.onBattleEnd(c, { battleId: view.id, accountId: u.accountId, kind: "wild", context: null, result: view.result!, state: view.state, at: new Date() }); } finally { c.release(); }
     expect(((await call("GET", "/beasts", { token })).json.beasts as any[]).filter((b) => b.state === "captured")).toHaveLength(1);
 
     // 4. a captured Beast cannot battle until it is tamed; taming costs the rarity price and flips the state

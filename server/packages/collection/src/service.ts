@@ -2,12 +2,27 @@
 // and lists the collection and the starter choices for the client. Taming and the starter purchase are in packages/payments.
 import type pg from "pg";
 import type { BattleEnded } from "../../battle/src/index.ts";
-import { statsAt, type CombatData } from "../../core/src/index.ts";
+import { beastAfterBattle, checkEquip, statsAt, unlockedCards, type CombatData } from "../../core/src/index.ts";
 import type { SkuCatalog } from "../../data/src/index.ts";
+
+export class CollectionError extends Error {
+  readonly code: string;
+  readonly status: number;
+  constructor(code: string, status: number, message: string) {
+    super(message);
+    this.code = code;
+    this.status = status;
+  }
+}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface BeastView {
   id: string; speciesId: string; state: "captured" | "tamed" | "harvested"; level: number; exp: number; hp: number; maxHp: number;
   nickname: string | null; obtainedVia: string; equippedCards: string[];
+  /** cards unlocked at the Beast's level, in unlock order (GDD §6.2) */
+  unlockedCards: string[];
+  /** EXP needed for the next level (null at the cap) */
+  expToNext: number | null;
   /** only for captured Beasts: what taming costs, from data/economy/taming.json (centavos) */
   tamingPriceCentavos: number | null;
 }
@@ -21,6 +36,7 @@ export class CollectionService {
 
   /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast, healed to full (director, D-ENG-030). */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
+    await this.applyBattle(c, e);
     const cap = e.result.captured;
     if (e.result.outcome !== "captured" || !cap) return;
     const sp = this.d.combat.species[cap.speciesId];
@@ -32,17 +48,66 @@ export class CollectionService {
       [e.accountId, cap.speciesId, cap.level, statsAt(sp, cap.level).hp, sp.max_ap, e.battleId]);
   }
 
-  /** The whole collection, oldest first. */
-  async list(accountId: string): Promise<BeastView[]> {
-    const r = await this.d.pool.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE account_id = $1 ORDER BY created_at, id", [accountId]);
-    return r.rows.map((b) => {
+  /**
+   * What a battle does to the Tamer's Beasts (GDD §6.2, CR-18): every tamed Beast that fought keeps the HP it ended with, and the
+   * Beasts the engine named as reward recipients (not fainted at the end) share the EXP and may level up. Same transaction as the
+   * result, so it happens once. A fled battle changes HP only; a lost one leaves fainted Beasts at 0 HP.
+   */
+  private async applyBattle(c: pg.PoolClient, e: BattleEnded): Promise<void> {
+    if (e.kind === "pvp") return;
+    const fought = Object.values(e.state.units).filter((u) => u.side === "player" && UUID.test(u.uid));
+    if (fought.length === 0) return;
+    const rows = (await c.query<{ id: string; species_id: string; level: number; exp: number; hp: number }>(
+      "SELECT id, species_id, level, exp, hp FROM beasts WHERE account_id = $1 AND state = 'tamed' AND id = ANY($2::uuid[]) ORDER BY id FOR UPDATE",
+      [e.accountId, fought.map((u) => u.uid)])).rows;
+    const share = new Set(e.result.rewards?.recipients ?? []);
+    const each = e.result.rewards?.expEach ?? 0;
+    for (const b of rows) {
       const sp = this.d.combat.species[b.species_id];
-      return {
-        id: b.id, speciesId: b.species_id, state: b.state, level: b.level, exp: b.exp, hp: b.hp,
-        maxHp: sp ? statsAt(sp, b.level).hp : b.hp, nickname: b.nickname, obtainedVia: b.obtained_via, equippedCards: b.equipped_cards,
-        tamingPriceCentavos: b.state === "captured" && sp ? this.d.skus.tamingPrice(sp.rarity) : null,
-      };
-    });
+      const unit = e.state.units[b.id];
+      if (!sp || !unit) continue;
+      const next = beastAfterBattle(sp, { level: b.level, exp: b.exp, hp: b.hp }, unit.hp, share.has(b.id) ? each : 0, this.d.combat.params);
+      if (next.level === b.level && next.exp === b.exp && next.hp === b.hp) continue;
+      await c.query("UPDATE beasts SET level = $2, exp = $3, hp = $4, version = version + 1 WHERE id = $1", [b.id, next.level, next.exp, next.hp]);
+    }
+  }
+
+  /** Sets the cards a tamed Beast carries into battle (GDD §6.2: at most card_slots, only unlocked cards). */
+  async equip(accountId: string, beastId: string, cards: readonly string[]): Promise<BeastView> {
+    if (!UUID.test(beastId) || !Array.isArray(cards) || cards.some((x) => typeof x !== "string")) throw new CollectionError("invalid_request", 400, "send a Beast id and a list of card ids");
+    const c = await this.d.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
+      if (!b) throw new CollectionError("not_found", 404, "no such Beast");
+      if (b.state !== "tamed") throw new CollectionError("not_tamed", 409, "only a tamed Beast carries cards");
+      if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId])).rowCount) throw new CollectionError("in_battle", 409, "finish the battle first");
+      const sp = this.d.combat.species[b.species_id];
+      if (!sp) throw new CollectionError("not_configured", 503, "no data for this species");
+      const bad = checkEquip(sp, b.level, cards, this.d.combat.params.card_slots);
+      if (bad) throw new CollectionError(bad, 400, bad === "card_locked" ? "that card is not unlocked for this Beast" : bad === "duplicate_card" ? "a card can be equipped once" : "too many cards");
+      await c.query("UPDATE beasts SET equipped_cards = $2, version = version + 1 WHERE id = $1", [beastId, [...cards]]);
+      await c.query("COMMIT");
+      return this.view({ ...b, equipped_cards: [...cards] });
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
+
+  private view(b: Row): BeastView {
+    const sp = this.d.combat.species[b.species_id];
+    const p = this.d.combat.params;
+    return {
+      id: b.id, speciesId: b.species_id, state: b.state, level: b.level, exp: b.exp, hp: b.hp,
+      maxHp: sp ? statsAt(sp, b.level).hp : b.hp, nickname: b.nickname, obtainedVia: b.obtained_via, equippedCards: b.equipped_cards,
+      unlockedCards: sp ? unlockedCards(sp, b.level) : [],
+      expToNext: b.level >= p.level_cap ? null : p.exp_to_next.base + p.exp_to_next.per_level_squared * b.level * b.level,
+      tamingPriceCentavos: b.state === "captured" && sp ? this.d.skus.tamingPrice(sp.rarity) : null,
+    };
+  }
+
+  /** The collection, oldest first. Harvested Beasts are gone from it (GDD §6.5). */
+  async list(accountId: string): Promise<BeastView[]> {
+    const r = await this.d.pool.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE account_id = $1 AND state <> 'harvested' ORDER BY created_at, id", [accountId]);
+    return r.rows.map((b) => this.view(b));
   }
 
   /** The species a new Tamer may buy as the initial Beast (D-23, PROPOSED: pick 1 of 3). */

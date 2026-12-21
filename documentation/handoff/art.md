@@ -62,6 +62,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for ART)
+- Task: ENG-016 progression and harvest
+- Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: no collection screens, no 'type the name' alternative (UX P item)
+- Next: ENG-017
+
 ### H-ENG-0035 — 2026-12-21 — [posted by ENG at the director's request] Director decision: captured Beasts are healed to full
 - Task: ENG-015 follow-up
 - Changed: `CollectionService.onBattleEnd` and its test; D-ENG-030; KI-ENG-025 updated

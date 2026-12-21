@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing open. ENG-015 (capture → collection, real species catalogue for starter and taming purchases) done. ENG-014 (NPC Tamers and discovery points; a: schemas, data, core rules; b: service, battle-end hook, gateway) done. ENG-013 (overworld server: step validation, habitat checks with pity, encounter start; a: core rules + region data, b: world service + gateway) done. ENG-012 (asset validator) done. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
+- Working on: nothing open. ENG-016 (progression, equip, harvest; server + Godot confirmation screen) done. ENG-015 (capture → collection, real species catalogue for starter and taming purchases) done. ENG-014 (NPC Tamers and discovery points; a: schemas, data, core rules; b: service, battle-end hook, gateway) done. ENG-013 (overworld server: step validation, habitat checks with pity, encounter start; a: core rules + region data, b: world service + gateway) done. ENG-012 (asset validator) done. ENG-011 (Godot battle screen) done. ENG-010 (battle rooms + WebSocket gateway) done. ENG-009 (AI + balance sim) done. ENG-008 (combat engine) done. ENG-007 (payments sandbox) done. ENG-006 (a: server API, b: Godot screens) is done. ENG-005 (ledger package) is done. ENG-004 (a: migrations, b: Docker Compose) is complete; 004b is built but its containers were never started
 - Ready for others: combat engine `server/packages/core/src/combat` (API in TECHNICAL_ARCHITECTURE §5), `server/db/migrations/0001–0004`, `server/db/migrate.ts`, `server/tests/db_helper.ts` (DB test helper). Local DB tests: `TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres npm test`
 - Blocked by: nothing. Docker daemon is not available in the ENG container, so compose can be syntax-checked but not started here
-- Next task: ENG-016 (progression: EXP and level-ups applied to Beasts after battles, card unlocks, equip, harvest with eligibility + BE credit + confirmation; also persists HP after battles, KI-ENG-017). Needs DES answers on KI-ENG-014/015 (EXP at level cap, player-choice replacement). Small follow-ups: real species `GameCatalog` for payments from `data/beasts`; a client content DB so battle names and card costs show. Small follow-up when convenient: build the real species `GameCatalog` from `data/beasts` with `loadCombatData` (closes most of KI-ENG-013). Run the sim: `node tools/balance_sim/cli.ts roster --level 10 --runs 200` First person with Docker: run `cp .env.example .env`, set passwords, `docker compose up --build`, check `curl localhost/api/health` (KI-ENG-006)
+- Next task: ENG-017 (Trainer Center timers, Healing Potion BC, Beast Candy, Wallet screen). Open question for the director: add `npm run validate:assets` to CI
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -89,6 +89,13 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0036 — 2026-12-21 — ENG-016: progression, equip and harvest
+- Task: ENG-016 (a: core progression, b: collection/harvest services + API, c: Godot confirmation screen; more than 3 files in total, split as declared)
+- Changed: `server/packages/core/src/progression/`, `collection/src/{service,harvest}.ts`, `battle/src/service.ts` (`BattleEnded.state`), `data/src/harvest_table.ts`, migration 0010, `apps/api/src/{app,main}.ts`, `client/src/net/api_client.gd`, `client/src/ui/{hold_tracker,harvest_screen}.gd`; tests `core/test/progression.test.ts`, `server/tests/progression.test.ts`, `client/test/harvest_test.gd`; D-ENG-031; KI-ENG-026/027
+- Verified: `npm run check` (397 Vitest tests, validators 0 errors) and GdUnit4 (49 cases, 0 failures)
+- Not done: no wiring of the harvest screen into a scene, no collection/equip screens, no 'type the name' alternative, no harvest feature flag, no healing (ENG-017), EXP at cap (KI-ENG-014)
+- Next: ENG-017 (Trainer Center timers, Healing Potion BC, Beast Candy, Wallet screen)
+
 ### H-ENG-0035 — 2026-12-21 — ENG-015 follow-up: captured Beasts healed to full (director decision)
 - Task: ENG-015 follow-up (2 files)
 - Changed: `server/packages/collection/src/service.ts`, `server/tests/collection.test.ts`; D-ENG-030; KI-ENG-025

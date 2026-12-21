@@ -326,3 +326,5 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 - `client`: GdUnit4 headless for UI logic and the battle event player.
 - `tools/validate_data`, `tools/validate_assets`, `tools/check_handoff` in CI on every push and PR (`validate_data` and `check_handoff` exist; `validate_assets` is ENG-012). `check_handoff` compares the pushed range with its base and fails if a department's owned paths changed without its handoff file (ownership table in `tools/check_handoff/check.ts`).
 - Ledger invariant tests: random command sequences must keep `SUM(ledger) == balances`.
+
+**ENG-016 note.** `collection/harvest.ts` runs harvest as one ledger action: lock Beast row, insert `harvests` row (append-only, `beast_id` unique), set state `harvested`, credit BE. A retry with the same idempotency key replays the stored result. The client sends `expectedBeMicro` and `confirm: true`; a changed reward gives `reward_changed`.

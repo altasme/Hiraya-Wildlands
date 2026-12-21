@@ -57,6 +57,22 @@ func name_available(name: String) -> Dictionary:
 func create_tamer(tamer_name: String, appearance: Dictionary) -> Dictionary:
 	return await _call("POST", "/tamer", {"name": tamer_name, "appearance": appearance}, true)
 
+## The Tamer's collection (ENG-015/016): {beasts: [...]} with state, level, HP, unlocked cards and taming price.
+func beasts() -> Dictionary:
+	return await _call("GET", "/beasts", null, true)
+
+## What the harvest confirmation screen must show (GDD §6.5). Server values only.
+func harvest_preview(beast_id: String) -> Dictionary:
+	return await _call("GET", "/beasts/%s/harvest-preview" % beast_id, null, true)
+
+## Harvests a Beast. `idem_key` must be reused when retrying the same attempt; `expected_be_micro` is the amount the screen showed.
+func harvest(beast_id: String, idem_key: String, expected_be_micro: int) -> Dictionary:
+	return await _call("POST", "/beasts/%s/harvest" % beast_id, {"idemKey": idem_key, "expectedBeMicro": expected_be_micro, "confirm": true}, true)
+
+## Sets the cards a tamed Beast carries into battle.
+func equip_cards(beast_id: String, card_ids: Array) -> Dictionary:
+	return await _call("PUT", "/beasts/%s/cards" % beast_id, {"cards": card_ids}, true)
+
 ## Exchanges the refresh token for a new pair. Returns true on success.
 func refresh() -> bool:
 	if refresh_token == "":
@@ -119,7 +135,7 @@ static func parse_response(status: int, text: String) -> Dictionary:
 func _http_transport(method: String, url: String, headers: PackedStringArray, body: String) -> Dictionary:
 	var http := HTTPRequest.new()
 	add_child(http)
-	var methods := {"GET": HTTPClient.METHOD_GET, "POST": HTTPClient.METHOD_POST}
+	var methods := {"GET": HTTPClient.METHOD_GET, "POST": HTTPClient.METHOD_POST, "PUT": HTTPClient.METHOD_PUT}
 	var err := http.request(url, headers, methods.get(method, HTTPClient.METHOD_GET), body)
 	if err != OK:
 		http.queue_free()

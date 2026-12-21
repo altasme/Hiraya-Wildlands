@@ -43,6 +43,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0036 — 2026-12-21 — [posted by ENG at the director's request] ENG-016: progression, equip and harvest (no code action for DESIGN)
+- Task: ENG-016 progression and harvest
+- Affects: DES — harvest follows `design/ux/harvest.md` (hold 1.5 s, Cancel default focus, ₱ shown only as a reference); reward values read from `data/economy/harvest.json` unchanged (Epic L30 = 12 BE, Q-E2 still open). ART — no new asset needs.
+- Verified: server and GdUnit4 tests pass, see the ENG handoff
+- Not done: no collection screens, no 'type the name' alternative (UX P item)
+- Next: ENG-017
+
 ### H-DES-0026 — 2026-12-21 — Quest system deferred (D-DES-023)
 - Task: record the director's direction "we build the quest system later"
 - Changed: decisions.md (D-DES-023), known_issues.md (KI-DES-026 update), handoffs

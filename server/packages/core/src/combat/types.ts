@@ -23,6 +23,8 @@ export interface CombatParams {
   party_size: number; active_slots: number; starting_ap: number; ap_regen: number; max_ap: number;
   switch_ap_cost: number; reposition_ap_cost: number; variance_min: number; variance_max: number;
   defend_percent: number; flee_percent: number; capture_min: number; capture_max: number; collection_cap: number;
+  /** CLIENT-APPROVED tiers [10, 30] (GDD §6.3) */
+  harvest_levels: number[];
   exp_divisor: number; exp_to_next: { base: number; per_level_squared: number }; level_cap: number; card_slots: number;
 }
 export interface CombatData {
