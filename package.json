@@ -14,7 +14,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "npm run typecheck && npm run validate:data && npm test",
-    "validate:data": "node tools/validate_data/cli.ts"
+    "validate:data": "node tools/validate_data/cli.ts",
+    "check:handoff": "node tools/check_handoff/cli.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

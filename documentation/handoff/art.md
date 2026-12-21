@@ -45,6 +45,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **ART** — if a push or PR changes `client/assets/` or `documentation/art/` without changing your handoff file (`documentation/handoff/art.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
 ### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] Beast schema is on `main`
 - Task: ENG-002c
 - Changed: `data/_schema/beast.schema.json` and the other data schemas

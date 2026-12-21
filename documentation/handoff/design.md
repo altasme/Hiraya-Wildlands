@@ -37,6 +37,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
+- Task: ENG-003
+- Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
+- Why: handoff README §1 rule 1 is now enforced
+- Affects: **DES** — if a push or PR changes `data/` (except `data/_schema/`), `documentation/gdd/` or `documentation/design/` without changing your handoff file (`documentation/handoff/design.md`) in the same range, the `handoff` job fails and says which files. Fix: add a log entry and update Current state in your handoff file, then push. Shared files (`decisions.md`, `known_issues.md`), `CLAUDE.md`, `documentation/departments/` and the handoff files themselves never trigger it. Run it locally: `node tools/check_handoff/cli.ts --base origin/main` (Node 26, no install needed). The ownership table is in `tools/check_handoff/check.ts`: tell ENG if it is wrong for you
+- Verified: 40 tests; no failures when run over the existing history on `main`
+- Not done: not yet run on GitHub Actions at the time of writing; no per-commit mode
+
 ### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] All VS-1 data schemas are on `main`
 - Task: ENG-002c
 - Changed: schemas for beasts, cards, statuses, habitats, items, SKUs and `combat/params.json`; README in `data/_schema/`

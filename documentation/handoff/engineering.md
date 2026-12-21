@@ -1,10 +1,10 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: nothing in progress — ENG-002 (a/b/c) DONE; on `main`, CI green at 63ea777
-- Ready for others: `data/_schema/README.md` (every registered file, units, cross-file rules) · `npm run validate:data` (CLIENT-APPROVED value guard) · schemas for beast, card, status, habitat, item, sku, combat params, element table, economy
-- Blocked by: nothing. DES-001, DES-003, DES-005, DES-006, DES-009 can write data now
-- Next task: ENG-003 (`tools/check_handoff`), then ENG-004 (Docker Compose + migrations) and ENG-005 (ledger)
+- Working on: nothing in progress — ENG-003 (`tools/check_handoff` + CI job `handoff`) built, on `main` after this push
+- Ready for others: `npm run check:handoff` (local run: `node tools/check_handoff/cli.ts --base origin/main`); ownership table in `tools/check_handoff/check.ts`; schemas and `npm run validate:data` from ENG-002
+- Blocked by: nothing
+- Next task: ENG-004 (Docker Compose: api, realtime, postgres; migrations for accounts, tamers, beasts, inventory, ledgers, balances), then ENG-005 (ledger)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
@@ -68,6 +68,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0015 — 2026-12-21 — ENG-003: handoff check in CI
+- Task: ENG-003
+- Changed: tools/check_handoff/{check.ts,cli.ts,test/check.test.ts}; .github/workflows/ci.yml (job `handoff`); package.json (`check:handoff`); TECHNICAL_ARCHITECTURE.md §14; decisions D-ENG-014; implementation_status.md
+- Why: handoff README §1 rule 1 — a change to a department's files must come with its handoff file
+- Affects: DES, ART — see their H-ENG-0016 entries (CI can now fail a push)
+- Verified: 40 Vitest for check_handoff (incl. real temp git repos through the CLI), 76 total pass; run over real history (`b43a356`, `7db0ed2`, `33af46b`, `e1c9334` → `origin/main`): no false positives. CI result recorded after the push
+- Not done: per-commit mode (the README says "same commit"; the check is per pushed range); it checks the file changed, not who wrote it or that a log entry was added; no check of handoff file format (4 sections, ID numbering)
+
 ### H-ENG-0013 — 2026-12-21 — ENG-002c: entry-type schemas and cross-file checks
 - Task: ENG-002c (completes ENG-002)
 - Changed: data/_schema/{beast,card,status,habitat,item,sku,combat_params}.schema.json, common.schema.json (id patterns), README.md; tools/validate_data/{validate.ts,ca_values.ts}, test/{helpers.ts,entries.test.ts}; decisions D-ENG-013; implementation_status.md
