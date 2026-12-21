@@ -224,7 +224,12 @@ Database guarantees (migrations 0003/0004, tested in `server/tests/ledger.test.t
 and TRUNCATE on `ledger_bc` / `ledger_be` for every role including the owner; `ledger_txn` rejects DELETE and any
 UPDATE except setting `result` once (NULL → value); the app role `hiraya_app` has SELECT/INSERT only on the ledgers;
 `balances` can never go negative; every account gets a `balances` row at insert.
-Nightly reconciliation: `SUM(ledger) == balances` per account; mismatches go to `audit_log` and alert.
+Implementation (ENG-005): `server/packages/ledger/src` — `runLedgerAction(pool, {accountId, action, idemKey, request, lock?}, body)`;
+`body` gets a `LedgerTx` (`bc()`, `be()`, `balance()`, `client`) and returns a JSON object that becomes the replay result. Accounts an action
+writes entries for must be listed in `lock` (locked in sorted order, so opposite-order fan-outs cannot deadlock); entries for other accounts
+are refused. Insufficient funds (the `balances` CHECK) rolls back the whole action, idempotency row included, so the same key can be retried.
+Nightly reconciliation: `reconcile()` / `node server/packages/ledger/src/reconcile_cli.ts` (`DATABASE_URL`; exit 0 ok, 1 mismatch, 2 could not run) checks
+`SUM(ledger) == balances` per account and gap-free `entry_no` in one read-only snapshot. Writing mismatches to `audit_log` and alerting are NOT built (no `audit_log` table yet).
 Issuance report: BE issued per day by rarity/tier, BE withdrawn, BE outstanding (GDD §10.6).
 
 ## 9. Purchases and payment integration (`packages/payments`)
@@ -298,6 +303,7 @@ released → player sees status. All steps in `withdrawals` + `ledger_be` with r
 ## 13. Accounts and security
 - Email + password (argon2id) for VS-1 (P); verification for withdrawals via a provider TBD (Q-A1).
 - Short-lived access token + refresh token; rate limits on auth, purchase and withdrawal endpoints.
+- Implemented (ENG-006a, D-ENG-019): `server/packages/accounts` (argon2id via `node:crypto`, HMAC access tokens 15 min, refresh tokens 30 days stored as SHA-256 and rotated on use; a reused refresh token revokes every session of the account; the access token is also checked against its live session so logout is immediate) and `server/apps/api/src/app.ts` (routes below, without the `/api` prefix that Caddy strips): `POST /auth/register|login|refresh|logout`, `GET /me`, `GET /tamer/name-available?name=`, `POST /tamer {name, appearance}`, `GET /health`. Errors are `{"error":{"code","message","field?"}}`. In-memory rate limits (login per email and per address, register, refresh, Tamer creation) are correct for one API process only (KI-ENG-010).
 - TLS everywhere; secrets in server env only; webhook signatures verified; admin actions audited.
 - Anti-cheat: movement validation, server-only rules, idempotency, anomaly reports (impossible EXP
   rates, harvest bursts, linked accounts in referral trees).

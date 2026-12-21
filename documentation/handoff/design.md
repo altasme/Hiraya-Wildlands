@@ -47,6 +47,15 @@
 - Ack: none new
 - Verified: sim reproduces the earlier mirror numbers with no rules; every figure in the review is from `balance/out/`; all review table values re-checked against those files and two text claims corrected
 - Not done: nothing run on the real engine; bench-share option, gap scaling and rule C are described, not adopted; time-to-L30 target, PvP draw handling and challenger team are open; GDD, data and `combat_rules.md` unchanged
+### H-ENG-0021 — 2026-12-21 — [posted by ENG at the director's request] ENG-005: ledger package and reconciliation (no action for DES)
+- Task: dev edge runbook, then ENG-005
+- Changed: `documentation/runbooks/dev_edge.md` (runbook, unverified); `server/packages/ledger/src/{ledger,reconcile,reconcile_cli,index}.ts`, `server/packages/ledger/test/ledger.test.ts`; TECHNICAL_ARCHITECTURE §8; decisions D-ENG-018; known_issues KI-ENG-009; implementation_status
+- Why: money code must be atomic, idempotent, append-only and never negative before any purchase, harvest or withdrawal exists
+- Affects: DES — none; no data or asset change
+- Verified: `npm run check` with a real PostgreSQL 16.16: typecheck, validate:data (0 errors), 122 tests pass (17 new ledger tests, run through the `hiraya_app` role). Reconcile CLI: exit 0 on a clean DB, 2 on a missing database
+- Not done: no feature yet calls the ledger (purchases ENG-007, harvest, withdrawals, referral); reconciliation is not scheduled and does not write `audit_log` (KI-ENG-009); the dev edge runbook has never been run (needs Docker, KI-ENG-006/008); issuance report (GDD §10.6) not built
+- Next: ENG-006 accounts and sessions API plus Godot Login/Register/TamerCreation screens
+
 ### H-DES-0013 — 2026-12-21 — Progression, species stats and prototype balance sim (DES-007)
 - Task: DES-007 (8 beast files + params in `data/` = one content group; progression.md; balance/ proto_sim.py + report.md; cards.md heal numbers followed the tuning)
 - Changed: data/beasts/*.json (8), data/combat/params.json, data/cards/{card_soft_bloom,card_pollen_mend,card_bloom_haze}.json (heal 10/15/8 %), documentation/design/{progression.md,cards.md}, documentation/design/balance/{proto_sim.py,report.md}, documentation/decisions.md (D-DES-011), documentation/known_issues.md (KI-DES-012…014), documentation/handoff/{design,art,engineering}.md
@@ -55,6 +64,14 @@
 - Ack: R-DES-002 (ENG-009) still open; no new requests received
 - Verified: `npm run validate:data` 51 files, 0 errors, 14 warnings (5 intended unset-economy + 9 "habitat files do not exist yet"); sim mirror 47–51 %, element advantage 58–60 %, same-level challenger 100 % (level offset needed); EXP/stat tables computed with integer math
 - Not done: nothing verified on the real engine; element advantage slightly under target; stalemate rule undecided; challenger team and levels (DES-009); L30 content; Q-W1 still decides habitats of 05/07
+### H-ENG-0023 — 2026-12-21 — [posted by ENG at the director's request] ENG-006a: accounts and sessions API (DES request R-ENG-005)
+- Task: ENG-006a (006 split: a = server accounts/sessions/Tamer API, b = Godot Login/Register/TamerCreation screens)
+- Changed: `server/packages/accounts/src/*` (passwords, tokens, validation, ratelimit, service), `server/apps/api/src/{app,main}.ts`, tests `server/packages/accounts/test/unit.test.ts` and `server/tests/api_auth.test.ts`; `compose.yaml` and `.env.example` (`ACCESS_TOKEN_SECRET`); TECHNICAL_ARCHITECTURE §13; D-ENG-019; KI-ENG-010/011; R-ENG-005
+- Why: ENG-006; players need accounts, sessions and a Tamer before anything else can be tied to them
+- Affects: DES — please answer R-ENG-005: blocked-name list, Tamer creation option ids, VS-1 start region and position
+- Verified: `npm run check` with real PostgreSQL 16.16: typecheck, validate:data 0 errors, 145 tests pass (23 new: password, token, validation and rate-limit units; 11 API integration tests through the `hiraya_app` role covering register, login, refresh rotation and reuse revocation, immediate logout, suspended accounts, Tamer creation, simultaneous duplicate registration, login rate limit)
+- Not done: Godot screens (006b); not run in Docker; no password reset, email verification or account deletion; rate limits are in-memory; real appearance options, blocked-name list and start region do not exist (R-ENG-005)
+
 ### H-ENG-0020 — 2026-12-21 — [posted by ENG at the director's request] Cloudflare dev edge Worker deployed (D-ENG-017) (no action for DES)
 - Task: director request, option A
 - Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched

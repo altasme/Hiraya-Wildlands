@@ -37,6 +37,8 @@ services:
     environment:
       PORT: "3000"
       DATABASE_URL: postgres://hiraya_app:${HIRAYA_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-hiraya}
+      ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?set ACCESS_TOKEN_SECRET in .env (32+ characters)}
+      TRUST_PROXY: "1"
     depends_on:
       migrate:
         condition: service_completed_successfully

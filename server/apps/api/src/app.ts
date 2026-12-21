@@ -1,0 +1,148 @@
+// API request handler (ENG-006a). Routes are listed WITHOUT the /api prefix: Caddy strips it (deploy/Caddyfile).
+// JSON in, JSON out; errors are {"error":{"code","message","field?"}}. No game rules here.
+import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
+import type pg from "pg";
+import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
+
+export interface AppOptions {
+  pool: pg.Pool;
+  accounts: AccountsService;
+  /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
+  trustProxy?: boolean;
+  now?: () => number;
+}
+
+const MAX_BODY = 8 * 1024;
+
+export function createApp(opts: AppOptions): RequestListener {
+  const { pool, accounts } = opts;
+  const now = opts.now ?? Date.now;
+  const hour = 3600_000;
+  const limits = {
+    register: new RateLimiter(20, hour, now),       // per client address
+    loginIp: new RateLimiter(60, 15 * 60_000, now), // per client address
+    loginEmail: new RateLimiter(10, 15 * 60_000, now), // per email: slows password guessing across addresses
+    refresh: new RateLimiter(60, 15 * 60_000, now),
+    tamer: new RateLimiter(30, hour, now),
+  };
+
+  return (req, res) => {
+    handle(req, res).catch((err: unknown) => {
+      if (err instanceof AuthError) return send(res, err.status, { error: { code: err.code, message: err.message } });
+      if (err instanceof ValidationError) return send(res, 400, { error: { code: err.code, message: err.message, field: err.field } });
+      if (err instanceof HttpError) return send(res, err.status, { error: { code: err.code, message: err.message } });
+      console.error("api: unhandled error", err);
+      send(res, 500, { error: { code: "internal", message: "something went wrong" } });
+    });
+  };
+
+  async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    const url = new URL(req.url ?? "/", "http://x");
+    const route = `${req.method} ${url.pathname}`;
+    const ip = clientIp(req, opts.trustProxy ?? false);
+
+    switch (route) {
+      case "GET /health": {
+        try {
+          await pool.query("SELECT 1");
+          return send(res, 200, { service: "api", status: "ok", db: "ok" });
+        } catch {
+          return send(res, 503, { service: "api", status: "degraded", db: "unreachable" });
+        }
+      }
+      case "POST /auth/register": {
+        limit(limits.register, ip);
+        const b = await body(req);
+        return send(res, 201, await accounts.register(b["email"], b["password"]));
+      }
+      case "POST /auth/login": {
+        limit(limits.loginIp, ip);
+        const b = await body(req);
+        if (typeof b["email"] === "string") limit(limits.loginEmail, b["email"].trim().toLowerCase());
+        return send(res, 200, await accounts.login(b["email"], b["password"]));
+      }
+      case "POST /auth/refresh": {
+        limit(limits.refresh, ip);
+        const b = await body(req);
+        return send(res, 200, await accounts.refresh(b["refreshToken"]));
+      }
+      case "POST /auth/logout": {
+        await accounts.logout(await auth(req));
+        return send(res, 204, null);
+      }
+      case "GET /me":
+        return send(res, 200, await accounts.me(await auth(req)));
+      case "GET /tamer/name-available": {
+        await auth(req);
+        return send(res, 200, { available: await accounts.nameAvailable(url.searchParams.get("name")) });
+      }
+      case "POST /tamer": {
+        const ctx = await auth(req);
+        limit(limits.tamer, ctx.accountId);
+        const b = await body(req);
+        return send(res, 201, { tamer: await accounts.createTamer(ctx, b["name"], b["appearance"]) });
+      }
+      default:
+        throw new HttpError(404, "not_found", "no such route");
+    }
+  }
+
+  async function auth(req: IncomingMessage): Promise<AuthContext> {
+    const h = req.headers["authorization"];
+    const m = typeof h === "string" ? /^Bearer (\S+)$/.exec(h) : null;
+    return accounts.authenticate(m ? m[1]! : null);
+  }
+}
+
+class HttpError extends Error {
+  readonly status: number;
+  readonly code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function limit(l: RateLimiter, key: string): void {
+  if (!l.allow(key)) throw new HttpError(429, "rate_limited", "too many attempts, try again later");
+}
+
+function clientIp(req: IncomingMessage, trustProxy: boolean): string {
+  if (trustProxy) {
+    const cf = req.headers["cf-connecting-ip"];
+    if (typeof cf === "string" && cf) return cf;
+    const xff = req.headers["x-forwarded-for"];
+    if (typeof xff === "string" && xff) return xff.split(",")[0]!.trim();
+  }
+  return req.socket.remoteAddress ?? "unknown";
+}
+
+async function body(req: IncomingMessage): Promise<Record<string, unknown>> {
+  if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) throw new HttpError(415, "unsupported_media_type", "send application/json");
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > MAX_BODY) throw new HttpError(413, "body_too_large", "request body too large");
+    chunks.push(c as Buffer);
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new HttpError(400, "invalid_json", "body is not valid JSON");
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) throw new HttpError(400, "invalid_json", "body must be a JSON object");
+  return parsed as Record<string, unknown>;
+}
+
+function send(res: ServerResponse, status: number, payload: object | null): void {
+  if (status === 204) {
+    res.writeHead(204, { "cache-control": "no-store" });
+    res.end();
+    return;
+  }
+  res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" });
+  res.end(JSON.stringify(payload));
+}
