@@ -1,10 +1,10 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: nothing in progress; DES-005 done (005a roster + sources, 005b 8 briefs + R-ART-004 counts)
-- Ready for others: `documentation/design/vs1_roster.md`; `documentation/design/beast_briefs/beast_ph_01.md`…`08.md`; `documentation/design/world/vs1_art_counts.md`; `data/_sources.md`; `client_questions.md`; `combat_rules.md`; GDD v2.1.3
-- Blocked by: ENG-002 schemas for DES-001/003 (`data/_schema/` still empty). Client answers per the question log
-- Next task: DES-006 (cards + statuses; data format needs ENG-002) — if schemas are still missing, write the card/status tables as a spec first; DES-001 and DES-003 as soon as `data/_schema/` has schemas
+- Working on: nothing in progress; DES-006 done (cards + statuses data and `documentation/design/cards.md`)
+- Ready for others: `data/cards/` (25 files), `data/statuses/` (6 files), `documentation/design/cards.md`; both pass `npm run validate:data` (31 files). Roster, briefs, art counts, question log, combat rules unchanged
+- Blocked by: client answers per the question log. Not blocked on ENG any more (schemas are on `main`)
+- Next task: DES-003 (economy config, CA values exact, `be_to_php` null) and DES-001 (attack table) are now unblocked and small — do them next, then DES-007 (stats, EXP, beast data; needs the sim for verification)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -13,6 +13,7 @@
 | R-DES-001 | ENG | JSON Schemas + validator for beast, card, element table, habitat, economy (ENG-002) | DES-001, DES-003 | open |
 | R-DES-002 | ENG | Balance simulator CLI (ENG-009) | DES-007 | open |
 | R-DES-003 | ART | Per-Beast cost and time quote, to confirm the VS-1 roster size (roster §6 gives the proposed drop order) | DES-005 | open |
+| R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
 
 ## 3. Notes for other departments
@@ -39,6 +40,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0010 — 2026-12-21 — Cards and statuses (DES-006)
+- Task: DES-006 (one document + two content file groups)
+- Changed: data/cards/*.json (25), data/statuses/*.json (6), documentation/design/cards.md, documentation/gdd/HIRAYA_WILDLANDS_GDD_v2.md (§8.6/§8.9 pointers, v2.1.4), documentation/decisions.md (D-DES-009), documentation/known_issues.md (KI-DES-010, KI-DES-011), documentation/handoff/design.md
+- Why: card data is needed for ENG-008 tests and the sim, and for ART's clip use per card
+- Affects: ENG — card and status data to load; Defend has no card file (it is an action); the card schema has no clip field (R-DES-005); Burn exists but no VS-1 card applies it. ART — no clip changes: cards use `attack` or `cast` only. Brief card effects are superseded by cards.md §3 where they differ (clips unchanged)
+- Ack: R-ENG-002 (sample cards delivered; beast and habitat data come with DES-007/DES-009), R-DES-004 (ART agrees, see engineering.md; ENG confirmation still open)
+- Verified: `npm run validate:data` 31 files, 0 errors, 0 warnings (Node 26.15.1 from the pinned release, checksum verified); negative test: a bad status reference and a cost of 9 both failed as expected; every example number in cards.md computed with integer math; value check ratios 0.81–1.06
+- Not done: no balance simulation (ENG-009 missing); beast data, habitat data, `combat/params.json` not written; names are `PH_`; Q-C2 and the 4th-card question open
 ### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
 - Task: ENG-003
 - Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`

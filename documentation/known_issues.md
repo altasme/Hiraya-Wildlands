@@ -53,3 +53,5 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-DES-007] MINOR [DES] `data/_sources.md` entries are from general knowledge, not checked against sources (no web access this session); each carries `[VERIFY]`. Must be sourced before the names or species become final — open
 - [KI-DES-008] MINOR [DES] 3 cards per Beast (24, matching "~24") vs GDD §6.2's four unlock levels (1/5/12/20): the level-20 slot is empty in VS-1; DES-006 to decide whether to add a 4th card (32 total) — open
 - [KI-DES-009] MINOR [ENG/ART] Defend has no clip in the asset spec; briefs PROPOSE a guard VFX over `idle` (no 7th clip). ENG/ART to confirm (R-DES-004) — open
+- [KI-DES-010] MINOR [DES] DES-006 value check is a heuristic (damage-equivalent estimate), not a simulation; watch-list Rune Boon, Bloom Haze (low), Fang Strike, Shock Coil (high). Real balance needs ENG-009 (`tools/balance_sim`) — open
+- [KI-DES-011] MINOR [DES] A Beast has 3 cards and 4 equip slots, so there is no equip choice in VS-1 (KI-DES-008 asks about a 4th card). Decide with Q-C2 and the equip UX (DES-010) — open
