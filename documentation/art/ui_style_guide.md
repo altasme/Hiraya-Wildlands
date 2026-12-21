@@ -1,41 +1,44 @@
-# HIRAYA WILDLANDS — UI Style Guide (v0.1, PROPOSED)
+# HIRAYA WILDLANDS — UI Style Guide (v0.2, PROPOSED)
 
-Owner: ART. Status: **PROPOSED, awaiting director review.** Nothing here is approved. Extends `style_guide.md` (ART-001), which is **not modified**: the panel colour `#2B2118`, text `#F3E7CF` and the 12 element accents come from its §4.4 and §5 unchanged. Functional requirements come from DES (`documentation/design/ux/`); ART decides only the visual treatment. Mockups: `documentation/art/ui/*.png` (generators next to them, 0 image credits).
+Owner: ART. Status: **PROPOSED, awaiting director review.** v0.2 **replaces v0.1 (warm dark wood / parchment)** per the director's directive *NATUREBOUND FUTURISM* (D-ART-021). v0.1 mockups (`ui/*_v1.png`) are kept only as history. Extends `style_guide.md` (ART-001), which is **not modified**: the 12 element accents and the shape-cue rules stay as they are. The old UI colours `#2B2118` (panel) and `#F3E7CF` (text) in ART-001 §4.4 are superseded for the UI by this proposal; the reason is the director's new direction, recorded in D-ART-021, and ART-001 itself is untouched until approval. Mockups: `documentation/art/ui/*_v2.png`. Functional source: DES `documentation/design/ux/`.
 
 ## 1. Direction (PROPOSED)
-Premium painted-fantasy adventure UI. Warm dark wood panels, bronze frames with small gold studs, parchment cream for text and card faces, antique gold for highlights and selection, illustrated icons. The painted world and the static Beasts stay the star: UI occupies the top strip and the lower ~25 % in battle and frames the content elsewhere. Reasons to depart from nothing existing: no change to ART-001.
-Principles: (1) saturated colour belongs to elements, HP and status only; (2) every colour signal has a shape twin (never colour alone, DES README rule 4); (3) restrained ornament (corner studs, one divider motif, soft inner shadow); (4) painterly softness, no black outlines (thin dark edge only on small icons, per ART-001); (5) nothing from other creature-collection games (no ball or capsule motif, no copied layout or terms); (6) not a web dashboard: no flat grey cards, no thin sans on white, no neon.
+**Fantasy meets modern technology.** The world stays organic and painted; the interface is a clean, contemporary layer with a little luminous geometry. Not medieval (no parchment fields, wood, filigree, runes) and not sci-fi (no neon, holograms, scan lines, dense data grids).
+- Light ivory and white surfaces for content; forest-green headers, navigation and the battle dock for emphasis.
+- Thin borders, soft restrained shadows, short gold corner ticks (dark panels only), fine teal glow lines that fade at the ends, hexagonal energy pips, faint diagonal facet lines on card art.
+- Gold = importance and selection; mystic teal = magic and interaction; red = danger only.
+- The logo is decorative; the UI is cleaner and does not repeat its ornate frame.
+**Logo status:** the HIRAYA WILDLANDS logo file was **not available to ART** in this repo or session (no logo file exists on any branch). The palette below comes from the directive's description. The logo match is therefore **unchecked**. Request: commit the logo to `client/assets/brand/`. ART will not draw or imitate it.
 
-## 2. Colour tokens (PROPOSED unless marked)
-| Token | Hex | Use |
+## 2. Colour tokens (PROPOSED; first 11 are the directive's values, unchanged)
+| Token | Value | Use |
 |---|---|---|
-| `panel` | `#2B2118` | main panel (**from ART-001**) |
-| `panel_raised` | `#3A2D20` | cards, buttons, raised rows |
-| `panel_deep` | `#1C150F` | bars behind content, wells, bottom command area |
-| `bronze` | `#8A6B3E` | frames, dividers |
-| `gold` / `gold_hi` | `#D6A94A` / `#F0CF7A` | studs, selection, cost gem / headings, focus |
-| `text` | `#F3E7CF` | primary text (**from ART-001**) |
-| `text2` | `#CBB894` | labels, hints |
-| `text_off` | `#7D6F5A` | disabled, placeholder notes |
-| `good` / `warn` / `bad` / `info` | `#7FAE4A` / `#E7B94A` / `#D2603F` / `#5FA3B0` | success, caution, danger, neutral info |
-| `ally` / `foe` | `#4F8F6A` / `#B5573C` | side markers (always with a shape: round = ally, square = foe) |
-Element accents: the 12 in ART-001 §5, unchanged. Contrast measured with the sheet script: `text` on `panel` 12.9:1, `text2` 8.1:1, `gold_hi` 10.4:1, `text_off` 3.2:1 (**disabled only**; never used for needed information), `panel` on `gold` 7.2:1.
-Rarity (names CA, GDD §4.4: Common, Rare, Epic, Mythic, Legendary): colour `#A89B86 / #4F9DB8 / #8A5FD0 / #C94A5A / #F0CF7A` (PROPOSED) + gem shape (4-point for Common/Rare, 5-point for Epic+) + 1–5 pips + the written name. Rarity colours are kept away from the element hues by always being drawn as a gem, never as a tint on a Beast.
-Currencies (BC vs BE must never share a colour or icon, DES `wallet.md`): **BC = copper round coin `#B8733A`; BE = rose six-sided crystal `#E58FA6`** (PROPOSED). PHP is plain text `₱`, no icon.
+| `bg_primary` | `#F5F3EA` | main light background |
+| `surface_primary` | `#FFFFFF` | cards, panels, modals |
+| `surface_secondary` | `#E7EDE5` | secondary green-tinted surfaces, art wells, inactive tabs |
+| `surface_dark` / `forest_green` | `#183B2E` | headers, navigation, battle dock, emphasis |
+| `emerald` | `#28634A` | primary action buttons, ally marker, HP (healthy) |
+| `gold` | `#B88D43` | highlights, selection underline and border (decoration, **not text on light**) |
+| `gold_light` | `#D8C28E` | secondary details, text on dark green |
+| `text_primary` | `#26352E` | main text |
+| `text_secondary` | `#69766C` | supporting text, **large text only** (see below) |
+| `mystic_teal` | `#59B6A0` | glow lines, AP energy, focus and hover ring (**never text on light**) |
+Derived by ART (needed for contrast and states): `text_secondary_aa #5B685F` (small supporting text), `gold_text #8A6422` (gold text on light), `teal_text #2F7F6C` (teal text on light), `danger #B3402F`, `danger_bg #F6E3DE`, `border #D3DACF`, `border_strong #A9B8AA`, `text_on_dark #F5F3EA`, `text_on_dark2 #B9CBBE`, `emerald_hi #327555` (hover), `disabled_bg #DDE3DA`, `disabled_text #8A978D`, `foe #A8482F`.
+**Measured contrast** (`ui_colour_tokens_v2.png`): `text_primary`/white 12.9, /bg_primary 11.6; `text_secondary`/white 4.8 but **4.3 on bg_primary and 4.0 on surface_secondary (fail 4.5)**, so small text uses `text_secondary_aa` (5.3 and 4.9); ivory on forest 11.1; ivory on emerald (buttons) 6.4; **gold on white 3.0 (fail for text)**, `gold_text` 5.3; gold_light on forest 7.1; **mystic_teal on white 2.4 (fail)**, on forest 5.1; `teal_text` 4.8; danger on white 5.7; text_on_dark2 on forest 7.2; disabled text 2.3 (intentional, never carries needed information).
+Elements: the 12 accents from ART-001 §5 are **unchanged**; icons sit in a forest-green medallion with a gold-light ring so every silhouette reads on light and dark surfaces. Element colours are never reused for UI states and the UI palette never tints a Beast.
+Rarity (names CA, GDD §4.4): colours `#A89B86 / #4F9DB8 / #8A5FD0 / #C94A5A / #F0CF7A` (PROPOSED) with a gem shape, 1–5 pips and the written name. Currencies (DES: BC and BE never share colour or icon): **BC copper coin `#B8733A`; BE rose six-sided crystal `#E58FA6`**. PHP is the text `₱`.
 
 ## 3. Typography (PROPOSED, [VERIFY])
-Mockups use DejaVu as a stand-in. Proposed final family: **Alegreya** (display = Alegreya SC Bold for titles and buttons; body = Alegreya Sans for text and numbers; tabular figures for balances) — one superfamily, warm, painted-book feel, Latin-extended (Filipino text and ₱ must be checked). **[VERIFY]** SIL OFL licence, ₱ (U+20B1) glyph coverage and Godot import before use; fallback is Noto Serif and Noto Sans. Scale at 1080p: title 30–38, panel heading 22–26, button 20–26, body ≥18 (DES: ≥16 sp phone equivalent), secondary ≥14, never below 12 for non-essential captions. Numbers (HP, AP, balances) are bold. BE shows up to 6 decimals with trailing zeros trimmed (DES README); the design leaves width for that.
+Mockups use DejaVu as a stand-in. Proposed: titles and button labels **Marcellus** (refined, light fantasy flavour, OFL), body and numbers **Noto Sans** with tabular figures. **[VERIFY]** licence terms, ₱ (U+20B1) coverage, Filipino diacritics and Godot import before use; fallback Noto Serif / Noto Sans. This replaces the v0.1 Alegreya proposal. Scale at 1080p: screen title 30–36, panel heading 22–26, button 18–26, body ≥ 15 (DES: ≥ 16 sp on phone), secondary ≥ 14. Android sizes in §6.
 
-## 4. Element and status indicators
-Elements: 12 distinct silhouettes in a dark round medallion with a bronze ring (flame, droplet, block, bolt, swirl, six-point crystal, crescent, radiant star, star cluster, three bubbles, leaf fan, hex bolt; from ART-001 §5). Always icon + colour + name where there is room. Checked under a simulated deuteranopia and a grayscale strip in `ui_components_v1.png`: shapes stay distinct; Aero (swirl) and Cryo (crystal), and Lux (star) and Arcane (cluster), are the pairs to re-test on a real phone.
-Matchup feedback: text + arrow shape (“Resisted −20%”, “Effective +25%”) from the DES wording; never only a colour flash.
-Statuses (six, `data/statuses`): Burn flame, Poison three bubbles, Stun starburst, Guard shield, Empower up-arrow, Slow down-arrow; each chip = glyph + turns left + coloured edge. Low HP (≤25 %) adds hatching to the bar.
+## 4. Elements, statuses, rarity, currencies
+Element medallions (12 silhouettes, ART-001): flame, droplet, block, bolt, swirl, six-point crystal, crescent, radiant star, star cluster, three bubbles, leaf fan, hex bolt; always icon + colour + name where space allows. Colour-blind check: see simulated deuteranopia/grayscale strip (v1 components sheet); pairs to re-test on a phone: Aero/Cryo, Lux/Arcane. Statuses (Burn flame, Poison three bubbles, Stun starburst, Guard shield, Empower up, Slow down) = glyph + turns + edge colour; low HP (≤ 25 %) is hatched. Matchup text + arrow shape (“Resisted −20%”) from DES wording.
 
-## 5. Materials and decoration
-Wood: dark grain, subtle noise. Parchment: only text plates and (later) card faces; never large cream fields over gameplay. Bronze: frames and dividers. Gold: studs, selection glow, cost gem. One divider motif (line with a centred diamond). Corner studs only on full panels, not on small chips.
+## 5. Materials and effects
+Ivory/white surfaces, 1 px borders, shadows (blur 10, 4 px offset, 25 % forest green). Forest-green panels for emphasis only, with gold corner ticks. Luminous line: 2 px teal with a soft glow, fading to 0 at both ends; used under headers, on selected cards and at hover. AP energy = teal hexagons. Card art wells carry a faint diagonal facet pattern. Not allowed: neon, holographic gradients, scan lines, glass blur over gameplay, more than one glow type per component. “Animated-looking” accents (a teal sweep along the line, a slow pulse on the active plate) are optional later and must stay below 3 Hz (DES).
 
-## 6. Scaling (PROPOSED; ENG owns behaviour)
-Design canvas 1920×1080 (matches R-ART-002). Windows and Android landscape share one layout; safe-area margin 24 px; touch targets ≥ 48 px (DES: 48 dp); all panels are 9-patch; icons authored at 64 px with 32 px mips; no hover-only information (DES: reachable without hover). Android real-device readability is **not tested**.
+## 6. Responsive design (PROPOSED; ENG owns behaviour)
+Design canvas 1920×1080 (desktop). **Android landscape is designed separately**, not scaled: 2340×1080 at 2.625 px/dp (20:9): safe area 96 px left/right, 36 px bottom; touch targets ≥ 126 px (48 dp); labels ≥ 34 px, numerals ≥ 30 px (about 13 dp / 11 dp); at least 55 % of the screen shows the battlefield; unit plates drop names (tap or focus shows them); extra actions move into “More”; log becomes a button. 16:9 phones: same layout, targets ≥ 96 px at 2.0 px/dp. Modals: ≤ 60 % width on desktop, bottom sheets on phones for purchase/harvest. **Not tested on a real device.**
 
 ## 7. Open items
-Capsule item appearance **TBD** (DES/director; never invented here, mockups show a labelled blank). Rarity colours, currency icons, fonts and all mockups need director approval. Quest journal visual is **deferred** (D-DES-023). Settings/notification screens have no DES flow yet. Legal/compliance wording is DES-owned (referral screen).
+Logo file missing (above). Capsule item appearance **TBD** (DES/director); a labelled blank is used. Quest journal DEFERRED (D-DES-023). Fonts, rarity colours, currency icons, all visuals PROPOSED. 3×3 battle is exploration only. Technical validation needed (§ ui_mockup_plan): contrast on real Android panels, font import, 9-patch scaling, performance of glow lines (pre-baked textures, no runtime blur).

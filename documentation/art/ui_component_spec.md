@@ -1,29 +1,30 @@
-# UI Component Spec (v0.1, PROPOSED)
+# UI Component Spec (v0.2, PROPOSED)
 
-Owner: ART. Visual spec only; interaction logic is ENG, functional rules are DES. Samples: `ui/ui_components_v1.png`. Tokens: `ui_style_guide.md`. All sizes at 1920×1080.
+Owner: ART. Visual spec only; interaction logic is ENG, functional rules are DES. Replaces v0.1. Samples: `ui/ui_components_v2.png`; tokens: `ui_style_guide.md`. Sizes at 1920×1080 desktop; Android values in brackets (2340×1080, 2.625 px/dp).
 
 | Component | Spec (PROPOSED) |
 |---|---|
-| Panel | 9-patch, `panel` gradient to 78 % brightness, 2 px bronze edge, 1 px gold inner line, soft inner shadow, 10 px radius, corner studs (full panels only). Variants: raised, deep, modal (wider shadow, dark scrim 60 %) |
-| Button | Height 48–56 (small 36 in dense rows), min width 104; label in display face. States: normal (raised fill, bronze edge); hover (lighter fill, gold edge, glow); pressed (deep fill, inset shadow, label +3 px); selected/focused (gold fill tint, gold_hi edge, glow); disabled (dark, `text_off`, no glow, **never hidden if the player should know it exists**, per DES). Dangerous action (Harvest, Pay, Withdraw) is never the default focus and uses a second step; Cancel always visible |
-| Hold button | Same as Button plus a progress ring for the 1.5 s Harvest hold (DES `harvest.md`) |
-| Tabs | 46 px high; selected = lighter fill + gold edge + gold text + glow; unselected = deep fill, bronze-dark edge |
-| Bars | 16–18 px, rounded, dark well, top highlight, tick at 25/50/75 %. HP green >50 %, amber 25–50 %, red ≤25 % **with hatching**; EXP uses `info`; numbers inside with a dark stroke |
-| AP pips | Diamonds, gold = available, dark = empty, max 6 (`max_ap`) |
-| Status chip | 56×22, glyph + turns, edge colour per status; max three per plate before an overflow “+n” |
-| Element icon | Medallion (24/34/40/72 px), see style guide §4 |
-| Rarity gem | 28–56 px, shape + pips + colour; the written rarity appears in detail views |
-| Currency | BC copper coin, BE rose crystal, always followed by the label (“1,250 BC”, “3 BE”); never a bare number (DES README rule 3) |
-| Unit plate (battle) | 300×84: element icon, name, level, HP bar and number, status chips, AP pips, side marker; the active unit gets a gold glow and a down-chevron; the target gets a red bracket reticle (shape cue) |
-| Card (battle tray) | 210×232: name, element medallion top-left, AP cost gem top-right, art window (placeholder: tinted element glyph; real art TBD), effect lines, state line (Selected “Choose a target”, Locked “Unlocks at Lv N”, Cooldown n). Selected card lifts 14 px with glow |
-| Card (collection/detail) | ≈250×340, same parts at larger size |
-| Beast tile | 246×314: portrait window, element and rarity corners, name, level, state badge (Tamed / Captured – can't battle + lock icon). Captured tiles are slightly desaturated |
-| Tooltip | 340 wide, `panel` at 96 % opacity, title + 2–3 lines; tap-and-hold on touch |
-| Toast | 340×60, coloured edge + shape (diamond = success, triangle = error, clock, eye) + text |
-| Modal | 480×236+, title with divider, body text, two buttons, Cancel default focus when the action is destructive or paid |
-| List row | 720×104 raised panel: title, date, receipt id, amount right-aligned, status badge with glyph |
-| Status badge | Pill, glyph + text (check, dash, clock, eye); never colour alone |
-| Reticle | Four corner brackets in `bad`, 5 px, plus the matchup tag below the unit |
-| Floating number | Display face 70 px, gold_hi with a dark 5 px stroke; matchup tag (arrow + text) under it |
+| Surface / card | `surface_primary`, 1 px `border`, radius 12–18, shadow (blur 10, y+4, 25 % forest green). Variants: secondary (`surface_secondary`), dark (`surface_dark`, 1 px emerald edge, gold corner ticks), warning (`#FBF3E1` + gold edge), modal (larger shadow, dark header with teal glow line) |
+| Header / nav | 76–88 px forest-green bar, teal glow line under it, tabs as text with a gold underline on the selected item; balances (BC, BE) on the right |
+| Button | height 48–56 [126 px], radius 10, label 18–26 [30+]. **Primary** emerald fill, ivory text. **Secondary** white, strong border, forest text. **Danger** red fill, white text (destructive only). **Ghost** on dark panels. States: normal; hover (lighter fill, teal edge, teal glow line); pressed (darker fill, inset shadow); selected (gold border + gold underline); disabled (`disabled_bg`/`disabled_text`, shown when the player should know it exists, per DES); confirm = primary + check; cancel = secondary. Dangerous or paid action is never the default focus |
+| Hold button | Danger button plus a progress ring for the 1.5 s Harvest hold (DES `harvest.md`) |
+| Tabs | 42–46 px [126]; selected = forest fill, ivory text, gold underline; inactive = `surface_secondary`, `text_secondary_aa` |
+| Bars | 16–18 px, radius full, track `#DDE5DA`, ticks at 25/50/75 %. HP emerald >50 %, gold 25–50 %, red ≤ 25 % **with hatching**; EXP teal; dark variant on the battle dock |
+| AP pips | teal hexagons (energy), empty = dark well; max 6 (`max_ap`) |
+| Status chip | 56×22 white pill, glyph + turns, coloured edge; max three, then “+n” |
+| Element medallion | forest-green circle, gold-light ring, 12 silhouettes (22/34/40/72 px) |
+| Rarity gem | 28–56 px gem, shape + pips + colour; written name in detail views |
+| Currency | BC copper coin, BE rose crystal; always with the label (“1,250 BC”, “3 BE”); never a bare number |
+| Unit plate (battle) | 290×84 white card with ally/foe side strip (round vs square marker), medallion, name, level, HP bar, status chips, AP hexes; active = gold border + gold chevron; target = red corner brackets. Android plate 230×64: medallion + HP bar + chips (name on tap) |
+| Action card (battle) | 210×224 [270×230]: artwork well (about 52 % of height), medallion top-left, teal AP hexagon top-right, name, 2 effect lines; selected lifts 16 px, gold border, teal line, “Choose a target”; locked greyed with “Unlocks at Lv N” |
+| Collection card | 250×330: art well (placeholder), medallion + rarity gem corners, name, level, state badge |
+| Beast tile | 246×328: portrait, medallion, rarity gem, name, level, state badge (Tamed = emerald; Captured – can't battle = gold with lock) |
+| Badge / pill | glyph + text, 26 px, border in the status colour on a tinted fill |
+| Tooltip | 340–460 wide white card, title + 2–3 lines; long-press on touch |
+| Toast | 340×56 white card, left shape (diamond success, triangle error) + text |
+| Modal | 480–520×236+, forest header with title, body, two buttons; Cancel is default focus for paid/destructive actions; phone = bottom sheet |
+| List row | 720×102, title, date, receipt id, amount right, status badge with glyph |
+| Reticle | four 5 px red corner brackets around the target + matchup tag |
+| Floating number | 70 px, white with forest outline; tag under it with arrow + text |
 
-Accessibility: no flashing above 3 Hz (DES); all information reachable without hover; contrast ≥ 7:1 for body text; shape twin for every colour cue. Not yet checked on a real Android phone.
+Accessibility: no flashing above 3 Hz; no hover-only information; ≥ 4.5:1 for small text (use `text_secondary_aa`, `gold_text`, `teal_text`); every colour cue has a shape twin. Not yet checked on a real phone.

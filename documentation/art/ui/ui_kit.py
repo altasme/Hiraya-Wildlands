@@ -74,11 +74,11 @@ def bar(img, box, frac, kind="hp", seg=None):
     for q in (.25, .5, .75): qx = x0 + 3 + int((x1 - x0 - 6) * q); d.line((qx, y1 - 5, qx, y1 - 3), fill=(255, 255, 255, 90))
 
 # ---- element icons: 12 distinct silhouettes (PROPOSED; style_guide section 5 ideas) ----
-def element_icon(name, size=40, ring=True):
+def element_icon(name, size=40, ring=True, fill="#1C150F", ringc=None):
     S = size * 4; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = rgb(EL[name]); k = S / 64
     P = lambda pts: [(x * k, y * k) for x, y in pts]
     dark = rgb("#1C150F")
-    d.ellipse((1 * k, 1 * k, 63 * k, 63 * k), fill=rgb("#1C150F", 235), outline=rgb(T["bronze"]), width=int(2.5 * k)) if ring else None
+    d.ellipse((1 * k, 1 * k, 63 * k, 63 * k), fill=rgb(fill, 245), outline=rgb(ringc or T["bronze"]), width=int(2.5 * k)) if ring else None
     light = (c[0] if name != "Umbra" else 190, c[1] if name != "Umbra" else 140, c[2] if name != "Umbra" else 215, 255)
     col = light if name == "Umbra" else c
     if name == "Pyro": d.polygon(P([(32, 8), (44, 26), (50, 40), (42, 54), (32, 58), (22, 54), (14, 40), (22, 28), (26, 36), (30, 22)]), fill=col); d.polygon(P([(32, 34), (38, 46), (32, 54), (26, 46)]), fill=rgb("#FFD9A0"))

@@ -1,22 +1,31 @@
-# UI Mockup Plan (v0.1, PROPOSED)
+# UI Mockup Plan (v0.2, PROPOSED)
 
-Owner: ART. Approval gate (director addendum): present direction and first mockups; expand only after approval. Mockups are composited from approved static battlers, the SR-01 forest reference and procedurally drawn UI. All values are placeholders.
+Owner: ART. Approval gate: submit, wait for the director, then expand. Everything is labelled PROPOSED. Mockups are composited from approved static battlers, the SR-01 forest reference and procedurally drawn UI (0 credits); values are placeholders. v1 (dark wood) is superseded by NATUREBOUND FUTURISM (D-ART-021) and kept only as history.
 
-## Milestone 1 (delivered for review, 0 credits)
+## Milestone 2 — delivered for review (revision, 0 credits)
 | File | Content |
 |---|---|
-| `ui/ui_moodboard_v1.png` | direction, materials, anchors, “what we are not making” |
-| `ui/ui_components_v1.png` | colour tokens + contrast, buttons, tabs, bars, status chips, modal, tooltip, toasts, card, 12 element icons with colour-blind simulation, rarity gems, currency icons, capsule placeholder |
-| `ui/ui_battle_mockup_v1.png` | Mudhorn (Front) and Sprigdeer (Mid) vs Sprigdeer (Front) and Hoodfang (Mid); rows, plates, AP, 3 cards (one selected, one locked), actions, log, turn order, reticle, resisted-hit feedback with static VFX textures |
-| `ui/ui_collection_mockup_v1.png` | collection grid (Tamed vs Captured), Beast detail with Tame, locked actions, Harvest confirmation preview |
-| `ui/ui_wallet_mockup_v1.png` | BC and BE cards, activity, closed withdrawal, purchase history |
-| `ui/*.py` | generators (`make_battle_mockup.py`, `make_component_sheets.py`, `make_screen_mockups.py`, `ui_kit.py`) |
+| `ui/ui_moodboard_v2.png` | direction, painted-world anchors, palette, interface sample, principles, logo-slot note, “what this is not” |
+| `ui/ui_colour_tokens_v2.png` | 11 directive tokens, derived tokens, measured contrast table, findings, 12 element medallions |
+| `ui/ui_components_v2.png` | buttons (5 states + confirm/cancel/danger/ghost), tabs, nav, bars, AP, statuses, badges, toasts, tooltip, modal, card, elements, rarity, currencies, responsive table |
+| `ui/ui_battle_mockup_v2.png` | desktop battle under current DES rules (Mudhorn Front, Sprigdeer Mid vs Sprigdeer Front, Hoodfang Mid) with dock, action cards, actions, log, turn order, target reticle, resisted hit |
+| `ui/ui_battle_android_v2.png` | Android landscape battle (2340×1080, safe area, ≥126 px targets, compact plates, “More” actions) |
+| `ui/ui_battle_3x3_exploration_v2.png` | 3×3 per side, up to 9 Beasts per side, **exploration only, not a DES rule** |
+| `ui/ui_collection_mockup_v2.png` | light collection grid, Tamed vs Captured, detail, Tame, Harvest preview (permanent, hold, Cancel default) |
+| `ui/ui_wallet_mockup_v2.png` | BC and BE cards, activity, closed withdrawal, purchase history |
+| `ui/*.py` | `ui2_kit.py` plus `make_v2_*.py` generators |
 
-## Known weaknesses in v1 (honest list)
-Stand-in fonts; card art is a tinted placeholder; the battle VFX are crude composites of the existing textures, not the final effect set; Sailback/Sparkeel portrait crops are weak in the grid; the 3-chips-plus-AP plate layout is tight; nothing tested on an Android phone; Hoodfang “Common ₱300” follows `data/beasts` while DES doc examples show it as Rare; BE/PHP appears nowhere by design.
+## Honest weaknesses of v2
+Stand-in fonts; the logo was missing so the brand match is unchecked; card art is a placeholder; battle VFX are crude composites of the existing textures; only the battle has an Android layout so far; the 3×3 view has tiny plates and needs a tap-to-inspect pattern; teal and gold fail text contrast on light and are used only for non-text; nothing is tested on a phone; glow and shadow effects must be pre-baked for mobile performance (not verified).
 
-## Milestone 2 (after approval, not started)
-Capture and taming flow; starter pick; Trainer Center; harvest result; referral dashboard; withdrawal open mode (only if DES unblocks); then asset production per `ui_asset_inventory.md`; then ENG handoff. Moodboard images with generation (optional, 4–6 credits) only on request.
+## Outstanding design decisions (director)
+Approve NATUREBOUND FUTURISM; supply the logo; confirm font family; confirm rarity colours and the BC/BE icons; decide whether the battle dock stays dark green or goes ivory; whether to pursue 3×3 (needs DES).
+
+## Technical validation required before ENG implementation
+Contrast and legibility on real Android panels (outdoor brightness); touch-target and safe-area test on 20:9 and 16:9 phones; font licence, ₱ glyph, Godot import; 9-patch scaling at 2.625 px/dp; baked glow/shadow textures vs runtime cost; colour-blind simulation of the 12 elements on the final icons; 3×3 readability at phone size.
+
+## Next (after approval, not started)
+Capture and taming flow, starter pick, Trainer Center, harvest result, referral dashboard, open-mode withdrawal (only if DES unblocks), login/main menu with the logo, Android layouts for the remaining screens, then the production asset set and ENG handoff (`client/assets/ui/` with theme and manifest).
 
 ## Dependencies
-**DES:** capsule source/appearance (KI-DES-026), rarity names are CA but visuals are ours, quest tracker flow (KI-DES-023), settings flow, referral privacy (KI-DES-025), Q-E1/Q-A1/Q-P1 for open withdrawal, Beast cards beyond the three starters. **ENG:** 9-patch/theme import, `ui/` validator rules, font import, battle layout reflow for 16:9 to 20:9 phones, `art.battler` support (R-ART-011).
+**DES:** capsule source and appearance (KI-DES-026); 3×3 / party size / targeting / AP rules; quest tracker (KI-DES-023); settings flow; referral privacy (KI-DES-025); Q-E1/Q-A1/Q-P1; the Hoodfang rarity example (docs say Rare, data says Common; mockups follow data); the full battle action list. **ENG:** theme import, 9-patch, `ui/` validator rules, font import, phone reflow and safe areas, `art.battler` support (R-ART-011). **Director:** logo file.
