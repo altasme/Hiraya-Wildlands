@@ -11,7 +11,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 |---|---:|---:|---:|---:|---|
 | Art total (CA) | ₱8,300 | ₱0 | — | ₱8,300 | GDD §18.1 |
 | GameLabStudio Pro subscription | $20 (one month or monthly: R-ART-003 item 2) | $0 | $20 | — | Client direction 2026-12-21 |
-| Pro credits (verified: 250/month, never expire) | 250 | 47 | — | 203 by our ledger (sum of `credits_debited`); the director's dashboard read 250 after the 402 (H-ART-0032), so the dashboard may lag API usage | gamelabstudio.co/pricing, 2026-12-21 |
+| Pro credits (verified: 250/month, never expire) | 250 | 48 | — | 202 by our ledger (sum of `credits_debited`); the director's dashboard read 250 after the 402 (H-ART-0032), so the dashboard may lag API usage | gamelabstudio.co/pricing, 2026-12-21 |
 | Credit prices | artwork 0.5 (low) / 1 (standard); spritesheet 1; Pro $0.08/credit | — | — | — | pricing + FAQ pages |
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
@@ -23,7 +23,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | beast_ph_02 | Beast 2: full set | ART-010/011 | **silhouette approved: Mudhorn T1; master M1 approved (D-ART-012); **simplified rig built, awaiting director review (H-ART-0040)** | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_03 | Beast 3: full set | ART-010/011 | **silhouette approved: Hoodfang T1; master M1 approved (D-ART-016); battler, portrait, card built (H-ART-0044); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_04 | Beast 4: full set | ART-010/011 | **silhouette approved: Sailback T3** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
-| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
+| beast_ph_05 | Beast 5: full set | ART-010/011 | **silhouette approved: Sparkeel T1; painted master M1 generated, awaiting director review** (H-ART-0045); static battler, no rig | 33 | 4 | 0 | 0 | 0 | part fills | no |
 | beast_ph_06 | Beast 6: full set | ART-010/011 | **silhouette approved: Scalewall re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |
 | beast_ph_07 | Beast 7: full set | ART-010/011 | **silhouette approved: Glimmerbat T1** (thumbnails done, painted master not started) | 33 | 3 | 0 | 0 | 0 | part fills | no |
 | beast_ph_08 | Beast 8: full set | ART-010/011 | **silhouette approved: Stinkbloom re-roll T2** (thumbnails done, painted master not started) | 33 | 6 | 0 | 0 | 0 | part fills | no |
