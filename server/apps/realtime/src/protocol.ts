@@ -4,14 +4,18 @@
 //                     {type:"battle_command", ref?, battleId, command}
 //                     {type:"world_resume", ref?}               saved position (after login or a battle)
 //                     {type:"move_step", ref?, x, y}            the tile the Tamer moved to (ENG-013b)
+//                     {type:"npc_interact", ref?, npcId}        talk to an NPC Tamer (ENG-014)
+//                     {type:"poi_interact", ref?, poiId}        investigate a discovery point (ENG-014)
 //   server -> client  {type:"auth_ok", accountId}
 //                     {type:"battle_none", ref}
 //                     {type:"battle_state", ref, view}          snapshot incl. legal actions
 //                     {type:"battle_events", ref, battleId, events, view}
-//                     {type:"world_state", ref, regionId, x, y}
+//                     {type:"world_state", ref, regionId, x, y, serverTimeMs, npcs[{id,x,y,facing,available,reason?,retryAtMs?}], pois[{id,x,y,available,reason?,retryAtMs?}]}
 //                     {type:"move_ok", ref, x, y}
 //                     {type:"move_reject", ref, reason, x, y}   the server's own position: the client snaps back to it
-//                     {type:"encounter_start", ref, x, y, habitat, cue, battleId, view, events}
+//                     {type:"encounter_start", ref, source:"habitat", x, y, habitat, cue, wild, battleId, view, events}
+//                     {type:"encounter_start", ref, source:"npc_sight"|"npc", npcId, x?, y?, battleId, view, events}   (x, y: sight only)
+//                     {type:"encounter_start", ref, source:"poi", poiId, wild, battleId, view, events}
 //                     {type:"error", ref, code, message}
 // `ref` is any string up to 64 characters; the server echoes it so the client can match replies.
 import type { Command, RowName } from "../../../packages/core/src/index.ts";
@@ -21,7 +25,9 @@ export type ClientMessage =
   | { type: "battle_resume"; ref: string | null }
   | { type: "battle_command"; ref: string | null; battleId: string; command: Command }
   | { type: "world_resume"; ref: string | null }
-  | { type: "move_step"; ref: string | null; x: number; y: number };
+  | { type: "move_step"; ref: string | null; x: number; y: number }
+  | { type: "npc_interact"; ref: string | null; npcId: string }
+  | { type: "poi_interact"; ref: string | null; poiId: string };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown, max = 64): v is string => typeof v === "string" && v.length > 0 && v.length <= max;
@@ -64,6 +70,8 @@ export function parseMessage(text: string): ClientMessage | { error: string } {
       const x = j["x"], y = j["y"];
       return typeof x === "number" && typeof y === "number" && Number.isSafeInteger(x) && Number.isSafeInteger(y) ? { type: "move_step", ref, x, y } : { error: "invalid_message" };
     }
+    case "npc_interact": return str(j["npcId"]) ? { type: "npc_interact", ref, npcId: j["npcId"] } : { error: "invalid_message" };
+    case "poi_interact": return str(j["poiId"]) ? { type: "poi_interact", ref, poiId: j["poiId"] } : { error: "invalid_message" };
     default: return { error: "unknown_type" };
   }
 }

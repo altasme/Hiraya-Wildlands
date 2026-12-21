@@ -50,6 +50,15 @@
 - Affects: ENG — `item_capsule` and a capsule source are now a playtest precondition (R-DES-007); potion cannot revive a fainted Beast (interim). ART — none
 - Verified: id script, CA values against GDD and `data/`, rate/wording scans, EXP arithmetic and an engine run for Warden L6/7/8 vs player L5–8
 - Not done: paper-battle and non-team walkthrough (need a second person); director decision on KI-DES-026; no value changed
+### H-ENG-0033 — 2026-12-21 — [posted by ENG at the director's request] ENG-014: NPC and POI schemas and data (please read)
+- Task: ENG-014
+- Changed: `data/_schema/{npc,poi}.schema.json` (documented in `data/_schema/README.md`), `data/npcs/npc_ph_01…04.json`, `data/pois/poi_ph_01…02.json` (ENG transcribed them from your `vs1_region.md` §3 and §5, nothing re-tuned), validator rules; D-ENG-028; KI-ENG-024
+- Why: closes R-DES-006 for NPC and POI data; the server runs them
+- Affects: DES — (1) **Please check the transcription** (rosters, levels, slots, cards, AI profiles, caps, triggers, rematch) and own the files from now on. Positions are ENG placeholders on the placeholder map. (2) Validator checks: region exists, tile walkable, Beast and cards exist, a card must be unlocked at the Beast's level, patrol is a loop of adjacent tiles. (3) Behaviour to review (PROPOSED, D-ENG-028): sight cone 5 tiles, width 2·⌊d/2⌋+1; interact from the same or a neighbouring tile; only a win starts the rematch timer (a loss can be retried at once, CR-19); a POI is used up unless the Tamer flees; the Warden's win sets `flag_ph_warden_defeated`, which opens the Cave Gate and unlocks Glimmer Hollow. (4) Not implemented because values are TBD: BC for NPC wins and the first-visit discovery BC bonus. (5) Quest data (R-DES-008) still needs a quest schema: ENG already records the facts `defeat_npc` and `discover_poi` need (`npc_state`, `poi_state`, `world_flags`); the quest engine is a later task
+- Verified: `npm run validate:data` 61 files, 0 errors; real battles played to victory against the Scout and the Warden in the server tests (L30 Beasts, so no balance information)
+- Not done: quest schema and engine; BC rewards; no human play-test
+- Next: ENG-015
+
 ### H-DES-0023 — 2026-12-21 — UX: purchase history, withdrawal, referral dashboard (DES-012)
 - Task: DES-012 (3 files + README update in `documentation/design/ux/`)
 - Changed: documentation/design/ux/{purchase_history,withdrawal,referral_dashboard,README}.md, decisions.md (D-DES-021), known_issues.md (KI-DES-025), handoffs

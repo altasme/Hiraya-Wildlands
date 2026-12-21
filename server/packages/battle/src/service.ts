@@ -17,10 +17,16 @@ export class BattleError extends Error {
   }
 }
 export interface BattleView { id: string; kind: string; status: "active" | "ended"; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null }
-export interface BattleDeps { pool: pg.Pool; data: CombatData; now?: () => Date; /** wild battles idle this long end as fled (CR-20, PROPOSED 10 min) */ wildIdleMs?: number }
+/** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
+export type BattleContext = { npc: string } | { poi: string };
+export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; at: Date }
+export interface BattleDeps {
+  pool: pg.Pool; data: CombatData; now?: () => Date;
+  /** runs inside the transaction that ends a battle, so what it writes (defeat flags, rematch times) commits or rolls back with the result */
+  onEnd?: (c: pg.PoolClient, e: BattleEnded) => Promise<void>; /** wild battles idle this long end as fled (CR-20, PROPOSED 10 min) */ wildIdleMs?: number }
 export const WILD_IDLE_MS = 10 * 60 * 1000;
 
-interface Row { id: string; account_id: string; kind: string; status: "active" | "ended"; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
+interface Row { id: string; account_id: string; context: BattleContext | null; kind: string; status: "active" | "ended"; ai_profile: AiProfile; config: BattleConfig; state: BattleState; seq: number; result: BattleResult | null; updated_at: Date }
 type Entry = { seq: number; actor: "player" | "ai" | "system"; command: unknown; events: BattleEvent[] };
 const MAX_AI_STEPS = 1000;
 
@@ -29,15 +35,17 @@ export class BattleService {
   private readonly data: CombatData;
   private readonly now: () => Date;
   private readonly wildIdleMs: number;
+  private readonly onEnd: BattleDeps["onEnd"];
   constructor(d: BattleDeps) {
     this.pool = d.pool;
     this.data = d.data;
     this.now = d.now ?? (() => new Date());
     this.wildIdleMs = d.wildIdleMs ?? WILD_IDLE_MS;
+    this.onEnd = d.onEnd;
   }
 
   /** Creates a battle for the account (called by the encounter manager, ENG-013). The account controls the `player` side; the AI the `enemy` side. */
-  async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive"): Promise<{ view: BattleView; events: BattleEvent[] }> {
+  async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive", context: BattleContext | null = null): Promise<{ view: BattleView; events: BattleEvent[] }> {
     if (config.kind === "pvp") throw new BattleError("not_supported", 400, "PvP rooms are not built yet");
     let created;
     try { created = createBattle(config, this.data); } catch (e) { throw new BattleError("invalid_battle", 400, (e as Error).message); }
@@ -49,12 +57,13 @@ export class BattleService {
     try {
       await c.query("BEGIN");
       const ins = await c.query(
-        `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, result, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
-        [accountId, config.kind, aiProfile, config, state, state.seq, state.result ? "ended" : "active", state.result, this.now()],
+        `INSERT INTO battles (account_id, kind, ai_profile, config, state, seq, status, result, updated_at, context)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+        [accountId, config.kind, aiProfile, config, state, state.seq, state.result ? "ended" : "active", state.result, this.now(), context],
       ).catch((e: { code?: string }) => { throw e.code === "23505" ? new BattleError("battle_in_progress", 409, "this account already has a battle in progress") : e; });
       const id = ins.rows[0].id as string;
       await this.log(c, id, entries);
+      if (state.result) await this.ended(c, { id, account_id: accountId, kind: config.kind, context }, state.result);
       await c.query("COMMIT");
       return { view: this.view(id, config.kind, state), events };
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
@@ -94,6 +103,7 @@ export class BattleService {
       this.playAi(next, row.ai_profile, entries, events);
       await this.save(c, row.id, next);
       await this.log(c, row.id, entries);
+      if (next.result) await this.ended(c, row, next.result);
       await c.query("COMMIT");
       return { view: this.view(row.id, row.kind, next), events };
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
@@ -112,6 +122,7 @@ export class BattleService {
         const state: BattleState = { ...row.state, result, current: null, seq: row.state.seq + 1 };
         await this.save(c, row.id, state);
         await this.log(c, row.id, [{ seq: row.state.seq, actor: "system", command: { type: "timeout" }, events: [{ type: "battle_end", result }] }]);
+        await this.ended(c, row, result);
         ended.push(row.id);
       }
       await c.query("COMMIT");
@@ -134,6 +145,10 @@ export class BattleService {
     }
     if (!s.result && s.current && s.units[s.current]!.side === "enemy") throw new Error("AI loop did not settle");
     Object.assign(state, s);
+  }
+
+  private async ended(c: pg.PoolClient, row: Pick<Row, "id" | "account_id" | "kind" | "context">, result: BattleResult): Promise<void> {
+    if (this.onEnd) await this.onEnd(c, { battleId: row.id, accountId: row.account_id, kind: row.kind, context: row.context, result, at: this.now() });
   }
 
   private view(id: string, kind: string, state: BattleState): BattleView {

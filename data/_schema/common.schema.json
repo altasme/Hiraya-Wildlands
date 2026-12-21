@@ -111,6 +111,16 @@
       "pattern": "^region_[a-z0-9]+(_[a-z0-9]+)*$",
       "maxLength": 64
     },
+    "npc_id": {
+      "type": "string",
+      "pattern": "^npc_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "poi_id": {
+      "type": "string",
+      "pattern": "^poi_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
     "flag_id": {
       "description": "World flag key (table world_flags), e.g. flag_ph_warden_defeated (PROPOSED, D-ENG-027)",
       "type": "string",

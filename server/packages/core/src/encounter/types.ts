@@ -25,8 +25,28 @@ export interface RegionDef {
   movement: { max_steps_per_second: number; burst_steps: number };
 }
 
+export type Facing = "up" | "down" | "left" | "right";
+export type RematchRule = { mode: "once" } | { mode: "cooldown"; cooldown_seconds: number };
+export interface NpcDef {
+  id: string; name: string; region: string; pos: [number, number]; facing: Facing;
+  challenges_on_sight: boolean; sight_range?: number;
+  patrol?: { route: [number, number][]; step_ms: number };
+  roster: { beast: string; level: number; slot: "front" | "mid" | "back"; cards: string[] }[];
+  player_party_cap: number; ai_profile: "aggressive" | "defensive" | "elemental";
+  requires_flag?: string; rematch: RematchRule; on_defeat?: { set_flag?: string };
+}
+export interface PoiDef {
+  id: string; name: string; region: string; pos: [number, number]; requires_flag?: string;
+  outcome: { kind: "wild_encounter"; beast: string; level: number; capture_allowed: boolean };
+  repeat: RematchRule;
+}
+/** What the server remembers per Tamer about one NPC or POI: how many times, and when last. */
+export interface Used { count: number; lastAtMs: number | null }
+
 export interface WorldData {
   regions: Record<string, RegionDef>;
+  npcs: Record<string, NpcDef>;
+  pois: Record<string, PoiDef>;
   habitats: Record<string, HabitatDef>;
   /** species id -> rarity (from the Beast files) */
   speciesRarity: Record<string, string>;
@@ -43,6 +63,6 @@ export interface EncounterState {
 /** Anti speed-hack allowance: a token bucket in thousandths of a step. */
 export interface StepBucket { milli: number; atMs: number }
 
-export type StepRejection = "out_of_bounds" | "not_adjacent" | "blocked" | "gated";
+export type StepRejection = "out_of_bounds" | "not_adjacent" | "blocked" | "gated" | "occupied";
 export type StepCheck = { ok: true } | { ok: false; reason: StepRejection };
 export interface WildRoll { beast: string; level: number; rarity: string }

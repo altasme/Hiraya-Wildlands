@@ -17,6 +17,12 @@ const COMBAT = loadCombatData(DATA_DIR);
 const WORLD = loadWorldData(DATA_DIR);
 
 describe("world protocol parsing", () => {
+  it("parses NPC and POI interaction", () => {
+    expect(parseMessage('{"type":"npc_interact","npcId":"npc_ph_01","ref":"r"}')).toEqual({ type: "npc_interact", ref: "r", npcId: "npc_ph_01" });
+    expect(parseMessage('{"type":"poi_interact","poiId":"poi_ph_01"}')).toEqual({ type: "poi_interact", ref: null, poiId: "poi_ph_01" });
+    expect(parseMessage('{"type":"npc_interact"}')).toEqual({ error: "invalid_message" });
+    expect(parseMessage('{"type":"poi_interact","poiId":5}')).toEqual({ error: "invalid_message" });
+  });
   it("accepts integer tiles and rejects anything else", () => {
     expect(parseMessage('{"type":"move_step","ref":"a","x":3,"y":4}')).toEqual({ type: "move_step", ref: "a", x: 3, y: 4 });
     for (const bad of ['{"type":"move_step","x":1}', '{"type":"move_step","x":1.5,"y":2}', '{"type":"move_step","x":"1","y":2}']) expect(parseMessage(bad)).toEqual({ error: "invalid_message" });
@@ -36,7 +42,7 @@ describeDb("overworld service (ENG-013b)", () => {
     pool = new pg.Pool({ connectionString: db().url, max: 8 });
     pool.on("error", () => undefined);
     pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
-    battles = new BattleService({ pool, data: COMBAT, now: () => new Date(clock) });
+    battles = new BattleService({ pool, data: COMBAT, now: () => new Date(clock), onEnd: (c, e) => svc.onBattleEnd(c, e) });
     svc = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => seed });
   });
   afterAll(async () => { await pool.end(); });
@@ -183,8 +189,8 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     pool.on("error", () => undefined);
     pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
     accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 30 } });
-    const battles = new BattleService({ pool, data: COMBAT });
-    const world = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => 3 });
+    const battles = new BattleService({ pool, data: COMBAT, onEnd: (c, e) => world.onBattleEnd(c, e) });
+    const world: WorldService = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => 3 });
     http = createServer();
     gw = attachGateway(http, { battles, world, authenticate: (t) => accounts.authenticate(t), pingIntervalMs: 60_000, maxMessagesPerSecond: 1000 });
     await new Promise<void>((r) => http.listen(0, "127.0.0.1", r));
@@ -197,12 +203,7 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     await pool.end();
   });
 
-  it("reports the saved position, rejects bad steps, and sends encounter_start with the battle", async () => {
-    const t = await accounts.register(`world-${Date.now()}@example.test`, "correct horse battery");
-    // the Tamer is inserted directly: character-creation content is not final (KI-ENG-011)
-    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, 'Walker', 'region_ph_01', 12, 30) ON CONFLICT DO NOTHING", [t.accountId]);
-    await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 60, 6, 'starter')", [t.accountId]);
-
+  async function connect(token: string) {
     const ws = new WebSocket(url);
     sockets.push(ws);
     const inbox: Msg[] = [], waiters: ((m: Msg) => void)[] = [];
@@ -210,11 +211,22 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     const next = () => new Promise<Msg>((r, j) => { const m = inbox.shift(); if (m) r(m); else { waiters.push(r); setTimeout(() => j(new Error("no message")), 3000).unref(); } });
     await new Promise<void>((r, j) => { ws.on("open", () => r()); ws.on("error", j); });
     const send = (m: object) => ws.send(JSON.stringify(m));
-    send({ type: "auth", token: t.accessToken });
+    send({ type: "auth", token });
     expect((await next()).type).toBe("auth_ok");
+    return { send, next };
+
+  }
+
+  it("reports the saved position, rejects bad steps, and sends encounter_start with the battle", async () => {
+    const t = await accounts.register(`world-${Date.now()}@example.test`, "correct horse battery");
+    // the Tamer is inserted directly: character-creation content is not final (KI-ENG-011)
+    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, 'Walker', 'region_ph_01', 12, 30) ON CONFLICT DO NOTHING", [t.accountId]);
+    await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 60, 6, 'starter')", [t.accountId]);
+
+    const { send, next } = await connect(t.accessToken);
 
     send({ type: "world_resume", ref: "w" });
-    expect(await next()).toEqual({ type: "world_state", ref: "w", regionId: "region_ph_01", x: 12, y: 30 });
+    expect(await next()).toMatchObject({ type: "world_state", ref: "w", regionId: "region_ph_01", x: 12, y: 30, npcs: expect.any(Array), pois: expect.any(Array) });
     send({ type: "move_step", ref: "s1", x: 20, y: 30 });
     expect(await next()).toEqual({ type: "move_reject", ref: "s1", reason: "not_adjacent", x: 12, y: 30 });
 
@@ -226,7 +238,7 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
       const m = await next();
       if (m["type"] === "move_ok") x += dir; else if (m["type"] === "encounter_start") got = m; else throw new Error(JSON.stringify(m));
     }
-    expect(got).toMatchObject({ type: "encounter_start", habitat: "hab_dense_forest", cue: "cue_hab_dense_forest" });
+    expect(got).toMatchObject({ type: "encounter_start", source: "habitat", habitat: "hab_dense_forest", cue: "cue_hab_dense_forest" });
     expect(got!["view"].status).toBe("active");
     expect(got!["battleId"]).toBe(got!["view"].id);
 
@@ -234,5 +246,23 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     expect(await next()).toMatchObject({ type: "error", ref: "late", code: "in_battle" });
     send({ type: "battle_resume", ref: "b" });
     expect(await next()).toMatchObject({ type: "battle_state", view: { id: got!["battleId"] } });
+  });
+
+  it("talks to an NPC and investigates a discovery point over the socket", async () => {
+    const t = await accounts.register(`npcws-${Date.now()}@example.test`, "correct horse battery");
+    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, 'Talker', 'region_ph_01', 85, 40)", [t.accountId]);
+    await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 60, 6, 'starter')", [t.accountId]);
+    const { send, next } = await connect(t.accessToken);
+    send({ type: "npc_interact", ref: "n0", npcId: "npc_ph_01" });
+    expect(await next()).toMatchObject({ type: "error", ref: "n0", code: "too_far" });
+    send({ type: "poi_interact", ref: "p0", poiId: "poi_nowhere" });
+    expect(await next()).toMatchObject({ type: "error", ref: "p0", code: "unknown_poi" });
+    send({ type: "poi_interact", ref: "p1", poiId: "poi_ph_01" });
+    const m = await next();
+    expect(m).toMatchObject({ type: "encounter_start", ref: "p1", source: "poi", poiId: "poi_ph_01", wild: { beast: "beast_ph_05", level: 7 } });
+    expect(m["view"].kind).toBe("wild");
+    send({ type: "world_resume", ref: "w" });
+    const w = await next();
+    expect(w["pois"].find((p: Msg) => p["id"] === "poi_ph_01")).toMatchObject({ x: 86, y: 40 });
   });
 });
