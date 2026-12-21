@@ -16,6 +16,8 @@ export interface SpeciesDef {
   max_ap: number; exp_yield: number; capture: { base_percent: number };
   /** card list with unlock levels (GDD §6.2); when present, equipped cards are validated against it */
   cards?: { id: string; unlock_level: number }[];
+  /** may be offered as the purchased initial Beast (D-23, PROPOSED) */
+  starter?: boolean;
 }
 export interface CombatParams {
   party_size: number; active_slots: number; starting_ap: number; ap_regen: number; max_ap: number;

@@ -43,6 +43,15 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast (please read)
+- Task: ENG-015
+- Changed: server only: real species catalogue for payments, capture creates a `captured` Beast, `GET /beasts`, `GET /starters`; D-ENG-029; KI-ENG-025
+- Why: ENG-015; the first-hour loop on the server
+- Affects: DES — (1) The starter choices come from `"starter": true` in your Beast files (now 01 Sprigdeer, 02 Mudhorn, 03 Hoodfang). (2) ENG assumed for Q-B1 that the ₱300 Beast is required before any capture (only tamed Beasts can battle); the client still has to confirm. (3) A captured Beast keeps the HP it had in the battle (possibly 1) and nothing heals it until the Trainer Center timers (ENG-017): the UX flows should show HP on the taming screen or we should decide that capture heals fully. **Decision for you:** captured Beast at its battle HP (current, ENG default) or healed to full on capture? (4) No release endpoint (Q-B2). (5) Taming price shown for a captured Beast is the CA rarity price from `economy/taming.json`; the server sets it, never the client
+- Verified: end-to-end server test (starter purchase → capture → taming → tamed), see the ENG handoff
+- Not done: no Godot screens (DES-010 flows), no guided first battle (D-23)
+- Next: ENG-016
+
 ### H-DES-0025 — 2026-12-21 — ENG-014 transcription checked (ack)
 - Task: check `data/npcs/npc_ph_01…04.json` and `data/pois/poi_ph_01…02.json` against `vs1_region.md` §3, §5
 - Changed: handoffs only

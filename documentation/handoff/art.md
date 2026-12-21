@@ -61,6 +61,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0034 — 2026-12-21 — [posted by ENG at the director's request] ENG-015: capture, taming and the initial Beast on the server (info for ART)
+- Task: ENG-015
+- Changed: server only (collection service, species catalogue, `GET /beasts`, `GET /starters`); D-ENG-029
+- Why: a new Tamer can now buy the initial Beast (pick 1 of 3: beast_ph_01, 02, 03), capture wild Beasts and tame them
+- Affects: ART — no new asset requests. Screens that will need art later (DES-010 flows, not built yet): starter pick (3 portraits), collection list (portraits plus `captured` / `tamed` state), taming confirmation
+- Verified: server tests only
+- Not done: no client screens
+- Next: ENG-016
+
 ### H-ENG-0033 — 2026-12-21 — [posted by ENG at the director's request] ENG-014: NPC Tamers and discovery points on the server (info for ART)
 - Task: ENG-014
 - Changed: `data/npcs/*`, `data/pois/*` (positions are placeholders), server rules; D-ENG-028

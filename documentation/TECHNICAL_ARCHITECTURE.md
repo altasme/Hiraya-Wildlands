@@ -207,6 +207,8 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
 
 > **Implemented in ENG-014 (2026-12-21):** `core/encounter/npc.ts` (sight cone, patrol place, availability), `WorldService.{interactNpc,interactPoi,snapshot,onBattleEnd}`, migration 0008 (`battles.context`, `npc_state`, `poi_state`), `data/npcs`, `data/pois`. Messages `npc_interact`, `poi_interact`; `encounter_start` now carries `source` (`habitat`, `npc_sight`, `npc`, `poi`); `world_state` lists NPCs and POIs with positions and availability. The discovery route is the WebSocket message `poi_interact` (not `POST /poi/{id}/interact`). Decisions: D-ENG-028. Open: KI-ENG-024.
 
+> **Implemented in ENG-015 (2026-12-21):** `server/packages/collection` (`CollectionService`: capture → `captured` Beast in the battle-ending transaction, `list`, `starters`), `createGameCatalog` in `packages/data` (payments now knows the real species), migration 0009 (`beasts.source_battle_id`), API `GET /beasts`, `GET /starters`. Decisions: D-ENG-029. Open: KI-ENG-025.
+
 ## 7. Beast progression (`core/progression`)
 `awardExp(beast, amount) → {beast, levelUps[], unlockedCards[]}`, stat recompute from species data,
 harvest eligibility `harvestTier(beast) → null | 10 | 30` (GDD §6.3). Applied server-side at battle end.

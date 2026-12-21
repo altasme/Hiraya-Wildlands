@@ -2,7 +2,8 @@ import pg from "pg";
 import { join } from "node:path";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { BattleService } from "../../../packages/battle/src/index.ts";
-import { loadCombatData, loadWorldData } from "../../../packages/data/src/index.ts";
+import { CollectionService } from "../../../packages/collection/src/index.ts";
+import { loadCombatData, loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
 import { WorldService } from "../../../packages/world/src/index.ts";
 import { requireEnv, startHealthServer } from "../../health_server.ts";
 import { attachGateway } from "./gateway.ts";
@@ -20,7 +21,8 @@ const accounts = new AccountsService(pool, { accessSecret: secret, nameRules: { 
 const dataDir = process.env["DATA_DIR"] ?? join(import.meta.dirname, "..", "..", "..", "..", "data");
 const combat = loadCombatData(dataDir);
 let world: WorldService;   // the battle service ends battles inside the world's rules (defeat flags, rematch times), the world service starts battles
-const battles = new BattleService({ pool, data: combat, onEnd: (c, e) => world.onBattleEnd(c, e) });
+const collection = new CollectionService({ pool, combat, skus: loadSkuCatalog(dataDir) });
+const battles = new BattleService({ pool, data: combat, onEnd: async (c, e) => { await world.onBattleEnd(c, e); await collection.onBattleEnd(c, e); } });
 world = new WorldService({ pool, world: loadWorldData(dataDir), combat, battles });
 
 const health = startHealthServer("realtime", Number(process.env["PORT"] ?? 3001), databaseUrl);

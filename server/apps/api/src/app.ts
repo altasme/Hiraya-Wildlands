@@ -3,6 +3,7 @@
 import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
 import type pg from "pg";
 import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
+import type { CollectionService } from "../../../packages/collection/src/index.ts";
 import { PurchaseError, type PaymentsService, type SandboxProvider } from "../../../packages/payments/src/index.ts";
 
 export interface AppOptions {
@@ -10,6 +11,8 @@ export interface AppOptions {
   accounts: AccountsService;
   /** Purchases and webhooks. Omit to run without payments (routes answer 404). */
   payments?: PaymentsService;
+  /** The Tamer's Beasts and the starter choices (ENG-015). Omit to run without them (routes answer 404). */
+  collection?: CollectionService;
   /** Dev only: enables POST /sandbox/pay, which plays the sandbox provider's "paid" webhook for your own purchase. */
   sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
@@ -89,6 +92,14 @@ export function createApp(opts: AppOptions): RequestListener {
         const b = await body(req);
         return send(res, 201, { tamer: await accounts.createTamer(ctx, b["name"], b["appearance"]) });
       }
+      case "GET /beasts": {
+        const ctx = await auth(req);
+        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId) });
+      }
+      case "GET /starters": {
+        await auth(req);
+        return send(res, 200, { starters: collectionSvc().starters() });
+      }
       case "POST /purchases": {
         const pay = payments();
         const ctx = await auth(req);
@@ -126,6 +137,11 @@ export function createApp(opts: AppOptions): RequestListener {
   function payments(): PaymentsService {
     if (!opts.payments) throw new HttpError(404, "not_found", "no such route");
     return opts.payments;
+  }
+
+  function collectionSvc(): CollectionService {
+    if (!opts.collection) throw new HttpError(404, "not_found", "no such route");
+    return opts.collection;
   }
 
   async function auth(req: IncomingMessage): Promise<AuthContext> {
