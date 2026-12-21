@@ -173,4 +173,5 @@ def compare():
     notes = ["Recommendation: A.", "Painted brushwork matches the Beasts; the teal pylons carry the", "sci-fi hint; the centre ground is empty and calm.", "", "B: warm amber clashes with the ivory / green UI.", "C: lightest, but sky and far towers compete with effects.", "A and C: green-on-green risk for Flora Beasts (check in game).", "No concept contains creatures, text or UI."]
     for i, l in enumerate(notes): tx(sheet, (1000, 640 + i * 34), l, 20, D["text_primary"], kind="bold" if i == 0 else "sans")
     SR = f"{R}/documentation/art/concepts/battle_bg/battle_bg_concept_{BGK}.png"; sheet.save(os.path.join(OUT, "ui_battle_bg_compare_v3.png"))
-desktop(); android(); compare(); print("ok")
+if __name__ == "__main__":
+    desktop(); android(); compare(); print("ok")
