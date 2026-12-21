@@ -35,6 +35,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-21 (director review 2):** analysis and decision documents only; no Beast, clip, size or UI change. Nothing for ART. (Challenger configurations in DES-009 will use existing species; no new art.)
 - **2026-12-21 (progression review):** analysis only; no Beast, clip or size change. Nothing for ART.
 - **2026-12-21 (DES-007):** species stats, EXP and pacing are in `data/beasts/` and `documentation/design/progression.md`. Nothing for ART: no new Beasts, clips or sizes; the 8 species and their IDs are unchanged. Heal numbers on 3 cards changed (text only, no VFX change).
 - **2026-12-21 (DES-001):** element table and UI wording are done (`documentation/design/elements.md`). For your element icons (12 x 64 px, asset spec §8) and VFX sets: the hint marks are text plus ▲/▼, never colour alone, so icons need not carry matchup meaning. No clip or size changes.

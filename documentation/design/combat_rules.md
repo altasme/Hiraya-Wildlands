@@ -349,6 +349,26 @@ BC rewards: DES-008. Tamer battles also give quest progress and `defeated` flags
 | 1 enemy L7, yield 45; 2 survive | 7×45/5 = 63; 63/2 = 31.5 | **31** |
 | 2 enemies (60 + 63); 3 survive | 123/3 | **41** |
 
+**Option A edge cases (director retained Option A on 2026-12-21; B and C are not implemented; P).**
+Reasoning: A pays only Beasts that are still standing, so fainting costs EXP and protecting Beasts matters; it is simple to
+explain and to audit in the ledger, and the sim (`progression_balance_review.md` §2) shows rule C creates risk-free
+power-levelling while B differs little from A in wild fights.
+
+| # | Case | Rule | Example (enemy EXP total T, N recipients) |
+|---|---|---|---|
+| X1 | **One survivor** | N = 1; that Beast gets the whole total | T = 123 → **123** |
+| X2 | **Several survivors** | `floor(T / N)` each; remainder discarded, never carried over | T = 100, N = 3 → **33** each (1 lost) |
+| X3 | Participant switched out and alive | still a participant and a survivor, counts in N | A out, Z in, B stays: N = 3 |
+| X4 | Participant fainted (even if it dealt the last hit or killed earlier enemies) | gets nothing; not in N | A faints, B, Z live: N = 2 |
+| X5 | Reserve that never entered | not a participant; not in N | 6 Beasts, 3 fielded: N ≤ 3 |
+| X6 | Capture victory | the captured enemy counts as defeated for T; the captured Beast itself gets nothing; survivors split T | T = 140, N = 2 → **70** |
+| X7 | T < N | everyone gets 0 | T = 2, N = 3 → **0** |
+| X8 | A survivor at the level cap (30) | still counts in N; its share is lost (**N14**, open alternative: exclude capped Beasts from N) | L30 + two others, T = 90 → 30 each, 30 lost |
+| X9 | Defeat, Flee, PvP, disconnect timeout | no EXP at all (EXP is paid once, at victory) | 0 |
+| X10 | Two enemies, one defeated, one captured | both count in T | T = 60 + 63 |
+| X11 | At least one survivor at every victory | a victory needs a living Beast (the last player Beast fainting is a defeat at once; capturing needs a living active Beast), so **N ≥ 1** | never divide by 0 |
+| X12 | Level-ups | EXP is applied after the battle; stats do not change mid-battle; the loop of CR-18 applies | – |
+
 **Levelling (GDD §6.2, detail in DES-007):** `exp_to_next(L) = 20 + 6 × L²` (L1 → 26, L2 → 44).
 A L1 Beast with 20 EXP gains 41 → 61; 61 − 26 = 35 → **L2 with 35/44**. Multiple level-ups in one
 award are applied in a loop. **[new P]** On level-up, current HP rises by the max-HP increase
@@ -408,6 +428,8 @@ or switch in VS-1 [new P].
 | N11 | A captured Beast gives EXP as if defeated | CR-16, CR-18 |
 | N12 | Level-up raises current HP by the max-HP gain | CR-18 |
 | N13 | Wild Beasts never flee or switch | CR-22 |
+| N14 | A survivor at the level cap still counts in N (its share is lost); alternative: exclude capped Beasts. Not decided | CR-18 X8 |
+| N15 | EXP is paid once, at victory only; none for defeat, flee, PvP, timeout | CR-18 X9 |
 
 ## 24. TBD and client dependencies
 | Item | Question | Effect on this spec |
@@ -433,6 +455,12 @@ or switch in VS-1 [new P].
 | T-CAP-1…4 | CR-16 table | 61, 35, 95, 5 |
 | T-CAP-5 | chance 61, roll 60 / 61 | success / failure |
 | T-EXP-1…3 | CR-18 table | 30, 31, 41 |
+| T-EXP-4 | X1: one survivor, T = 123 | 123 |
+| T-EXP-5 | X2: T = 100, three survivors | 33 each, 1 discarded |
+| T-EXP-6 | X4: A faints after dealing the last hit; B, Z live; T = 60 | 30 each for B, Z; 0 for A |
+| T-EXP-7 | X6: capture victory, T = 140, two survivors | 70 each; captured Beast 0 |
+| T-EXP-8 | X7: T = 2, three survivors | 0 each |
+| T-EXP-9 | X8: L30, L12, L9 survive, T = 90 | 30 each; the L30 share is lost (N14) |
 | T-LVL-1 | L1, 20 EXP, +41 | L2, 35 EXP |
 | T-CD-1 | cooldown 2 used turn 1 | unavailable turns 2–3, available turn 4 |
 | T-HEAL-1 | 25% heal on 40/52 | 52 |

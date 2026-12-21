@@ -14,6 +14,9 @@ battle (the 15% two-enemy chance, `wild_two_chance_percent`), one AI profile for
 Correction: `progression.md` §4 counted 1 enemy per battle; with the 1.15 factor three Beasts reach L10 in
 **~49** forest battles, not 57–71. The figures below supersede it.
 
+**Director response (2026-12-21):** accepted as an analytical baseline. Retained: EXP formula (baseline), Option A, rarity budget, no EXP gap scaling; round-40 stays a candidate;
+KI-DES-015/016/017 flagged. Follow-ups: `progression_decision_summary.md`, `economy_progression_impact.md`, `combat_duration_analysis.md`, `bc_rewards_analysis.md`.
+
 ## 1. EXP progression (L1–L30)
 
 Fixed facts: harvest at L10 and L30, level cap 30, no Tamer EXP are **CA**. The formula `20 + 6 L²`, the battle-EXP
