@@ -1,0 +1,163 @@
+{
+ "spacing": {
+  "desktop 1920": {
+   "Back-Mid px": 221,
+   "Mid-Front px": 298,
+   "Front-Front (centre) px": 499
+  },
+  "android 2340": {
+   "Back-Mid px": 269,
+   "Mid-Front px": 363,
+   "Front-Front (centre) px": 608
+  }
+ },
+ "bases": {
+  "desktop 1920 base 300": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 20,
+    "worst_overlap_px": 65,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 16,
+    "worst_overlap_px": 58,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "desktop 1920 base 420": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 50,
+    "worst_overlap_px": 180,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 47,
+    "worst_overlap_px": 200,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "desktop 1920 base 525": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 56,
+    "worst_overlap_px": 280,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 53,
+    "worst_overlap_px": 324,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "desktop 1920 max base, all pairs clear (current spacing, any two different Beasts)": 231,
+  "android 2340 base 300": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 6,
+    "worst_overlap_px": 17,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 0,
+    "worst_overlap_px": -7,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "android 2340 base 420": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 38,
+    "worst_overlap_px": 132,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 29,
+    "worst_overlap_px": 135,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "android 2340 base 525": {
+   "Back-Mid": {
+    "pairs_overlapping_of_56": 50,
+    "worst_overlap_px": 232,
+    "worst": "Glimmerbat (Back) / Sailback (Mid)"
+   },
+   "Mid-Front": {
+    "pairs_overlapping_of_56": 48,
+    "worst_overlap_px": 259,
+    "worst": "Glimmerbat (Mid) / Sailback (Front)"
+   }
+  },
+  "android 2340 max base, all pairs clear (current spacing, any two different Beasts)": 282
+ },
+ "pairs": {
+  "base 300": {
+   "Sparkeel Mid / Scalewall Back (enemy side, c2)": 0.4,
+   "Hoodfang Mid / Scalewall Front (player side, c1)": 0.0,
+   "Sparkeel Back / Scalewall Mid (player side, same slots swapped)": 3.0,
+   "Glimmerbat Mid / Sailback Front (player side, c2)": 3.5,
+   "Sprigdeer Mid / Sailback Back (enemy side, c1)": 0.0
+  },
+  "base 420": {
+   "Sparkeel Mid / Scalewall Back (enemy side, c2)": 24.1,
+   "Hoodfang Mid / Scalewall Front (player side, c1)": 13.4,
+   "Sparkeel Back / Scalewall Mid (player side, same slots swapped)": 30.9,
+   "Glimmerbat Mid / Sailback Front (player side, c2)": 11.5,
+   "Sprigdeer Mid / Sailback Back (enemy side, c1)": 8.4
+  },
+  "base 525": {
+   "Sparkeel Mid / Scalewall Back (enemy side, c2)": 33.6,
+   "Hoodfang Mid / Scalewall Front (player side, c1)": 50.1,
+   "Sparkeel Back / Scalewall Mid (player side, same slots swapped)": 44.2,
+   "Glimmerbat Mid / Sailback Front (player side, c2)": 16.0,
+   "Sprigdeer Mid / Sailback Back (enemy side, c1)": 19.2
+  }
+ },
+ "budget": {
+  "desktop 1920 base 300": {
+   "available_px_per_side": 800,
+   "widest_three_px": 953,
+   "narrowest_three_px": 452,
+   "mean_three_px": 712
+  },
+  "desktop 1920 base 420": {
+   "available_px_per_side": 800,
+   "widest_three_px": 1334,
+   "narrowest_three_px": 633,
+   "mean_three_px": 997
+  },
+  "desktop 1920 base 525": {
+   "available_px_per_side": 800,
+   "widest_three_px": 1667,
+   "narrowest_three_px": 791,
+   "mean_three_px": 1246
+  },
+  "android 2340 base 300": {
+   "available_px_per_side": 934,
+   "widest_three_px": 953,
+   "narrowest_three_px": 452,
+   "mean_three_px": 712
+  },
+  "android 2340 base 420": {
+   "available_px_per_side": 934,
+   "widest_three_px": 1334,
+   "narrowest_three_px": 633,
+   "mean_three_px": 997
+  },
+  "android 2340 base 525": {
+   "available_px_per_side": 934,
+   "widest_three_px": 1667,
+   "narrowest_three_px": 791,
+   "mean_three_px": 1246
+  }
+ },
+ "counterfactual_sparkeel_mid_scalewall_back_base420": {
+  "widths_px": [
+   316,
+   339
+  ],
+  "needed_spacing_px": 327,
+  "actual_spacing_px": 221,
+  "bbox_overlap_px": 106,
+  "if_spacing_equalised_to_Mid-Front_pitch_298px": 30,
+  "if_base_300_instead": 13,
+  "spacing_needed_for_no_overlap_px": 327
+ }
+}

@@ -416,3 +416,7 @@
 - Scale is open: see `documentation/art/readability/readability_report_v5.md` §3 (mockup base 300 is under DES's 1.5 cm back-row minimum on a phone; native class px x row scale passes but crowds the columns). Needs a DES/ENG decision on base scale and column spacing. No device test has been done.
 - The 8 validator warnings (rig/parts) stay until R-ART-011 is accepted (battler.png as final).
 
+### From ART (H-ART-0070, 2026-12-21): scale audit for the base-scale / spacing decision
+- Read `documentation/art/readability/scale_audit_v6.md`. ART mockups scale Beasts by 0.714 x native px (base 300); DES's 1.5 cm check assumes 1.0 x native (base 420). Godot viewport is 1920x1080, canvas_items, expand: 1 game px = 1 device px on a 1080-px-tall phone. Phones in the audit are assumptions; no device was used.
+- Beast 01 and 05 battler/portrait/card changed in colour only (same pixel sizes and anchors).
+
