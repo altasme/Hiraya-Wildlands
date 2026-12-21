@@ -15,7 +15,7 @@
 | R-DES-006 | ENG | Challenger/NPC battle-configuration schema: roster, levels, rows, equipped cards, AI profile (targeting and card-use rules), party size (`progression_decision_summary.md` §D). Plus POI/NPC/region schemas (R-ENG-005) | DES-009 | open |
 | R-DES-008 | ENG | ON HOLD (D-DES-023, quest system later). Quest schema: id, kind, giver, prerequisites, steps (talk, win_wild, capture, defeat_npc, discover_poi, reach_area, own_species, region_gate_open), rewards (bc, items), repeat; one idempotent BC-ledger grant per quest (`vs1_quests.md` §6) | DES-011 data | open |
 | R-DES-009 | ENG | Playtest telemetry: server event log (`battle_end`, `capture`, `encounter`, `purchase`, `harvest`, `recovery`, `quest`, `bc_ledger`, `ui_event`) keyed by pseudonymous tester id; plus a staff-only seeded-account command (Beast levels, BC, capsules) (`vs1_playtest_plan.md` §2, §6) | DES-013 sessions | open |
-| R-DES-010 | ENG | PROPOSED event changes for VFX (no rule change): `damage` mitigation sources (defend/guard + percent); remaining turns on status events/snapshot; `turn_skipped` cause; capture success lists fleeing wild Beasts; data-driven strings (`vfx_followthrough.md` §4, §8.3) | VFX re-review | open |
+| R-DES-010 | ENG | **PARTLY DONE (D-DES-032): damage `guarded`/`defending` accepted; open: remaining-turn tick event (later), strip `roll`/`chance`/`variance` before public builds.** PROPOSED event changes for VFX (no rule change): `damage` mitigation sources (defend/guard + percent); remaining turns on status events/snapshot; `turn_skipped` cause; capture success lists fleeing wild Beasts; data-driven strings (`vfx_followthrough.md` §4, §8.3) | VFX re-review | open |
 | R-DES-007 | ENG | Species field `bc_yield`; one-time reward entries (first defeat, first capture, discovery) for BC (`bc_rewards_analysis.md` §4) | DES-008 phase 2 | open, after director approval |
 | R-DES-005 | ENG | Add an optional presentation clip (`attack` or `cast`) to the card schema, or tell DES the rule you want; interim source is the Clip column in `cards.md` §3 | ENG-011 | open |
 | R-DES-004 | ENG, ART | Confirm that Defend has no clip and is shown as a guard VFX over `idle` (KI-DES-009) | DES-006 | open |
@@ -51,6 +51,13 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0037 — 2026-12-21 — VFX re-review round 2 (D-DES-032)
+- Task: formal re-review of ENG's corrected build (`documentation/review/vfx_corrections/`)
+- Changed: documentation/design/vfx_followthrough.md (§9), vfx_review.md (pointer, Q-VFX-3 closed), decisions.md (D-DES-032), known_issues.md (KI-DES-032), handoffs
+- Affects: ENG — fix `guarded` semantics, record Slow, device capture + performance run, later strip roll/chance/variance and add a status tick; ART — strip legibility sizes, Poison text contrast, colour-blind check
+- Verified: log (480 lines), 11 screenshots, recording sampled across 89.6 s, client source grep (wording; roll/chance/variance), engine damage code; Godot tests NOT re-run; no device used
+- Result: conditionally approved for VS-1 desktop; Android BLOCKED; performance NOT VERIFIED; expansion NOT authorized
+- Not done: physical-device legibility and performance; Slow recording; Q-V1 and exact capture chance remain unresolved
 ### H-DES-0036 — 2026-12-21 — Q-F1 approved in principle (D-DES-031)
 - Task: record the director's staged formation ladder decision
 - Changed: documentation/design/formation_3x3_evaluation.md (banner, §8a, Q-F status), GDD §8.3 note + change log v2.1.7, decisions.md (D-DES-031), known_issues.md (KI-DES-031), handoffs
