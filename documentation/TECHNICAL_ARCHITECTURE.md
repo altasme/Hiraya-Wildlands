@@ -60,8 +60,9 @@ client renders events the server sends. Client approval of this choice is reques
   /db/migrations/             numbered SQL migrations
   /tests/                     integration tests (API + DB)
 /data/                        content and economy JSON                    DES
-/data/_schema/                JSON Schemas                                ENG
+/data/_schema/                JSON Schemas (draft 2020-12, validated with Ajv) + README   ENG
 /tools/                       validate_data, validate_assets, balance_sim, check_handoff   ENG
+  validate_data/              ENG-002: `npm run validate:data`; schema check + CLIENT-APPROVED value check (ca_values.ts) + cross-file rules; CI step
   godot_pins.env              pinned Godot/GdUnit4 versions + SHA-512s (one source for dev and CI)
   setup_godot.sh              installs the pins into /.tools/ (git-ignored); --templates adds export templates
 /package.json, /tsconfig.json, /.nvmrc   npm workspaces (server/packages/*, server/apps/*), TS config, Node pin
@@ -172,11 +173,11 @@ feature_flags(key pk, enabled bool)  -- payments_enabled, withdrawals_enabled, r
   `ai`, `loot`, each derived from the battle seed. State includes stream positions, so a battle replays
   exactly from seed + commands (TR).
 - Integer math only (TR). Percentages as integers (125 = ×1.25).
-- **Rounding — PROVISIONAL (D-ENG-004, pending DES via R-ENG-003; not a design decision):** GDD §8.10 leaves
-  the variance step unrounded and does not say where Empower, Defend, Guard and `max(1, …)` sit.
-  Until DES confirms, the engine rounds down (`floor`) after every multiply/divide, in this order:
-  `power×ATK/max(1,DEF)` → element `attack_mod` → Empower → variance → Defend → Guard → `max(1, …)` last.
-  The order and rounding live in one function so a DES answer changes one place and its tests.
+- **Damage order (DES `combat_rules.md` CR-10, PROPOSED, adopted by D-ENG-011):** floor after every
+  multiply/divide, in this order: `power×ATK/max(1,DEF)` → element `attack_mod` → variance
+  (90–110, `combat` stream) → Empower → Guard → Defend → one final `max(1, …)`. Test vectors D1–D7
+  (`combat_rules.md` §25) are the ENG-008 acceptance tests. Order and rounding live in one function so a
+  later change is one place plus its tests.
 - Commands: `UseCard`, `Defend`, `Switch`, `Reposition`, `UseCapsule`, `Flee`.
 - Pipeline per command: validate (turn owner, AP, target legality, card equipped and off cooldown)
   → pay AP → resolve effects → damage formula (GDD §8.10) → statuses → faint checks → win/lose →

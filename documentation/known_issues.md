@@ -43,3 +43,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-DES-004] MINOR [Director] CLAUDE.md §3 and handoff README §4 still say "never push to `main`; open a PR". D-DES-006 overrides this for DES; director to update those files (DES can't edit them) — open
 - [KI-ART-007] MINOR [DIR] Director rule 2026-12-21: ART updates the ENG and DES handoff files after finishing work. Handoff README §1.2 and `tools/check_handoff` (ENG-003) still say one writer per file, so CI could flag or conflict. Director to update the README — open
 - [KI-DES-005] MINOR [DIR] D-DES-007 lets DES edit the ART/ENG handoff files, but those files are also edited on their own branches (not yet on `main`), so a rebase can conflict in *Notes for ART/ENG*; the "From DES" block is self-contained and can be kept from either side — open
+- [KI-ENG-002] closed — DES answered in `combat_rules.md` CR-10; adopted as D-ENG-011
