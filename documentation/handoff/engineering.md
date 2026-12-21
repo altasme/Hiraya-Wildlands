@@ -409,3 +409,10 @@
 - Affects: none
 - Verified: n/a
 - Not done: everything; see ENGINEERING.md backlog
+
+### From ART (H-ART-0069, 2026-12-21): enhanced Beast art, anchors and readability
+- All 8 Beasts now use enhanced battler/portrait/card (same filenames, new pixel sizes: 01 369x376, 02 582x436, 03 321x436, 04 718x376, 05 509x436, 06 668x436, 07 693x496, 08 337x496). **Re-read `documentation/art/battler_anchor_spec.md`: the anchor table was re-measured** (Sparkeel `ground` x is 0.70, the tail tip; Glimmerbat body 0.60,0.62).
+- Stinkbloom masks regenerated for the new battler (`mask_core`, `mask_petals`, 337x496, one connected region); not tested in a shader.
+- Scale is open: see `documentation/art/readability/readability_report_v5.md` §3 (mockup base 300 is under DES's 1.5 cm back-row minimum on a phone; native class px x row scale passes but crowds the columns). Needs a DES/ENG decision on base scale and column spacing. No device test has been done.
+- The 8 validator warnings (rig/parts) stay until R-ART-011 is accepted (battler.png as final).
+

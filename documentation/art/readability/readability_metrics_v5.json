@@ -1,0 +1,508 @@
+{
+ "rows": [
+  {
+   "id": "01",
+   "name": "Sprigdeer",
+   "elem": "Flora",
+   "cls": 360,
+   "new_px": [
+    369,
+    376
+   ],
+   "old_px": [
+    295,
+    376
+   ],
+   "edge_dE_mean_min": 30.2,
+   "edge_dE_p10_min": 27.4,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 96.6,
+   "iou_vs_old": 0.59,
+   "detail_back_new": 18.6,
+   "detail_back_old": 13.7,
+   "front_px": [
+    211,
+    215
+   ],
+   "back_px": [
+    137,
+    140
+   ],
+   "android_height_cm": {
+    "Front": 1.33,
+    "Mid": 1.07,
+    "Back": 0.87
+   },
+   "android_width_cm": {
+    "Front": 1.31,
+    "Mid": 1.05,
+    "Back": 0.85
+   }
+  },
+  {
+   "id": "02",
+   "name": "Mudhorn",
+   "elem": "Terra",
+   "cls": 420,
+   "new_px": [
+    582,
+    436
+   ],
+   "old_px": [
+    622,
+    436
+   ],
+   "edge_dE_mean_min": 41.2,
+   "edge_dE_p10_min": 37.7,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 91.2,
+   "iou_vs_old": 0.82,
+   "detail_back_new": 15.0,
+   "detail_back_old": 7.2,
+   "front_px": [
+    333,
+    249
+   ],
+   "back_px": [
+    216,
+    162
+   ],
+   "android_height_cm": {
+    "Front": 1.54,
+    "Mid": 1.24,
+    "Back": 1.0
+   },
+   "android_width_cm": {
+    "Front": 2.06,
+    "Mid": 1.65,
+    "Back": 1.34
+   }
+  },
+  {
+   "id": "03",
+   "name": "Hoodfang",
+   "elem": "Venom",
+   "cls": 420,
+   "new_px": [
+    321,
+    436
+   ],
+   "old_px": [
+    274,
+    436
+   ],
+   "edge_dE_mean_min": 52.5,
+   "edge_dE_p10_min": 40.7,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 2.8,
+   "iou_vs_old": 0.85,
+   "detail_back_new": 14.0,
+   "detail_back_old": 10.8,
+   "front_px": [
+    183,
+    249
+   ],
+   "back_px": [
+    119,
+    162
+   ],
+   "android_height_cm": {
+    "Front": 1.54,
+    "Mid": 1.24,
+    "Back": 1.0
+   },
+   "android_width_cm": {
+    "Front": 1.14,
+    "Mid": 0.91,
+    "Back": 0.74
+   }
+  },
+  {
+   "id": "04",
+   "name": "Sailback",
+   "elem": "Aqua",
+   "cls": 360,
+   "new_px": [
+    718,
+    376
+   ],
+   "old_px": [
+    774,
+    376
+   ],
+   "edge_dE_mean_min": 45.2,
+   "edge_dE_p10_min": 34.6,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 36.0,
+   "iou_vs_old": 0.87,
+   "detail_back_new": 20.5,
+   "detail_back_old": 14.9,
+   "front_px": [
+    410,
+    215
+   ],
+   "back_px": [
+    267,
+    140
+   ],
+   "android_height_cm": {
+    "Front": 1.33,
+    "Mid": 1.07,
+    "Back": 0.87
+   },
+   "android_width_cm": {
+    "Front": 2.54,
+    "Mid": 2.03,
+    "Back": 1.65
+   }
+  },
+  {
+   "id": "05",
+   "name": "Sparkeel",
+   "elem": "Volt",
+   "cls": 420,
+   "new_px": [
+    509,
+    436
+   ],
+   "old_px": [
+    537,
+    436
+   ],
+   "edge_dE_mean_min": 47.2,
+   "edge_dE_p10_min": 36.2,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 67.1,
+   "iou_vs_old": 0.64,
+   "detail_back_new": 17.8,
+   "detail_back_old": 14.8,
+   "front_px": [
+    291,
+    249
+   ],
+   "back_px": [
+    189,
+    162
+   ],
+   "android_height_cm": {
+    "Front": 1.54,
+    "Mid": 1.24,
+    "Back": 1.0
+   },
+   "android_width_cm": {
+    "Front": 1.8,
+    "Mid": 1.44,
+    "Back": 1.17
+   }
+  },
+  {
+   "id": "06",
+   "name": "Scalewall",
+   "elem": "Mecha",
+   "cls": 420,
+   "new_px": [
+    668,
+    436
+   ],
+   "old_px": [
+    707,
+    436
+   ],
+   "edge_dE_mean_min": 44.8,
+   "edge_dE_p10_min": 38.6,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 42.8,
+   "iou_vs_old": 0.9,
+   "detail_back_new": 15.9,
+   "detail_back_old": 10.5,
+   "front_px": [
+    382,
+    249
+   ],
+   "back_px": [
+    248,
+    162
+   ],
+   "android_height_cm": {
+    "Front": 1.54,
+    "Mid": 1.24,
+    "Back": 1.0
+   },
+   "android_width_cm": {
+    "Front": 2.37,
+    "Mid": 1.89,
+    "Back": 1.54
+   }
+  },
+  {
+   "id": "07",
+   "name": "Glimmerbat",
+   "elem": "Arcane",
+   "cls": 480,
+   "new_px": [
+    693,
+    496
+   ],
+   "old_px": [
+    639,
+    496
+   ],
+   "edge_dE_mean_min": 71.0,
+   "edge_dE_p10_min": 60.6,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 30.1,
+   "iou_vs_old": 0.69,
+   "detail_back_new": 11.8,
+   "detail_back_old": 8.9,
+   "front_px": [
+    396,
+    283
+   ],
+   "back_px": [
+    257,
+    184
+   ],
+   "android_height_cm": {
+    "Front": 1.76,
+    "Mid": 1.41,
+    "Back": 1.14
+   },
+   "android_width_cm": {
+    "Front": 2.45,
+    "Mid": 1.96,
+    "Back": 1.6
+   }
+  },
+  {
+   "id": "08",
+   "name": "Stinkbloom",
+   "elem": "Flora",
+   "cls": 480,
+   "new_px": [
+    337,
+    496
+   ],
+   "old_px": [
+    326,
+    496
+   ],
+   "edge_dE_mean_min": 33.6,
+   "edge_dE_p10_min": 31.2,
+   "edge_pct_below_dE20_max": 0.0,
+   "edge_pct_lightness_diff_below_10_max": 92.3,
+   "iou_vs_old": 0.85,
+   "detail_back_new": 15.7,
+   "detail_back_old": 11.2,
+   "front_px": [
+    193,
+    283
+   ],
+   "back_px": [
+    125,
+    184
+   ],
+   "android_height_cm": {
+    "Front": 1.76,
+    "Mid": 1.41,
+    "Back": 1.14
+   },
+   "android_width_cm": {
+    "Front": 1.19,
+    "Mid": 0.95,
+    "Back": 0.78
+   }
+  }
+ ],
+ "overlaps": {
+  "c1": [
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Sparkeel / Mid Hoodfang",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Sparkeel / Front Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Mid Hoodfang / Front Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Mudhorn / Mid Sprigdeer",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Mudhorn / Back Sailback",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Mid Sprigdeer / Back Sailback",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   }
+  ],
+  "c2": [
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Stinkbloom / Mid Glimmerbat",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Stinkbloom / Front Sailback",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 65,
+    "side": "p",
+    "pair": "Mid Glimmerbat / Front Sailback",
+    "silhouette_overlap_pct_of_smaller": 3.5
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Hoodfang / Mid Sparkeel",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Hoodfang / Back Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 19,
+    "side": "e",
+    "pair": "Mid Sparkeel / Back Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.4
+   }
+  ],
+  "c3": [
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Sprigdeer / Mid Mudhorn",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Sprigdeer / Front Glimmerbat",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 33,
+    "side": "p",
+    "pair": "Mid Mudhorn / Front Glimmerbat",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Sparkeel / Mid Stinkbloom",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Sparkeel / Back Hoodfang",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Mid Stinkbloom / Back Hoodfang",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   }
+  ],
+  "c1_native_scale": [
+   {
+    "bbox_x_overlap_px": 14,
+    "side": "p",
+    "pair": "Back Sparkeel / Mid Hoodfang",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Sparkeel / Front Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 71,
+    "side": "p",
+    "pair": "Mid Hoodfang / Front Scalewall",
+    "silhouette_overlap_pct_of_smaller": 13.4
+   },
+   {
+    "bbox_x_overlap_px": 53,
+    "side": "e",
+    "pair": "Front Mudhorn / Mid Sprigdeer",
+    "silhouette_overlap_pct_of_smaller": 2.9
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Mudhorn / Back Sailback",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 83,
+    "side": "e",
+    "pair": "Mid Sprigdeer / Back Sailback",
+    "silhouette_overlap_pct_of_smaller": 8.4
+   }
+  ],
+  "c2_native_scale": [
+   {
+    "bbox_x_overlap_px": 89,
+    "side": "p",
+    "pair": "Back Stinkbloom / Mid Glimmerbat",
+    "silhouette_overlap_pct_of_smaller": 10.7
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "p",
+    "pair": "Back Stinkbloom / Front Sailback",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 211,
+    "side": "p",
+    "pair": "Mid Glimmerbat / Front Sailback",
+    "silhouette_overlap_pct_of_smaller": 11.5
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Hoodfang / Mid Sparkeel",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 0,
+    "side": "e",
+    "pair": "Front Hoodfang / Back Scalewall",
+    "silhouette_overlap_pct_of_smaller": 0.0
+   },
+   {
+    "bbox_x_overlap_px": 115,
+    "side": "e",
+    "pair": "Mid Sparkeel / Back Scalewall",
+    "silhouette_overlap_pct_of_smaller": 24.1
+   }
+  ]
+ }
+}
