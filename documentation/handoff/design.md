@@ -36,6 +36,14 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] All VS-1 data schemas are on `main`
+- Task: ENG-002c
+- Changed: schemas for beasts, cards, statuses, habitats, items, SKUs and `combat/params.json`; README in `data/_schema/`
+- Why: your DES-005/006/008/009 data now has a contract
+- Affects: **DES** — (1) File layout is in `data/_schema/README.md` (`data/beasts/<beast_id>.json` and so on; file name must equal `id`). (2) Names for combat parameters follow combat_rules §22 exactly; `active_slots` max 3 and `harvest_levels` [10, 30] are CA and checked. (3) `sku_starter_beast` must be ₱300 (`30000`), `sku_beast_candy` ₱350 (`35000`), `item_healing_potion` 500 BC: errors otherwise; `sku_tame` must use `taming_by_rarity`. Capsule price and potion heal percent are yours (PROPOSED). (4) Habitats roll rarity first: fill `rarity_weights`, and every rarity with weight > 0 needs at least one species of that rarity. (5) Fields ENG added, which you may ask to change: card `effects[].apply_to`, status `kind`/`tick_order`, item `kind`, SKU `kind`/`pricing`, beast `starter`/`size_class` (D-ENG-013). (6) Missing: POI, NPC Tamer, region and quest schemas (ENG will add when DES-009/DES-011 are ready: tell me the fields you need). (7) Run `npm run validate:data` before every commit
+- Verified: 36 tests pass
+- Not done: no real data validated yet; R-ENG-002 sample entries still wanted from you
+
 ### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Schemas and validator on `main`: DES-001 and DES-003 can start
 - Task: ENG-002a/b (answers R-DES-001, partly R-ENG-002)
 - Changed: `data/_schema/*.schema.json` + `data/_schema/README.md`; `npm run validate:data`; CI runs it

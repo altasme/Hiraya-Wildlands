@@ -4,14 +4,20 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { ErrorObject } from "ajv/dist/2020.js";
-import { checkHarvest, checkReferral, checkTaming, checkWithdrawal, type Mismatch } from "./ca_values.ts";
+import {
+  checkCombatParams, checkHarvest, checkItem, checkReferral, checkSku, checkTaming, checkWithdrawal,
+  type Mismatch,
+} from "./ca_values.ts";
 
 export interface Issue { file: string; path: string; message: string }
 export interface Report { errors: Issue[]; warnings: Issue[]; filesChecked: number }
 
 const SCHEMA_BASE = "https://hiraya-wildlands.local/schema/";
 
+type EntryType = "beast" | "card" | "status" | "habitat" | "item" | "sku";
+
 interface Rule {
+  entry?: EntryType; // one file per entry: file name must equal the entry id
   schema: string; // file name in data/_schema, optionally with #/$defs/x
   ca?: (doc: unknown) => Mismatch[]; // CLIENT-APPROVED value check -> errors
   warn?: (doc: unknown) => Mismatch[]; // advisory
@@ -55,8 +61,19 @@ function referralNotice(doc: unknown): Mismatch[] {
     .map((k) => ({ path: `/${k}`, message: "not configured (Q-R1..R4): referral commissions use the documented interim until the client answers" }));
 }
 
-/** data-relative path (posix) -> rule. Entry types (beasts, cards, ...) are added by ENG-002c. */
+/** Entry types live in plural folders: data/<folder>/<id>.json (D-ENG-012). */
+const ENTRY_FOLDERS: Record<string, Rule> = {
+  beasts: { entry: "beast", schema: "beast.schema.json" },
+  cards: { entry: "card", schema: "card.schema.json" },
+  statuses: { entry: "status", schema: "status.schema.json" },
+  habitats: { entry: "habitat", schema: "habitat.schema.json" },
+  items: { entry: "item", schema: "item.schema.json", ca: checkItem },
+  skus: { entry: "sku", schema: "sku.schema.json", ca: checkSku },
+};
+
+/** data-relative path (posix) -> rule for single-file documents. */
 const FILE_RULES: Record<string, Rule> = {
+  "combat/params.json": { schema: "combat_params.schema.json", ca: checkCombatParams },
   "elements/attack_table.json": { schema: "attack_table.schema.json", warn: attackTableReciprocity },
   "economy/taming.json": { schema: "economy.schema.json#/$defs/taming", ca: checkTaming },
   "economy/harvest.json": { schema: "economy.schema.json#/$defs/harvest", ca: checkHarvest },
@@ -80,6 +97,7 @@ function describe(e: ErrorObject): string {
     case "const": return `must equal ${JSON.stringify(p["allowedValue"])}`;
     case "additionalProperties": return `unknown field "${String(p["additionalProperty"])}"`;
     case "required": return `missing required field "${String(p["missingProperty"])}"`;
+    case "false schema": return "this field is not allowed here";
     case "propertyNames": return `field name "${String(p["propertyName"])}" is not allowed`;
     default: return e.message ?? e.keyword;
   }
@@ -93,6 +111,15 @@ export function loadSchemas(schemaDir: string): Ajv2020 {
   return ajv;
 }
 
+interface Loaded { rel: string; file: string; doc: Obj; entry?: EntryType }
+
+function ruleFor(rel: string): Rule | undefined {
+  const fixed = FILE_RULES[rel];
+  if (fixed) return fixed;
+  const m = /^([a-z]+)\/[^/]+\.json$/.exec(rel);
+  return m ? ENTRY_FOLDERS[m[1]!] : undefined;
+}
+
 export function validateData(dataDir: string): Report {
   const report: Report = { errors: [], warnings: [], filesChecked: 0 };
   let ajv: Ajv2020;
@@ -103,10 +130,11 @@ export function validateData(dataDir: string): Report {
     return report;
   }
 
+  const loaded: Loaded[] = [];
   for (const rel of listJson(dataDir).sort()) {
     const file = `data/${rel}`;
     report.filesChecked++;
-    const rule = FILE_RULES[rel];
+    const rule = ruleFor(rel);
     if (!rule) {
       report.errors.push({ file, path: "", message: "no schema is registered for this path (check the folder and file name, or ask ENG for a new data type)" });
       continue;
@@ -124,11 +152,107 @@ export function validateData(dataDir: string): Report {
       continue;
     }
     if (!validate(doc)) {
-      for (const e of validate.errors ?? []) report.errors.push({ file, path: e.instancePath, message: describe(e) });
+      // "if" errors only say that a then/else branch failed; the branch already reported the specific problem.
+      for (const e of validate.errors ?? []) if (e.keyword !== "if") report.errors.push({ file, path: e.instancePath, message: describe(e) });
       continue; // value checks assume a well-formed document
+    }
+    if (rule.entry) {
+      const fileId = rel.slice(rel.lastIndexOf("/") + 1, -".json".length);
+      if (obj(doc)["id"] !== fileId) {
+        report.errors.push({ file, path: "/id", message: `is ${JSON.stringify(obj(doc)["id"])} but the file name says "${fileId}"; they must match` });
+        continue;
+      }
     }
     for (const m of rule.ca?.(doc) ?? []) report.errors.push({ file, ...m });
     for (const m of rule.warn?.(doc) ?? []) report.warnings.push({ file, ...m });
+    const item: Loaded = { rel, file, doc: obj(doc) };
+    if (rule.entry) item.entry = rule.entry;
+    loaded.push(item);
   }
+  crossCheck(loaded, report);
   return report;
+}
+
+// ---- cross-file rules (ENG-002c) -------------------------------------------------------------
+function crossCheck(loaded: Loaded[], report: Report): void {
+  const of = (t: EntryType) => loaded.filter((l) => l.entry === t);
+  const ids = (t: EntryType) => new Set(of(t).map((l) => String(l.doc["id"])));
+  const beasts = new Map(of("beast").map((l) => [String(l.doc["id"]), l]));
+  const habitats = new Map(of("habitat").map((l) => [String(l.doc["id"]), l]));
+  const cardIds = ids("card"), statusIds = ids("status"), itemIds = ids("item");
+  const params = loaded.find((l) => l.rel === "combat/params.json")?.doc;
+  const levelCap = typeof params?.["level_cap"] === "number" ? params["level_cap"] : undefined;
+
+  const err = (l: Loaded, path: string, message: string) => report.errors.push({ file: l.file, path, message });
+  const warn = (l: Loaded, path: string, message: string) => report.warnings.push({ file: l.file, path, message });
+  // A dangling reference is an error, but only once the target type exists at all, so DES can add types in any order.
+  const ref = (l: Loaded, path: string, target: string, known: Set<string>, what: string) => {
+    if (known.size === 0) warn(l, path, `${what} "${target}" cannot be checked yet: no ${what} files exist`);
+    else if (!known.has(target)) err(l, path, `${what} "${target}" does not exist`);
+  };
+
+  if (params) {
+    const n = (k: string) => params[k] as number;
+    if (n("variance_min") > n("variance_max")) report.errors.push({ file: "data/combat/params.json", path: "/variance_min", message: "must not exceed variance_max" });
+    if (n("capture_min") > n("capture_max")) report.errors.push({ file: "data/combat/params.json", path: "/capture_min", message: "must not exceed capture_max" });
+    if (n("active_slots") > n("party_size")) report.errors.push({ file: "data/combat/params.json", path: "/active_slots", message: "must not exceed party_size" });
+    if (n("starting_ap") > n("max_ap")) report.errors.push({ file: "data/combat/params.json", path: "/starting_ap", message: "must not exceed max_ap" });
+  }
+
+  for (const l of of("beast")) {
+    const d = l.doc, id = String(d["id"]);
+    const art = obj(d["art"]);
+    for (const k of ["rig", "portrait", "card"] as const) {
+      if (art[k] !== `${id}__${k}`) err(l, `/art/${k}`, `must be "${id}__${k}" (ART asset naming)`);
+    }
+    (d["habitats"] as string[]).forEach((h, i) => ref(l, `/habitats/${i}`, h, new Set(habitats.keys()), "habitat"));
+    const cards = d["cards"] as Array<{ id: string; unlock_level: number }>;
+    const seen = new Set<string>();
+    cards.forEach((c, i) => {
+      ref(l, `/cards/${i}/id`, c.id, cardIds, "card");
+      if (seen.has(c.id)) err(l, `/cards/${i}/id`, `card "${c.id}" is listed twice`);
+      seen.add(c.id);
+      if (levelCap !== undefined && c.unlock_level > levelCap) err(l, `/cards/${i}/unlock_level`, `is above level_cap ${levelCap}, so the card could never unlock`);
+    });
+    if (!cards.some((c) => c.unlock_level === 1)) warn(l, "/cards", "no card unlocks at level 1: a new Beast would only have Basic Attack and Defend");
+    for (const h of d["habitats"] as string[]) {
+      const hab = habitats.get(h);
+      if (hab && !(hab.doc["species"] as Array<{ beast: string }>).some((s) => s.beast === id)) warn(l, "/habitats", `lists ${h}, but ${h} does not list ${id} as a species`);
+    }
+  }
+
+  for (const l of of("habitat")) {
+    const d = l.doc, id = String(d["id"]);
+    const range = d["level_range"] as number[];
+    if (range[0]! > range[1]!) err(l, "/level_range", "minimum is above maximum");
+    if (levelCap !== undefined && range[1]! > levelCap) err(l, "/level_range/1", `is above level_cap ${levelCap}`);
+    const weights = d["rarity_weights"] as Record<string, number>;
+    const present = new Set<string>();
+    const seen = new Set<string>();
+    (d["species"] as Array<{ beast: string }>).forEach((s, i) => {
+      if (seen.has(s.beast)) err(l, `/species/${i}/beast`, `"${s.beast}" is listed twice`);
+      seen.add(s.beast);
+      const b = beasts.get(s.beast);
+      if (!b) { ref(l, `/species/${i}/beast`, s.beast, new Set(beasts.keys()), "beast"); return; }
+      const rarity = String(b.doc["rarity"]);
+      present.add(rarity);
+      if ((weights[rarity] ?? 0) === 0) err(l, `/species/${i}/beast`, `${s.beast} is ${rarity} but rarity_weights.${rarity} is 0, so it can never appear`);
+      if (!(b.doc["habitats"] as string[]).includes(id)) warn(l, `/species/${i}/beast`, `${s.beast} does not list ${id} in its habitats`);
+    });
+    if (beasts.size > 0) {
+      for (const [r, w] of Object.entries(weights)) {
+        if (w > 0 && !present.has(r)) err(l, `/rarity_weights/${r}`, `is ${w} but no ${r} species is listed; a ${r} roll would find no Beast`);
+      }
+    }
+  }
+
+  for (const l of of("card")) {
+    (l.doc["effects"] as Array<{ type: string; status?: string }> | undefined)?.forEach((e, i) => {
+      if (e.type === "status" && e.status) ref(l, `/effects/${i}/status`, e.status, statusIds, "status");
+    });
+  }
+  for (const l of of("sku")) {
+    const g = l.doc["grants_item"];
+    if (typeof g === "string") ref(l, "/grants_item", g, itemIds, "item");
+  }
 }

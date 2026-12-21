@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/sku.schema.json",
+  "title": "Purchasable SKU: data/skus/<id>.json (ENG-002c). GDD §11, §12; the server price, never the client's",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "pricing",
+    "qualifies_for_referral"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/sku_id"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/display_name"
+    },
+    "comment": {
+      "$ref": "common.schema.json#/$defs/comment"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "kind": {
+      "enum": [
+        "tame",
+        "starter_beast",
+        "recovery",
+        "cosmetic",
+        "service"
+      ]
+    },
+    "pricing": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "mode",
+            "centavos"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "fixed"
+            },
+            "centavos": {
+              "$ref": "common.schema.json#/$defs/centavos"
+            }
+          }
+        },
+        {
+          "description": "Price = data/economy/taming.json for the target Beast's rarity",
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "taming_by_rarity"
+            }
+          }
+        }
+      ]
+    },
+    "qualifies_for_referral": {
+      "description": "CA: initial Beast, taming, Beast Candy, cosmetics, eligible services qualify (GDD §12)",
+      "type": "boolean"
+    },
+    "grants_item": {
+      "description": "Item given on fulfilment, if any",
+      "$ref": "common.schema.json#/$defs/item_id"
+    }
+  }
+}

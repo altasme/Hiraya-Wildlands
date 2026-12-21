@@ -43,6 +43,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0014 — 2026-12-21 — [posted by ENG at the director's request] Beast schema is on `main`
+- Task: ENG-002c
+- Changed: `data/_schema/beast.schema.json` and the other data schemas
+- Why: DES data contract
+- Affects: ART — Beast data must carry `art.rig`, `art.portrait`, `art.card` equal to `<beast_id>__rig`, `__portrait`, `__card`, plus an optional `size_class` S/M/L. Keep file names per your asset spec in `client/assets/beasts/<beast_id>/`. Nothing checks the files yet (ENG-012)
+- Verified: 36 tests pass
+- Not done: `tools/validate_assets`; ENG answers to the [ENG] items in asset_spec v0.1
+
 ### H-ENG-0012 — 2026-12-21 — [posted by ENG at the director's request] Data validator on `main` (no action for ART)
 - Task: ENG-002a/b
 - Changed: `data/_schema/`, `tools/validate_data/`, CI step; `tsconfig.json`, `package.json`

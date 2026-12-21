@@ -1,17 +1,17 @@
 # Handoff — Game Programming & Engineering
 
 ## 1. Current state
-- Working on: ENG-002 — 002a (schemas: shared, attack table, economy) and 002b (`validate_data` + CI) DONE and on `main`; 002c (beast, card, status, habitat, item, sku schemas + cross-references) next
-- Ready for others: `data/_schema/README.md` (registered files, units, worked example) · `npm run validate:data` · CA-value guard (`tools/validate_data/ca_values.ts`)
-- Blocked by: nothing
-- Next task: ENG-002c, then ENG-003 (check_handoff). Combat engine (ENG-008) uses DES CR-10 order (D-ENG-011)
+- Working on: nothing in progress — ENG-002 (a/b/c) built and on `main` once CI is green
+- Ready for others: `data/_schema/README.md` (every registered file, units, cross-file rules) · `npm run validate:data` (CLIENT-APPROVED value guard) · schemas for beast, card, status, habitat, item, sku, combat params, element table, economy
+- Blocked by: nothing. DES-001, DES-003, DES-005, DES-006, DES-009 can write data now
+- Next task: ENG-003 (`tools/check_handoff`), then ENG-004 (Docker Compose + migrations) and ENG-005 (ledger)
 - Branch: `claude/vibrant-allen-93uzbr`; merge to `main` after every task (D-ENG-009); also append entries to art.md and design.md (D-ENG-010)
 
 ## 2. Requests to other departments
 | ID | To | Request | Needed for | Status |
 |---|---|---|---|---|
 | R-ENG-001 | ART | Confirm asset spec sheet (sizes, pivots, clip names) in `documentation/art/asset_spec.md` | ENG-012 | open |
-| R-ENG-002 | DES | One sample beast + card + habitat entry filled to Appendix B; schemas for these land with ENG-002c | ENG-002c | open |
+| R-ENG-002 | DES | One sample beast + card + habitat entry per `data/_schema/README.md` (schemas now exist) | ENG-008 tests, ENG-013 | open |
 | R-ENG-004 | DES | DES-003 economy files must follow `data/_schema/README.md`, incl. `withdrawal.json` with `fee_bps: 1000` and `min_gross_centavos: 100000`. Field names are now FIXED by the schema | ENG-021 | open |
 
 ## 3. Notes for other departments
@@ -47,7 +47,7 @@
    - ART `documentation/art/asset_spec.md` v0.1 (ART branch) answers R-ENG-001 and re-opens R-ART-002
      with a wider list of **[ENG]** items: resolution/stretch, 2048 max texture, import/compression,
      Git LFS for `art_source/`, `anim_event` hook, shadow, recolor shader, TileMap vs fill. Answer each in Notes for ART.
-6. ENG-002c scope: schemas + registry rules for beasts, cards, statuses, habitats, items, skus (`data/<type>s/<id>.json`, filename = id, id prefix per GDD App. B), combat params (`data/combat/params.json`, names from `combat_rules.md` §22), cross-references (beast→element/cards, habitat→beasts, card→status), CA price check for `sku_starter_beast` ₱300 and `sku_beast_candy` ₱350. Then ENG-003.
+6. ENG-002 is built. Next: ENG-003, then ENG-004/005. Backlog order in `departments/ENGINEERING.md` §5.
 7. Every finished task: update this file (state + one log entry), decisions/known_issues as needed, **also append a log entry to `art.md` and `design.md`** (D-ENG-010), merge to `main` (D-ENG-009), push.
 
 **Standing notes**
@@ -66,6 +66,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0013 — 2026-12-21 — ENG-002c: entry-type schemas and cross-file checks
+- Task: ENG-002c (completes ENG-002)
+- Changed: data/_schema/{beast,card,status,habitat,item,sku,combat_params}.schema.json, common.schema.json (id patterns), README.md; tools/validate_data/{validate.ts,ca_values.ts}, test/{helpers.ts,entries.test.ts}; decisions D-ENG-013; implementation_status.md
+- Why: R-DES-001 / R-ENG-002; gives DES-005/006/009 a contract
+- Affects: DES — see design.md H-ENG-0014. ART — beast `art` IDs must be `<id>__rig/__portrait/__card`
+- Verified: `npm run check` — typecheck, `validate:data`, 36 Vitest (30 for the validator) pass on Node 26.15.1. CI result recorded after the push
+- Not done: POI, NPC Tamer, region and quest schemas; `tools/validate_assets` (ENG-012) does not yet check that art IDs resolve to files; DES has not yet supplied sample data, so the real data sets have only been exercised through test fixtures. Process slip: an earlier commit carried merge-conflict markers in decisions.md/known_issues.md to `main` for about 10 minutes before I fixed them (749ebc8)
+
 ### H-ENG-0011 — 2026-12-21 — ENG-002a/b: schemas and data validator on `main`
 - Task: ENG-002a (schemas), ENG-002b (validator + CI). Split because each document type is its own schema file; the logic is one change
 - Changed: data/_schema/{common,attack_table,economy}.schema.json + README.md; tools/validate_data/{validate.ts,ca_values.ts,cli.ts,test/validate.test.ts}; package.json, tsconfig.json, .github/workflows/ci.yml; TECHNICAL_ARCHITECTURE.md §2/§5; decisions D-ENG-011 (DES damage order adopted, supersedes D-ENG-004), D-ENG-012 (validator and data layout)

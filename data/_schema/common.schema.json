@@ -85,6 +85,63 @@
     "comment": {
       "description": "Free text for the designer; ignored by the game",
       "type": "string"
+    },
+    "beast_id": {
+      "type": "string",
+      "pattern": "^beast_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "card_id": {
+      "type": "string",
+      "pattern": "^card_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "status_id": {
+      "type": "string",
+      "pattern": "^status_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "hab_id": {
+      "type": "string",
+      "pattern": "^hab_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^item_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "sku_id": {
+      "type": "string",
+      "pattern": "^sku_[a-z0-9]+(_[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "display_name": {
+      "description": "Placeholder names start with PH_ until the client approves (DESIGN.md §4)",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "card_target": {
+      "description": "GDD §8.4, combat_rules CR-08",
+      "enum": [
+        "priority",
+        "any",
+        "row_back",
+        "all_enemies",
+        "self",
+        "ally",
+        "all_allies"
+      ]
     }
   }
 }
