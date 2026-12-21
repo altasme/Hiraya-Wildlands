@@ -207,6 +207,12 @@
 - Next: ENG-009
 
 
+### H-ART-0063 — 2026-12-21 — Mudhorn enhancement v2 following the director's direction image (1 credit)
+- Director: follow the supplied reference, keep horns and bulk. One generation (2 references). **Credits 57/250 used, 193 left; 1 of the 3 approved credits unused.**
+- Delivered: `enhancement/mudhorn/J2.png`, `mudhorn_enh_j2_cutout.png` (1477x1096), `cmp_J2.png`, `direction_ref.png`, `prompts/enh01_mudhorn_gen2.py`, plan section 8.
+- Result: horns and bulk preserved; richer fur, moss/vines, markings, rim light, rocky hooves. New details (moss/vines, markings) are PROPOSED identity additions. Style is above the approved storybook guide.
+- NOT done: director approval, style-guide change proposal, battler/portrait/card rebuild at the size class, battle-size/Android readability test, Godot check, the other 7 Beasts. Approved assets unchanged.
+- Next: director approves or adjusts Mudhorn v2; then the next Beast for the roster (credits to be approved).
 ### H-ART-0062 — 2026-12-21 — Mudhorn enhancement probe (generated, 1 credit)
 - Approved: up to 3 credits for the Mudhorn-only probe. **Used 1 (56/250, 194 left); 2 approved credits unused.** Image-conditioned generation verified at 1536x1152.
 - Delivered: `documentation/art/enhancement/mudhorn/` (J1.png raw, mudhorn_enh_j1_cutout.png, cmp_J1_clean.png), `prompts/enh01_mudhorn_gen.py`, results in `beast_enhancement_plan.md` §7.

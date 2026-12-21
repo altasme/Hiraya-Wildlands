@@ -32,3 +32,10 @@ Director approved up to 3 credits; **1 used (job f720cc72-af26-41bc-9fc3-d19e239
 - **Technical flaws:** a faint magenta fringe remains on thin fur edges and in the rear-leg gap; the cutout needs a cleanup; it is 1433x1044 so the size class (battler height) must be rebuilt; no portrait/card/battler rebuilt; nothing tested in Godot.
 - **Not replaced:** the approved battler, portrait and card are unchanged.
 - Decision needed: (a) accept this as the enhancement direction, (b) accept it but with the horns and legs restored to the approved shape (one retry, 1 credit, prompt tweak), or (c) reject.
+
+## 8. Direction-reference pass (H-ART-0063)
+Director supplied a direction image (`enhancement/mudhorn/direction_ref.png`) and said: follow it, keep the horns and the bulk. One job, 2 reference images (approved master + direction), 1536x1152: **job e0730746-f9a2-4a74-b937-9e96cb9ff2c2, 1 credit. Credits: 57 of 250 used, 193 left; the 3-credit approval is 2 of 3 used, 1 unused.** Files: `J2.png` (raw), `mudhorn_enh_j2_cutout.png` (1477x1096, local key incl. enclosed pockets, no magenta visible at 50% view), `cmp_J2.png` (approved vs J2); script `prompts/enh01_mudhorn_gen2.py`.
+- **Kept (fixes the J1 drift):** short blunt horns, heavy bulk and thick short legs, mound with stones, pale chest, ear, brown palette, side view.
+- **Added from the direction (PROPOSED new identity details, need approval):** moss and vines with leaves on the shoulder mound (earth/nature accent; the approved design had bare mud), diamond fur markings on flanks and legs, layered flowing fur, orange-gold rim light, rocky ridged hooves. Face is more detailed with a stern eye, similar to the approved expression.
+- **Checks still open:** this is more detailed than the approved storybook style (needs a style-guide change proposal if adopted); fur silhouette is more ragged, so battle-size readability at 160-240 px and Android needs a test; cutout edges only viewed on ivory, not on the battle background; size class and anchors (rebuild battler/portrait/card) not done; nothing in Godot.
+- Approved assets still unchanged.
