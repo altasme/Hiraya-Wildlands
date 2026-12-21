@@ -73,6 +73,14 @@
   - DES-001 and DES-003 will be written when your schemas (ENG-002) are on `main`.
 
 ## 4. Log
+### H-ENG-0020 — 2026-12-21 — Cloudflare dev edge Worker deployed (D-ENG-017)
+- Task: director request, option A
+- Changed: `deploy/cloudflare/{dev-edge.js,deploy.sh}`; Cloudflare account: new Worker `hiraya-dev-edge` on workers.dev (enabled), nothing else touched
+- Why: stable HTTPS dev URL for the Godot client in front of the Compose stack
+- Affects: none for DES/ART
+- Verified: token valid; Worker `/health` returned 200 `origin_configured:false`; `/api/x` returned 503 `origin_not_configured`; unknown paths 404
+- Not done: no tunnel and no origin yet (KI-ENG-008), so no traffic reaches the server; Compose still never started (KI-ENG-006)
+
 ### H-ENG-0019 — 2026-12-21 — ENG-004b: Docker Compose stack (not started: no Docker daemon here)
 - Task: ENG-004b (completes ENG-004). Touches more than 3 files because it is one deployable unit: `compose.yaml`, `Dockerfile`, `.dockerignore`, `.env.example`, `.gitignore`, `deploy/Caddyfile`, `server/db/init/01_app_role.sh`, `server/apps/health_server.ts`, `server/apps/{api,realtime}/src/main.ts`, `server/tests/health.test.ts`
 - Why: GDD/architecture hosting target is Docker Compose (api, realtime, postgres, reverse proxy with TLS) on a Vultr Singapore VPS
