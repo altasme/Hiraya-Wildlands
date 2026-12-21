@@ -49,6 +49,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0016 — 2026-12-21 — ART-012c Environment Asset Pipeline v0.1
+- Task: ART-012c
+- Changed: documentation/art/environment_asset_pipeline.md (new), documentation/handoff/art.md
+- Why: director-approved sequence. Departure from my proposal: the asset_spec addendum is **inside the pipeline doc (§10)**, not an edit to `asset_spec.md`, because the director said not to change the agreed spec independently
+- Affects: ENG — please review §10 addendum A-1…A-7 with E-1…E-6 (naming `<set>__<family>_<name>_<variant>`, base/top split, collision hints as metadata, overlays vs shaders, texture budget). DES — habitat IDs for naming (P-2), structure list (P-3). `asset_spec.md` unchanged
+- Verified: sizes and naming checked against asset_spec §1, §2, §6, §7; cost model is unmeasured planning only, 0 credits spent; no asset generated
+- Not done: ART-012d; ENG review; ART-013 not started (awaits the review)
+
 ### H-ART-0015 — 2026-12-21 — ART-012b Environment Art Standards v0.1
 - Task: ART-012b
 - Changed: documentation/art/environment_art_standards.md (new), documentation/handoff/art.md
