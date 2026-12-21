@@ -104,7 +104,7 @@ for i, n in enumerate(("01", "02", "03", "05")):
     p = P(n, 150); bgc = Image.new("RGBA", p.size, rgb("#E7EDE5")); bgc.alpha_composite(p); mk = Image.new("L", p.size, 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, 149, 149), 14, fill=255); card(m, (770 + i * 165, 112, 770 + i * 165 + 150, 262), radius=14, sh=True); m.paste(bgc, (770 + i * 165, 112), mk)
 label(m, (770, 274), "Beast paint quality the UI must sit beside")
 # logo slot
-dark_panel(m, (1440, 112, 1880, 262), 14, ticks=False); lg = Image.open(f"{R}/client/assets/brand/hiraya_logo_v1.webp").convert("RGBA"); lg = lg.crop((200, 0, 1574, 887)); lg.thumbnail((420, 146)); m.alpha_composite(lg, (1440 + (440 - lg.width) // 2, 112 + (150 - lg.height) // 2)); tx(m, (1660, 276), "LOGO (director-supplied, shown on forest green)", 12, TS, "mm", kind="sans")
+dark_panel(m, (1440, 112, 1880, 262), 14, ticks=False); lg = Image.open(f"{R}/documentation/art/brand_source/hiraya_logo_v1.webp").convert("RGBA"); lg = lg.crop((200, 0, 1574, 887)); lg.thumbnail((420, 146)); m.alpha_composite(lg, (1440 + (440 - lg.width) // 2, 112 + (150 - lg.height) // 2)); tx(m, (1660, 276), "LOGO (director-supplied, shown on forest green)", 12, TS, "mm", kind="sans")
 # palette strip
 label(m, (770, 310), "Palette (from the directive)")
 for i, n in enumerate(["bg_primary", "surface_secondary", "forest_green", "emerald", "gold", "gold_light", "mystic_teal", "text_primary"]):

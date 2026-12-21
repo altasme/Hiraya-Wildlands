@@ -6,7 +6,7 @@ from ui2_kit import *
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SR = os.environ.get("SR01", "/tmp/claude-0/s/831887272466/scratchpad/sr/SR-01.png"); OUT = os.path.dirname(__file__); TS = "#5B685F"
 W, H = 1920, 1080; im = Image.new("RGBA", (W, H), rgb(D["bg_primary"]))
-lg = Image.open(f"{R}/client/assets/brand/hiraya_logo_v1.webp").convert("RGBA").crop((200, 0, 1574, 887))
+lg = Image.open(f"{R}/documentation/art/brand_source/hiraya_logo_v1.webp").convert("RGBA").crop((200, 0, 1574, 887))
 # left: logo on painted forest (title-screen style)
 b = Image.open(SR).convert("RGB"); s = max(940 / b.width, 1000 / b.height); b = b.resize((round(b.width * s), round(b.height * s)), Image.LANCZOS); b = b.crop(((b.width - 940) // 2, 0, (b.width - 940) // 2 + 940, 1000)).convert("RGBA")
 sh = Image.new("RGBA", b.size, (12, 44, 33, 0)); a = np.zeros((1000, 940), np.uint8)
