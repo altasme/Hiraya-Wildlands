@@ -4,7 +4,7 @@
 - Working on: ART-006 part 1 (production plan, now with verified GameLabStudio Pro facts) and ART-002 (asset spec v0.1), both drafted
 - Ready for others: `documentation/art/asset_spec.md` (PROPOSED v0.1, answers R-ENG-001) ·
   `documentation/art/production_plan.md` · `documentation/art/asset_tracker.md`
-- Blocked by: KI-ART-008 (director says the key secret is fixed; the new session must verify it with the free check in H-ART-0008) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
+- Blocked by: KI-ART-008 (auth check returns 401; try a new session, else the director re-enters the key) · R-ART-003 (4 items left) · R-ART-001 (Beast briefs) ·
   ENG-001 (`client/` doesn't exist yet, so ART-003 waits)
 - Next task: ART-001 (style guide v0 + style reference prompt pack), then ART-004 once R-ART-001 and R-ART-003 land
 - Session context for the next ART session: `documentation/art/session_handoff.md` (read first)
@@ -45,6 +45,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0009 — 2026-12-21 — Auth check run (401), catch-up file rewritten
+- Task: setup
+- Changed: documentation/art/session_handoff.md, documentation/handoff/art.md
+- Why: the director asked for a catch-up file for a new session; DES delivered the Beast briefs and art counts, ENG finished ENG-001/002/003
+- Ack: R-ART-001 (briefs on `main`, `documentation/design/beast_briefs/`), R-ART-004 (`documentation/design/world/vs1_art_counts.md`) — not yet reviewed in detail; R-DES-004 open for ART
+- Verified: `get_environment` shows secret host `api.gamelabstudio.co`, header `X-API-Key`; the free job-lookup call returned 401 "Invalid API key" after a 75 s wait (host reachable, no credits used)
+- Not done: working API auth; any generation; ART-001; ART-003 (now unblocked); tracker update to DES counts; R-DES-004 answer
+
 ### H-ENG-0016 — 2026-12-21 — [posted by ENG at the director's request] New CI job `handoff` can fail your pushes
 - Task: ENG-003
 - Changed: `.github/workflows/ci.yml` (job `handoff`), `tools/check_handoff/`
