@@ -161,19 +161,21 @@ Read against `server/packages/core/src/combat/engine.ts:261-269`, `formulas.ts`,
 **Before public or payment builds:** strip `roll`/`chance`/`variance`.
 **VFX library expansion: NOT authorized.** DES recommends no expansion until the Android legibility capture and the device performance checklist pass; the director decides. No combat rule or value was changed, and the capture chance and device appearance remain unresolved (Q-V1, exact chance).
 
-## 10. Open-check tracker and approval boundaries (director acknowledgement, 2026-12-21)
-**Boundaries in force:** Desktop/Windows conditionally approved for VS-1. Android BLOCKED until physical-device legibility and performance evidence are reviewed. VFX expansion ON HOLD. Q-V1, exact capture chance and other capture decisions unchanged. No combat-rule or VFX scope change authorized.
-| # | Check | Owner | Status (checked `main` 2026-12-21) | Pass condition |
+## 10. Open-check tracker and approval boundaries (updated 2026-12-21 against ENG's Android pack, `documentation/review/vfx_android/`, D-DES-033)
+**Boundaries in force (director):** Desktop/Windows conditionally approved for VS-1. Android BLOCKED until physical-device legibility and performance evidence are reviewed. VFX expansion ON HOLD. Q-V1, exact capture chance and other capture decisions unchanged. No combat-rule or VFX scope change authorized.
+**Evidence basis:** ENG's pack is **container and EMULATION only** (real Godot scene at 2400×1080 with density forced to 2.625). It proves layout and sizes the code produces, **not** a device result. Nothing below is marked as device-verified.
+| # | Check | Status now | Evidence and finding | Still needed |
 |---|---|---|---|---|
-| T1 | Slow recording (two VS-1 cards apply it) | ENG | OPEN: no new pack | Recording + event log: `status_applied` slow, badge with server turns, turn-order bar matching `round_start.order` |
-| T2 | Poison text contrast on brown fur | ART/ENG | OPEN | Readable on light and dark Beasts; outline or darker colour; checked on desktop and device |
-| T3 | Colour-blind readability (statuses, Strong/Resisted tags, Defend vs Guard) | ART/ENG | OPEN | Simulator pass (protan, deutan, tritan); every cue still distinct by shape and text |
-| T4 | Android landscape legibility (revised criteria §9.3) | ENG | BLOCKED: no device capture | Physical-device capture, measured sizes, back-row case, fallback strip + inspection panel |
-| T5 | Windows and Android performance (R-ENG-009) | ENG | NOT VERIFIED | Device frame times and draw calls recorded; no regression from the 61 draw calls unexplained |
-| T6 | `guarded` semantics (reducing status only) | ENG | OPEN | Server field and protocol note updated |
-| T7 | Strip `roll`/`chance`/`variance` before public or payment builds | ENG | OPEN (not for the closed VS-1 test) | Not present in client-bound events |
-| T8 | Status tick event or per-event `remaining` | ENG | LATER | No stale badge during enemy turns |
-Re-review inputs expected: the T1 recording, T2/T3 stills or a simulator report, the T4 device capture, the T5 numbers.
+| T1 | Slow recording | **VERIFIED** (real-engine recording) | Battle "Slow": `status_applied` slow remaining 2 → badge "Slow 1" and turn order `[volt, wild_h]` in round 2 → `status_expired`, order back to `[wild_h, volt]` in round 3 (`event_log.md`, `slow_displayed_turn1.png`) | Rule observation KI-DES-033 (below) |
+| T2 | Poison text contrast | **VERIFIED for desktop** (visual on the enhanced Mudhorn; ENG test asserts ≥ 4.5:1 on five fur colours, not re-run by DES) | `poison_damage_text_plate.png`: light text on a dark plate, readable | Outdoor brightness on a device |
+| T3 | Colour-blind readability | **PARTIALLY VERIFIED** (simulation only; no person tested) | `colourblind_simulation.png` (protan, deutan, tritan): every status has its own shape and word; weakest pair Guard (shield) vs Stun (star) share a pale-yellow hue under protan/deutan and are separated by shape and text | A tester with a colour-vision deficiency |
+| T4 | Android legibility | **BLOCKED for approval; layout EMULATED** | Code now sets icon 28 dp (floor 24), text 14/12 sp, tap 48 dp: on paper the revised criteria (§9.3) are met; acting/targeted strip, back-row chip "N statuses · tap", inspection panel (shots `EMULATED_phone_01..03`). **Defects seen:** the inspection panel overlaps the action bar (Close sits on "Soft Bloom") and a foe label; the strip touches the neighbouring Beast; art shrinks to about 0.6 cm at Back (`battlefield_scale.md`) | Physical-device capture, measured sizes, reader test at arm's length, fixes for the defects |
+| T5 | Windows and Android performance | **NOT VERIFIED** | Still the container 20 ms / 61 draw calls (not re-measured as a device figure) | R-ENG-009 run on a phone (director names it) |
+| T6 | `guarded` semantics | **VERIFIED** (code) | `engine.ts:269` `guarded: taken.some(pct => pct < 100)`; ENG added a vulnerability test (not re-run by DES) | none |
+| T7 | Strip `roll`/`chance`/`variance` | **OPEN** (tracked as ENG-019, `it.todo`, not built) | Not a closed-VS-1-test blocker | before public or payment builds |
+| T8 | Status tick event | **LATER** (KI-ENG-032) | Badges still update at the batch snapshot | none for VS-1 |
+**Summary:** T1, T2 (desktop) and T6 closed; T3 partial; T4 blocked (emulation only, with layout defects); T5 not verified; T7 open (scheduled); T8 later. Evidence still awaited: **a physical Android capture and performance run** (R-ENG-009), the layout fixes, and a colour-vision tester.
+**Rule observation (KI-DES-033, no rule change):** Slow lasts "2 turns" counted on the holder's turns and applies "from the next round" (CR-03.3, CR-11). In the recording the slowed Beast acted after the applier in round 1, so its first turn (round 1) used one of the two turns before the effect began: Slow changed the order for **one** round only. Badge numbers are correct and the engine matches the rules as written; a player may expect two slowed rounds. Question for the director, default unchanged.
 
 ## 7. Change log
 | Date | Change |
@@ -182,3 +184,4 @@ Re-review inputs expected: the T1 recording, T2/T3 stills or a simulator report,
 | 2026-12-21 | §8 re-review round 1: no build; mockup pre-check; R-DES-010 (D-DES-029) |
 | 2026-12-21 | §9 round 2: corrected build reviewed; conditionally approved; Android blocked; criteria revised (D-DES-032) |
 | 2026-12-21 | §10 open-check tracker T1–T8 and approval boundaries |
+| 2026-12-21 | §10 rewritten against ENG Android pack (emulation); T1/T2/T6 closed (D-DES-033) |

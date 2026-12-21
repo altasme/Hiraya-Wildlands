@@ -55,6 +55,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0039 — 2026-12-21 — Scale audit review and tracker update (D-DES-033)
+- Task: review ART scale audit v6 (H-ART-0070); update the eight-item tracker against ENG's Android pack
+- Changed: documentation/design/battlefield_scale.md (new), vfx_followthrough.md (§10), decisions.md (D-DES-033), known_issues.md (KI-DES-033), handoffs
+- Affects: ENG — scale baseline k=1.0, spacing, overlap test, phone plate compaction, fix panel/strip defects; ART — class floors, overlap metric, 3×3 stays a study
+- Verified: audit and ENG screenshots/logs read; Slow log checked against CR-03/CR-11; code check of `guarded`; figures are computed from assumed phones, not device measurements
+- Not done: physical-device capture, performance run, reader test, colour-vision tester; no rule changed; 3×3 constraints kept separate
 ### H-DES-0038 — 2026-12-21 — VFX open-check tracker (boundaries retained)
 - Task: director acknowledged D-DES-032; keep tracking Slow, Poison contrast, colour-blind, Android, performance
 - Changed: documentation/design/vfx_followthrough.md (§10 tracker T1–T8), handoffs
