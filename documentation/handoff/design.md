@@ -4,7 +4,7 @@
 - Working on: nothing in progress; DES-001 … DES-007 done (DES-007 verified only with the DES prototype sim)
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `npm run validate:data`: 42 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
-- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
+- Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
 - Branch: work on `claude/stoic-bohr-s18sby`, merge into `main` after every task (D-DES-006); update ART and ENG handoff blocks after every task (D-DES-007)
 
 ## 2. Requests to other departments
@@ -41,6 +41,13 @@
 - Client direction 2026-12-21: preserve client systems; label everything; ask, don't assume.
 
 ## 4. Log
+### H-DES-0016 — 2026-12-21 — BC reward structure approved (D-DES-014)
+- Task: record the director's approval of `bc_rewards_analysis.md` §4 (DES-008 phase 1 closed)
+- Changed: documentation/design/bc_rewards_analysis.md (status), decisions.md (D-DES-014), known_issues.md (KI-DES-018 status), handoffs
+- Why: the director approved the structure; amounts stay TBD
+- Affects: ENG — R-DES-007 (species `bc_yield`, one-time reward entries) is now approved work; DES writes data when the schema exists. ART — none
+- Verified: no data file changed; docs only
+- Not done: no BC amount, capsule price or `bc_yield` written (no schema field; values need the DES-013 play-test); DES-008 phase 2 waits for ENG
 ### H-DES-0015 — 2026-12-21 — Director review 2: decision summary, economy impact, duration analysis, BC analysis (no value changed)
 - Task: follow-up to DES-007 (3 new analysis documents + decision summary + DES-008 phase 1 analysis; combat_rules.md CR-18 edge cases; sim/runner/outputs). Over the 3-file limit on purpose: the documents are one analysis set, split in two commits
 - Changed: documentation/design/{progression_decision_summary,economy_progression_impact,combat_duration_analysis,bc_rewards_analysis}.md, documentation/design/{combat_rules,progression,progression_balance_review}.md, documentation/design/balance/{proto_sim.py,review_runs.py,report.md,out/*}, decisions.md (D-DES-013), known_issues.md (KI-DES-012/015/016/017 flagged, KI-DES-018), handoffs
