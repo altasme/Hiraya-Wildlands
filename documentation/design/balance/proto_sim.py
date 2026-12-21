@@ -50,6 +50,7 @@ class U:  # one Beast in a battle
         self.row = None
         self.skip_dec = set()
         self.dealt = 0
+        self.played = False   # was active at any point (EXP participant, CR-18)
 
     @property
     def alive(self):
@@ -61,13 +62,19 @@ def mod(att_el, def_el):
 
 
 class Battle:
-    def __init__(self, team_a, team_b, rng):
+    def __init__(self, team_a, team_b, rng, rules=None, n_active=(3, 3)):
+        """rules (DES-007 review, all PROPOSED experiments, none is in combat_rules.md):
+        cap + tiebreak ('pct'|'abs'): at round `cap` the side with more remaining HP wins;
+        esc_start/esc_step: from round esc_start damage +esc_step % per extra round;
+        heal_start/heal_scale/heal_zero: after heal_start heals are heal_scale %, after heal_zero 0."""
         self.rng = rng
+        self.rules = rules or {}
+        self.n_active = n_active
         self.sides = [[U(b, l, 0) for b, l in team_a], [U(b, l, 1) for b, l in team_b]]
-        self.active = [[None] * 3, [None] * 3]
+        self.active = [[None] * n_active[0], [None] * n_active[1]]
         for s in (0, 1):
-            for i, u in enumerate(self.sides[s][:3]):
-                self.active[s][i] = u; u.row = i
+            for i, u in enumerate(self.sides[s][:n_active[s]]):
+                self.active[s][i] = u; u.row = i; u.played = True
         self.rounds = 0
 
     def reserve(self, s):
@@ -97,6 +104,9 @@ class Battle:
         if "status_empower" in att.st: x = x * STAT["status_empower"]["percent"] // 100
         if "status_guard" in dfn.st: x = x * STAT["status_guard"]["percent"] // 100
         if dfn.defending: x = x * PARAMS["defend_percent"] // 100
+        r = self.rules
+        if r.get("esc_start") is not None and self.rounds > r["esc_start"]:
+            x = x * (100 + r["esc_step"] * (self.rounds - r["esc_start"])) // 100
         return max(1, x)
 
     def expect(self, att, card, dfn):  # AI estimate, mean variance
@@ -155,6 +165,7 @@ class Battle:
 
     def act(self, u):
         c, tg = self.choose(u)
+        if not tg: return   # no legal target (all enemy actives fainted this round, replacements come next round)
         u.ap -= c["cost"]
         if c["cooldown" if "cooldown" in c else "id"] and c.get("cooldown"):
             u.cd[c["id"]] = c["cooldown"] + 1   # +1: it is decremented at the end of this same turn (CR-07.4)
@@ -163,7 +174,11 @@ class Battle:
                 d = self.damage(u, c, t); t.hp = max(0, t.hp - d); u.dealt += d
             for ef in c.get("effects", []):
                 if ef["type"] == "heal":
-                    if t.alive: t.hp = min(t.maxhp, t.hp + t.maxhp * ef["heal_percent"] // 100)
+                    if t.alive:
+                        pct = ef["heal_percent"]; r = self.rules
+                        if r.get("heal_start") is not None and self.rounds > r["heal_start"]:
+                            pct = 0 if (r.get("heal_zero") is not None and self.rounds > r["heal_zero"]) else pct * r["heal_scale"] // 100
+                        t.hp = min(t.maxhp, t.hp + t.maxhp * pct // 100)
                 else:
                     holder = u if ef.get("apply_to") == "self" else t
                     if holder.alive: self.apply_status(holder, ef["status"], u)
@@ -175,12 +190,13 @@ class Battle:
                 if u and not u.alive: self.active[s][i] = None
 
     def run(self, max_rounds=60):
+        max_rounds = self.rules.get("cap") or max_rounds
         while self.winner() is None and self.rounds < max_rounds:
             self.rounds += 1
             for s in (0, 1):  # CR-15 replacement
-                for i in range(3):
+                for i in range(len(self.active[s])):
                     if self.active[s][i] is None and self.reserve(s):
-                        u = self.reserve(s)[0]; self.active[s][i] = u; u.row = i
+                        u = self.reserve(s)[0]; self.active[s][i] = u; u.row = i; u.played = True
             units = [u for s in (0, 1) for u in self.active[s] if u]
             def eff(u): return u.spd * STAT["status_slow"]["percent"] // 100 if "status_slow" in u.st else u.spd
             order = sorted(units, key=lambda u: (-eff(u), self.rng.random()))
@@ -200,7 +216,14 @@ class Battle:
                 for cid in list(u.cd):
                     u.cd[cid] -= 1
                     if u.cd[cid] <= 0: del u.cd[cid]
-        return self.winner()
+        w = self.winner()
+        if w is None and self.rules.get("cap") and self.rules.get("tiebreak"):
+            f = (lambda s: sum(u.hp for u in self.sides[s]) / sum(u.maxhp for u in self.sides[s])) if self.rules["tiebreak"] == "pct" \
+                else (lambda s: sum(u.hp for u in self.sides[s]))
+            a, b = f(0), f(1)
+            w = 0 if a > b else 1 if b > a else None
+            self.tiebreak_used = True
+        return w
 
 
 def team(spec, level):

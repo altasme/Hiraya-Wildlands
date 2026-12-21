@@ -101,3 +101,10 @@ and HP lost per fight are not yet exported per side; add them in ENG-009 before 
 ## 7. What changed in the data because of these runs
 
 See `progression.md` §5. Everything else in `data/` is untouched.
+
+## 8. Validation pass (director directive) — see `progression_balance_review.md`
+
+`review_runs.py` adds the EXP, distribution, rarity, stalemate, level-gap and challenger analyses; raw outputs are in `balance/out/*.md`.
+Corrections to this report: §4 "provisional challenger" results hold only for starter order 01/02/03 and are formation-dependent (review §6);
+the stalemate recommendation (round 40 + HP % tie-break) and the progression pacing numbers (1.15 enemies per battle) are in the review.
+`proto_sim.py` gained participant tracking, a variable number of active slots, an experimental `rules` option and a no-target guard; with no rules it reproduces §1–§5 above.
