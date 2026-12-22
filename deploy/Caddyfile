@@ -13,5 +13,14 @@
 			header_up CF-Connecting-IP {client_ip}
 		}
 	}
-	respond /health "ok" 200
+	handle /health {
+		respond "ok" 200
+	}
+	# The Godot Web build (single-threaded export: no COOP/COEP headers needed). Revalidated on every load (ETag), so a new build is picked up at once.
+	handle {
+		root * /srv/web
+		encode zstd gzip
+		header Cache-Control "no-cache"
+		file_server
+	}
 }
