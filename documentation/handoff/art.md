@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0153 — 2026-12-22 — P1a finish calibration executed (3 credits of cap 5; D-ART-086)
+- Director chose Option B as the standard home and authorised P1a only. Generated 3 variants (gouache, oil, storybook) of the front-facing low box home; cut and composited at gameplay scale (door-rule and 6-wide versions) and 100% detail vs R2. Report `documentation/art/P1A_FINISH_CALIBRATION_REPORT_v1.md`; images `documentation/art/overworld/p1a_finish_calibration/`; sources `documentation/art/source/p1a_finish_calibration/`. Plan updated with the decision. Credits remaining about 128.
+- Findings: 3/3 front-facing; V2 oil most visibly hand-painted but blotchy; metrics only +17 to +22% texture energy vs R2; aspect about 1.5:1 so at door scale homes are 5.5 tall but about 8.5 wide (target 6).
+- Not done: P1b/c/d (not authorised), DES/ENG work, integration. Awaiting director review.
+
 ### H-ART-0152 — 2026-12-22 — P1 production plan (PROPOSED), painted-finish zero-credit test (D-ART-085)
 - Wrote `documentation/art/P1_PRODUCTION_PLAN_v1.md`: refinements mapped, proportion table, inventory, dependencies, 13/19/29 generations (cap 29 credits, P1a finish gate first), acceptance criteria. Zero-credit painterly post-process test (`finish_test.py`, `finish_test_before_after.png`) judged NOT good enough (mottled noise), so finish must come from prompts; validated only by P1a. Corrected my earlier claim that the notice board was compliant (it is turned about 30 degrees).
 - Not done: any generation/spend (P0 5 of 5; about 131 credits left), P1 production, DES/ENG changes. Awaiting director authorisation and decision D1.

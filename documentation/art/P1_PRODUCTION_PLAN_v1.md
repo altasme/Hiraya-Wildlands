@@ -1,4 +1,11 @@
-# P1 Production Plan v1 — PROPOSED, not authorised (ART, 2026-12-22, H-ART-0152)
+# P1 Production Plan v1 — PROPOSED (ART, 2026-12-22, H-ART-0152; updated H-ART-0153)
+
+## DIRECTOR DECISION RECORDED (D-ART-086): standard home = Option B, Low Box Home
+Approved visual direction: ordinary residential buildings about **6 tiles wide x 5.5 tiles tall**; modern box-style, front-facing facades; door about 1.05 to 1.15 x the Tamer's visible height; R2 language kept (warm windows, matte painted surfaces, timber accents, colourful planting, clean roof silhouettes); buildings and street furniture face the player; trees, shrubs and natural vegetation stay three-quarter; the front-facing rule is not applied to every environmental asset. **The smooth-digital finish is not approved**; a genuinely hand-painted look with visible brushwork and texture is required without losing gameplay-scale readability; the zero-credit filter is rejected as a final solution. Authorised now: **P1a only** (3 variants, expected 3 credits, hard cap 5, stop and report). P1b, P1c, P1d are NOT authorised. DES and ENG boundaries unchanged; no building or Tamer Center footprints assumed.
+**P1a executed (3 credits): see `P1A_FINISH_CALIBRATION_REPORT_v1.md`.** Result summary: all three variants front-facing; V2 (oil/impasto) most visibly hand-painted; at door-rule scale the homes are 5.5 tiles tall as required but 8.4 to 8.9 wide (not 6), so the next prompt must fix the facade aspect; finish still only partly hand-painted. Awaiting your review; no further spend. Sections 3 and 4 below were written before this decision (Option A/B text kept as history; Option B is now the standard).
+
+---
+Original header: PROPOSED, not authorised.
 
 Director decision D-ART-083 and the orientation-by-function revision (D-ART-084) approved `ASSET_DIRECTION_SPEC_v2.md` as the **visual direction only**. This plan is for review. **Nothing is generated, 0 credits spent, no P1 work started.** P0 ledger stays 5 of 5; credits remaining about 131. DES and ENG ownership unchanged (every DES/ENG item below is an ask, not an assumption).
 
