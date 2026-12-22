@@ -1,3 +1,4 @@
+> **SUPERSEDED by `ENVIRONMENT_PRODUCTION_PLAN_v2.md` (H-ART-0156).**
 > **STATUS (H-ART-0154, D-ART-087): the P1a finish direction is NOT approved and trees/amenities must now be front-facing and Beast-matched. This plan is on hold and must be rewritten after the director reviews `DIRECTION_TEST_BEAST_MATCH_REPORT_v1.md`.**
 
 # P1 Production Plan v1 — PROPOSED (ART, 2026-12-22, H-ART-0152; updated H-ART-0153)
