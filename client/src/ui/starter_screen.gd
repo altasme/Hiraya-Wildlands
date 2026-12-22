@@ -32,6 +32,7 @@ var stage := Stage.LOADING
 var starters: Array = []
 var payments_off := false
 var selected := ""                       # species id
+var kit: Array = []                      # what the free-starter claim granted (server `kit`), told to the player on the Done screen (PT-05)
 var purchase_id := ""
 var _polls := 0
 var _timer: Timer
@@ -142,6 +143,12 @@ func _render() -> void:
 			var n := Label.new()
 			n.text = T_READY
 			_card.add_child(n)
+			if StarterNotice.text(kit) != "":
+				var k := Label.new()
+				k.name = "KitNote"
+				k.text = StarterNotice.text(kit)
+				k.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				_card.add_child(k)
 			_footer("Done", "")
 			_link.visible = false
 
@@ -190,6 +197,7 @@ func claim() -> void:
 		else:
 			show_error(T_OFFLINE if code == "network" else _text_for(code))
 		return
+	kit = (r.data as Dictionary).get("kit", []) if r.data is Dictionary else []
 	stage = Stage.DONE
 	_render()
 

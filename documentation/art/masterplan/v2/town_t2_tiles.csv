@@ -19,7 +19,7 @@ x,y,code,walkable,meaning,sort_y
 57,33,.,1,walkable open ground (grass),34
 58,33,.,1,walkable open ground (grass),34
 59,33,.,1,walkable open ground (grass),34
-40,34,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",35
+40,34,.,1,walkable open ground (grass),35
 41,34,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",35
 42,34,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",35
 43,34,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",35
@@ -39,7 +39,7 @@ x,y,code,walkable,meaning,sort_y
 57,34,.,1,walkable open ground (grass),35
 58,34,.,1,walkable open ground (grass),35
 59,34,.,1,walkable open ground (grass),35
-40,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
+40,35,.,1,walkable open ground (grass),36
 41,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
 42,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
 43,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
@@ -59,7 +59,7 @@ x,y,code,walkable,meaning,sort_y
 57,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
 58,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
 59,35,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",36
-40,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
+40,36,.,1,walkable open ground (grass),37
 41,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
 42,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
 43,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
@@ -79,7 +79,7 @@ x,y,code,walkable,meaning,sort_y
 57,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
 58,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
 59,36,h,0,"BLOCKED rear garden (hedge, planting) under the painted facade",37
-40,37,B,0,BLOCKED building ground footprint,38
+40,37,.,1,walkable open ground (grass),38
 41,37,B,0,BLOCKED building ground footprint,38
 42,37,B,0,BLOCKED building ground footprint,38
 43,37,B,0,BLOCKED building ground footprint,38
@@ -99,7 +99,7 @@ x,y,code,walkable,meaning,sort_y
 57,37,B,0,BLOCKED building ground footprint,38
 58,37,B,0,BLOCKED building ground footprint,38
 59,37,B,0,BLOCKED building ground footprint,38
-40,38,B,0,BLOCKED building ground footprint,39
+40,38,.,1,walkable open ground (grass),39
 41,38,B,0,BLOCKED building ground footprint,39
 42,38,B,0,BLOCKED building ground footprint,39
 43,38,B,0,BLOCKED building ground footprint,39
@@ -121,10 +121,10 @@ x,y,code,walkable,meaning,sort_y
 59,38,B,0,BLOCKED building ground footprint,39
 40,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
 41,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
-42,39,E,1,walkable door/interaction tile (directly in front of a door),40
-43,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
-44,39,n,0,"BLOCKED ambient NPC placeholder (stands still, no function)",40
-45,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
+42,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
+43,39,E,1,walkable door/interaction tile (directly in front of a door),40
+44,39,p,1,"walkable paved (plaza, forecourt, promenade)",40
+45,39,n,0,"BLOCKED ambient NPC placeholder (stands still, no function)",40
 46,39,.,1,walkable open ground (grass),40
 47,39,=,1,"walkable road (DES, existing)",40
 48,39,=,1,"walkable road (DES, existing)",40
@@ -347,8 +347,8 @@ x,y,code,walkable,meaning,sort_y
 45,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
 46,50,E,1,walkable door/interaction tile (directly in front of a door),51
 47,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
-48,50,L,0,BLOCKED lamp (1 tile),51
-49,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
+48,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
+49,50,L,0,BLOCKED lamp (1 tile),51
 50,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
 51,50,p,1,"walkable paved (plaza, forecourt, promenade)",51
 52,50,p,1,"walkable paved (plaza, forecourt, promenade)",51

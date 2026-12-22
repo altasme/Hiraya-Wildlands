@@ -111,7 +111,7 @@ var _status: Label
 var _body: HBoxContainer
 
 static func beast_name(species_id: String) -> String:
-	return BattleEventPlayer._pretty(species_id)
+	return DisplayNames.of(species_id)
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

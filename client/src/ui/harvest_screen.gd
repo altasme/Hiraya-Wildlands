@@ -58,7 +58,7 @@ func _ready() -> void:
 	center.add_child(_card)
 	_idem_key = new_uuid()
 	if beast_name == "":
-		beast_name = str(preview.get("speciesId", "Beast"))
+		beast_name = DisplayNames.of(str(preview.get("speciesId", "")))
 	_build_summary()
 
 func _label(text: String, node_name: String, size := 22) -> Label:

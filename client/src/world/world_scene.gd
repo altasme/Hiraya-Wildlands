@@ -8,9 +8,8 @@ extends Control
 
 signal exited                                    # the player left (for tests and the boot scene)
 
-const VIEW_W := 17
-const VIEW_H := 9
-const TILE := 56                                  # fallback; the real tile size follows the viewport height (see _build)
+const TILES_ACROSS_HEIGHT := 11.25                # tile = window height / 11.25: 64 px (scale 1.0 of the art) at 720 p. The camera, tile scale and Tamer proportions stay the same at every height
+const TILE := 64                                  # fallback; the real tile size follows the viewport height (see _build)
 const STEP_GAP_MS := 260                          # >= 1000 / region movement.max_steps_per_second (4) with a little margin, so a held key is never refused as too_fast
 const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
@@ -38,6 +37,7 @@ var _ready_once := false
 var _bg: ColorRect
 var _root: Control
 var tile := TILE
+var view_tiles := Vector2i(21, 13)               # tiles drawn: the whole map control plus a tile of margin, always odd so the Tamer's tile is the exact centre
 var art: WorldArt                                # null or not ok: the flat placeholder grid is drawn instead
 var _t0 := Time.get_ticks_msec()
 
@@ -86,37 +86,22 @@ func _build() -> void:
 	_bg.color = Color("20262c")
 	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_bg)
-	var root := HBoxContainer.new()
+	var root := Control.new()                     # the whole window is the world; everything else is a small overlay on top of it (PT-04)
 	_root = root
 	root.name = "Root"
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.add_theme_constant_override("separation", 24)
-	var safe := UiScale.safe_insets(get_viewport())               # keep the map and the pad inside the notch / gesture-bar safe area
-	root.offset_left = safe.left + 16.0
-	root.offset_top = safe.top + 8.0
-	root.offset_right = -(safe.right + 16.0)
-	root.offset_bottom = -(safe.bottom + 8.0)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	var vs := get_viewport().get_visible_rect().size
-	var avail_w: float = vs.x - safe.left - safe.right - 32.0 - 24.0 - ui.tap_px() * 6.0     # what is left of the width beside the pad column
-	tile = clampi(mini(int(vs.y * 0.55 / VIEW_H), int(avail_w / VIEW_W)), 24, 110)
-	var left := VBoxContainer.new()
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root.add_child(left)
-	var tag := Label.new()
-	tag.text = "PLACEHOLDER WORLD VIEW (PH_ art, test host for the encounter flow)"
-	tag.add_theme_font_size_override("font_size", ui.small_px())
-	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART        # never let the caption push the pad off a narrow screen
-	left.add_child(tag)
+	tile = clampi(roundi(vs.y / TILES_ACROSS_HEIGHT), 40, 160)       # 64 px (the art's own size, scale 1.0) at 720 p, 96 at 1080 p: the same camera and proportions at every height
 	_map = Control.new()
 	_map.name = "Map"
-	_map.custom_minimum_size = Vector2(VIEW_W * tile, VIEW_H * tile)
-	_map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN        # exactly VIEW_W x VIEW_H tiles, so the clip below is the drawn view
-	_map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR        # no mipmap level mixing (ART: no mipmaps needed at scale 1.0)
-	_map.clip_contents = true                     # tall props and landmarks near the edge must not spill over the status line and the pad
+	_map.clip_contents = true
 	_map.draw.connect(_draw_map)
-	left.add_child(_map)
+	root.add_child(_map)
 	art = WorldArt.load_default()
 	if art.ok:
 		var tick := Timer.new()                      # steps the water loop (about 5 frames a second); nothing else moves on its own
@@ -124,18 +109,68 @@ func _build() -> void:
 		tick.timeout.connect(func() -> void: if _map.is_visible_in_tree(): _map.queue_redraw())
 		add_child(tick)
 		tick.start()
-	_status = Label.new()
+	var safe := UiScale.safe_insets(get_viewport())               # keep the controls inside the notch / gesture-bar safe area; the world itself runs edge to edge
+	var hud := MarginContainer.new()
+	hud.name = "Hud"
+	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_theme_constant_override("margin_left", int(safe.left) + 12)
+	hud.add_theme_constant_override("margin_top", int(safe.top) + 8)
+	hud.add_theme_constant_override("margin_right", int(safe.right) + 12)
+	hud.add_theme_constant_override("margin_bottom", int(safe.bottom) + 8)
+	root.add_child(hud)
+	var frame := Control.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(frame)
+	_status = Label.new()                          # bottom left: where the Tamer is and what just happened
 	_status.name = "Status"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size = Vector2(minf(560.0, vs.x * 0.45), 0)
 	_status.add_theme_font_size_override("font_size", ui.text_px())
-	left.add_child(_status)
-	var right := VBoxContainer.new()
-	right.custom_minimum_size = Vector2(ui.tap_px() * 6.0, 0)
-	root.add_child(right)
+	_status.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_status.add_theme_constant_override("outline_size", 6)
+	_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_status.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	frame.add_child(_status)
+	var tag := Label.new()                         # top left: honest note that the art is placeholder
+	tag.text = "PLACEHOLDER WORLD (PH_ art)"
+	tag.add_theme_font_size_override("font_size", ui.small_px())
+	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	tag.add_theme_constant_override("outline_size", 5)
+	frame.add_child(tag)
+	var top_right := VBoxContainer.new()           # top right: Collection and the people / places you can interact with
+	top_right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	top_right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	top_right.custom_minimum_size = Vector2(ui.tap_px() * 5.0, 0)
+	frame.add_child(top_right)
+	var coll := Button.new()
+	coll.name = "OpenCollection"
+	coll.text = "Collection"
+	coll.custom_minimum_size = Vector2(0, ui.button_h())
+	coll.add_theme_font_size_override("font_size", ui.text_px())
+	coll.pressed.connect(open_collection)
+	top_right.add_child(coll)
+	_list = VBoxContainer.new()
+	_list.name = "Nearby"
+	top_right.add_child(_list)
+	var bottom_right := VBoxContainer.new()        # bottom right: the step pad (touch) under the thumb, and Resume
+	bottom_right.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	bottom_right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	bottom_right.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	frame.add_child(bottom_right)
+	_resume = Button.new()
+	_resume.name = "ResumeEncounter"
+	_resume.text = "Resume encounter"
+	_resume.visible = false
+	_resume.custom_minimum_size = Vector2(0, ui.button_h())
+	_resume.add_theme_font_size_override("font_size", ui.text_px())
+	_resume.pressed.connect(resume_encounter)
+	bottom_right.add_child(_resume)
 	_pad = GridContainer.new()
 	_pad.name = "Pad"
 	(_pad as GridContainer).columns = 2
-	right.add_child(_pad)
+	_pad.modulate = Color(1, 1, 1, 0.8)
+	bottom_right.add_child(_pad)
 	for d in ["up", "down", "left", "right"]:
 		var b := Button.new()
 		b.name = "Step_" + d
@@ -145,24 +180,6 @@ func _build() -> void:
 		b.button_down.connect(func() -> void: _pad_dir = d)      # holding a pad button walks, like holding the key
 		b.button_up.connect(func() -> void: if _pad_dir == d: _pad_dir = "")
 		_pad.add_child(b)
-	_resume = Button.new()
-	_resume.name = "ResumeEncounter"
-	_resume.text = "Resume encounter"
-	_resume.visible = false
-	_resume.custom_minimum_size = Vector2(0, ui.button_h())
-	_resume.add_theme_font_size_override("font_size", ui.text_px())
-	_resume.pressed.connect(resume_encounter)
-	right.add_child(_resume)
-	var coll := Button.new()
-	coll.name = "OpenCollection"
-	coll.text = "Collection"
-	coll.custom_minimum_size = Vector2(0, ui.button_h())
-	coll.add_theme_font_size_override("font_size", ui.text_px())
-	coll.pressed.connect(open_collection)
-	right.add_child(coll)
-	_list = VBoxContainer.new()
-	_list.name = "Nearby"
-	right.add_child(_list)
 
 # ---- input ------------------------------------------------------------------------------------------------------------------------
 
@@ -204,6 +221,32 @@ func _walk_tick() -> void:
 	if Time.get_ticks_msec() - _last_send_ms < STEP_GAP_MS:
 		return
 	step(d)
+
+## A one-time message over the world (the starter-kit notice), closed with OK.
+func show_notice(text: String) -> void:
+	var panel := PanelContainer.new()
+	panel.name = "Notice"
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)       # top centre: it must not cover the Tamer in the middle of the window
+	panel.offset_top = 72.0
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	var l := Label.new()
+	l.name = "NoticeText"
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(minf(520.0, get_viewport().get_visible_rect().size.x - 64.0), 0)
+	l.add_theme_font_size_override("font_size", ui.text_px())
+	box.add_child(l)
+	var ok := Button.new()
+	ok.name = "NoticeOk"
+	ok.text = "OK"
+	ok.custom_minimum_size = Vector2(0, ui.button_h())
+	ok.add_theme_font_size_override("font_size", ui.text_px())
+	ok.pressed.connect(panel.queue_free)
+	box.add_child(ok)
+	add_child(panel)
 
 func _locked() -> bool:
 	return _battle != null or _collection != null or (flow != null and flow.screen != null)
@@ -323,7 +366,7 @@ func _refresh() -> void:
 			_add_interact("Point %s" % BattleEventPlayer._pretty(str(p.id)), bool(p.available), interact_poi.bind(str(p.id)), "Poi_" + str(p.id), "" if bool(p.available) else FormationScreen.error_text("poi_unavailable"))
 
 func _near(o: Dictionary) -> bool:
-	return absi(int(o.x) - pos.x) <= VIEW_W / 2 and absi(int(o.y) - pos.y) <= VIEW_H / 2
+	return absi(int(o.x) - pos.x) <= view_tiles.x / 2 and absi(int(o.y) - pos.y) <= view_tiles.y / 2
 
 ## DES's prompt for an NPC that cannot be fought (locked / done / cooldown), from the server's reason; the cooldown time uses the server's retryAtMs.
 func _npc_why(n: Dictionary) -> String:
@@ -342,28 +385,38 @@ func _add_interact(text: String, available: bool, cb: Callable, node_name: Strin
 	_list.add_child(b)
 
 func _draw_map() -> void:
-	var origin := pos - Vector2i(VIEW_W / 2, VIEW_H / 2)
+	# The view is as many tiles as the control needs (plus a margin), always odd, and is shifted so the Tamer's tile is the exact centre of the window.
+	view_tiles = Vector2i(_odd(ceili(_map.size.x / float(tile)) + 2), _odd(ceili(_map.size.y / float(tile)) + 2))
+	var origin := pos - view_tiles / 2
+	var shift := _map.size / 2.0 - (Vector2(view_tiles / 2) + Vector2(0.5, 0.5)) * float(tile)
+	_map.draw_set_transform(shift)
 	var font := ThemeDB.fallback_font
 	var npcs: Array = snapshot.get("npcs", [])
+	var cam := Vector2.ZERO
 	if art != null and art.ok:
-		art.draw(_map, pos, Vector2i(VIEW_W, VIEW_H), float(tile), Time.get_ticks_msec() - _t0, npcs, WorldArt.gate_open(npcs))
+		art.draw(_map, pos, view_tiles, float(tile), Time.get_ticks_msec() - _t0, npcs, WorldArt.gate_open(npcs))
+		cam = art.camera_offset()
 	else:
-		for gy in VIEW_H:
-			for gx in VIEW_W:
+		for gy in view_tiles.y:
+			for gx in view_tiles.x:
 				var r := Rect2(gx * tile, gy * tile, tile - 2, tile - 2)
 				_map.draw_rect(r, Color(0.16, 0.2, 0.24) if (gx + gy) % 2 == 0 else Color(0.18, 0.22, 0.26))
 	for n in npcs:
 		if not (art != null and art.ok and WorldArt.has_npc_art(str(n.id))):
-			_mark(origin, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
+			_mark(origin, cam, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
 	for p in snapshot.get("pois", []):
-		_mark(origin, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)      # discovery points have no art yet
+		_mark(origin, cam, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)      # discovery points have no art yet
 	if not (art != null and art.ok):
-		_mark(origin, pos, Color(0.4, 0.85, 0.45), "T", font)
+		_mark(origin, cam, pos, Color(0.4, 0.85, 0.45), "T", font)
+	_map.draw_set_transform(Vector2.ZERO)
 
-func _mark(origin: Vector2i, at: Vector2i, color: Color, letter: String, font: Font) -> void:
+static func _odd(n: int) -> int:
+	return n if n % 2 == 1 else n + 1
+
+func _mark(origin: Vector2i, cam: Vector2, at: Vector2i, color: Color, letter: String, font: Font) -> void:
 	var g := at - origin
-	if g.x < 0 or g.y < 0 or g.x >= VIEW_W or g.y >= VIEW_H:
+	if g.x < 0 or g.y < 0 or g.x >= view_tiles.x or g.y >= view_tiles.y:
 		return
-	var r := Rect2(g.x * tile + 6, g.y * tile + 6, tile - 14, tile - 14)
+	var r := Rect2((Vector2(g) - cam) * float(tile) + Vector2(6, 6), Vector2(tile - 14, tile - 14))      # cam: the sub-tile slide, so markers move with the ground
 	_map.draw_rect(r, color)
 	_map.draw_string(font, r.position + Vector2(r.size.x * 0.3, r.size.y * 0.72), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.BLACK)

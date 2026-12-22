@@ -99,6 +99,10 @@ static func has_npc_art(id: String) -> bool:
 func animating() -> bool:
 	return _moving or _held != ""
 
+## The sub-tile distance the camera is from the Tamer's tile while it slides (0 when standing): things drawn outside this class shift by it to stay on the ground.
+func camera_offset() -> Vector2:
+	return _fp - Vector2(_seen)
+
 ## The input state, called every frame by the scene: the direction held ("" = none). The Tamer turns to face it at once (also against a wall),
 ## and the walk pose continues between two chained steps. Presentation only.
 func set_input(dir: String, _now_ms: int) -> void:

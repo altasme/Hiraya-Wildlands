@@ -133,7 +133,7 @@ export class CollectionService {
    * (capture + taming) are not marked and keep the normal harvest rules. No payment, ledger entry or loaner is involved. The starter kit (D-DES-044, data/economy/
    * starter_kit.json) is granted in the same transaction, once per account (D-ENG-068).
    */
-  async claimStarter(accountId: string, speciesId: unknown): Promise<{ beast: BeastView; granted: boolean }> {
+  async claimStarter(accountId: string, speciesId: unknown): Promise<{ beast: BeastView; granted: boolean; kit: { itemId: string; qty: number }[] }> {
     const c = await this.d.pool.connect();
     try {
       await c.query("BEGIN");
@@ -159,7 +159,7 @@ export class CollectionService {
       }
       await c.query("COMMIT");
       const beast = (await this.list(accountId)).find((b) => b.id === beastId)!;
-      return { beast, granted };
+      return { beast, granted, kit: granted && this.d.starterKit ? this.d.starterKit.items.map((i) => ({ itemId: i.itemId, qty: i.qty })) : [] };   // what THIS call granted, for the client to tell the player (PT-05)
     } catch (e) {
       await c.query("ROLLBACK").catch(() => undefined);
       throw e;

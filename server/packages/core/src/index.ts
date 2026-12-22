@@ -3,3 +3,5 @@
 export * from "./combat/index.ts";
 export * from "./encounter/index.ts";
 export * from "./progression/index.ts";
+
+export * as world from "./world/index.ts";   // namespaced: its Rect/inRect would clash with encounter/

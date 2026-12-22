@@ -56,13 +56,13 @@ describeDb("overworld service (ENG-013b)", () => {
     }
     return a;
   }
-  /** Walks east/west in the forest (y = 30) until an encounter happens; the clock moves 300 ms per step so the rate limit never bites. */
+  /** Walks east/west in the forest (y = 46) until an encounter happens; the clock moves 300 ms per step so the rate limit never bites. */
   async function walkUntilEncounter(a: string, max = 400) {
     let x = (await svc.position(a)).x, dir = 1, steps = 0;
     for (; steps < max; steps++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      const r = await svc.step(a, x + dir, 30);
+      const r = await svc.step(a, x + dir, 46);
       if (r.type === "encounter") return { r, steps: steps + 1 };
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
       x += dir;
@@ -113,14 +113,14 @@ describeDb("overworld service (ENG-013b)", () => {
     const a = await tamer(48, 51);
     for (let i = 0; i < 4; i++) { clock += 300; await svc.step(a, 49 + i, 51); }
     expect((await q("SELECT pity, steps_since_battle FROM tamer_world WHERE account_id = $1", [a]))[0]).toEqual({ pity: 0, steps_since_battle: 4 });
-    const b = await tamer(11, 30, { beasts: 0 });
-    for (let i = 0; i < 40; i++) { clock += 300; expect((await svc.step(b, 12 + (i % 2) * -1 + 0, 30)).type).not.toBe("encounter"); }
+    const b = await tamer(11, 46, { beasts: 0 });
+    for (let i = 0; i < 40; i++) { clock += 300; expect((await svc.step(b, 12 + (i % 2) * -1 + 0, 46)).type).not.toBe("encounter"); }
     expect((await q("SELECT pity FROM tamer_world WHERE account_id = $1", [b]))[0].pity).toBe(0);
   });
 
   it("starts a wild battle from the habitat pool and then locks movement", async () => {
     seed = 42;
-    const a = await tamer(12, 30);
+    const a = await tamer(12, 46);
     const { r, steps } = await walkUntilEncounter(a);
     expect(steps).toBeGreaterThanOrEqual(5);   // 4 quiet steps first
     expect(r.habitat).toBe("hab_dense_forest");
@@ -133,13 +133,13 @@ describeDb("overworld service (ENG-013b)", () => {
     expect(v.status).toBe("active");
     expect(Object.values(v.state.units).filter((u) => u.side === "enemy")).toHaveLength(1);
     expect(Object.values(v.state.units).filter((u) => u.side === "enemy")[0]).toMatchObject({ speciesId: r.wild.beast, level: r.wild.level });
-    expect(await code(svc.step(a, 20, 30))).toBe("in_battle");
+    expect(await code(svc.step(a, 20, 46))).toBe("in_battle");
     expect((await q("SELECT pity FROM tamer_world WHERE account_id = $1", [a]))[0].pity).toBe(0);
   });
 
   it("is deterministic for the same seed and keeps the stream across restarts of the service", async () => {
     seed = 77;
-    const a = await tamer(12, 30), b = await tamer(12, 30);
+    const a = await tamer(12, 46), b = await tamer(12, 46);
     const ra = await walkUntilEncounter(a), rb = await walkUntilEncounter(b);
     expect(ra.steps).toBe(rb.steps);
     expect(ra.r.wild).toEqual(rb.r.wild);
@@ -151,22 +151,22 @@ describeDb("overworld service (ENG-013b)", () => {
 
   it("restarts the quiet period after a battle: 2 s of immunity, then 4 more steps without a check", async () => {
     seed = 5;
-    const a = await tamer(12, 30);
+    const a = await tamer(12, 46);
     const { r } = await walkUntilEncounter(a);
     const pityBefore = (await q("SELECT pity FROM tamer_world WHERE account_id = $1", [a]))[0].pity;
     await q("UPDATE battles SET status = 'ended', result = $2, updated_at = $3 WHERE id = $1", [r.battle.view.id, { outcome: "fled", rewards: null, captured: null }, new Date(clock)]);
     clock += 500;
     const x = (await svc.position(a)).x;
-    await svc.step(a, x + 1, 30);   // inside the 2 s window: no check
+    await svc.step(a, x + 1, 46);   // inside the 2 s window: no check
     expect((await q("SELECT pity, steps_since_battle FROM tamer_world WHERE account_id = $1", [a]))[0]).toEqual({ pity: pityBefore, steps_since_battle: 0 });
     clock += 3000;
-    for (let i = 0; i < 4; i++) { clock += 300; expect((await svc.step(a, x + (i % 2 === 0 ? 2 : 1), 30)).type).toBe("moved"); }
+    for (let i = 0; i < 4; i++) { clock += 300; expect((await svc.step(a, x + (i % 2 === 0 ? 2 : 1), 46)).type).toBe("moved"); }
     expect((await q("SELECT pity, steps_since_battle FROM tamer_world WHERE account_id = $1", [a]))[0]).toEqual({ pity: pityBefore, steps_since_battle: 4 });
   });
 
   it("uses the Tamer's equipped cards, capsules and current HP in the battle", async () => {
     seed = 9;
-    const a = await tamer(12, 30);
+    const a = await tamer(12, 46);
     await q("UPDATE beasts SET hp = 33, equipped_cards = $2 WHERE account_id = $1", [a, []]);
     await q("INSERT INTO inventory (account_id, item_id, qty) VALUES ($1, 'item_essence_capsule', 3)", [a]);
     const { r } = await walkUntilEncounter(a);
@@ -188,7 +188,7 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     pool = new pg.Pool({ connectionString: db().url, max: 8 });
     pool.on("error", () => undefined);
     pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
-    accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 30 } });
+    accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 46 } });
     const battles = new BattleService({ pool, data: COMBAT, onEnd: (c, e) => world.onBattleEnd(c, e) });
     const world: WorldService = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => 3 });
     http = createServer();
@@ -220,21 +220,21 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
   it("reports the saved position, rejects bad steps, and sends encounter_start with the battle", async () => {
     const t = await accounts.register(`world-${Date.now()}@example.test`, "correct horse battery");
     // the Tamer is inserted directly: character-creation content is not final (KI-ENG-011)
-    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, 'Walker', 'region_ph_01', 12, 30) ON CONFLICT DO NOTHING", [t.accountId]);
+    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, 'Walker', 'region_ph_01', 12, 46) ON CONFLICT DO NOTHING", [t.accountId]);
     await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 60, 6, 'starter')", [t.accountId]);
 
     const { send, next } = await connect(t.accessToken);
 
     send({ type: "world_resume", ref: "w" });
-    expect(await next()).toMatchObject({ type: "world_state", ref: "w", regionId: "region_ph_01", x: 12, y: 30, npcs: expect.any(Array), pois: expect.any(Array) });
-    send({ type: "move_step", ref: "s1", x: 20, y: 30 });
-    expect(await next()).toEqual({ type: "move_reject", ref: "s1", reason: "not_adjacent", x: 12, y: 30 });
+    expect(await next()).toMatchObject({ type: "world_state", ref: "w", regionId: "region_ph_01", x: 12, y: 46, npcs: expect.any(Array), pois: expect.any(Array) });
+    send({ type: "move_step", ref: "s1", x: 20, y: 46 });
+    expect(await next()).toEqual({ type: "move_reject", ref: "s1", reason: "not_adjacent", x: 12, y: 46 });
 
     let x = 12, dir = 1, got: Msg | null = null;
     for (let i = 0; i < 400 && !got; i++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 30 });
+      send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 46 });
       const m = await next();
       if (m["type"] === "move_ok") x += dir; else if (m["type"] === "encounter_start") got = m; else throw new Error(JSON.stringify(m));
     }
@@ -242,7 +242,7 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     expect(got!["view"].status).toBe("active");
     expect(got!["battleId"]).toBe(got!["view"].id);
 
-    send({ type: "move_step", ref: "late", x: x + 1, y: 30 });
+    send({ type: "move_step", ref: "late", x: x + 1, y: 46 });
     expect(await next()).toMatchObject({ type: "error", ref: "late", code: "in_battle" });
     send({ type: "battle_resume", ref: "b" });
     expect(await next()).toMatchObject({ type: "battle_state", view: { id: got!["battleId"] } });

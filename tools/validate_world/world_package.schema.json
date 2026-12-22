@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/world_package.schema.json",
+  "title": "World package (G2, D-ENG-076, SAMPLE PHASE): one region's tile letters, anchors, footprints, gates and navigation limits. Not a production source of truth; tools/validate_world checks it against data/ and the client art layer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "status", "region_id", "size", "tile_px", "legend", "tiles", "spawn", "npcs", "pois", "gates", "buildings", "signposts", "navigation"],
+  "$defs": {
+    "tile": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } },
+    "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer", "minimum": 0 } },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "status": { "type": "string", "minLength": 1 },
+    "region_id": { "$ref": "#/$defs/id" },
+    "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 1024 } },
+    "tile_px": { "type": "integer", "minimum": 1 },
+    "legend": {
+      "type": "object",
+      "propertyNames": { "minLength": 1, "maxLength": 1 },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["kind"],
+        "properties": { "kind": { "enum": ["walkable", "blocked", "gate"] }, "note": { "type": "string" } }
+      }
+    },
+    "tiles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "spawn": { "$ref": "#/$defs/tile" },
+    "npcs": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "tile"], "properties": { "id": { "$ref": "#/$defs/id" }, "tile": { "$ref": "#/$defs/tile" }, "art_character": { "type": "string" } } } },
+    "pois": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "tile"], "properties": { "id": { "$ref": "#/$defs/id" }, "tile": { "$ref": "#/$defs/tile" }, "requires_flag": { "type": "string" } } } },
+    "gates": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "rect", "requires_flag"], "properties": { "id": { "$ref": "#/$defs/id" }, "rect": { "$ref": "#/$defs/rect" }, "requires_flag": { "type": "string" } } } },
+    "buildings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "footprint", "door_tile", "interaction_tile"], "properties": { "id": { "$ref": "#/$defs/id" }, "footprint": { "$ref": "#/$defs/rect" }, "door_tile": { "$ref": "#/$defs/tile" }, "interaction_tile": { "$ref": "#/$defs/tile" } } } },
+    "signposts": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "tile", "blocking", "approved"], "properties": { "id": { "$ref": "#/$defs/id" }, "tile": { "$ref": "#/$defs/tile" }, "blocking": { "type": "boolean" }, "approved": { "type": "boolean" } } } },
+    "navigation": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "from", "to", "steps_today", "max_steps"], "properties": { "id": { "$ref": "#/$defs/id" }, "from": { "$ref": "#/$defs/tile" }, "to": { "$ref": "#/$defs/tile" }, "steps_today": { "type": "integer", "minimum": 0 }, "max_steps": { "type": "integer", "minimum": 1 } } } }
+  }
+}

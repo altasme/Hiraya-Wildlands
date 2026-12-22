@@ -69,7 +69,7 @@ func test_the_confirmation_says_the_starter_is_free_and_final_with_no_price() ->
 	var scr := await _screen(12300)
 	scr.pick("beast_ph_01")
 	scr._on_primary()
-	assert_str(_label(scr, "Question")).is_equal("Choose Beast Ph 01 as your first Beast?")
+	assert_str(_label(scr, "Question")).is_equal("Choose Sprigdeer as your first Beast?")
 	assert_str(_label(scr, "Free")).is_equal("Your first Beast is free.")
 	assert_str((scr.find_child("Primary", true, false) as Button).text).is_equal("Choose")
 	for l in scr.find_children("*", "Label", true, false):
@@ -99,7 +99,7 @@ func test_tamed_is_shown_only_when_the_server_says_fulfilled() -> void:
 	replies.append(_purchase_reply("fulfilled", 200))
 	await scr.poll_once()
 	assert_int(scr.stage).is_equal(StarterScreen.Stage.DONE)
-	assert_str(_label(scr, "Done")).is_equal("Beast Ph 01 is tamed!")
+	assert_str(_label(scr, "Done")).is_equal("Sprigdeer is tamed!")
 	var got := []
 	scr.finished.connect(func(next: String) -> void: got.append(next))
 	scr._on_primary()
@@ -150,7 +150,7 @@ func test_choosing_sends_only_the_species_and_the_server_grants_the_free_starter
 	assert_str(calls[calls.size() - 1].url).ends_with("/starters/claim")
 	assert_str(calls[calls.size() - 1].body).is_equal('{"speciesId":"beast_ph_02"}')       # the species only: no price, no purchase
 	assert_int(scr.stage).is_equal(StarterScreen.Stage.DONE)
-	assert_str(_label(scr, "Done")).is_equal("Beast Ph 02 is tamed!")
+	assert_str(_label(scr, "Done")).is_equal("Mudhorn is tamed!")
 	var got := []
 	scr.finished.connect(func(next: String) -> void: got.append(next))
 	scr._on_primary()

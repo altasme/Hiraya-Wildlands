@@ -7,6 +7,8 @@ class_name GuestEntry
 extends RefCounted
 
 const EMAIL_DOMAIN := "guest.hiraya.test"
+## What the free-starter claim granted (the server's `kit`), kept for the one-time welcome notice the world scene shows (PT-05). Empty after the notice was taken.
+static var pending_kit: Array = []
 const TAMER_PREFIX := "Demo"
 const STARTER_SPECIES := "beast_ph_01"   # the predefined demo Tamer's free starter (PH_Sprigdeer, one of the three approved starters)
 const APPEARANCE := {
@@ -38,4 +40,6 @@ static func enter(api) -> String:
 		if _attempt == 4:
 			return "login"
 	var claim: Dictionary = await api.claim_starter(STARTER_SPECIES)
+	if claim.ok and claim.data is Dictionary and (claim.data as Dictionary).get("kit") is Array:
+		pending_kit = (claim.data as Dictionary).kit
 	return "ready" if claim.ok else "login"

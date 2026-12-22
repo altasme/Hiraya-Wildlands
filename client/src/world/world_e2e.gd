@@ -132,7 +132,7 @@ func _wild() -> void:
 func _npc() -> void:
 	world.step("left")
 	_check("NPC sight opens the confirmation", await _wait(func() -> bool: return _screen() != null, 8.0))
-	_check("NPC preview shows the NPC", _preview_text().contains("Npc Ph 01"))
+	_check("NPC preview shows the NPC", _preview_text().contains("Trail Scout"))
 	_check("no wild line for an NPC", not _screen().find_child("StaysNote", true, false))
 	await _shot("confirm_npc")
 	_press("NotNow")

@@ -1,0 +1,548 @@
+{
+ "phases": {
+  "A": {
+   "name": "Tamer Center hero (the style gate)",
+   "base": 5,
+   "expected": 7,
+   "contingency": 1,
+   "cap": 8,
+   "why": "4 pieces plus 1 lighting and glass pass; proves the Beast-matched front-facing building style before any other building is made"
+  },
+  "B": {
+   "name": "Buildings",
+   "base": 8,
+   "expected": 11,
+   "contingency": 2,
+   "cap": 13,
+   "why": "3 house sheets, market, cafe, stall and kiosk, 2 huts, 1 signage and awning variant pass"
+  },
+  "C": {
+   "name": "Landmarks",
+   "base": 6,
+   "expected": 8,
+   "contingency": 2,
+   "cap": 10,
+   "why": "arch 2, crystal monument 2, cave entrance 2"
+  },
+  "D": {
+   "name": "Water and bridge",
+   "base": 10,
+   "expected": 13,
+   "contingency": 2,
+   "cap": 15,
+   "why": "water and shore atlases 4, waterfalls 3, bridge 2, dock 1"
+  },
+  "E": {
+   "name": "Terrain kits",
+   "base": 7,
+   "expected": 10,
+   "contingency": 2,
+   "cap": 12,
+   "why": "walls and terraces 3, stairs 2, dirt path 1, cobble variant 1"
+  },
+  "F": {
+   "name": "Vegetation",
+   "base": 8,
+   "expected": 11,
+   "contingency": 2,
+   "cap": 13,
+   "why": "trees 5, canopy belt 1, shrubs and flowers 2, rocks included in D and E"
+  },
+  "G": {
+   "name": "Street furniture and set dressing",
+   "base": 9,
+   "expected": 12,
+   "contingency": 2,
+   "cap": 14,
+   "why": "lamps 2, benches and boards 2, fences 2, market and cafe props 3"
+  }
+ },
+ "totals": {
+  "base": 53,
+  "expected": 72,
+  "contingency": 13,
+  "cap": 85
+ },
+ "assets": [
+  {
+   "phase": "A",
+   "id": "A1",
+   "asset": "Tamer Center, whole painted mass (4 generated pieces: tower and facade, west wing, east wing, porch with glass door)",
+   "ref": "R01",
+   "px": "1754 x 1178",
+   "count": 1,
+   "reuse": "unique, hero",
+   "load": "first load",
+   "raw_mb": 7.88,
+   "png_mb": [
+    1.97,
+    2.76,
+    3.55
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B1",
+   "asset": "Balcony house family (2 variants)",
+   "ref": "R11, R18",
+   "px": "704 x 704",
+   "count": 2,
+   "reuse": "1 sheet, 2 variants",
+   "load": "R18 streamed, R11 streamed",
+   "raw_mb": 3.78,
+   "png_mb": [
+    0.95,
+    1.32,
+    1.7
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B2",
+   "asset": "Tall narrow house and flat small house",
+   "ref": "R12, R13",
+   "px": "640 x 640",
+   "count": 2,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 3.12,
+   "png_mb": [
+    0.78,
+    1.09,
+    1.41
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B3",
+   "asset": "Flat house with planter and modern wood-base house",
+   "ref": "R19, R20",
+   "px": "768 x 704",
+   "count": 2,
+   "reuse": "unique",
+   "load": "first load (R19, R20 visible from the plaza)",
+   "raw_mb": 4.12,
+   "png_mb": [
+    1.03,
+    1.44,
+    1.86
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B4",
+   "asset": "Market with awning and produce",
+   "ref": "R14",
+   "px": "1088 x 742",
+   "count": 1,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 3.08,
+   "png_mb": [
+    0.77,
+    1.08,
+    1.39
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B5",
+   "asset": "Cafe building (terrace furniture in phase G)",
+   "ref": "R15",
+   "px": "666 x 640",
+   "count": 1,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 1.63,
+   "png_mb": [
+    0.41,
+    0.57,
+    0.73
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B6",
+   "asset": "Blue-awning stall and notice-board kiosk",
+   "ref": "R16, R17",
+   "px": "538 x 448",
+   "count": 2,
+   "reuse": "unique",
+   "load": "first load",
+   "raw_mb": 1.84,
+   "png_mb": [
+    0.46,
+    0.64,
+    0.83
+   ]
+  },
+  {
+   "phase": "B",
+   "id": "B7",
+   "asset": "Blue-roof waterside huts (2 variants)",
+   "ref": "R09, R10",
+   "px": "422 x 448",
+   "count": 2,
+   "reuse": "1 sheet, 2 variants",
+   "load": "streamed",
+   "raw_mb": 1.44,
+   "png_mb": [
+    0.36,
+    0.5,
+    0.65
+   ]
+  },
+  {
+   "phase": "C",
+   "id": "C1",
+   "asset": "South entrance arch with banners",
+   "ref": "R03",
+   "px": "922 x 550",
+   "count": 1,
+   "reuse": "unique landmark",
+   "load": "streamed",
+   "raw_mb": 1.93,
+   "png_mb": [
+    0.48,
+    0.68,
+    0.87
+   ]
+  },
+  {
+   "phase": "C",
+   "id": "C2",
+   "asset": "Crystal monument on its platform",
+   "ref": "R04",
+   "px": "640 x 640",
+   "count": 1,
+   "reuse": "unique landmark",
+   "load": "streamed",
+   "raw_mb": 1.56,
+   "png_mb": [
+    0.39,
+    0.55,
+    0.7
+   ]
+  },
+  {
+   "phase": "C",
+   "id": "C3",
+   "asset": "Cave entrance, rock arch with emblem (decorative)",
+   "ref": "R05",
+   "px": "422 x 422",
+   "count": 1,
+   "reuse": "unique landmark",
+   "load": "streamed",
+   "raw_mb": 0.68,
+   "png_mb": [
+    0.17,
+    0.24,
+    0.31
+   ]
+  },
+  {
+   "phase": "D",
+   "id": "D1",
+   "asset": "River water surface tile and shore autotile atlas",
+   "ref": "R32",
+   "px": "1056 x 792",
+   "count": 2,
+   "reuse": "reusable tileset",
+   "load": "streamed",
+   "raw_mb": 6.38,
+   "png_mb": [
+    1.6,
+    2.23,
+    2.87
+   ]
+  },
+  {
+   "phase": "D",
+   "id": "D2",
+   "asset": "Waterfalls (upper, lower, splash)",
+   "ref": "R06, R07",
+   "px": "448 x 474",
+   "count": 3,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 2.43,
+   "png_mb": [
+    0.61,
+    0.85,
+    1.09
+   ]
+  },
+  {
+   "phase": "D",
+   "id": "D3",
+   "asset": "Lily pads, ripples, rocks in water (decal sheets)",
+   "ref": "R32",
+   "px": "1024 x 1024",
+   "count": 2,
+   "reuse": "reusable decals",
+   "load": "streamed",
+   "raw_mb": 8.0,
+   "png_mb": [
+    2.0,
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "phase": "D",
+   "id": "D4",
+   "asset": "Arched wooden footbridge",
+   "ref": "R08",
+   "px": "858 x 422",
+   "count": 1,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 1.38,
+   "png_mb": [
+    0.35,
+    0.48,
+    0.62
+   ]
+  },
+  {
+   "phase": "D",
+   "id": "D5",
+   "asset": "Wooden dock with barrel",
+   "ref": "R10",
+   "px": "1024 x 282",
+   "count": 1,
+   "reuse": "unique",
+   "load": "streamed",
+   "raw_mb": 1.1,
+   "png_mb": [
+    0.28,
+    0.39,
+    0.5
+   ]
+  },
+  {
+   "phase": "E",
+   "id": "E1",
+   "asset": "Retaining-wall and terrace kit",
+   "ref": "R29, R30",
+   "px": "2048 x 1024",
+   "count": 1,
+   "reuse": "reusable kit",
+   "load": "streamed",
+   "raw_mb": 8.0,
+   "png_mb": [
+    2.0,
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "phase": "E",
+   "id": "E2",
+   "asset": "Stairs kit (flights, side views)",
+   "ref": "R29, R30",
+   "px": "1536 x 1024",
+   "count": 1,
+   "reuse": "reusable kit",
+   "load": "streamed",
+   "raw_mb": 6.0,
+   "png_mb": [
+    1.5,
+    2.1,
+    2.7
+   ]
+  },
+  {
+   "phase": "E",
+   "id": "E3",
+   "asset": "Dirt path autotile atlas",
+   "ref": "R31",
+   "px": "1056 x 792",
+   "count": 1,
+   "reuse": "reusable tileset",
+   "load": "first load",
+   "raw_mb": 3.19,
+   "png_mb": [
+    0.8,
+    1.12,
+    1.44
+   ]
+  },
+  {
+   "phase": "E",
+   "id": "E4",
+   "asset": "Cobble terrace paving variant tile",
+   "ref": "R29",
+   "px": "768 x 576",
+   "count": 1,
+   "reuse": "reusable tile",
+   "load": "streamed",
+   "raw_mb": 1.69,
+   "png_mb": [
+    0.42,
+    0.59,
+    0.76
+   ]
+  },
+  {
+   "phase": "F",
+   "id": "F1",
+   "asset": "Broadleaf trees (2 variants)",
+   "ref": "belt and clusters",
+   "px": "589 x 627",
+   "count": 2,
+   "reuse": "reusable",
+   "load": "first load",
+   "raw_mb": 2.82,
+   "png_mb": [
+    0.7,
+    0.99,
+    1.27
+   ]
+  },
+  {
+   "phase": "F",
+   "id": "F2",
+   "asset": "Blossom trees (3 variants)",
+   "ref": "left and top trees",
+   "px": "640 x 614",
+   "count": 3,
+   "reuse": "reusable",
+   "load": "streamed",
+   "raw_mb": 4.5,
+   "png_mb": [
+    1.12,
+    1.57,
+    2.02
+   ]
+  },
+  {
+   "phase": "F",
+   "id": "F3",
+   "asset": "Canopy-belt modules",
+   "ref": "frame belt",
+   "px": "1024 x 1024",
+   "count": 2,
+   "reuse": "reusable modules",
+   "load": "first load",
+   "raw_mb": 8.0,
+   "png_mb": [
+    2.0,
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "phase": "F",
+   "id": "F4",
+   "asset": "Shrubs, flower beds, hedges",
+   "ref": "gardens",
+   "px": "1536 x 1024",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "first load",
+   "raw_mb": 6.0,
+   "png_mb": [
+    1.5,
+    2.1,
+    2.7
+   ]
+  },
+  {
+   "phase": "F",
+   "id": "F5",
+   "asset": "Boulders and cliff rocks",
+   "ref": "R07, R08 banks",
+   "px": "1024 x 768",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "streamed",
+   "raw_mb": 3.0,
+   "png_mb": [
+    0.75,
+    1.05,
+    1.35
+   ]
+  },
+  {
+   "phase": "G",
+   "id": "G1",
+   "asset": "Lamps with banners",
+   "ref": "R21-R26",
+   "px": "1024 x 768",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "first load",
+   "raw_mb": 3.0,
+   "png_mb": [
+    0.75,
+    1.05,
+    1.35
+   ]
+  },
+  {
+   "phase": "G",
+   "id": "G2",
+   "asset": "Benches, notice boards, signposts",
+   "ref": "R27, R28, R17",
+   "px": "1024 x 1024",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "first load",
+   "raw_mb": 4.0,
+   "png_mb": [
+    1.0,
+    1.4,
+    1.8
+   ]
+  },
+  {
+   "phase": "G",
+   "id": "G3",
+   "asset": "Wooden fences, railings, low planter walls",
+   "ref": "fences",
+   "px": "1536 x 768",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "first load",
+   "raw_mb": 4.5,
+   "png_mb": [
+    1.12,
+    1.57,
+    2.02
+   ]
+  },
+  {
+   "phase": "G",
+   "id": "G4",
+   "asset": "Market and cafe props: crates, baskets, barrels, bicycle, tables, umbrellas, chairs",
+   "ref": "R14, R15, R10",
+   "px": "2048 x 1024",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "streamed",
+   "raw_mb": 8.0,
+   "png_mb": [
+    2.0,
+    2.8,
+    3.6
+   ]
+  },
+  {
+   "phase": "G",
+   "id": "G5",
+   "asset": "Planter boxes and hedge modules",
+   "ref": "R19, R20",
+   "px": "1024 x 1024",
+   "count": 1,
+   "reuse": "reusable atlas",
+   "load": "first load",
+   "raw_mb": 4.0,
+   "png_mb": [
+    1.0,
+    1.4,
+    1.8
+   ]
+  }
+ ]
+}

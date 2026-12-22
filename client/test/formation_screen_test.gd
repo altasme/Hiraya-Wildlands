@@ -64,13 +64,13 @@ func test_confirmation_shows_the_approved_copy_and_buttons() -> void:
 	assert_str((s.find_child("Fight", true, false) as Button).text).is_equal("Fight")
 	assert_str((s.find_child("Edit", true, false) as Button).text).is_equal("Edit formation")
 	assert_str((s.find_child("NotNow", true, false) as Button).text).is_equal("Not now")
-	assert_str((s.find_child("Pos_front", true, false) as Button).text).contains("Beast Ph 01")
+	assert_str((s.find_child("Pos_front", true, false) as Button).text).contains("Sprigdeer")
 	assert_str((s.find_child("Pos_mid", true, false) as Button).text).contains("Lv 9")
 
 func test_an_npc_confirmation_has_no_wild_line() -> void:
 	var s := _confirm({"kind": "npc", "npcId": "npc_ph_02", "enemy": [{"uid": "n1", "speciesId": "beast_ph_05", "level": 7}]})
 	assert_str(_texts(s)).not_contains("The Beast will still be here.")
-	assert_str(_texts(s)).contains("Npc Ph 02")
+	assert_str(_texts(s)).contains("River Angler")
 
 func test_the_enemy_preview_shows_only_species_level_and_count() -> void:
 	# even if a (buggy) server sent more, the screen renders only what U2 allows
@@ -78,7 +78,7 @@ func test_the_enemy_preview_shows_only_species_level_and_count() -> void:
 		{"uid": "w1", "speciesId": "beast_ph_04", "level": 3, "hp": 977, "cards": ["card_x"], "rarity": "rare", "captureBase": 733},
 		{"uid": "w2", "speciesId": "beast_ph_05", "level": 4}]})
 	var t := _texts(s)
-	assert_str(t).contains("Beast Ph 04")
+	assert_str(t).contains("Sailback")
 	assert_str(t).contains("Lv 3")
 	assert_str(t).contains("2 Beasts")
 	for hidden in ["977", "card_x", "rare", "Rare", "733", "capture", "Capture", "reward", "Reward"]:
@@ -315,7 +315,7 @@ func test_every_approved_R_ENG_016_text_is_exact() -> void:
 	assert_str(FormationScreen.error_text("cooldown", "", "", 9_000_000, 9_000_000 - 2 * 3600000)).is_equal("This Tamer will battle you again in 2 h.")
 	assert_str(FormationScreen.error_text("cooldown", "", "", 1000, 5000)).is_equal("This Tamer will battle you again in 1 min.")      # already due: never negative or zero
 	assert_str(FormationScreen.error_text("beast_not_ready")).is_equal("That Beast can't be placed: it is fainted or resting.")        # #25, no species name
-	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")   # with a name, unchanged
+	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Mudhorn can't be placed: it is fainted or resting.")   # with a name, unchanged
 
 func test_not_adjacent_is_held_never_shown_and_unknown_codes_still_fall_back() -> void:
 	assert_bool(FormationScreen.ERROR_TEXT.has("not_adjacent")).is_false()
@@ -325,7 +325,7 @@ func test_not_adjacent_is_held_never_shown_and_unknown_codes_still_fall_back() -
 func test_every_code_DES_mapped_shows_its_approved_text() -> void:
 	for code in DES_TEXT:
 		assert_str(FormationScreen.error_text(code)).override_failure_message(code).is_equal(DES_TEXT[code])
-	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
+	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Mudhorn can't be placed: it is fainted or resting.")
 	assert_str(FormationScreen.error_text("encounter_expired", "", "wild")).is_equal("The Beast has moved on.")
 	assert_str(FormationScreen.error_text("encounter_expired", "", "npc")).is_equal("This encounter has ended.")
 	assert_int(FormationScreen.ERROR_TEXT.size()).is_equal(DES_TEXT.size() + 1 + R16_TEXT.size())      # DES's 11 codes + the network line + the 22 R-ENG-016 codes; nothing else is mapped
@@ -347,7 +347,7 @@ func test_a_refused_placement_names_the_beast_in_DES_wording() -> void:
 	add_child(s)
 	s._selected = "b4"
 	s._on_position("front")
-	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Mudhorn can't be placed: it is fainted or resting.")
 	s.model.positions["mid"] = "b4"                        # a formation holding an unready Beast, as the server refuses it
 	s.show_error("beast_not_ready")
-	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("Mudhorn can't be placed: it is fainted or resting.")

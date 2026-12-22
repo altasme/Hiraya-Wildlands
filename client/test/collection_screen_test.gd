@@ -55,7 +55,7 @@ func test_text_helpers_do_not_invent_values() -> void:
 	assert_str(CollectionScreen.price_text(_beast("a", {"tamingPriceCentavos": 60000}))).is_equal("Taming price: ₱600")
 	assert_str(CollectionScreen.price_text(_beast("a"))).is_equal("")
 	assert_str(CollectionScreen.display_name(_beast("a", {"nickname": "Bunso"}))).is_equal("Bunso")
-	assert_str(CollectionScreen.display_name(_beast("a"))).is_equal("PH_Sprigdeer")
+	assert_str(CollectionScreen.display_name(_beast("a"))).is_equal("Sprigdeer")
 
 func test_a_new_account_sees_the_empty_state() -> void:
 	var scr := await _screen([])

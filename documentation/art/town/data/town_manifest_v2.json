@@ -1,0 +1,6755 @@
+{
+ "schema": "town_manifest_v2 (PROPOSED; ENG owns the final JSON schema, G2)",
+ "reference": {
+  "file": "documentation/art/town/reference/director_reference_town_v1.png",
+  "size_px": [
+   1672,
+   941
+  ],
+  "px_per_tile": 30.0,
+  "anchor_ref_px": [
+   895,
+   395
+  ],
+  "anchor_tile": [
+   46.5,
+   50.0
+  ]
+ },
+ "authored_px_per_tile": 128,
+ "logical_px_per_tile": 64,
+ "map": {
+  "size": [
+   96,
+   70
+  ],
+  "frame": [
+   17,
+   37,
+   56,
+   32
+  ],
+  "legend": "DES legend: # cliff, T blocked, ~ water, B bridge, f forest ground, r river ground, = road, C Tamer Center, G gate, . free ground, e/S/s anchors",
+  "file": "data/region_ph_01_tilemap_town_v2_proposed.txt"
+ },
+ "buildings": [
+  {
+   "id": "BLD-01",
+   "category": "BLD",
+   "name": "Tamer Center (tower, west wing, east wing, porch)",
+   "ref_px_box": [
+    660,
+    130,
+    1070,
+    405
+   ],
+   "tile_box": [
+    38.67,
+    41.17,
+    52.33,
+    50.33
+   ],
+   "sort_origin_tile": [
+    45.5,
+    50.0
+   ],
+   "sort_y_px128": 6400,
+   "short": "Tamer Center",
+   "role": "Tamer Center: main service building; entrance is the DES entrance tile (46,50).",
+   "painted_px128": [
+    1748,
+    1172
+   ],
+   "footprint_tiles": [
+    39,
+    42,
+    13,
+    8
+   ],
+   "blocked_tile_count": 92,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-01",
+    "name": "Tamer Center",
+    "door_px": [
+     895,
+     395
+    ],
+    "door_tile": [
+     46,
+     50
+    ],
+    "interact_tile": [
+     46,
+     50
+    ],
+    "reachable": true,
+    "steps_from_spawn": 3
+   },
+   "modules": [
+    "tower glass curtain",
+    "wood-panel wing",
+    "glass wing",
+    "parapet cap",
+    "solar roof inset",
+    "sign band",
+    "double glass door",
+    "hex emblem plaque",
+    "porch posts",
+    "planter box row"
+   ]
+  },
+  {
+   "id": "BLD-02",
+   "category": "BLD",
+   "name": "House A, two storeys with balcony and left annex",
+   "ref_px_box": [
+    330,
+    225,
+    475,
+    380
+   ],
+   "tile_box": [
+    27.67,
+    44.33,
+    32.5,
+    49.5
+   ],
+   "sort_origin_tile": [
+    30.09,
+    49.5
+   ],
+   "sort_y_px128": 6336,
+   "short": "House A",
+   "role": "Residence (ambient, no function yet).",
+   "painted_px128": [
+    618,
+    662
+   ],
+   "footprint_tiles": [
+    28,
+    45,
+    4,
+    4
+   ],
+   "blocked_tile_count": 15,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-02",
+    "name": "House A",
+    "door_px": [
+     422,
+     383
+    ],
+    "door_tile": [
+     30,
+     49
+    ],
+    "interact_tile": [
+     30,
+     49
+    ],
+    "reachable": true,
+    "steps_from_spawn": 32
+   },
+   "modules": [
+    "glass balcony railing",
+    "wood door",
+    "warm window set",
+    "parapet cap",
+    "solar roof inset",
+    "planter row",
+    "low fence"
+   ]
+  },
+  {
+   "id": "BLD-03",
+   "category": "BLD",
+   "name": "House B, tall narrow with small balcony",
+   "ref_px_box": [
+    120,
+    300,
+    235,
+    450
+   ],
+   "tile_box": [
+    20.67,
+    46.83,
+    24.5,
+    51.83
+   ],
+   "sort_origin_tile": [
+    22.59,
+    51.83
+   ],
+   "sort_y_px128": 6634,
+   "short": "House B",
+   "role": "Residence (ambient).",
+   "painted_px128": [
+    490,
+    640
+   ],
+   "footprint_tiles": [
+    21,
+    47,
+    3,
+    5
+   ],
+   "blocked_tile_count": 15,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-03",
+    "name": "House B",
+    "door_px": [
+     160,
+     440
+    ],
+    "door_tile": [
+     22,
+     51
+    ],
+    "interact_tile": [
+     22,
+     51
+    ],
+    "reachable": true,
+    "steps_from_spawn": 32
+   },
+   "modules": [
+    "glass balcony railing",
+    "tall wood door",
+    "warm window set",
+    "parapet cap",
+    "solar roof inset"
+   ]
+  },
+  {
+   "id": "BLD-04",
+   "category": "BLD",
+   "name": "House C, flat roof, door at right",
+   "ref_px_box": [
+    445,
+    380,
+    595,
+    515
+   ],
+   "tile_box": [
+    31.5,
+    49.5,
+    36.5,
+    54.0
+   ],
+   "sort_origin_tile": [
+    34.0,
+    54.0
+   ],
+   "sort_y_px128": 6912,
+   "short": "House C",
+   "role": "Residence (ambient).",
+   "painted_px128": [
+    640,
+    576
+   ],
+   "footprint_tiles": [
+    31,
+    50,
+    5,
+    4
+   ],
+   "blocked_tile_count": 17,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-04",
+    "name": "House C",
+    "door_px": [
+     490,
+     515
+    ],
+    "door_tile": [
+     33,
+     54
+    ],
+    "interact_tile": [
+     33,
+     54
+    ],
+    "reachable": true,
+    "steps_from_spawn": 18
+   },
+   "modules": [
+    "warm window set",
+    "parapet cap",
+    "solar roof inset",
+    "wood door",
+    "planter row"
+   ]
+  },
+  {
+   "id": "BLD-05",
+   "category": "BLD",
+   "name": "Market shop with striped awning, hex emblem and produce stand",
+   "ref_px_box": [
+    80,
+    455,
+    335,
+    630
+   ],
+   "tile_box": [
+    19.33,
+    52.0,
+    27.83,
+    57.83
+   ],
+   "sort_origin_tile": [
+    23.58,
+    57.83
+   ],
+   "sort_y_px128": 7402,
+   "short": "Market shop",
+   "role": "Market shop (ambient; shop function TBD by DES).",
+   "painted_px128": [
+    1088,
+    746
+   ],
+   "footprint_tiles": [
+    19,
+    52,
+    9,
+    6
+   ],
+   "blocked_tile_count": 42,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-05",
+    "name": "Market shop",
+    "door_px": [
+     205,
+     605
+    ],
+    "door_tile": [
+     23,
+     57
+    ],
+    "interact_tile": [
+     23,
+     57
+    ],
+    "reachable": true,
+    "steps_from_spawn": 39
+   },
+   "modules": [
+    "striped awning",
+    "produce crate stand",
+    "glass double door",
+    "hex emblem plaque",
+    "window set",
+    "flower planter boxes",
+    "parapet cap"
+   ]
+  },
+  {
+   "id": "BLD-06",
+   "category": "BLD",
+   "name": "Cafe with cup sign, wood awning and terrace",
+   "ref_px_box": [
+    375,
+    535,
+    515,
+    695
+   ],
+   "tile_box": [
+    29.17,
+    54.67,
+    33.83,
+    60.0
+   ],
+   "sort_origin_tile": [
+    31.5,
+    60.0
+   ],
+   "sort_y_px128": 7680,
+   "short": "Cafe",
+   "role": "Cafe (ambient; terrace seating).",
+   "painted_px128": [
+    596,
+    682
+   ],
+   "footprint_tiles": [
+    29,
+    55,
+    5,
+    5
+   ],
+   "blocked_tile_count": 23,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-06",
+    "name": "Cafe",
+    "door_px": [
+     468,
+     690
+    ],
+    "door_tile": [
+     32,
+     59
+    ],
+    "interact_tile": [
+     32,
+     59
+    ],
+    "reachable": true,
+    "steps_from_spawn": 28
+   },
+   "modules": [
+    "wood awning",
+    "glass double door",
+    "cup sign",
+    "window set",
+    "parapet cap",
+    "solar roof inset"
+   ]
+  },
+  {
+   "id": "BLD-07",
+   "category": "BLD",
+   "name": "Blue-awning market stall with vendor counter",
+   "ref_px_box": [
+    578,
+    600,
+    705,
+    705
+   ],
+   "tile_box": [
+    35.93,
+    56.83,
+    40.17,
+    60.33
+   ],
+   "sort_origin_tile": [
+    38.05,
+    60.33
+   ],
+   "sort_y_px128": 7722,
+   "short": "Blue-awning stall",
+   "role": "Market stall with vendor (ambient).",
+   "painted_px128": [
+    543,
+    448
+   ],
+   "footprint_tiles": [
+    36,
+    57,
+    4,
+    1
+   ],
+   "blocked_tile_count": 4,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-07",
+    "name": "Blue-awning stall",
+    "door_px": [
+     640,
+     705
+    ],
+    "door_tile": [
+     38,
+     60
+    ],
+    "interact_tile": [
+     38,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 19
+   },
+   "modules": [
+    "blue canopy",
+    "wood posts",
+    "counter with produce"
+   ]
+  },
+  {
+   "id": "BLD-08",
+   "category": "BLD",
+   "name": "Notice-board kiosk (wood gabled roof)",
+   "ref_px_box": [
+    740,
+    610,
+    830,
+    695
+   ],
+   "tile_box": [
+    41.33,
+    57.17,
+    44.33,
+    60.0
+   ],
+   "sort_origin_tile": [
+    42.83,
+    60.0
+   ],
+   "sort_y_px128": 7680,
+   "short": "Notice kiosk",
+   "role": "Notice board kiosk (ambient; could host quest board TBD by DES).",
+   "painted_px128": [
+    384,
+    362
+   ],
+   "footprint_tiles": null,
+   "blocked_tile_count": 0,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-08",
+    "name": "Notice kiosk",
+    "door_px": [
+     785,
+     695
+    ],
+    "door_tile": [
+     42,
+     60
+    ],
+    "interact_tile": [
+     42,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 15
+   },
+   "modules": [
+    "gable roof",
+    "notice board"
+   ]
+  },
+  {
+   "id": "BLD-09",
+   "category": "BLD",
+   "name": "House D, two storeys with balcony (right upper)",
+   "ref_px_box": [
+    1150,
+    185,
+    1315,
+    350
+   ],
+   "tile_box": [
+    55.0,
+    43.0,
+    60.5,
+    48.5
+   ],
+   "sort_origin_tile": [
+    57.75,
+    48.5
+   ],
+   "sort_y_px128": 6208,
+   "short": "House D",
+   "role": "Residence (ambient).",
+   "painted_px128": [
+    704,
+    704
+   ],
+   "footprint_tiles": [
+    55,
+    43,
+    5,
+    5
+   ],
+   "blocked_tile_count": 21,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-09",
+    "name": "House D",
+    "door_px": [
+     1235,
+     345
+    ],
+    "door_tile": [
+     57,
+     48
+    ],
+    "interact_tile": [
+     57,
+     48
+    ],
+    "reachable": true,
+    "steps_from_spawn": 12
+   },
+   "modules": [
+    "glass balcony railing",
+    "wood door",
+    "warm window set",
+    "parapet cap",
+    "solar roof inset",
+    "planter row"
+   ]
+  },
+  {
+   "id": "BLD-10",
+   "category": "BLD",
+   "name": "House E, flat roof, door at left (right middle)",
+   "ref_px_box": [
+    1140,
+    380,
+    1280,
+    515
+   ],
+   "tile_box": [
+    54.67,
+    49.5,
+    59.33,
+    54.0
+   ],
+   "sort_origin_tile": [
+    57.0,
+    54.0
+   ],
+   "sort_y_px128": 6912,
+   "short": "House E",
+   "role": "Residence (ambient).",
+   "painted_px128": [
+    596,
+    576
+   ],
+   "footprint_tiles": [
+    55,
+    50,
+    4,
+    4
+   ],
+   "blocked_tile_count": 14,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-10",
+    "name": "House E",
+    "door_px": [
+     1175,
+     515
+    ],
+    "door_tile": [
+     55,
+     54
+    ],
+    "interact_tile": [
+     55,
+     54
+    ],
+    "reachable": true,
+    "steps_from_spawn": 12
+   },
+   "modules": [
+    "wood door",
+    "warm window set",
+    "parapet cap",
+    "solar roof inset",
+    "planter row"
+   ]
+  },
+  {
+   "id": "BLD-11",
+   "category": "BLD",
+   "name": "House F, two storeys wood base with balcony (right lower)",
+   "ref_px_box": [
+    1100,
+    560,
+    1280,
+    725
+   ],
+   "tile_box": [
+    53.33,
+    55.5,
+    59.33,
+    61.0
+   ],
+   "sort_origin_tile": [
+    56.33,
+    60.5
+   ],
+   "sort_y_px128": 7744,
+   "short": "House F",
+   "role": "Residence with bicycle (ambient).",
+   "painted_px128": [
+    768,
+    704
+   ],
+   "footprint_tiles": [
+    53,
+    56,
+    6,
+    4
+   ],
+   "blocked_tile_count": 23,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-11",
+    "name": "House F",
+    "door_px": [
+     1207,
+     720
+    ],
+    "door_tile": [
+     56,
+     60
+    ],
+    "interact_tile": [
+     56,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 23
+   },
+   "modules": [
+    "wood cladding",
+    "glass balcony railing",
+    "wood door",
+    "parapet cap",
+    "solar roof inset"
+   ]
+  },
+  {
+   "id": "BLD-12",
+   "category": "BLD",
+   "name": "Waterside hut upper, blue roof",
+   "ref_px_box": [
+    1545,
+    365,
+    1645,
+    470
+   ],
+   "tile_box": [
+    68.17,
+    49.0,
+    71.5,
+    52.5
+   ],
+   "sort_origin_tile": [
+    69.84,
+    52.5
+   ],
+   "sort_y_px128": 6720,
+   "short": "Waterside hut (upper)",
+   "role": "Waterside hut (ambient).",
+   "painted_px128": [
+    426,
+    448
+   ],
+   "footprint_tiles": [
+    68,
+    49,
+    3,
+    3
+   ],
+   "blocked_tile_count": 8,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-12",
+    "name": "Waterside hut (upper)",
+    "door_px": [
+     1592,
+     468
+    ],
+    "door_tile": [
+     69,
+     52
+    ],
+    "interact_tile": [
+     69,
+     52
+    ],
+    "reachable": true,
+    "steps_from_spawn": 28
+   },
+   "modules": [
+    "blue roof",
+    "wood frame",
+    "glass door"
+   ]
+  },
+  {
+   "id": "BLD-13",
+   "category": "BLD",
+   "name": "Waterside hut lower, blue roof, with door and windows",
+   "ref_px_box": [
+    1540,
+    685,
+    1635,
+    780
+   ],
+   "tile_box": [
+    68.0,
+    59.67,
+    71.17,
+    62.83
+   ],
+   "sort_origin_tile": [
+    69.59,
+    62.83
+   ],
+   "sort_y_px128": 8042,
+   "short": "Waterside hut (lower, by the dock)",
+   "role": "Waterside hut by the dock (ambient).",
+   "painted_px128": [
+    406,
+    404
+   ],
+   "footprint_tiles": [
+    68,
+    60,
+    3,
+    3
+   ],
+   "blocked_tile_count": 9,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-13",
+    "name": "Waterside hut (lower, by the dock)",
+    "door_px": [
+     1590,
+     780
+    ],
+    "door_tile": [
+     69,
+     62
+    ],
+    "interact_tile": [
+     69,
+     62
+    ],
+    "reachable": true,
+    "steps_from_spawn": 38
+   },
+   "modules": [
+    "blue roof",
+    "wood frame",
+    "glass door",
+    "barrel prop"
+   ]
+  },
+  {
+   "id": "BLD-14",
+   "category": "BLD",
+   "name": "Wooden dock with posts",
+   "ref_px_box": [
+    1400,
+    765,
+    1575,
+    830
+   ],
+   "tile_box": [
+    63.33,
+    62.33,
+    69.17,
+    64.5
+   ],
+   "sort_origin_tile": [
+    66.25,
+    64.5
+   ],
+   "sort_y_px128": 8256,
+   "short": "Wooden dock",
+   "role": "Dock with fisher NPC (ambient).",
+   "painted_px128": [
+    748,
+    278
+   ],
+   "footprint_tiles": null,
+   "blocked_tile_count": 0,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-14",
+    "name": "Wooden dock",
+    "door_px": [
+     1520,
+     790
+    ],
+    "door_tile": [
+     67,
+     63
+    ],
+    "interact_tile": [
+     67,
+     63
+    ],
+    "reachable": true,
+    "steps_from_spawn": 35
+   },
+   "modules": [
+    "deck planks",
+    "posts"
+   ]
+  },
+  {
+   "id": "BLD-15",
+   "category": "BLD",
+   "name": "Arched wooden footbridge with railings",
+   "ref_px_box": [
+    1340,
+    500,
+    1540,
+    600
+   ],
+   "tile_box": [
+    61.33,
+    53.5,
+    68.0,
+    56.83
+   ],
+   "sort_origin_tile": [
+    64.66,
+    56.83
+   ],
+   "sort_y_px128": 7274,
+   "short": "Arched footbridge",
+   "role": "Footbridge: the east road crosses the river.",
+   "painted_px128": [
+    854,
+    426
+   ],
+   "footprint_tiles": null,
+   "blocked_tile_count": 0,
+   "overhead_band_tiles": 0.5,
+   "door": {
+    "id": "BLD-15",
+    "name": "Arched footbridge",
+    "door_px": [
+     1340,
+     550
+    ],
+    "door_tile": [
+     61,
+     55
+    ],
+    "interact_tile": [
+     61,
+     55
+    ],
+    "reachable": true,
+    "steps_from_spawn": 17
+   },
+   "modules": [
+    "arched deck",
+    "rails",
+    "posts",
+    "support piles"
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "LMK-01",
+   "category": "LMK",
+   "name": "Crystal monument, circular stone base and basin",
+   "ref_px_box": [
+    155,
+    15,
+    290,
+    150
+   ],
+   "tile_box": [
+    21.83,
+    37.33,
+    26.33,
+    41.83
+   ],
+   "sort_origin_tile": [
+    24.08,
+    41.77
+   ],
+   "sort_y_px128": 5347,
+   "blocked": [
+    [
+     23,
+     39
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     23,
+     40
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     22,
+     41
+    ],
+    [
+     23,
+     41
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     25,
+     41
+    ],
+    [
+     23,
+     42
+    ],
+    [
+     24,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "LMK-02",
+   "category": "LMK",
+   "name": "South entrance arch with two banner pillars",
+   "ref_px_box": [
+    775,
+    740,
+    990,
+    870
+   ],
+   "tile_box": [
+    42.5,
+    61.5,
+    49.67,
+    65.83
+   ],
+   "sort_origin_tile": [
+    46.09,
+    65.83
+   ],
+   "sort_y_px128": 8426,
+   "blocked": [
+    [
+     49,
+     64
+    ],
+    [
+     49,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "LMK-03",
+   "category": "LMK",
+   "name": "Cave entrance in a rock face with emblem",
+   "ref_px_box": [
+    1460,
+    10,
+    1590,
+    125
+   ],
+   "tile_box": [
+    65.33,
+    37.17,
+    69.67,
+    41.0
+   ],
+   "sort_origin_tile": [
+    67.5,
+    40.83
+   ],
+   "sort_y_px128": 5226,
+   "blocked": [
+    [
+     65,
+     37
+    ],
+    [
+     66,
+     37
+    ],
+    [
+     67,
+     37
+    ],
+    [
+     68,
+     37
+    ],
+    [
+     69,
+     37
+    ],
+    [
+     65,
+     38
+    ],
+    [
+     66,
+     38
+    ],
+    [
+     67,
+     38
+    ],
+    [
+     68,
+     38
+    ],
+    [
+     69,
+     38
+    ],
+    [
+     65,
+     39
+    ],
+    [
+     66,
+     39
+    ],
+    [
+     67,
+     39
+    ],
+    [
+     68,
+     39
+    ],
+    [
+     69,
+     39
+    ],
+    [
+     65,
+     40
+    ],
+    [
+     66,
+     40
+    ],
+    [
+     67,
+     40
+    ],
+    [
+     68,
+     40
+    ],
+    [
+     69,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "LMK-04",
+   "category": "LMK",
+   "name": "Plaza medallion (ellipse inlay)",
+   "ref_px_box": [
+    788,
+    455,
+    948,
+    530
+   ],
+   "tile_box": [
+    42.93,
+    52.0,
+    48.27,
+    54.5
+   ],
+   "sort_origin_tile": [
+    45.6,
+    54.33
+   ],
+   "sort_y_px128": 6954,
+   "blocked": []
+  },
+  {
+   "id": "STR-01",
+   "category": "STR",
+   "name": "Stair flight 1",
+   "ref_px_box": [
+    450,
+    0,
+    515,
+    115
+   ],
+   "tile_box": [
+    31.67,
+    36.83,
+    33.83,
+    40.67
+   ],
+   "sort_origin_tile": [
+    32.75,
+    40.67
+   ],
+   "sort_y_px128": 5206,
+   "blocked": []
+  },
+  {
+   "id": "STR-02",
+   "category": "STR",
+   "name": "Stair flight 2",
+   "ref_px_box": [
+    185,
+    185,
+    245,
+    290
+   ],
+   "tile_box": [
+    22.83,
+    43.0,
+    24.83,
+    46.5
+   ],
+   "sort_origin_tile": [
+    23.83,
+    46.5
+   ],
+   "sort_y_px128": 5952,
+   "blocked": []
+  },
+  {
+   "id": "STR-03",
+   "category": "STR",
+   "name": "Stair flight 3",
+   "ref_px_box": [
+    480,
+    185,
+    540,
+    275
+   ],
+   "tile_box": [
+    32.67,
+    43.0,
+    34.67,
+    46.0
+   ],
+   "sort_origin_tile": [
+    33.67,
+    46.0
+   ],
+   "sort_y_px128": 5888,
+   "blocked": []
+  },
+  {
+   "id": "STR-04",
+   "category": "STR",
+   "name": "Stair flight 4",
+   "ref_px_box": [
+    190,
+    700,
+    250,
+    795
+   ],
+   "tile_box": [
+    23.0,
+    60.17,
+    25.0,
+    63.33
+   ],
+   "sort_origin_tile": [
+    24.0,
+    63.33
+   ],
+   "sort_y_px128": 8106,
+   "blocked": []
+  },
+  {
+   "id": "STR-05",
+   "category": "STR",
+   "name": "Stair flight 5",
+   "ref_px_box": [
+    470,
+    775,
+    530,
+    850
+   ],
+   "tile_box": [
+    32.33,
+    62.67,
+    34.33,
+    65.17
+   ],
+   "sort_origin_tile": [
+    33.33,
+    65.17
+   ],
+   "sort_y_px128": 8342,
+   "blocked": []
+  },
+  {
+   "id": "STR-06",
+   "category": "STR",
+   "name": "Stair flight 6",
+   "ref_px_box": [
+    1085,
+    775,
+    1145,
+    835
+   ],
+   "tile_box": [
+    52.83,
+    62.67,
+    54.83,
+    64.67
+   ],
+   "sort_origin_tile": [
+    53.83,
+    64.67
+   ],
+   "sort_y_px128": 8278,
+   "blocked": []
+  },
+  {
+   "id": "STR-07",
+   "category": "STR",
+   "name": "Stair flight 7",
+   "ref_px_box": [
+    300,
+    415,
+    350,
+    470
+   ],
+   "tile_box": [
+    26.67,
+    50.67,
+    28.33,
+    52.5
+   ],
+   "sort_origin_tile": [
+    27.5,
+    52.5
+   ],
+   "sort_y_px128": 6720,
+   "blocked": []
+  },
+  {
+   "id": "STR-08",
+   "category": "STR",
+   "name": "Stair flight 8",
+   "ref_px_box": [
+    1355,
+    185,
+    1385,
+    215
+   ],
+   "tile_box": [
+    61.83,
+    43.0,
+    62.83,
+    44.0
+   ],
+   "sort_origin_tile": [
+    62.33,
+    44.0
+   ],
+   "sort_y_px128": 5632,
+   "blocked": []
+  },
+  {
+   "id": "WAL-01",
+   "category": "WAL",
+   "name": "Stone retaining wall 1",
+   "ref_px_box": [
+    80,
+    180,
+    185,
+    265
+   ],
+   "tile_box": [
+    19.33,
+    42.83,
+    22.83,
+    45.67
+   ],
+   "sort_origin_tile": [
+    21.08,
+    45.67
+   ],
+   "sort_y_px128": 5846,
+   "blocked": [
+    [
+     20,
+     43
+    ],
+    [
+     21,
+     43
+    ],
+    [
+     22,
+     43
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     21,
+     44
+    ],
+    [
+     22,
+     44
+    ],
+    [
+     19,
+     45
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     21,
+     45
+    ],
+    [
+     22,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "WAL-02",
+   "category": "WAL",
+   "name": "Stone retaining wall 2",
+   "ref_px_box": [
+    250,
+    180,
+    360,
+    270
+   ],
+   "tile_box": [
+    25.0,
+    42.83,
+    28.67,
+    45.83
+   ],
+   "sort_origin_tile": [
+    26.84,
+    45.83
+   ],
+   "sort_y_px128": 5866,
+   "blocked": [
+    [
+     28,
+     45
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     26,
+     43
+    ],
+    [
+     27,
+     43
+    ],
+    [
+     28,
+     43
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     26,
+     44
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     28,
+     44
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     27,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "WAL-03",
+   "category": "WAL",
+   "name": "Stone retaining wall 3",
+   "ref_px_box": [
+    365,
+    165,
+    455,
+    215
+   ],
+   "tile_box": [
+    28.83,
+    42.33,
+    31.83,
+    44.0
+   ],
+   "sort_origin_tile": [
+    30.33,
+    44.0
+   ],
+   "sort_y_px128": 5632,
+   "blocked": [
+    [
+     29,
+     42
+    ],
+    [
+     30,
+     42
+    ],
+    [
+     31,
+     42
+    ],
+    [
+     29,
+     43
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     31,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "WAL-04",
+   "category": "WAL",
+   "name": "Stone retaining wall 4",
+   "ref_px_box": [
+    345,
+    420,
+    445,
+    455
+   ],
+   "tile_box": [
+    28.17,
+    50.83,
+    31.5,
+    52.0
+   ],
+   "sort_origin_tile": [
+    29.84,
+    52.0
+   ],
+   "sort_y_px128": 6656,
+   "blocked": [
+    [
+     28,
+     51
+    ],
+    [
+     29,
+     51
+    ],
+    [
+     30,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "WAL-05",
+   "category": "WAL",
+   "name": "Stone retaining wall 5",
+   "ref_px_box": [
+    95,
+    700,
+    190,
+    780
+   ],
+   "tile_box": [
+    19.83,
+    60.17,
+    23.0,
+    62.83
+   ],
+   "sort_origin_tile": [
+    21.41,
+    62.83
+   ],
+   "sort_y_px128": 8042,
+   "blocked": [
+    [
+     20,
+     60
+    ],
+    [
+     21,
+     60
+    ],
+    [
+     22,
+     60
+    ],
+    [
+     20,
+     61
+    ],
+    [
+     21,
+     61
+    ],
+    [
+     22,
+     61
+    ],
+    [
+     20,
+     62
+    ],
+    [
+     21,
+     62
+    ],
+    [
+     22,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "WAL-06",
+   "category": "WAL",
+   "name": "Stone retaining wall 6",
+   "ref_px_box": [
+    250,
+    745,
+    470,
+    860
+   ],
+   "tile_box": [
+    25.0,
+    61.67,
+    32.33,
+    65.5
+   ],
+   "sort_origin_tile": [
+    28.66,
+    65.5
+   ],
+   "sort_y_px128": 8384,
+   "blocked": [
+    [
+     25,
+     63
+    ],
+    [
+     26,
+     63
+    ],
+    [
+     27,
+     63
+    ],
+    [
+     28,
+     63
+    ],
+    [
+     29,
+     63
+    ],
+    [
+     30,
+     63
+    ],
+    [
+     31,
+     63
+    ],
+    [
+     25,
+     64
+    ],
+    [
+     26,
+     64
+    ],
+    [
+     27,
+     64
+    ],
+    [
+     28,
+     64
+    ],
+    [
+     29,
+     64
+    ],
+    [
+     30,
+     64
+    ],
+    [
+     31,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-07",
+   "category": "WAL",
+   "name": "Stone retaining wall 7",
+   "ref_px_box": [
+    530,
+    790,
+    745,
+    840
+   ],
+   "tile_box": [
+    34.33,
+    63.17,
+    41.5,
+    64.83
+   ],
+   "sort_origin_tile": [
+    37.91,
+    64.83
+   ],
+   "sort_y_px128": 8298,
+   "blocked": [
+    [
+     34,
+     63
+    ],
+    [
+     34,
+     64
+    ],
+    [
+     35,
+     64
+    ],
+    [
+     36,
+     64
+    ],
+    [
+     37,
+     64
+    ],
+    [
+     38,
+     64
+    ],
+    [
+     39,
+     64
+    ],
+    [
+     40,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-08",
+   "category": "WAL",
+   "name": "Stone retaining wall 8",
+   "ref_px_box": [
+    900,
+    800,
+    1100,
+    850
+   ],
+   "tile_box": [
+    46.67,
+    63.5,
+    53.33,
+    65.17
+   ],
+   "sort_origin_tile": [
+    50.0,
+    65.17
+   ],
+   "sort_y_px128": 8342,
+   "blocked": [
+    [
+     47,
+     63
+    ],
+    [
+     48,
+     63
+    ],
+    [
+     51,
+     63
+    ],
+    [
+     52,
+     63
+    ],
+    [
+     47,
+     64
+    ],
+    [
+     48,
+     64
+    ],
+    [
+     50,
+     64
+    ],
+    [
+     51,
+     64
+    ],
+    [
+     52,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-09",
+   "category": "WAL",
+   "name": "Stone retaining wall 9",
+   "ref_px_box": [
+    1150,
+    745,
+    1300,
+    800
+   ],
+   "tile_box": [
+    55.0,
+    61.67,
+    60.0,
+    63.5
+   ],
+   "sort_origin_tile": [
+    57.5,
+    63.5
+   ],
+   "sort_y_px128": 8128,
+   "blocked": []
+  },
+  {
+   "id": "WAL-10",
+   "category": "WAL",
+   "name": "Stone retaining wall 10",
+   "ref_px_box": [
+    1110,
+    795,
+    1300,
+    850
+   ],
+   "tile_box": [
+    53.67,
+    63.33,
+    60.0,
+    65.17
+   ],
+   "sort_origin_tile": [
+    56.84,
+    65.17
+   ],
+   "sort_y_px128": 8342,
+   "blocked": [
+    [
+     55,
+     63
+    ],
+    [
+     56,
+     63
+    ],
+    [
+     57,
+     63
+    ],
+    [
+     55,
+     64
+    ],
+    [
+     56,
+     64
+    ],
+    [
+     57,
+     64
+    ],
+    [
+     58,
+     64
+    ],
+    [
+     59,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-11",
+   "category": "WAL",
+   "name": "Stone retaining wall 11",
+   "ref_px_box": [
+    1100,
+    175,
+    1260,
+    215
+   ],
+   "tile_box": [
+    53.33,
+    42.67,
+    58.67,
+    44.0
+   ],
+   "sort_origin_tile": [
+    56.0,
+    44.0
+   ],
+   "sort_y_px128": 5632,
+   "blocked": [
+    [
+     55,
+     43
+    ],
+    [
+     58,
+     43
+    ],
+    [
+     53,
+     43
+    ],
+    [
+     54,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "FEN-01",
+   "category": "FEN",
+   "name": "Wooden fence 1",
+   "ref_px_box": [
+    95,
+    100,
+    185,
+    190
+   ],
+   "tile_box": [
+    19.83,
+    40.17,
+    22.83,
+    43.17
+   ],
+   "sort_origin_tile": [
+    21.33,
+    43.17
+   ],
+   "sort_y_px128": 5526,
+   "blocked": [
+    [
+     20,
+     42
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     22,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "FEN-02",
+   "category": "FEN",
+   "name": "Wooden fence 2",
+   "ref_px_box": [
+    255,
+    100,
+    350,
+    190
+   ],
+   "tile_box": [
+    25.17,
+    40.17,
+    28.33,
+    43.17
+   ],
+   "sort_origin_tile": [
+    26.75,
+    43.17
+   ],
+   "sort_y_px128": 5526,
+   "blocked": [
+    [
+     25,
+     42
+    ],
+    [
+     26,
+     42
+    ],
+    [
+     27,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "FEN-03",
+   "category": "FEN",
+   "name": "Wooden fence 3",
+   "ref_px_box": [
+    545,
+    265,
+    610,
+    335
+   ],
+   "tile_box": [
+    34.83,
+    45.67,
+    37.0,
+    48.0
+   ],
+   "sort_origin_tile": [
+    35.91,
+    48.0
+   ],
+   "sort_y_px128": 6144,
+   "blocked": [
+    [
+     35,
+     47
+    ],
+    [
+     36,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "FEN-04",
+   "category": "FEN",
+   "name": "Wooden fence 4",
+   "ref_px_box": [
+    355,
+    395,
+    445,
+    420
+   ],
+   "tile_box": [
+    28.5,
+    50.0,
+    31.5,
+    50.83
+   ],
+   "sort_origin_tile": [
+    30.0,
+    50.83
+   ],
+   "sort_y_px128": 6506,
+   "blocked": [
+    [
+     28,
+     50
+    ],
+    [
+     29,
+     50
+    ],
+    [
+     30,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "FEN-05",
+   "category": "FEN",
+   "name": "Wooden fence 5",
+   "ref_px_box": [
+    1085,
+    255,
+    1130,
+    285
+   ],
+   "tile_box": [
+    52.83,
+    45.33,
+    54.33,
+    46.33
+   ],
+   "sort_origin_tile": [
+    53.58,
+    46.33
+   ],
+   "sort_y_px128": 5930,
+   "blocked": [
+    [
+     53,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "FEN-06",
+   "category": "FEN",
+   "name": "Wooden fence 6",
+   "ref_px_box": [
+    50,
+    610,
+    175,
+    690
+   ],
+   "tile_box": [
+    18.33,
+    57.17,
+    22.5,
+    59.83
+   ],
+   "sort_origin_tile": [
+    20.41,
+    59.83
+   ],
+   "sort_y_px128": 7658,
+   "blocked": [
+    [
+     18,
+     59
+    ],
+    [
+     19,
+     59
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     21,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "FEN-07",
+   "category": "FEN",
+   "name": "Wooden fence 7",
+   "ref_px_box": [
+    265,
+    700,
+    460,
+    790
+   ],
+   "tile_box": [
+    25.5,
+    60.17,
+    32.0,
+    63.17
+   ],
+   "sort_origin_tile": [
+    28.75,
+    63.17
+   ],
+   "sort_y_px128": 8086,
+   "blocked": [
+    [
+     25,
+     62
+    ],
+    [
+     26,
+     62
+    ],
+    [
+     27,
+     62
+    ],
+    [
+     28,
+     62
+    ],
+    [
+     29,
+     62
+    ],
+    [
+     30,
+     62
+    ],
+    [
+     31,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-08",
+   "category": "FEN",
+   "name": "Wooden fence 8",
+   "ref_px_box": [
+    540,
+    765,
+    725,
+    815
+   ],
+   "tile_box": [
+    34.67,
+    62.33,
+    40.83,
+    64.0
+   ],
+   "sort_origin_tile": [
+    37.75,
+    64.0
+   ],
+   "sort_y_px128": 8192,
+   "blocked": [
+    [
+     35,
+     63
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     37,
+     63
+    ],
+    [
+     38,
+     63
+    ],
+    [
+     39,
+     63
+    ],
+    [
+     40,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "FEN-09",
+   "category": "FEN",
+   "name": "Wooden fence 9",
+   "ref_px_box": [
+    985,
+    770,
+    1080,
+    800
+   ],
+   "tile_box": [
+    49.5,
+    62.5,
+    52.67,
+    63.5
+   ],
+   "sort_origin_tile": [
+    51.09,
+    63.5
+   ],
+   "sort_y_px128": 8128,
+   "blocked": [
+    [
+     49,
+     62
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     51,
+     62
+    ],
+    [
+     52,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-10",
+   "category": "FEN",
+   "name": "Wooden fence 10",
+   "ref_px_box": [
+    1150,
+    740,
+    1300,
+    790
+   ],
+   "tile_box": [
+    55.0,
+    61.5,
+    60.0,
+    63.17
+   ],
+   "sort_origin_tile": [
+    57.5,
+    63.17
+   ],
+   "sort_y_px128": 8086,
+   "blocked": [
+    [
+     59,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-11",
+   "category": "FEN",
+   "name": "Wooden fence 11",
+   "ref_px_box": [
+    1610,
+    480,
+    1672,
+    510
+   ],
+   "tile_box": [
+    70.33,
+    52.83,
+    72.4,
+    53.83
+   ],
+   "sort_origin_tile": [
+    71.37,
+    53.83
+   ],
+   "sort_y_px128": 6890,
+   "blocked": [
+    [
+     70,
+     53
+    ],
+    [
+     71,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "FEN-12",
+   "category": "FEN",
+   "name": "Wooden fence 12",
+   "ref_px_box": [
+    1595,
+    690,
+    1650,
+    830
+   ],
+   "tile_box": [
+    69.83,
+    59.83,
+    71.67,
+    64.5
+   ],
+   "sort_origin_tile": [
+    70.75,
+    64.5
+   ],
+   "sort_y_px128": 8256,
+   "blocked": [
+    [
+     70,
+     63
+    ],
+    [
+     71,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "FEN-13",
+   "category": "FEN",
+   "name": "Wooden fence 13",
+   "ref_px_box": [
+    1290,
+    640,
+    1315,
+    705
+   ],
+   "tile_box": [
+    59.67,
+    58.17,
+    60.5,
+    60.33
+   ],
+   "sort_origin_tile": [
+    60.09,
+    60.33
+   ],
+   "sort_y_px128": 7722,
+   "blocked": []
+  },
+  {
+   "id": "FEN-14",
+   "category": "FEN",
+   "name": "Wooden fence 14",
+   "ref_px_box": [
+    1080,
+    420,
+    1105,
+    475
+   ],
+   "tile_box": [
+    52.67,
+    50.83,
+    53.5,
+    52.67
+   ],
+   "sort_origin_tile": [
+    53.09,
+    52.67
+   ],
+   "sort_y_px128": 6742,
+   "blocked": []
+  },
+  {
+   "id": "LMP-01",
+   "category": "LMP",
+   "name": "Lamp post 1",
+   "ref_px_box": [
+    650,
+    330,
+    690,
+    472
+   ],
+   "tile_box": [
+    38.33,
+    47.83,
+    39.67,
+    52.57
+   ],
+   "sort_origin_tile": [
+    39.0,
+    52.57
+   ],
+   "sort_y_px128": 6729,
+   "blocked": [
+    [
+     38,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "LMP-02",
+   "category": "LMP",
+   "name": "Lamp post 2",
+   "ref_px_box": [
+    1040,
+    330,
+    1100,
+    475
+   ],
+   "tile_box": [
+    51.33,
+    47.83,
+    53.33,
+    52.67
+   ],
+   "sort_origin_tile": [
+    52.33,
+    52.67
+   ],
+   "sort_y_px128": 6742,
+   "blocked": [
+    [
+     52,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "LMP-03",
+   "category": "LMP",
+   "name": "Lamp post 3",
+   "ref_px_box": [
+    700,
+    485,
+    745,
+    640
+   ],
+   "tile_box": [
+    40.0,
+    53.0,
+    41.5,
+    58.17
+   ],
+   "sort_origin_tile": [
+    40.75,
+    58.17
+   ],
+   "sort_y_px128": 7446,
+   "blocked": [
+    [
+     40,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "LMP-04",
+   "category": "LMP",
+   "name": "Lamp post 4",
+   "ref_px_box": [
+    1030,
+    490,
+    1080,
+    635
+   ],
+   "tile_box": [
+    51.0,
+    53.17,
+    52.67,
+    58.0
+   ],
+   "sort_origin_tile": [
+    51.84,
+    58.0
+   ],
+   "sort_y_px128": 7424,
+   "blocked": [
+    [
+     51,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "LMP-05",
+   "category": "LMP",
+   "name": "Lamp post 5",
+   "ref_px_box": [
+    730,
+    685,
+    775,
+    815
+   ],
+   "tile_box": [
+    41.0,
+    59.67,
+    42.5,
+    64.0
+   ],
+   "sort_origin_tile": [
+    41.75,
+    64.0
+   ],
+   "sort_y_px128": 8192,
+   "blocked": [
+    [
+     41,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "LMP-06",
+   "category": "LMP",
+   "name": "Lamp post 6",
+   "ref_px_box": [
+    990,
+    685,
+    1050,
+    812
+   ],
+   "tile_box": [
+    49.67,
+    59.67,
+    51.67,
+    63.9
+   ],
+   "sort_origin_tile": [
+    50.67,
+    63.9
+   ],
+   "sort_y_px128": 8179,
+   "blocked": [
+    [
+     50,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "BAN-01",
+   "category": "BAN",
+   "name": "Banner 1",
+   "ref_px_box": [
+    630,
+    360,
+    665,
+    430
+   ],
+   "tile_box": [
+    37.67,
+    48.83,
+    38.83,
+    51.17
+   ],
+   "sort_origin_tile": [
+    38.25,
+    51.17
+   ],
+   "sort_y_px128": 6550,
+   "blocked": []
+  },
+  {
+   "id": "BAN-02",
+   "category": "BAN",
+   "name": "Banner 2",
+   "ref_px_box": [
+    1070,
+    355,
+    1100,
+    425
+   ],
+   "tile_box": [
+    52.33,
+    48.67,
+    53.33,
+    51.0
+   ],
+   "sort_origin_tile": [
+    52.83,
+    51.0
+   ],
+   "sort_y_px128": 6528,
+   "blocked": []
+  },
+  {
+   "id": "BAN-03",
+   "category": "BAN",
+   "name": "Banner 3",
+   "ref_px_box": [
+    690,
+    520,
+    725,
+    590
+   ],
+   "tile_box": [
+    39.67,
+    54.17,
+    40.83,
+    56.5
+   ],
+   "sort_origin_tile": [
+    40.25,
+    56.5
+   ],
+   "sort_y_px128": 7232,
+   "blocked": []
+  },
+  {
+   "id": "BAN-04",
+   "category": "BAN",
+   "name": "Banner 4",
+   "ref_px_box": [
+    1050,
+    520,
+    1085,
+    590
+   ],
+   "tile_box": [
+    51.67,
+    54.17,
+    52.83,
+    56.5
+   ],
+   "sort_origin_tile": [
+    52.25,
+    56.5
+   ],
+   "sort_y_px128": 7232,
+   "blocked": []
+  },
+  {
+   "id": "BAN-05",
+   "category": "BAN",
+   "name": "Banner 5",
+   "ref_px_box": [
+    720,
+    700,
+    755,
+    760
+   ],
+   "tile_box": [
+    40.67,
+    60.17,
+    41.83,
+    62.17
+   ],
+   "sort_origin_tile": [
+    41.25,
+    62.17
+   ],
+   "sort_y_px128": 7958,
+   "blocked": []
+  },
+  {
+   "id": "BAN-06",
+   "category": "BAN",
+   "name": "Banner 6",
+   "ref_px_box": [
+    985,
+    700,
+    1020,
+    760
+   ],
+   "tile_box": [
+    49.5,
+    60.17,
+    50.67,
+    62.17
+   ],
+   "sort_origin_tile": [
+    50.09,
+    62.17
+   ],
+   "sort_y_px128": 7958,
+   "blocked": []
+  },
+  {
+   "id": "BAN-07",
+   "category": "BAN",
+   "name": "Banner 7",
+   "ref_px_box": [
+    120,
+    50,
+    155,
+    120
+   ],
+   "tile_box": [
+    20.67,
+    38.5,
+    21.83,
+    40.83
+   ],
+   "sort_origin_tile": [
+    21.25,
+    40.83
+   ],
+   "sort_y_px128": 5226,
+   "blocked": []
+  },
+  {
+   "id": "BAN-08",
+   "category": "BAN",
+   "name": "Banner 8",
+   "ref_px_box": [
+    295,
+    55,
+    335,
+    125
+   ],
+   "tile_box": [
+    26.5,
+    38.67,
+    27.83,
+    41.0
+   ],
+   "sort_origin_tile": [
+    27.16,
+    41.0
+   ],
+   "sort_y_px128": 5248,
+   "blocked": []
+  },
+  {
+   "id": "BAN-09",
+   "category": "BAN",
+   "name": "Banner 9",
+   "ref_px_box": [
+    775,
+    800,
+    805,
+    855
+   ],
+   "tile_box": [
+    42.5,
+    63.5,
+    43.5,
+    65.33
+   ],
+   "sort_origin_tile": [
+    43.0,
+    65.33
+   ],
+   "sort_y_px128": 8362,
+   "blocked": []
+  },
+  {
+   "id": "BAN-10",
+   "category": "BAN",
+   "name": "Banner 10",
+   "ref_px_box": [
+    960,
+    795,
+    990,
+    855
+   ],
+   "tile_box": [
+    48.67,
+    63.33,
+    49.67,
+    65.33
+   ],
+   "sort_origin_tile": [
+    49.17,
+    65.33
+   ],
+   "sort_y_px128": 8362,
+   "blocked": []
+  },
+  {
+   "id": "BEN-01",
+   "category": "BEN",
+   "name": "Bench in plaza island",
+   "ref_px_box": [
+    925,
+    590,
+    1045,
+    672
+   ],
+   "tile_box": [
+    47.5,
+    56.5,
+    51.5,
+    59.23
+   ],
+   "sort_origin_tile": [
+    49.5,
+    59.23
+   ],
+   "sort_y_px128": 7581,
+   "blocked": [
+    [
+     47,
+     58
+    ],
+    [
+     48,
+     58
+    ],
+    [
+     49,
+     58
+    ],
+    [
+     50,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "BEN-02",
+   "category": "BEN",
+   "name": "Bench on the north path",
+   "ref_px_box": [
+    788,
+    62,
+    865,
+    108
+   ],
+   "tile_box": [
+    42.93,
+    38.9,
+    45.5,
+    40.43
+   ],
+   "sort_origin_tile": [
+    44.22,
+    40.33
+   ],
+   "sort_y_px128": 5162,
+   "blocked": [
+    [
+     43,
+     39
+    ],
+    [
+     44,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "PLT-01",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 1",
+   "ref_px_box": [
+    800,
+    345,
+    835,
+    385
+   ],
+   "tile_box": [
+    43.33,
+    48.33,
+    44.5,
+    49.67
+   ],
+   "sort_origin_tile": [
+    43.91,
+    49.67
+   ],
+   "sort_y_px128": 6358,
+   "blocked": [
+    [
+     43,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-02",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 2",
+   "ref_px_box": [
+    905,
+    345,
+    940,
+    385
+   ],
+   "tile_box": [
+    46.83,
+    48.33,
+    48.0,
+    49.67
+   ],
+   "sort_origin_tile": [
+    47.41,
+    49.67
+   ],
+   "sort_y_px128": 6358,
+   "blocked": [
+    [
+     47,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-03",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 3",
+   "ref_px_box": [
+    695,
+    340,
+    800,
+    390
+   ],
+   "tile_box": [
+    39.83,
+    48.17,
+    43.33,
+    49.83
+   ],
+   "sort_origin_tile": [
+    41.58,
+    49.83
+   ],
+   "sort_y_px128": 6378,
+   "blocked": [
+    [
+     40,
+     49
+    ],
+    [
+     41,
+     49
+    ],
+    [
+     42,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-04",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 4",
+   "ref_px_box": [
+    950,
+    340,
+    1045,
+    395
+   ],
+   "tile_box": [
+    48.33,
+    48.17,
+    51.5,
+    50.0
+   ],
+   "sort_origin_tile": [
+    49.91,
+    50.0
+   ],
+   "sort_y_px128": 6400,
+   "blocked": [
+    [
+     48,
+     49
+    ],
+    [
+     49,
+     49
+    ],
+    [
+     50,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-05",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 5",
+   "ref_px_box": [
+    90,
+    595,
+    170,
+    635
+   ],
+   "tile_box": [
+    19.67,
+    56.67,
+    22.33,
+    58.0
+   ],
+   "sort_origin_tile": [
+    21.0,
+    58.0
+   ],
+   "sort_y_px128": 7424,
+   "blocked": [
+    [
+     20,
+     57
+    ],
+    [
+     21,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "PLT-06",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 6",
+   "ref_px_box": [
+    360,
+    385,
+    445,
+    410
+   ],
+   "tile_box": [
+    28.67,
+    49.67,
+    31.5,
+    50.5
+   ],
+   "sort_origin_tile": [
+    30.09,
+    50.5
+   ],
+   "sort_y_px128": 6464,
+   "blocked": []
+  },
+  {
+   "id": "PLT-07",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 7",
+   "ref_px_box": [
+    445,
+    485,
+    530,
+    520
+   ],
+   "tile_box": [
+    31.5,
+    53.0,
+    34.33,
+    54.17
+   ],
+   "sort_origin_tile": [
+    32.91,
+    54.17
+   ],
+   "sort_y_px128": 6934,
+   "blocked": [
+    [
+     31,
+     53
+    ],
+    [
+     32,
+     53
+    ],
+    [
+     33,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "PLT-08",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 8",
+   "ref_px_box": [
+    1150,
+    335,
+    1310,
+    360
+   ],
+   "tile_box": [
+    55.0,
+    48.0,
+    60.33,
+    48.83
+   ],
+   "sort_origin_tile": [
+    57.66,
+    48.83
+   ],
+   "sort_y_px128": 6250,
+   "blocked": [
+    [
+     55,
+     48
+    ],
+    [
+     56,
+     48
+    ],
+    [
+     57,
+     48
+    ],
+    [
+     58,
+     48
+    ],
+    [
+     59,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "PLT-09",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 9",
+   "ref_px_box": [
+    1200,
+    490,
+    1280,
+    520
+   ],
+   "tile_box": [
+    56.67,
+    53.17,
+    59.33,
+    54.17
+   ],
+   "sort_origin_tile": [
+    58.0,
+    54.17
+   ],
+   "sort_y_px128": 6934,
+   "blocked": [
+    [
+     57,
+     53
+    ],
+    [
+     58,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "PLT-10",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 10",
+   "ref_px_box": [
+    1115,
+    740,
+    1200,
+    775
+   ],
+   "tile_box": [
+    53.83,
+    61.5,
+    56.67,
+    62.67
+   ],
+   "sort_origin_tile": [
+    55.25,
+    62.67
+   ],
+   "sort_y_px128": 8022,
+   "blocked": [
+    [
+     55,
+     62
+    ],
+    [
+     56,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "PLT-11",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 11",
+   "ref_px_box": [
+    775,
+    785,
+    810,
+    805
+   ],
+   "tile_box": [
+    42.5,
+    63.0,
+    43.67,
+    63.67
+   ],
+   "sort_origin_tile": [
+    43.09,
+    63.67
+   ],
+   "sort_y_px128": 8150,
+   "blocked": [
+    [
+     42,
+     63
+    ],
+    [
+     43,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "PLT-12",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 12",
+   "ref_px_box": [
+    960,
+    780,
+    995,
+    805
+   ],
+   "tile_box": [
+    48.67,
+    62.83,
+    49.83,
+    63.67
+   ],
+   "sort_origin_tile": [
+    49.25,
+    63.67
+   ],
+   "sort_y_px128": 8150,
+   "blocked": [
+    [
+     49,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "PLT-13",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 13",
+   "ref_px_box": [
+    395,
+    660,
+    425,
+    690
+   ],
+   "tile_box": [
+    29.83,
+    58.83,
+    30.83,
+    59.83
+   ],
+   "sort_origin_tile": [
+    30.33,
+    59.83
+   ],
+   "sort_y_px128": 7658,
+   "blocked": []
+  },
+  {
+   "id": "PLT-14",
+   "category": "PLT",
+   "name": "Planter, bed or hedge 14",
+   "ref_px_box": [
+    1105,
+    700,
+    1190,
+    740
+   ],
+   "tile_box": [
+    53.5,
+    60.17,
+    56.33,
+    61.5
+   ],
+   "sort_origin_tile": [
+    54.91,
+    61.5
+   ],
+   "sort_y_px128": 7872,
+   "blocked": [
+    [
+     53,
+     60
+    ],
+    [
+     54,
+     60
+    ],
+    [
+     55,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "ISL-01",
+   "category": "ISL",
+   "name": "Planted plaza island 1",
+   "ref_px_box": [
+    735,
+    615,
+    845,
+    710
+   ],
+   "tile_box": [
+    41.17,
+    57.33,
+    44.83,
+    60.5
+   ],
+   "sort_origin_tile": [
+    43.0,
+    60.5
+   ],
+   "sort_y_px128": 7744,
+   "blocked": [
+    [
+     41,
+     58
+    ],
+    [
+     42,
+     58
+    ],
+    [
+     43,
+     58
+    ],
+    [
+     41,
+     59
+    ],
+    [
+     42,
+     59
+    ],
+    [
+     43,
+     59
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     42,
+     57
+    ],
+    [
+     44,
+     58
+    ],
+    [
+     44,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "ISL-02",
+   "category": "ISL",
+   "name": "Planted plaza island 2",
+   "ref_px_box": [
+    925,
+    585,
+    1050,
+    690
+   ],
+   "tile_box": [
+    47.5,
+    56.33,
+    51.67,
+    59.83
+   ],
+   "sort_origin_tile": [
+    49.59,
+    59.83
+   ],
+   "sort_y_px128": 7658,
+   "blocked": [
+    [
+     47,
+     56
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     49,
+     56
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     51,
+     56
+    ],
+    [
+     47,
+     57
+    ],
+    [
+     48,
+     57
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     51,
+     58
+    ],
+    [
+     47,
+     59
+    ],
+    [
+     48,
+     59
+    ],
+    [
+     49,
+     59
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     51,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "ISL-03",
+   "category": "ISL",
+   "name": "Planted plaza island 3",
+   "ref_px_box": [
+    555,
+    555,
+    605,
+    615
+   ],
+   "tile_box": [
+    35.17,
+    55.33,
+    36.83,
+    57.33
+   ],
+   "sort_origin_tile": [
+    36.0,
+    57.33
+   ],
+   "sort_y_px128": 7338,
+   "blocked": [
+    [
+     35,
+     55
+    ],
+    [
+     36,
+     55
+    ],
+    [
+     35,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "ISL-04",
+   "category": "ISL",
+   "name": "Planted plaza island 4",
+   "ref_px_box": [
+    755,
+    565,
+    835,
+    620
+   ],
+   "tile_box": [
+    41.83,
+    55.67,
+    44.5,
+    57.5
+   ],
+   "sort_origin_tile": [
+    43.16,
+    57.5
+   ],
+   "sort_y_px128": 7360,
+   "blocked": [
+    [
+     42,
+     56
+    ],
+    [
+     43,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "ROK-01",
+   "category": "ROK",
+   "name": "Rock or boulder 1",
+   "ref_px_box": [
+    45,
+    195,
+    110,
+    250
+   ],
+   "tile_box": [
+    18.17,
+    43.33,
+    20.33,
+    45.17
+   ],
+   "sort_origin_tile": [
+    19.25,
+    45.17
+   ],
+   "sort_y_px128": 5782,
+   "blocked": [
+    [
+     19,
+     43
+    ],
+    [
+     19,
+     44
+    ],
+    [
+     18,
+     43
+    ],
+    [
+     18,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "ROK-02",
+   "category": "ROK",
+   "name": "Rock or boulder 2",
+   "ref_px_box": [
+    1180,
+    175,
+    1250,
+    205
+   ],
+   "tile_box": [
+    56.0,
+    42.67,
+    58.33,
+    43.67
+   ],
+   "sort_origin_tile": [
+    57.16,
+    43.67
+   ],
+   "sort_y_px128": 5590,
+   "blocked": [
+    [
+     56,
+     43
+    ],
+    [
+     57,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "ROK-03",
+   "category": "ROK",
+   "name": "Rock or boulder 3",
+   "ref_px_box": [
+    1235,
+    90,
+    1285,
+    125
+   ],
+   "tile_box": [
+    57.83,
+    39.83,
+    59.5,
+    41.0
+   ],
+   "sort_origin_tile": [
+    58.66,
+    41.0
+   ],
+   "sort_y_px128": 5248,
+   "blocked": [
+    [
+     58,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "ROK-04",
+   "category": "ROK",
+   "name": "Rock or boulder 4",
+   "ref_px_box": [
+    1395,
+    285,
+    1450,
+    335
+   ],
+   "tile_box": [
+    63.17,
+    46.33,
+    65.0,
+    48.0
+   ],
+   "sort_origin_tile": [
+    64.09,
+    48.0
+   ],
+   "sort_y_px128": 6144,
+   "blocked": [
+    [
+     63,
+     46
+    ],
+    [
+     64,
+     46
+    ],
+    [
+     63,
+     47
+    ],
+    [
+     64,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-05",
+   "category": "ROK",
+   "name": "Rock or boulder 5",
+   "ref_px_box": [
+    1330,
+    300,
+    1400,
+    345
+   ],
+   "tile_box": [
+    61.0,
+    46.83,
+    63.33,
+    48.33
+   ],
+   "sort_origin_tile": [
+    62.16,
+    48.33
+   ],
+   "sort_y_px128": 6186,
+   "blocked": [
+    [
+     61,
+     47
+    ],
+    [
+     62,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-06",
+   "category": "ROK",
+   "name": "Rock or boulder 6",
+   "ref_px_box": [
+    1295,
+    295,
+    1340,
+    335
+   ],
+   "tile_box": [
+    59.83,
+    46.67,
+    61.33,
+    48.0
+   ],
+   "sort_origin_tile": [
+    60.58,
+    48.0
+   ],
+   "sort_y_px128": 6144,
+   "blocked": [
+    [
+     60,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-07",
+   "category": "ROK",
+   "name": "Rock or boulder 7",
+   "ref_px_box": [
+    1480,
+    230,
+    1530,
+    300
+   ],
+   "tile_box": [
+    66.0,
+    44.5,
+    67.67,
+    46.83
+   ],
+   "sort_origin_tile": [
+    66.84,
+    46.83
+   ],
+   "sort_y_px128": 5994,
+   "blocked": [
+    [
+     66,
+     44
+    ],
+    [
+     67,
+     44
+    ],
+    [
+     66,
+     45
+    ],
+    [
+     67,
+     45
+    ],
+    [
+     66,
+     46
+    ],
+    [
+     67,
+     46
+    ]
+   ]
+  },
+  {
+   "id": "ROK-08",
+   "category": "ROK",
+   "name": "Rock or boulder 8",
+   "ref_px_box": [
+    1330,
+    350,
+    1360,
+    400
+   ],
+   "tile_box": [
+    61.0,
+    48.5,
+    62.0,
+    50.17
+   ],
+   "sort_origin_tile": [
+    61.5,
+    50.17
+   ],
+   "sort_y_px128": 6422,
+   "blocked": [
+    [
+     61,
+     48
+    ],
+    [
+     61,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "ROK-09",
+   "category": "ROK",
+   "name": "Rock or boulder 9",
+   "ref_px_box": [
+    1330,
+    617,
+    1385,
+    675
+   ],
+   "tile_box": [
+    61.0,
+    57.4,
+    62.83,
+    59.33
+   ],
+   "sort_origin_tile": [
+    61.91,
+    59.33
+   ],
+   "sort_y_px128": 7594,
+   "blocked": [
+    [
+     61,
+     57
+    ],
+    [
+     62,
+     57
+    ],
+    [
+     61,
+     58
+    ],
+    [
+     62,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "ROK-10",
+   "category": "ROK",
+   "name": "Rock or boulder 10",
+   "ref_px_box": [
+    1490,
+    635,
+    1535,
+    670
+   ],
+   "tile_box": [
+    66.33,
+    58.0,
+    67.83,
+    59.17
+   ],
+   "sort_origin_tile": [
+    67.08,
+    59.17
+   ],
+   "sort_y_px128": 7574,
+   "blocked": [
+    [
+     66,
+     58
+    ],
+    [
+     67,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "ROK-11",
+   "category": "ROK",
+   "name": "Rock or boulder 11",
+   "ref_px_box": [
+    1310,
+    690,
+    1350,
+    740
+   ],
+   "tile_box": [
+    60.33,
+    59.83,
+    61.67,
+    61.5
+   ],
+   "sort_origin_tile": [
+    61.0,
+    61.5
+   ],
+   "sort_y_px128": 7872,
+   "blocked": [
+    [
+     60,
+     60
+    ],
+    [
+     61,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "ROK-12",
+   "category": "ROK",
+   "name": "Rock or boulder 12",
+   "ref_px_box": [
+    1490,
+    730,
+    1530,
+    770
+   ],
+   "tile_box": [
+    66.33,
+    61.17,
+    67.67,
+    62.5
+   ],
+   "sort_origin_tile": [
+    67.0,
+    62.5
+   ],
+   "sort_y_px128": 8000,
+   "blocked": [
+    [
+     66,
+     61
+    ]
+   ]
+  },
+  {
+   "id": "ROK-13",
+   "category": "ROK",
+   "name": "Rock or boulder 13",
+   "ref_px_box": [
+    1250,
+    770,
+    1300,
+    820
+   ],
+   "tile_box": [
+    58.33,
+    62.5,
+    60.0,
+    64.17
+   ],
+   "sort_origin_tile": [
+    59.16,
+    64.17
+   ],
+   "sort_y_px128": 8214,
+   "blocked": [
+    [
+     58,
+     63
+    ],
+    [
+     59,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "ROK-14",
+   "category": "ROK",
+   "name": "Rock or boulder 14",
+   "ref_px_box": [
+    1290,
+    810,
+    1350,
+    860
+   ],
+   "tile_box": [
+    59.67,
+    63.83,
+    61.67,
+    65.5
+   ],
+   "sort_origin_tile": [
+    60.67,
+    65.5
+   ],
+   "sort_y_px128": 8384,
+   "blocked": [
+    [
+     60,
+     64
+    ],
+    [
+     61,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "ROK-15",
+   "category": "ROK",
+   "name": "Rock or boulder 15",
+   "ref_px_box": [
+    1320,
+    870,
+    1370,
+    930
+   ],
+   "tile_box": [
+    60.67,
+    65.83,
+    62.33,
+    67.83
+   ],
+   "sort_origin_tile": [
+    61.5,
+    67.83
+   ],
+   "sort_y_px128": 8682,
+   "blocked": [
+    [
+     61,
+     66
+    ],
+    [
+     61,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "ROK-16",
+   "category": "ROK",
+   "name": "Rock or boulder 16",
+   "ref_px_box": [
+    1445,
+    900,
+    1510,
+    941
+   ],
+   "tile_box": [
+    64.83,
+    66.83,
+    67.0,
+    68.2
+   ],
+   "sort_origin_tile": [
+    65.91,
+    68.2
+   ],
+   "sort_y_px128": 8730,
+   "blocked": [
+    [
+     65,
+     67
+    ],
+    [
+     66,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "ROK-17",
+   "category": "ROK",
+   "name": "Rock or boulder 17",
+   "ref_px_box": [
+    1510,
+    820,
+    1560,
+    870
+   ],
+   "tile_box": [
+    67.0,
+    64.17,
+    68.67,
+    65.83
+   ],
+   "sort_origin_tile": [
+    67.84,
+    65.83
+   ],
+   "sort_y_px128": 8426,
+   "blocked": [
+    [
+     67,
+     64
+    ],
+    [
+     68,
+     64
+    ],
+    [
+     67,
+     65
+    ],
+    [
+     68,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "ROK-18",
+   "category": "ROK",
+   "name": "Rock or boulder 18",
+   "ref_px_box": [
+    1475,
+    845,
+    1520,
+    880
+   ],
+   "tile_box": [
+    65.83,
+    65.0,
+    67.33,
+    66.17
+   ],
+   "sort_origin_tile": [
+    66.58,
+    66.17
+   ],
+   "sort_y_px128": 8470,
+   "blocked": [
+    [
+     66,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "ROK-19",
+   "category": "ROK",
+   "name": "Rock or boulder 19",
+   "ref_px_box": [
+    1600,
+    410,
+    1640,
+    440
+   ],
+   "tile_box": [
+    70.0,
+    50.5,
+    71.33,
+    51.5
+   ],
+   "sort_origin_tile": [
+    70.66,
+    51.5
+   ],
+   "sort_y_px128": 6592,
+   "blocked": [
+    [
+     70,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "ROK-20",
+   "category": "ROK",
+   "name": "Rock or boulder 20",
+   "ref_px_box": [
+    1235,
+    715,
+    1290,
+    740
+   ],
+   "tile_box": [
+    57.83,
+    60.67,
+    59.67,
+    61.5
+   ],
+   "sort_origin_tile": [
+    58.75,
+    61.5
+   ],
+   "sort_y_px128": 7872,
+   "blocked": []
+  },
+  {
+   "id": "PRP-01",
+   "category": "PRP",
+   "name": "cafe table A with umbrella and 2 chairs",
+   "ref_px_box": [
+    285,
+    610,
+    360,
+    690
+   ],
+   "tile_box": [
+    26.17,
+    57.17,
+    28.67,
+    59.83
+   ],
+   "sort_origin_tile": [
+    27.42,
+    59.83
+   ],
+   "sort_y_px128": 7658,
+   "blocked": [
+    [
+     26,
+     57
+    ],
+    [
+     27,
+     57
+    ],
+    [
+     28,
+     57
+    ],
+    [
+     26,
+     58
+    ],
+    [
+     27,
+     58
+    ],
+    [
+     28,
+     58
+    ],
+    [
+     26,
+     59
+    ],
+    [
+     27,
+     59
+    ],
+    [
+     28,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "PRP-02",
+   "category": "PRP",
+   "name": "cafe table B with 2 chairs and drink",
+   "ref_px_box": [
+    365,
+    670,
+    445,
+    735
+   ],
+   "tile_box": [
+    28.83,
+    59.17,
+    31.5,
+    61.33
+   ],
+   "sort_origin_tile": [
+    30.16,
+    61.33
+   ],
+   "sort_y_px128": 7850,
+   "blocked": [
+    [
+     29,
+     59
+    ],
+    [
+     30,
+     59
+    ],
+    [
+     29,
+     60
+    ],
+    [
+     30,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-03",
+   "category": "PRP",
+   "name": "cafe table C with umbrella and 2 chairs",
+   "ref_px_box": [
+    510,
+    650,
+    590,
+    735
+   ],
+   "tile_box": [
+    33.67,
+    58.5,
+    36.33,
+    61.33
+   ],
+   "sort_origin_tile": [
+    35.0,
+    61.33
+   ],
+   "sort_y_px128": 7850,
+   "blocked": [
+    [
+     34,
+     58
+    ],
+    [
+     35,
+     58
+    ],
+    [
+     34,
+     59
+    ],
+    [
+     35,
+     59
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     35,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-04",
+   "category": "PRP",
+   "name": "market produce crate stand",
+   "ref_px_box": [
+    255,
+    545,
+    330,
+    595
+   ],
+   "tile_box": [
+    25.17,
+    55.0,
+    27.67,
+    56.67
+   ],
+   "sort_origin_tile": [
+    26.42,
+    56.67
+   ],
+   "sort_y_px128": 7254,
+   "blocked": [
+    [
+     25,
+     55
+    ],
+    [
+     26,
+     55
+    ],
+    [
+     27,
+     55
+    ],
+    [
+     25,
+     56
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     27,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "PRP-05",
+   "category": "PRP",
+   "name": "stall produce counter",
+   "ref_px_box": [
+    590,
+    640,
+    700,
+    705
+   ],
+   "tile_box": [
+    36.33,
+    58.17,
+    40.0,
+    60.33
+   ],
+   "sort_origin_tile": [
+    38.16,
+    60.33
+   ],
+   "sort_y_px128": 7722,
+   "blocked": [
+    [
+     36,
+     58
+    ],
+    [
+     37,
+     58
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     39,
+     58
+    ],
+    [
+     36,
+     59
+    ],
+    [
+     37,
+     59
+    ],
+    [
+     38,
+     59
+    ],
+    [
+     39,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "PRP-06",
+   "category": "PRP",
+   "name": "barrel by the hut",
+   "ref_px_box": [
+    1500,
+    740,
+    1535,
+    780
+   ],
+   "tile_box": [
+    66.67,
+    61.5,
+    67.83,
+    62.83
+   ],
+   "sort_origin_tile": [
+    67.25,
+    62.83
+   ],
+   "sort_y_px128": 8042,
+   "blocked": [
+    [
+     67,
+     61
+    ],
+    [
+     67,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "PRP-07",
+   "category": "PRP",
+   "name": "bicycle against house F",
+   "ref_px_box": [
+    1225,
+    690,
+    1280,
+    730
+   ],
+   "tile_box": [
+    57.5,
+    59.83,
+    59.33,
+    61.17
+   ],
+   "sort_origin_tile": [
+    58.41,
+    61.17
+   ],
+   "sort_y_px128": 7830,
+   "blocked": [
+    [
+     57,
+     60
+    ],
+    [
+     58,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-08",
+   "category": "PRP",
+   "name": "monument torch left",
+   "ref_px_box": [
+    130,
+    40,
+    150,
+    60
+   ],
+   "tile_box": [
+    21.0,
+    38.17,
+    21.67,
+    38.83
+   ],
+   "sort_origin_tile": [
+    21.34,
+    38.83
+   ],
+   "sort_y_px128": 4970,
+   "blocked": []
+  },
+  {
+   "id": "PRP-09",
+   "category": "PRP",
+   "name": "monument torch right",
+   "ref_px_box": [
+    305,
+    45,
+    325,
+    65
+   ],
+   "tile_box": [
+    26.83,
+    38.33,
+    27.5,
+    39.0
+   ],
+   "sort_origin_tile": [
+    27.16,
+    39.0
+   ],
+   "sort_y_px128": 4992,
+   "blocked": []
+  },
+  {
+   "id": "EMB-01",
+   "category": "EMB",
+   "name": "Tamer Center hex emblem",
+   "ref_px_box": [
+    865,
+    175,
+    935,
+    245
+   ],
+   "tile_box": [
+    45.5,
+    42.67,
+    47.83,
+    45.0
+   ],
+   "sort_origin_tile": [
+    46.66,
+    45.0
+   ],
+   "sort_y_px128": 5760,
+   "blocked": []
+  },
+  {
+   "id": "EMB-02",
+   "category": "EMB",
+   "name": "TAMER CENTER sign board",
+   "ref_px_box": [
+    770,
+    282,
+    960,
+    322
+   ],
+   "tile_box": [
+    42.33,
+    46.23,
+    48.67,
+    47.57
+   ],
+   "sort_origin_tile": [
+    45.5,
+    47.57
+   ],
+   "sort_y_px128": 6089,
+   "blocked": []
+  },
+  {
+   "id": "EMB-03",
+   "category": "EMB",
+   "name": "market hex emblem",
+   "ref_px_box": [
+    165,
+    475,
+    235,
+    535
+   ],
+   "tile_box": [
+    22.17,
+    52.67,
+    24.5,
+    54.67
+   ],
+   "sort_origin_tile": [
+    23.34,
+    54.67
+   ],
+   "sort_y_px128": 6998,
+   "blocked": []
+  },
+  {
+   "id": "EMB-04",
+   "category": "EMB",
+   "name": "cafe cup sign",
+   "ref_px_box": [
+    435,
+    550,
+    495,
+    595
+   ],
+   "tile_box": [
+    31.17,
+    55.17,
+    33.17,
+    56.67
+   ],
+   "sort_origin_tile": [
+    32.17,
+    56.67
+   ],
+   "sort_y_px128": 7254,
+   "blocked": []
+  },
+  {
+   "id": "EMB-05",
+   "category": "EMB",
+   "name": "arch hex emblem",
+   "ref_px_box": [
+    850,
+    755,
+    910,
+    805
+   ],
+   "tile_box": [
+    45.0,
+    62.0,
+    47.0,
+    63.67
+   ],
+   "sort_origin_tile": [
+    46.0,
+    63.67
+   ],
+   "sort_y_px128": 8150,
+   "blocked": []
+  },
+  {
+   "id": "EMB-06",
+   "category": "EMB",
+   "name": "cave emblem",
+   "ref_px_box": [
+    1495,
+    15,
+    1545,
+    55
+   ],
+   "tile_box": [
+    66.5,
+    37.33,
+    68.17,
+    38.67
+   ],
+   "sort_origin_tile": [
+    67.34,
+    38.67
+   ],
+   "sort_y_px128": 4950,
+   "blocked": []
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "TRE-01",
+   "category": "TRE",
+   "name": "Tree crown 1",
+   "ref_px_box": [
+    80,
+    0,
+    200,
+    90
+   ],
+   "tile_box": [
+    19.33,
+    36.83,
+    23.33,
+    39.83
+   ],
+   "sort_origin_tile": [
+    21.33,
+    39.83
+   ],
+   "sort_y_px128": 5098
+  },
+  {
+   "id": "TRE-02",
+   "category": "TRE",
+   "name": "Tree crown 2",
+   "ref_px_box": [
+    330,
+    0,
+    440,
+    90
+   ],
+   "tile_box": [
+    27.67,
+    36.83,
+    31.33,
+    39.83
+   ],
+   "sort_origin_tile": [
+    29.5,
+    39.83
+   ],
+   "sort_y_px128": 5098
+  },
+  {
+   "id": "TRE-03",
+   "category": "TRE",
+   "name": "Tree crown 3",
+   "ref_px_box": [
+    555,
+    0,
+    780,
+    90
+   ],
+   "tile_box": [
+    35.17,
+    36.83,
+    42.67,
+    39.83
+   ],
+   "sort_origin_tile": [
+    38.92,
+    39.83
+   ],
+   "sort_y_px128": 5098
+  },
+  {
+   "id": "TRE-04",
+   "category": "TRE",
+   "name": "Tree crown 4",
+   "ref_px_box": [
+    900,
+    0,
+    1050,
+    110
+   ],
+   "tile_box": [
+    46.67,
+    36.83,
+    51.67,
+    40.5
+   ],
+   "sort_origin_tile": [
+    49.17,
+    40.5
+   ],
+   "sort_y_px128": 5184
+  },
+  {
+   "id": "TRE-05",
+   "category": "TRE",
+   "name": "Tree crown 5",
+   "ref_px_box": [
+    1050,
+    0,
+    1160,
+    60
+   ],
+   "tile_box": [
+    51.67,
+    36.83,
+    55.33,
+    38.83
+   ],
+   "sort_origin_tile": [
+    53.5,
+    38.83
+   ],
+   "sort_y_px128": 4970
+  },
+  {
+   "id": "TRE-06",
+   "category": "TRE",
+   "name": "Tree crown 6",
+   "ref_px_box": [
+    1200,
+    0,
+    1380,
+    115
+   ],
+   "tile_box": [
+    56.67,
+    36.83,
+    62.67,
+    40.67
+   ],
+   "sort_origin_tile": [
+    59.67,
+    40.67
+   ],
+   "sort_y_px128": 5206
+  },
+  {
+   "id": "TRE-07",
+   "category": "TRE",
+   "name": "Tree crown 7",
+   "ref_px_box": [
+    1340,
+    0,
+    1460,
+    120
+   ],
+   "tile_box": [
+    61.33,
+    36.83,
+    65.33,
+    40.83
+   ],
+   "sort_origin_tile": [
+    63.33,
+    40.83
+   ],
+   "sort_y_px128": 5226
+  },
+  {
+   "id": "TRE-08",
+   "category": "TRE",
+   "name": "Tree crown 8",
+   "ref_px_box": [
+    1590,
+    0,
+    1672,
+    60
+   ],
+   "tile_box": [
+    69.67,
+    36.83,
+    72.4,
+    38.83
+   ],
+   "sort_origin_tile": [
+    71.03,
+    38.83
+   ],
+   "sort_y_px128": 4970
+  },
+  {
+   "id": "TRE-09",
+   "category": "TRE",
+   "name": "Tree crown 9",
+   "ref_px_box": [
+    1560,
+    160,
+    1672,
+    290
+   ],
+   "tile_box": [
+    68.67,
+    42.17,
+    72.4,
+    46.5
+   ],
+   "sort_origin_tile": [
+    70.53,
+    46.5
+   ],
+   "sort_y_px128": 5952
+  },
+  {
+   "id": "TRE-10",
+   "category": "TRE",
+   "name": "Tree crown 10",
+   "ref_px_box": [
+    1340,
+    170,
+    1470,
+    290
+   ],
+   "tile_box": [
+    61.33,
+    42.5,
+    65.67,
+    46.5
+   ],
+   "sort_origin_tile": [
+    63.5,
+    46.5
+   ],
+   "sort_y_px128": 5952
+  },
+  {
+   "id": "TRE-11",
+   "category": "TRE",
+   "name": "Tree crown 11",
+   "ref_px_box": [
+    1575,
+    540,
+    1672,
+    640
+   ],
+   "tile_box": [
+    69.17,
+    54.83,
+    72.4,
+    58.17
+   ],
+   "sort_origin_tile": [
+    70.78,
+    58.17
+   ],
+   "sort_y_px128": 7446
+  },
+  {
+   "id": "TRE-12",
+   "category": "TRE",
+   "name": "Tree crown 12",
+   "ref_px_box": [
+    1560,
+    780,
+    1672,
+    941
+   ],
+   "tile_box": [
+    68.67,
+    62.83,
+    72.4,
+    68.2
+   ],
+   "sort_origin_tile": [
+    70.53,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-13",
+   "category": "TRE",
+   "name": "Tree crown 13",
+   "ref_px_box": [
+    550,
+    140,
+    700,
+    260
+   ],
+   "tile_box": [
+    35.0,
+    41.5,
+    40.0,
+    45.5
+   ],
+   "sort_origin_tile": [
+    37.5,
+    45.5
+   ],
+   "sort_y_px128": 5824
+  },
+  {
+   "id": "TRE-14",
+   "category": "TRE",
+   "name": "Tree crown 14",
+   "ref_px_box": [
+    1000,
+    110,
+    1145,
+    205
+   ],
+   "tile_box": [
+    50.0,
+    40.5,
+    54.83,
+    43.67
+   ],
+   "sort_origin_tile": [
+    52.41,
+    43.67
+   ],
+   "sort_y_px128": 5590
+  },
+  {
+   "id": "TRE-15",
+   "category": "TRE",
+   "name": "Tree crown 15",
+   "ref_px_box": [
+    0,
+    100,
+    110,
+    260
+   ],
+   "tile_box": [
+    16.67,
+    40.17,
+    20.33,
+    45.5
+   ],
+   "sort_origin_tile": [
+    18.5,
+    45.5
+   ],
+   "sort_y_px128": 5824
+  },
+  {
+   "id": "TRE-16",
+   "category": "TRE",
+   "name": "Tree crown 16",
+   "ref_px_box": [
+    0,
+    330,
+    160,
+    500
+   ],
+   "tile_box": [
+    16.67,
+    47.83,
+    22.0,
+    53.5
+   ],
+   "sort_origin_tile": [
+    19.34,
+    53.5
+   ],
+   "sort_y_px128": 6848
+  },
+  {
+   "id": "TRE-17",
+   "category": "TRE",
+   "name": "Tree crown 17",
+   "ref_px_box": [
+    0,
+    790,
+    175,
+    941
+   ],
+   "tile_box": [
+    16.67,
+    63.17,
+    22.5,
+    68.2
+   ],
+   "sort_origin_tile": [
+    19.59,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-18",
+   "category": "TRE",
+   "name": "Tree crown 18",
+   "ref_px_box": [
+    0,
+    500,
+    90,
+    620
+   ],
+   "tile_box": [
+    16.67,
+    53.5,
+    19.67,
+    57.5
+   ],
+   "sort_origin_tile": [
+    18.17,
+    57.5
+   ],
+   "sort_y_px128": 7360
+  },
+  {
+   "id": "TRE-19",
+   "category": "TRE",
+   "name": "Tree crown 19",
+   "ref_px_box": [
+    190,
+    820,
+    300,
+    941
+   ],
+   "tile_box": [
+    23.0,
+    64.17,
+    26.67,
+    68.2
+   ],
+   "sort_origin_tile": [
+    24.84,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-20",
+   "category": "TRE",
+   "name": "Tree crown 20",
+   "ref_px_box": [
+    310,
+    860,
+    420,
+    941
+   ],
+   "tile_box": [
+    27.0,
+    65.5,
+    30.67,
+    68.2
+   ],
+   "sort_origin_tile": [
+    28.84,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-21",
+   "category": "TRE",
+   "name": "Tree crown 21",
+   "ref_px_box": [
+    615,
+    790,
+    750,
+    920
+   ],
+   "tile_box": [
+    37.17,
+    63.17,
+    41.67,
+    67.5
+   ],
+   "sort_origin_tile": [
+    39.42,
+    67.5
+   ],
+   "sort_y_px128": 8640
+  },
+  {
+   "id": "TRE-22",
+   "category": "TRE",
+   "name": "Tree crown 22",
+   "ref_px_box": [
+    930,
+    860,
+    1100,
+    941
+   ],
+   "tile_box": [
+    47.67,
+    65.5,
+    53.33,
+    68.2
+   ],
+   "sort_origin_tile": [
+    50.5,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-23",
+   "category": "TRE",
+   "name": "Tree crown 23",
+   "ref_px_box": [
+    1150,
+    860,
+    1230,
+    941
+   ],
+   "tile_box": [
+    55.0,
+    65.5,
+    57.67,
+    68.2
+   ],
+   "sort_origin_tile": [
+    56.34,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-24",
+   "category": "TRE",
+   "name": "Tree crown 24",
+   "ref_px_box": [
+    1230,
+    800,
+    1330,
+    941
+   ],
+   "tile_box": [
+    57.67,
+    63.5,
+    61.0,
+    68.2
+   ],
+   "sort_origin_tile": [
+    59.34,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "TRE-25",
+   "category": "TRE",
+   "name": "Tree crown 25",
+   "ref_px_box": [
+    270,
+    515,
+    315,
+    575
+   ],
+   "tile_box": [
+    25.67,
+    54.0,
+    27.17,
+    56.0
+   ],
+   "sort_origin_tile": [
+    26.42,
+    56.0
+   ],
+   "sort_y_px128": 7168
+  },
+  {
+   "id": "TRE-26",
+   "category": "TRE",
+   "name": "Tree crown 26",
+   "ref_px_box": [
+    1585,
+    60,
+    1672,
+    160
+   ],
+   "tile_box": [
+    69.5,
+    38.83,
+    72.4,
+    42.17
+   ],
+   "sort_origin_tile": [
+    70.95,
+    42.17
+   ],
+   "sort_y_px128": 5398
+  },
+  {
+   "id": "SHR-01",
+   "category": "SHR",
+   "name": "Shrub mass 1",
+   "ref_px_box": [
+    710,
+    125,
+    810,
+    185
+   ],
+   "tile_box": [
+    40.33,
+    41.0,
+    43.67,
+    43.0
+   ],
+   "sort_origin_tile": [
+    42.0,
+    43.0
+   ],
+   "sort_y_px128": 5504
+  },
+  {
+   "id": "SHR-02",
+   "category": "SHR",
+   "name": "Shrub mass 2",
+   "ref_px_box": [
+    210,
+    235,
+    300,
+    300
+   ],
+   "tile_box": [
+    23.67,
+    44.67,
+    26.67,
+    46.83
+   ],
+   "sort_origin_tile": [
+    25.17,
+    46.83
+   ],
+   "sort_y_px128": 5994
+  },
+  {
+   "id": "SHR-03",
+   "category": "SHR",
+   "name": "Shrub mass 3",
+   "ref_px_box": [
+    480,
+    310,
+    560,
+    400
+   ],
+   "tile_box": [
+    32.67,
+    47.17,
+    35.33,
+    50.17
+   ],
+   "sort_origin_tile": [
+    34.0,
+    50.17
+   ],
+   "sort_y_px128": 6422
+  },
+  {
+   "id": "SHR-04",
+   "category": "SHR",
+   "name": "Shrub mass 4",
+   "ref_px_box": [
+    270,
+    280,
+    330,
+    330
+   ],
+   "tile_box": [
+    25.67,
+    46.17,
+    27.67,
+    47.83
+   ],
+   "sort_origin_tile": [
+    26.67,
+    47.83
+   ],
+   "sort_y_px128": 6122
+  },
+  {
+   "id": "SHR-05",
+   "category": "SHR",
+   "name": "Shrub mass 5",
+   "ref_px_box": [
+    555,
+    330,
+    620,
+    380
+   ],
+   "tile_box": [
+    35.17,
+    47.83,
+    37.33,
+    49.5
+   ],
+   "sort_origin_tile": [
+    36.25,
+    49.5
+   ],
+   "sort_y_px128": 6336
+  },
+  {
+   "id": "SHR-06",
+   "category": "SHR",
+   "name": "Shrub mass 6",
+   "ref_px_box": [
+    570,
+    560,
+    640,
+    610
+   ],
+   "tile_box": [
+    35.67,
+    55.5,
+    38.0,
+    57.17
+   ],
+   "sort_origin_tile": [
+    36.84,
+    57.17
+   ],
+   "sort_y_px128": 7318
+  },
+  {
+   "id": "SHR-07",
+   "category": "SHR",
+   "name": "Shrub mass 7",
+   "ref_px_box": [
+    1070,
+    520,
+    1110,
+    560
+   ],
+   "tile_box": [
+    52.33,
+    54.17,
+    53.67,
+    55.5
+   ],
+   "sort_origin_tile": [
+    53.0,
+    55.5
+   ],
+   "sort_y_px128": 7104
+  },
+  {
+   "id": "SHR-08",
+   "category": "SHR",
+   "name": "Shrub mass 8",
+   "ref_px_box": [
+    1070,
+    590,
+    1110,
+    640
+   ],
+   "tile_box": [
+    52.33,
+    56.5,
+    53.67,
+    58.17
+   ],
+   "sort_origin_tile": [
+    53.0,
+    58.17
+   ],
+   "sort_y_px128": 7446
+  },
+  {
+   "id": "SHR-09",
+   "category": "SHR",
+   "name": "Shrub mass 9",
+   "ref_px_box": [
+    1210,
+    700,
+    1260,
+    730
+   ],
+   "tile_box": [
+    57.0,
+    60.17,
+    58.67,
+    61.17
+   ],
+   "sort_origin_tile": [
+    57.84,
+    61.17
+   ],
+   "sort_y_px128": 7830
+  },
+  {
+   "id": "SHR-10",
+   "category": "SHR",
+   "name": "Shrub mass 10",
+   "ref_px_box": [
+    50,
+    540,
+    110,
+    600
+   ],
+   "tile_box": [
+    18.33,
+    54.83,
+    20.33,
+    56.83
+   ],
+   "sort_origin_tile": [
+    19.33,
+    56.83
+   ],
+   "sort_y_px128": 7274
+  },
+  {
+   "id": "SHR-11",
+   "category": "SHR",
+   "name": "Shrub mass 11",
+   "ref_px_box": [
+    1200,
+    745,
+    1260,
+    800
+   ],
+   "tile_box": [
+    56.67,
+    61.67,
+    58.67,
+    63.5
+   ],
+   "sort_origin_tile": [
+    57.67,
+    63.5
+   ],
+   "sort_y_px128": 8128
+  },
+  {
+   "id": "SHR-12",
+   "category": "SHR",
+   "name": "Shrub mass 12",
+   "ref_px_box": [
+    800,
+    610,
+    860,
+    640
+   ],
+   "tile_box": [
+    43.33,
+    57.17,
+    45.33,
+    58.17
+   ],
+   "sort_origin_tile": [
+    44.33,
+    58.17
+   ],
+   "sort_y_px128": 7446
+  },
+  {
+   "id": "FLW-01",
+   "category": "FLW",
+   "name": "Flower patch 1",
+   "ref_px_box": [
+    1210,
+    100,
+    1260,
+    140
+   ],
+   "tile_box": [
+    57.0,
+    40.17,
+    58.67,
+    41.5
+   ],
+   "sort_origin_tile": [
+    57.84,
+    41.5
+   ],
+   "sort_y_px128": 5312
+  },
+  {
+   "id": "FLW-02",
+   "category": "FLW",
+   "name": "Flower patch 2",
+   "ref_px_box": [
+    1060,
+    225,
+    1095,
+    260
+   ],
+   "tile_box": [
+    52.0,
+    44.33,
+    53.17,
+    45.5
+   ],
+   "sort_origin_tile": [
+    52.59,
+    45.5
+   ],
+   "sort_y_px128": 5824
+  },
+  {
+   "id": "FLW-03",
+   "category": "FLW",
+   "name": "Flower patch 3",
+   "ref_px_box": [
+    35,
+    245,
+    95,
+    290
+   ],
+   "tile_box": [
+    17.83,
+    45.0,
+    19.83,
+    46.5
+   ],
+   "sort_origin_tile": [
+    18.83,
+    46.5
+   ],
+   "sort_y_px128": 5952
+  },
+  {
+   "id": "FLW-04",
+   "category": "FLW",
+   "name": "Flower patch 4",
+   "ref_px_box": [
+    545,
+    95,
+    600,
+    140
+   ],
+   "tile_box": [
+    34.83,
+    40.0,
+    36.67,
+    41.5
+   ],
+   "sort_origin_tile": [
+    35.75,
+    41.5
+   ],
+   "sort_y_px128": 5312
+  },
+  {
+   "id": "FLW-05",
+   "category": "FLW",
+   "name": "Flower patch 5",
+   "ref_px_box": [
+    940,
+    120,
+    995,
+    170
+   ],
+   "tile_box": [
+    48.0,
+    40.83,
+    49.83,
+    42.5
+   ],
+   "sort_origin_tile": [
+    48.91,
+    42.5
+   ],
+   "sort_y_px128": 5440
+  },
+  {
+   "id": "FLW-06",
+   "category": "FLW",
+   "name": "Flower patch 6",
+   "ref_px_box": [
+    860,
+    120,
+    915,
+    160
+   ],
+   "tile_box": [
+    45.33,
+    40.83,
+    47.17,
+    42.17
+   ],
+   "sort_origin_tile": [
+    46.25,
+    42.17
+   ],
+   "sort_y_px128": 5398
+  },
+  {
+   "id": "FLW-07",
+   "category": "FLW",
+   "name": "Flower patch 7",
+   "ref_px_box": [
+    500,
+    795,
+    560,
+    840
+   ],
+   "tile_box": [
+    33.33,
+    63.33,
+    35.33,
+    64.83
+   ],
+   "sort_origin_tile": [
+    34.33,
+    64.83
+   ],
+   "sort_y_px128": 8298
+  },
+  {
+   "id": "FLW-08",
+   "category": "FLW",
+   "name": "Flower patch 8",
+   "ref_px_box": [
+    730,
+    890,
+    790,
+    935
+   ],
+   "tile_box": [
+    41.0,
+    66.5,
+    43.0,
+    68.0
+   ],
+   "sort_origin_tile": [
+    42.0,
+    68.0
+   ],
+   "sort_y_px128": 8704
+  },
+  {
+   "id": "FLW-09",
+   "category": "FLW",
+   "name": "Flower patch 9",
+   "ref_px_box": [
+    1395,
+    190,
+    1430,
+    215
+   ],
+   "tile_box": [
+    63.17,
+    43.17,
+    64.33,
+    44.0
+   ],
+   "sort_origin_tile": [
+    63.75,
+    44.0
+   ],
+   "sort_y_px128": 5632
+  },
+  {
+   "id": "FLW-10",
+   "category": "FLW",
+   "name": "Flower patch 10",
+   "ref_px_box": [
+    1590,
+    640,
+    1630,
+    680
+   ],
+   "tile_box": [
+    69.67,
+    58.17,
+    71.0,
+    59.5
+   ],
+   "sort_origin_tile": [
+    70.34,
+    59.5
+   ],
+   "sort_y_px128": 7616
+  },
+  {
+   "id": "FLW-11",
+   "category": "FLW",
+   "name": "Flower patch 11",
+   "ref_px_box": [
+    1100,
+    700,
+    1130,
+    740
+   ],
+   "tile_box": [
+    53.33,
+    60.17,
+    54.33,
+    61.5
+   ],
+   "sort_origin_tile": [
+    53.83,
+    61.5
+   ],
+   "sort_y_px128": 7872
+  },
+  {
+   "id": "FLW-12",
+   "category": "FLW",
+   "name": "Flower patch 12",
+   "ref_px_box": [
+    1590,
+    495,
+    1640,
+    520
+   ],
+   "tile_box": [
+    69.67,
+    53.33,
+    71.33,
+    54.17
+   ],
+   "sort_origin_tile": [
+    70.5,
+    54.17
+   ],
+   "sort_y_px128": 6934
+  }
+ ],
+ "ambient_npcs": [
+  {
+   "id": "NPC-01",
+   "category": "NPC",
+   "name": "greeter at Tamer Center door",
+   "ref_px_box": [
+    792,
+    375,
+    828,
+    430
+   ],
+   "tile_box": [
+    43.07,
+    49.33,
+    44.27,
+    51.17
+   ],
+   "sort_origin_tile": [
+    43.67,
+    51.17
+   ],
+   "sort_y_px128": 6550,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    43,
+    51
+   ]
+  },
+  {
+   "id": "NPC-02",
+   "category": "NPC",
+   "name": "plaza walker",
+   "ref_px_box": [
+    992,
+    465,
+    1028,
+    520
+   ],
+   "tile_box": [
+    49.73,
+    52.33,
+    50.93,
+    54.17
+   ],
+   "sort_origin_tile": [
+    50.33,
+    54.17
+   ],
+   "sort_y_px128": 6934,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    50,
+    54
+   ]
+  },
+  {
+   "id": "NPC-03",
+   "category": "NPC",
+   "name": "hero in plaza centre",
+   "ref_px_box": [
+    852,
+    545,
+    888,
+    600
+   ],
+   "tile_box": [
+    45.07,
+    55.0,
+    46.27,
+    56.83
+   ],
+   "sort_origin_tile": [
+    45.67,
+    56.83
+   ],
+   "sort_y_px128": 7274,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    45,
+    56
+   ]
+  },
+  {
+   "id": "NPC-04",
+   "category": "NPC",
+   "name": "north path walker",
+   "ref_px_box": [
+    1150,
+    80,
+    1186,
+    135
+   ],
+   "tile_box": [
+    55.0,
+    39.5,
+    56.2,
+    41.33
+   ],
+   "sort_origin_tile": [
+    55.6,
+    41.33
+   ],
+   "sort_y_px128": 5290,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    55,
+    41
+   ]
+  },
+  {
+   "id": "NPC-05",
+   "category": "NPC",
+   "name": "bridge walker",
+   "ref_px_box": [
+    1407,
+    470,
+    1443,
+    525
+   ],
+   "tile_box": [
+    63.57,
+    52.5,
+    64.77,
+    54.33
+   ],
+   "sort_origin_tile": [
+    64.17,
+    54.33
+   ],
+   "sort_y_px128": 6954,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    64,
+    54
+   ]
+  },
+  {
+   "id": "NPC-06",
+   "category": "NPC",
+   "name": "cafe guest",
+   "ref_px_box": [
+    442,
+    660,
+    478,
+    715
+   ],
+   "tile_box": [
+    31.4,
+    58.83,
+    32.6,
+    60.67
+   ],
+   "sort_origin_tile": [
+    32.0,
+    60.67
+   ],
+   "sort_y_px128": 7766,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    32,
+    60
+   ]
+  },
+  {
+   "id": "NPC-07",
+   "category": "NPC",
+   "name": "stall vendor",
+   "ref_px_box": [
+    622,
+    615,
+    658,
+    670
+   ],
+   "tile_box": [
+    37.4,
+    57.33,
+    38.6,
+    59.17
+   ],
+   "sort_origin_tile": [
+    38.0,
+    59.17
+   ],
+   "sort_y_px128": 7574,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    38,
+    59
+   ]
+  },
+  {
+   "id": "NPC-08",
+   "category": "NPC",
+   "name": "stall customer",
+   "ref_px_box": [
+    594,
+    655,
+    630,
+    710
+   ],
+   "tile_box": [
+    36.47,
+    58.67,
+    37.67,
+    60.5
+   ],
+   "sort_origin_tile": [
+    37.07,
+    60.5
+   ],
+   "sort_y_px128": 7744,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    37,
+    60
+   ]
+  },
+  {
+   "id": "NPC-09",
+   "category": "NPC",
+   "name": "fisher on dock",
+   "ref_px_box": [
+    1422,
+    735,
+    1458,
+    790
+   ],
+   "tile_box": [
+    64.07,
+    61.33,
+    65.27,
+    63.17
+   ],
+   "sort_origin_tile": [
+    64.67,
+    63.17
+   ],
+   "sort_y_px128": 8086,
+   "function": "none (ambient placeholder; role TBD by DES)",
+   "blocked_tile": [
+    64,
+    63
+   ]
+  }
+ ],
+ "water": [
+  {
+   "id": "WTR-01",
+   "category": "WTR",
+   "name": "Waterfall upper",
+   "ref_px_box": [
+    1500,
+    185,
+    1600,
+    310
+   ],
+   "tile_box": [
+    66.67,
+    43.0,
+    70.0,
+    47.17
+   ],
+   "sort_origin_tile": [
+    68.34,
+    47.0
+   ],
+   "sort_y_px128": 6016
+  },
+  {
+   "id": "WTR-02",
+   "category": "WTR",
+   "name": "Waterfall lower with splash pool",
+   "ref_px_box": [
+    1390,
+    345,
+    1500,
+    450
+   ],
+   "tile_box": [
+    63.0,
+    48.33,
+    66.67,
+    51.83
+   ],
+   "sort_origin_tile": [
+    64.84,
+    51.67
+   ],
+   "sort_y_px128": 6614
+  },
+  {
+   "id": "WTR-03",
+   "category": "WTR",
+   "name": "River channel, full course (see water mask)",
+   "ref_px_box": [
+    1250,
+    350,
+    1672,
+    941
+   ],
+   "tile_box": [
+    58.33,
+    48.5,
+    72.4,
+    68.2
+   ],
+   "sort_origin_tile": [
+    65.37,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "WTR-04",
+   "category": "WTR",
+   "name": "Lily pad A",
+   "ref_px_box": [
+    1425,
+    665,
+    1465,
+    690
+   ],
+   "tile_box": [
+    64.17,
+    59.0,
+    65.5,
+    59.83
+   ],
+   "sort_origin_tile": [
+    64.84,
+    59.83
+   ],
+   "sort_y_px128": 7658
+  },
+  {
+   "id": "WTR-05",
+   "category": "WTR",
+   "name": "Lily pad B",
+   "ref_px_box": [
+    1305,
+    865,
+    1350,
+    890
+   ],
+   "tile_box": [
+    60.17,
+    65.67,
+    61.67,
+    66.5
+   ],
+   "sort_origin_tile": [
+    60.92,
+    66.5
+   ],
+   "sort_y_px128": 8512
+  },
+  {
+   "id": "WTR-06",
+   "category": "WTR",
+   "name": "Lily pad C",
+   "ref_px_box": [
+    1345,
+    895,
+    1385,
+    915
+   ],
+   "tile_box": [
+    61.5,
+    66.67,
+    62.83,
+    67.33
+   ],
+   "sort_origin_tile": [
+    62.16,
+    67.33
+   ],
+   "sort_y_px128": 8618
+  }
+ ],
+ "ground_zones": [
+  {
+   "id": "PTH-01",
+   "category": "PTH",
+   "name": "north loop path",
+   "ref_px_box": [
+    380,
+    95,
+    1150,
+    185
+   ],
+   "tile_box": [
+    29.33,
+    40.0,
+    55.0,
+    43.0
+   ],
+   "sort_origin_tile": [
+    42.16,
+    43.0
+   ],
+   "sort_y_px128": 5504
+  },
+  {
+   "id": "PTH-02",
+   "category": "PTH",
+   "name": "path from monument",
+   "ref_px_box": [
+    240,
+    100,
+    420,
+    190
+   ],
+   "tile_box": [
+    24.67,
+    40.17,
+    30.67,
+    43.17
+   ],
+   "sort_origin_tile": [
+    27.67,
+    43.17
+   ],
+   "sort_y_px128": 5526
+  },
+  {
+   "id": "PTH-03",
+   "category": "PTH",
+   "name": "path under stairs 0",
+   "ref_px_box": [
+    450,
+    100,
+    530,
+    190
+   ],
+   "tile_box": [
+    31.67,
+    40.17,
+    34.33,
+    43.17
+   ],
+   "sort_origin_tile": [
+    33.0,
+    43.17
+   ],
+   "sort_y_px128": 5526
+  },
+  {
+   "id": "PTH-04",
+   "category": "PTH",
+   "name": "cave approach path",
+   "ref_px_box": [
+    1330,
+    120,
+    1580,
+    200
+   ],
+   "tile_box": [
+    61.0,
+    40.83,
+    69.33,
+    43.5
+   ],
+   "sort_origin_tile": [
+    65.16,
+    43.5
+   ],
+   "sort_y_px128": 5568
+  },
+  {
+   "id": "PTH-05",
+   "category": "PTH",
+   "name": "south-west path",
+   "ref_px_box": [
+    200,
+    800,
+    340,
+    941
+   ],
+   "tile_box": [
+    23.33,
+    63.5,
+    28.0,
+    68.2
+   ],
+   "sort_origin_tile": [
+    25.66,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "PTH-06",
+   "category": "PTH",
+   "name": "south-centre path",
+   "ref_px_box": [
+    820,
+    860,
+    960,
+    941
+   ],
+   "tile_box": [
+    44.0,
+    65.5,
+    48.67,
+    68.2
+   ],
+   "sort_origin_tile": [
+    46.34,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "PTH-07",
+   "category": "PTH",
+   "name": "east-of-bridge path",
+   "ref_px_box": [
+    1520,
+    470,
+    1672,
+    575
+   ],
+   "tile_box": [
+    67.33,
+    52.5,
+    72.4,
+    56.0
+   ],
+   "sort_origin_tile": [
+    69.87,
+    56.0
+   ],
+   "sort_y_px128": 7168
+  },
+  {
+   "id": "PTH-08",
+   "category": "PTH",
+   "name": "bottom-right path",
+   "ref_px_box": [
+    1150,
+    860,
+    1290,
+    941
+   ],
+   "tile_box": [
+    55.0,
+    65.5,
+    59.67,
+    68.2
+   ],
+   "sort_origin_tile": [
+    57.34,
+    68.2
+   ],
+   "sort_y_px128": 8730
+  },
+  {
+   "id": "PAV-01",
+   "category": "PAV",
+   "name": "main plaza cobble",
+   "ref_px_box": [
+    340,
+    395,
+    1130,
+    830
+   ],
+   "tile_box": [
+    28.0,
+    50.0,
+    54.33,
+    64.5
+   ],
+   "sort_origin_tile": [
+    41.16,
+    64.5
+   ],
+   "sort_y_px128": 8256
+  },
+  {
+   "id": "PAV-02",
+   "category": "PAV",
+   "name": "Tamer Center entrance apron",
+   "ref_px_box": [
+    800,
+    385,
+    985,
+    425
+   ],
+   "tile_box": [
+    43.33,
+    49.67,
+    49.5,
+    51.0
+   ],
+   "sort_origin_tile": [
+    46.41,
+    51.0
+   ],
+   "sort_y_px128": 6528
+  },
+  {
+   "id": "PAV-03",
+   "category": "PAV",
+   "name": "left market square paving",
+   "ref_px_box": [
+    50,
+    520,
+    480,
+    745
+   ],
+   "tile_box": [
+    18.33,
+    54.17,
+    32.67,
+    61.67
+   ],
+   "sort_origin_tile": [
+    25.5,
+    61.67
+   ],
+   "sort_y_px128": 7894
+  },
+  {
+   "id": "PAV-04",
+   "category": "PAV",
+   "name": "NW terrace paving",
+   "ref_px_box": [
+    230,
+    300,
+    385,
+    525
+   ],
+   "tile_box": [
+    24.33,
+    46.83,
+    29.5,
+    54.33
+   ],
+   "sort_origin_tile": [
+    26.91,
+    54.33
+   ],
+   "sort_y_px128": 6954
+  },
+  {
+   "id": "PAV-05",
+   "category": "PAV",
+   "name": "east terrace paving by house D",
+   "ref_px_box": [
+    1085,
+    290,
+    1160,
+    400
+   ],
+   "tile_box": [
+    52.83,
+    46.5,
+    55.33,
+    50.17
+   ],
+   "sort_origin_tile": [
+    54.08,
+    50.17
+   ],
+   "sort_y_px128": 6422
+  },
+  {
+   "id": "PAV-06",
+   "category": "PAV",
+   "name": "arch promenade paving",
+   "ref_px_box": [
+    540,
+    780,
+    1100,
+    880
+   ],
+   "tile_box": [
+    34.67,
+    62.83,
+    53.33,
+    66.17
+   ],
+   "sort_origin_tile": [
+    44.0,
+    66.17
+   ],
+   "sort_y_px128": 8470
+  },
+  {
+   "id": "PAV-07",
+   "category": "PAV",
+   "name": "bridge approach paving",
+   "ref_px_box": [
+    1130,
+    505,
+    1345,
+    570
+   ],
+   "tile_box": [
+    54.33,
+    53.67,
+    61.5,
+    55.83
+   ],
+   "sort_origin_tile": [
+    57.91,
+    55.83
+   ],
+   "sort_y_px128": 7146
+  },
+  {
+   "id": "PAV-08",
+   "category": "PAV",
+   "name": "hut and dock packed earth",
+   "ref_px_box": [
+    1480,
+    690,
+    1672,
+    835
+   ],
+   "tile_box": [
+    66.0,
+    59.83,
+    72.4,
+    64.67
+   ],
+   "sort_origin_tile": [
+    69.2,
+    64.67
+   ],
+   "sort_y_px128": 8278
+  }
+ ],
+ "collision_cover_rects": 160,
+ "repairs": [
+  [
+   "door gap",
+   "BLD-02",
+   30,
+   49,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-03",
+   22,
+   51,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-04",
+   33,
+   54,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-05",
+   23,
+   57,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-06",
+   32,
+   59,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-09",
+   57,
+   48,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-11",
+   56,
+   60,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-13",
+   69,
+   62,
+   1
+  ],
+  [
+   "sealed",
+   2,
+   18,
+   54
+  ],
+  [
+   "sealed",
+   4,
+   18,
+   60
+  ],
+  [
+   "sealed",
+   4,
+   20,
+   40
+  ],
+  [
+   "linked",
+   2,
+   22,
+   51,
+   1
+  ],
+  [
+   "linked",
+   2,
+   30,
+   49,
+   1
+  ],
+  [
+   "sealed",
+   3,
+   50,
+   65
+  ],
+  [
+   "linked",
+   10,
+   55,
+   65,
+   1
+  ],
+  [
+   "linked",
+   2,
+   56,
+   60,
+   2
+  ],
+  [
+   "linked",
+   2,
+   57,
+   48,
+   2
+  ],
+  [
+   "sealed",
+   1,
+   60,
+   62
+  ],
+  [
+   "linked",
+   14,
+   63,
+   62,
+   1
+  ],
+  [
+   "sealed",
+   3,
+   71,
+   60
+  ]
+ ],
+ "zones": {
+  "hab_dense_forest": [
+   [
+    10,
+    24,
+    30,
+    13
+   ],
+   [
+    10,
+    37,
+    7,
+    32
+   ]
+  ],
+  "hab_river_lake": [
+   [
+    60,
+    24,
+    28,
+    13
+   ],
+   [
+    73,
+    37,
+    15,
+    7
+   ],
+   [
+    73,
+    44,
+    15,
+    3
+   ],
+   [
+    73,
+    47,
+    15,
+    13
+   ]
+  ],
+  "hab_cave": [
+   [
+    33,
+    0,
+    30,
+    24
+   ]
+  ],
+  "town_v2_no_encounter": [
+   [
+    17,
+    37,
+    56,
+    32
+   ]
+  ]
+ }
+}

@@ -49,6 +49,10 @@ func _show_world() -> void:
 	w.api = session.api
 	add_child(w)
 	_current = w
+	var notice := StarterNotice.text(GuestEntry.pending_kit)       # a new guest was just given the free starter and its kit: say so once (PT-05)
+	GuestEntry.pending_kit = []
+	if notice != "":
+		w.show_notice(notice)
 
 func _screen(s: FormScreen) -> FormScreen:
 	s.session = session

@@ -1,0 +1,31 @@
+phase,id,asset,reference,pixels_128,count,reuse,load,raw_rgba_mb,png_mb_low,png_mb_mid,png_mb_high
+A,A1,"Tamer Center, whole painted mass (4 generated pieces: tower and facade, west wing, east wing, porch with glass door)",R01,1754 x 1178,1,"unique, hero",first load,7.88,1.97,2.76,3.55
+B,B1,Balcony house family (2 variants),"R11, R18",704 x 704,2,"1 sheet, 2 variants","R18 streamed, R11 streamed",3.78,0.95,1.32,1.7
+B,B2,Tall narrow house and flat small house,"R12, R13",640 x 640,2,unique,streamed,3.12,0.78,1.09,1.41
+B,B3,Flat house with planter and modern wood-base house,"R19, R20",768 x 704,2,unique,"first load (R19, R20 visible from the plaza)",4.12,1.03,1.44,1.86
+B,B4,Market with awning and produce,R14,1088 x 742,1,unique,streamed,3.08,0.77,1.08,1.39
+B,B5,Cafe building (terrace furniture in phase G),R15,666 x 640,1,unique,streamed,1.63,0.41,0.57,0.73
+B,B6,Blue-awning stall and notice-board kiosk,"R16, R17",538 x 448,2,unique,first load,1.84,0.46,0.64,0.83
+B,B7,Blue-roof waterside huts (2 variants),"R09, R10",422 x 448,2,"1 sheet, 2 variants",streamed,1.44,0.36,0.5,0.65
+C,C1,South entrance arch with banners,R03,922 x 550,1,unique landmark,streamed,1.93,0.48,0.68,0.87
+C,C2,Crystal monument on its platform,R04,640 x 640,1,unique landmark,streamed,1.56,0.39,0.55,0.7
+C,C3,"Cave entrance, rock arch with emblem (decorative)",R05,422 x 422,1,unique landmark,streamed,0.68,0.17,0.24,0.31
+D,D1,River water surface tile and shore autotile atlas,R32,1056 x 792,2,reusable tileset,streamed,6.38,1.6,2.23,2.87
+D,D2,"Waterfalls (upper, lower, splash)","R06, R07",448 x 474,3,unique,streamed,2.43,0.61,0.85,1.09
+D,D3,"Lily pads, ripples, rocks in water (decal sheets)",R32,1024 x 1024,2,reusable decals,streamed,8.0,2.0,2.8,3.6
+D,D4,Arched wooden footbridge,R08,858 x 422,1,unique,streamed,1.38,0.35,0.48,0.62
+D,D5,Wooden dock with barrel,R10,1024 x 282,1,unique,streamed,1.1,0.28,0.39,0.5
+E,E1,Retaining-wall and terrace kit,"R29, R30",2048 x 1024,1,reusable kit,streamed,8.0,2.0,2.8,3.6
+E,E2,"Stairs kit (flights, side views)","R29, R30",1536 x 1024,1,reusable kit,streamed,6.0,1.5,2.1,2.7
+E,E3,Dirt path autotile atlas,R31,1056 x 792,1,reusable tileset,first load,3.19,0.8,1.12,1.44
+E,E4,Cobble terrace paving variant tile,R29,768 x 576,1,reusable tile,streamed,1.69,0.42,0.59,0.76
+F,F1,Broadleaf trees (2 variants),belt and clusters,589 x 627,2,reusable,first load,2.82,0.7,0.99,1.27
+F,F2,Blossom trees (3 variants),left and top trees,640 x 614,3,reusable,streamed,4.5,1.12,1.57,2.02
+F,F3,Canopy-belt modules,frame belt,1024 x 1024,2,reusable modules,first load,8.0,2.0,2.8,3.6
+F,F4,"Shrubs, flower beds, hedges",gardens,1536 x 1024,1,reusable atlas,first load,6.0,1.5,2.1,2.7
+F,F5,Boulders and cliff rocks,"R07, R08 banks",1024 x 768,1,reusable atlas,streamed,3.0,0.75,1.05,1.35
+G,G1,Lamps with banners,R21-R26,1024 x 768,1,reusable atlas,first load,3.0,0.75,1.05,1.35
+G,G2,"Benches, notice boards, signposts","R27, R28, R17",1024 x 1024,1,reusable atlas,first load,4.0,1.0,1.4,1.8
+G,G3,"Wooden fences, railings, low planter walls",fences,1536 x 768,1,reusable atlas,first load,4.5,1.12,1.57,2.02
+G,G4,"Market and cafe props: crates, baskets, barrels, bicycle, tables, umbrellas, chairs","R14, R15, R10",2048 x 1024,1,reusable atlas,streamed,8.0,2.0,2.8,3.6
+G,G5,Planter boxes and hedge modules,"R19, R20",1024 x 1024,1,reusable atlas,first load,4.0,1.0,1.4,1.8

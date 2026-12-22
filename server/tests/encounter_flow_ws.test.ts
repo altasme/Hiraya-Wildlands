@@ -29,7 +29,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     pool = new pg.Pool({ connectionString: db().url, max: 8 });
     pool.on("error", () => undefined);
     pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
-    accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 30 } });
+    accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 46 } });
     const battles = new BattleService({ pool, data: COMBAT, now: () => new Date(clock), onEnd: (c, e) => world.onBattleEnd(c, e) });
     const world: WorldService = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, formationSetup: true, now: () => new Date(clock), newSeed: () => 3 });
     http = createServer();
@@ -59,13 +59,13 @@ describeDb("encounter flow over the gateway with formation setup", () => {
   }
 
   it("wild: pending encounter, open, cancel (persisted), reconnect finds the same one, open again, confirm; the client retry contract holds", async () => {
-    const t = await player(12, 30, "WildWalker");
+    const t = await player(12, 46, "WildWalker");
     let c = await connect(t.accessToken);
     let x = 12, dir = 1, start: Msg | null = null;
     for (let i = 0; i < 400 && !start; i++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      c.send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 30 });
+      c.send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 46 });
       const m = await c.next();
       if (m["type"] === "move_ok") x += dir; else if (m["type"] === "encounter_start") start = m; else throw new Error(JSON.stringify(m));
     }
@@ -76,7 +76,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     expect(Object.keys(start!["view"].setup.enemy[0]).sort()).toEqual(["level", "speciesId", "uid"]);
     c.send({ type: "battle_open", ref: "o1", battleId: id });
     expect(await c.next()).toMatchObject({ type: "battle_opened", ref: "o1", view: { id, phase: "setup" } });
-    c.send({ type: "move_step", ref: "blocked", x: x + 1, y: 30 });
+    c.send({ type: "move_step", ref: "blocked", x: x + 1, y: 46 });
     expect(await c.next()).toMatchObject({ type: "error", ref: "blocked", code: "in_battle" });   // an open confirmation holds the Tamer
     c.send({ type: "battle_cancel", ref: "c1", battleId: id });
     expect(await c.next()).toEqual({ type: "battle_cancelled", ref: "c1", battleId: id, persisted: true });
@@ -89,7 +89,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     const again = await c.next();
     expect(again).toMatchObject({ type: "battle_state", view: { id, status: "setup", phase: "pending" } });
     expect(JSON.stringify(again["view"].setup.enemy)).toBe(first);                                   // same Beast, same level, same count
-    c.send({ type: "move_step", ref: "walk", x: x + dir, y: 30 });
+    c.send({ type: "move_step", ref: "walk", x: x + dir, y: 46 });
     expect(["move_ok", "move_reject"]).toContain((await c.next())["type"]);                          // pending does not hold the Tamer
     c.send({ type: "battle_open", ref: "o2", battleId: id });
     expect(await c.next()).toMatchObject({ type: "battle_opened", view: { id, phase: "setup" } });

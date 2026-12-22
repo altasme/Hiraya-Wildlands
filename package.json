@@ -13,9 +13,10 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check": "npm run typecheck && npm run validate:data && npm run validate:assets && npm test",
+    "check": "npm run typecheck && npm run validate:data && npm run validate:assets && npm run validate:world && npm test",
     "validate:data": "node tools/validate_data/cli.ts",
     "validate:assets": "node tools/validate_assets/cli.ts",
+    "validate:world": "node tools/validate_world/cli.ts",
     "check:handoff": "node tools/check_handoff/cli.ts"
   },
   "devDependencies": {

@@ -32,7 +32,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
   afterAll(async () => { await pool.end(); });
 
   let n = 0;
-  async function tamer(x = 12, y = 30) {
+  async function tamer(x = 12, y = 46) {
     const a = await newAccount(db().client);
     await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, $2, 'region_ph_01', $3, $4)", [a, `Enc${++n}`, x, y]);
     for (let i = 0; i < 3; i++) await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 9999, 6, 'starter')", [a]);
@@ -43,7 +43,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     for (let i = 0; i < max; i++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      const r = await svc.step(a, x + dir, 30);
+      const r = await svc.step(a, x + dir, 46);
       if (r.type === "encounter") return r;
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
       x += dir;
@@ -100,7 +100,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect(await counters(a)).toEqual(c0);
     // the Tamer keeps walking inside the same habitat: no new check, counters unchanged, still the one encounter
     let x = (await svc.position(a)).x;
-    for (let i = 0; i < 6; i++) { clock += 300; const m = await svc.step(a, x + 1, 30); expect(m.type).toBe("moved"); x++; }
+    for (let i = 0; i < 6; i++) { clock += 300; const m = await svc.step(a, x + 1, 46); expect(m.type).toBe("moved"); x++; }
     expect(await counters(a)).toEqual(c0);
     const all = await rows(a);
     expect(all).toHaveLength(1);
@@ -111,13 +111,13 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const a = await tamer();
     const r = await walkUntilEncounter(a);
     const id = r.battle.view.id;
-    // walk west/east until the first tile outside the forest zone
+    // walk east until the first tile outside the forest zone (x 40 and beyond; the west is cliff)
     let x = (await svc.position(a)).x, left = false;
     for (let i = 0; i < 80 && !left; i++) {
       clock += 300;
-      const m = await svc.step(a, x - 1, 30);
+      const m = await svc.step(a, x + 1, 46);
       if (m.type !== "moved") throw new Error(JSON.stringify(m));
-      x--;
+      x++;
       left = (await rows(a))[0]!.status === "expired";
     }
     expect(left).toBe(true);
@@ -153,7 +153,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const id = r.battle.view.id;
     clock += 11 * 60_000;
     const x = (await svc.position(a)).x;
-    await svc.step(a, x + 1, 30);
+    await svc.step(a, x + 1, 46);
     expect((await rows(a))[0]).toMatchObject({ id, status: "expired" });
   });
 
@@ -161,7 +161,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const a = await tamer();
     await walkUntilEncounter(a);
     let x = (await svc.position(a)).x;
-    for (let i = 0; i < 8; i++) { clock += 300; await svc.step(a, x + 1, 30); x++; }
+    for (let i = 0; i < 8; i++) { clock += 300; await svc.step(a, x + 1, 46); x++; }
     expect(await rows(a)).toHaveLength(1);
     expect(await code(battles.start(a, { ...(await q("SELECT config FROM battles WHERE account_id = $1", [a]))[0].config }, "aggressive", null, { setup: true }))).toBe("battle_in_progress");
   });
@@ -190,7 +190,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect(await battles.active(a)).toMatchObject({ id, status: "setup", phase: "pending" });   // reconnect while pending
     await battles.open(a, id);
     expect(await battles.active(a)).toMatchObject({ id, status: "setup", phase: "setup" });     // reconnect while the confirmation is open
-    expect(await code(svc.step(a, 20, 30))).toBe("in_battle");                                  // an open confirmation holds the Tamer in place
+    expect(await code(svc.step(a, 20, 46))).toBe("in_battle");                                  // an open confirmation holds the Tamer in place
     await battles.cancel(a, id);
     expect(await battles.active(a)).toMatchObject({ id, status: "setup", phase: "pending" });
     expect(await rows(a)).toHaveLength(1);

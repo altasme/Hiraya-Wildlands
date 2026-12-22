@@ -43,9 +43,13 @@ describeDb("free starter kit (D-ENG-068)", () => {
   it("grants 3 capsules + 1 potion with the free starter, once, and a retry or second device adds nothing", async () => {
     const u = await user();
     expect(await items(u.accountId)).toEqual({});
-    expect((await claim(u.accessToken)).status).toBe(201);
+    const first = await claim(u.accessToken);
+    expect(first.status).toBe(201);
+    expect((await first.json() as { kit: unknown }).kit).toEqual([{ itemId: "item_essence_capsule", qty: 3 }, { itemId: "item_healing_potion", qty: 1 }]);   // what the client tells the player (PT-05)
     expect(await items(u.accountId)).toEqual({ item_essence_capsule: 3, item_healing_potion: 1 });
-    expect((await claim(u.accessToken)).status).toBe(200);          // same species again: idempotent
+    const again = await claim(u.accessToken);
+    expect(again.status).toBe(200);          // same species again: idempotent
+    expect((await again.json() as { kit: unknown }).kit).toEqual([]);   // nothing new granted, so no message
     expect((await claim(u.accessToken, "beast_ph_02")).status).toBe(409);   // another species refused
     expect(await items(u.accountId)).toEqual({ item_essence_capsule: 3, item_healing_potion: 1 });
     const g = (await db().client.query("SELECT grant_id, item_id, qty, source_purchase_id, source_beast_id FROM item_grants WHERE account_id = $1 ORDER BY item_id", [u.accountId])).rows;

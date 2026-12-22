@@ -79,7 +79,7 @@ func test_handwritten_events_move_the_model() -> void:
 func test_describe_reads_naturally_and_hides_bookkeeping_events() -> void:
 	var p := BattleEventPlayer.new()
 	p.load_view(_tiny_view())
-	assert_str(p.describe({"type": "card_used", "uid": "p0", "cardId": "card_leaf_dart", "cost": 1}).text).is_equal("beast_ph_01 (yours) uses Leaf Dart")
+	assert_str(p.describe({"type": "card_used", "uid": "p0", "cardId": "card_leaf_dart", "cost": 1}).text).is_equal("Sprigdeer (yours) uses Leaf Dart")
 	assert_str(p.describe({"type": "damage", "uid": "e0", "source": "p0", "amount": 12, "hp": 28, "elementMod": 100, "variance": 100}).text).contains("12 damage")
 	assert_str(p.describe({"type": "turn_start", "uid": "p0"}).text).is_equal("")
 	assert_str(p.describe({"type": "battle_end", "result": {"outcome": "captured"}}).text).is_equal("Captured!")
