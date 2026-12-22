@@ -33,7 +33,7 @@ describeDb("onboarding: guided first fight and early band", () => {
   let n = 0;
   async function tamer(species: string, via = "starter", level = 10) {
     const a = await newAccount(db().client);
-    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, $2, 'region_ph_01', 12, 30)", [a, `Ob${++n}`]);
+    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, $2, 'region_ph_01', 12, 46)", [a, `Ob${++n}`]);
     await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, $2, 'tamed', $3, 9999, 6, $4)", [a, species, level, via]);
     return a;
   }
@@ -42,7 +42,7 @@ describeDb("onboarding: guided first fight and early band", () => {
     for (let i = 0; i < max; i++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      const r = await service.step(a, x + dir, 30);
+      const r = await service.step(a, x + dir, 46);
       if (r.type === "encounter") return r;
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
       x += dir;
