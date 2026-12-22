@@ -64,3 +64,8 @@ Keep: 2D painted finish, consistent gameplay scale, shared light (upper left) an
 **Revised zero-credit composition (existing assets only):** `documentation/art/overworld/p0_style_lock/direction_test_C_function_based.png` (door-rule scale) and `direction_test_C2_reference_ratio.png` (reference ratio). Front-facing home, lamp posts and notice board; three-quarter tree and shrubs; bench and planter omitted; Stage A ground and the grey placeholder Tamer are stand-ins. Tests A and B are marked SUPERSEDED (kept on disk). I could not make the bench and planter front-facing without regeneration, so the front-facing street-furniture set is only half shown (lamps, board).
 **Prompt rules update:** street furniture: "front-facing, functional front toward the viewer, straight on, top surface slightly visible, not turned"; natural objects, bridges and stairs: "three-quarter view, top surfaces visible"; ground flowers and details: "flat ground-plane decal, top-down". Buildings unchanged.
 **Not done:** no generation or spend (P0 is 5 of 5), no P1/P2/P3, no DES/ENG changes.
+
+
+---
+# Revision v2.2 (H-ART-0154, D-ART-087) — SUPERSEDES the orientation tables above for trees, vegetation and all amenities
+All tested assets are **front-facing** (buildings, trees, shrubs, lamp posts, benches, planters, notice boards, signs): straight-on, symmetrical, top surface at most a sliver, nothing rotated, no mirroring. Ground details stay ground-plane. The **approved Beast artwork is the finish benchmark** (see `DIRECTION_TEST_BEAST_MATCH_REPORT_v1.md` §1); finish wording comes from the Beast prompts, not from gouache/oil/storybook. Use the `images=` reference mechanism with a Beast composite for every environment generation.
