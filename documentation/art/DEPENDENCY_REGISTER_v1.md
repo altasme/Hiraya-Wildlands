@@ -22,6 +22,9 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 | DR-12 | Palette-map shader owner (only if layered NPCs) | ENG | OPEN, conditional on DR-02 |
 | DR-15 | R-ART-039: Godot Web compatibility (compressed VRAM, mipmaps, premultiplied alpha, backdrop format, memory, per-habitat loading) | ENG | OPEN (H-ART-0118); ENG shared register DR-09 covers world/NPC art |
 | DR-16 | R-ART-040: card-art look approval; PS-3 layout and landmark placement adoption; obstacle-map author | DES, director for PS-3 | OPEN (H-ART-0118); DES register DEP-02, DEP-06, DEP-12 |
+| DR-17 | R-ART-041: overworld art integration (tile size, TileMap, import, y-sort, collision, loading, staging swap) | ENG | OPEN (H-ART-0121) |
+| DR-18 | R-ART-042: Cave Gate footprint, cave clusters, signposts, Glimmer Hollow wording | DES | OPEN (H-ART-0121) |
+| DR-19 | Authorise stage O1 (5 images, expected 8 credits, cap 10) | Director | OPEN; plan only, nothing spent |
 | DR-13 | Capsule item icon appearance | DES / director | OPEN (blocks one UI icon) |
 | DR-14 | Real display names and wording for NPC/world text (string keys exist, D-DES-060/061) | DES | OPEN, no art impact |
 
