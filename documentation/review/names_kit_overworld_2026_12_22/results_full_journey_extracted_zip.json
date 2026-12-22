@@ -1,0 +1,71 @@
+{
+  "base": "http://127.0.0.1:18080",
+  "at": "2026-12-22T10:39:05.381Z",
+  "results": [
+    {
+      "name": "guest entry: register, Tamer and free starter all 201",
+      "ok": true,
+      "detail": "201 POST /auth/register, 201 POST /tamer, 201 POST /starters/claim, 200 GET /me"
+    },
+    {
+      "name": "world loads: websocket authenticated and world_state received",
+      "ok": true,
+      "detail": "region region_ph_01 at (48,51), 4 NPCs"
+    },
+    {
+      "name": "canvas is drawn (not a blank frame)",
+      "ok": true,
+      "detail": "774391 bytes"
+    },
+    {
+      "name": "movement: server accepted steps with a changing position",
+      "ok": true,
+      "detail": "4 replies, y 52,53,54,55"
+    },
+    {
+      "name": "encounter: walking in the forest triggered a WILD encounter",
+      "ok": true,
+      "detail": "after 8 steps, beast_ph_02 in hab_dense_forest"
+    },
+    {
+      "name": "confirmation: Fight started the battle (battle_events received)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "battle: a card was played and the server resolved the round",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "battle completes",
+      "ok": true,
+      "detail": "2 capsule attempt(s)"
+    },
+    {
+      "name": "capture: the server recorded a captured Beast",
+      "ok": true,
+      "detail": "[{\"type\":\"capture_attempt\",\"uid\":\"a1db43d5-3471-4c84-a6a5-d353cf04bc8d\",\"target\":\"wild_1\",\"chance\":56,\"roll\":37,\"success"
+    },
+    {
+      "name": "server state: starter retained and a captured Beast exists",
+      "ok": true,
+      "detail": "beast_ph_01:tamed, beast_ph_02:captured"
+    },
+    {
+      "name": "collection: the Collection screen loaded the account's Beasts",
+      "ok": true,
+      "detail": "GET /beasts x1 after opening"
+    },
+    {
+      "name": "refresh: session recovered (same account, no new registration, world restored)",
+      "ok": true,
+      "detail": "account same"
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

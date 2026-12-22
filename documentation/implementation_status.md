@@ -64,3 +64,6 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Windows playtest ZIP | VS-1 browser prototype | **BUILT; verified on Linux (extract, first run, restart persistence, E2E 13/13); WINDOWS UNTESTED (KI-ENG-065); local only, no payments (D-ENG-071, H-ENG-0093)** |
 | Overworld movement and walk animation | VS-1 browser prototype | **IMPLEMENTED: held-key continuous walking, 4 directions, idle/walk transitions; verified in browser 11/11 (D-ENG-072, H-ENG-0094); Tamer art is a placeholder; touch unverified** |
 | Battle backdrop and spacing | VS-1 browser prototype | **PARTIAL: ART Tier 0 forest backdrop (temporary) and wider layout in the build; effects preserved (D-ENG-072)** |
+| Player-facing names (PT-03) | VS-1 browser prototype | **IMPLEMENTED (D-ENG-073): data names via generated client file; PH_ marker hidden (PROPOSED)** |
+| Starter-kit message (PT-05) | VS-1 browser prototype | **IMPLEMENTED: DES text, server-reported quantities; potion use NOT implemented** |
+| Full-window overworld (PT-04) | VS-1 browser prototype | **IMPLEMENTED: 64 px tiles at 720p, Tamer centred, overlays; device frame rate unmeasured** |

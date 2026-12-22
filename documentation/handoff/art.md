@@ -150,6 +150,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0095 — 2026-12-22 — [posted by ENG at the director's request] PT-03 player-facing names, PT-05 starter-kit message, PT-04 full-window overworld (D-ENG-073); new ZIP fe47cf7
+Report with before/after screenshots (taken from the extracted ZIP): `documentation/review/names_kit_overworld_2026_12_22/REPORT.md`. ZIP `HirayaWildlands_Playtest_fe47cf7.zip`, SHA-256 `18a6e80eb23f4afbb5370ec4cc572b8d9633581ff06f9c3dd0bf2461b1d30aa6`; baseline `04bc383` kept (`a1e872b1735b1df4c8b420328a27856399729337db8433c505667d2979e4d7f7`).
+- **Names:** `DisplayNames` reads `client/src/data/display_names.json` (generated from `data/`, test-guarded); the `PH_` marker is not shown to players (PROPOSED; DES owns final names). Ids and data unchanged. **For DES:** confirm hiding `PH_`, and supply final names when ready.
+- **Starter-kit message:** DES's `ui.starter.result` (PROPOSED) with quantities from the server's new `kit` field on the free-starter claim. Not done: using the Healing Potion (needs DES: where it applies).
+- **Overworld:** full window, tile = window height / 11.25 (64 px at 720p = art scale 1.0), Tamer centred, controls as overlays. Risk: more tiles per frame; weak-device frame rate unmeasured (Redmi 14C gate open).
+- **Verified:** check (483 server tests), GdUnit 215/0, extracted-ZIP browser journey 13/13 and held movement 11/11. KI-ENG-066 root-caused (frame-time spike, not a regression) and fixed without loosening assertions.
+- **Not done:** Windows, touch, 3-Beast spacing screenshot, final art, audio, Interact-button screenshot.
 ### H-ENG-0094 — 2026-12-22 — [posted by ENG at the director's request] Director playtest feedback: continuous movement, walk animation, battle backdrop and spacing, asset-integration status (D-ENG-072)
 Full report with root causes, asset inventory, placeholder list, plan and evidence: `documentation/review/director_playtest_2026_12_22/REPORT.md`.
 - **Movement (implemented, verified):** four root causes found: keys acted only on the non-echo press (no held-key logic); server limit 4 steps/s vs a 220 ms slide; a redraw requested from inside the draw callback spun the engine; walk frames tied to ground distance (about 64 frames/s) so the animation aliased. Held key now walks (260 ms cadence, one request at a time, last key wins, pad buttons hold), time-based walk frames, turn in place, idle on stop. Browser run 11/11, full journey 13/13, GdUnit +3 tests.

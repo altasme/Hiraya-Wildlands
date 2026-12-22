@@ -1,0 +1,61 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "at": "2026-12-22T10:36:28.153Z",
+ "results": [
+  {
+   "name": "world loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hold down: continuous steps while held (2.5 s)",
+   "ok": true,
+   "detail": "9 requests, 9 accepted, 0 refused, gaps ms 287,273,344,245,320,318,299,249"
+  },
+  {
+   "name": "hold down: steps stop after release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hold right: continuous steps while held (2.3 s)",
+   "ok": true,
+   "detail": "8 requests, 8 accepted, 0 refused, gaps ms 287,339,290,299,276,313,321"
+  },
+  {
+   "name": "hold right: steps stop after release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hold up: continuous steps while held (2.4 s)",
+   "ok": true,
+   "detail": "9 requests, 9 accepted, 0 refused, gaps ms 327,297,310,304,285,296,311,276"
+  },
+  {
+   "name": "hold up: steps stop after release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hold left: continuous steps while held (2.4 s)",
+   "ok": true,
+   "detail": "9 requests, 9 accepted, 0 refused, gaps ms 275,311,270,316,307,288,312,330"
+  },
+  {
+   "name": "hold left: steps stop after release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tap: a short press moves exactly one tile",
+   "ok": true,
+   "detail": "1 request(s)"
+  },
+  {
+   "name": "no uncaught page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
