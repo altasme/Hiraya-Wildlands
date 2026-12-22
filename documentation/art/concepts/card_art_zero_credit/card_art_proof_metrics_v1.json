@@ -1,0 +1,51 @@
+{
+ "window_size_px_PROPOSED": [
+  512,
+  288
+ ],
+ "pairwise_mean_abs_diff_within_beast": {
+  "beast_ph_01": {
+   "0-1": 56.1,
+   "0-2": 57.3,
+   "1-2": 51.0
+  },
+  "beast_ph_02": {
+   "0-1": 52.5,
+   "0-2": 62.7,
+   "1-2": 66.7
+  },
+  "beast_ph_03": {
+   "0-1": 87.8,
+   "0-2": 69.0,
+   "1-2": 57.8
+  },
+  "beast_ph_04": {
+   "0-1": 55.4,
+   "0-2": 74.4,
+   "1-2": 74.4
+  },
+  "beast_ph_05": {
+   "0-1": 51.4,
+   "0-2": 83.7,
+   "1-2": 90.8
+  },
+  "beast_ph_06": {
+   "0-1": 72.5,
+   "0-2": 75.7,
+   "1-2": 71.0
+  },
+  "beast_ph_07": {
+   "0-1": 68.7,
+   "0-2": 65.7,
+   "1-2": 66.5
+  },
+  "beast_ph_08": {
+   "0-1": 51.2,
+   "0-2": 42.3,
+   "1-2": 33.2
+  }
+ },
+ "min": 33.2,
+ "max": 90.8,
+ "note": "No threshold is adopted. 0 would be identical art; the Option A reference cards use the same method (portrait + wash + motif)."
+}

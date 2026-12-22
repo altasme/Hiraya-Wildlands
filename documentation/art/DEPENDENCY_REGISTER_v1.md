@@ -6,10 +6,10 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 ## A. Blocking rows (affected work stops; everything else continues)
 | ID | Needs | From | Blocks | Status and latest evidence | Workaround while waiting |
 |---|---|---|---|---|---|
-| DR-01 | Credits beyond the 153, or staged release; which of alternatives 1/2/3/5 in the audit §3 | Director | every generation-dependent pack (forest kit, hub, gate, river, cave, backdrops, NPC painting, card art) | OPEN; gap expected 20 to 76 credits for the full scope | procedural and documentation work only |
-| DR-02 | N-A or N-B NPC production (and facings D1/D3/D4) | Director (DES supports either, D-DES-062) | NPC painting, Warden portrait, player-layer sequencing | OPEN; comparison in `NPC_SPRITE_APPROACH_COMPARISON_v1.md` | none; no painting is authorised anyway |
+| DR-01 | (H-ART-0118: director chose a staged release within 153, no top-up; G1 approval is the next gate) Credits beyond the 153, or staged release; which of alternatives 1/2/3/5 in the audit §3 | Director | every generation-dependent pack (forest kit, hub, gate, river, cave, backdrops, NPC painting, card art) | OPEN; gap expected 20 to 76 credits for the full scope | procedural and documentation work only |
+| DR-02 | (director prefers N-B flattened, D-ART-070; facings count still open) N-A or N-B NPC production (and facings D1/D3/D4) | Director (DES supports either, D-DES-062) | NPC painting, Warden portrait, player-layer sequencing | OPEN; comparison in `NPC_SPRITE_APPROACH_COMPARISON_v1.md` | none; no painting is authorised anyway |
 | DR-03 | Card interaction and layout confirmed (DES-1..6 standing rulings restated; ENG-1..5 feasibility; device) | DES (rulings done, no layout approved), ENG (feasibility), device | bulk combat card production (24 + Basic Attack) | PARTLY: DES rulings in D-DES-062 §4; ENG not answered; no device | keep the four Option A cards as the baseline, 0 production |
-| DR-04 | Card art source: generate, or reuse portraits and tints | Director with DES | cost line of 0 or 24 to 48 credits | OPEN | none |
+| DR-04 | Card art source: generate, or reuse portraits and tints | Director with DES | cost line of 0 or 24 to 48 credits | PROOF SUBMITTED (H-ART-0118, 0 credits), awaiting DES approval | none |
 | DR-05 | PS-3: confirm the layout tiles as the approved VS-1 layout | Director (DES asked) | treating landmark tiles as approved for final placement | OPEN | use tiles as proposals |
 | DR-06 | Physical Redmi 14C and Windows validation | ENG with the director's phone | every "device-verified" claim; 112 px readability (KI-ART-013); Back-row recognisability | OPEN; no measurement exists | nominal numbers only, never evidence |
 | DR-07 | Approval to clean near-zero-alpha key colour in 15 approved files (KI-ART-014) | Director (changes approved files), ENG re-import | nothing urgent | OPEN, minor | leave as is |
@@ -20,6 +20,8 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 | DR-10 | R-ART-037: NPC frame 96 x 128, facings shown (1, 3 or 4), ground method (tile map or polygon fill), camera zoom, texture budget, Tamer Center placement per DES ruling | ENG | OPEN, no ENG answer; DES side ANSWERED (no objection, conditions in D-DES-062 §2) |
 | DR-11 | R-ART-038: validator rules for NPC, Tamer and world assets; `.import` for the two brand logos; Tier 0 backdrop placement status; obsolete rig/parts warnings (R-ART-011) | ENG | OPEN (new) |
 | DR-12 | Palette-map shader owner (only if layered NPCs) | ENG | OPEN, conditional on DR-02 |
+| DR-15 | R-ART-039: Godot Web compatibility (compressed VRAM, mipmaps, premultiplied alpha, backdrop format, memory, per-habitat loading) | ENG | OPEN (H-ART-0118); ENG shared register DR-09 covers world/NPC art |
+| DR-16 | R-ART-040: card-art look approval; PS-3 layout and landmark placement adoption; obstacle-map author | DES, director for PS-3 | OPEN (H-ART-0118); DES register DEP-02, DEP-06, DEP-12 |
 | DR-13 | Capsule item icon appearance | DES / director | OPEN (blocks one UI icon) |
 | DR-14 | Real display names and wording for NPC/world text (string keys exist, D-DES-060/061) | DES | OPEN, no art impact |
 

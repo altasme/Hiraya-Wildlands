@@ -1,0 +1,330 @@
+{
+ "rule": "B: 0 < alpha < 200 within 2 px of transparent (alpha <= 8) -> RGB of nearest pixel with alpha >= 200; alpha untouched",
+ "files": [
+  {
+   "file": "beasts/beast_ph_01/beast_ph_01__battler.png",
+   "pixels_rewritten": 5875,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 94.06,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 54.1,
+     "pixels_over_3": 1305
+    },
+    "mip2": {
+     "max_diff": 31.1,
+     "pixels_over_3": 579
+    },
+    "mip3": {
+     "max_diff": 14.5,
+     "pixels_over_3": 236
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_01/beast_ph_01__portrait.png",
+   "pixels_rewritten": 5899,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 52.1,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 38.7,
+     "pixels_over_3": 1208
+    },
+    "mip2": {
+     "max_diff": 29.6,
+     "pixels_over_3": 429
+    },
+    "mip3": {
+     "max_diff": 17.8,
+     "pixels_over_3": 176
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_02/beast_ph_02__battler.png",
+   "pixels_rewritten": 6051,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 100.16,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 62.1,
+     "pixels_over_3": 1431
+    },
+    "mip2": {
+     "max_diff": 36.3,
+     "pixels_over_3": 660
+    },
+    "mip3": {
+     "max_diff": 22.4,
+     "pixels_over_3": 268
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_02/beast_ph_02__portrait.png",
+   "pixels_rewritten": 3575,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 90.24,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 69.7,
+     "pixels_over_3": 806
+    },
+    "mip2": {
+     "max_diff": 40.4,
+     "pixels_over_3": 320
+    },
+    "mip3": {
+     "max_diff": 24.4,
+     "pixels_over_3": 131
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_03/beast_ph_03__battler.png",
+   "pixels_rewritten": 3234,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 62.67,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 62.4,
+     "pixels_over_3": 703
+    },
+    "mip2": {
+     "max_diff": 29.4,
+     "pixels_over_3": 331
+    },
+    "mip3": {
+     "max_diff": 11.9,
+     "pixels_over_3": 124
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_03/beast_ph_03__portrait.png",
+   "pixels_rewritten": 2616,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 69.23,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 58.0,
+     "pixels_over_3": 628
+    },
+    "mip2": {
+     "max_diff": 39.7,
+     "pixels_over_3": 264
+    },
+    "mip3": {
+     "max_diff": 22.2,
+     "pixels_over_3": 98
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_04/beast_ph_04__battler.png",
+   "pixels_rewritten": 7036,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 98.42,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 65.0,
+     "pixels_over_3": 1653
+    },
+    "mip2": {
+     "max_diff": 44.2,
+     "pixels_over_3": 748
+    },
+    "mip3": {
+     "max_diff": 20.0,
+     "pixels_over_3": 305
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_04/beast_ph_04__portrait.png",
+   "pixels_rewritten": 6252,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 65.96,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 56.3,
+     "pixels_over_3": 1187
+    },
+    "mip2": {
+     "max_diff": 47.6,
+     "pixels_over_3": 425
+    },
+    "mip3": {
+     "max_diff": 31.5,
+     "pixels_over_3": 170
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_05/beast_ph_05__battler.png",
+   "pixels_rewritten": 4424,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 83.97,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 61.6,
+     "pixels_over_3": 1044
+    },
+    "mip2": {
+     "max_diff": 34.0,
+     "pixels_over_3": 478
+    },
+    "mip3": {
+     "max_diff": 16.3,
+     "pixels_over_3": 180
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_05/beast_ph_05__portrait.png",
+   "pixels_rewritten": 3541,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 41.51,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 36.0,
+     "pixels_over_3": 733
+    },
+    "mip2": {
+     "max_diff": 29.8,
+     "pixels_over_3": 266
+    },
+    "mip3": {
+     "max_diff": 17.5,
+     "pixels_over_3": 113
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_06/beast_ph_06__battler.png",
+   "pixels_rewritten": 5759,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 104.11,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 62.4,
+     "pixels_over_3": 1324
+    },
+    "mip2": {
+     "max_diff": 33.8,
+     "pixels_over_3": 593
+    },
+    "mip3": {
+     "max_diff": 17.5,
+     "pixels_over_3": 233
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_06/beast_ph_06__portrait.png",
+   "pixels_rewritten": 3076,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 39.25,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 30.4,
+     "pixels_over_3": 612
+    },
+    "mip2": {
+     "max_diff": 34.2,
+     "pixels_over_3": 219
+    },
+    "mip3": {
+     "max_diff": 20.8,
+     "pixels_over_3": 78
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_07/beast_ph_07__battler.png",
+   "pixels_rewritten": 6884,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 68.73,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 56.5,
+     "pixels_over_3": 1472
+    },
+    "mip2": {
+     "max_diff": 34.9,
+     "pixels_over_3": 665
+    },
+    "mip3": {
+     "max_diff": 16.5,
+     "pixels_over_3": 244
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_07/beast_ph_07__portrait.png",
+   "pixels_rewritten": 3377,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 86.19,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 59.3,
+     "pixels_over_3": 842
+    },
+    "mip2": {
+     "max_diff": 45.8,
+     "pixels_over_3": 333
+    },
+    "mip3": {
+     "max_diff": 30.6,
+     "pixels_over_3": 146
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_08/beast_ph_08__battler.png",
+   "pixels_rewritten": 4488,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 74.67,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 66.4,
+     "pixels_over_3": 1056
+    },
+    "mip2": {
+     "max_diff": 42.7,
+     "pixels_over_3": 476
+    },
+    "mip3": {
+     "max_diff": 23.1,
+     "pixels_over_3": 200
+    }
+   }
+  },
+  {
+   "file": "beasts/beast_ph_08/beast_ph_08__portrait.png",
+   "pixels_rewritten": 5000,
+   "alpha_changed": 0,
+   "max_composite_diff_full_size_0_255": 81.68,
+   "mip_levels": {
+    "mip1": {
+     "max_diff": 68.9,
+     "pixels_over_3": 1183
+    },
+    "mip2": {
+     "max_diff": 43.5,
+     "pixels_over_3": 545
+    },
+    "mip3": {
+     "max_diff": 25.8,
+     "pixels_over_3": 240
+    }
+   }
+  }
+ ],
+ "total_pixels_rewritten": 77087,
+ "any_alpha_changed": false,
+ "max_full_size_diff": 104.11,
+ "max_mip_diff": 69.7,
+ "assumption": "mip generation modelled as a straight-alpha box filter; ENG to confirm what Godot 4 Web does with premult_alpha=false and mipmaps on"
+}
