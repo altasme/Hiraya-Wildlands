@@ -150,6 +150,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0054 — 2026-12-22 — Decisions D-DES-045 recorded; approved DR-5 and DR-6 changes applied
+- Task: director decisions on DR-3…DR-6; apply only approved DES-owned changes; keep held items pending
+- Changed: GDD §14.3 and change-log row v2.1.9; `world/vs1_art_counts.md` (lines 15, 35); `vs1_roster.md` (note, header, 8 rows: "Preferred row" column removed); `beast_briefs/beast_ph_01…08.md` (role line, heading, new personality line, "Must not resemble" sentence); status lines in `reason_codes_r_eng_016.md`, `vfx_fixture_scenarios.md`, `art_answers_r_art_005_008_009.md`, `vs1_content_acceptance.md` (R-1, R-2), `decision_register.md`, `director_review_pack_dr3_dr6.md`; decisions D-DES-045
+- Verified: `validate:data` 63 files, 0 errors, 5 intended warnings; `data/` and the schema unchanged; before-texts matched the live files before replacement. NOT done by this task: Appendix B `battler` field (outside approval), `not_adjacent` wording (held), N1 (held), any Beast redesign or VFX expansion, handoff migration
+- Open question for the director: the director said the guided first-fight flow needs a separate decision; D-DES-041 recorded it as approved for the VS-1 playtest build. DES treats the guided fight as NOT an ENG implementation requirement until the director confirms; `guided_fight_build_requirements.md` stays as a proposal until then
 ### H-DES-0053 — 2026-12-22 — Review pack DR-3…DR-6 expanded for full review (nothing applied)
 - Task: director asked for the complete pack contents before deciding each item
 - Changed: documentation/design/director_review_pack_dr3_dr6.md (adds meanings and where shown for the 25 codes, setup/rule/validation for N1–N9, element/size/role and distinctions for the personalities, exact roster and brief before/after, owner split)

@@ -11,16 +11,19 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 | DR-8 | KI-DES-044 loaners | **HOLD** | nothing implemented; comparison and recommendation preserved | director |
 | DD-1, DD-3…DD-6 | BC economy and content decisions | **HOLD** | none | director |
 | DR-10 | Handoff migration | approved in principle; **not merged** | ENG updates and verifies `tools/check_handoff` for the new folders first | ENG, then director |
-| DR-3, DR-4, DR-5, DR-6 | wording, scenarios, personalities, static-battler edits | **PENDING**; exact text and file list submitted | director reviews `director_review_pack_dr3_dr6.md` | director |
+| DR-3 | reason-code wording | **PARTIALLY APPROVED** (#1–3, #5–25, fallback, acceptance criteria); **#4 `not_adjacent` HELD**; Filipino TBD | ENG confirms whether `not_adjacent` is player-visible; then DES proposes non-blaming wording | ENG, DES |
+| DR-4 | living VFX scenarios | **PARTIALLY APPROVED** (N2–N9); **N1 HELD** (guided first-fight flow needs a separate director decision) | frozen fixture unchanged | director |
+| DR-5 | **DECIDED/partly decided, see section 0** | | | |
+| DR-6 | static-battler documentation | **APPROVED items 1, 3–9** (applied); item 2 (Appendix B `battler`) outside approval | schema agreement with ENG | ENG |
 
 ## A. Awaiting director approval (decided rows are marked; section 0 is authoritative)
 | ID | Item | Where | DES recommendation | Blocks |
 |---|---|---|---|---|
 | DR-1 | **DECIDED: approved** | | | |
-| DR-3 | R-ENG-016 wording for 25 codes | `reason_codes_r_eng_016.md` | approve | ENG strings |
-| DR-4 | R-ENG-017 scenarios N1–N9 | `vfx_fixture_scenarios.md` | approve | living fixture |
+| DR-3 | **DECIDED/partly decided, see section 0** | | | |
+| DR-4 | **DECIDED/partly decided, see section 0** | | | |
 | DR-5 | Beast personalities, "Must not resemble" wording | `art_answers_r_art_005_008_009.md` | approve | brief edits, ART masters |
-| DR-6 | Static-battler edits to GDD §14.3, briefs and `art.rig` (schema change by ENG) | `calibration_round2_des.md` §8 | approve | doc consistency, R-ART-011 |
+| DR-6 | **DECIDED/partly decided, see section 0** | | | |
 | DR-7 | **DECIDED: Option A** | `blocked_name_list_source.md` | | |
 | DR-8 | **HOLD** (KI-DES-044) | `tamer_gate_recommendation.md` | | first Tamer access, S-1 |
 | DD-1 | BC economy: **HOLD**. The starter grant itself is approved (section 0) | `bc_economy_vs1.md` | | shop, BC rewards |

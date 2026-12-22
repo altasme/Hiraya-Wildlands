@@ -15,19 +15,18 @@ ENG already use for placeholders. IDs are never renamed (handoff README §1.5), 
 can change without touching IDs, assets or saves; only `name` in data changes.
 
 ## 2. Roster
-> **Formation is free (director, 2026-12-21):** the game has no row roles; players place Beasts in any row. "Preferred row" below and in the briefs is only a
-> design/art hint (silhouette, default AI placement); it is **not a rule** and no test or balance value may assume it.
+> **Formation is free (director, 2026-12-21):** the game has no row roles; players place Beasts in any row. The roster lists no preferred row; the briefs no longer carry one. No test or balance value may assume a row.
 
-| ID | Placeholder name | Element | Rarity | Habitat | Role | Preferred row | Size class | Notes |
-|---|---|---|---|---|---|---|---|---|
-| `beast_ph_01` | PH_Sprigdeer | Flora | Common | Dense forest | Support | Mid | S | **Starter** |
-| `beast_ph_02` | PH_Mudhorn | Terra | Common | Dense forest, Cave | Tank | Front | M | **Starter** |
-| `beast_ph_03` | PH_Hoodfang | Venom | Common | Dense forest | Striker (damage over time) | Back | M | **Starter** |
-| `beast_ph_04` | PH_Sailback | Aqua | Common | River/lake | Striker (fast) | Front | S | |
-| `beast_ph_05` | PH_Sparkeel | Volt | Rare | River/lake | Controller | Mid | M | Habitat depends on **Q-W1** |
-| `beast_ph_06` | PH_Scalewall | Mecha | Rare | Cave | Tank (defensive) | Front | M | |
-| `beast_ph_07` | PH_Glimmerbat | Arcane | Epic | Cave (deep) + Discovery POI | Caster (bypass) | Back | L | Habitat depends on **Q-W1** |
-| `beast_ph_08` | PH_Stinkbloom | Flora | Rare | Dense forest | Support (healer) | Mid | L | |
+| ID | Placeholder name | Element | Rarity | Habitat | Role | Size class | Notes |
+|---|---|---|---|---|---|---|---|
+| `beast_ph_01` | PH_Sprigdeer | Flora | Common | Dense forest | Support | S | **Starter** |
+| `beast_ph_02` | PH_Mudhorn | Terra | Common | Dense forest, Cave | Tank | M | **Starter** |
+| `beast_ph_03` | PH_Hoodfang | Venom | Common | Dense forest | Striker (damage over time) | M | **Starter** |
+| `beast_ph_04` | PH_Sailback | Aqua | Common | River/lake | Striker (fast) | S |  |
+| `beast_ph_05` | PH_Sparkeel | Volt | Rare | River/lake | Controller | M | Habitat depends on **Q-W1** |
+| `beast_ph_06` | PH_Scalewall | Mecha | Rare | Cave | Tank (defensive) | M |  |
+| `beast_ph_07` | PH_Glimmerbat | Arcane | Epic | Cave (deep) + Discovery POI | Caster (bypass) | L | Habitat depends on **Q-W1** |
+| `beast_ph_08` | PH_Stinkbloom | Flora | Rare | Dense forest | Support (healer) | L |  |
 
 Rarity mix: 4 Common, 3 Rare, 1 Epic; no Mythic or Legendary in VS-1 (P). Roles are design labels
 (P), not a client term.

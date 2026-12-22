@@ -32,8 +32,8 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | T-3 | Tamer gate: a player with a free path can meet the first Tamer without paying ₱900 | decision DR-8, then play | DES/ENG | D (study only) | OPEN (KI-DES-044) |
 | T-4 | One name for the recovery location in all text: "Tamer Center" (identifiers unchanged) | grep strings in `client/`, `server/`, `data/`, docs | ALL | D | OPEN (DES docs and GDD updated 2026-12-22; ENG strings and ART files pending) |
 | S-4 | Playtest-ready sign-off: all MUST rows PASS or N/A, stage R, director signs | review | director | D | OPEN |
-| R-1 | Reason-code texts for the 25 codes in `reason_codes_r_eng_016.md` | strings test | ENG | D | OPEN (DR-3) |
-| R-2 | Living regression fixture N1–N9 passes (`vfx_fixture_scenarios.md`) | fixture run | ENG | D | OPEN (DR-4) |
+| R-1 | Reason-code texts for the approved codes in `reason_codes_r_eng_016.md` (24 of 25; `not_adjacent` held) | strings test | ENG | D | OPEN (DR-3 partly approved, D-DES-045) |
+| R-2 | Living regression fixture N2–N9 passes (`vfx_fixture_scenarios.md`); N1 held pending a separate director decision | fixture run | ENG | D | OPEN (DR-4 partly approved, D-DES-045) |
 
 ## B. Beasts
 | ID | MUST | Check | Owner | Stage reached | Status |

@@ -49,6 +49,7 @@ Developer assumptions are never CLIENT-APPROVED. Every PROPOSED and TBD item has
 | v2.1.9 | 2026-12-21 | §8.3 formation rows updated with director answers (Switch allowed in the same position, cancel/return before confirming, enemy preview limits, fainted-Beast wording; D-DES-036). No client-approved item changed; §19 Q-FM3 (client) stays open |
 | v2.1.8 | 2026-12-21 | §8.3 formation setup and lock (DIRECTOR-APPROVED VS-1, D-DES-035); §8.8 Reposition not available in VS-1; §19 adds Q-FM3. No client-approved item changed |
 | v2.1.7 | 2026-12-21 | §8.3 note: director approved in principle a future staged formation ladder (D-DES-031). No rule or value changed; VS-1 values stay |
+| v2.1.9 | 2026-12-22 | §14.3 production line revised to static battlers (director D-ART-015; DR-6 item 1, D-DES-045); display name "Trainer Center" → "Tamer Center" in §3, §8 and the glossary (D-DES-043; v1 name kept as CA note in the glossary). Appendix B `rig` field unchanged until ENG's schema accepts a battler field. No rule or value changed |
 
 ---
 
@@ -708,8 +709,9 @@ facing right, enemies facing left (CA layout implies this). Beasts appear only i
 
 ## 14.3 Beast art — CA
 Identity from element, rarity, habitat, personality and combat role; readable silhouettes.
-Production (P, D-18): painted cutout rig in Godot; clips `idle`, `attack`, `cast`, `hit`, `faint`,
-`capture`.
+Production (P, D-18, revised by D-ART-015): static painted battlers with reusable effects (hit flash, shake,
+faint sink, status cues); attack and cast are shared effects selected by the card. Rigged cutouts were an
+experiment and are not required.
 
 ## 14.4 World art — CA
 Forests with layered vegetation, caves with mineral formations and crystals, rivers/lakes/coasts,
