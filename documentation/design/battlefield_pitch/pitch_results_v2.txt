@@ -1,0 +1,12 @@
+# v2 verification (independent mask check) and renderings; rows {'front': 0.64, 'mid': 0.58, 'back': 0.52} feet lines {'front': 0.97, 'mid': 0.88, 'back': 0.79}
+
+## 1920x1080: clean (zero overlap, zero clipping, all gaps kept) 512/512 parties; distinct-species parties 336/336; stage scale k min 0.70 median 0.95
+
+## 1640x720: clean (zero overlap, zero clipping, all gaps kept) 505/512 parties; distinct-species parties 336/336; stage scale k min 1.00 median 1.00
+  not clean: ('04/04/04', 1.0, ['model_does_not_fit'])
+  not clean: ('04/04/06', 1.0, ['model_does_not_fit'])
+  not clean: ('04/06/04', 1.0, ['model_does_not_fit'])
+  not clean: ('06/04/04', 1.0, ['model_does_not_fit'])
+  not clean: ('06/04/06', 1.0, ['model_does_not_fit'])
+  not clean: ('07/04/04', 1.0, ['model_does_not_fit'])
+  not clean: ('07/07/07', 1.0, ['model_does_not_fit'])
