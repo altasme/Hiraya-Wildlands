@@ -370,6 +370,13 @@
 - Next: ENG-009
 
 
+### H-ART-0096 — 2026-12-22 — Scalewall Candidate A face refinement submitted (2 credits; concept only)
+- Director: up to 4 credits for the face; keep body, tail, stacks and silhouette, steel dominant, restrained burnt orange; reapply colour and edge treatment; submit full-size and 64 px comparisons vs Mudhorn and the other seven; no replacement, import, integration or seven-Beast work until review; B-3 open.
+- Credits: **2 spent (face 1, face 2), Scalewall total 5, 180 left**; ledger 250 / 70 used. Stopped at 2; 2 under the limit.
+- Changed (new files only): `concepts/beast_direction/scalewall_v3/` (`gen_scalewall_v3_face.py`, jobs, `rawface_1/2.png`, `refined_A_face1/2.png`, `refine_face.py`), `readability/make_scalewall_v3_face_review.py` and outputs (`scalewall_v3_face*`), `scalewall_v3_face_review_v1.md`.
+- Evidence: max 64 px silhouette overlap face 1 0.523, face 2 0.515 (approved 0.599, A before face 0.520); bright orange 0.2 to 0.3 %. ART recommends face 2 (PROPOSED).
+- Not done: no production battler/portrait/card, no import or integration, no in-engine or device check, reader test (B-3) still blocked on testers, seven Beasts and VFX not started.
+
 ### H-ART-0095 — 2026-12-22 — Scalewall Candidate A selected as direction; procedural refinement (orange, cut-out) done; face pass awaiting credit report (0 credits)
 - Director: Candidate A (Siege Engine) selected as the design direction, NOT an accepted production asset; refine orange, face, keep anatomy and silhouette, production-quality cut-out, final full-size and 64 px comparison against Mudhorn and the other seven; report credit expenditure before any further generation; originals unchanged; no VFX; B-3 open.
 - Changed: `concepts/beast_direction/scalewall_v3/refine_A_procedural.py` and `refined_A_p1.png` (new files only; cand_A and raw_A untouched).
