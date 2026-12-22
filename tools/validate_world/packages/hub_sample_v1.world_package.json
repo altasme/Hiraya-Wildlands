@@ -1,0 +1,322 @@
+{
+ "schema_version": 1,
+ "id": "hub_sample_v1",
+ "status": "SAMPLE (D-ENG-076): proves the world package architecture against the approved hub. NOT the source of truth: data/regions/region_ph_01.json (DES) and data/npcs, data/pois stay authoritative; tools/validate_world checks that this file agrees with them.",
+ "region_id": "region_ph_01",
+ "size": [
+  96,
+  64
+ ],
+ "tile_px": 64,
+ "legend": {
+  "f": {
+   "kind": "walkable"
+  },
+  "r": {
+   "kind": "walkable"
+  },
+  "c": {
+   "kind": "walkable"
+  },
+  ".": {
+   "kind": "walkable"
+  },
+  "=": {
+   "kind": "walkable"
+  },
+  "B": {
+   "kind": "walkable"
+  },
+  "e": {
+   "kind": "walkable"
+  },
+  "S": {
+   "kind": "walkable"
+  },
+  "s": {
+   "kind": "walkable"
+  },
+  "a": {
+   "kind": "walkable"
+  },
+  "p": {
+   "kind": "walkable"
+  },
+  "W": {
+   "kind": "walkable"
+  },
+  "E": {
+   "kind": "walkable"
+  },
+  "H": {
+   "kind": "walkable"
+  },
+  "i": {
+   "kind": "walkable"
+  },
+  "#": {
+   "kind": "blocked"
+  },
+  "T": {
+   "kind": "blocked"
+  },
+  "~": {
+   "kind": "blocked"
+  },
+  "C": {
+   "kind": "blocked"
+  },
+  "G": {
+   "kind": "gate",
+   "note": "Cave Gate: blocked until the gate's flag"
+  }
+ },
+ "spawn": [
+  48,
+  51
+ ],
+ "npcs": [
+  {
+   "id": "npc_ph_01",
+   "tile": [
+    28,
+    51
+   ],
+   "art_character": "npc_scout"
+  },
+  {
+   "id": "npc_ph_02",
+   "tile": [
+    70,
+    45
+   ],
+   "art_character": "npc_angler"
+  },
+  {
+   "id": "npc_ph_03",
+   "tile": [
+    52,
+    30
+   ],
+   "art_character": "npc_prospector"
+  },
+  {
+   "id": "npc_ph_04",
+   "tile": [
+    47,
+    26
+   ],
+   "art_character": "npc_warden"
+  }
+ ],
+ "pois": [
+  {
+   "id": "poi_ph_01",
+   "tile": [
+    86,
+    40
+   ]
+  },
+  {
+   "id": "poi_ph_02",
+   "tile": [
+    48,
+    3
+   ],
+   "requires_flag": "flag_ph_warden_defeated"
+  }
+ ],
+ "gates": [
+  {
+   "id": "gate_ph_cave",
+   "rect": [
+    45,
+    24,
+    6,
+    1
+   ],
+   "requires_flag": "flag_ph_warden_defeated"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "tamer_center",
+   "footprint": [
+    44,
+    47,
+    4,
+    3
+   ],
+   "door_tile": [
+    46,
+    50
+   ],
+   "interaction_tile": [
+    46,
+    50
+   ]
+  }
+ ],
+ "signposts": [
+  {
+   "id": "sign_48_44",
+   "tile": [
+    48,
+    44
+   ],
+   "blocking": false,
+   "approved": false
+  },
+  {
+   "id": "sign_57_50",
+   "tile": [
+    57,
+    50
+   ],
+   "blocking": false,
+   "approved": false
+  },
+  {
+   "id": "sign_38_51",
+   "tile": [
+    38,
+    51
+   ],
+   "blocking": false,
+   "approved": false
+  }
+ ],
+ "navigation": [
+  {
+   "id": "spawn_to_tamer_center_entrance",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    46,
+    50
+   ],
+   "steps_today": 3,
+   "max_steps": 6
+  },
+  {
+   "id": "spawn_to_cave_gate_approach",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    47,
+    25
+   ],
+   "steps_today": 27,
+   "max_steps": 40
+  },
+  {
+   "id": "spawn_to_scout",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    28,
+    51
+   ],
+   "steps_today": 20,
+   "max_steps": 30
+  },
+  {
+   "id": "spawn_to_bridge_west_end",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    65,
+    45
+   ],
+   "steps_today": 23,
+   "max_steps": 35
+  },
+  {
+   "id": "spawn_to_bridge_east_end",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    73,
+    45
+   ],
+   "steps_today": 31,
+   "max_steps": 47
+  }
+ ],
+ "tiles": [
+  "################################################################################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccHcccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "######################################ccccccccccccccccccccc#####################################",
+  "########################################cccccccccccccccc########################################",
+  "########################################cccccccccccccccc########################################",
+  "##################################cccccccccccccccccccccccccccc##################################",
+  "##################################cccccccccccccccccccccccccccc##################################",
+  "##################################cccccccccccccccccccccccccccc##################################",
+  "########################################cccccccccccccccc########################################",
+  "########################################cccccccccccccccc########################################",
+  "########################################cccccccccccccccc########################################",
+  "########################################cccccccccccccccc########################################",
+  "#############################################cccccc#############################################",
+  "#############################################cccccc#############################################",
+  "#############################################cccccc#############################################",
+  "##########ffffffTTTfffffffffTTTTf###T#T######GGGGGG############rrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTTTTfffffffffTTTTffffTfff.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTTTTfffTTTTfffTTTffffTTff.......W==..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTffffffTTTTfffTTTffffTTfT.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########fffffffffffffffTTTTfffffffTTTT.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########ffffffffTTTffffTTTTfffTTTfffTf.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########ffffffffTTTffffTTfffffTTTfffff.......===..p.......rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########ffffffffTTTffffTTfffTTffffffff.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########ffffffffTTTffffTTfffTTffffffff.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########ffffffffffffffTTTTffTTffffTfTT.......===..........rTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTTTTTffffffff.......===..........rTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTTTffffffTTTf.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTfffffffffTff.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTfffffffffffTTfffffffffTT.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTffTTTTfffffTTffffffffTTf.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffffffffTTTTfffTTTTfffffffTTTT.......===..........rrrrrrr~~~~~~~rrrrrrrr====rr########",
+  "##########fffffTTfTTTTfffTTTTfffTTTfTTTT.......===..........rrrrrrr~~~~~~~rrrrrr======Er########",
+  "##########fffffTTfTTTTfTTTTTTfffTTTfTfTT.......===..........rrrrrrr~~~~~~~rrr=========rr########",
+  "##########fffffffffffffTTTTTTfffTTTfffff.......===..........rrrrrr~~~~~~~rr=========rrrr########",
+  "##########fff====ffffffTTTTTTfffTTTfTTfT.......===..........rrrrrr~~~~~~~=========rrrrrr########",
+  "##########fff=====fffffffTTTTfffffffTTTT.......=i=..........rrr===BBBBBBB=======rrrrrrrr########",
+  "##########fff========fffffffffffffffTTfT.......===..........r=====BBBBaBB=====rrrrrrrrrr########",
+  "##########fffff=======ffffffffffffffffff.......===.........======~BBBBBBB===rrrrTTTTrrrr########",
+  "##########ffffff=========fffffffffffTfTT....CCCC==.......========~~~~~~~rrrrrrrrTTTTrrrr########",
+  "##########TTTTfffff=======fffffffffffTff....CCCC.......=========~~~~~~~rrrrrrrrTTrrrrrrr########",
+  "##########TTTTffffff=========fffffffffff....CCCC......========rr~~~~~~~rrrrrrrrTTTTrrrrr########",
+  "##########TTTTfffffffff=============ffff......e.......===i==rrrr~~~~~~~rTTrrrrrTTTTrrrrr########",
+  "##########ffffffTTTTffff====s=========i===......S.....====..rrrr~~~~~~~rTTrrrrrTTTTrrrrr########",
+  "##########ffffffTTTTTTfffff===============..................rrrr~~~~~~~rTTrrrrrrrTTrrrrr########",
+  "##########ffffffffffTTfffffffffff=========..................rrr~~~~~~~TTrrrrTTTTrrrrrrrr########",
+  "##########TTffffffffffffffffffffffffffff....................rrr~~~~~~~TTrrrrTTTTrrrrrrrr########",
+  "##########TTffffffTTTfffffffffffffffffTf....................rrr~~~~~~~rrrrrrTTTTrrTTTrrr########",
+  "##########TTffffffTTTffffffffffTTffffTTT....................rrr~~~~~~~rrTTTTTTTTrrTTTrrr########",
+  "##########TTffffffTTTffffffffffTTTTTfTTT....................rrr~~~~~~~rrTTTTrrrrrrrrrrrr########",
+  "##########fffffffffffffffffffffTTTTTTfTf....................rrr~~~~~~~rrrrrrrrrrrrrrrrrr########",
+  "##########fffffffffffffffffffffffTTTffTT....................rrr~~~~~~~rrrrrrrrrrrrrrrrrr########",
+  "##########ffffffffffffffffffffffffffffTT.......................~~~~~~~..................########",
+  "##########ffffffffffffffffffffffffffffTT......................~~~~~~~...................########",
+  "##########ffffffffffffffffffffffffffTTTf......................~~~~~~~...................########",
+  "################################################################################################"
+ ]
+}

@@ -13,8 +13,8 @@ Owner: ENG. 2026-12-22. Follows the director's R-ENG-030 / G1-G11 directive. Bac
 
 | G | Item | Status | Depends on | Immediate? |
 |---|---|---|---|---|
-| 1 | G2 World package schema | not started | DES decision on authority (section 2) | schema + loader yes; real town data waits for ART/DES |
-| 2 | G1 Consistency validator | not started | G2 | yes, against the hub |
+| 1 | G2 World package schema | **DONE, sample phase (D-ENG-076)**: schema, pure loader (`world` namespace in core), hub sample package; NOT a source of truth | DES decision on authority (section 2) still open | real town data waits for ART/DES |
+| 2 | G1 Consistency validator | **DONE for the hub (D-ENG-076)**: 19 check groups, `npm run validate:world`, in `npm run check` and Vitest (CI) | G2 | town rules extend it later |
 | 3 | G4 Collision overlay | not started | G2 (or generated rects) | yes |
 | 4 | G8 Performance HUD | not started | none | yes |
 | 5 | G10 Asset-budget validator | not started | none (budget numbers: director) | yes |

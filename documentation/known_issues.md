@@ -210,3 +210,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-068] OPEN 2026-12-22 — the Healing Potion from the starter kit cannot be used in the client; DES must say where it applies.
 - [KI-ENG-069] OPEN 2026-12-22 — web first-load size is about 33.2 MB gzip (wasm 9.5 + pck 23.7) against the 30 MB budget (BR-31) before any town art; brotli and real-network load not measured. See `documentation/ENG_TOWN_ENVIRONMENT_INTEGRATION_READINESS_v1.md` section 6.
 - [KI-ENG-070] OPEN 2026-12-22 — the browser journey route was changed for the collision cover (y=46 lane); the packaged ZIP has not been rebuilt/re-run with the cover yet.
+- [KI-ENG-071] OPEN 2026-12-22 — a change to `region_ph_01.json`, NPC/POI positions or the client art layer now fails `npm test` until the hub sample package is updated in the same task (intended coupling during the sample phase; revisit when the director decides on a world package).
