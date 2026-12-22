@@ -49,3 +49,18 @@ Greyscale hierarchy (Tamer and Tamer Center top), same light on every asset, eac
 
 ## 8. Not done
 No generation, no P1/P2/P3, no footprint or map change, no ENG request, no DES change. The handoff drafts remain uncommitted.
+
+---
+# Revision v2.1 (H-ART-0151, D-ART-084) — orientation by function (supersedes the class table in §2 and the compliance table in §5 where they differ)
+Director: orientation follows an object's function and how players should see it; do not make everything front-facing.
+| Orientation | Assets |
+|---|---|
+| **Front-facing** (functional or decorative front toward the camera, top surface still slightly visible) | buildings (homes, shops, Tamer Center), lamp posts, benches, flower boxes and planters, notice boards, signs and similar street furniture |
+| **Three-quarter perspective** | trees, large vegetation, rocks and natural objects, bridges, stairs, terrain structures where depth matters |
+| **Ground-plane perspective** | grass, flowers, paths, roads and other ground details (decals and tiles, not standing sprites) |
+| Characters and Beasts | game-camera perspective and scale, unchanged |
+Keep: 2D painted finish, consistent gameplay scale, shared light (upper left) and shadow recipe.
+**Compliance of the existing P0 assets under v2.1 (honest):** R2 home, lamp post and notice board are compliant; tree, shrubs and berry bush are compliant (large vegetation, three-quarter); **bench and wooden planter were generated three-quarter and are now NOT compliant**: they would need regeneration front-facing (not requested; at most about 2 credits, only after your authorisation); the small wildflower and grass clumps are standing sprites, whereas flowers and grass details should be ground-plane decals, so they are left out of the test.
+**Revised zero-credit composition (existing assets only):** `documentation/art/overworld/p0_style_lock/direction_test_C_function_based.png` (door-rule scale) and `direction_test_C2_reference_ratio.png` (reference ratio). Front-facing home, lamp posts and notice board; three-quarter tree and shrubs; bench and planter omitted; Stage A ground and the grey placeholder Tamer are stand-ins. Tests A and B are marked SUPERSEDED (kept on disk). I could not make the bench and planter front-facing without regeneration, so the front-facing street-furniture set is only half shown (lamps, board).
+**Prompt rules update:** street furniture: "front-facing, functional front toward the viewer, straight on, top surface slightly visible, not turned"; natural objects, bridges and stairs: "three-quarter view, top surfaces visible"; ground flowers and details: "flat ground-plane decal, top-down". Buildings unchanged.
+**Not done:** no generation or spend (P0 is 5 of 5), no P1/P2/P3, no DES/ENG changes.

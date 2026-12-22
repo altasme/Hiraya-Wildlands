@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0151 — 2026-12-22 — Orientation by function; composition test C (D-ART-084)
+- Director: street furniture (lamps, benches, planters, boards, signs) front-facing like buildings; nature, bridges, stairs three-quarter; ground details ground-plane. Spec revision v2.1 appended to `ASSET_DIRECTION_SPEC_v2.md`; composition tests C and C2 (`direction_test_C*.png`); tests A/B marked superseded. 0 credits (P0 stays 5 of 5).
+- Findings: bench and wooden planter (generated three-quarter) are now non-compliant and would need front-facing regeneration (about 2 credits, not requested); lamp and notice board comply; standing flower/grass clumps should be ground decals.
+- Not done: any generation, P1/P2/P3, DES/ENG changes. Awaiting director review.
+
 ### H-ART-0150 — 2026-12-22 — Asset direction spec v2 and zero-credit composition test (D-ART-083)
 - Director: front-facing treatment approved for buildings only; vegetation, props, walkables, ground and characters follow the three-quarter camera. Wrote `documentation/art/ASSET_DIRECTION_SPEC_v2.md` (views by class, prompt rules, scale rules, compliance table of existing assets). Composition tests A/B in `documentation/art/overworld/p0_style_lock/direction_test_*.png`, script `source/p0_style_lock/compose_direction_test.py`. 0 credits; ledger stays 5 of 5.
 - Findings: notice board is not compliant (straight-on, omitted); lamp borderline; door must be prompted larger for a believable 5-6 tile home; scale pass needed for tree/props.
