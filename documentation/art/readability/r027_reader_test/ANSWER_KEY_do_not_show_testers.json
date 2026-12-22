@@ -1,0 +1,80 @@
+{
+ "tester_1": {
+  "A": {
+   "1": "Sparkeel",
+   "2": "Mudhorn",
+   "3": "Sprigdeer",
+   "4": "Hoodfang",
+   "5": "Glimmerbat",
+   "6": "Scalewall",
+   "7": "Stinkbloom",
+   "8": "Sailback"
+  },
+  "B": {
+   "1": "Sparkeel",
+   "2": "Sailback",
+   "3": "Sprigdeer",
+   "4": "Glimmerbat",
+   "5": "Hoodfang",
+   "6": "Stinkbloom",
+   "7": "Scalewall",
+   "8": "Mudhorn"
+  },
+  "order_of_conditions": [
+   "A",
+   "B"
+  ]
+ },
+ "tester_2": {
+  "B": {
+   "1": "Glimmerbat",
+   "2": "Sailback",
+   "3": "Scalewall",
+   "4": "Sprigdeer",
+   "5": "Sparkeel",
+   "6": "Mudhorn",
+   "7": "Hoodfang",
+   "8": "Stinkbloom"
+  },
+  "A": {
+   "1": "Sparkeel",
+   "2": "Sprigdeer",
+   "3": "Mudhorn",
+   "4": "Stinkbloom",
+   "5": "Glimmerbat",
+   "6": "Hoodfang",
+   "7": "Sailback",
+   "8": "Scalewall"
+  },
+  "order_of_conditions": [
+   "B",
+   "A"
+  ]
+ },
+ "tester_3": {
+  "A": {
+   "1": "Sailback",
+   "2": "Sprigdeer",
+   "3": "Sparkeel",
+   "4": "Stinkbloom",
+   "5": "Hoodfang",
+   "6": "Mudhorn",
+   "7": "Scalewall",
+   "8": "Glimmerbat"
+  },
+  "B": {
+   "1": "Glimmerbat",
+   "2": "Mudhorn",
+   "3": "Sprigdeer",
+   "4": "Sparkeel",
+   "5": "Hoodfang",
+   "6": "Stinkbloom",
+   "7": "Sailback",
+   "8": "Scalewall"
+  },
+  "order_of_conditions": [
+   "A",
+   "B"
+  ]
+ }
+}

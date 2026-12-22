@@ -346,6 +346,13 @@
 - Next: ENG-009
 
 
+### H-ART-0091 — 2026-12-22 — R-ART-027 proof prepared: pair evidence and reader-test pack (0 credits; reader test NOT conducted)
+- Director: prepare the R-ART-027 proof under the approved DES ruling (D-DES-046): Mudhorn vs Scalewall by silhouette, value contrast and material at the 64 px proxy; element from the UI cue, not body hue; three-tester reader test; no overlap threshold; B-3 stays OPEN.
+- Changed (one task, one file group under `art/readability/`): `make_r027_proof.py`, `r027_pair_evidence_sheet_v1.png`, `r027_all_pairs_v1.json`, `r027_reader_test/` (familiarisation sheet, 3 testers x 2 conditions, key, answer sheet, scorer, README). Approved assets untouched.
+- Evidence (ART measurement, not a pass): approved Mudhorn vs Scalewall overlap 0.599 (information only), the most similar of the 28 pairs by silhouette but only #11 by value pattern (mean absolute 64 px greyscale difference 45.6 of 255; mean value differs by only 13.5); the Scalewall v2 reference: overlap 0.610, value-pattern difference 52.3, mean value difference 7.2, more fine detail (edge density 0.46 vs 0.33). Colour-vision simulations and a native-size material close-up are on the sheet (fur against riveted plate/brass and steel is obvious at native size). My "straight-edge share" material proxy did **not** discriminate (0.347 vs 0.346) and is not relied on.
+- **Not done: the reader test.** ART cannot supply human testers; no result exists and none is claimed. Scorer verified only on synthetic data in a temporary folder (not kept). Director/DES: nominate 3 testers; DES to confirm the familiarisation step (ART assumption).
+- Status: mockup-level analysis of approved files; nothing imported, integrated or device-verified. B-3 OPEN; KI-ART-012 OPEN.
+
 ### H-ART-0090 — 2026-12-22 — Director HOLD on Scalewall silhouette (0 credits)
 - Director: no silhouette option chosen; D-ART-045 stays approved; no generated refinement, no manual paint-over; originals unchanged, Mudhorn unchanged; ask DES to resolve R-ART-027 with the actual 64 px gameplay criteria; KI-ART-012 stays open; after DES responds ART gives the recommendation and evidence; no other Beast or VFX work.
 - Changed: D-ART-046; R-ART-027 refreshed with the four questions for DES and the evidence list; KI-ART-012 update. No other file. Session-start check: DES and ENG have not answered R-ART-027, 028 or 029.
