@@ -45,7 +45,7 @@ Nothing in DES's area is "playtest-ready"; see readiness taxonomy in `design/cal
 | KI-DES-048 | guided fight/early band not built | open | ENG |
 | N3 | tile-level region layout | not done | ENG map format, DES |
 | Appendix B `battler` field | outside DR-6; waits for ENG schema agreement | | ENG |
-| `not_adjacent` wording, N1, guided-fight flow | HELD by the director (D-DES-045) | | ENG answer / director |
+| `not_adjacent` wording and fixture scenario N1 | HELD by the director (D-DES-045/046); the guided first fight itself stays approved (D-DES-041) | | ENG answer / director |
 
 ## 5. Requires director approval
 DR-1…DR-11 in `design/calibration_round2_des.md` §12, plus DD-1 (hold), DD-3…DD-6 (`design/vs1_content_package.md` §9), KI-DES-044, Q-FM6 (client), Q-FM3 (client), Tamer Center vs Trainer Center (DR-2).
