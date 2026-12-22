@@ -119,3 +119,12 @@ func test_back_closes_the_screen() -> void:
 	scr.closed.connect(func() -> void: fired[0] = true)
 	(scr.find_child("Back", true, false) as Button).pressed.emit()
 	assert_bool(fired[0]).is_true()
+
+func test_the_starter_is_marked_as_never_harvestable_and_other_beasts_are_not() -> void:
+	var scr := await _screen([_beast("a"), _beast("b", {"obtainedVia": "capture"})])
+	scr.select("a")
+	await _settle()
+	assert_str((scr.find_child("StarterLock", true, false) as Label).text).is_equal("Starter Beast: it can never be harvested.")
+	scr.select("b")
+	await _settle()
+	assert_object(scr.find_child("StarterLock", true, false)).is_null()

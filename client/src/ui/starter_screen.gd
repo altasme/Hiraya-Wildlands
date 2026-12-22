@@ -3,6 +3,9 @@
 # taming_purchase.md, both DES, PROPOSED (D-23, Q-B1); price from the server (CLIENT-APPROVED 300 PHP, never hardcoded here).
 # Pick -> confirm -> waiting for payment -> tamed. Nothing shows "tamed" until the server says the purchase is fulfilled.
 # NOT built yet (no data in the client): role text, card names, element ▲/▼ hints, Beast art; the starter kit (3 capsules + 1 potion) is DD-1, ON HOLD.
+# DIRECTOR DECISION 2026-12-22: the starter is FREE. The player picks exactly one of the starter species and the server grants it directly (POST /starters/claim):
+# already tamed and battle-ready, permanently unharvestable. The paid path below (`pay`, polling, sandbox button) is kept DORMANT and unreachable from the buttons
+# (the purchase endpoints and SKU stay on the server); it is not part of the first-hour journey any more.
 class_name StarterScreen
 extends FormScreen
 
@@ -11,6 +14,9 @@ const TITLE := "Choose your first Beast"
 const CAN_NOT_CHANGE := "You can't change the choice later."
 const T_PAYMENTS_OFF := "Purchases are not available yet."
 const T_EMPTY := "Starter Beasts are not available yet."
+const T_FREE := "Your first Beast is free."                                                          # ENG placeholder (director 2026-12-22)
+const T_READY := "It is ready for battle."                                                       # ENG placeholder
+const T_ALREADY := "You already have your first Beast."                                          # ENG placeholder
 const T_FAILED := "Payment didn't go through. You were not charged."
 const T_IN_PROGRESS := "You already have a payment in progress for this Beast."
 const T_OFFLINE := "Can't reach the game"
@@ -104,15 +110,18 @@ func _render() -> void:
 			_primary.disabled = selected == ""
 			_link.visible = payments_off
 		Stage.CONFIRM:
-			var s := chosen()
 			var q := Label.new()
 			q.name = "Question"
-			q.text = "Buy %s for %s?" % [FormationScreen.beast_name(selected), _price(s)]
+			q.text = "Choose %s as your first Beast?" % FormationScreen.beast_name(selected)
 			_card.add_child(q)
-			var pay := Label.new()
-			pay.text = "Paid in PHP"
-			_card.add_child(pay)
-			_footer("Pay %s" % _price(s), "Cancel")
+			var free := Label.new()
+			free.name = "Free"
+			free.text = T_FREE
+			_card.add_child(free)
+			var once := Label.new()
+			once.text = CAN_NOT_CHANGE
+			_card.add_child(once)
+			_footer("Choose", "Cancel")
 		Stage.WAITING:
 			var w := Label.new()
 			w.name = "Waiting"
@@ -131,7 +140,7 @@ func _render() -> void:
 			d.text = "%s is tamed!" % FormationScreen.beast_name(selected)
 			_card.add_child(d)
 			var n := Label.new()
-			n.text = "It can now join your party"
+			n.text = T_READY
 			_card.add_child(n)
 			_footer("Done", "")
 			_link.visible = false
@@ -147,13 +156,12 @@ func pick(species: String) -> void:
 func _on_primary() -> void:
 	match stage:
 		Stage.PICK:
-			if selected == "" or chosen().get("priceCentavos") == null:
-				show_error(T_PAYMENTS_OFF if chosen().get("priceCentavos") == null and selected != "" else "")
+			if selected == "":
 				return
 			stage = Stage.CONFIRM
 			_render()
 		Stage.CONFIRM:
-			await pay()
+			await claim()
 		Stage.DONE:
 			finished.emit("ready")
 
@@ -166,7 +174,26 @@ func _on_link() -> void:
 			stage = Stage.PICK
 			_render()
 
-## Creates the purchase (same idempotency key for the same species, so a retry or a restart resumes it) and waits for the server.
+## The free starter: asks the server to grant the chosen species. A double tap or a retry is safe (the server grants once and answers the same Beast).
+func claim() -> void:
+	if _busy or selected == "":
+		return
+	_set_busy(true)
+	var r: Dictionary = await session.api.claim_starter(selected)
+	_set_busy(false)
+	if not r.ok:
+		stage = Stage.PICK
+		_render()
+		var code := str(r.get("code", ""))
+		if code == "starter_already_chosen" or code == "starter_already_purchased":
+			show_error(T_ALREADY)
+		else:
+			show_error(T_OFFLINE if code == "network" else _text_for(code))
+		return
+	stage = Stage.DONE
+	_render()
+
+## DORMANT paid path (not reachable from the buttons). Creates the purchase (same idempotency key for the same species, so a retry or a restart resumes it) and waits for the server.
 func pay() -> void:
 	if _busy:
 		return

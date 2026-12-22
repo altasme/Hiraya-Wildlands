@@ -23,7 +23,7 @@ export interface HarvestPreview {
   beastId: string; speciesId: string; rarity: string; level: number;
   eligible: boolean;
   /** why not, when not eligible */
-  reason: "not_tamed" | "too_low" | "in_battle" | null;
+  reason: "starter" | "not_tamed" | "too_low" | "in_battle" | null;
   tier: number | null; beMicro: number | null; phpReferenceCentavos: number | null;
   /** the next tier's reward and levels remaining, when the Beast is between tiers */
   next: { tier: number; levelsRemaining: number; beMicro: number | null } | null;
@@ -32,7 +32,7 @@ export interface HarvestPreview {
 }
 export interface HarvestResult { [k: string]: Json; harvestId: string; beastId: string; tier: number; beMicro: number; balanceBeAvailableMicro: number }
 
-interface BeastRow { id: string; species_id: string; state: string; level: number }
+interface BeastRow { id: string; species_id: string; state: string; level: number; obtained_via: string }
 
 export class HarvestService {
   private readonly d: { pool: pg.Pool; combat: CombatData; table: HarvestTable };
@@ -57,6 +57,7 @@ export class HarvestService {
     }
     // The request hash covers what the server resolved now (Beast, level, tier, amount): the same key with other facts is refused.
     const pre = this.previewOf(await this.beast(this.d.pool, accountId, beastId, false), false);
+    if (pre.reason === "starter") throw new HarvestError("starter_not_harvestable", 409, "the starter Beast can never be harvested");
     if (pre.reason === "not_tamed") throw new HarvestError("not_tamed", 409, "only a tamed Beast can be harvested");
     if (pre.tier === null || pre.beMicro === null) throw new HarvestError("not_eligible", 409, "this Beast has not reached a harvest level");
     if (pre.beMicro !== expected) throw new HarvestError("reward_changed", 409, "the reward is not what was shown; open the Beast again");
@@ -67,6 +68,7 @@ export class HarvestService {
     }, async (tx) => {
       const b = await this.beast(tx.client, accountId, beastId, true);
       const now = this.previewOf(b, await this.inBattle(tx.client, accountId));
+      if (now.reason === "starter") throw new HarvestError("starter_not_harvestable", 409, "the starter Beast can never be harvested");
       if (now.reason === "in_battle") throw new HarvestError("in_battle", 409, "finish the battle first");
       if (!now.eligible || now.tier !== reward.tier || now.beMicro !== reward.beMicro) throw new HarvestError("reward_changed", 409, "the Beast changed; open it again");
       const ins = await tx.client.query<{ id: string }>(
@@ -84,7 +86,7 @@ export class HarvestService {
 
   private async beast(q: pg.Pool | pg.PoolClient, accountId: string, beastId: string, lock: boolean): Promise<BeastRow> {
     if (!UUID.test(beastId)) throw new HarvestError("not_found", 404, "no such Beast");
-    const r = await q.query<BeastRow>(`SELECT id, species_id, state, level FROM beasts WHERE id = $1 AND account_id = $2${lock ? " FOR UPDATE" : ""}`, [beastId, accountId]);
+    const r = await q.query<BeastRow>(`SELECT id, species_id, state, level, obtained_via FROM beasts WHERE id = $1 AND account_id = $2${lock ? " FOR UPDATE" : ""}`, [beastId, accountId]);
     if (!r.rows[0] || r.rows[0].state === "harvested") throw new HarvestError("not_found", 404, "no such Beast");
     return r.rows[0];
   }
@@ -99,7 +101,8 @@ export class HarvestService {
     const tier = harvestTier(b.level, tiers);
     const reward = tier === null ? null : this.d.table.reward(tier, sp.rarity);
     const next = nextHarvestTier(b.level, tiers);
-    const reason = b.state !== "tamed" ? "not_tamed" : tier === null ? "too_low" : inBattle ? "in_battle" : null;
+    // Director 2026-12-22: the free starter is never harvestable, at any level (also enforced by a database trigger, migration 0017).
+    const reason = b.obtained_via === "starter" ? "starter" : b.state !== "tamed" ? "not_tamed" : tier === null ? "too_low" : inBattle ? "in_battle" : null;
     return {
       beastId: b.id, speciesId: b.species_id, rarity: sp.rarity, level: b.level,
       eligible: reason === null && reward !== null, reason,

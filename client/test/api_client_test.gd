@@ -100,3 +100,15 @@ func test_name_is_uri_encoded() -> void:
 	script_replies = [{"status": 200, "text": '{"available":true}'}]
 	await c.name_available("a b&c")
 	assert_str(calls[0].url).is_equal("http://test/api/tamer/name-available?name=a%20b%26c")
+
+func test_add_to_party_and_free_starter_send_only_the_ids() -> void:
+	var c := _client()
+	c.set_tokens({"accessToken": "a", "refreshToken": "r"})
+	script_replies = [{"status": 200, "text": '{"added":true,"formation":{}}'}, {"status": 201, "text": '{"granted":true,"beast":{}}'}]
+	var a: Dictionary = await c.add_to_party("b1")
+	var s: Dictionary = await c.claim_starter("beast_ph_01")
+	assert_bool(a.ok and s.ok).is_true()
+	assert_str(calls[0].url).ends_with("/formation/add")
+	assert_str(calls[0].body).is_equal('{"beastId":"b1"}')
+	assert_str(calls[1].url).ends_with("/starters/claim")
+	assert_str(calls[1].body).is_equal('{"speciesId":"beast_ph_01"}')

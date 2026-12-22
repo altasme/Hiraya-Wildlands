@@ -12,7 +12,7 @@ API_PORT="${API_PORT:-3920}"; WS_PORT="${WS_PORT:-3921}"
 mkdir -p "$OUT"; : > "$OUT/starter_e2e.log"
 (cd "$ROOT/client" && "$GODOT" --headless --import >/dev/null 2>&1; "$GODOT" --headless --import >/dev/null 2>&1) || true
 rc=0
-for sc in ${SCENARIOS:-payments_off payments_on pending_resume returning}; do
+for sc in ${SCENARIOS:-payments_off free_starter payments_on pending_resume returning}; do
   DB="hiraya_starter_${sc}_$$"
   psql "$ADMIN" -qc "CREATE DATABASE $DB"
   DBURL="$(node -e "const u=new URL(process.argv[1]);u.pathname='/$DB';console.log(u.toString())" "$ADMIN")"

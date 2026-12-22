@@ -14,6 +14,7 @@ const T_EMPTY := "You have no Beasts yet."                      # ENG placeholde
 const T_OFFLINE := "Can't reach the game. Check your connection."   # DES ux/README.md shared error vocabulary
 const T_ERROR := "Something went wrong. Try again."               # DES ux.err.generic
 const T_CAPTURED := "Captured – can't battle yet"                # DES taming_purchase.md
+const T_STARTER_LOCK := "Starter Beast: it can never be harvested."   # ENG placeholder; the server enforces it (director 2026-12-22)
 const T_RETRY := "Try again"
 const T_BACK := "Back"                                           # ENG placeholder
 const T_SELECT := "Choose a Beast to see its details."           # ENG placeholder
@@ -202,6 +203,8 @@ func _build_list() -> void:
 	_label("HP %d / %d   AP max %d" % [int(b.hp), int(b.maxHp), int(b.apMax)], ui.text_px(), detail, "Hp")
 	_label("Attack %d   Defense %d   Speed %d" % [int(b.atk), int(b.def), int(b.spd)], ui.text_px(), detail, "Stats")
 	_label("Cards: %d equipped, %d unlocked" % [(b.equippedCards as Array).size(), (b.unlockedCards as Array).size()], ui.text_px(), detail, "Cards")
+	if str(b.get("obtainedVia", "")) == "starter":
+		_label(T_STARTER_LOCK, ui.text_px(), detail, "StarterLock")
 	var price := price_text(b)
 	if price != "":
 		_label(price, ui.text_px(), detail, "Price")
