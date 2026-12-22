@@ -125,6 +125,46 @@ export class CollectionService {
     return r.rows.map((b) => this.view(b));
   }
 
+  /**
+   * The free starter (director decision 2026-12-22): the player picks exactly ONE of the starter species and receives it free of charge, already tamed and
+   * battle-ready (level 1, full HP). Server-authoritative and idempotent: one starter per account (the same species again returns the existing Beast with
+   * `granted: false`; another species is refused with `starter_already_chosen`; a starter purchase that is live or fulfilled also counts). It is marked
+   * `obtained_via = 'starter'`, which makes it PERMANENTLY unharvestable (HarvestService and a database trigger, migration 0017); Beasts acquired later
+   * (capture + taming) are not marked and keep the normal harvest rules. No payment, ledger entry or loaner is involved; the starter kit stays bound to the
+   * (dormant) purchase fulfilment, D-DES-044.
+   */
+  async claimStarter(accountId: string, speciesId: unknown): Promise<{ beast: BeastView; granted: boolean }> {
+    const c = await this.d.pool.connect();
+    try {
+      await c.query("BEGIN");
+      await c.query("SELECT id FROM accounts WHERE id = $1 FOR UPDATE", [accountId]);
+      const ok = typeof speciesId === "string" ? this.starters().find((x) => x.speciesId === speciesId) : undefined;
+      if (!ok) throw new CollectionError("invalid_target", 400, "pick one of the starter Beasts");
+      const have = await c.query<{ id: string; species_id: string }>("SELECT id, species_id FROM beasts WHERE account_id = $1 AND obtained_via = 'starter' ORDER BY created_at LIMIT 1", [accountId]);
+      let granted = false;
+      let beastId: string;
+      if (have.rows[0]) {
+        if (have.rows[0].species_id !== ok.speciesId) throw new CollectionError("starter_already_chosen", 409, "this account already has its starter Beast");
+        beastId = have.rows[0].id;
+      } else {
+        const live = await c.query("SELECT 1 FROM purchases WHERE account_id = $1 AND sku_kind = 'starter_beast' AND status IN ('created', 'pending', 'paid', 'fulfilled')", [accountId]);
+        if (live.rowCount! > 0) throw new CollectionError("starter_already_purchased", 409, "this account already has a starter Beast purchase");
+        const sp = this.d.combat.species[ok.speciesId]!;
+        const ins = await c.query<{ id: string }>(
+          `INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, $2, 'tamed', 1, $3, $4, 'starter') RETURNING id`,
+          [accountId, ok.speciesId, statsAt(sp, 1).hp, sp.max_ap]);
+        beastId = ins.rows[0]!.id;
+        granted = true;
+      }
+      await c.query("COMMIT");
+      const beast = (await this.list(accountId)).find((b) => b.id === beastId)!;
+      return { beast, granted };
+    } catch (e) {
+      await c.query("ROLLBACK").catch(() => undefined);
+      throw e;
+    } finally { c.release(); }
+  }
+
   /** The species a new Tamer may buy as the initial Beast (D-23, PROPOSED: pick 1 of 3). */
   starters(): StarterView[] {
     return Object.values(this.d.combat.species).filter((s) => s.starter === true).sort((a, b) => a.id.localeCompare(b.id))

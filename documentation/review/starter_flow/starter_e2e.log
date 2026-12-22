@@ -4,7 +4,7 @@ E2E PASS: profile says ready
 E2E PASS: a new Tamer with no Beast lands on the starter pick (not the world)
 E2E PASS: three starters listed from the server
 E2E PASS: server price is 30000 centavos on every starter
-E2E PASS: confirm line shows the server price
+E2E PASS: confirm line is the free choice (the paid path is dormant)
 E2E PASS: payments flag off: 'Purchases are not available yet.'
 E2E PASS: no Beast was created
 E2E PASS: Continue without a Beast is offered
@@ -14,7 +14,20 @@ E2E PASS: login
 E2E PASS: tamer created through the API
 E2E PASS: profile says ready
 E2E PASS: starter pick shown
-E2E info: stage=3 error='' purchase_id='01425e70-0c50-4916-b9da-18f52a87c808'
+E2E PASS: confirm says the starter is free
+E2E PASS: the free starter is granted: screen says done
+E2E PASS: exactly one Beast, the chosen species, tamed, obtained as starter
+E2E PASS: a repeat claim is a no-op (same Beast, granted false)
+E2E PASS: a different species is refused
+E2E PASS: still exactly one Beast
+E2E PASS: payments are still off
+E2E PASS: the starter cannot be harvested (server refuses)
+E2E RESULT scenario=free_starter failures=0
+E2E PASS: login
+E2E PASS: tamer created through the API
+E2E PASS: profile says ready
+E2E PASS: starter pick shown
+E2E info: stage=3 error='' purchase_id='37b75aa7-f70f-4428-893c-88881559c866'
 E2E PASS: purchase created and PENDING: waiting, not tamed
 E2E PASS: still no Beast while pending
 E2E PASS: polling a pending purchase does not advance
