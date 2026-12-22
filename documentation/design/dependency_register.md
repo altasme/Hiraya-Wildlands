@@ -27,3 +27,4 @@ Purpose: one place where a blocker is named, owned and dated. **Each department 
 | DEP-22 | richer town design | ART complete masterplan with footprint sheets (`art_first_town_assessment.md` §2, §8) incl. asset count, cost, credit estimate, file size | ART | DES | not received; DES review starts on receipt |
 | DEP-23 | town scope | Q1–Q6 | director | ART, DES | **answered 2026-12-22 (D-DES-072): envelope T2 approved; revised map still needs approval** |
 | DEP-24 | server collision for water, obstacles and Tamer Center | DES writes `blocked` rects into region data after approval; ENG verifies | DES, ENG | ENG | not started (needs director approval of the layout) |
+| DEP-25 | server collision for the current approved layout | director approval to apply `collision_cover_draft_v1.json` to `data/regions/region_ph_01.json` (DES data; no ENG code change), then ENG suite and live step test | director, then DES and ENG | ENG, ART | draft ready, not applied |
