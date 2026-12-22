@@ -43,3 +43,6 @@ Six-Beast familiarisation only; Mudhorn and Scalewall never named or shown befor
 
 ## D. Not for ART now
 Quests, audio (DD-6), 3×3 production (stress study only), bulk card art (held by the director).
+
+## B5. R-ENG-015 visual review (D-DES-052)
+Spacing, depth ratios and ground anchors for v2 sent to ART for review; reply pending.

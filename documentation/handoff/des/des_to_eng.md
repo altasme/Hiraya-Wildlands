@@ -44,3 +44,6 @@ Quests (held D-DES-023), PvP, audio (DD-6), live payments, withdrawals, HIRAYA N
 
 ## D2E-R15. R-ENG-015 layout proposal (D-DES-051, 2026-12-22)
 Option 1 (wider pitch) chosen by the director; DES proposal in `design/battlefield_pitch_proposal.md` (PROPOSED). Phone aspect fixed pitch 222/671/1059 canvas px, feet lines .97/.90/.83, ground-x anchors; 1920×1080 residual rule awaits the director (L-3). ENG implements and tests (eight rotations plus triples A, B, C), real screenshots and device evidence outstanding.
+
+## D2E-R15b. R-ENG-015 revised (D-DES-052)
+v1 layout not approved; v2 (`design/battlefield_pitch_proposal_v2.md`) PROPOSED; feasibility questions sent; ENG reply pending.
