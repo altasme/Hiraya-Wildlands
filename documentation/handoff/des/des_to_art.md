@@ -18,8 +18,8 @@ Sender: DES. Updated 2026-12-22 at main 91eaa98. Receiver: ART acknowledges each
 ## B. Proposed, waiting for the director
 | ID | Item | Source | Waiting on |
 |---|---|---|---|
-| D2A-10 | Answers to R-ART-005 (D-1…D-6), R-ART-008 sentence, R-ART-009 personalities incl. faceless Stinkbloom | `design/art_answers_r_art_005_008_009.md` | DR-5 |
-| D2A-11 | Brief edits for static battlers (no "preferred row", presentation events instead of rig clips) | §8 | DR-6 |
+| D2A-10 | **Approved (DR-5, D-DES-045):** R-ART-008 sentence and the eight personalities (presentation only; Stinkbloom faceless: petals, haze, vines), now in the briefs. R-ART-005 world answers remain PROPOSED | `design/art_answers_r_art_005_008_009.md`, `design/beast_briefs/` | none |
+| D2A-11 | **Approved and applied (DR-6 items 1, 3–9):** briefs no longer carry "preferred row" or rig-clip wording; GDD §14.3 now says static battlers. ART-owned docs (`departments/ART.md`) are yours to update | `design/director_review_pack_dr3_dr6.md` | ART |
 | D2A-12 | **Decided (D-DES-043):** display name "Tamer Center" (matches D-ART-038); v1 name "Trainer Center" stays recorded; identifiers stay; client confirmation pending (KI-ART-005) | `calibration_round2_des.md` §9 | director: done |
 | D2A-13 | If loaners are approved (not approved today): a "Loaner" tag in the pre-battle and battle UI, Sailback/Scalewall as loaners | `design/tamer_gate_comparison.md` | DR-8 |
 
