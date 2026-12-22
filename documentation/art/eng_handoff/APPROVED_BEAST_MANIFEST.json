@@ -1,0 +1,418 @@
+[
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_01/beast_ph_01__battler.png",
+  "size_px": [
+   369,
+   376
+  ],
+  "bytes": 156158,
+  "sha256": "570f8edf879ebdc1",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_01/beast_ph_01__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 347086,
+  "sha256": "aa4ced36010862b9",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_01/beast_ph_01__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 772049,
+  "sha256": "66b47fda9644ae5a",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_02/beast_ph_02__battler.png",
+  "size_px": [
+   582,
+   436
+  ],
+  "bytes": 347563,
+  "sha256": "01b6bb6a0b0b3901",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_02/beast_ph_02__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 378752,
+  "sha256": "a217e6477584a39f",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_02/beast_ph_02__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 770244,
+  "sha256": "ca5146dcda13acfc",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_03/beast_ph_03__battler.png",
+  "size_px": [
+   321,
+   436
+  ],
+  "bytes": 199618,
+  "sha256": "f1b72b70976a408d",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_03/beast_ph_03__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 384059,
+  "sha256": "f295fb9bd3abe7bf",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_03/beast_ph_03__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 777350,
+  "sha256": "e31fe2cff3479138",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_04/beast_ph_04__battler.png",
+  "size_px": [
+   718,
+   376
+  ],
+  "bytes": 312126,
+  "sha256": "aa6d69dfe4cc6e50",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_04/beast_ph_04__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 248295,
+  "sha256": "392b35cc73775b64",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "size_class": "S 360",
+  "file": "client/assets/beasts/beast_ph_04/beast_ph_04__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 779334,
+  "sha256": "82d0b3c3238885f2",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_05/beast_ph_05__battler.png",
+  "size_px": [
+   509,
+   436
+  ],
+  "bytes": 181048,
+  "sha256": "aa20befe72b5ea38",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_05/beast_ph_05__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 214728,
+  "sha256": "ce4958ca7465111f",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_05/beast_ph_05__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 769838,
+  "sha256": "b9c77c179c705dd9",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_06/beast_ph_06__battler.png",
+  "size_px": [
+   668,
+   436
+  ],
+  "bytes": 445293,
+  "sha256": "4962ce531c33d3f9",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_06/beast_ph_06__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 368689,
+  "sha256": "46a24cc6ddf1b13b",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "size_class": "M 420",
+  "file": "client/assets/beasts/beast_ph_06/beast_ph_06__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 783736,
+  "sha256": "4d9f404c416a9576",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_07/beast_ph_07__battler.png",
+  "size_px": [
+   693,
+   496
+  ],
+  "bytes": 341296,
+  "sha256": "bb118d4bec747d3e",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_07/beast_ph_07__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 346770,
+  "sha256": "b0f0d571dead06e1",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_07/beast_ph_07__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 760709,
+  "sha256": "6a46dca59985a8dc",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_08/beast_ph_08__battler.png",
+  "size_px": [
+   337,
+   496
+  ],
+  "bytes": 183680,
+  "sha256": "af2720cf7f6f46ab",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_08/beast_ph_08__portrait.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 309742,
+  "sha256": "25358f527add4b73",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_08/beast_ph_08__card.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 770868,
+  "sha256": "76cb52ff37123c3d",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_08/beast_ph_08__mask_core.png",
+  "size_px": [
+   337,
+   496
+  ],
+  "bytes": 4730,
+  "sha256": "282a87bf1f12df68",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "size_class": "L 480",
+  "file": "client/assets/beasts/beast_ph_08/beast_ph_08__mask_petals.png",
+  "size_px": [
+   337,
+   496
+  ],
+  "bytes": 15305,
+  "sha256": "d4aeabf3a01986b5",
+  "import_file": true,
+  "compress_mode": "0",
+  "premult_alpha": "false",
+  "mipmaps": "true"
+ }
+]

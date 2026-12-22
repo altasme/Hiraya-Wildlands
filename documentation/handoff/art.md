@@ -376,6 +376,13 @@
 - Next: ENG-009
 
 
+### H-ART-0107 — 2026-12-22 — Tier 0 backdrop handoff, approved-Beast manifest, integration-readiness report (0 credits)
+- Director: defer the forest proof; no credits; prepare the Tier 0 backdrop for ENG (labelled stand-in, dimensions/format/source/limits); give ENG the approved Beast manifest and import specs; keep Batch 1 candidates separate; hold all further production; return a concise readiness report.
+- Created: `production_pilot/env_tier0/README_TIER0_BACKDROP.md`; backdrop re-saved as RGBA (validator needs 8-bit RGBA; a temporary copy plus a licence row gave 0 errors, then reverted, `client/` untouched); `documentation/art/eng_handoff/` (`make_approved_manifest.py`, `APPROVED_BEAST_MANIFEST.md/.json` 26 files all match spec import keys, `INTEGRATION_READINESS_v1.md`). Decision D-ART-060.
+- Finding for ENG: loader path `res://assets/environments/battle_default.png` does not exist in the repo (no backdrop today) and that name fails the `__` naming rule; options in the README.
+- Credits: 0; 153 left. Status: Tier 0 backdrop produced (stand-in) only; Batch 1 produced only; approved Beasts already in repo, not integrated beyond 01/02 per D-ENG-034; no ENG findings received yet.
+- Not done: ENG integration, defect fixes (none reported), forest proof, river/cave, redesign, VFX, ability cards, B-3.
+
 ### H-ART-0106 — 2026-12-22 — Batch 1 closed out; ENG test package; environment proof scope (credits held); Tier 0 backdrop (0 credits)
 - Director: hold the 7-credit proof, give exact scope; close Batch 1 docs; ENG tests approved assets and Batch 1 candidates separately; fix only display/direction defects; prepare forest environment + backdrop + reusable pieces; keep roadmap moving without credits or big batches; B-3 open and separate; no handoff migration.
 - Created: `production_pilot/batch1/MANIFEST.md/.json` (+ `make_manifest.py`), `documentation/art/ENG_INTEGRATION_PACKAGE_BEASTS_v1.md` (R-ART-031, anchors per spec, test matrix), `documentation/art/environment_proof_scope_v2.md` (8 outputs, quote 8/10/13, acceptance criteria, DES/ENG dependencies), `production_pilot/env_tier0/battle_bg__hab_forest_v0.png` (1920x1080 stand-in from concept A, soft at 1.5x) and a nominal-Beasts sheet; roadmap and Batch 1 README updated. Decision D-ART-059. Nothing in `client/`.
