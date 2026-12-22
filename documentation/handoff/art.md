@@ -40,6 +40,7 @@
 | R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held. **H-ART-0079:** no ENG answer yet (ENG-1..5).
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-027 | DES | **OPEN (H-ART-0085):** B-3 asks that each Beast "reads by element colour". ART found 3 of 8 Beasts match their element by body colour, 2 partly, 3 not (approved identities, no recolour proposed; `readability/beast_readability_check_v1.md`). Is the criterion met by the UI element cue (medallion, frame, plate) or must the Beast art carry the element hue? |
+| R-ART-028 | DES + director | **OPEN (H-ART-0086):** the Beast direction study asks Scalewall to be a robot or steampunk machine with **orange** Mecha accents. DES brief `beast_ph_06.md` says "brushed steel grey, bronze rivets, no bright glow" and "must not resemble a robot or golem with a glowing visor"; the Mecha element colour is grey. Rule on (1) the brief, (2) whether orange is the Mecha element colour or a Scalewall-only accent (orange is also Stinkbloom's flower, next to Terra brown). ART edits neither. |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
@@ -309,6 +310,13 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0086 — 2026-12-22 — Beast direction study comparison; revised credit estimate (0 credits)
+- Director: compare the approved Beasts with the exaggerated direction (all eight, 64 px colour, silhouette, greyscale, element colour); Scalewall must be mechanical; study only, replace nothing; revised credit estimate (exact proof set, expected, maximum, what can be validated first, funding gap); keep drafts and dock on hold.
+- Changed: new `readability/make_beast_direction_comparison.py`, `beast_direction_comparison_v1.md`, `..._all8_v1.png`, `..._priorities_v1.png`, `..._v1.json`; reference copy of the director's sheet `concepts/beast_direction/beast_exaggeration_study_sheet_v1.png`; new `vs1_credit_estimate_v2.md`; plan pointer; R-ART-028; D-ART-042. No approved asset touched.
+- Findings: Scalewall study is unmistakably mechanical but its dome silhouette matches Mudhorn's (overlap 0.60 to 0.70, worse); study overlap mean 0.35 to 0.58 but the comparison is **not like-for-like** (study tiles are square; need individual images); Sparkeel lightning fragments at 64 px (8 parts); three purple Beasts in the study; Mudhorn loses its horns; Sparkeel reads as a dragon. Conflicts: Mecha accent orange vs grey; DES Scalewall brief forbids a robot with a glow.
+- Credits: proof set floor is **7** (earlier 6 was wrong); P0 min 140, expected 193 (gap 8), max 246 (gap 61), stress 308 (gap 123); funding decision needed before step 7; Beast redesign is outside P0 (assumption 24 to 48).
+- Open: R-ART-027, R-ART-028, ENG Beast import 03 to 08 and Terra ring `.import`, DES-1..6, ENG-1..5, device measurements. Handoff migration drafts remain uncommitted.
 
 ### H-ART-0085 — 2026-12-22 — Post-calibration: static-battler spec corrected, B-3 check, Terra ring investigated, production/credit plan (0 credits)
 - Director: correct ART specs (static battlers vs D-ART-015, Tamer Center, rig/parts), confirm Beast import and readability, investigate the Terra ring import, coordinate B-3 with DES, prepare the VS-1 production and integration plan with min/expected/max credits and the funding gap (no scope cut), keep the handoff migration drafts uncommitted, no credits, no ENG/DES file changes. Shared rule: no department changes another's files; migration not authorized.

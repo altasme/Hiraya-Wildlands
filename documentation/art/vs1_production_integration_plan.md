@@ -38,6 +38,8 @@ Each step ends in an **integration checkpoint** that ENG confirms in the build (
 | 13 | final composite and cohesion review | CP13: one phone-size screenshot set (hub, 3 habitats, battle) reviewed together | steps 2-11 |
 Checkpoints are the stop points: no step starts until the checkpoint before it is passed or the director waives it.
 
+> **Superseded by `vs1_credit_estimate_v2.md` (H-ART-0086):** the proof set floor is 7 credits (not 6); P0 is minimum 140, expected 193, maximum 246 (gaps 8 and 61); the table below is kept as history.
+
 ## 4. Credit requirement (ledger: 65 of 250 used, **185 left**; $0.08 per credit at Pro rates)
 Ranges per step come from `playtest_production_schedule.md` §3 (corrected totals in `calibration_round2_reconciliation.md` §7). One credit per generated image is the only **measured** rate; the Beast pipeline needed rerolls for 2 of 8 masters and 1 retry in the 8-Beast enhancement pass. Real yield per environment, Tamer and NPC asset is unmeasured until the proof set.
 | Scenario | Credits | Basis | Against 185 left | Funding gap | At $0.08 |
