@@ -1,0 +1,554 @@
+{
+ "dims": {
+  "BLD-01": {
+   "tiles_w": 13.7,
+   "tiles_h": 9.2,
+   "px128_w": 1748,
+   "px128_h": 1172,
+   "blocked_tiles": 92,
+   "foot_w": 13,
+   "foot_d": 8
+  },
+  "BLD-02": {
+   "tiles_w": 4.8,
+   "tiles_h": 5.2,
+   "px128_w": 618,
+   "px128_h": 662,
+   "blocked_tiles": 15,
+   "foot_w": 4,
+   "foot_d": 4
+  },
+  "BLD-03": {
+   "tiles_w": 3.8,
+   "tiles_h": 5.0,
+   "px128_w": 490,
+   "px128_h": 640,
+   "blocked_tiles": 15,
+   "foot_w": 3,
+   "foot_d": 5
+  },
+  "BLD-04": {
+   "tiles_w": 5.0,
+   "tiles_h": 4.5,
+   "px128_w": 640,
+   "px128_h": 576,
+   "blocked_tiles": 17,
+   "foot_w": 5,
+   "foot_d": 4
+  },
+  "BLD-05": {
+   "tiles_w": 8.5,
+   "tiles_h": 5.8,
+   "px128_w": 1088,
+   "px128_h": 746,
+   "blocked_tiles": 42,
+   "foot_w": 9,
+   "foot_d": 6
+  },
+  "BLD-06": {
+   "tiles_w": 4.7,
+   "tiles_h": 5.3,
+   "px128_w": 596,
+   "px128_h": 682,
+   "blocked_tiles": 23,
+   "foot_w": 5,
+   "foot_d": 5
+  },
+  "BLD-07": {
+   "tiles_w": 4.2,
+   "tiles_h": 3.5,
+   "px128_w": 543,
+   "px128_h": 448,
+   "blocked_tiles": 4,
+   "foot_w": 4,
+   "foot_d": 1
+  },
+  "BLD-08": {
+   "tiles_w": 3.0,
+   "tiles_h": 2.8,
+   "px128_w": 384,
+   "px128_h": 362,
+   "blocked_tiles": 0,
+   "foot_w": 0,
+   "foot_d": 0
+  },
+  "BLD-09": {
+   "tiles_w": 5.5,
+   "tiles_h": 5.5,
+   "px128_w": 704,
+   "px128_h": 704,
+   "blocked_tiles": 21,
+   "foot_w": 5,
+   "foot_d": 5
+  },
+  "BLD-10": {
+   "tiles_w": 4.7,
+   "tiles_h": 4.5,
+   "px128_w": 596,
+   "px128_h": 576,
+   "blocked_tiles": 14,
+   "foot_w": 4,
+   "foot_d": 4
+  },
+  "BLD-11": {
+   "tiles_w": 6.0,
+   "tiles_h": 5.5,
+   "px128_w": 768,
+   "px128_h": 704,
+   "blocked_tiles": 23,
+   "foot_w": 6,
+   "foot_d": 4
+  },
+  "BLD-12": {
+   "tiles_w": 3.3,
+   "tiles_h": 3.5,
+   "px128_w": 426,
+   "px128_h": 448,
+   "blocked_tiles": 8,
+   "foot_w": 3,
+   "foot_d": 3
+  },
+  "BLD-13": {
+   "tiles_w": 3.2,
+   "tiles_h": 3.2,
+   "px128_w": 406,
+   "px128_h": 404,
+   "blocked_tiles": 9,
+   "foot_w": 3,
+   "foot_d": 3
+  },
+  "BLD-14": {
+   "tiles_w": 5.8,
+   "tiles_h": 2.2,
+   "px128_w": 748,
+   "px128_h": 278,
+   "blocked_tiles": 0,
+   "foot_w": 0,
+   "foot_d": 0
+  },
+  "BLD-15": {
+   "tiles_w": 6.7,
+   "tiles_h": 3.3,
+   "px128_w": 854,
+   "px128_h": 426,
+   "blocked_tiles": 0,
+   "foot_w": 0,
+   "foot_d": 0
+  }
+ },
+ "doors": [
+  {
+   "id": "BLD-01",
+   "name": "Tamer Center",
+   "door_px": [
+    895,
+    395
+   ],
+   "door_tile": [
+    46,
+    50
+   ],
+   "interact_tile": [
+    46,
+    50
+   ],
+   "reachable": true,
+   "steps_from_spawn": 3
+  },
+  {
+   "id": "BLD-02",
+   "name": "House A",
+   "door_px": [
+    422,
+    383
+   ],
+   "door_tile": [
+    30,
+    49
+   ],
+   "interact_tile": [
+    30,
+    49
+   ],
+   "reachable": true,
+   "steps_from_spawn": 32
+  },
+  {
+   "id": "BLD-03",
+   "name": "House B",
+   "door_px": [
+    160,
+    440
+   ],
+   "door_tile": [
+    22,
+    51
+   ],
+   "interact_tile": [
+    22,
+    51
+   ],
+   "reachable": true,
+   "steps_from_spawn": 32
+  },
+  {
+   "id": "BLD-04",
+   "name": "House C",
+   "door_px": [
+    490,
+    515
+   ],
+   "door_tile": [
+    33,
+    54
+   ],
+   "interact_tile": [
+    33,
+    54
+   ],
+   "reachable": true,
+   "steps_from_spawn": 18
+  },
+  {
+   "id": "BLD-05",
+   "name": "Market shop",
+   "door_px": [
+    205,
+    605
+   ],
+   "door_tile": [
+    23,
+    57
+   ],
+   "interact_tile": [
+    23,
+    57
+   ],
+   "reachable": true,
+   "steps_from_spawn": 39
+  },
+  {
+   "id": "BLD-06",
+   "name": "Cafe",
+   "door_px": [
+    468,
+    690
+   ],
+   "door_tile": [
+    32,
+    59
+   ],
+   "interact_tile": [
+    32,
+    59
+   ],
+   "reachable": true,
+   "steps_from_spawn": 28
+  },
+  {
+   "id": "BLD-07",
+   "name": "Blue-awning stall",
+   "door_px": [
+    640,
+    705
+   ],
+   "door_tile": [
+    38,
+    60
+   ],
+   "interact_tile": [
+    38,
+    60
+   ],
+   "reachable": true,
+   "steps_from_spawn": 19
+  },
+  {
+   "id": "BLD-08",
+   "name": "Notice kiosk",
+   "door_px": [
+    785,
+    695
+   ],
+   "door_tile": [
+    42,
+    60
+   ],
+   "interact_tile": [
+    42,
+    60
+   ],
+   "reachable": true,
+   "steps_from_spawn": 15
+  },
+  {
+   "id": "BLD-09",
+   "name": "House D",
+   "door_px": [
+    1235,
+    345
+   ],
+   "door_tile": [
+    57,
+    48
+   ],
+   "interact_tile": [
+    57,
+    48
+   ],
+   "reachable": true,
+   "steps_from_spawn": 12
+  },
+  {
+   "id": "BLD-10",
+   "name": "House E",
+   "door_px": [
+    1175,
+    515
+   ],
+   "door_tile": [
+    55,
+    54
+   ],
+   "interact_tile": [
+    55,
+    54
+   ],
+   "reachable": true,
+   "steps_from_spawn": 12
+  },
+  {
+   "id": "BLD-11",
+   "name": "House F",
+   "door_px": [
+    1207,
+    720
+   ],
+   "door_tile": [
+    56,
+    60
+   ],
+   "interact_tile": [
+    56,
+    60
+   ],
+   "reachable": true,
+   "steps_from_spawn": 23
+  },
+  {
+   "id": "BLD-12",
+   "name": "Waterside hut (upper)",
+   "door_px": [
+    1592,
+    468
+   ],
+   "door_tile": [
+    69,
+    52
+   ],
+   "interact_tile": [
+    69,
+    52
+   ],
+   "reachable": true,
+   "steps_from_spawn": 28
+  },
+  {
+   "id": "BLD-13",
+   "name": "Waterside hut (lower, by the dock)",
+   "door_px": [
+    1590,
+    780
+   ],
+   "door_tile": [
+    69,
+    62
+   ],
+   "interact_tile": [
+    69,
+    62
+   ],
+   "reachable": true,
+   "steps_from_spawn": 38
+  },
+  {
+   "id": "BLD-14",
+   "name": "Wooden dock",
+   "door_px": [
+    1520,
+    790
+   ],
+   "door_tile": [
+    67,
+    63
+   ],
+   "interact_tile": [
+    67,
+    63
+   ],
+   "reachable": true,
+   "steps_from_spawn": 35
+  },
+  {
+   "id": "BLD-15",
+   "name": "Arched footbridge",
+   "door_px": [
+    1340,
+    550
+   ],
+   "door_tile": [
+    61,
+    55
+   ],
+   "interact_tile": [
+    61,
+    55
+   ],
+   "reachable": true,
+   "steps_from_spawn": 17
+  }
+ ],
+ "vis": {
+  "windows": 588,
+  "min": 6,
+  "mean": 21.6,
+  "max": 39,
+  "p95": 34
+ },
+ "fixes": [
+  [
+   "door gap",
+   "BLD-02",
+   30,
+   49,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-03",
+   22,
+   51,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-04",
+   33,
+   54,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-05",
+   23,
+   57,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-06",
+   32,
+   59,
+   1
+  ],
+  [
+   "door gap",
+   "BLD-09",
+   57,
+   48,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-11",
+   56,
+   60,
+   2
+  ],
+  [
+   "door gap",
+   "BLD-13",
+   69,
+   62,
+   1
+  ],
+  [
+   "sealed",
+   2,
+   18,
+   54
+  ],
+  [
+   "sealed",
+   4,
+   18,
+   60
+  ],
+  [
+   "sealed",
+   4,
+   20,
+   40
+  ],
+  [
+   "linked",
+   2,
+   22,
+   51,
+   1
+  ],
+  [
+   "linked",
+   2,
+   30,
+   49,
+   1
+  ],
+  [
+   "sealed",
+   3,
+   50,
+   65
+  ],
+  [
+   "linked",
+   10,
+   55,
+   65,
+   1
+  ],
+  [
+   "linked",
+   2,
+   56,
+   60,
+   2
+  ],
+  [
+   "linked",
+   2,
+   57,
+   48,
+   2
+  ],
+  [
+   "sealed",
+   1,
+   60,
+   62
+  ],
+  [
+   "linked",
+   14,
+   63,
+   62,
+   1
+  ],
+  [
+   "sealed",
+   3,
+   71,
+   60
+  ]
+ ]
+}
