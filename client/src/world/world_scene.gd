@@ -108,6 +108,7 @@ func _build() -> void:
 	_map.custom_minimum_size = Vector2(VIEW_W * tile, VIEW_H * tile)
 	_map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN        # exactly VIEW_W x VIEW_H tiles, so the clip below is the drawn view
 	_map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR        # no mipmap level mixing (ART: no mipmaps needed at scale 1.0)
 	_map.clip_contents = true                     # tall props and landmarks near the edge must not spill over the status line and the pad
 	_map.draw.connect(_draw_map)
 	left.add_child(_map)

@@ -132,7 +132,7 @@ def tex(cls, v):
             feat(lambda dx, dy, pts=pts: (c.poly([(px + dx, py + dy) for px, py in pts], (96, 98, 116, 255)), c.poly([(px + dx - 1.5, py + dy - 1.5) for px, py in pts[:4]], (122, 124, 142, 255))))
     ov = c.out(); im.alpha_composite(ov); return im
 # ---------------- atlases ----------------
-PAD = int(os.environ.get('ATLAS_GUTTER_PX', '0')); PITCH = T + 2 * PAD   # DEFAULT 0 = ENG's reader (world_art.gd) assumes pitch 64; set ATLAS_GUTTER_PX=2 only after ENG reads cell_pitch_px and margin_px from the JSON     # optional extruded gutter so linear filtering and sub-pixel scrolling cannot bleed neighbouring cells
+PAD = int(os.environ.get('ATLAS_GUTTER_PX', '2')); PITCH = T + 2 * PAD   # DEFAULT 2: ENG's reader now reads cell_pitch_px and margin_px from the JSON (H-ENG-0082); ATLAS_GUTTER_PX=0 gives the old 64 px pitch     # optional extruded gutter so linear filtering and sub-pixel scrolling cannot bleed neighbouring cells
 def put_cell(atlas, im, col, row):
     ox, oy = col * PITCH, row * PITCH; big = Image.new("RGBA", (PITCH, PITCH)); a = np.array(im); a = np.pad(a, ((PAD, PAD), (PAD, PAD), (0, 0)), mode="edge"); atlas.paste(Image.fromarray(a, "RGBA"), (ox, oy))
 GROUND_V = 4; VARS = {c: GROUND_V for c in CLASSES}
