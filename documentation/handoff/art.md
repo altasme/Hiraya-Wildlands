@@ -450,6 +450,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0119 — 2026-12-22 — Addendum: merged DES D-DES-064 and ENG D-ENG-063 (0 credits)
+- New on main: PS-3 layout DIRECTOR-APPROVED, conditional on ENG confirmation (DES); BR-31 first-load budget 30 MB and ENG's export measurement (wasm 32 MB + pck 15 MB before world art, about 24 MB gzip); ENG R-ENG-027 asks ART for browser asset limits.
+- Done: plan section 10 answers R-ENG-027 from the real asset numbers and proposes first-load world art under about 3 MB (PROPOSED, ENG to confirm). No other change.
+- Not done: ENG confirmation, generation (153 left), device validation.
+
 ### H-ART-0118 — 2026-12-22 — Director: first playable prototype is browser-based; staged plan, card-art proof, cleanup proof (0 credits)
 - Director decision (D-ART-070): browser delivery; flattened NPCs (N-B) preferred; stay within 153, no top-up; stage spending with approval before each stage; zero-credit card art investigated; priority habitats, region tiles, landmarks, NPCs, Warden, Tamer Center; coordinate Godot Web with ENG and tilemap/placements with DES; no change to approved Beast art, cleanup proof first; proposed sizes stay labelled.
 - Created: `documentation/art/BROWSER_PRODUCTION_PLAN_v1.md` (texture budget from the real files, browser rules, staged plan G1 to G8, card art, cleanup, coordination); `documentation/art/concepts/card_art_zero_credit/` (script, representative sheet, 24-card contact sheet, metrics); `documentation/art/audit/cleanup_proof/` (script, rule A and B metrics and sheets). Requests R-ART-039 (ENG), R-ART-040 (DES). Register rows updated.

@@ -83,3 +83,9 @@ No generation; no production asset; no change to approved Beast files; no world,
 
 ## 9. Decision requested
 Approve or change G1 (5 images, expected 8 credits, cap 10). Decide the cleanup (Rule A conditional on ENG's answer). DES answers R-ART-040 before card art is produced.
+
+## 10. Addendum after merging DES D-DES-064 and ENG D-ENG-063 (same day)
+- DES: PS-3 layout is now DIRECTOR-APPROVED, conditional (not implementation-final until ENG confirms collision, eligibility, tap-to-walk paths, region data size). The five invariants in `browser_first_rulings.md` section 1 bind the habitat art. Tamer Center roof stays off lanes x47-49.
+- DES BR-31 (ENG to confirm): first interactive load under 30 MB transferred; heavier assets (eight Beast battlers, VFX) may load after the world appears but before the first battle. ENG measured the current export at wasm 32 MB + pck 15 MB (about 24 MB gzip) before any world art. Reading: **the 30 MB figure is already close to spent by the engine alone**, so the world art in section 4 must stay small and lazy: ART proposes first-load world art under about 3 MB (PNG, lossy WebP for backdrops where ENG allows) and everything else loaded per habitat. This is a PROPOSED ART limit, not ENG's number; ENG answers R-ENG-027 / R-ART-039.
+- ENG R-ENG-027 asks ART for browser limits: answered by sections 2, 3 and this addendum; ENG's compressed-VRAM and mipmap answers decide the cleanup (section 6).
+- Not changed: stage plan, credits, card-art proof, cleanup proof. Still no generation.
