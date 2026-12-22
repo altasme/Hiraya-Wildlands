@@ -140,8 +140,8 @@ func test_a_refused_confirmation_shows_the_reason_and_can_be_tried_again() -> vo
 	var n := [0]
 	s.fight.connect(func(_f: Dictionary) -> void: n[0] += 1)
 	(s.find_child("Fight", true, false) as Button).pressed.emit()
-	s.show_error("beast_not_ready")                       # nobody placed is unready here, so the name is unknown: no approved line without {A}
-	assert_str((s.find_child("Status", true, false) as Label).text).is_equal(FormationScreen.FALLBACK_TEXT)
+	s.show_error("beast_not_ready")                       # nobody placed is unready here, so the name is unknown: DES's nameless line (#25)
+	assert_str((s.find_child("Status", true, false) as Label).text).is_equal("That Beast can't be placed: it is fainted or resting.")
 	(s.find_child("Fight", true, false) as Button).pressed.emit()
 	assert_int(n[0]).is_equal(2)
 
@@ -278,21 +278,65 @@ const DES_TEXT := {
 	"network": "Can't reach the server. Try again.",
 }
 
+## R-ENG-016 (documentation/design/reason_codes_r_eng_016.md), approved 2026-12-22 (D-DES-045): exact text, one line per code. 22 codes here; the other two
+## approved texts are cooldown (with and without a time) and the nameless beast_not_ready line, tested below: 24 in all. `not_adjacent` (#4) is HELD.
+const R16_TEXT := {
+	"blocked": "You can't go that way.",
+	"occupied": "Someone is standing there.",
+	"out_of_bounds": "That is the edge of the map.",
+	"gated": "This way is closed for now.",
+	"locked": "This Tamer isn't ready to battle you yet.",
+	"done": "You have already beaten this Tamer.",
+	"in_battle": "Finish your current battle first.",
+	"too_far": "Move closer first.",
+	"no_tamer": "Create your Tamer first.",
+	"no_beasts": "You need a healthy, tamed Beast first.",
+	"npc_unavailable": "This Tamer can't battle right now.",
+	"poi_unavailable": "There is nothing to find here right now.",
+	"unknown_npc": "That Tamer isn't here.",
+	"unknown_poi": "There is nothing here.",
+	"unknown_region": "This area isn't available. Try again later.",
+	"battle_in_progress": "Finish your current battle or encounter first.",
+	"battle_not_started": "Confirm your formation to start the battle.",
+	"battle_over": "This battle has ended.",
+	"not_your_turn": "It's not your turn.",
+	"invalid_battle": "This battle can't be started. Try again.",
+	"not_supported": "That isn't available in this test build.",
+	"unknown_position": "That position can't be used.",
+}
+
+func test_every_approved_R_ENG_016_text_is_exact() -> void:
+	for code in R16_TEXT:
+		assert_str(FormationScreen.error_text(code)).override_failure_message(code).is_equal(R16_TEXT[code])
+		assert_bool(FormationScreen.error_text(code).contains(code) and code.length() > 8).is_false()      # no raw code on screen
+	assert_str(FormationScreen.error_text("cooldown")).is_equal("This Tamer will battle you again later.")
+	assert_str(FormationScreen.error_text("cooldown", "", "", 5_000_000, 5_000_000 - 40 * 60000)).is_equal("This Tamer will battle you again in 40 min.")
+	assert_str(FormationScreen.error_text("cooldown", "", "", 9_000_000, 9_000_000 - (2 * 60 + 5) * 60000)).is_equal("This Tamer will battle you again in 2 h 5 min.")
+	assert_str(FormationScreen.error_text("cooldown", "", "", 9_000_000, 9_000_000 - 2 * 3600000)).is_equal("This Tamer will battle you again in 2 h.")
+	assert_str(FormationScreen.error_text("cooldown", "", "", 1000, 5000)).is_equal("This Tamer will battle you again in 1 min.")      # already due: never negative or zero
+	assert_str(FormationScreen.error_text("beast_not_ready")).is_equal("That Beast can't be placed: it is fainted or resting.")        # #25, no species name
+	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")   # with a name, unchanged
+
+func test_not_adjacent_is_held_never_shown_and_unknown_codes_still_fall_back() -> void:
+	assert_bool(FormationScreen.ERROR_TEXT.has("not_adjacent")).is_false()
+	assert_str(FormationScreen.error_text("not_adjacent")).is_equal(FormationScreen.FALLBACK_TEXT)
+	assert_str(FormationScreen.error_text("something_new")).is_equal("That did not work. Try again.")
+
 func test_every_code_DES_mapped_shows_its_approved_text() -> void:
 	for code in DES_TEXT:
 		assert_str(FormationScreen.error_text(code)).override_failure_message(code).is_equal(DES_TEXT[code])
 	assert_str(FormationScreen.error_text("beast_not_ready", "beast_ph_02")).is_equal("Beast Ph 02 can't be placed: it is fainted or resting.")
 	assert_str(FormationScreen.error_text("encounter_expired", "", "wild")).is_equal("The Beast has moved on.")
 	assert_str(FormationScreen.error_text("encounter_expired", "", "npc")).is_equal("This encounter has ended.")
-	assert_int(FormationScreen.ERROR_TEXT.size()).is_equal(DES_TEXT.size() + 1)      # DES's 11 codes + the network line; nothing else is mapped
+	assert_int(FormationScreen.ERROR_TEXT.size()).is_equal(DES_TEXT.size() + 1 + R16_TEXT.size())      # DES's 11 codes + the network line + the 22 R-ENG-016 codes; nothing else is mapped
 
 func test_codes_without_approved_wording_never_show_the_raw_code() -> void:
-	for code in ["in_battle", "too_far", "blocked", "unknown_position", "something_new"]:
+	for code in ["not_adjacent", "something_new"]:
 		var t := FormationScreen.error_text(code)
 		assert_str(t).is_equal(FormationScreen.FALLBACK_TEXT)
 		assert_bool(t.contains(code)).is_false()
 	assert_str(FormationScreen.error_text("")).is_equal("")
-	assert_str(FormationScreen.error_text("beast_not_ready")).is_equal(FormationScreen.FALLBACK_TEXT)     # {A} unknown: no invented wording
+	assert_str(FormationScreen.error_text("beast_not_ready")).is_equal("That Beast can't be placed: it is fainted or resting.")     # DES #25: the nameless line
 
 func test_a_refused_placement_names_the_beast_in_DES_wording() -> void:
 	var party := _party()

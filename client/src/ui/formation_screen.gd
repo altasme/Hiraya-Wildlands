@@ -33,15 +33,55 @@ const ERROR_TEXT := {
 	"encounter_expired": "This encounter has ended.",
 	"not_found": "That encounter isn't available any more.",
 	"network": "Can't reach the server. Try again.",
+	# DES R-ENG-016 (documentation/design/reason_codes_r_eng_016.md), director-approved 2026-12-22 (D-DES-045), messages 1-3 and 5-25, verbatim.
+	# #4 `not_adjacent` is HELD and deliberately NOT here: it stays log-only with the neutral fallback. #8 `cooldown` and #25 are built in error_text.
+	"blocked": "You can't go that way.",
+	"occupied": "Someone is standing there.",
+	"out_of_bounds": "That is the edge of the map.",
+	"gated": "This way is closed for now.",
+	"locked": "This Tamer isn't ready to battle you yet.",
+	"done": "You have already beaten this Tamer.",
+	"in_battle": "Finish your current battle first.",
+	"too_far": "Move closer first.",
+	"no_tamer": "Create your Tamer first.",
+	"no_beasts": "You need a healthy, tamed Beast first.",
+	"npc_unavailable": "This Tamer can't battle right now.",
+	"poi_unavailable": "There is nothing to find here right now.",
+	"unknown_npc": "That Tamer isn't here.",
+	"unknown_poi": "There is nothing here.",
+	"unknown_region": "This area isn't available. Try again later.",
+	"battle_in_progress": "Finish your current battle or encounter first.",
+	"battle_not_started": "Confirm your formation to start the battle.",
+	"battle_over": "This battle has ended.",
+	"not_your_turn": "It's not your turn.",
+	"invalid_battle": "This battle can't be started. Try again.",
+	"not_supported": "That isn't available in this test build.",
+	"unknown_position": "That position can't be used.",
 }
+const COOLDOWN_TEXT := "This Tamer will battle you again in {t}."
+const COOLDOWN_NO_TIME := "This Tamer will battle you again later."          # DES: with no retryAtMs the text ends "later"
+const BEAST_NOT_READY_NO_NAME := "That Beast can't be placed: it is fainted or resting."   # DES #25, when the species name is unavailable
 const ENCOUNTER_EXPIRED_WILD := "The Beast has moved on."      # DES: the wild variant of encounter_expired
 const FALLBACK_TEXT := "That did not work. Try again."          # PLACEHOLDER, not DES wording: used for codes DES has not mapped
 
+## `{t}` of the cooldown line: "2 h 5 min", "40 min" (DES). Rounded up to whole minutes, at least 1 min. `retry_at_ms` is the server's epoch time; `now_ms` the clock to compare with.
+static func remaining_text(retry_at_ms: int, now_ms: int) -> String:
+	var m := maxi(1, ceili(float(retry_at_ms - now_ms) / 60000.0))
+	var h := m / 60
+	var r := m % 60
+	if h > 0 and r > 0:
+		return "%d h %d min" % [h, r]
+	return "%d h" % h if h > 0 else "%d min" % r
+
 ## The player-facing text for a reason code. `species` names the Beast for `{A}` (beast_not_ready); `kind` is the encounter kind ("wild" gets its own
 ## line for encounter_expired). The technical code is logged, never returned to the player.
-static func error_text(code: String, species := "", kind := "") -> String:
+static func error_text(code: String, species := "", kind := "", retry_at_ms := -1, now_ms := -1) -> String:
 	if code == "":
 		return ""
+	if code == "cooldown":
+		return COOLDOWN_TEXT.replace("{t}", remaining_text(retry_at_ms, now_ms)) if retry_at_ms >= 0 and now_ms >= 0 else COOLDOWN_NO_TIME
+	if code == "beast_not_ready" and species == "":
+		return BEAST_NOT_READY_NO_NAME
 	if code == "encounter_expired" and kind == "wild":
 		return ENCOUNTER_EXPIRED_WILD
 	if not ERROR_TEXT.has(code):
