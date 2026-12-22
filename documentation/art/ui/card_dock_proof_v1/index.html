@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hiraya Wildlands: combat dock interaction proof v1 (PROTOTYPE, browser, nominal)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1B2B2A;--parch:#F4EFE0;--teal:#2AA79B;--deep:#1E4B4F;--terra:#9A6B3F;--flora:#5FA83A;--volt:#8FC8FF;--none:#8E98A3}
+*{box-sizing:border-box;margin:0}
+html,body{background:#111;height:100%;overflow:hidden;font-family:"DejaVu Sans",Arial,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#vp{position:absolute;left:0;top:0;width:2460px;height:1080px;transform-origin:0 0;overflow:hidden;background:#CFD8CB}
+.abs{position:absolute}
+#bg{inset:0;background:linear-gradient(#DDE6D8 0,#C8D3C2 55%,#B7C4B0 100%)}
+#floor{left:0;right:0;top:640px;bottom:0;background:linear-gradient(#B7C4B0,#A9B8A2);border-top:3px solid #9fae98}
+#turnbar{left:0;top:0;width:2460px;height:90px;background:rgba(30,75,79,.92);color:#fff;font-size:29px;display:flex;align-items:center;padding:0 40px;gap:40px}
+#turnbar .log{margin-left:auto;opacity:.95}
+.sprite{position:absolute;transform-origin:50% 100%}
+.sprite.foe{transform:scaleX(-1)}
+.plate{position:absolute;width:260px;height:100px;background:rgba(27,43,42,.92);border:3px solid #E9E4D0;border-radius:14px;color:#fff;padding:6px 10px}
+.plate .nm{font-size:29px;line-height:32px;white-space:nowrap;overflow:hidden}
+.plate .row{position:absolute;right:8px;top:6px;font-size:29px;background:#E9E4D0;color:var(--ink);border-radius:6px;padding:0 8px;line-height:32px}
+.plate .hp{position:absolute;left:10px;right:10px;bottom:10px;height:22px;background:#3a4a49;border-radius:11px;overflow:hidden}
+.plate .hp i{display:block;height:100%;background:#7ED27A}
+.plate .st{position:absolute;left:10px;top:38px;font-size:29px;background:#F2C14E;color:var(--ink);border-radius:6px;padding:0 8px;line-height:30px}
+.plate.dflt::after{content:"";position:absolute;left:50%;top:-30px;margin-left:-18px;border:18px solid transparent;border-top:26px solid #F2C14E;border-bottom:0}
+.hit{position:absolute;border-radius:16px}
+.legal{outline:6px solid #F2C14E;outline-offset:2px;background:rgba(242,193,78,.18);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{background:rgba(242,193,78,.36)}}
+#dock{left:0;top:864px;width:2460px;height:216px;background:rgba(30,75,79,.94)}
+.card{position:absolute;width:340px;height:200px;top:872px;background:var(--parch);border:4px solid var(--deep);border-radius:16px;overflow:hidden}
+.card .el{position:absolute;left:8px;top:68px;width:58px;height:58px}
+.card .nm{position:absolute;left:10px;top:6px;font-size:29px;line-height:58px;width:246px;white-space:nowrap;overflow:hidden;font-weight:bold}
+.card .gem{position:absolute;right:8px;top:6px;width:58px;height:58px;border-radius:50%;background:#1E4B4F;color:#fff;font-size:34px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:3px solid #E9C46A}
+.card .r2{position:absolute;left:74px;right:6px;top:68px;height:58px;display:flex;align-items:center;gap:6px}.card .val{height:58px;display:flex;align-items:center;gap:2px;font-size:32px;font-weight:bold}
+.card .tg{width:58px;height:58px;flex:none}
+.card .cd{flex:none;height:58px;background:#6B4C9A;color:#fff;border-radius:10px;font-size:29px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.card .info{position:absolute;right:0;bottom:0;width:117px;height:117px}
+.card .info b{position:absolute;right:8px;bottom:6px;width:58px;height:58px;border-radius:50%;border:4px solid var(--deep);color:var(--deep);font-size:34px;font-weight:bold;display:flex;align-items:center;justify-content:center;background:#fff}
+.card .state{position:absolute;left:10px;bottom:10px;font-size:29px;line-height:34px;color:#8A2D2D;font-weight:bold;width:200px;white-space:nowrap;overflow:hidden}
+.card.sel{outline:8px solid #F2C14E;outline-offset:2px}.card.off{filter:grayscale(.85) brightness(.9)}
+.card.hl{outline:8px solid #fff;outline-offset:2px;animation:ring 1.1s infinite}@keyframes ring{50%{outline-color:#F2C14E}}
+#apbox{left:1480px;top:902px;width:150px;height:140px;color:#fff;font-size:29px;text-align:center}
+#apbox b{display:block;font-size:64px;line-height:80px}
+.btn{position:absolute;top:902px;width:150px;height:140px;background:#E9E4D0;border:4px solid #1E4B4F;border-radius:16px;font-size:29px;line-height:32px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:normal;color:var(--ink)}
+#xcard{position:absolute;width:340px;height:420px;background:var(--parch);border:5px solid var(--deep);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45);display:none;z-index:20}
+#xcard .art{position:absolute;left:0;top:0;width:100%;height:166px;background:#CFD8CB;overflow:hidden}
+#xcard .art img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+#xcard .nm{position:absolute;left:14px;top:170px;font-size:29px;font-weight:bold;line-height:40px;width:312px;white-space:nowrap;overflow:hidden}
+#xcard .el{position:absolute;left:12px;top:214px;width:58px;height:58px}
+#xcard .vl{position:absolute;left:80px;top:214px;height:58px;display:flex;align-items:center;font-size:29px;white-space:nowrap}
+#xcard .gem{position:absolute;right:12px;top:214px;width:58px;height:58px;border-radius:50%;background:#1E4B4F;color:#fff;font-size:34px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:3px solid #E9C46A}
+#xcard .l{position:absolute;left:14px;right:14px;font-size:29px;line-height:34px;white-space:nowrap;overflow:hidden}
+#chip{position:absolute;width:460px;height:124px;background:#fff;border:5px solid #F2C14E;border-radius:18px;display:none;z-index:15;padding:6px 14px;font-size:29px;line-height:34px}
+#chip .tx{width:330px;white-space:nowrap;overflow:hidden}#chip .x{position:absolute;right:0;top:0;width:117px;height:117px}
+#chip .x b{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;background:#8A2D2D;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center}
+#hint{position:absolute;left:40px;top:726px;width:760px;height:118px;background:#fff;border:5px solid #F2C14E;border-radius:18px;font-size:34px;line-height:44px;padding:14px 22px;display:none;z-index:12}
+#hint::after{content:"";position:absolute;left:150px;bottom:-30px;border:26px solid transparent;border-top:28px solid #F2C14E;border-bottom:0}
+.ov{position:absolute;pointer-events:none;border:3px dashed #E0245E;z-index:50}.ov.ok{border-color:#0F8F4F}.ov.prot{border-color:#7A2FD0;background:rgba(122,47,208,.08)}
+.ov span{position:absolute;left:2px;top:-30px;font-size:22px;color:#fff;background:#222;padding:0 4px}
+#side{position:absolute;right:8px;top:100px;z-index:60;background:rgba(255,255,255,.96);padding:10px;border-radius:8px;font-size:26px;width:380px;display:none}
+.mock{position:absolute;left:0;top:94px;z-index:70;background:#8A2D2D;color:#fff;font-size:26px;padding:4px 14px;border-radius:0 8px 8px 0}
+</style></head><body>
+<div id="vp"><div id="bg" class="abs"></div><div id="floor" class="abs"></div>
+<div id="turnbar" class="abs"><span>Turn 3</span><span>Mudhorn acts</span><span>Round order: Hoodfang, Mudhorn, Sailback, Sprigdeer</span><span class="log" id="log">Sailback used Tail Whip. 9 damage.</span></div>
+<div class="mock">PROTOTYPE (browser, nominal 2460x1080 game px, NO device, NO combat rules, NOT the integrated build)</div>
+<div id="stage"></div>
+<div id="dock" class="abs"></div><div id="apbox" class="abs"></div><div id="btns"></div><div id="cards"></div>
+<div id="hint">This Beast is weak to your element. Use your first card.</div>
+<div id="chip"></div><div id="xcard"></div><div id="ovl"></div>
+</div>
+<div id="side"></div>
+<script>
+const W=2460,H=1080,MIN=117; // 48 dp = 117 canvas px (ENG, nominal Redmi 14C stretch 0.667, density 1.625)
+const vp=document.getElementById('vp');function fit(){const s=Math.min(innerWidth/W,innerHeight/H);vp.style.transform='scale('+s+')'}addEventListener('resize',fit);fit();
+const A='../../../../client/assets/beasts/';
+const EL={terra:{c:'#9A6B3F',p:'M32 4 58 20 58 44 32 60 6 44 6 20Z'},flora:{c:'#5FA83A',p:'M12 52C8 24 24 8 54 8 56 36 40 54 12 52ZM12 52 40 24'},volt:{c:'#8FC8FF',p:'M38 4 14 36H30L24 60 50 26H34Z'},none:{c:'#8E98A3',p:'M32 6a26 26 0 1 0 .1 0Z'}};
+const T={foe1:{txt:'Foe, front first',dflt:true},all:{txt:'All foes',dflt:false},ally:{txt:'Ally',dflt:false}};
+const CARDS=[
+ {id:'card_horn_ram',name:'Horn Ram',cost:2,el:'terra',val:'14',vg:'hit',tgt:'foe1',cd:0,fx:'Terra horn charge',art:'beast_ph_02'},
+ {id:'card_ground_stomp',name:'Ground Stomp',cost:3,el:'terra',val:'10',vg:'hit',tgt:'all',cd:1,fx:'Hits every foe',art:'beast_ph_02'},
+ {id:'card_pollen_mend',name:'Pollen Mend',cost:2,el:'flora',val:'15%',vg:'heal',tgt:'ally',cd:0,fx:'Heal 15% max HP',art:'beast_ph_08'},
+ {id:'card_shock_coil',name:'Shock Coil',cost:3,el:'volt',val:'8',vg:'hit',tgt:'foe1',cd:2,fx:'Applies Stun',art:'beast_ph_05'}];
+const S={ap:2,cdLeft:{card_shock_coil:0},hint:true,sel:null,mode:'rest',exp:null,log:[]};
+// ---------- stage (representative formation; protected areas = plates, action bar, card row) ----------
+const UNITS=[
+ {id:'a_back',side:'ally',row:'Back',b:'beast_ph_08',name:'Stinkbloom',x:420,bot:600,h:156,hp:.8},
+ {id:'a_mid',side:'ally',row:'Mid',b:'beast_ph_01',name:'Sprigdeer',x:700,bot:636,h:192,hp:.55},
+ {id:'a_front',side:'ally',row:'Front',b:'beast_ph_02',name:'Mudhorn',x:980,bot:684,h:240,hp:.9,active:true},
+ {id:'f_front',side:'foe',row:'Front',b:'beast_ph_03',name:'Hoodfang',x:1480,bot:684,h:240,hp:.7,dflt:true},
+ {id:'f_mid',side:'foe',row:'Mid',b:'beast_ph_04',name:'Sailback',x:1760,bot:636,h:192,hp:.4,st:'Stun'},
+ {id:'f_back',side:'foe',row:'Back',b:'beast_ph_07',name:'Glimmerbat',x:2040,bot:600,h:156,hp:1}];
+const AS={beast_ph_01:[369,376],beast_ph_02:[582,436],beast_ph_03:[321,436],beast_ph_04:[718,376],beast_ph_05:[509,436],beast_ph_06:[668,436],beast_ph_07:[693,496],beast_ph_08:[337,496]};
+const stage=document.getElementById('stage');
+for(const u of UNITS){const [w0,h0]=AS[u.b];u.w=Math.round(u.h*w0/h0);u.top=u.bot-u.h;
+ const im=document.createElement('img');im.src=A+u.b+'/'+u.b+'__battler.png';im.className='sprite '+u.side;im.style.cssText=`left:${u.x-u.w/2}px;top:${u.top}px;width:${u.w}px;height:${u.h}px`;stage.appendChild(im);
+ const p=document.createElement('div');p.className='plate'+(u.dflt?' dflt':'');p.id='plate_'+u.id;p.style.cssText=`left:${u.x-130}px;top:${u.top-8-100}px`;
+ p.innerHTML=`<div class="nm">${u.name}</div><div class="row">${u.row[0]}</div>${u.st?`<div class="st">${u.st}</div>`:''}<div class="hp"><i style="width:${u.hp*100}%"></i></div>`;stage.appendChild(p);
+ u.plate={x:u.x-130,y:u.top-108,w:260,h:100};
+ const t=document.createElement('div');t.className='hit';t.id='tap_'+u.id;const tw=Math.max(u.w,260);t.style.cssText=`left:${u.x-tw/2}px;top:${u.top-108}px;width:${tw}px;height:${u.bot-u.top+108}px;z-index:5`;t.dataset.unit=u.id;stage.appendChild(t);u.tap={x:u.x-tw/2,y:u.top-108,w:tw,h:u.bot-u.top+108};}
+// ---------- dock ----------
+const cardsEl=document.getElementById('cards'),CX=i=>40+i*360,CY=872;
+function glyph(kind,cls){const m={hit:'<path d="M32 4 38 24 58 18 44 34 60 46 38 44 32 60 26 44 4 46 20 34 6 18 26 24Z" fill="#1B2B2A"/>',heal:'<path d="M24 6h16v18h18v16H40v18H24V40H6V24h18Z" fill="#3F9B52"/>',all:'<g fill="#1B2B2A"><path d="M12 48 22 38 32 48 22 58Z"/><path d="M32 22 42 12 52 22 42 32Z"/><path d="M32 48 42 38 52 48 42 58Z"/></g>',ally:'<circle cx="32" cy="32" r="18" fill="none" stroke="#1B2B2A" stroke-width="8"/>'};return `<svg class="${cls||''}" viewBox="0 0 64 64" width="58" height="58">${m[kind]}</svg>`}
+function elsvg(e,sz){const d=EL[e];return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}"><path d="${d.p}" fill="${d.c}" stroke="#1B2B2A" stroke-width="4" stroke-linejoin="round"/></svg>`}
+const cardNodes=[];
+function drawCards(){cardsEl.innerHTML='';CARDS.forEach((c,i)=>{const n=document.createElement('div');n.className='card';n.id='card_'+i;n.style.left=CX(i)+'px';n.style.top=CY+'px';
+ const need=c.cost>S.ap,cd=S.cdLeft[c.id]||0;let st='';if(cd>0)st='Cooldown: '+cd;else if(need)st='Need '+c.cost+' AP';if(S.sel===c)st='Selected';
+ if(S.sel===c)n.classList.add('sel');if(cd>0||need)n.classList.add('off');if(S.hint&&i===0&&!S.sel&&!S.exp)n.classList.add('hl');
+ n.innerHTML=`<div class="el">${elsvg(c.el,58)}</div><div class="nm">${c.name}</div><div class="gem">${c.cost}</div><div class="r2"><div class="val">${glyph(c.vg)}<span>${c.val}</span></div>${c.tgt!=='foe1'?`<div class="tg">${glyph(c.tgt==='all'?'all':'ally')}</div>`:''}${c.cd?`<div class="cd">CD ${c.cd}</div>`:''}</div><div class="state" style="${S.sel===c?'color:#8A5B00':''}">${st}</div><div class="info" data-info="${i}"><b>i</b></div>`;
+ n.dataset.i=i;cardsEl.appendChild(n);cardNodes[i]=n;});
+ apbox.innerHTML=`AP<b>${S.ap}</b>`;}
+const apbox=document.getElementById('apbox');
+[['Basic<br>Attack','btn_basic'],['Defend','btn_defend'],['Switch…','btn_switch'],['Capsule<br>×3','btn_capsule'],['Flee','btn_flee']].forEach(([t,id],k)=>{const b=document.createElement('div');b.className='btn';b.id=id;b.innerHTML=t;b.style.left=(1650+k*158)+'px';document.getElementById('btns').appendChild(b);b.addEventListener('click',()=>{setLog('Pressed '+t.replace('<br>',' '));cancel()});});
+function setLog(t){document.getElementById('log').textContent=t}
+// ---------- behaviour (DES-1..6, director-approved rulings) ----------
+const hint=document.getElementById('hint'),chip=document.getElementById('chip'),xc=document.getElementById('xcard');
+function showHint(){hint.style.display=(S.hint&&!S.sel&&!S.exp)?'block':'none'}
+function expand(i){S.exp=CARDS[i];const c=S.exp,n=cardNodes[i];S.mode='expanded';
+ const left=Math.max(20,Math.min(W-360,CX(i)+170-170));xc.style.cssText=`display:block;left:${left}px;top:${CY-12-420}px`;
+ xc.innerHTML=`<div class="art"><img src="${A+c.art}/${c.art}__portrait.png"></div><div class="nm">${c.name}</div><div class="el">${elsvg(c.el,58)}</div><div class="vl"><b>${c.val}</b>&nbsp;${c.vg==='heal'?'heal':'power'}</div><div class="gem">${c.cost}</div>
+ <div class="l" style="top:284px"><b>${T[c.tgt].txt}</b></div><div class="l" style="top:318px;line-height:32px">${c.fx}</div>${c.cd?`<div class="l" style="top:352px;line-height:30px">Cooldown: ${c.cd} turn${c.cd>1?'s':''}</div>`:''}`;
+ showHint();drawCards();}
+function closeExp(){S.exp=null;xc.style.display='none';if(S.mode==='expanded')S.mode='rest';showHint();drawCards()}
+function select(i){const c=CARDS[i];const cd=S.cdLeft[c.id]||0;
+ if(cd>0||c.cost>S.ap){setLog(cd>0?c.name+' is cooling down.':c.name+' needs '+c.cost+' AP.');return}
+ if(S.sel===c){cancel();return}
+ S.sel=c;S.hint=false;closeExp();hint.style.display='none';
+ // DES-3: target choice (or confirmation) collapses the expanded card to a compact chip; legal targets get >=48 dp tap areas
+ chip.style.cssText=`display:block;left:${Math.max(20,Math.min(W-480,CX(i)+20))}px;top:740px`;
+ if(c.tgt==='ally'){S.mode='target';chip.innerHTML=`<div class="tx"><b>${c.name} · ${c.cost} AP</b><br>Choose an ally</div>`;UNITS.filter(u=>u.side==='ally').forEach(u=>document.getElementById('tap_'+u.id).classList.add('legal'))}
+ else{S.mode='confirm';chip.innerHTML=`<div class="tx"><b>${c.name} · ${c.cost} AP</b><br>Tap to confirm<br>${T[c.tgt].txt}</div>`;(c.tgt==='all'?UNITS.filter(u=>u.side==='foe'):UNITS.filter(u=>u.dflt)).forEach(u=>document.getElementById('tap_'+u.id).classList.add('legal'))}
+ chip.innerHTML+='<div class="x" data-x="1"><b>×</b></div>';drawCards();}
+function cancel(){S.sel=null;S.mode='rest';chip.style.display='none';document.querySelectorAll('.legal').forEach(e=>e.classList.remove('legal'));closeExp();drawCards()}
+function perform(t){const c=S.sel;if(!c)return;setLog(c.name+' → '+t+' (display only; no rules run in this proof)');S.ap-=c.cost;if(c.cd)S.cdLeft[c.id]=c.cd;cancel()}
+let timer=null,long=false,down=null;
+document.addEventListener('pointerdown',e=>{
+ const card=e.target.closest('.card'),info=e.target.closest('.info');
+ if(S.exp&&!e.target.closest('#xcard')&&!info){closeExp();if(!card){return}}
+ if(info){e.preventDefault();expand(+info.dataset.info);down=null;return}
+ if(card){long=false;down=+card.dataset.i;timer=setTimeout(()=>{long=true;expand(down)},500)}});
+document.addEventListener('pointerup',e=>{clearTimeout(timer);const card=e.target.closest('.card');
+ if(card&&down!==null&&!long&&!e.target.closest('.info')){select(down)}down=null;
+ if(e.target.closest('[data-x]')){cancel();return}
+ if(S.mode==='confirm'&&e.target.closest('#chip')&&!e.target.closest('[data-x]')){perform('front foe')}
+ const tu=e.target.closest('.hit.legal');if(tu){if(S.mode==='confirm')perform(S.sel.tgt==='all'?'all foes':'front foe');else if(S.mode==='target')perform(UNITS.find(u=>u.id===tu.dataset.unit).name)}});
+// ---------- review aids ----------
+const side=document.getElementById('side');
+function controls(){side.style.display='block';side.innerHTML=`<b>Reviewer controls (not part of the game UI)</b><br>
+AP <button onclick="S.ap=2;cancel()">2</button><button onclick="S.ap=3;cancel()">3</button><button onclick="S.ap=4;cancel()">4</button>
+<button onclick="S.cdLeft.card_shock_coil=S.cdLeft.card_shock_coil?0:2;drawCards()">toggle Shock Coil cooldown</button>
+<button onclick="S.hint=true;cancel();showHint()">guided hint</button>
+<button onclick="ov('tap')">tap areas</button><button onclick="ov('prot')">protected</button><button onclick="ov()">clear</button>`}
+function rect(el){const r=el.getBoundingClientRect(),s=vp.getBoundingClientRect().width/W,o=vp.getBoundingClientRect();return{x:(r.left-o.left)/s,y:(r.top-o.top)/s,w:r.width/s,h:r.height/s}}
+function interactive(){const o=[];cardNodes.forEach((n,i)=>{o.push({id:'card_'+i,...rect(n)});const inf=n.querySelector('.info');o.push({id:'info_'+i,...rect(inf)})});
+ document.querySelectorAll('.btn').forEach(b=>o.push({id:b.id,...rect(b)}));UNITS.forEach(u=>o.push({id:'tap_'+u.id,...rect(document.getElementById('tap_'+u.id))}));
+ if(chip.style.display==='block'){o.push({id:'chip',...rect(chip)});o.push({id:'chip_x',...rect(chip.querySelector('.x'))})}return o}
+function protectedAreas(){const o=UNITS.map(u=>({id:'plate_'+u.id,...rect(document.getElementById('plate_'+u.id))}));o.push({id:'action_bar',x:1640,y:892,w:800,h:160});o.push({id:'ap',...rect(apbox)});return o}
+function ov(k){const l=document.getElementById('ovl');l.innerHTML='';if(!k)return;(k==='tap'?interactive():protectedAreas()).forEach(r=>{const d=document.createElement('div');d.className='ov '+(k==='prot'?'prot':(r.w>=MIN&&r.h>=MIN?'ok':''));d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;d.innerHTML=`<span>${r.id} ${Math.round(r.w)}x${Math.round(r.h)}</span>`;l.appendChild(d)})}
+window.__proof={S,CARDS,UNITS,rect,interactive,protectedAreas,expand,closeExp,select,cancel,perform,MIN,W,H,ov};
+drawCards();showHint();if(location.hash.includes('review'))controls();
+</script></body></html>

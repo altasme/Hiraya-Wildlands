@@ -346,6 +346,13 @@
 - Next: ENG-009
 
 
+### H-ART-0092 — 2026-12-22 — DES-1..DES-6 card and dock interaction PROTOTYPE (browser; 0 credits; not integrated, not device-verified)
+- Director: implement the approved selection, inspection, expansion, collapse, protected-information, resting-card and guided-hint behaviour in a proof; keep 48 dp (117 canvas px); no combat rules; separate mockup / prototype / integrated / device evidence.
+- Changed (one file group, `art/ui/card_dock_proof_v1/`): `index.html` (prototype), `run_proof.cjs` (test run), `proof_results.json`, `card_names.json`, 9 screenshots, `README.md`. Option A sheet, the four reference cards and approved assets untouched.
+- Verified (prototype in headless Chromium, nominal 1640x720 at 1.5): 42/42 automated checks pass: expanded card 340x420 for all 4 cards with no protected-area collision, tap-outside dismiss, info-control route, chip collapse, legal-target highlights >= 117 px, 19 interactive areas >= 117x117, no overlaps or clipped text on resting cards, all 25 real card names fit, not-enough-AP / cooldown / guided-hint states. Screenshots read by eye.
+- Unresolved (full list in the README): tight 430 px row budget above the dock; `i` hit area overlaps the passive glyph/cooldown area; foe tap rectangles overlap neighbours; hint placement and dismissal are ART assumptions; ENG stage-height figure not reconciled.
+- **Not done:** no Godot/integrated build, no device test (no Redmi 14C measurements), ENG-1..5 only partly answered, so NO dock compatibility or device-verification claim. Checks are geometric, not a feel test. No acceptance row closed.
+
 ### H-ART-0091 — 2026-12-22 — R-ART-027 proof prepared: pair evidence and reader-test pack (0 credits; reader test NOT conducted)
 - Director: prepare the R-ART-027 proof under the approved DES ruling (D-DES-046): Mudhorn vs Scalewall by silhouette, value contrast and material at the 64 px proxy; element from the UI cue, not body hue; three-tester reader test; no overlap threshold; B-3 stays OPEN.
 - Changed (one task, one file group under `art/readability/`): `make_r027_proof.py`, `r027_pair_evidence_sheet_v1.png`, `r027_all_pairs_v1.json`, `r027_reader_test/` (familiarisation sheet, 3 testers x 2 conditions, key, answer sheet, scorer, README). Approved assets untouched.
