@@ -1,6 +1,6 @@
 # Answers to R-ART-005, R-ART-008 and R-ART-009 (DES)
 
-Owner: DES. Date: 2026-12-22. Status: **PROPOSED, final wording for the director's confirmation (DR-5).** Nothing here changes a rule, stat, price or CLIENT-APPROVED item. Culture: no real ethnic or indigenous group, sacred site or real-world creed appears; names are `PH_` placeholders; any real-culture reference needs a source in `data/_sources.md` and `[VERIFY]` (DESIGN.md §4).
+Owner: DES. Date: 2026-12-22. Status: **R-ART-008 sentence and the R-ART-009 personalities are DIRECTOR-APPROVED (DR-5, D-DES-045), presentation only; no change to stats, cards, abilities, combat rules or gameplay. Applied to the eight briefs. The R-ART-005 world answers remain PROPOSED unless the director says otherwise.** Nothing here changes a rule, stat, price or CLIENT-APPROVED item. Culture: no real ethnic or indigenous group, sacred site or real-world creed appears; names are `PH_` placeholders; any real-culture reference needs a source in `data/_sources.md` and `[VERIFY]` (DESIGN.md §4).
 
 ## R-ART-005: world questions (ART `world_art_bible.md` §9, W-1…W-9)
 | ART item | Answer | Authoritative source | Unresolved? |

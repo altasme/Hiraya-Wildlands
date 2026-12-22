@@ -12,7 +12,7 @@ these). Sized to Art's estimate in `documentation/art/production_plan.md` so the
 | Hair styles | **3** | Separate painted layers |
 | Hair colors | **6** | Recolor, no new paintings |
 | Starting outfits | **2** | Separate painted layers |
-| Cosmetic accessories | **0** in VS-1 | The `accessory` layer exists in the rig but is empty. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1 |
+| Cosmetic accessories | **0** in VS-1 | Cosmetic layers are not part of the static battler in VS-1. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1 |
 | Name | 3–16 characters, unique, profanity-filtered | TR, GDD §3.2 |
 This matches the "2 bodies / 3 hairs / 2 outfits" extra-options scenario in Art's plan (+36 operations).
 Appearance is cosmetic only: no option changes any stat (Tamers have no stats or levels, CA).
@@ -32,7 +32,7 @@ cost is measured (ART-004/005). If Art's measured cost is low, DES can extend to
 
 ## 5. Already counted by Art (unchanged)
 3 habitats (ground, decor, battle background each) · 2 Discovery POIs · Tamer Center exterior ·
-8 Beasts (rig, 6 clips, portrait, card) · 12 element VFX sets in production order of the roster elements
+8 Beasts (static battler, portrait, card) · 12 element VFX sets in production order of the roster elements
 (Flora, Terra, Venom, Aqua, Volt, Mecha, Arcane first).
 
 ## Change log

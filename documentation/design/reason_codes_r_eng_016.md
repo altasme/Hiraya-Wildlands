@@ -1,6 +1,6 @@
 # R-ENG-016: player-facing wording for the 25 outstanding reason codes
 
-Owner: DES. Date: 2026-12-22. Status: **PROPOSED, class I (final English), DES-authored; ENG applies after the director's yes (DR-3).** The 11 codes already applied (D-ENG-047) and `network` are in `vs1_first_session.md` §5 and are not changed.
+Owner: DES. Date: 2026-12-22. Status: **PARTIALLY APPROVED 2026-12-22 (D-DES-045): messages 1–3 and 5–25, the unknown-code fallback and the acceptance criteria are director-approved (class I, final English; Filipino wording TBD). Message 4 `not_adjacent` is HELD**: ENG must first confirm whether it is player-visible; if it is, DES proposes wording that communicates a failed move without implying the player moved incorrectly. Implementation by ENG is not yet requested as a tracked requirement beyond the approved text. The 11 codes already applied (D-ENG-047) and `network` are in `vs1_first_session.md` §5 and are not changed.
 Rules: plain, no blame, at most about 60 characters, no technical term or code on screen, no hidden-rule leaks. `{t}` is the remaining time when the server sends `retryAtMs` ("2 h 5 min", "40 min"); with no time the text ends "later". Where an ID is shown the species name comes from data, never the id (F-4). Filipino text is a separate task (TBD, native reviewer).
 Meaning column was checked against the server source on 2026-12-22 (`core/encounter/rules.ts`, `npc.ts`, `world/service.ts`, `battle/service.ts`, `core/combat/engine.ts`); behaviour in a running game is not verified.
 

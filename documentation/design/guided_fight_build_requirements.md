@@ -1,6 +1,6 @@
 # KI-DES-048: build requirements for the guided first battle and the early encounter band
 
-Owner: DES. Date: 2026-12-22. Status: rules **DIRECTOR-APPROVED FOR THE VS-1 PLAYTEST (D-DES-041), simulation-validated only**; the data-file shape is PROPOSED. This page is the checklist for ENG; the rules are in `guided_first_battle_spec.md` G1–G9 and are not repeated.
+Owner: DES. Date: 2026-12-22. Status (2026-12-22, D-DES-045): the director said the guided first-fight flow needs a **separate decision**; until the director confirms, **this page is a proposal and not an ENG requirement**. Earlier record: rules **DIRECTOR-APPROVED FOR THE VS-1 PLAYTEST (D-DES-041), simulation-validated only**; the data-file shape is PROPOSED. This page is the checklist for ENG; the rules are in `guided_first_battle_spec.md` G1–G9 and are not repeated.
 
 ## Requirements
 | # | Requirement | Source | Acceptance |
