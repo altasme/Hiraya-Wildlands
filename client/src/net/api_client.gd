@@ -59,6 +59,22 @@ func name_available(name: String) -> Dictionary:
 func create_tamer(tamer_name: String, appearance: Dictionary) -> Dictionary:
 	return await _call("POST", "/tamer", {"name": tamer_name, "appearance": appearance}, true)
 
+## The starter Beast choices (D-23 PROPOSED): {starters: [{speciesId, rarity, element, maxHp, apMax, priceCentavos}]}. The price is the server's.
+func starters() -> Dictionary:
+	return await _call("GET", "/starters", null, true)
+
+## Starts a purchase. The client names the item and target only, never a price. `idem_key` must be reused when retrying the same attempt.
+func create_purchase(sku_id: String, target_id: String, idem_key: String) -> Dictionary:
+	return await _call("POST", "/purchases", {"skuId": sku_id, "targetId": target_id, "idemKey": idem_key}, true)
+
+## One purchase with its status (created, pending, paid, fulfilled, failed, expired, ...).
+func purchase(purchase_id: String) -> Dictionary:
+	return await _call("GET", "/purchases/%s" % purchase_id, null, true)
+
+## Test builds only: plays the sandbox provider's "paid" confirmation for your own purchase. 404 on any server without the sandbox.
+func sandbox_pay(purchase_id: String) -> Dictionary:
+	return await _call("POST", "/sandbox/pay", {"purchaseId": purchase_id}, true)
+
 ## The Tamer's collection (ENG-015/016): {beasts: [...]} with state, level, HP, unlocked cards and taming price.
 func beasts() -> Dictionary:
 	return await _call("GET", "/beasts", null, true)

@@ -62,6 +62,7 @@ describeDb("capture, taming and the initial Beast (ENG-015)", () => {
     const st = (await call("GET", "/starters", { token })).json.starters as { speciesId: string; maxHp: number }[];
     expect(st.map((s) => s.speciesId)).toEqual(["beast_ph_01", "beast_ph_02", "beast_ph_03"]);
     expect(st[1]!.maxHp).toBe(statsAt(COMBAT.species["beast_ph_02"]!, 1).hp);
+    expect((st as unknown as { priceCentavos: number }[]).map((s) => s.priceCentavos)).toEqual([30000, 30000, 30000]);   // the server's price, so the client never hardcodes one
 
     // 2. buying a Beast that is not a starter is refused; the real starter costs 300 and arrives tamed at level 1
     const bad = await call("POST", "/purchases", { token, body: { skuId: "sku_starter_beast", targetId: "beast_ph_05", idemKey: randomUUID() } });

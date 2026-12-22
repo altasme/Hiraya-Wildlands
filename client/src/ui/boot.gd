@@ -4,6 +4,7 @@ extends Control
 
 var session: Node
 var _current: Control
+var _without_beast := false          # the player chose to enter the world with no Beast while purchases are off
 
 func _ready() -> void:
 	if session == null:
@@ -20,8 +21,18 @@ func _go(next: String) -> void:
 		"login": _current = _screen(LoginScreen.new())
 		"register": _current = _screen(RegisterScreen.new())
 		"tamer_creation": _current = _screen(TamerCreationScreen.new())
-		"ready": _show_world()
+		"ready": await _enter()
+		"ready_without_beast":
+			_without_beast = true
+			_show_world()
 		_: _show_message("Unknown state: " + next)
+
+## A Tamer with no Beast goes to the starter pick first (D-ENG-051); otherwise straight to the world.
+func _enter() -> void:
+	if not _without_beast and StarterScreen.needed(await session.api.beasts()):
+		_current = _screen(StarterScreen.new())
+		return
+	_show_world()
 
 func _show_world() -> void:
 	var w := WorldScene.new()
