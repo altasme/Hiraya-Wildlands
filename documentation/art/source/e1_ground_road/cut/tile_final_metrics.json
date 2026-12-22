@@ -1,0 +1,27 @@
+{
+ "GRASS_A": {
+  "luma": 43.0,
+  "sat_pct": 47.5,
+  "texture_std": 3.87
+ },
+ "GRASS_B": {
+  "luma": 44.0,
+  "sat_pct": 47.3,
+  "texture_std": 3.21
+ },
+ "FOREST": {
+  "luma": 37.0,
+  "sat_pct": 43.8,
+  "texture_std": 4.48
+ },
+ "EARTH": {
+  "luma": 46.0,
+  "sat_pct": 44.4,
+  "texture_std": 3.37
+ },
+ "PAVER_A": {
+  "luma": 66.0,
+  "sat_pct": 36.6,
+  "texture_std": 4.0
+ }
+}

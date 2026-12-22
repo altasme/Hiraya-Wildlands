@@ -1,0 +1,178 @@
+{
+ "items": [
+  {
+   "prop": "planter",
+   "x": 14.85,
+   "y": 1.95,
+   "tag": "plaza_far_corner"
+  },
+  {
+   "prop": "planter",
+   "x": 14.85,
+   "y": 3.9,
+   "tag": "plaza_far_corner"
+  },
+  {
+   "prop": "lamp",
+   "x": 6.45,
+   "y": 4.65,
+   "tag": "junction_NW"
+  },
+  {
+   "prop": "sign",
+   "x": 9.55,
+   "y": 8.35,
+   "tag": "junction_SE"
+  },
+  {
+   "prop": "bench",
+   "x": 10.7,
+   "y": 4.9,
+   "tag": "rest"
+  },
+  {
+   "prop": "bench",
+   "x": 13.9,
+   "y": 4.9,
+   "tag": "rest"
+  },
+  {
+   "prop": "shrub",
+   "x": 12.4,
+   "y": 4.9,
+   "tag": "rest"
+  },
+  {
+   "prop": "board",
+   "x": 5.2,
+   "y": 1.55,
+   "tag": "habitat_mouth"
+  },
+  {
+   "prop": "tree",
+   "x": 0.6,
+   "y": 1.45,
+   "tag": "habitat_frame"
+  },
+  {
+   "prop": "tree",
+   "x": 17.0,
+   "y": 8.9,
+   "tag": "edge_frame"
+  },
+  {
+   "prop": "shrub",
+   "x": 4.5,
+   "y": 4.85,
+   "tag": "edge_soften"
+  }
+ ],
+ "rules": [
+  {
+   "rule": "R1 footprints stay off routes and entrances",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R2 landmark clear zones (focal points) free of props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R3 no prop visually covers a landmark",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R4 prop stands on an allowed surface",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R5 minimum spacing between props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R6 props do not visually compete; aprons clear",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R7 visual coverage of routes/entrances at most 0.6 tile wide",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R8 no vegetation clusters (at most 1 neighbour in 2 tiles)",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R9 object count within view limit",
+   "ok": true,
+   "detail": "11 props"
+  }
+ ],
+ "failures": [],
+ "nav": [
+  {
+   "pair": "avenue west to east end",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "north-south road top to bottom",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "plaza entrance to medallion",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "plaza entrance to far (east) side",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "junction to notice board apron",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "junction to sign apron",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "avenue to bench 1 apron",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "avenue to bench 2 apron",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "Tamer spot to avenue",
+   "ok": true,
+   "detail": "reachable"
+  }
+ ],
+ "sizes": [
+  "planter 1.33x1.18 tiles = 0.62 H tall",
+  "planter 1.33x1.18 tiles = 0.62 H tall",
+  "lamp 1.10x3.04 tiles = 1.60 H tall",
+  "sign 1.12x2.09 tiles = 1.10 H tall",
+  "bench 1.61x1.07 tiles = 0.57 H tall",
+  "bench 1.61x1.07 tiles = 0.57 H tall",
+  "shrub 0.90x0.90 tiles = 0.48 H tall",
+  "board 1.42x1.90 tiles = 1.00 H tall",
+  "tree 4.62x4.94 tiles = 2.60 H tall",
+  "tree 4.62x4.94 tiles = 2.60 H tall",
+  "shrub 0.90x0.90 tiles = 0.48 H tall"
+ ]
+}

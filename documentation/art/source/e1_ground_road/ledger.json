@@ -1,0 +1,104 @@
+{
+ "cap": 15,
+ "jobs": [
+  {
+   "key": "E1_GRASS_A",
+   "job_id": "fe253142-9db3-4cbe-9616-ff99164532e5",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Viewed STRAIGHT DOWN from above: flat orthogonal top-down, no perspective, no horizon, no vignette, no cast shadows of large objects, EVEN lighting and EVEN detail density over the whole picture with no large bright or dark areas, calm and low contrast so characters and creatures stay readable on top, completely seamless and tileable: the left edge continues into the right edge and the top edge into the bottom edge. Subject: calm meadow grass ground, soft layered grass in the fresh leaf greens of the creature leaves in the reference (yellow-green highlights, deep teal-green shadows), fine blades and soft broad clump variation across the whole picture. NO flowers, NO clover, NO stones, NO bare soil, NO single standout plants or objects. Muted, not neon, not olive. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game.",
+   "error": null,
+   "file": "raw_E1_GRASS_A_fe2531.png"
+  },
+  {
+   "key": "E1_PAVER_A",
+   "job_id": "48432029-d0d8-420d-a708-1f4fd6c088bc",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Viewed STRAIGHT DOWN from above: flat orthogonal top-down, no perspective, no horizon, no vignette, no cast shadows of large objects, EVEN lighting and EVEN detail density over the whole picture with no large bright or dark areas, calm and low contrast so characters and creatures stay readable on top, completely seamless and tileable: the left edge continues into the right edge and the top edge into the bottom edge. Subject: a town road surface made of small rectangular stone pavers laid in a perfect running-bond pattern: every paver is a similar small rectangle about twice as long as it is wide, about 30 pavers across the width of the picture, in rows with every second row offset by half a paver; warm pale beige and cream stone with subtle individual tint variation (a few slightly pinker, greyer or browner pavers), narrow darker joints with cool grey-brown fill, tiny chips and fine grain on each paver, a very thin warm highlight on the upper-left edge of each paver, a few very small moss specks in joints. Neat and intentionally designed, welcoming fantasy town. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game.",
+   "error": null,
+   "file": "raw_E1_PAVER_A_484320.png"
+  },
+  {
+   "key": "E1_KERB",
+   "job_id": "b584924d-df1b-43a4-9876-f993c0a003dd",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Game asset sheet of separate stone kerb and landscaping edge pieces seen from straight above (top-down): (1) twelve separate rounded-rectangle kerb stones of different lengths (short, medium, long) in warm pale grey-beige stone with softly rounded ends, a thin warm highlight on the upper-left edge and a cool shadow on the lower-right edge; (2) four separate curved kerb arc pieces, each a quarter circle of kerb stone; (3) six separate small clumps of short green grass tufts with a few blades that overlap a stone edge. All pieces are flat, small and clean. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta gaps between objects, each object complete and separate, no ground plane, a very small soft contact shadow.",
+   "error": null,
+   "file": "raw_E1_KERB_b58492.png"
+  },
+  {
+   "key": "E1_GRASS_B",
+   "job_id": "327eb9ce-4f8a-4cda-9bb4-a62f312e93b5",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Viewed STRAIGHT DOWN from above: flat orthogonal top-down, no perspective, no horizon, no vignette, no cast shadows of large objects, EVEN lighting and EVEN detail density over the whole picture with no large bright or dark areas, calm and low contrast so characters and creatures stay readable on top, completely seamless and tileable: the left edge continues into the right edge and the top edge into the bottom edge. Subject: calm meadow grass ground, a slightly warmer and softer variant: layered grass in the same leaf greens with a little more yellow-green in the lit areas, slightly larger soft clumps, fine blades. NO flowers, NO clover, NO stones, NO bare soil, NO single standout plants or objects. Muted, not neon, not olive. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game.",
+   "error": null,
+   "file": "raw_E1_GRASS_B_327eb9.png"
+  },
+  {
+   "key": "E1_FOREST",
+   "job_id": "b2241b08-0d52-4405-9a06-fd699d19e71e",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Viewed STRAIGHT DOWN from above: flat orthogonal top-down, no perspective, no horizon, no vignette, no cast shadows of large objects, EVEN lighting and EVEN detail density over the whole picture with no large bright or dark areas, calm and low contrast so characters and creatures stay readable on top, completely seamless and tileable: the left edge continues into the right edge and the top edge into the bottom edge. Subject: calm forest floor under trees: darker green moss and leaf litter, small fallen leaves in muted brown and green, a few fine twigs and thin roots, soft dappled value variation, no large objects, no standout items. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game.",
+   "error": null,
+   "file": "raw_E1_FOREST_b2241b.png"
+  },
+  {
+   "key": "E1_EARTH",
+   "job_id": "fba5290e-8c90-4b51-a2fe-cbd57e4e9e59",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Viewed STRAIGHT DOWN from above: flat orthogonal top-down, no perspective, no horizon, no vignette, no cast shadows of large objects, EVEN lighting and EVEN detail density over the whole picture with no large bright or dark areas, calm and low contrast so characters and creatures stay readable on top, completely seamless and tileable: the left edge continues into the right edge and the top edge into the bottom edge. Subject: a packed-earth footpath surface in muted warm brown with fine soil grain and a few small embedded pebbles, soft value variation, no large stones, no grass. Muted, not orange. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game.",
+   "error": null,
+   "file": "raw_E1_EARTH_fba529.png"
+  },
+  {
+   "key": "E1_DECALS_A",
+   "job_id": "ef882251-1741-42be-becd-10bd02ad48a0",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Game asset sheet of separate small ground decals seen from straight above (top-down), each individual and complete: five different small groups of tiny white, pale yellow and pale pink wildflowers with green leaves; four different clover clusters; five different short grass tufts of varied shape; three small flowering weeds. All small, soft and natural, in the same painted finish. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta gaps between objects, each object complete and separate, no ground plane, a very small soft contact shadow.",
+   "error": null,
+   "file": "raw_E1_DECALS_A_ef8822.png"
+  },
+  {
+   "key": "E1_DECALS_B",
+   "job_id": "3caead2a-926d-4d12-bc5e-4e779ea75300",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Game asset sheet of separate small ground decals seen from straight above (top-down), each individual and complete: eight different small stones and pebble groups in warm grey and brown; six different fallen leaves (green, golden, brown); four different short twigs; three small moss patches; two small mushroom clusters in muted brown. All small and natural, in the same painted finish. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta gaps between objects, each object complete and separate, no ground plane, a very small soft contact shadow.",
+   "error": null,
+   "file": "raw_E1_DECALS_B_3caead.png"
+  },
+  {
+   "key": "E1_MEDALLION",
+   "job_id": "00b22bd9-1b78-432b-854c-0935e66afbab",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "A single round inlaid paving medallion seen from straight above: an outer ring of warm gold-bronze inlay, a rim of pale stone, and an inner dark slate-blue disc with a stylised sprouting leaf emblem in warm gold and teal, flat and decorative, set as if cut into stone pavers, with a thin warm highlight on the upper-left of the ring. Symmetric, about 5 units across. Use the reference image ONLY as the target painting technique and finish: its brushwork, level of detail, layered material texture, colour richness and saturation, warm key light with thin warm highlights, cool fill shadows, soft edge treatment and fantasy-adventure personality. Do NOT copy its animals, fur, creature shapes or colours. The result must look as if the same artist painted it for the same game. Premium hand-painted 2D game illustration, polished professional game art, richly layered texture appropriate to each material, soft form shading, warm key light from the upper left with a gentle warm highlight on the lit edges of stones and blade tips and cool fill shadows in the hollows, depth and volume, rich but not oversaturated natural colour, refined fine painted detail and edge treatment, a cheerful fantasy-adventure personality. Not pixel art, not a 3D render, not photograph, no smooth glossy surfaces, no plastic look, no noisy mottling, no artificial speckle. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta gaps between objects, each object complete and separate, no ground plane, a very small soft contact shadow.",
+   "error": null,
+   "file": "raw_E1_MEDALLION_00b22b.png"
+  }
+ ]
+}

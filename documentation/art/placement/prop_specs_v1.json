@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "tamer_visible_height_tiles": 1.9,
+ "tile_logical_px": 64,
+ "authored_px_per_tile": 128,
+ "sort_rule": "sorting origin = the anchor (bottom centre of the footprint); draw order by anchor y ascending, ties by x; the Tamer's origin is its feet centre",
+ "props": {
+  "lamp": {
+   "core_w": 0.35,
+   "cls": "blocking",
+   "dim": [
+    "h",
+    1.6,
+    "H"
+   ],
+   "foot": [
+    0.4,
+    0.3
+   ],
+   "gap": 1.0,
+   "surfaces": [
+    "grass",
+    "plaza"
+   ],
+   "apron": null,
+   "sort": "feet_y",
+   "purpose": "frames corners of plazas and intersections; light; never on a route",
+   "visual_tiles": [
+    1.1,
+    3.04
+   ],
+   "visual_tamer_heights": 1.6,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre -0.214 of width",
+   "anchor_dx_fraction": -0.214,
+   "collision_footprint_tiles": [
+    0.4,
+    0.3
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "bench": {
+   "cls": "blocking",
+   "dim": [
+    "w",
+    0.85,
+    "H"
+   ],
+   "foot": [
+    1.4,
+    0.5
+   ],
+   "gap": 0.4,
+   "surfaces": [
+    "grass",
+    "plaza"
+   ],
+   "apron": [
+    1.6,
+    0.7
+   ],
+   "sort": "feet_y",
+   "purpose": "rest area along a plaza edge or viewpoint; faces the space it overlooks; never on a route, entrance or in front of a landmark",
+   "visual_tiles": [
+    1.61,
+    1.07
+   ],
+   "visual_tamer_heights": 0.57,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre 0.000 of width",
+   "anchor_dx_fraction": 0.0,
+   "collision_footprint_tiles": [
+    1.4,
+    0.5
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "planter": {
+   "cls": "blocking",
+   "dim": [
+    "w",
+    0.7,
+    "H"
+   ],
+   "foot": [
+    1.1,
+    0.5
+   ],
+   "gap": 0.3,
+   "surfaces": [
+    "grass",
+    "plaza"
+   ],
+   "apron": null,
+   "sort": "feet_y",
+   "purpose": "frames corners and edges, softens building edges, defines boundaries; one per corner, never a cluster",
+   "visual_tiles": [
+    1.33,
+    1.18
+   ],
+   "visual_tamer_heights": 0.62,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre -0.009 of width",
+   "anchor_dx_fraction": -0.009,
+   "collision_footprint_tiles": [
+    1.1,
+    0.5
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "shrub": {
+   "cls": "blocking",
+   "dim": [
+    "w",
+    0.9,
+    "t"
+   ],
+   "foot": [
+    0.8,
+    0.5
+   ],
+   "gap": 0.3,
+   "surfaces": [
+    "grass"
+   ],
+   "apron": null,
+   "sort": "feet_y",
+   "purpose": "soft edge between paving and grass, hides a hard corner, separates groups; never in front of entrances or signs",
+   "visual_tiles": [
+    0.9,
+    0.9
+   ],
+   "visual_tamer_heights": 0.48,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre 0.003 of width",
+   "anchor_dx_fraction": 0.003,
+   "collision_footprint_tiles": [
+    0.8,
+    0.5
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "board": {
+   "cls": "interactive",
+   "dim": [
+    "h",
+    1.0,
+    "H"
+   ],
+   "foot": [
+    0.8,
+    0.4
+   ],
+   "gap": 0.8,
+   "surfaces": [
+    "grass",
+    "earth",
+    "plaza"
+   ],
+   "apron": [
+    1.4,
+    0.9
+   ],
+   "sort": "feet_y",
+   "purpose": "notice board at a point of interest or habitat entrance; readable from the approach side; clear apron in front",
+   "visual_tiles": [
+    1.42,
+    1.9
+   ],
+   "visual_tamer_heights": 1.0,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre -0.000 of width",
+   "anchor_dx_fraction": -0.0,
+   "collision_footprint_tiles": [
+    0.8,
+    0.4
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "sign": {
+   "core_w": 0.5,
+   "cls": "interactive",
+   "dim": [
+    "h",
+    1.1,
+    "H"
+   ],
+   "foot": [
+    0.4,
+    0.3
+   ],
+   "gap": 0.8,
+   "surfaces": [
+    "grass",
+    "earth"
+   ],
+   "apron": [
+    1.2,
+    0.9
+   ],
+   "sort": "feet_y",
+   "purpose": "direction sign at an intersection or habitat transition, on the near (camera) side so it reads from the approach",
+   "visual_tiles": [
+    1.12,
+    2.09
+   ],
+   "visual_tamer_heights": 1.1,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre -0.096 of width",
+   "anchor_dx_fraction": -0.096,
+   "collision_footprint_tiles": [
+    0.4,
+    0.3
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  },
+  "tree": {
+   "cls": "landmark",
+   "dim": [
+    "h",
+    2.6,
+    "H"
+   ],
+   "foot": [
+    0.9,
+    0.5
+   ],
+   "gap": 1.5,
+   "surfaces": [
+    "grass",
+    "forest"
+   ],
+   "apron": null,
+   "sort": "feet_y",
+   "purpose": "frames the space and defines habitat; trunk footprint only blocks; crown never hides a route, entrance, NPC, building or interactive object",
+   "visual_tiles": [
+    4.62,
+    4.94
+   ],
+   "visual_tamer_heights": 2.6,
+   "anchor": "bottom-centre = ground contact; measured offset from bitmap centre -0.003 of width",
+   "anchor_dx_fraction": -0.003,
+   "collision_footprint_tiles": [
+    0.9,
+    0.5
+   ],
+   "sorting_origin": "anchor (feet centre), draw order by anchor y then x",
+   "status": "PROPOSED (DES confirms footprints/zones; ENG implements sorting/collision)"
+  }
+ },
+ "templates": [
+  "edge_frame",
+  "edge_soften",
+  "plaza_frame",
+  "intersection_frame",
+  "rest_area",
+  "habitat_entrance",
+  "building_entrance",
+  "forest_path",
+  "point_of_interest"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "sorting_order_ok": true,
+ "template_gallery": {
+  "plaza_frame": {
+   "props": 2,
+   "failures": []
+  },
+  "intersection_frame": {
+   "props": 3,
+   "failures": []
+  },
+  "rest_area": {
+   "props": 3,
+   "failures": []
+  },
+  "habitat_entrance": {
+   "props": 2,
+   "failures": []
+  },
+  "building_entrance": {
+   "props": 4,
+   "failures": []
+  },
+  "forest_path": {
+   "props": 4,
+   "failures": []
+  },
+  "point_of_interest": {
+   "props": 1,
+   "failures": []
+  }
+ }
+}
