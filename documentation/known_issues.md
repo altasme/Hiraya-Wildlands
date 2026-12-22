@@ -173,3 +173,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ART-012] update 2026-12-22 — director HOLD (D-ART-046): no option chosen, no credits, no paint-over; waiting for DES's answer to R-ART-027 (64 px gameplay criteria). Stays open.
 
 - [KI-ENG-052] update 2026-12-22: starter kit grant IMPLEMENTED and tested (D-ENG-053, H-ENG-0064) but INACTIVE until DES supplies `data/economy/starter_kit.json` (R-ENG-019): a new account still cannot capture. Starters fulfilled before the grant existed get no kit (director: no backfill).
+- [KI-ENG-053] Collection screen (H-ENG-0066): no phone/desktop screenshot yet, no Beast art, element and card display names are not in the data (element shown as the formatted id, cards as counts), empty-state text is an ENG placeholder; entry point is a button in the placeholder world scene.

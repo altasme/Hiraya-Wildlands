@@ -25,11 +25,20 @@ export interface BeastView {
   expToNext: number | null;
   /** only for captured Beasts: what taming costs, from data/economy/taming.json (centavos) */
   tamingPriceCentavos: number | null;
+  // Presentation data added for the Collection screen (additive; every value comes from data/ or the existing Beast row, nothing is invented).
+  /** species display name from data/beasts (PH_ placeholder names until final) */
+  name: string;
+  element: string; rarity: string;
+  atk: number; def: number; spd: number; apMax: number;
+  /** a recovery is running for this Beast (same rule as the formation: it cannot be placed while recovering) */
+  recovering: boolean;
+  /** tamed, HP above 0 and not recovering: the exact rule the formation uses (`isReady`) */
+  ready: boolean;
 }
 /** `priceCentavos` is the server's price for the initial Beast (data/skus, CLIENT-APPROVED ₱300); null if not configured. The client never sends or invents a price. */
 export interface StarterView { speciesId: string; rarity: string; element: string; maxHp: number; apMax: number; priceCentavos: number | null }
 
-interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[] }
+interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[]; recovering?: boolean }
 
 export class CollectionService {
   private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog };
@@ -79,7 +88,7 @@ export class CollectionService {
     const c = await this.d.pool.connect();
     try {
       await c.query("BEGIN");
-      const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
+      const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards, EXISTS (SELECT 1 FROM recoveries r WHERE r.beast_id = beasts.id AND r.status = 'running') AS recovering FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
       if (!b) throw new CollectionError("not_found", 404, "no such Beast");
       if (b.state !== "tamed") throw new CollectionError("not_tamed", 409, "only a tamed Beast carries cards");
       if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount) throw new CollectionError("in_battle", 409, "finish the battle first");
@@ -102,12 +111,17 @@ export class CollectionService {
       unlockedCards: sp ? unlockedCards(sp, b.level) : [],
       expToNext: b.level >= p.level_cap ? null : p.exp_to_next.base + p.exp_to_next.per_level_squared * b.level * b.level,
       tamingPriceCentavos: b.state === "captured" && sp ? this.d.skus.tamingPrice(sp.rarity) : null,
+      name: sp?.name ?? b.species_id, element: sp?.element ?? "", rarity: sp?.rarity ?? "",
+      atk: sp ? statsAt(sp, b.level).atk : 0, def: sp ? statsAt(sp, b.level).def : 0, spd: sp ? statsAt(sp, b.level).spd : 0, apMax: sp?.max_ap ?? 0,
+      recovering: b.recovering === true,
+      ready: b.state === "tamed" && b.hp > 0 && b.recovering !== true,
     };
   }
 
   /** The collection, oldest first. Harvested Beasts are gone from it (GDD §6.5). */
   async list(accountId: string): Promise<BeastView[]> {
-    const r = await this.d.pool.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE account_id = $1 AND state <> 'harvested' ORDER BY created_at, id", [accountId]);
+    await this.d.pool.query("SELECT complete_due_recoveries($1)", [accountId]);   // every reader settles finished recoveries first (migration 0011)
+    const r = await this.d.pool.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards, EXISTS (SELECT 1 FROM recoveries r WHERE r.beast_id = beasts.id AND r.status = 'running') AS recovering FROM beasts WHERE account_id = $1 AND state <> 'harvested' ORDER BY created_at, id", [accountId]);
     return r.rows.map((b) => this.view(b));
   }
 

@@ -27,6 +27,7 @@ var _list: VBoxContainer
 var _resume: Button
 var _pad: Control
 var _battle: BattleScreen
+var _collection: CollectionScreen                # the Collection list and Beast details, opened from the "Collection" button
 var _stepping := false                           # one step request at a time
 var _ready_once := false
 var _bg: ColorRect
@@ -133,6 +134,13 @@ func _build() -> void:
 	_resume.add_theme_font_size_override("font_size", ui.text_px())
 	_resume.pressed.connect(resume_encounter)
 	right.add_child(_resume)
+	var coll := Button.new()
+	coll.name = "OpenCollection"
+	coll.text = "Collection"
+	coll.custom_minimum_size = Vector2(0, ui.button_h())
+	coll.add_theme_font_size_override("font_size", ui.text_px())
+	coll.pressed.connect(open_collection)
+	right.add_child(coll)
 	_list = VBoxContainer.new()
 	_list.name = "Nearby"
 	right.add_child(_list)
@@ -149,7 +157,21 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_RIGHT, KEY_D: step("right")
 
 func _locked() -> bool:
-	return _battle != null or (flow != null and flow.screen != null)
+	return _battle != null or _collection != null or (flow != null and flow.screen != null)
+
+## Opens the Collection list (read only). Not while a battle or a confirmation is on screen.
+func open_collection() -> void:
+	if _locked():
+		return
+	_collection = CollectionScreen.new()
+	_collection.api = api
+	_collection.closed.connect(_close_collection)
+	add_child(_collection)
+
+func _close_collection() -> void:
+	if _collection != null:
+		_collection.queue_free()
+		_collection = null
 
 ## One step to an adjacent tile. The server may refuse (blocked, too fast, in a confirmation or battle); nothing is predicted here.
 func step(dir: String) -> void:
