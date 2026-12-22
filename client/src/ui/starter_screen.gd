@@ -34,6 +34,12 @@ var _timer: Timer
 static func needed(beasts_reply: Dictionary) -> bool:
 	return bool(beasts_reply.get("ok", false)) and beasts_reply.data.get("beasts", []).is_empty()
 
+## The server wants a UUID as the idempotency key (found by the live-server test; a fake transport did not catch it). It is derived from the species so
+## that a retry or a restart after closing the app resumes the SAME purchase instead of making a second one (the purchase key is unique per account).
+static func idem_key(species: String) -> String:
+	var h := ("hiraya-starter-" + species).sha256_text()
+	return "%s-%s-4%s-8%s-%s" % [h.substr(0, 8), h.substr(8, 4), h.substr(13, 3), h.substr(17, 3), h.substr(20, 12)]
+
 static func price_text(centavos: int) -> String:
 	return "₱%d" % (centavos / 100) if centavos % 100 == 0 else "₱%d.%02d" % [centavos / 100, centavos % 100]
 
@@ -165,7 +171,7 @@ func pay() -> void:
 	if _busy:
 		return
 	_set_busy(true)
-	var r: Dictionary = await session.api.create_purchase("sku_starter_beast", selected, "starter:" + selected)
+	var r: Dictionary = await session.api.create_purchase("sku_starter_beast", selected, idem_key(selected))
 	_set_busy(false)
 	if not r.ok:
 		stage = Stage.PICK

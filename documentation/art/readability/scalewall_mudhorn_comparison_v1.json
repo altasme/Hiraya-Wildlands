@@ -1,0 +1,18 @@
+{
+ "candidate_provided": false,
+ "Mudhorn_vs_Scalewall_approved": {
+  "iou_64px_normalised": 0.599,
+  "iou_true_scale_ground_aligned_centred": 0.617,
+  "iou_true_scale_ground_aligned_best_shift": 0.632
+ },
+ "sizes_px": {
+  "Mudhorn (approved)": [
+   566,
+   420
+  ],
+  "Scalewall (approved)": [
+   652,
+   420
+  ]
+ }
+}
