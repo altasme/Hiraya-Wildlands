@@ -224,6 +224,25 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0068 — 2026-12-22 — X-1…X-4 recorded; NPC visual briefs; region-art answers (D-DES-056, D-DES-057)
+- Changed: new `world/npc_tamer_visual_briefs.md`, `world/region_art_answers_r_art_035.md`; `prototype_requirements.md` (A2); decisions D-DES-056/057; KI-DES-050; From-DES lines in art.md and engineering.md
+- Evidence: documents only; `validate:data` and `check_handoff` run before commit; no data, client, server or ART file changed; layout and rules unchanged
+- NOT done: ART concept sketches and director approval of the briefs; OPEN-1…OPEN-4; no payments enabled; no production
+
+### H-DES-0067 — 2026-12-22 — Free non-harvestable starter, no loaners (D-DES-055)
+- Changed: `prototype_requirements.md` (new section A, patched §1, §5, §8), D-DES-055, From-DES lines (engineering.md, art.md)
+- Flagged: CA ₱300 conflict (X-1), lost commission (X-2), taming needs sandbox payments (X-3), PS-5 gate
+- NOT done: no data, validator, client or server change; `starter_kit_spec.md`, `ux/tamer_creation.md`, `vs1_first_session.md` still carry the ₱300 wording until ENG confirms (pointer added in the requirements file)
+
+### H-DES-0066 — 2026-12-22 — PS-1 answered: three starters (D-DES-054)
+- Changed: `prototype_requirements.md` (F1, §1.2, §5 D-1, §8), D-DES-054, From-DES lines in engineering.md and art.md
+- NOT done: PS-2, PS-3, PS-4 open; NPC visual briefs for ART (R-ART-034 item 2) not written
+
+### H-DES-0065 — 2026-12-22 — Playable-prototype requirements (D-DES-053)
+- Task: authoritative requirements for starter selection, first area, habitat encounters, NPC Tamer battles
+- Changed: new `documentation/design/prototype_requirements.md`; D-DES-053; "From DES" line in `handoff/engineering.md`
+- Evidence: read GDD, roster, region doc, data files, status; no data or code changed; validators run before commit
+- NOT done: PS-1…PS-4 unanswered; no ENG reply; battlefield v3 composition study paused (script `battlefield_pitch/composition_v3.py` uncommitted, results incomplete)
 ### H-DES-0064 — 2026-12-22 — R-ENG-015: director did not approve L-1/L-3(a); revised overlap-free proposal v2 (D-DES-052)
 - Task: revise with six acceptance requirements; coordinate with ENG and ART; revised before/after models at both resolutions with worst-case Beasts
 - Changed: new `documentation/design/battlefield_pitch_proposal_v2.md`; `battlefield_pitch/` (pitch_v2.py, verify_render_v2.py, results v2/v2b, mockups_v2, mockups_v2b, .gitignore); v1 proposal marked superseded; `vs1_content_acceptance.md` row L-1, `decision_register.md`; decisions D-DES-052; two "From DES" lines (engineering.md, art.md) under D-DES-007
