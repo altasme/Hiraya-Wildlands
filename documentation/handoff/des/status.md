@@ -34,11 +34,13 @@ Nothing in DES's area is "playtest-ready"; see readiness taxonomy in `design/cal
 |---|---|---|---|
 | R-ENG-016 | wording for 25 unmapped reason codes | **submitted, PROPOSED** (`design/reason_codes_r_eng_016.md`) | director DR-3, then ENG |
 | R-ENG-017 | living-fixture scenarios N1–N9 | **submitted, PROPOSED** (`design/vfx_fixture_scenarios.md`) | director DR-4 |
-| R-ENG-005 | blocked-name list | **unresolved by design** (no list invented); option ids proposed | director DR-7 |
+| R-ENG-005 | blocked-name list | **unresolved by design** (no list invented); options in `design/blocked_name_list_source.md`; option ids proposed | director DR-7 |
 | R-ENG-015 | pitch/stagger | requirements given (`battlefield_scale.md`); numbers need device data | ENG/ART proposals |
 | R-ART-005/008/009 | world answers, brief wording, personalities | **submitted, PROPOSED** (`design/art_answers_r_art_005_008_009.md`) | director DR-5 |
 | KI-DES-043 | wild two-Beast encounters | open | ENG decision |
-| KI-DES-044 | Tamer gate access | reassessed (`design/tamer_gate_reassessment.md`), recommendation L4 | director DR-8 |
+| KI-DES-044 | Tamer gate access | final recommendation `design/tamer_gate_recommendation.md` (L4), PROPOSED |
+| DD-1 starter kit | grant specification | `design/starter_kit_spec.md`, on hold | director |
+| Decision register | what awaits whom | `design/decision_register.md` | | director DR-8 |
 | KI-DES-047 | Prospector difficulty | open | director/human play |
 | KI-DES-048 | guided fight/early band not built | open | ENG |
 | N3 | tile-level region layout | not done | ENG map format, DES |
