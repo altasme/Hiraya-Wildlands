@@ -97,6 +97,6 @@ Stage 1 (2 per row) and Stage 2 (3 per row) are **future proposals (D-DES-031)**
 | ID | Item | Owner | Interim |
 |---|---|---|---|
 | S1 | Physical-device reader test confirming or moving 1.2 / 1.5 cm | ENG + a person | floors stand as PROPOSED |
-| S2 | Final k and spacing | ENG/ART after S1 | k = 1.0 baseline (B1) |
+| S2 | Final k and spacing | ENG/ART after S1 | k = 1.0 baseline (B1); the B2/B3 pitch and stagger are superseded by the Option 1 proposal in `battlefield_pitch_proposal.md` (D-DES-051, PROPOSED) |
 | S3 | Is the 1.5 cm figure measured on full body or on the visible silhouette? DES reading: opaque body height (as ART computed) | DES | confirmed here |
 | S4 | Emulated defects (inspection panel overlaps the action bar and a foe label; strip touches the neighbour) | ENG | KI-DES-033, KI-ENG-036 |
