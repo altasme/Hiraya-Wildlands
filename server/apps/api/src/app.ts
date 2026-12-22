@@ -111,6 +111,12 @@ export function createApp(opts: AppOptions): RequestListener {
         const b = await body(req);
         return send(res, 200, { formation: await formationSvc().save(ctx.accountId, b as never) });
       }
+      case "POST /formation/add": {                  // Add one tamed Beast to the party: first free position, else reserve; idempotent, never replaces
+        const ctx = await auth(req);
+        limit(limits.tamer, ctx.accountId);
+        const b = await body(req);
+        return send(res, 200, await formationSvc().addToParty(ctx.accountId, b["beastId"] as string));
+      }
       case "GET /wallet": {
         return send(res, 200, { wallet: await walletView(pool, (await auth(req)).accountId) });
       }

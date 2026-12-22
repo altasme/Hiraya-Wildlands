@@ -185,6 +185,78 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
   });
 
   /** A real registered account (so HTTP calls can authenticate); the Tamer and Beasts are then added for it. */
+  // ---- Add to party (Taming -> Add to party milestone) ------------------------------------------------------------------------------------------
+  it("add to party: first free position, then reserve; never replaces; a repeat is a no-op", async () => {
+    const { a, ids } = await tamer(48, 51, 6);
+    await formation.save(a, { positions: { front: ids[0]!, mid: null, back: null }, reserve: [] });
+    const r1 = await formation.addToParty(a, ids[1]!);
+    expect(r1.added).toBe(true);
+    expect(r1.formation).toMatchObject({ version: 2, positions: { front: ids[0], mid: ids[1], back: null } });
+    const r2 = await formation.addToParty(a, ids[2]!);
+    expect(r2.formation.positions).toEqual({ front: ids[0], mid: ids[1], back: ids[2] });
+    const r3 = await formation.addToParty(a, ids[3]!);
+    expect(r3.formation.reserve).toEqual([ids[3]]);                                                   // positions full -> reserve
+    const again = await formation.addToParty(a, ids[3]!);                                              // retry-safe: success, nothing written
+    expect(again.added).toBe(false);
+    expect(again.formation.version).toBe(r3.formation.version);
+    expect(again.formation.reserve).toEqual([ids[3]]);
+    await formation.addToParty(a, ids[4]!); await formation.addToParty(a, ids[5]!);
+    expect((await formation.get(a)).reserve).toEqual([ids[3], ids[4], ids[5]]);
+    // seven Beasts, six places: the seventh is refused, nobody is replaced
+    const extra = (await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 3, 9999, 6, 'capture') RETURNING id", [a])).rows[0].id as string;
+    const before = await formation.get(a);
+    expect(await code(formation.addToParty(a, extra))).toBe("party_too_large");
+    const after = await formation.get(a);
+    expect({ p: after.positions, r: after.reserve, v: after.version }).toEqual({ p: before.positions, r: before.reserve, v: before.version });
+  });
+
+  it("add to party refuses captured, foreign, unknown, fainted and recovering Beasts and changes nothing", async () => {
+    const { a, ids } = await tamer(48, 51, 4);
+    const other = await tamer(48, 51, 1);
+    await formation.save(a, { positions: { front: ids[0]! }, reserve: [] });
+    await db().client.query("UPDATE beasts SET state = 'captured' WHERE id = $1", [ids[1]]);          // captured: cannot join a party or a battle before taming
+    await db().client.query("UPDATE beasts SET hp = 0 WHERE id = $1", [ids[2]]);
+    await db().client.query("INSERT INTO recoveries (account_id, beast_id, status, hp_before, target_hp, finish_at) VALUES ($1, $2, 'running', 1, 50, now() + interval '1 hour')", [a, ids[3]]);
+    expect(await code(formation.addToParty(a, ids[1]!))).toBe("unknown_beast");
+    expect(await code(formation.addToParty(a, other.ids[0]!))).toBe("unknown_beast");
+    expect(await code(formation.addToParty(a, randomUUID()))).toBe("unknown_beast");
+    expect(await code(formation.addToParty(a, ids[2]!))).toBe("beast_not_ready");
+    expect(await code(formation.addToParty(a, ids[3]!))).toBe("beast_not_ready");                       // recovering
+    expect(await code(formation.addToParty(a, ""))).toBe("invalid_formation");
+    const v = await formation.get(a);
+    expect(v.version).toBe(1);
+    expect(v.positions).toEqual({ front: ids[0], mid: null, back: null });
+  });
+
+  it("add to party with nothing saved: a Beast already in the suggestion writes nothing; concurrent adds never duplicate", async () => {
+    const { a, ids } = await tamer(48, 51, 3);
+    const r = await formation.addToParty(a, ids[0]!);
+    expect(r.added).toBe(false);
+    expect((await db().client.query("SELECT 1 FROM formations WHERE account_id = $1", [a])).rowCount).toBe(0);
+    const t2 = await tamer(48, 51, 2);
+    await formation.save(t2.a, { positions: { front: t2.ids[0]! }, reserve: [] });
+    const res = await Promise.all([formation.addToParty(t2.a, t2.ids[1]!), formation.addToParty(t2.a, t2.ids[1]!), formation.addToParty(t2.a, t2.ids[1]!)]);
+    expect(res.filter((x) => x.added).length).toBe(1);
+    const v = await formation.get(t2.a);
+    expect(Object.values(v.positions).filter((x) => x === t2.ids[1]).length + v.reserve.filter((x) => x === t2.ids[1]).length).toBe(1);
+  });
+
+  it("add to party is refused while a battle is live (HTTP) and works over HTTP otherwise", async () => {
+    const u = await apiUser();
+    const { a, ids } = await tamer(34, 51, 4, u.accountId);
+    await formation.save(a, { positions: { front: ids[0]! }, reserve: [] });
+    const post = (beastId: string) => fetch(`${base}/formation/add`, { method: "POST", headers: { authorization: `Bearer ${u.accessToken}`, "content-type": "application/json" }, body: JSON.stringify({ beastId }) });
+    const ok = await post(ids[1]!);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ added: true, formation: { positions: { front: ids[0], mid: ids[1], back: null } } });
+    const r = await world.step(a, 33, 51);
+    expect(r.type).toBe("challenge");
+    const locked = await post(ids[2]!);
+    expect(locked.status).toBe(409);
+    expect((await locked.json() as { error: { code: string } }).error.code).toBe("formation_locked");
+    expect((await formation.get(a)).positions.back).toBeNull();
+  });
+
   async function apiUser(): Promise<{ accountId: string; accessToken: string }> {
     const r = await fetch(`${base}/auth/register`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: `f${randomUUID()}@example.com`, password: "password123" }) });
     return await r.json() as { accountId: string; accessToken: string };

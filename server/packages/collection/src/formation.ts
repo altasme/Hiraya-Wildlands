@@ -133,6 +133,49 @@ export class FormationService {
     return this.get(accountId);
   }
 
+  /**
+   * Adds ONE tamed, battle-ready Beast to the party (Journey step: Taming -> Add to party). Server-authoritative and retry-safe: a Beast that is already
+   * a member returns the current formation with `added: false` and writes nothing, so a retried request never duplicates and never fails.
+   * It takes the first empty position (Front, Mid, Back), else a reserve slot; it NEVER replaces or moves an existing member (a full party is refused with
+   * `party_too_large`, a Beast that is not tamed, not yours or unknown with `unknown_beast`: a captured Beast cannot enter a party or a battle).
+   * With no saved formation the suggested auto-fill already holds the first six ready Beasts; a Beast outside it is added to the explicit formation.
+   */
+  async addToParty(accountId: string, beastId: string): Promise<{ formation: FormationView; added: boolean }> {
+    if (typeof beastId !== "string" || beastId === "") throw new FormationError("invalid_formation", "beastId is required");
+    const c = await this.pool.connect();
+    let added = false;
+    try {
+      await c.query("BEGIN");
+      await c.query("SELECT id FROM accounts WHERE id = $1 FOR UPDATE", [accountId]);
+      const live = await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status = 'active'", [accountId]);
+      if (live.rowCount! > 0) throw new FormationError("formation_locked", "formation cannot change while a battle is in progress", 409);
+      const beasts = await tamedBeasts(c, accountId);
+      const b = beasts.find((x) => x.id === beastId);
+      if (!b) throw new FormationError("unknown_beast", "only your tamed Beasts can join the party");
+      const saved = (await c.query<SavedRow>("SELECT positions, reserve, version FROM formations WHERE account_id = $1 FOR UPDATE", [accountId])).rows[0] ?? null;
+      const base = saved
+        ? { positions: { ...saved.positions } as Record<string, string | null>, reserve: [...saved.reserve] }
+        : (() => { const r = resolveFormation(beasts, null); return { positions: { ...r.positions } as Record<string, string | null>, reserve: [...r.reserve] }; })();
+      const member = POSITIONS.some((p) => base.positions[p] === beastId) || base.reserve.includes(beastId);
+      if (!member) {
+        if (!isReady(b)) throw new FormationError("beast_not_ready", "a fainted or recovering Beast cannot be placed");
+        const free = POSITIONS.find((p) => !base.positions[p]);
+        if (free) base.positions[free] = beastId;
+        else if (base.reserve.length < RESERVE_MAX) base.reserve.push(beastId);
+        else throw new FormationError("party_too_large", `a party holds at most ${PARTY_MAX} Beasts`);
+        await c.query(
+          "INSERT INTO formations (account_id, positions, reserve) VALUES ($1, $2, $3) ON CONFLICT (account_id) DO UPDATE SET positions = $2, reserve = $3, version = formations.version + 1, updated_at = now()",
+          [accountId, JSON.stringify(Object.fromEntries(POSITIONS.map((p) => [p, base.positions[p] ?? null]))), JSON.stringify(base.reserve)]);
+        added = true;
+      }
+      await c.query("COMMIT");
+    } catch (e) {
+      await c.query("ROLLBACK").catch(() => undefined);
+      throw e;
+    } finally { c.release(); }
+    return { formation: await this.get(accountId), added };
+  }
+
   private shape(input: FormationInput): { positions: Record<string, string | null>; reserve: string[]; expectedVersion?: number } {
     const raw = input as unknown as Record<string, unknown>;
     const pos = raw["positions"];
