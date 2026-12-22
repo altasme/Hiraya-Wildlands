@@ -57,9 +57,9 @@ Discovery locations (Eel Pool, Glimmer Hollow) and NPC challenges are authored, 
 ## 8. Known gaps and questions (reported, not decided)
 | # | Item | Owner |
 |---|---|---|
-| E-1 | **Bridge tiles:** the bridge (x 66–72, y 44–46) lies inside the river rectangle, so today it is encounter-eligible. The DES proposal (OPEN-2) was that bridge tiles are not eligible. Not changed; ENG or the director decide, and the zone rectangles can exclude it without code | ENG / director |
+| E-1 | **AWAITING DIRECTOR DECISION. Bridge tiles:** the bridge (x 66–72, y 44–46) lies inside the river rectangle, so today it is encounter-eligible. The DES proposal (OPEN-2) was that bridge tiles are not eligible. Not changed; ENG or the director decide, and the zone rectangles can exclude it without code | ENG / director |
 | E-2 | Pity is account-wide, not per habitat (§3) | director if it matters |
-| E-3 | `formation_setup.md` §9.1 still says the stored roll includes "the 15 % two-Beast roll"; VS-1 is single-Beast. Wording only; the field is always 1 | DES (stale text) |
+| E-3 | **CORRECTED 2026-12-22 (D-DES-067)**; was: `formation_setup.md` §9.1 said the stored roll includes "the 15 % two-Beast roll"; VS-1 is single-Beast. Wording only; the field is always 1 | DES (stale text) |
 | E-4 | ENG code comments call the 10-minute expiry "PROPOSED needs approval"; §9 is approved (D-DES-038). Comment only | ENG |
 | E-5 | Cue name `cue_<habitat_id>`: art for the three cues is ART's (no new request here) | ART |
 
@@ -83,3 +83,42 @@ The **guided first fight** and the **early level band** (first six wild encounte
 | HE-12 | Duplicate resolve command | stored outcome returned, nothing paid twice |
 | HE-13 | Cave tile with the gate closed | step refused (`gated`), no check |
 Evidence status: ENG reports tests for most of these; DES did not re-run them. No human playtest.
+
+## 11. Follow-up 2026-12-22 (D-DES-067): open items, no behaviour change
+This section records analysis and recommendations only. **Nothing in it is approved; no GDD text, data or runtime behaviour changes.** DES requirements are stated as such; engineering facts are marked ENG.
+
+### E-1 Bridge tiles: AWAITING DIRECTOR DECISION
+Proposed direction (not approved): bridge tiles x 66–72, y 44–46 are not part of the river habitat zone, so crossing the bridge rolls no encounter. Effect if approved: ENG excludes the bridge rectangle from the `hab_river_lake` zone data (ENG-owned data change, no code change); the bridge steps count toward the quiet period like other non-zone steps (ENG, current behaviour for non-zone tiles); the Angler fight on the bridge is unaffected. Until the director confirms, today's behaviour stands (the bridge is eligible). Test HE-1 is worded for the excluded case and passes in practice only after the decision; until then treat HE-1's bridge part as pending.
+
+### E-2 Pity counter: per-habitat or account-wide (OPEN; recommendation only)
+DES simulation (seeded, 400 000 steps, rules of §3 without the quiet period): average pity at a random step is 3.0, i.e. an average chance of 19 % on a step; mean 5.2 steps between encounters (about 9.2 with the 4-step quiet period, as already documented); at a random step pity is 3 or more 49 % of the time and 6 or more 18 % of the time. Chance to meet something within the first 10 steps in a zone: 93.5 % starting from pity 0, 98.3 % from pity 3, 99.6 % from pity 6.
+| | A. Account-wide (today) | B. Per-habitat counter, kept when leaving | C. Per-habitat, resets on leaving |
+|---|---|---|---|
+| Player feel | One streak of bad luck follows the player; first step in a new zone is often a little more likely than 10 % | Each zone remembers its own streak; returning later continues it | Every zone entry starts at 10 %: a fresh start |
+| Inside one zone | identical | identical | identical |
+| Cross-zone first 10 steps | 93.5–99.6 % encounter | 93.5–99.6 % when returning with stored pity, 93.5 % first visit | 93.5 % always |
+| Extra server state | none (one value) | one value per habitat per account | none beyond today's, plus a reset on zone exit |
+| Exploit risk | none found | none found | zone-hopping to reset a streak is possible but only lowers encounter odds for the player |
+| Test and data cost | none (built, tested) | schema change (ENG) and tests | small code change (ENG) and tests |
+**DES recommendation: A, keep account-wide.** The difference is at most about one step of waiting, nothing in the GDD requires per-habitat pity, and A needs no change. If the director prefers a fresh start per zone, C is the simpler of the other two. The GDD says only "per failed check, resets on encounter" and is not changed. **Decision needed: confirm A (recommended) or choose B or C.**
+
+### E-3 Stale wording: DONE (docs only)
+`ux/formation_setup.md` §9 item 1 and the U2 wild preview field no longer mention a 15 % two-Beast roll (always 1 in VS-1). Note appended to the file. Lifecycle, expiry values, seed rule and U2 fields are unchanged.
+
+### E-4 Code comment (ENG-owned, not edited by DES)
+DES requirement: none for behaviour. ENG finding: comments in `server/packages/world/src/service.ts` (lines about "PROPOSED expiry (a)/(b)/(c)" and "formation_setup.md §9.5b, needs director approval") predate the director's approval of §9 (D-DES-038). Request to ENG (R-ENG-028, in the "From DES" lines of `engineering.md`): update the comments to say "APPROVED, formation_setup.md §9 item 5, D-DES-038", with no change to code behaviour, in the next ENG task that touches the file; ENG decides timing.
+
+### KI-DES-051: guided first fight and early level band (kept separate)
+Separation rule (DES requirement): the guided fight and the early band never change the check chance, pity, the 4-step quiet period, zone membership, the lifecycle or the seed rule. They change only which species or level the rolled encounter receives. ENG's implementation conforms (reported).
+Decisions still needed from the director (nothing resolved or withdrawn here):
+| # | Decision | Record today | DES recommendation |
+|---|---|---|---|
+| 1 | DD-2a: Sprigdeer ATK 10 / SPD 10; Leaf Dart cost 2 / power 14 | recorded approved (D-DES-041/046), applied in `data/` | approve as recorded |
+| 2 | DD-2b: guided first fight (fixed L2 wild Beast the starter beats, 3 attempts) | recorded approved, built by ENG | approve as recorded |
+| 3 | DD-2c: early band (first 6 wild encounters at levels 2–3) | recorded approved, built by ENG | approve as recorded |
+| 4 | DD-2d: Warden stays L7, hint "around Level 7" | no separate approval | approve |
+| 5 | DD-2e: no wild two-Beast encounters; parameter unused | no explicit approval | approve |
+Reason for the recommendation: without 1–3 the Sprigdeer starter loses almost all of its first ten fights (simulation: 9.8 losses against about 3–4 with them). If the director declines any of 1–3, the exact reversal values are in `browser_first_rulings.md` §2 and ENG switches the layer off by data. Until the director answers, the current build and data stand unchanged.
+
+## 12. Remaining director decisions from this specification
+E-1 (confirm excluding bridge tiles), E-2 (A recommended), KI-DES-051 items 1–5.
