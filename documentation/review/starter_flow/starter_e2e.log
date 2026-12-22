@@ -14,7 +14,7 @@ E2E PASS: login
 E2E PASS: tamer created through the API
 E2E PASS: profile says ready
 E2E PASS: starter pick shown
-E2E info: stage=3 error='' purchase_id='84f3fb02-d66a-4938-8b85-4bedeea26e9e'
+E2E info: stage=3 error='' purchase_id='01425e70-0c50-4916-b9da-18f52a87c808'
 E2E PASS: purchase created and PENDING: waiting, not tamed
 E2E PASS: still no Beast while pending
 E2E PASS: polling a pending purchase does not advance
@@ -40,4 +40,8 @@ E2E PASS: login
 E2E PASS: profile says ready
 E2E PASS: an account that already owns a Beast skips the starter pick
 E2E PASS: it still owns exactly its Beasts
+E2E PASS: the Collection screen lists the one owned Beast
+E2E PASS: details show server data: name, element, rarity, level (Flora · Common · Level 1)
+E2E PASS: status matches the server numbers (hp 11 / 44 -> Damaged) and readiness is the server's
+E2E PASS: closing returns to the world
 E2E RESULT scenario=returning failures=0
