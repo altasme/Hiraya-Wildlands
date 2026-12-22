@@ -94,7 +94,9 @@ def build(view, P, extra):
             ha = (el[0] + math.sin(a2) * 15 * 1, el[1] + math.cos(a2) * 15)
             return sh, el, ha
         sh = (cx + side * (15 + 0) , sy + 3 + sw * side * -0.35); dv = (1 if view == "down" else -1)
-        el = (sh[0] + side * 2.5, sh[1] + 17 + dv * ang * 0.07 + 0.0); ha = (el[0] + side * .8, el[1] + 15 - abs(ang) * 0.03 + dv * ang * 0.12)
+        # end-on arm swing (from the 3/4 top-down walk reference: in the front/back views the swing shows as the hand moving down/up the body and the forearm shortening, not as sideways motion)
+        swing = math.sin(2 * math.pi * (P["phi"] + (0.5 if name == "near" else 0.0)))      # +1 = arm forward (opposite the same-side leg)
+        el = (sh[0] + side * (2.5 + 0.8 * abs(swing)), sh[1] + 17 + dv * swing * 3.2); ha = (el[0] + side * (.8 + 1.2 * swing * swing), el[1] + 15 - 2.2 * abs(swing) + dv * swing * 4.5)
         return sh, el, ha
     def draw_arm(name, side, col=CLOTH_D):
         sh, el, ha = arm(name, side); c.cap(sh, el, 8.0, CLOTH if True else col); c.cap(el, ha, 7.0, SKIN); c.ell(ha[0], ha[1] + 1.5, 3.8, 3.8, SKIN)
