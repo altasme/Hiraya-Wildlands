@@ -114,7 +114,7 @@ func _build() -> void:
 	art = WorldArt.load_default()
 	if art.ok:
 		var tick := Timer.new()                      # steps the water loop (about 5 frames a second); nothing else moves on its own
-		tick.wait_time = 0.2
+		tick.wait_time = 0.1
 		tick.timeout.connect(func() -> void: if _map.is_visible_in_tree(): _map.queue_redraw())
 		add_child(tick)
 		tick.start()
@@ -309,6 +309,8 @@ func _draw_map() -> void:
 	var npcs: Array = snapshot.get("npcs", [])
 	if art != null and art.ok:
 		art.draw(_map, pos, Vector2i(VIEW_W, VIEW_H), float(tile), Time.get_ticks_msec() - _t0, npcs, WorldArt.gate_open(npcs))
+		if art.animating():
+			_map.queue_redraw.call_deferred()          # the Tamer is sliding one tile: redraw every frame until it stops
 	else:
 		for gy in VIEW_H:
 			for gx in VIEW_W:
