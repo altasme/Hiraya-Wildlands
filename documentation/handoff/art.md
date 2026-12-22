@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0150 — 2026-12-22 — Asset direction spec v2 and zero-credit composition test (D-ART-083)
+- Director: front-facing treatment approved for buildings only; vegetation, props, walkables, ground and characters follow the three-quarter camera. Wrote `documentation/art/ASSET_DIRECTION_SPEC_v2.md` (views by class, prompt rules, scale rules, compliance table of existing assets). Composition tests A/B in `documentation/art/overworld/p0_style_lock/direction_test_*.png`, script `source/p0_style_lock/compose_direction_test.py`. 0 credits; ledger stays 5 of 5.
+- Findings: notice board is not compliant (straight-on, omitted); lamp borderline; door must be prompted larger for a believable 5-6 tile home; scale pass needed for tree/props.
+- Not done: P1/P2/P3, any generation, footprints, ENG work. Awaiting director review.
+
 ### H-ART-0149 — 2026-12-22 — P0 building retry R2 under the clarified camera (credit 5 of 5; D-ART-082)
 - Generated `P0_HOME_R2` (front-facing, visible roof surface, matte painted). Regenerated gameplay-scale and line-up images with the existing tree and props; report Addendum A in `documentation/art/P0_STYLE_LOCK_REPORT_v1.md`. P0 cap reached (5/5); credits remaining about 131.
 - Findings: R2 clearly better than R1 on camera and gloss; still smooth-digital; believable door scale makes the home about 7.9x7.7 tiles (conflicts with the 5x3 ask, needs larger doors in prompts); tree/props need a scale pass. Not approved as style lock.
