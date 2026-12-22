@@ -80,12 +80,20 @@ def forest_path(points, step=3.6):
                 s_ = 1 if i % 2 == 0 else -1; out.append(("tree", cx+nx*3.2*s_, cy+ny*3.2*s_, "forest_path_side"))
             i += 1
     return out
+def building_front(rect, y_front=None, side_gap=0.75, lamps=False):
+    """planters just OUTSIDE the building footprint at the two front corners (never on it, never in the door apron); optional lamps one gap further out.
+    rect = footprint (x0,y0,x1,y1); the door apron stays clear."""
+    x0, y0, x1, y1 = rect; yf = y1 if y_front is None else y_front
+    o = [("planter", x0-side_gap, yf, "building_front"), ("planter", x1+side_gap, yf, "building_front")]
+    if lamps: o += [("lamp", x0-side_gap-1.9, yf+0.9, "building_front_lamp"), ("lamp", x1+side_gap+1.9, yf+0.9, "building_front_lamp")]
+    return o
 def point_of_interest(x, y, kind="board"):
     return [(kind, x, y, "poi")]
 def edge_frame(x, y): return [("tree", x, y, "edge_frame")]            # tree at a region/view corner, well away from routes
 def edge_soften(x, y): return [("shrub", x, y, "edge_soften")]         # shrub on grass along a road/plaza edge
-TEMPLATES = {"edge_frame": edge_frame, "edge_soften": edge_soften, "plaza_frame": plaza_frame, "intersection_frame": intersection_frame, "rest_area": rest_area, "habitat_entrance": habitat_entrance, "building_entrance": building_entrance, "forest_path": forest_path, "point_of_interest": point_of_interest}
+TEMPLATES = {"building_front": building_front, "edge_frame": edge_frame, "edge_soften": edge_soften, "plaza_frame": plaza_frame, "intersection_frame": intersection_frame, "rest_area": rest_area, "habitat_entrance": habitat_entrance, "building_entrance": building_entrance, "forest_path": forest_path, "point_of_interest": point_of_interest}
 # ---------------- validator ----------------
+PAIR_EXEMPT = {"map_T_cluster"}   # DES blocked tree clusters form a continuous canopy; their mutual overlap/spacing is not judged as furniture
 def validate(items, ctx):
     """items: [{prop,x,y,tag}]; ctx: routes[rects], entrances[rects], landmarks[{name,circle(cx,cy,r)|rect}], surface(x,y)->name, aspect{prop:w/h}, view(x0,y0,x1,y1), max_props.
     returns (results list of dict(rule, ok, detail), failures)"""
@@ -116,6 +124,7 @@ def validate(items, ctx):
     bad = []
     for a in range(len(items)):
         for b in range(a+1, len(items)):
+            if items[a].get("tag") in PAIR_EXEMPT and items[b].get("tag") in PAIR_EXEMPT: continue
             g = rect_gap(foot[a], foot[b]); need = max(PROPS[items[a]["prop"]]["gap"], PROPS[items[b]["prop"]]["gap"])
             if items[a].get("tag") == items[b].get("tag") and items[a]["prop"] == items[b]["prop"]: need = min(need, 0.3)
             if g < need-1e-6: bad.append(f"{nm(a)}-{nm(b)} gap {g:.2f}<{need}")
@@ -125,6 +134,7 @@ def validate(items, ctx):
         for b in range(len(items)):
             if a == b: continue
             ov = ovl(vis[a], vis[b]); small = min(area(vis[a]), area(vis[b]))
+            if items[a].get("tag") in PAIR_EXEMPT and items[b].get("tag") in PAIR_EXEMPT: continue
             if a < b and ov[0]*ov[1] > 0.06*small: bad.append(f"{nm(a)} overlaps {nm(b)} visually ({ov[0]*ov[1]/small:.0%})")
             if apr[a] and hit(apr[a], foot[b]): bad.append(f"{nm(b)} blocks the apron of {nm(a)}")
     add("R6 props do not visually compete; aprons clear", not bad, bad or "all clear")

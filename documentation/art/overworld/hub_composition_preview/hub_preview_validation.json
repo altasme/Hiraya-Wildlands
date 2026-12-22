@@ -1,0 +1,187 @@
+{
+ "window": [
+  38,
+  44,
+  20,
+  16
+ ],
+ "plaza_proposed": [
+  42,
+  50,
+  54,
+  56
+ ],
+ "medallion": [
+  48.0,
+  53.4
+ ],
+ "items": [
+  {
+   "prop": "planter",
+   "x": 43.15,
+   "y": 55.9,
+   "tag": "plaza_far_corner"
+  },
+  {
+   "prop": "planter",
+   "x": 52.85,
+   "y": 55.9,
+   "tag": "plaza_far_corner"
+  },
+  {
+   "prop": "planter",
+   "x": 43.25,
+   "y": 50.0,
+   "tag": "building_front"
+  },
+  {
+   "prop": "planter",
+   "x": 48.75,
+   "y": 50.0,
+   "tag": "building_front"
+  },
+  {
+   "prop": "lamp",
+   "x": 42.3,
+   "y": 53.0,
+   "tag": "plaza_end"
+  },
+  {
+   "prop": "lamp",
+   "x": 53.7,
+   "y": 53.0,
+   "tag": "plaza_end"
+  },
+  {
+   "prop": "bench",
+   "x": 50.45,
+   "y": 49.9,
+   "tag": "rest"
+  },
+  {
+   "prop": "bench",
+   "x": 52.55,
+   "y": 49.9,
+   "tag": "rest"
+  },
+  {
+   "prop": "sign",
+   "x": 41.5,
+   "y": 50.6,
+   "tag": "poi"
+  },
+  {
+   "prop": "tree",
+   "x": 38.1,
+   "y": 45.0,
+   "tag": "map_T_cluster"
+  },
+  {
+   "prop": "tree",
+   "x": 38.1,
+   "y": 48.0,
+   "tag": "map_T_cluster"
+  },
+  {
+   "prop": "tree",
+   "x": 38.1,
+   "y": 56.0,
+   "tag": "map_T_cluster"
+  },
+  {
+   "prop": "tree",
+   "x": 38.1,
+   "y": 59.0,
+   "tag": "map_T_cluster"
+  }
+ ],
+ "rules": [
+  {
+   "rule": "R1 footprints stay off routes and entrances",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R2 landmark clear zones (focal points) free of props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R3 no prop visually covers a landmark",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R4 prop stands on an allowed surface",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R5 minimum spacing between props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R6 props do not visually compete; aprons clear",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R7 visual coverage of routes/entrances at most 0.6 tile wide",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R8 no vegetation clusters (at most 1 neighbour in 2 tiles)",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R9 object count within view limit",
+   "ok": true,
+   "detail": "13 props"
+  }
+ ],
+ "nav": [
+  {
+   "pair": "spawn to Tamer Center door",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "spawn to medallion",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "spawn to plaza SW corner",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "spawn to plaza SE corner",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "north road to spawn",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "west road to plaza",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "east road to plaza",
+   "ok": true,
+   "detail": "reachable"
+  },
+  {
+   "pair": "spawn to rest area bench apron",
+   "ok": true,
+   "detail": "reachable"
+  }
+ ]
+}
