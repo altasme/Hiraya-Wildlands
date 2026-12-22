@@ -361,6 +361,13 @@
 - Next: ENG-009
 
 
+### H-ART-0095 — 2026-12-22 — Scalewall Candidate A selected as direction; procedural refinement (orange, cut-out) done; face pass awaiting credit report (0 credits)
+- Director: Candidate A (Siege Engine) selected as the design direction, NOT an accepted production asset; refine orange, face, keep anatomy and silhouette, production-quality cut-out, final full-size and 64 px comparison against Mudhorn and the other seven; report credit expenditure before any further generation; originals unchanged; no VFX; B-3 open.
+- Changed: `concepts/beast_direction/scalewall_v3/refine_A_procedural.py` and `refined_A_p1.png` (new files only; cand_A and raw_A untouched).
+- Done (0 credits): cut-out rebuilt from `raw_A.png` with colour decontamination (no magenta spill) and softened edge; bright orange toned to deep burnt orange except the eye and reduced tail-joint glows (bright-orange share 4.9 % to 0.4 % by the review script's definition; the visible glow remains; approved v2 reference was about 2 %). Anatomy and silhouette unchanged (pixel-for-pixel body).
+- **Not done: the face (requirement 2) and the final comparison (requirement 5).** The head is small and generic; a better face needs generation. PROPOSED spend, awaiting the director's go: **expected 2 credits, maximum 4** (face-focused redraw of `refined_A_p1.png` as the reference, same body, then the same procedural orange and edge pass). Balance now 182; after the maximum 178. Yield unmeasured. The final eight-Beast comparison (full size and 64 px) follows the face pass; seven-Beast phase waits for the review.
+- Status: GENERATED CONCEPT, refined procedurally; not production-ready, not imported, not integrated, not device-verified.
+
 ### H-ART-0094 — 2026-12-22 — Exaggerated direction: Scalewall candidates A/B/C generated (3 credits; concepts only)
 - Director: exaggerated Beast art direction approved; credits authorised up to the 185 balance for this work; sequence Scalewall, then seven Beasts after review, then VFX (not started); approved assets untouched; no device claims.
 - Changed: `concepts/beast_direction/scalewall_v3/` (prompts, job ids, raw and cut-out images A/B/C), `readability/make_scalewall_v3_review.py` and outputs (`scalewall_v3_*` sheets, metrics), `scalewall_v3_candidates_review_v1.md`.
