@@ -186,6 +186,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0062 — 2026-12-22 — External design reference material added (reference only)
+- Task: director "only take what you can use for DES" from four public game-design skill repositories
+- Changed: new `documentation/design/reference/external_skills/` (README, setcodes `game-designer` SKILL + 2 references, bindaksu `combat-designer` SKILL + genre-variants, MIT licences kept). Not installed as skills; no rule, value or decision changed
+- Not taken: the other two repositories (Game Forge conflicts with GDD v2 working agreement; awesome-gamedev is engine/ENG material, `card-game` skill may help ENG), and all monetization/LiveOps/real-time/engine content
+- Not done: line-by-line audit of the copied files
 ### H-DES-0061 — 2026-12-22 — B-3 protocol Option (a) recorded; DES mapping rule fixed; ART informed (D-DES-050)
 - Task: record the director's decision; define how DES maps free-text descriptions before any session; tell ART what to change in its pack
 - Changed: `documentation/design/b3_review_checklist.md` (protocol clarification and blind mapping rule), `vs1_content_acceptance.md` (change log); `documentation/handoff/art.md` (one "From DES" entry relaying the decision under D-DES-007; no other ART file); decisions D-DES-050; branch-only drafts
