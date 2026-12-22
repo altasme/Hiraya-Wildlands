@@ -510,6 +510,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0138 — 2026-12-22 — Style Guide v2 approved (D-ART-076); premium production estimate (docs only, 0 credits)
+- Director gave final approval of `PAINTED_WORLD_STYLE_GUIDE_v2.md`; recorded as D-ART-076 and the guide's status line updated (palettes, bands and technical targets stay PROPOSED). Production on hold; 153 credits reserved.
+- New `documentation/art/PREMIUM_PRODUCTION_ESTIMATE_v1.md` (PROPOSED, not a stage): V1 concept validation (8 images, 10 / 12 / 15 credits), V2 in-engine slice (8, 10 / 12 / 15), P1-P4 environment (46 images, 54 / 68 / 88), environment total 74 / 92 / 118. With the earlier-plan items outside it (Tamer S1, NPC sprites, backdrops, 22 / 28 / 36) the combined 96 / 120 / 154 exceeds 153 at the maximum factor. Lists technical dependencies (PW-E1..E8 ENG, PW-D DES), retry risks, unmeasured yield and per-resolution cost, and budget levers. Recommends authorising V1 only if the director proceeds.
+- Not done: any generation, O1-O5, ENG request. Credits 0 spent, 153 left. Handoff drafts uncommitted.
+
 ### H-ART-0137 — 2026-12-22 — Style Guide v2: three targeted clarifications, resubmitted for final document approval (docs only, 0 credits)
 - Director approved the overall direction of v2 and asked for three clarifications. Done in `documentation/art/PAINTED_WORLD_STYLE_GUIDE_v2.md`: (1) §4.3 luma bands made non-overlapping (path 62-72 > ground 52-58 > shallow water 42-48 > obstacles 30-40 > deep water 18-28), still PROPOSED and unmeasured on painted art; (2) §1.2 tests split into asset-level and scene-level, in-engine screenshot and director review kept mandatory; (3) §7.1 separates the DES gameplay footprint (4x3 tiles, unchanged) from the visual sprite, with bounded overhang under the unchanged roof-taper invariant; larger needs go to DES (PW-D1).
 - Production estimates must be reconsidered against the premium benchmark before any stage is authorised (noted in §12.1). Final document approval pending.

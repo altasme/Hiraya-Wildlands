@@ -4,7 +4,7 @@
 |---|---|
 | Owner | ART |
 | Date | 2026-12-22 (H-ART-0136; clarified H-ART-0137) |
-| Status | **PROPOSED, submitted for final director approval.** It is not approved until the director says so. v1 (`PAINTED_WORLD_STYLE_GUIDE_v1.md`) is kept unchanged as history; this v2 is the consolidated revision. |
+| Status | **DIRECTOR-APPROVED 2026-12-22** (final approval, including the H-ART-0137 clarifications; recorded as D-ART-076). It is the governing painted-world art direction. **Palettes, luma bands, sizes and technical targets inside it remain PROPOSALS until validated.** DES retains gameplay and world-layout ownership; ENG retains implementation and technical confirmation. Production stays on hold. v1 is kept as history. |
 | Clarifications after approval of direction (H-ART-0137) | §4.3 luma bands now non-overlapping; §1.2 tests split asset vs scene level; §7.1 gameplay footprint vs visual sprite and overhang. Direction approved by the director 2026-12-22; **final document approval still pending**. |
 | What this revises | v1 plus the director's review (2026-12-22): aligned with the painted-world direction subject to the revisions below, and a new quality benchmark. All of it is listed in §0.2. |
 | Production | **On hold.** No images, no assets, no O1-O5, no credits spent. The 153 remaining credits are reserved until the director separately authorises a specific production stage. |
