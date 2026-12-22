@@ -21,8 +21,22 @@ If ART meets a dependency or cannot meet a date, it reports the exact blocker an
 
 ## Test conduct DES expects to see (director)
 - Readers are independent and recruited by ART; they did not take part in creating the Beast concepts.
-- The two Beasts are **not identified or explained** to the readers before testing.
+- The two Beasts are **not named, shown or identified** to the readers before testing (Option (a), D-DES-050): free-text descriptions, mapped by DES.
 - Each reader answers on their own; the order of images is random and recorded.
+
+## Protocol clarification (director, 2026-12-22, D-DES-050; not a change to the B-3 criteria)
+1. **Option (a) approved.** The familiarisation step shows **only the six other Beasts** (Sprigdeer, Hoodfang, Sailback, Sparkeel, Glimmerbat, Stinkbloom) with their names. **Mudhorn and Scalewall are not named, shown or otherwise identified before the test.** (ART's current `familiarisation_sheet.png` names all eight; ART must replace it with a six-Beast sheet before any session.)
+2. For the two target Beasts the readers **describe in free text** what they see; they do not name them. DES maps the descriptions to species when reviewing.
+3. The director arranges **three independent human readers and one observer**. **ART must not begin the reader test until the director has supplied their availability and confirmed the schedule.** The 2-working-day test window starts once the three readers are named and the schedule is confirmed.
+4. ART keeps all evidence requirements and documents the exact procedure, raw responses, confidence ratings, observed confusion and scoring.
+5. The approved criteria, the pair rule (no confusion in 3 of 3 readers) and B-3 OPEN status are unchanged.
+
+### DES mapping rule for free-text descriptions (fixed **before** any session; DES applies it blind)
+- DES maps each description to Mudhorn or Scalewall (or "cannot tell") **from the text alone, before seeing the answer key**; the key is opened only after all mappings are written and are recorded unchanged.
+- Cues that count for **Mudhorn** (from the approved art and brief): fur or earth-like body (brown, clay, umber), mud clumps or stones on the shoulders, moss or vines, horn or tusk, hoofed stocky stance, no metal. Cues that count for **Scalewall**: metal, plates, rivets, steel, brass, gears, machine-like, armoured, segmented tail.
+- A reader **confuses the pair** when the two descriptions (a) cannot be told apart by DES, (b) describe the two images with the same cues, or (c) map to the wrong species. A reader's description that clearly separates the two (fur versus metal) and maps correctly counts as no confusion.
+- This applies to condition A (approved Scalewall) and condition B (v2 reference, reference only). Every mapping, every "cannot tell" and all confidence ratings are reported, not only the pass or fail.
+- The mapping rule is a **review procedure for free text**, not a new acceptance criterion; if it turns out to be ambiguous DES reports that instead of adjusting it after seeing results.
 
 ## Evidence ART submits (director)
 | # | Item | DES check |
