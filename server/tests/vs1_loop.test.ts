@@ -37,7 +37,7 @@ describeDb("VS-1 gameplay loop, payments off", () => {
     const harvest = new HarvestService({ pool, combat: COMBAT, table: loadHarvestTable(DATA_DIR) });
     battles = new BattleService({ pool, data: COMBAT, now: () => new Date(clock), onEnd: async (c, e) => { await world.onBattleEnd(c, e); await collection.onBattleEnd(c, e); } });
     world = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => seed++ });
-    const accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 30 } });
+    const accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 12, y: 46 } });
     server = createServer(createApp({ pool, accounts, collection, harvest, formation: new FormationService({ pool }) }));
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -57,7 +57,7 @@ describeDb("VS-1 gameplay loop, payments off", () => {
     for (let i = 0; i < max; i++) {
       clock += 300;
       if (x + dir > 38 || x + dir < 11) dir = -dir;
-      const r = await world.step(a, x + dir, 30);
+      const r = await world.step(a, x + dir, 46);
       if (r.type === "encounter") return r;
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
       x += dir;
@@ -86,7 +86,7 @@ describeDb("VS-1 gameplay loop, payments off", () => {
     await db().client.query("INSERT INTO inventory (account_id, item_id, qty) VALUES ($1, 'item_essence_capsule', 20)", [u.accountId]);   // FIXTURE: stands for the starter kit (R-ENG-019 pending)
 
     // --- explore -> encounter -> battle -> capture (the guided fight offers capture)
-    await db().client.query("UPDATE tamers SET region_id = 'region_ph_01', pos_x = 12, pos_y = 30 WHERE account_id = $1", [u.accountId]);
+    await db().client.query("UPDATE tamers SET region_id = 'region_ph_01', pos_x = 12, pos_y = 46 WHERE account_id = $1", [u.accountId]);
     const enc = await walkUntilEncounter(u.accountId);
     expect(enc.wild).toMatchObject({ beast: "beast_ph_02", level: 2 });          // guided fight for a Sprigdeer starter
     let view = enc.battle.view;

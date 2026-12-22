@@ -68,3 +68,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Starter-kit message (PT-05) | VS-1 browser prototype | **IMPLEMENTED: DES text, server-reported quantities; potion use NOT implemented** |
 | Full-window overworld (PT-04) | VS-1 browser prototype | **IMPLEMENTED: 64 px tiles at 720p, Tamer centred, overlays; device frame rate unmeasured** |
 | Town environment integration | VS-1 browser prototype | **PREPARATION ONLY: readiness review and checklist written (D-ENG-074, H-ENG-0096); nothing built; server collision cover for the hub still held (R-ENG-030)** |
+| Server collision cover (hub) | VS-1 | **LANDED on main (D-ENG-075): 99 rectangles, suite 483 pass, journey 13/13** |

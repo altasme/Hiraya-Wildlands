@@ -69,14 +69,14 @@ try {
   step("movement: server accepted steps with a changing position", moved.length >= 2 && new Set(moved.map((m) => m.y)).size >= 2, `${moved.length} replies, y ${moved.map((m) => m.y).join(",")}`);
 
   // 4. walk into the forest until the server starts a wild encounter
-  // the hub is east of the forest (x 10..39). The first NPC Tamer stands on row 51 and challenges anyone who walks along it (a different, harder screen),
-  // so the movement step above already went south; walk west on row 55, then sweep left/right (and a little up/down) inside the forest
-  for (let i = 0; i < 9; i++) { await page.keyboard.press("ArrowLeft"); await wait(300); }
+  // With the town collision cover (D-DES-074, R-ENG-030) trees, water and the Tamer Center block, so the route is: from the movement step's
+  // row 55 go west to x=40 (open ground), north to the clear forest lane y=46 (the west road, DES), then sweep west/east along that lane.
+  // (Row 51 stays avoided: the first NPC Tamer there challenges anyone who walks along it.)
+  for (let i = 0; i < 8; i++) { await page.keyboard.press("ArrowLeft"); await wait(300); }
+  for (let i = 0; i < 9; i++) { await page.keyboard.press("ArrowUp"); await wait(300); }
   let n = 0;
-  const sweep = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"];
   while (n < 600 && !seen((m) => m.type === "encounter_start")) {
-    const leg = Math.floor(n / 12) % 4;                       // 12 steps each way: left, down, right, up
-    await page.keyboard.press(sweep[leg]); await wait(300); n++;
+    await page.keyboard.press(Math.floor(n / 12) % 2 === 0 ? "ArrowLeft" : "ArrowRight"); await wait(300); n++;   // 12 steps each way along y=46
   }
   const enc = frames.find((m) => m.type === "encounter_start");
   step("encounter: walking in the forest triggered a WILD encounter", !!enc && !!enc.wild, enc ? `after ${n} steps, ${enc.wild?.beast} in ${enc.habitat}` : `no encounter in ${n} steps`);
