@@ -1,0 +1,49 @@
+id,phase,name,sprites,w_t,h_t,reuse,instances,group,kind,note,raw_mb
+A1,A,"Tamer Center (BLD-01), base + overhead split",2,13.66,9.16,unique,1,first,building,one painted image processed into base and overhead; counts as 2 sprites of the part sizes,16.4
+A2,A,"Emblem plaque, sign band, banner cloth set",6,1.5,1.5,reusable,29,first,module sheet,"hex emblem on Tamer Center, market, arch, cave; banners x10; sign band",0.88
+B1,B,House A (BLD-02),1,4.83,5.17,unique,1,west,building,,1.64
+B2,B,House B (BLD-03),1,3.83,5.0,unique,1,west,building,,1.26
+B3,B,House C (BLD-04),1,5.0,4.5,unique,1,west,building,,1.47
+B4,B,Market shop (BLD-05),1,8.5,5.83,unique,1,west,building,,3.25
+B5,B,Cafe (BLD-06),1,4.66,5.33,unique,1,west,building,,1.63
+B6,B,Blue-awning stall (BLD-07),1,4.24,3.5,unique,1,hub,building,,0.97
+B7,B,Notice kiosk (BLD-08),1,3.0,2.83,unique,1,hub,building,,0.56
+B8,B,House D (BLD-09),1,5.5,5.5,unique,1,east,building,,1.98
+B9,B,House E (BLD-10),1,4.66,4.5,unique,1,east,building,,1.37
+B10,B,House F (BLD-11),1,6.0,5.5,unique,1,east,building,,2.16
+B11,B,Waterside hut (upper) (BLD-12),1,3.33,3.5,unique,1,east,building,,0.76
+B12,B,"Waterside hut (lower, by the dock) (BLD-13)",1,3.17,3.16,unique,1,east,building,,0.66
+B13,B,"Shared building modules: glass balcony rail, parapet caps, solar roof insets, door and window sets, awnings (2 sheets)",40,1.6,1.4,reusable,60,first,module sheet,,5.87
+C1,C,Crystal monument with stone base and basin,1,4.5,4.5,unique,1,north,landmark,,1.33
+C2,C,South entrance arch with banner pillars,1,7.17,4.33,unique,1,hub,landmark,,2.03
+C3,C,Cave entrance rock face,1,4.34,3.83,unique,1,north,landmark,,1.09
+C4,C,Plaza medallion inlay (ground decal),1,5.34,2.5,unique,1,first,ground decal,,0.87
+C5,C,Waterfall upper (painted still + procedural flow frames),6,3.33,4.17,unique,1,east,animated landmark,"1 painted still, 6 procedural flow/foam frames (not 6 generations)",5.46
+C6,C,Waterfall lower with splash pool,6,3.67,3.5,unique,1,east,animated landmark,,5.05
+D1,D,Water surface tile (painted) + 4 procedural animation frames,4,1,1,reusable,140,east,tileset,,0.26
+D2,D,Shoreline kit: grass-to-water and rock-to-water edges (47-case autotile built procedurally from 2 painted edges),94,1,1,reusable,200,east,tileset,,6.16
+D3,D,River rocks sheet (8 variants),8,1.72,1.5,reusable,20,east,prop sheet,,1.35
+D4,D,Lily pads and water props,6,1.3,1.0,reusable,3,east,prop sheet,,0.51
+D5,D,"Splash, foam, mist sheet",12,1.5,1.2,reusable,8,east,vfx sheet,,1.42
+D6,D,Arched footbridge (BLD-15),2,6.67,3.33,unique,1,east,structure,base + rail overhead,2.91
+D7,D,Wooden dock (BLD-14),1,5.84,2.17,unique,1,east,structure,,0.83
+E1,E,Cobble paving kit: 3 painted plain variants + 47-case edge set (procedural),50,1,1,reusable,900,first,tileset,,3.28
+E2,E,Dirt path kit (3 variants + 47-case edge set),50,1,1,reusable,300,first,tileset,,3.28
+E3,E,"Grass, ground variation and transitions",16,1,1,reusable,1200,first,tileset,,1.05
+E4,E,"Stone retaining wall kit (face, ends, corners, top cap, mossy variants)",24,1,1.5,reusable,11,first,tileset,,2.36
+E5,E,"Stair kit (straight flight, side walls, landings)",10,2,2.5,reusable,8,first,tileset,,3.28
+E6,E,Terrace and cliff rock face + earth edge kit,16,1,1.5,reusable,20,first,tileset,,1.57
+F1,F,Tree sheets: 8 broadleaf variants,8,4.12,3.66,reusable,26,first,vegetation,,7.91
+F2,F,Blossom tree variants (pink),2,4.0,3.8,reusable,3,first,vegetation,,1.99
+F3,F,Shrubs and hedge masses: 12 variants,12,2.15,1.75,reusable,12,first,vegetation,,2.96
+F4,F,Flowers and ground cover: 12 variants,12,1.62,1.32,reusable,12,first,vegetation,,1.68
+F5,F,Rocks and boulders: 8 variants,8,1.72,1.5,reusable,20,first,prop sheet,,1.35
+F6,F,Forest edge and dark canopy backdrop strips,6,6,3,reusable,14,first,vegetation,,7.08
+G1,G,Lamp post (3 states) + banner variants,5,1.67,4.69,reusable,6,first,furniture,,2.57
+G2,G,"Benches (2) and wooden fence kit (post, rail, corner, end)",9,2.0,1.0,reusable,16,first,furniture,,1.18
+G3,G,"Planters, flower boxes, hedge boxes, plaza island curbs",14,2.45,1.17,reusable,18,first,furniture,,2.63
+G4,G,"Cafe set: tables, chairs, umbrellas, drinks",8,2.2,2.4,reusable,4,west,furniture,,2.77
+G5,G,"Market and stall props: crates, produce, barrel, bicycle, notice pin-ups",10,1.4,1.2,reusable,8,west,furniture,,1.1
+G6,G,Signs and wayfinding boards,6,1.3,1.0,reusable,6,first,furniture,,0.51
+G7,G,"Small set dressing: pots, monument torches, lanterns",10,0.8,1.2,reusable,10,first,furniture,,0.63
+H1,H,"Ambient characters (9 placeholders given roles by DES), idle sheets",36,1.52,1.9,unique,9,first,character,OPTIONAL: depends on DES giving the 9 placeholders a role and on a director decision for the NPC sprite approach,6.81

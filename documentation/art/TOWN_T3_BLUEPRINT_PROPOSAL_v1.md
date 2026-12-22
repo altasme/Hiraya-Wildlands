@@ -1,5 +1,7 @@
 # HIRAYA town T3 proposal: the reference blueprint recreated on adapted DES coordinates (ART, 2026-12-22, H-ART-0164, D-ART-097)
 
+> **SUPERSEDED (H-ART-0165, D-ART-098):** replaced by `documentation/art/town/TOWN_PACKAGE_v2_INDEX.md` (full reconstruction of the reference, per-element accounting, new budget). Kept as history; do not submit to DES.
+
 **STATUS: PROPOSAL for the director, then DES adaptation. 0 credits, no image generation, no DES-owned file edited.** Continues `REFERENCE_BLUEPRINT_TRANSLATION_v1.md` under the director's decision: the reference is the blueprint, no major feature omitted or re-sited to suit the old map, the left cluster stays, and ART may propose changes to DES constraints. Supersedes the "options C1-C10" framing: this is one complete proposal. Production plan and phased budget: `TOWN_T3_PRODUCTION_PLAN_v1.md`.
 Files: `masterplan/town_t3.py` (builds the proposed map), `town_t3_doc.py`, `ref_translation.py`; outputs `masterplan/v3/region_ph_01_tilemap_t3_proposed.txt` (96 x 70, DES legend), `town_t3_objects.csv`, `town_t3_proposal.json`; images `overworld/masterplan_v3/t3_reference_beside_layout.png` (reference left, translated layout right on the same tile grid) and `t3_whole_town_composite.png` (whole town at 48 px per tile); `source/e1_ground_road/town_t3_ground.py`, `town_t3_render.py`.
 
