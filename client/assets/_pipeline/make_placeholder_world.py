@@ -36,9 +36,14 @@ rng = np.random.default_rng(20261222)
 def shash(*a): return zlib.crc32(repr(a).encode())   # stable across runs (python hash() of str is randomised)
 def hx(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 # ---- PAINTED STAGE A (H-ART-0142): set PAINTED_STAGE_A=1 to APPEND painted ground sub-tiles, painted overlays, painted prop frames and the painted Tamer Center. Legacy atlas cells, legacy overlay order and legacy prop frames are NOT changed, so the art layer JSON ENG already copied still renders the placeholder world.
+DEMO = os.environ.get("CORRECTION_DEMO", "") == "1"   # H-ART-0144 zero-credit correction demo (default off); rendered, reviewed, then derived files are restored from git
 PAINT = os.environ.get("PAINTED_STAGE_A", "") == "1"; CUTD = ROOT + "/documentation/art/source/stage_a/cut"; PAINTED_CLS = ("hub", "road", "forest"); TC_VARIANT = os.environ.get("TC_VARIANT", "warm")
 SUB = 8                                                                  # a painted ground family is 512 px = 8 x 8 game tiles; cell (x, y) uses sub-tile (x % 8, y % 8), so neighbours join seamlessly
-def painted_family(cls): return Image.open(f"{CUTD}/ground_{cls}_512.png").convert("RGBA")
+def painted_family(cls):
+    im = Image.open(f"{CUTD}/ground_{cls}_512.png").convert("RGBA")
+    if DEMO and cls == "hub":                                              # calmer paving: contrast x0.55 around its mean so props, Tamer and the building read first
+        a = np.array(im, float); m = a[..., :3].mean(axis=(0, 1)); a[..., :3] = m + (a[..., :3] - m) * 0.55; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    return im
 def painted_sub(cls, sx, sy): return painted_family(cls).crop((sx * 64, sy * 64, sx * 64 + 64, sy * 64 + 64))
 # ---------------- drawing helpers ----------------
 def font(sz):
@@ -199,14 +204,19 @@ for y in range(H):
             m = byP[P]
             if m & 15 or m & 240: lst.append(overlay_index(P, m, (x + y) % 2, cls == "water"))
         if lst: cell_over[(x, y)] = lst
+GP = GC.copy()
+if DEMO:                                                                   # plaza = paving only around the Tamer Center and spawn; the rest of the old hub class is drawn as grass (visual only, collision untouched)
+    for yy_ in range(H):
+        for xx_ in range(W):
+            if GC[yy_, xx_] == "hub" and ((xx_ - 47.5) / 7.5) ** 2 + ((yy_ - 49.5) / 5.0) ** 2 > 1.0: GP[yy_, xx_] = "forest"
 if PAINT:                                                                    # second pass: same neighbour logic, painted material, appended indices
     cell_over_legacy = cell_over; cell_over = {}
     for y in range(H):
         for x in range(W):
-            cls = GC[y, x]; byP = collections.defaultdict(int)
+            cls = GP[y, x]; byP = collections.defaultdict(int)
             for bit, (dx, dy) in enumerate(DIRS):
                 nx, ny = x + dx, y + dy
-                if 0 <= nx < W and 0 <= ny < H and PRI[GC[ny, nx]] > PRI[cls] and not (GC[ny, nx] == "bridge" and cls != "water"): byP[GC[ny, nx]] |= 1 << bit
+                if 0 <= nx < W and 0 <= ny < H and PRI[GP[ny, nx]] > PRI[cls] and not (GP[ny, nx] == "bridge" and cls != "water"): byP[GP[ny, nx]] |= 1 << bit
             lst = []
             for P_ in sorted(byP, key=lambda p: PRI[p]):
                 m = byP[P_]
@@ -214,7 +224,7 @@ if PAINT:                                                                    # s
             if lst: cell_over[(x, y)] = lst
     for y in range(H):
         for x in range(W):
-            if GC[y, x] in PAINTED_CLS: cell_ground[y, x] = PAINTED_BASE[GC[y, x]] + (x % SUB) + (y % SUB) * SUB
+            if GP[y, x] in PAINTED_CLS: cell_ground[y, x] = PAINTED_BASE[GP[y, x]] + (x % SUB) + (y % SUB) * SUB
 ncol = 16; oa = Image.new("RGBA", (ncol * PITCH, ((len(ov_imgs) + ncol - 1) // ncol) * PITCH))
 for i, im in enumerate(ov_imgs): put_cell(oa, im, i % ncol, i // ncol)
 oa.save(OUT + "/world_ph__overlay_atlas.png", optimize=True)
@@ -366,7 +376,7 @@ def tamer_center():
 im = tamer_center(); arr = np.array(im); arr[:192, :128, 3] = 0; arr[:192, 320:, 3] = 0    # enforce DES taper: rows y44-46 opaque only at x<=46 (image x 128-320)
 arr[:, :0, 3] = 0; im = Image.fromarray(arr, "RGBA"); LM["tamer_center"] = save("tamer_center", im, (0, 0)); LM["tamer_center"]["world_origin_px"] = [44 * T - 128, 47 * T - 192]
 if PAINT:
-    src = Image.open(f"{CUTD}/landmark_tamer_center_{TC_VARIANT}.png").convert("RGBA"); HS = 300; WS = round(src.width * HS / src.height); sp = src.resize((WS, HS), Image.LANCZOS)
+    src = Image.open(f"{CUTD}/landmark_tamer_center_{TC_VARIANT}.png").convert("RGBA"); HS = 352 if DEMO else 300; WS = round(src.width * HS / src.height); sp = src.resize((WS, HS), Image.LANCZOS)
     DOOR = {"warm": 0.653, "plain": 0.725}[TC_VARIANT]; x0 = round(288 - DOOR * WS); box = Image.new("RGBA", (448, 384), (0, 0, 0, 0))
     shd = Image.new("RGBA", (448, 384), (0, 0, 0, 0)); ImageDraw.Draw(shd).ellipse([x0 + WS * .06, 384 - 20, x0 + WS * .96, 384 - 2], fill=(24, 44, 28, 80)); shd = shd.filter(ImageFilter.GaussianBlur(4)); box.alpha_composite(shd)
     box.alpha_composite(sp, (x0, 384 - 6 - HS)); ba = np.array(box); viol = int((ba[:192, 320:, 3] > 10).sum()); ba[:192, 320:, 3] = 0   # DES taper (D-DES-062): rows y44-46 opaque only at x <= 46
@@ -521,6 +531,10 @@ ambient = [{"id": "fireflies_forest", "rect_tiles": list(FOREST), "texture": "cl
            {"id": "sparkle_water", "rect_tiles": list(RIVER), "texture": "client/assets/vfx/textures/vfx_spark.png", "tint": "#FFFFFF", "density_per_tile": .02},
            {"id": "motes_cave", "rect_tiles": list(CAVE), "texture": "client/assets/vfx/textures/vfx_glow.png", "tint": "#A0C8FF", "density_per_tile": .02},
            {"id": "dust_hub", "rect_tiles": [40, 46, 16, 13], "texture": "client/assets/vfx/textures/vfx_dust.png", "tint": "#F0E0B0", "density_per_tile": .004}]
+if DEMO:                                                                   # foundation planting at the building base and a few rock-and-bush clusters at the plaza edge (visual only)
+    for pid, wx, wy in (("prop_bush_a", 2764, 3206), ("prop_bush_berry", 2856, 3208), ("prop_bush_berry", 3092, 3206), ("prop_bush_a", 3150, 3204), ("prop_planter", 2905, 3212), ("prop_planter", 3050, 3212)): P(pid, wx, wy)
+    for cx_, cy_ in ((41, 47), (42, 53), (54, 46), (55, 52), (51, 54), (44, 44)):
+        P("prop_rock_a", cx_ * T + 24, cy_ * T + 52); P("prop_bush_berry" if (cx_ + cy_) % 2 else "prop_bush_a", cx_ * T + 58, cy_ * T + 58); P("prop_rock_small", cx_ * T + 8, cy_ * T + 60)
 layer = {"status": "PLACEHOLDER (PH_), procedural, 0 credits; replace images, keep ids, sizes, anchors", "source_map": "documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt", "tile_px": T, "size_tiles": [W, H],
          "collision_note": "Collision stays DES's tile map letters (# T ~ C G blocked). Props only dress those cells; flat decals and non-T props never change collision.",
          "layers_draw_order": ["ground", "overlays", "decals", "sorted (props, NPCs, landmarks, y-sort by anchor y)"],

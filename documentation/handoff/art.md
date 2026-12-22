@@ -144,6 +144,10 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0144 — 2026-12-22 — Visual correction proposal after director rejected Stage A look (0 credits, no generation)
+- Director feedback: mismatched assets, Tamer vs painted world, Tamer Center pasted-on, hub empty/paving-dominated, weak hierarchy, generic identity, judge at gameplay scale. Accepted. Created `documentation/art/VISUAL_CORRECTION_PROPOSAL_v1.md` (asset dispositions retain/revise/reduce/replace, one-language rules, Tamer Center and hub fixes, what needs new art) and 4 before/after renders in `documentation/art/overworld/correction_demo/` (real WorldArt, 17x9 view, 1:1).
+- Pipeline: `CORRECTION_DEMO=1` flag in `make_placeholder_world.py` (default off). Demo derived files restored from git; `client/assets/world` and `client/data` unchanged. ENG sync still on hold. Not done: any pass 2, new art, 2340x1080/device capture.
+
 ### H-ART-0143 — 2026-12-22 — Audit of gamedev-skills/awesome-gamedev-agent-skills (docs only, 0 credits)
 - Read-only static review at commit 2edd54a; nothing installed or copied. Result: no malicious patterns found; low-to-medium value (only `create-game-assets` provenance checklist is useful to ART). Recommendation: do not install or change CLAUDE.md. Details: `documentation/art/THIRD_PARTY_SKILLS_AUDIT_gamedev_skills_v1.md`. Not done: line-by-line read of all 82 skills.
 
