@@ -1,0 +1,46 @@
+# R-ENG-015 DES pitch analysis (model output; not ENG client screenshots; no device)
+ground anchors: mean x of lowest 3 % opaque rows (Glimmerbat 0.60, ART anchor spec); sprites at row scale 0.8/0.64/0.52, k=1.0
+
+## Ground-x and extents (image px)
+beast_ph_01 W,H 369 376 ground x 0.65
+beast_ph_02 W,H 582 436 ground x 0.55
+beast_ph_03 W,H 321 436 ground x 0.61
+beast_ph_04 W,H 718 376 ground x 0.72
+beast_ph_05 W,H 509 436 ground x 0.71
+beast_ph_06 W,H 668 436 ground x 0.66
+beast_ph_07 W,H 693 496 ground x 0.60
+beast_ph_08 W,H 337 496 ground x 0.39
+
+## Stage 1920x1080: canvas 1920 px wide, usable height 776, label column 203 px, feet lines {'front': 0.97, 'mid': 0.9, 'back': 0.83}
+Outward reach (canvas px from the feet) of a nearer Beast over the NEXT row's label+badge zone and marker band; Front over Mid | Front over Back | Mid over Back
+species        F>M    F>B    M>B
+beast_ph_01     114    114     91
+beast_ph_02     215    247    173
+beast_ph_03     146    150    120
+beast_ph_04     243    327    195
+beast_ph_05     100    248    100
+beast_ph_06     313    313    250
+beast_ph_07     290    292    224
+beast_ph_08      57     57     46
+Fixed envelope (covers every combination): Front 222 | Mid 642 | Back 1000 px from the centre line
+Space: label of Back must fit: needs 1101 of 960 px half-width -> DOES NOT FIT
+       widest Back sprite not cut by the screen edge: needs 1264 of 960 -> cut by up to 304 px of its outer tail
+Per-party spacing (every one of the 512 Back/Mid/Front species combinations, duplicates allowed): label+HP+badges+marker fully clear and on screen in 424/512; also with the Back sprite uncut in 344/512
+Hardest combinations (Back, Mid, Front) by Back distance needed: 08/06/07 977; 07/06/07 977; 06/06/07 977; 05/06/07 977; 04/06/07 977; 03/06/07 977
+
+## Stage 1640x720: canvas 2460 px wide, usable height 742, label column 262 px, feet lines {'front': 0.97, 'mid': 0.9, 'back': 0.83}
+Outward reach (canvas px from the feet) of a nearer Beast over the NEXT row's label+badge zone and marker band; Front over Mid | Front over Back | Mid over Back
+species        F>M    F>B    M>B
+beast_ph_01     114    114     91
+beast_ph_02     215    247    171
+beast_ph_03     144    150    120
+beast_ph_04     243    283    195
+beast_ph_05      76    238     94
+beast_ph_06     313    313    250
+beast_ph_07     292    298    226
+beast_ph_08      57     57     46
+Fixed envelope (covers every combination): Front 222 | Mid 671 | Back 1059 px from the centre line
+Space: label of Back must fit: needs 1190 of 1230 px half-width -> FITS
+       widest Back sprite not cut by the screen edge: needs 1323 of 1230 -> cut by up to 93 px of its outer tail
+Per-party spacing (every one of the 512 Back/Mid/Front species combinations, duplicates allowed): label+HP+badges+marker fully clear and on screen in 512/512; also with the Back sprite uncut in 503/512
+Hardest combinations (Back, Mid, Front) by Back distance needed: 08/06/07 1038; 07/06/07 1038; 06/06/07 1038; 05/06/07 1038; 04/06/07 1038; 03/06/07 1038
