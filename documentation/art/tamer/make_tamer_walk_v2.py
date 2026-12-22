@@ -75,7 +75,10 @@ def build(view, P, extra):
         foot = foot_xy(name, side); bend = (-d if view == "left" else 0.0)
         if view != "left": bend = 1 if side > 0 else -1                # knees bow slightly outward in front/back
         LL = L1 if view == "left" else 28.5     # front/back views: the forward foot also drops on screen (foreshortening), so the leg must reach further or the IK clamp lifts the planted foot
-        knee, foot = ik(hip, foot, LL, LL, bend * (1 if view == "left" else 0.35))
+        if view == "left": knee, foot = ik(hip, foot, LL, LL, bend)
+        else:
+            # front/back: the legs are seen almost end-on, so they stay straight; the knee sits on the hip-foot line, nudged 0.6 px outward and a little toward the lifted foot (no sideways IK bend, which crossed the legs)
+            knee = ((hip[0] + foot[0]) / 2 + side * 0.6, (hip[1] + foot[1]) / 2 - 0.25 * P["feet_raw"][name][1] * (1 if view == "down" else -1) * 0)
         if view == "left": knee, foot = ik(hip, foot_xy(name, side), L1, L2, -d * 1.0)
         legs[name] = (hip, knee, foot)
     def draw_leg(name, col=SKIN):
@@ -91,7 +94,9 @@ def build(view, P, extra):
             ha = (el[0] + math.sin(a2) * 15 * 1, el[1] + math.cos(a2) * 15)
             return sh, el, ha
         sh = (cx + side * (15 + 0) , sy + 3 + sw * side * -0.35); dv = (1 if view == "down" else -1)
-        el = (sh[0] + side * 2.5, sh[1] + 17 + dv * ang * 0.07 + 0.0); ha = (el[0] + side * .8, el[1] + 15 - abs(ang) * 0.03 + dv * ang * 0.12)
+        # end-on arm swing (from the 3/4 top-down walk reference: in the front/back views the swing shows as the hand moving down/up the body and the forearm shortening, not as sideways motion)
+        swing = math.sin(2 * math.pi * (P["phi"] + (0.5 if name == "near" else 0.0)))      # +1 = arm forward (opposite the same-side leg)
+        el = (sh[0] + side * (2.5 + 0.8 * abs(swing)), sh[1] + 17 + dv * swing * 3.2); ha = (el[0] + side * (.8 + 1.2 * swing * swing), el[1] + 15 - 2.2 * abs(swing) + dv * swing * 4.5)
         return sh, el, ha
     def draw_arm(name, side, col=CLOTH_D):
         sh, el, ha = arm(name, side); c.cap(sh, el, 8.0, CLOTH if True else col); c.cap(el, ha, 7.0, SKIN); c.ell(ha[0], ha[1] + 1.5, 3.8, 3.8, SKIN)

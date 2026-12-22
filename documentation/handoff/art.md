@@ -499,6 +499,15 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0131 — 2026-12-22 — Director reference (3/4 top-down walk/run tutorial): learnings applied (0 credits)
+- Studied the director's reference image as a principles source only (not committed, not pixel art, nothing copied): `documentation/art/tamer/REFERENCE_LEARNINGS_3Q_TOPDOWN_WALK_v1.md`.
+- Applied: end-on arm swing in the down/up views (hand moves down/up, forearm shortens, opposite the same-side leg); foot drift still 0.0 px in four views; new sheet in `client/assets/world/placeholder/world_ph__tamer_sheet.png`, layout and speed rule unchanged.
+- Proposed, needs the director: chunkier proportions (head about one third of the figure) at the Tamer design gate, pose-to-pose key frames, a run cycle only if the game needs it. Not done: browser/device test, designed Tamer. Credits 0 spent, 153 left. Drafts uncommitted.
+
+### H-ART-0130 — 2026-12-22 — Front/back legs straightened (director: "the knees are bent and aint straight") (0 credits)
+- Director review of the v2 down/up rows: bent, crossed knees. Cause: the sideways IK bend in the end-on views. Fix in `make_tamer_walk_v2.py`: legs straight hip-to-foot with the knee on the line; foot positions unchanged, so drift stays 0.0 px in all four views. Sheet regenerated and copied to `client/assets/world/placeholder/world_ph__tamer_sheet.png`; engine layout and speed rule unchanged. Inspected both rows.
+- Still stiff: arms and torso in down/up; no foot roll; placeholder mannequin; no browser or device test. Credits 0 spent, 153 left. Drafts uncommitted.
+
 ### H-ART-0129 — 2026-12-22 — Walk rebuilt from the SpriteCast pose reference (director: yes) (0 credits)
 - `documentation/art/tamer/make_tamer_walk_v2.py` and `WALK_V2_FROM_REFERENCE_v1.md`: duty factor 0.60 with double support, planted foot locked to the ground by construction (stride = 0.6 x ground px per cycle), smaller bob and sway, longer legs in the down/up views so the IK no longer lifts the planted foot. Geometric foot drift 0.0 px in all four views (v1: 2.3 down, 1.1 up).
 - `client/assets/world/placeholder/world_ph__tamer_sheet.png` is now v2 (same layout and speed rule, so no code change; `_licenses.md` row updated). Engine render probe inspected; `validate:assets` 0 errors.

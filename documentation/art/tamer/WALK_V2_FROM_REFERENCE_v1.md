@@ -19,7 +19,7 @@ down 0.0, up 0.0, left 0.0, right 0.0 px. (v1: 2.27, 1.11, 0.0, 0.0.) This metri
 `world_ph__tamer_sheet.png` is now v2 (same layout: 96 x 144, idle x6, walk x8, rows down, up, left, right; same speed rule 64/32 ground px per cycle, so the wiring in `world_art.gd` is unchanged). A Godot render probe (stand, step right, step down) ran and the frames were inspected: side walk shows wider stride and a visible double-support moment, the ground scrolls under the planted foot.
 
 ## Honest limits
-- Down and up views: the legs still cross in some frames and look long and thin; arms and torso stay stiff. It is still the placeholder mannequin, not a designed Tamer.
+- **Fixed after director feedback (knees bent and crossed in the front views):** in the down and up views the legs are now straight lines from hip to foot with the knee on that line (no sideways IK bend, which was what crossed them). The forward foot reads as lower on screen, the back foot higher. Arms and torso in these views stay stiff. It is still the placeholder mannequin, not a designed Tamer.
 - Only the side view's timing was checked against the reference in detail; the front/back views use the same timing with foreshortening, not extracted poses.
 - No foot roll (heel strike, toe off), no cloth or hair data from the reference.
 - Not done: tests in a browser or on a device, feel at the real step cadence, designed Tamer, painted frames.
