@@ -30,7 +30,8 @@ export interface SetupInfo {
   corrections: Array<{ position: RowName; was: string; now: string | null }>;
 }
 /** Why a battle exists; stored with it and handed to `onEnd` (ENG-014). */
-export type BattleContext = { npc: string } | { poi: string };
+/** `guided`: the fixed first forest fight (D-ENG-062); it behaves as a normal habitat wild battle and only marks the guided state at its end */
+export type BattleContext = { npc: string } | { poi: string } | { guided: true };
 export interface BattleEnded { battleId: string; accountId: string; kind: string; context: BattleContext | null; result: BattleResult; /** the final state: current HP of every unit */ state: BattleState; at: Date }
 export interface BattleDeps {
   pool: pg.Pool; data: CombatData; now?: () => Date;

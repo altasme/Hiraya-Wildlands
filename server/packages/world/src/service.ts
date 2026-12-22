@@ -7,7 +7,7 @@ import { BattleError, type BattleContext, type BattleEnded, type BattleService, 
 import {
   afterBattle, checkStep, encounterCheck, habitatAt, inSight, newStepBucket, npcAvailability, npcPlace, poiAvailability, rollWild, seedStreams, stateRng, takeStep, withinReach,
   DEFAULT_SIGHT_RANGE,
-  type AiProfile, type Availability, type BattleConfig, type BattleEvent, type CombatData, type EncounterState, type Facing, type NpcDef, type PoiDef, type RegionDef, type RngState,
+  type AiProfile, type Availability, type BattleConfig, type BattleEvent, type CombatData, type EncounterState, type Facing, type HabitatDef, type NpcDef, type PoiDef, type RegionDef, type RngState,
   type StepBucket, type StepRejection, type UnitSetup, type Used, type WildRoll, type WorldData,
 } from "../../core/src/index.ts";
 import { formationForBattle, POSITIONS as POSITION_IDS } from "../../collection/src/index.ts";
@@ -61,7 +61,7 @@ export interface WorldSnapshot extends Position {
 }
 
 interface TamerRow { region_id: string; pos_x: number; pos_y: number }
-interface WorldRow { encounter_rng: RngState; pity: number; steps_since_battle: number; battle_seen_at: Date | null }
+interface WorldRow { encounter_rng: RngState; pity: number; steps_since_battle: number; battle_seen_at: Date | null; wild_resolved: number; guided_state: "pending" | "done" | "skipped"; guided_attempts: number }
 type PartyRow = { id: string; species_id: string; level: number; hp: number; equipped_cards: string[] };
 /** The player's side for a battle: rows in engine order (active Beasts in position order, then reserve), the saved formation corrected for Beasts that are not battle-ready (D-DES-035). */
 type Party = { rows: PartyRow[]; formation: Partial<Record<(typeof POSITION_IDS)[number], string>>; active: string[] };
@@ -117,7 +117,8 @@ export class WorldService {
   /** Runs inside the transaction that ends a battle (BattleService.onEnd): a won NPC fight sets its defeat flag and rematch time; a used POI is marked. */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
     const ctx = e.context;
-    if (!ctx) return;
+    if (e.kind === "wild" && (!ctx || "guided" in ctx)) { await this.onWildResolved(c, e, ctx !== null); return; }
+    if (!ctx || "guided" in ctx) return;
     if ("npc" in ctx) {
       if (e.result.outcome !== "victory") return;   // a lost fight can be retried at once (CR-19)
       await c.query(
@@ -230,11 +231,11 @@ export class WorldService {
 
   /** The Tamer's encounter state, created on first use with an encounter stream seeded from a server-side random seed. */
   private async worldRow(c: pg.PoolClient, accountId: string): Promise<WorldRow> {
-    const w = (await c.query<WorldRow>("SELECT encounter_rng, pity, steps_since_battle, battle_seen_at FROM tamer_world WHERE account_id = $1 FOR UPDATE", [accountId])).rows[0];
+    const w = (await c.query<WorldRow>("SELECT encounter_rng, pity, steps_since_battle, battle_seen_at, wild_resolved, guided_state, guided_attempts FROM tamer_world WHERE account_id = $1 FOR UPDATE", [accountId])).rows[0];
     if (w) return w;
     const rng = seedStreams((this.d.newSeed ?? (() => randomInt(0, 2 ** 32)))());
     await c.query("INSERT INTO tamer_world (account_id, encounter_rng) VALUES ($1, $2)", [accountId, rng]);
-    return { encounter_rng: rng, pity: 0, steps_since_battle: 0, battle_seen_at: null };
+    return { encounter_rng: rng, pity: 0, steps_since_battle: 0, battle_seen_at: null, wild_resolved: 0, guided_state: "pending", guided_attempts: 0 };
   }
   private async saveRng(c: pg.PoolClient, accountId: string, rng: RngState): Promise<void> {
     await c.query("UPDATE tamer_world SET encounter_rng = $2, updated_at = now() WHERE account_id = $1", [accountId, rng]);
@@ -305,9 +306,9 @@ export class WorldService {
         const r = encounterCheck(state, hab, stateRng(rng));
         state = r.state;
         if (r.triggered) {
-          const wild = rollWild(hab, this.d.world.speciesRarity, stateRng(rng));
+          const { wild, guided } = await this.rollEncounter(c, accountId, hab, w, rng);
           const seed = stateRng(rng).roll("encounter", 2 ** 32);
-          plan = { config: await this.wildConfig(c, accountId, party, wild, seed, true), ai: "aggressive", context: null, habitat: hab.id };
+          plan = { config: await this.wildConfig(c, accountId, party, wild, seed, true), ai: "aggressive", context: guided ? { guided: true } : null, habitat: hab.id };
           after = (battle) => ({ type: "encounter", x, y, habitat: hab.id, cue: `cue_${hab.id}`, wild, battle });
         }
       }
@@ -316,6 +317,39 @@ export class WorldService {
     }
     await c.query("UPDATE tamer_world SET encounter_rng = $2, pity = $3, steps_since_battle = $4, battle_seen_at = $5, updated_at = now() WHERE account_id = $1", [accountId, rng, state.pity, state.stepsSinceBattle, seen]);
     return { result: { type: "moved", x, y }, ...(plan ? { plan } : {}), after };
+  }
+
+  /**
+   * The wild Beast for a habitat check that triggered (guided_first_battle_spec.md G3, G4, G6, G7; data/onboarding/onboarding_vs1.json).
+   * An account whose guided fight is pending, that owns its tamed starter and is in the guided habitat gets the fixed encounter; otherwise the normal roll,
+   * with the level taken from the early band while fewer than `encounters` wild encounters have resolved and the habitat minimum is within the band.
+   */
+  private async rollEncounter(c: pg.PoolClient, accountId: string, hab: HabitatDef, w: WorldRow, rng: RngState): Promise<{ wild: WildRoll; guided: boolean }> {
+    const ob = this.d.world.onboarding;
+    if (ob && w.guided_state === "pending" && hab.id === ob.guided_fight.habitat) {
+      const starter = (await c.query<{ species_id: string }>("SELECT species_id FROM beasts WHERE account_id = $1 AND obtained_via = 'starter' AND state = 'tamed' LIMIT 1", [accountId])).rows[0];
+      const fixed = starter ? ob.guided_fight.by_starter[starter.species_id] : undefined;
+      if (fixed) return { wild: { beast: fixed, level: ob.guided_fight.level, rarity: this.d.world.speciesRarity[fixed] ?? "common" }, guided: true };
+    }
+    const wild = rollWild(hab, this.d.world.speciesRarity, stateRng(rng));
+    if (ob && w.wild_resolved < ob.early_band.encounters) {
+      const lo = Math.max(ob.early_band.level_min, hab.level_range[0]);
+      if (hab.level_range[0] <= ob.early_band.level_max && lo <= ob.early_band.level_max) wild.level = lo + stateRng(rng).roll("encounter", ob.early_band.level_max - lo + 1);
+    }
+    return { wild, guided: false };
+  }
+
+  /** A habitat wild battle ended (inside the ending transaction, so it runs once per battle): the early-band counter moves, and the guided fight is settled (G2, G5). */
+  private async onWildResolved(c: pg.PoolClient, e: BattleEnded, guided: boolean): Promise<void> {
+    const ob = this.d.world.onboarding;
+    const row = (await c.query<{ guided_state: string; guided_attempts: number }>("SELECT guided_state, guided_attempts FROM tamer_world WHERE account_id = $1 FOR UPDATE", [e.accountId])).rows[0];
+    if (!row) return;
+    let state = row.guided_state, attempts = row.guided_attempts;
+    if (guided && state === "pending") {
+      if (e.result.outcome === "victory" || e.result.outcome === "captured") state = "done";
+      else { attempts += 1; if (attempts >= (ob?.guided_fight.max_attempts ?? 3)) state = "skipped"; }
+    }
+    await c.query("UPDATE tamer_world SET wild_resolved = wild_resolved + 1, guided_state = $2, guided_attempts = $3, updated_at = now() WHERE account_id = $1", [e.accountId, state, attempts]);
   }
 
   private setupOpts(plan: Plan): { setup: boolean; persistent?: { habitat: string } } {

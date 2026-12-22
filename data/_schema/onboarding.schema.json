@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hiraya-wildlands.local/schema/onboarding.schema.json",
+  "title": "Onboarding rules: data/onboarding/onboarding_vs1.json (D-ENG-062). Guided first fight and early encounter band, guided_first_battle_spec.md section 1 (G1-G9) and section 3",
+  "type": "object",
+  "required": ["id", "guided_fight", "early_band"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "const": "onboarding_vs1" },
+    "comment": { "$ref": "common.schema.json#/$defs/comment" },
+    "guided_fight": {
+      "description": "G3-G5: the fixed first forest encounter, by the account's starter",
+      "type": "object",
+      "required": ["habitat", "level", "max_attempts", "by_starter"],
+      "additionalProperties": false,
+      "properties": {
+        "habitat": { "$ref": "common.schema.json#/$defs/hab_id" },
+        "level": { "$ref": "common.schema.json#/$defs/positive_int" },
+        "max_attempts": { "$ref": "common.schema.json#/$defs/positive_int" },
+        "by_starter": {
+          "description": "starter species id -> the fixed wild species it meets (G4)",
+          "type": "object", "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/beast_id" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/beast_id" }
+        }
+      }
+    },
+    "early_band": {
+      "description": "G6: the first N resolved wild encounters take their level uniformly from [max(level_min, habitat min), level_max]; not applied where the habitat minimum is above level_max (G7)",
+      "type": "object",
+      "required": ["encounters", "level_min", "level_max"],
+      "additionalProperties": false,
+      "properties": {
+        "encounters": { "$ref": "common.schema.json#/$defs/positive_int" },
+        "level_min": { "$ref": "common.schema.json#/$defs/positive_int" },
+        "level_max": { "$ref": "common.schema.json#/$defs/positive_int" }
+      }
+    }
+  }
+}
