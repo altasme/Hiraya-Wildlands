@@ -29,6 +29,9 @@ R-ART-028 and R-ART-029 applied to `beast_ph_06.md`. **R-ART-027 (B-3 criteria) 
 ## B3. B-3 ownership (D-DES-049)
 ART owns the R-ART-027 proof (3 working days) and the three-tester 64 px reader test (2 working days after the proof); protocol and evidence list in `design/b3_review_checklist.md`; readers do not get the two Beasts identified beforehand; deadlines are targets, report blockers with revised dates; DES reviews, the director decides; B-3 OPEN.
 
+## B4. B-3 protocol Option (a) (D-DES-050)
+Six-Beast familiarisation only; Mudhorn and Scalewall never named or shown before the test; readers describe the two target Beasts in free text; DES maps blind with a rule fixed beforehand (`design/b3_review_checklist.md`); the director supplies readers, observer and schedule, and ART starts only after that confirmation.
+
 ## C. Unresolved / needs from ART
 | ID | Item |
 |---|---|
