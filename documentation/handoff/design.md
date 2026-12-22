@@ -106,6 +106,12 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0049 — 2026-12-22 — Tamer-gate comparative study (scaled vs loaner vs hybrid) and CI confirmation (D-DES-042)
+- Task: director "KI-DES-044: compare scaled Tamers, loaners (alternative levels/compositions) and hybrids; no implementation until approved". One study group (1 document + script + outputs) plus records; `data/` not changed
+- Changed: documentation/design/tamer_gate_comparison.md (new), tamer_gate_access.md (superseded note), balance/npc/gate_compare.ts, balance/out/final_gate_compare_*.md; decisions D-DES-042, known_issues KI-DES-044 update and KI-DES-049
+- Verified: engine simulations on the applied data (16 runs per formation for N, S1, L1, L2, L4, L5; 6-run screen for the rest). NOT verified: human play, UI, server behaviour; formation sensitivity dominates (best vs mean formation metrics are both reported)
+- CI: the card_fx.json fix (1134f38; ENG's identical 2b73c4e landed too) has green server, handoff and client checks on 1134f38's run; vfx_sequence.json fixture is stale (KI-DES-049)
+- Not done: director decision on L4/L2/L5; the final 40-run re-run on the approved variant; loaner data/spec; R-ENG-016 reason-code wording (open request from ENG, next DES task)
 ### H-DES-0048 — 2026-12-21 — CI fix: regenerate client card FX data after the approved Sprigdeer retune
 - Task: director report "CI #317 failing: card_fx.json power 9 vs data 14". Director-instructed exception to the DES write scope (generated file under client/); output of the existing exporter only, no hand edit, no gameplay or balance change, the retune is NOT reverted
 - Changed: client/src/data/card_fx.json (`node tools/export_client_data/cards_fx.ts`; one line: card_leaf_dart power 9 -> 14)

@@ -1,6 +1,7 @@
 # Tamer-gate access without a ₱900 dependency (KI-DES-044, D-DES-041)
 
 Owner: DES. Date: 2026-12-21. Director instruction: investigate an accessible, gameplay-earned way to have three battle-ready Beasts; progression to NPC Tamers must not effectively depend on ₱900 of purchases. Status: **investigation and PROPOSAL; nothing here is applied or approved.** All numbers are engine simulations, not human play.
+> **Superseded 2026-12-22 (D-DES-042):** the director did not approve loaner option L1 (loaners at level −1, 94 % Warden). The comparative study and the current recommendation are in `tamer_gate_comparison.md`. This file stays as the first-round record.
 
 ## 1. The problem, measured (applied data, `balance/out/final_gate_party.md`)
 Mean win % over team sets, best formation per team, AI elemental vs the NPC's own profile, all of the player's Beasts at one level. The NPC rows use the real `data/npcs/*.json` rosters.
