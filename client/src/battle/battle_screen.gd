@@ -242,7 +242,7 @@ func _place_slots() -> void:
 	_art_k = clampf(_art_k, 0.4, 1.0)
 	# A slot is as wide as the gap to its neighbour, so labels of neighbouring Beasts never overlap (art may overhang, labels may not).
 	var gap := minf(float(col.mid) - float(col.front), float(col.back) - float(col.mid)) * w
-	var slot_w := minf(380.0, gap - 8.0)
+	var slot_w := minf(380.0, maxf(gap - 8.0, 170.0))      # never narrower than a name plus "(turn)" (real names are longer than the old PH 01 labels); only a 3-Beast row of labels could touch
 	for side in BattleEventPlayer.SIDES:
 		for row in BattleEventPlayer.ROWS:
 			var slot: Control = _slots["%s/%s" % [side, row]]
