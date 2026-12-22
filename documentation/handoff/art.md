@@ -450,6 +450,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0120 — 2026-12-22 — Director: hold all production; browser playability first (0 credits)
+- Director (D-ART-071): G1 not approved; hold G1-G7, player layers, card-art production (until DES approves), magenta cleanup (until ENG confirms it is needed); keep coordinating with ENG; Beast art and 153 credits untouched; authorise production only from demonstrated needs after ENG has a working browser build and confirms art requirements.
+- Changed: ledger only. Open with ENG: R-ART-039 (and R-ART-037/038, ENG R-ENG-027). Open with DES: R-ART-040.
+- Not done: everything held above. Drafts uncommitted.
+
 ### H-ART-0119 — 2026-12-22 — Addendum: merged DES D-DES-064 and ENG D-ENG-063 (0 credits)
 - New on main: PS-3 layout DIRECTOR-APPROVED, conditional on ENG confirmation (DES); BR-31 first-load budget 30 MB and ENG's export measurement (wasm 32 MB + pck 15 MB before world art, about 24 MB gzip); ENG R-ENG-027 asks ART for browser asset limits.
 - Done: plan section 10 answers R-ENG-027 from the real asset numbers and proposes first-load world art under about 3 MB (PROPOSED, ENG to confirm). No other change.
