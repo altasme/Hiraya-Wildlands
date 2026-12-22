@@ -25,6 +25,7 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 | DR-17 | R-ART-041: overworld art integration (tile size, TileMap, import, y-sort, collision, loading, staging swap) | ENG | OPEN (H-ART-0121) |
 | DR-18 | R-ART-042: Cave Gate footprint, cave clusters, signposts, Glimmer Hollow wording | DES | OPEN (H-ART-0121) |
 | DR-19 | Authorise stage O1 (5 images, expected 8 credits, cap 10) | Director | OPEN; plan only, nothing spent |
+| DR-20 | R-ART-043: ENG integrates the placeholder world (layer JSON location, draw order, validator kinds) | ENG | OPEN (H-ART-0122) |
 | DR-13 | Capsule item icon appearance | DES / director | OPEN (blocks one UI icon) |
 | DR-14 | Real display names and wording for NPC/world text (string keys exist, D-DES-060/061) | DES | OPEN, no art impact |
 

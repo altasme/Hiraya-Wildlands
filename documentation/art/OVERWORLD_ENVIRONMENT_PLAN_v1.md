@@ -58,3 +58,6 @@ No painted environment asset exists. No credits spent (153 left). No ENG answer.
 
 ## 8. Decision requested
 Authorise stage O1 (5 images, expected 8 credits, cap 10, then stop and report yield), or change it.
+
+## 9. Placeholder world delivered (director: "generate the playable world in placeholders", D-ART-073)
+0 credits, procedural, all PH_. The whole VS-1 region (96 x 64) is now dressed from DES's tile map: `client/assets/world/placeholder/` (terrain atlas, 161-tile transition overlay atlas, 37-prop atlas with 897 placements, Tamer Center 448 x 384 with the DES roof taper, Cave Gate closed/open, footbridge, Eel Pool, Glimmer Hollow (restrained), four NPCs, Warden, player stand-in), the art layer data `documentation/art/overworld/placeholder_world/world_ph__art_layer_v1.json` (ground and overlay index per cell, props, landmarks, characters, ambient zones) and review renders composed only from those files. Total 1.2 MB on disk, about 11 MB RAM uncompressed with mips, so the whole region fits a browser budget. Water has a 4-frame seamless loop. Collision stays DES's map; the art adds none. Painted assets later replace the images keeping ids, sizes and anchors. Not integrated: ENG decides how the world scene reads the layer (R-ART-043).
