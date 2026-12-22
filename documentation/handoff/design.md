@@ -194,6 +194,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0063 — 2026-12-22 — R-ENG-015 Option 1 recorded; DES layout proposal with model evidence (D-DES-051)
+- Task: director "proceed with Option 1, subject to DES confirming the layout"; DES provides spacing, clearance rules, class confirmation, evidence, test matrix
+- Changed: new `documentation/design/battlefield_pitch_proposal.md`; `documentation/design/battlefield_pitch/` (pitch_model.py, pitch_requirements.py, render_mockups.py, pitch_results_v1.txt, mockups/ six JPEGs); `vs1_content_acceptance.md` (row L-1), `decision_register.md`, `battlefield_scale.md` (S2 pointer); decisions D-DES-051; one "From DES" line in `handoff/engineering.md` (D-DES-007)
+- Evidence (model, not client): 1640×720 fixed pitch 222/671/1059 px clears all 512 combinations (tail cut up to 93 px); 1920×1080 clears 424/512 per party, so pitch alone cannot meet A3.3 there. Reproduce with the three scripts
+- NOT done: any client change or real screenshot (ENG), Windows or Android run, director review of L-1…L-4; R-ENG-015 stays open; no asset shrunk, no rule changed
 ### H-DES-0062 — 2026-12-22 — External design reference material added (reference only)
 - Task: director "only take what you can use for DES" from four public game-design skill repositories
 - Changed: new `documentation/design/reference/external_skills/` (README, setcodes `game-designer` SKILL + 2 references, bindaksu `combat-designer` SKILL + genre-variants, MIT licences kept). Not installed as skills; no rule, value or decision changed
