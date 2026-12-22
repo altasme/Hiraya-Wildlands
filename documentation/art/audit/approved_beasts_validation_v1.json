@@ -1,0 +1,396 @@
+[
+{
+"file": "beasts/beast_ph_01/beast_ph_01__battler.png",
+"kind": "battler",
+"size": [
+369,
+376
+],
+"mode": "RGBA",
+"bytes": 156158,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 25,
+"key_colour_edge_max_alpha": 7,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_01/beast_ph_01__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 772049,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_01/beast_ph_01__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 347086,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 18,
+"key_colour_edge_max_alpha": 15,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_02/beast_ph_02__battler.png",
+"kind": "battler",
+"size": [
+582,
+436
+],
+"mode": "RGBA",
+"bytes": 347563,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 43,
+"key_colour_edge_max_alpha": 9,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_02/beast_ph_02__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 770244,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_02/beast_ph_02__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 378752,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 4,
+"key_colour_edge_max_alpha": 6,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_03/beast_ph_03__battler.png",
+"kind": "battler",
+"size": [
+321,
+436
+],
+"mode": "RGBA",
+"bytes": 199618,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 35,
+"key_colour_edge_max_alpha": 8,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_03/beast_ph_03__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 777350,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_03/beast_ph_03__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 384059,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 30,
+"key_colour_edge_max_alpha": 7,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_04/beast_ph_04__battler.png",
+"kind": "battler",
+"size": [
+718,
+376
+],
+"mode": "RGBA",
+"bytes": 312126,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 99,
+"key_colour_edge_max_alpha": 13,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_04/beast_ph_04__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 779334,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_04/beast_ph_04__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 248295,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 0,
+"key_colour_edge_max_alpha": 0,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_05/beast_ph_05__battler.png",
+"kind": "battler",
+"size": [
+509,
+436
+],
+"mode": "RGBA",
+"bytes": 181048,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 25,
+"key_colour_edge_max_alpha": 5,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_05/beast_ph_05__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 769838,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_05/beast_ph_05__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 214728,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 1,
+"key_colour_edge_max_alpha": 4,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_06/beast_ph_06__battler.png",
+"kind": "battler",
+"size": [
+668,
+436
+],
+"mode": "RGBA",
+"bytes": 445293,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 102,
+"key_colour_edge_max_alpha": 11,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_06/beast_ph_06__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 783736,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_06/beast_ph_06__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 368689,
+"size_ok": true,
+"components": 2,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 3,
+"key_colour_edge_max_alpha": 9,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_07/beast_ph_07__battler.png",
+"kind": "battler",
+"size": [
+693,
+496
+],
+"mode": "RGBA",
+"bytes": 341296,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 15,
+"key_colour_edge_max_alpha": 8,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_07/beast_ph_07__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 760709,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_07/beast_ph_07__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 346770,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 3,
+"key_colour_edge_max_alpha": 7,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_08/beast_ph_08__battler.png",
+"kind": "battler",
+"size": [
+337,
+496
+],
+"mode": "RGBA",
+"bytes": 183680,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 28,
+"key_colour_edge_max_alpha": 11,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_08/beast_ph_08__card.png",
+"kind": "card",
+"size": [
+512,
+720
+],
+"mode": "RGBA",
+"bytes": 770868,
+"size_ok": true
+},
+{
+"file": "beasts/beast_ph_08/beast_ph_08__mask_core.png",
+"kind": "mask_core",
+"size": [
+337,
+496
+],
+"mode": "RGBA",
+"bytes": 4730,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 95,
+"key_colour_edge_px": 0,
+"key_colour_edge_max_alpha": 0,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_08/beast_ph_08__mask_petals.png",
+"kind": "mask_petals",
+"size": [
+337,
+496
+],
+"mode": "RGBA",
+"bytes": 15305,
+"size_ok": true,
+"components": 1,
+"islands_lt100px": 0,
+"transparent_border_px": 8,
+"key_colour_edge_px": 0,
+"key_colour_edge_max_alpha": 0,
+"key_colour_interior_px": 0
+},
+{
+"file": "beasts/beast_ph_08/beast_ph_08__portrait.png",
+"kind": "portrait",
+"size": [
+512,
+512
+],
+"mode": "RGBA",
+"bytes": 309742,
+"size_ok": true,
+"components": 2,
+"islands_lt100px": 0,
+"transparent_border_px": 4,
+"key_colour_edge_px": 4,
+"key_colour_edge_max_alpha": 1,
+"key_colour_interior_px": 0
+}
+]
