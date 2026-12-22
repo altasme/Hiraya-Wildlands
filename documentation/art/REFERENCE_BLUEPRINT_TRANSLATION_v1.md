@@ -1,5 +1,7 @@
 # HIRAYA town: translation of the director's reference blueprint onto the real DES map (ART, 2026-12-22, H-ART-0163, D-ART-096)
 
+> **Update H-ART-0164:** the director ruled the left cluster and all major features must be kept and that the world may adapt. Options C1-C10 below are resolved by `TOWN_T3_BLUEPRINT_PROPOSAL_v1.md` (one complete proposal) and `TOWN_T3_PRODUCTION_PLAN_v1.md`. This file remains the method and the conflict evidence.
+
 **STATUS: for the director's review only. NOT sent to DES. Zero credits, no image generation.** This **supersedes** `TOWN_T2_VISUAL_MASTERPLAN_v1.md` rev 2 (H-ART-0161/0162), which is **on hold and must not be submitted** (R-ART-058 withdrawn). Rev 2 treated the reference as a density hint and invented its own building grid; that was wrong. Per the director's correction the reference is the **actual town blueprint**: its spatial arrangement, relative placement, density, landmarks and circulation control; HIRAYA's Beast-matched painted direction controls the rendering (the reference's pixel style is not used). DES constraints stay binding. **Nothing below was moved to make it fit.**
 Files: `masterplan/ref_translation.py` (data, method), `ref_translation_render.py`, `ref_translation_doc.py`, `source/e1_ground_road/ref_translation_views.py`; outputs `masterplan/v3/ref_translation_objects.csv|json`, images in `overworld/masterplan_v3/` (new-system task, several new files).
 

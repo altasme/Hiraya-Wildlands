@@ -1,0 +1,410 @@
+{
+ "checks": {
+  "unreachable": [],
+  "n_unreachable": 0,
+  "nav": [
+   [
+    "Tamer Center entrance (46,50)",
+    3
+   ],
+   [
+    "Cave Gate approach (47,25)",
+    37
+   ],
+   [
+    "Scout (28,51)",
+    26
+   ],
+   [
+    "new bridge west end (61,55)",
+    17
+   ],
+   [
+    "new bridge east end (68,55)",
+    24
+   ],
+   [
+    "east bank road (75,47)",
+    39
+   ],
+   [
+    "DES east POI (86,40)",
+    57
+   ],
+   [
+    "Warden (47,26)",
+    36
+   ],
+   [
+    "Prospector (52,30)",
+    33
+   ],
+   [
+    "south arch passage (46,63)",
+    14
+   ],
+   [
+    "south path end (46,68)",
+    19
+   ],
+   [
+    "crystal garden (21,41)",
+    43
+   ],
+   [
+    "west road entry (16,45)",
+    44
+   ],
+   [
+    "left market square (30,62)",
+    29
+   ],
+   [
+    "cafe terrace (28,62)",
+    31
+   ],
+   [
+    "dock deck (65,63)",
+    33
+   ]
+  ],
+  "forest_cells": 614,
+  "forest_walkable_share": 71.7,
+  "walkable_frame": 655
+ },
+ "objects": [
+  {
+   "id": "R01",
+   "name": "Tamer Center (main block and wings)",
+   "cls": "3 service (DES fixed)",
+   "painted": "x38.7-52.3, y41.2-50.3",
+   "size": "13.7 x 9.2",
+   "blocked_tiles": 117,
+   "door": "(46,49)",
+   "interaction": "(46,50) walkable",
+   "sort_origin": "(45.5, 50.3) = (2912, 3221) px"
+  },
+  {
+   "id": "R02",
+   "name": "Plaza medallion",
+   "cls": "0 decorative inlay",
+   "painted": "x42.9-48.3, y52.0-54.5",
+   "size": "5.3 x 2.5",
+   "blocked_tiles": 0,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(45.6, 54.5) = (2918, 3488) px"
+  },
+  {
+   "id": "R03",
+   "name": "South entrance arch with banners",
+   "cls": "0 decorative landmark",
+   "painted": "x42.5-49.7, y61.5-65.8",
+   "size": "7.2 x 4.3",
+   "blocked_tiles": 2,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(46.1, 65.8) = (2949, 4213) px"
+  },
+  {
+   "id": "R04",
+   "name": "Crystal monument in fenced circle",
+   "cls": "0 decorative landmark",
+   "painted": "x19.7-28.3, y37.2-43.2",
+   "size": "8.7 x 6.0",
+   "blocked_tiles": 6,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(24.0, 43.2) = (1536, 2763) px"
+  },
+  {
+   "id": "R05",
+   "name": "Cave entrance",
+   "cls": "0 decorative (DES has the real Cave Gate elsewhere)",
+   "painted": "x65.5-68.8, y37.5-40.8",
+   "size": "3.3 x 3.3",
+   "blocked_tiles": 16,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(67.2, 40.8) = (4299, 2613) px"
+  },
+  {
+   "id": "R09",
+   "name": "Waterside hut upper (blue roof)",
+   "cls": "0 decorative",
+   "painted": "x68.2-71.5, y49.0-52.5",
+   "size": "3.3 x 3.5",
+   "blocked_tiles": 9,
+   "door": "(69,51)",
+   "interaction": "(69,52) walkable",
+   "sort_origin": "(69.8, 52.5) = (4469, 3360) px"
+  },
+  {
+   "id": "R10",
+   "name": "Waterside hut lower (blue roof) and dock",
+   "cls": "0 decorative",
+   "painted": "x68.0-71.2, y59.7-62.8",
+   "size": "3.2 x 3.2",
+   "blocked_tiles": 9,
+   "door": "(69,61)",
+   "interaction": "(69,62) BLOCKED: DES to adapt",
+   "sort_origin": "(69.6, 62.8) = (4453, 4021) px"
+  },
+  {
+   "id": "R11",
+   "name": "Upper-left house A (balcony)",
+   "cls": "0 decorative",
+   "painted": "x27.7-32.5, y44.3-49.5",
+   "size": "4.8 x 5.2",
+   "blocked_tiles": 20,
+   "door": "(28,48)",
+   "interaction": "(28,49) walkable",
+   "sort_origin": "(30.1, 49.5) = (1925, 3168) px"
+  },
+  {
+   "id": "R12",
+   "name": "Left house B (tall narrow)",
+   "cls": "0 decorative",
+   "painted": "x20.7-24.5, y46.8-51.8",
+   "size": "3.8 x 5.0",
+   "blocked_tiles": 15,
+   "door": "(23,50)",
+   "interaction": "(23,51) BLOCKED: DES to adapt",
+   "sort_origin": "(22.6, 51.8) = (1445, 3317) px"
+  },
+  {
+   "id": "R13",
+   "name": "Left house C (flat roof, door right)",
+   "cls": "0 decorative",
+   "painted": "x31.5-36.5, y49.5-54.0",
+   "size": "5.0 x 4.5",
+   "blocked_tiles": 25,
+   "door": "(35,53)",
+   "interaction": "(35,54) walkable",
+   "sort_origin": "(34.0, 54.0) = (2176, 3456) px"
+  },
+  {
+   "id": "R14",
+   "name": "Left market with awning and produce",
+   "cls": "0 decorative (looks like a shop, no service)",
+   "painted": "x19.3-27.8, y52.0-57.8",
+   "size": "8.5 x 5.8",
+   "blocked_tiles": 48,
+   "door": "(23,56)",
+   "interaction": "(23,57) BLOCKED: DES to adapt",
+   "sort_origin": "(23.6, 57.8) = (1509, 3701) px"
+  },
+  {
+   "id": "R15",
+   "name": "Cafe with terrace and tables",
+   "cls": "0 decorative (set dressing)",
+   "painted": "x25.7-33.8, y54.7-61.3",
+   "size": "8.2 x 6.7",
+   "blocked_tiles": 48,
+   "door": "(32,59)",
+   "interaction": "(32,60) BLOCKED: DES to adapt",
+   "sort_origin": "(29.8, 61.3) = (1904, 3925) px"
+  },
+  {
+   "id": "R16",
+   "name": "Blue-awning market stall",
+   "cls": "0 decorative",
+   "painted": "x35.9-40.2, y56.8-60.3",
+   "size": "4.2 x 3.5",
+   "blocked_tiles": 12,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(38.0, 60.3) = (2435, 3861) px"
+  },
+  {
+   "id": "R17",
+   "name": "Notice-board kiosk",
+   "cls": "0 decorative",
+   "painted": "x41.3-44.3, y57.2-60.0",
+   "size": "3.0 x 2.8",
+   "blocked_tiles": 9,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(42.8, 60.0) = (2741, 3840) px"
+  },
+  {
+   "id": "R18",
+   "name": "Right house upper (balcony)",
+   "cls": "0 decorative",
+   "painted": "x55.0-60.5, y43.0-48.5",
+   "size": "5.5 x 5.5",
+   "blocked_tiles": 25,
+   "door": "(57,47)",
+   "interaction": "(57,48) BLOCKED: DES to adapt",
+   "sort_origin": "(57.8, 48.5) = (3696, 3104) px"
+  },
+  {
+   "id": "R19",
+   "name": "Right house middle",
+   "cls": "0 decorative",
+   "painted": "x54.7-59.3, y49.5-54.0",
+   "size": "4.7 x 4.5",
+   "blocked_tiles": 20,
+   "door": "(55,53)",
+   "interaction": "(55,54) walkable",
+   "sort_origin": "(57.0, 54.0) = (3648, 3456) px"
+  },
+  {
+   "id": "R20",
+   "name": "Right house lower (with bicycle)",
+   "cls": "0 decorative",
+   "painted": "x53.3-59.3, y55.5-61.0",
+   "size": "6.0 x 5.5",
+   "blocked_tiles": 36,
+   "door": "(54,59)",
+   "interaction": "(54,60) BLOCKED: DES to adapt",
+   "sort_origin": "(56.3, 61.0) = (3605, 3904) px"
+  },
+  {
+   "id": "R21",
+   "name": "Lamp NW of plaza",
+   "cls": "0 decorative lamp with banner",
+   "painted": "x38.3-39.7, y47.8-52.6",
+   "size": "1.3 x 4.7",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(39.0, 52.6) = (2496, 3364) px"
+  },
+  {
+   "id": "R22",
+   "name": "Lamp NE of plaza",
+   "cls": "0 decorative lamp",
+   "painted": "x51.3-53.3, y47.8-52.7",
+   "size": "2.0 x 4.8",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(52.3, 52.7) = (3349, 3371) px"
+  },
+  {
+   "id": "R23",
+   "name": "Lamp W of medallion",
+   "cls": "0 decorative lamp",
+   "painted": "x40.0-41.5, y53.0-58.2",
+   "size": "1.5 x 5.2",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(40.8, 58.2) = (2608, 3723) px"
+  },
+  {
+   "id": "R24",
+   "name": "Lamp E of medallion",
+   "cls": "0 decorative lamp",
+   "painted": "x51.0-52.7, y53.2-58.0",
+   "size": "1.7 x 4.8",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(51.8, 58.0) = (3317, 3712) px"
+  },
+  {
+   "id": "R25",
+   "name": "Lamp SW",
+   "cls": "0 decorative lamp",
+   "painted": "x41.0-42.5, y59.7-64.0",
+   "size": "1.5 x 4.3",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(41.8, 64.0) = (2672, 4096) px"
+  },
+  {
+   "id": "R26",
+   "name": "Lamp SE",
+   "cls": "0 decorative lamp",
+   "painted": "x49.7-51.7, y59.7-63.9",
+   "size": "2.0 x 4.2",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(50.7, 63.9) = (3243, 4090) px"
+  },
+  {
+   "id": "R27",
+   "name": "Bench in planted island",
+   "cls": "0 decorative bench",
+   "painted": "x47.5-51.5, y56.5-59.7",
+   "size": "4.0 x 3.2",
+   "blocked_tiles": 1,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(49.5, 59.7) = (3168, 3819) px"
+  },
+  {
+   "id": "R28",
+   "name": "Bench north (on the north path)",
+   "cls": "0 decorative bench",
+   "painted": "x42.9-45.5, y38.9-40.4",
+   "size": "2.6 x 1.5",
+   "blocked_tiles": 0,
+   "door": "",
+   "interaction": "",
+   "sort_origin": "(44.2, 40.4) = (2830, 2588) px"
+  }
+ ],
+ "zones": {
+  "hab_dense_forest": [
+   [
+    10,
+    24,
+    30,
+    13
+   ],
+   [
+    10,
+    37,
+    7,
+    32
+   ]
+  ],
+  "hab_river_lake": [
+   [
+    60,
+    24,
+    28,
+    13
+   ],
+   [
+    73,
+    37,
+    15,
+    7
+   ],
+   [
+    73,
+    44,
+    15,
+    3
+   ],
+   [
+    73,
+    47,
+    15,
+    13
+   ]
+  ],
+  "hab_cave": [
+   [
+    33,
+    0,
+    30,
+    24
+   ]
+  ],
+  "town_t3": [
+   [
+    17,
+    37,
+    56,
+    32
+   ]
+  ]
+ }
+}
