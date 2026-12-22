@@ -1,6 +1,6 @@
 # ART-first town environment: DES design and dependency assessment (D-DES-071)
 
-Owner: DES. 2026-12-22. **Assessment and advice only. No map, data, rule, gameplay service or scope is changed; nothing here is approved.** All proposals are PROPOSED; every unknown is TBD. Director's direction: ART designs a richer, cohesive town first (no restriction to the current hub footprint); DES then adapts map, footprints, navigation and gameplay requirements; the director approves; ART then produces under separately approved credits; ENG integrates. DES agrees with that order. Standing items stay visible: the VS-1 content gate (GDD §2.2), the playable-test requirements, and the rule that final acceptance needs an integrated playable build and real platform validation.
+Owner: DES. 2026-12-22. **Assessment and advice only. No map, data, rule, gameplay service or scope is changed. Director decisions Q1–Q6 of 2026-12-22 (D-DES-072) authorise the design envelope only; the revised map and its implementation still need director approval.** All proposals are PROPOSED; every unknown is TBD. Director's direction: ART designs a richer, cohesive town first (no restriction to the current hub footprint); DES then adapts map, footprints, navigation and gameplay requirements; the director approves; ART then produces under separately approved credits; ENG integrates. DES agrees with that order. Standing items stay visible: the VS-1 content gate (GDD §2.2), the playable-test requirements, and the rule that final acceptance needs an integrated playable build and real platform validation.
 
 ## 0. Summary answers
 1. **Yes, the map can grow.** The 96×64 region has an unused town-capable block that touches no habitat zone (§1). The town can roughly triple in area without changing any habitat rectangle.
@@ -105,3 +105,16 @@ DES adds one process point: freeze the **fixed anchors of §4 N4** until step 3 
 | Q5 | Should any building get a service function (shop, inn, storage, missions) | no; each would be a separate proposal and a scope change |
 | Q6 | May the region grow beyond 96×64 or may habitat zones shrink (T3/T4) | no, unless ART shows an essential need |
 No decision is assumed. DD-1 stays on hold; nothing in `data/` changes before approval.
+
+## 8. Director decisions on Q1–Q6 (D-DES-072, 2026-12-22): the design envelope
+| Q | Decision |
+|---|---|
+| Q1 | **No fixed cap** on decorative-only buildings. ART proposes the number needed for a cohesive town and reports the complete asset count, production cost, estimated credits, file size and technical implications. **Not an authorisation of unlimited credits.** |
+| Q2 | **APPROVED as the design envelope:** T2, the free block x40–59, y33–63. The cave road to the Prospector (52,30) and the Warden (47,26) stays intact. |
+| Q3 | The Tamer Center **footprint x44–47, y47–49 and entrance (46,50) stay fixed.** ART may submit a justified alternative if the composition cannot work otherwise; nothing moves yet. |
+| Q4 | **APPROVED:** ART may include ambient NPC and signpost placeholders in the visual proposal. They remain unapproved content with no assumed function, dialogue, schedule or interaction. |
+| Q5 | **No additional service functions.** The Tamer Center is the only approved service location; every other building is decorative-only unless separately approved. |
+| Q6 | Region stays **96×64**; existing habitat boundaries preserved. **T3 and T4 are not authorised.** |
+**Standing instructions:** the fixed anchors of §4 N4 are **frozen** until the complete visual proposal is reviewed; the **current hub remains the browser smoke-test and milestone baseline**; no map data, collision rectangles, region data, gameplay rules or scope change yet; the VS-1 content gate and playtest requirements stay in force.
+**Next DES step (on receipt of ART's complete masterplan and footprint sheets):** the adaptation review, delivering the revised tile map, collision rectangles, navigation verification (the existing verifier extended), requirement deltas and any outstanding decisions, then presented for director approval. DES does not implement the revised map before that approval.
+**Boundaries of the envelope for ART:** buildings, plaza, paths, props, ambient NPC and signpost placeholders inside x40–59, y33–63 only, plus the existing hub rectangle; the cave road corridor x40–59, y25–32 is not town space; no habitat zone rectangle is used for town; the 3-tile main roads and N4 anchors are preserved; the proposal should state per item any rule of §4 it would break.
