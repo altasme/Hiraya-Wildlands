@@ -5,7 +5,7 @@ Owner: DES. Date: 2026-12-22. Directed by: the director's "PLAYABLE PROTOTYPE CO
 ## 0. Findings the director must see first
 | # | Finding | Effect |
 |--:|---|---|
-| **F1** | **The brief says "four starter Beasts"; every approved or proposed source says three** (GDD §4.6 "3 starter species", D-23, `vs1_roster.md`, `data/beasts` flag `starter: true` on 01, 02, 03 only, ENG's `GET /starters` and pick screen built for three). DES has **not** invented a fourth. | Decision **PS-1** (section 1.2). ENG must not add a fourth until it is answered |
+| **F1** | **ANSWERED 2026-12-22 (D-DES-054): the director chose to keep THREE starters.** The brief says "four starter Beasts"; every approved or proposed source says three** (GDD §4.6 "3 starter species", D-23, `vs1_roster.md`, `data/beasts` flag `starter: true` on 01, 02, 03 only, ENG's `GET /starters` and pick screen built for three). DES has **not** invented a fourth. | Decision **PS-1** (section 1.2). ENG must not add a fourth until it is answered |
 | **F2** | **A new player cannot beat the Scout, Angler or Warden with the starter alone.** Tamer battles at parity level are lost with 1–2 Beasts and won 47–57 % (68–83 % after the retune) with 3 (KI-DES-044). Three battle-ready Beasts means the ₱300 starter plus two taming purchases (sandbox in the prototype). The director's loaner decision DR-8 is on HOLD. | Capability 4 is **blocked for a normal new account** until **PS-2** is decided. Server and client can still be built and tested with seeded accounts |
 | **F3** | The region layout in `data/regions/region_ph_01.json` is **ENG's placeholder** (KI-ENG-021). DES never wrote the final layout, paths, landmarks or exact positions. | Section 2 supplies them (P); ENG replaces the placeholder from it |
 | **F4** | BC rewards for NPC wins and first-visit POI bonuses have **no amounts** (D-DES-014, KI-ENG-024; BC economy DD-1 on HOLD). | Prototype uses EXP, flags and the Cave Gate only; BC rewards stay unimplemented. This blocks nothing in the four capabilities |
@@ -22,7 +22,8 @@ Owner: DES. Date: 2026-12-22. Directed by: the director's "PLAYABLE PROTOTYPE CO
 | Grant | 3 Essence Capsules + 1 Healing Potion, once, atomic, no backfill, contract C1–C9 | **DA** (D-DES-044, D-ENG-053); ENG acknowledgment of C1–C9 still pending |
 | First fight | Guided fight (fixed L2 wild Beast the starter beats: 01→02, 02→03, 03→01) and early level band (first 6 encounters L2–L3) | DA for VS-1 (D-DES-041/046); unbuilt |
 | Data | `data/beasts/beast_ph_01…03.json` complete (stats, cards L1/L5/L12, ids); `data/skus/sku_starter_beast.json`; `data/items/*` for the kit | content-defined, validated |
-### 1.2 Decision PS-1: the fourth starter
+### 1.2 Decision PS-1: the fourth starter — ANSWERED: keep three (director, D-DES-054)
+The options below are kept as a record; S3 is the decision. No fourth starter, no parity re-run, no data change.
 Only a director decision may add one. DES facts so nothing is guessed:
 | Option | What it means | Cost and risk |
 |---|---|---|
@@ -129,7 +130,7 @@ Formation is part of the configuration (the Warden's order changes the result fr
 ## 5. Dependency list: what ENG cannot (or should not) build until DES or the director supplies it
 | # | Needs | From | Blocks | Status |
 |--:|---|---|---|---|
-| D-1 | **PS-1** four starters or three | director | pick screen content count, guided table, N1 fixture | open; ENG builds for N from data |
+| D-1 | ~~PS-1~~ **answered: three starters** | director | none; pick screen, guided table and N1 stay as built | closed (D-DES-054) |
 | D-2 | **PS-2** how a new player gets 3 battle-ready Beasts for Tamers (accept the ₱ taming path with an info line, or approve loaners DR-8, or another) | director | capability 4 for a normal account | **HOLD (DR-8)**; DES recommendation unchanged (loaners, `tamer_gate_recommendation.md`) |
 | D-3 | Region layout replacing the placeholder; Tamer Center, hub rect, road and signpost positions | DES (this file) → ENG schema fields for hub zone, static props | none for logic; needed for a navigable hub | defined P (section 2), ENG to adopt |
 | D-4 | Guided fight and early band schema + data file | ENG schema (KI-DES-048), then DES file (section 3 of `guided_first_battle_spec.md`) | smooth first hour | DES values ready |
@@ -161,7 +162,7 @@ Everything above "yes" is a specification or a simulation. **No human play-test 
 ## 8. Decisions requested from the director
 | ID | Question | DES recommendation |
 |---|---|---|
-| PS-1 | Three starters (as everywhere in the documents) or four; if four, which | three; if four, PH_Sailback (S4-a) after DES re-runs parity |
+| PS-1 | ~~Three or four starters~~ **ANSWERED: three (D-DES-054)** | done |
 | PS-2 | How a new player reaches three battle-ready Beasts before the first Tamer (info line only, loaners DR-8, or other) | loaners L4 (unchanged recommendation); not implemented |
 | PS-3 | Adopt section 2 (hub rect, Tamer Center position, roads, signposts) as the VS-1 region layout | adopt |
 | PS-4 | Confirm that BC rewards stay out of the prototype | confirm |
