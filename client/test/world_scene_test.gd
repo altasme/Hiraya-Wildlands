@@ -75,7 +75,7 @@ func test_a_step_is_a_request_the_server_answers() -> void:
 	w.step("up")
 	rt.move_reject.emit("blocked", 13, 30)
 	assert_that(w.pos).is_equal(Vector2i(13, 30))
-	assert_str((w.find_child("Status", true, false) as Label).text).is_equal(FormationScreen.FALLBACK_TEXT)   # the code is logged, not shown (no DES movement wording)
+	assert_str((w.find_child("Status", true, false) as Label).text).is_equal("You can't go that way.")   # DES R-ENG-016 #1, verbatim; the code is logged, not shown
 
 func test_wild_encounter_pending_open_cancel_resume_same_encounter_then_confirm() -> void:
 	var a := _world()
@@ -157,8 +157,28 @@ func test_movement_refusals_do_not_show_raw_server_codes() -> void:
 	var rt: FakeRt = a[1]
 	rt.move_reject.emit("blocked", 12, 30)
 	var t := (w.find_child("Status", true, false) as Label).text
-	assert_str(t).is_equal(FormationScreen.FALLBACK_TEXT)            # DES has no movement wording: the neutral placeholder, code only in the log
+	assert_str(t).is_equal("You can't go that way.")                 # DES R-ENG-016 #1
 	assert_bool(t.contains("blocked")).is_false()
 	rt.server_error.emit("too_far", "x", "npc")
 	t = (w.find_child("Status", true, false) as Label).text
+	assert_str(t).is_equal("Move closer first.")                     # DES #10
 	assert_bool(t.contains("too_far")).is_false()
+	rt.move_reject.emit("not_adjacent", 12, 30)                      # HELD (DR-3 #4): never shown, neutral fallback, code only in the log
+	t = (w.find_child("Status", true, false) as Label).text
+	assert_str(t).is_equal(FormationScreen.FALLBACK_TEXT)
+	assert_bool(t.contains("not_adjacent") or t.contains("one step")).is_false()
+
+func test_an_unavailable_tamer_shows_DES_prompt_with_the_server_time() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	var rt: FakeRt = a[1]
+	rt.world_state.emit({"regionId": "region_ph_01", "x": 12, "y": 30, "serverTimeMs": 1_000_000, "npcs": [
+		{"id": "npc_ph_01", "x": 14, "y": 30, "facing": "west", "available": false, "reason": "cooldown", "retryAtMs": 1_000_000 + 125 * 60000},
+		{"id": "npc_ph_02", "x": 13, "y": 29, "facing": "west", "available": false, "reason": "locked"},
+		{"id": "npc_ph_03", "x": 11, "y": 29, "facing": "west", "available": false, "reason": "cooldown"}], "pois": [
+		{"id": "poi_ph_01", "x": 13, "y": 31, "available": false, "reason": "used"}]})
+	await _settle()
+	assert_bool((w.find_child("Npc_npc_ph_01", true, false) as Button).text.ends_with("This Tamer will battle you again in 2 h 5 min.")).is_true()
+	assert_bool((w.find_child("Npc_npc_ph_02", true, false) as Button).text.ends_with("This Tamer isn't ready to battle you yet.")).is_true()
+	assert_bool((w.find_child("Npc_npc_ph_03", true, false) as Button).text.ends_with("This Tamer will battle you again later.")).is_true()
+	assert_bool((w.find_child("Poi_poi_ph_01", true, false) as Button).text.ends_with("There is nothing to find here right now.")).is_true()

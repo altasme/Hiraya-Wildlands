@@ -267,18 +267,24 @@ func _refresh() -> void:
 		c.queue_free()
 	for n in snapshot.get("npcs", []):
 		if _near(n):
-			_add_interact("NPC %s" % BattleEventPlayer._pretty(str(n.id)), bool(n.available), interact_npc.bind(str(n.id)), "Npc_" + str(n.id))
+			_add_interact("NPC %s" % BattleEventPlayer._pretty(str(n.id)), bool(n.available), interact_npc.bind(str(n.id)), "Npc_" + str(n.id), _npc_why(n))
 	for p in snapshot.get("pois", []):
 		if _near(p):
-			_add_interact("Point %s" % BattleEventPlayer._pretty(str(p.id)), bool(p.available), interact_poi.bind(str(p.id)), "Poi_" + str(p.id))
+			_add_interact("Point %s" % BattleEventPlayer._pretty(str(p.id)), bool(p.available), interact_poi.bind(str(p.id)), "Poi_" + str(p.id), "" if bool(p.available) else FormationScreen.error_text("poi_unavailable"))
 
 func _near(o: Dictionary) -> bool:
 	return absi(int(o.x) - pos.x) <= VIEW_W / 2 and absi(int(o.y) - pos.y) <= VIEW_H / 2
 
-func _add_interact(text: String, available: bool, cb: Callable, node_name: String) -> void:
+## DES's prompt for an NPC that cannot be fought (locked / done / cooldown), from the server's reason; the cooldown time uses the server's retryAtMs.
+func _npc_why(n: Dictionary) -> String:
+	if bool(n.available):
+		return ""
+	return FormationScreen.error_text(str(n.get("reason", "npc_unavailable")), "", "", int(n.retryAtMs) if n.has("retryAtMs") else -1, int(snapshot.get("serverTimeMs", Time.get_unix_time_from_system() * 1000.0)))      # the server clock, so a skewed phone clock cannot change the time shown
+
+func _add_interact(text: String, available: bool, cb: Callable, node_name: String, why := "") -> void:
 	var b := Button.new()
 	b.name = node_name
-	b.text = "Interact: " + text
+	b.text = "Interact: " + text + ("\n" + why if why != "" else "")        # why = DES's NPC/discovery prompt for an unavailable one (R-ENG-016)
 	b.disabled = not available
 	b.custom_minimum_size = Vector2(0, ui.button_h())
 	b.add_theme_font_size_override("font_size", ui.small_px())
