@@ -33,3 +33,5 @@ Definition of done for VS-1 (director completion directive): an integrated playa
 ## What ENG is doing now, independent of every open row
 1. Audit and the connected server loop (done: `vs1_loop.test.ts`, `onboarding.test.ts`).
 2. Next without waiting: string loader plus validator for the D-6 keys; client Add-to-party control in Collection details is NOT started because DR-03 is a design question; client wiring of the world step to the existing placeholder scene; end-to-end live-server driver for the free-starter-to-first-battle path (payments off only).
+
+> 2026-12-22 DR-04 update (ENG, D-ENG-068): `data/economy/starter_kit.json` written with the approved quantities and wired to the free starter; DES confirmation of ruling 9 still wanted.

@@ -44,7 +44,7 @@ const accounts = new AccountsService(pool, {
 const providerName = process.env["PAYMENT_PROVIDER"] ?? "sandbox";
 const combat = loadCombatData(dataDir);
 const skus = loadSkuCatalog(dataDir);
-const starterKit = loadStarterKit(dataDir);   // null until DES supplies data/economy/starter_kit.json: then a starter grants the Beast only
+const starterKit = loadStarterKit(dataDir);   // data/economy/starter_kit.json (D-DES-044 values); null only if the file is removed: then a starter grants the Beast only
 if (!starterKit) console.warn("api: no data/economy/starter_kit.json: a fulfilled starter purchase will not grant the starter kit");
 let payments: PaymentsService | undefined;
 let sandbox: SandboxProvider | undefined;
@@ -60,7 +60,7 @@ if (providerName === "sandbox") {
   process.exit(1);
 }
 const server = createServer(createApp({
-  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus }),
+  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit }),
   formation: new FormationService({ pool }),
   recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
   harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1",
