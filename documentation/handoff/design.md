@@ -243,6 +243,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0076 — 2026-12-22 — Browser deployment brief under design freeze (D-DES-065)
+- Changed: new `design/browser_deployment_brief.md`; D-DES-065; From-DES line in engineering.md
+- Evidence: docs only; `validate:data`, `check_handoff`
+- NOT done: all frozen items untouched and unresolved; no browser run by DES
+
 ### H-DES-0075 — 2026-12-22 — Browser-first VS-1 specifications and rulings (D-DES-064)
 - Changed: new `design/browser_ux_requirements.md`, `design/browser_first_rulings.md`; updated `vs1_requirements_matrix.md` (platform order, BRW rows), `vs1_content_acceptance.md` (X-0, H-1, G-1), `dependency_register.md` (DEP-19…21); From-DES lines in engineering.md and art.md; KI-DES-051 updated
 - Evidence: `validate:data`, `check_handoff`; no data, client, server or art file changed
