@@ -1,0 +1,72 @@
+{
+ "note": "ART measurement, not a pass/fail; sizes are generated-concept sizes, not production battler sizes",
+ "approved_scalewall": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.418,
+   "Mudhorn": 0.599,
+   "Hoodfang": 0.278,
+   "Sailback": 0.472,
+   "Sparkeel": 0.26,
+   "Glimmerbat": 0.516,
+   "Stinkbloom": 0.341
+  },
+  "max_silhouette_overlap": 0.599,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.632,
+  "max_true_scale_overlap": 0.632,
+  "value_pattern_diff_vs_mudhorn": 25.7,
+  "min_value_pattern_diff": 21.4,
+  "colour": {
+   "bright_orange": 0.091,
+   "low_sat_grey": 0.175,
+   "very_dark": 0.125
+  },
+  "aspect_w_over_h": 1.55
+ },
+ "candidate_1": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.352,
+   "Mudhorn": 0.523,
+   "Hoodfang": 0.355,
+   "Sailback": 0.48,
+   "Sparkeel": 0.261,
+   "Glimmerbat": 0.417,
+   "Stinkbloom": 0.34
+  },
+  "max_silhouette_overlap": 0.523,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.553,
+  "max_true_scale_overlap": 0.553,
+  "value_pattern_diff_vs_mudhorn": 27.0,
+  "min_value_pattern_diff": 26.2,
+  "colour": {
+   "bright_orange": 0.002,
+   "low_sat_grey": 0.275,
+   "very_dark": 0.319
+  },
+  "aspect_w_over_h": 1.39
+ },
+ "candidate_2": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.342,
+   "Mudhorn": 0.515,
+   "Hoodfang": 0.358,
+   "Sailback": 0.473,
+   "Sparkeel": 0.255,
+   "Glimmerbat": 0.407,
+   "Stinkbloom": 0.342
+  },
+  "max_silhouette_overlap": 0.515,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.543,
+  "max_true_scale_overlap": 0.543,
+  "value_pattern_diff_vs_mudhorn": 27.2,
+  "min_value_pattern_diff": 26.6,
+  "colour": {
+   "bright_orange": 0.003,
+   "low_sat_grey": 0.293,
+   "very_dark": 0.327
+  },
+  "aspect_w_over_h": 1.39
+ }
+}
