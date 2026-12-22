@@ -174,6 +174,14 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0060 — 2026-12-22 — ART's B-3 blockers relayed to the director (no DES decision taken)
+- Read on `main`: H-ART-0091/0093 (proof delivered: pair evidence sheet, all-pairs data, reader-test pack, 0 credits; test NOT conducted). ART reports **BLOCKER 1:** ART is an AI session and cannot recruit or sit with people; three independent testers and an observer must be supplied by the director's side (2-working-day window starts when testers are named). **BLOCKER 2:** the director's "do not identify the two Beasts before testing" conflicts with "name the species" (readers must learn names); ART options: (a) familiarise with the six other Beasts only and map free-text descriptions to species, or (b) keep the full familiarisation sheet and record it as a deviation. ART will not run the test until decided
+- DES: the approved criteria are unchanged and DES takes no protocol decision on its own; recommendation to the director is in the session report. B-3 stays OPEN; DES has not yet reviewed ART's proof evidence (review follows the director's decision on the protocol)
+### H-DES-0059 — 2026-12-22 — ART notified of the B-3 protocol and deadlines (director-approved)
+- Task: director "notify ART immediately": proof 3 working days, reader test 2 working days after, schedule confirmation, full evidence package, DES review, B-3 OPEN until director approves closure
+- Changed: `documentation/handoff/art.md` (one "From DES" entry, under D-DES-007 and the director's instruction; no other ART-owned file); this entry
+- Verified: entry text matches `b3_review_checklist.md` and D-DES-048/049; `check_handoff` run before push. NOT done: ART's acknowledgment or schedule (not yet received); criteria, credits, assets, redesign, VFX, migration all unchanged
+- Dependency: ART's schedule confirmation and evidence; director review
 ### H-DES-0058 — 2026-12-22 — B-3 reader-test ownership (ART) and DES review checklist (D-DES-049)
 - Task: record the director's assignment; define DES's review so the criteria stay fixed
 - Changed: new `documentation/design/b3_review_checklist.md`; `vs1_content_acceptance.md` (B-3 owner/status, change log); `art_requests_r_art_027_029_des_1_6.md` (pointer); decisions D-DES-049; branch-only drafts `handoff/des/des_to_art.md`
