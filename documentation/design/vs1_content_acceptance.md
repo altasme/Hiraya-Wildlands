@@ -26,7 +26,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 ## Rows added (2026-12-22; owners and checks from existing specs)
 | ID | MUST | Check | Owner | Stage reached | Status |
 |---|---|---|---|---|---|
-| G-1 | Guided first fight: fixed L2 wild Beast per starter, capture allowed, state pending/done/skipped, 3 attempts | `guided_first_battle_spec.md` §2 tests 1–7 | ENG | D | OPEN (not built, KI-DES-048) |
+| G-1 | Guided first fight: fixed L2 wild Beast per starter, capture allowed, state pending/done/skipped, 3 attempts | `guided_first_battle_spec.md` §2 tests 1–7 | ENG | D; server built (D-ENG-062, ENG reported); client not shown | OPEN (verify in the browser build) |
 | G-2 | Early band: first 6 resolved wild encounters at level in [max(2, habitat min), 3] | spec §2 tests 3, 5 | ENG | D | OPEN |
 | G-3 | Starter kit granted once; capsule in the kit | tests | ENG | D | BLOCKED (DD-1) |
 | T-3 | Tamer gate: a player with a free path can meet the first Tamer without paying ₱900 | decision DR-8, then play | DES/ENG | D (study only) | OPEN (KI-DES-044) |
@@ -59,7 +59,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 ## D. World, habitats, NPCs, discovery, Tamer Center
 | ID | MUST | Check | Owner | Stage reached | Status |
 |---|---|---|---|---|---|
-| H-1 | Region is walkable with 3 habitat zones, hub, bridge, Cave Gate (not the 17×9 placeholder) | play | ENG/ART| D | **BLOCKED** (real map and tiles; DES tile layout N3) |
+| H-1 | Region is walkable with 3 habitat zones, hub, bridge, Cave Gate (not the 17×9 placeholder) | play | ENG/ART| D | D: tile layout delivered (`world/tilemap/`, PS-3 conditionally approved 2026-12-22); needs ENG collision data and ART tiles |
 | H-2 | Encounter checks use the data: 10 %, +3 % pity, 4 free steps; pools per habitat | server tests + 200-step run | ENG| I (r) | OPEN |
 | H-3 | Habitat entry banner and zone cue visible | play | ENG/ART| D | OPEN |
 | N-1 | 4 NPCs present, correct rosters/levels/AI profile; sight cone only for the Scout | play + `server/tests/npc.test.ts` | ENG| I (r) | OPEN |
@@ -128,3 +128,7 @@ The package is **ready for the dry run** when every MUST row is PASS or N/A and 
 | 2026-12-22 | B-3 reader-test protocol clarified (Option (a): six-Beast familiarisation, free-text descriptions mapped by DES; director supplies readers and observer and confirms the schedule); criteria unchanged; B-3 OPEN (D-DES-050) |
 | 2026-12-22 | Row L-1 added for the R-ENG-015 layout (D-DES-051); nothing accepted |
 | 2026-12-22 | Row L-1 rewritten to the director's six requirements; v1 layout proposal not approved (D-DES-052) |
+
+
+## Browser milestone (director 2026-12-22, D-DES-064)
+The first playable target is a browser build (M-B). Gate rows X-1 (Windows) and X-2 (Android) are unchanged and still required for VS-1 acceptance; a new gate row **X-0 Browser build (Chrome Windows and Chrome Android) completes the loop and meets the BR rules of `browser_ux_requirements.md` §7** is added: owner ENG/ART, stage D, status OPEN (no browser integrated build verified). Rows are read as acceptance first in the browser, then Windows and Android. DES does not mark any row R.

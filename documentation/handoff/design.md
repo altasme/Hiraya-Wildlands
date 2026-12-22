@@ -243,6 +243,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0075 — 2026-12-22 — Browser-first VS-1 specifications and rulings (D-DES-064)
+- Changed: new `design/browser_ux_requirements.md`, `design/browser_first_rulings.md`; updated `vs1_requirements_matrix.md` (platform order, BRW rows), `vs1_content_acceptance.md` (X-0, H-1, G-1), `dependency_register.md` (DEP-19…21); From-DES lines in engineering.md and art.md; KI-DES-051 updated
+- Evidence: `validate:data`, `check_handoff`; no data, client, server or art file changed
+- NOT done: nothing integrated or run in a browser; sandbox route, kit file and texts await the director; DD-2 yes/no pending; ENG confirmation of PS-3 pending
+
 ### H-DES-0074 — 2026-12-22 — VS-1 audit, matrix, dependency register, tile layout, acceptance report (D-DES-063)
 - Changed: new `design/vs1_requirements_matrix.md`, `design/dependency_register.md`, `design/vs1_final_acceptance_report.md`, `design/world/tilemap/` (README, tile map txt/json, generator); D-DES-063; From-DES lines in engineering.md and art.md
 - Evidence: `validate:data`, `check_handoff`; tile-map verifier; ENG onboarding file diff against spec (identical)
