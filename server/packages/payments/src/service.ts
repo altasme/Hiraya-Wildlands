@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import type pg from "pg";
 import { runLedgerAction } from "../../ledger/src/index.ts";
 import type { SkuCatalog, Sku } from "../../data/src/skus.ts";
+import type { StarterKit } from "../../data/src/starter_kit.ts";
 import type { GameCatalog, PaymentProvider, WebhookEvent } from "./types.ts";
 
 export class PurchaseError extends Error {
@@ -26,6 +27,8 @@ export interface PaymentsDeps {
   activeProvider: string;
   skus: SkuCatalog;
   game: GameCatalog;
+  /** One-time item grant that comes with a fulfilled starter purchase (D-DES-044); null/absent = no kit configured. */
+  starterKit?: StarterKit | null;
   now?: () => Date;
 }
 export interface PurchaseView {
@@ -264,6 +267,7 @@ export class PaymentsService {
         await c.query(
           `INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, $2, 'tamed', 1, $3, $4, 'starter')`,
           [p.account_id, p.target_id, info.hp, info.apMax]);
+        await this.grantStarterKit(c, p);
         return;
       }
       case "tame": {
@@ -274,6 +278,26 @@ export class PaymentsService {
       }
       default:
         throw new FulfillmentError(`no fulfilment for sku kind ${sku.kind}`);
+    }
+  }
+
+  /**
+   * D-DES-044 / starter_kit_spec C3-C6: inside the fulfilment transaction (so the Beast, the grant rows, the inventory change and the purchase
+   * status commit together or not at all). Inventory is changed only for a row that THIS statement newly inserted, and by adding the
+   * quantity, so a replay, a second callback or a reconciliation retry adds nothing and never replaces an existing stack. No ledger entry.
+   */
+  private async grantStarterKit(c: pg.PoolClient, p: Row): Promise<void> {
+    const kit = this.d.starterKit;
+    if (!kit) return;
+    for (const it of kit.items) {
+      const ins = await c.query(
+        `INSERT INTO item_grants (account_id, grant_id, item_id, qty, source_purchase_id) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (account_id, grant_id, item_id) DO NOTHING`, [p.account_id, kit.grantId, it.itemId, it.qty, p.id]);
+      if (ins.rowCount === 1) {
+        await c.query(
+          `INSERT INTO inventory (account_id, item_id, qty) VALUES ($1, $2, $3)
+           ON CONFLICT (account_id, item_id) DO UPDATE SET qty = inventory.qty + EXCLUDED.qty`, [p.account_id, it.itemId, it.qty]);
+      }
     }
   }
 

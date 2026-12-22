@@ -21,6 +21,12 @@ for sc in ${SCENARIOS:-payments_off payments_on pending_resume returning}; do
   trap cleanup EXIT
   export DATABASE_URL="$DBURL" ACCESS_TOKEN_SECRET="e2e-secret-e2e-secret-e2e-secret-e2e-0000" SANDBOX_WEBHOOK_SECRET="e2e-sandbox-secret-e2e-sandbox-0000" SANDBOX_PAYMENTS=1
   (cd "$ROOT" && node server/db/migrate.ts >/dev/null)
+  KITDIR=""
+  if [ "$sc" = payments_on ]; then   # TEST COPY of data/ with the approved kit values, so the grant can be seen live; the real data/ is untouched (DES supplies the real file)
+    KITDIR="$(mktemp -d)"; cp -r "$ROOT/data/." "$KITDIR/"
+    printf '{"grant_id":"starter_kit_v1","items":[{"item_id":"item_essence_capsule","qty":3},{"item_id":"item_healing_potion","qty":1}]}\n' > "$KITDIR/economy/starter_kit.json"
+    export DATA_DIR="$KITDIR"
+  else unset DATA_DIR; fi
   case $sc in payments_on|pending_resume) psql "$DBURL" -qc "UPDATE feature_flags SET enabled = true WHERE key = 'payments_enabled'";; esac
   (cd "$ROOT" && PORT=$API_PORT exec node server/apps/api/src/main.ts >"$OUT/api_$sc.log" 2>&1) & API_PID=$!
   (cd "$ROOT" && PORT=$WS_PORT exec node server/apps/realtime/src/main.ts >"$OUT/realtime_$sc.log" 2>&1) & WS_PID=$!
@@ -36,6 +42,13 @@ for sc in ${SCENARIOS:-payments_off payments_on pending_resume returning}; do
   (cd "$ROOT/client" && HIRAYA_E2E_SCENARIO=$sc HIRAYA_E2E_EMAIL="$EMAIL" HIRAYA_E2E_PASSWORD="$PW" HIRAYA_API_URL="http://127.0.0.1:$API_PORT" HIRAYA_WS_URL="ws://127.0.0.1:$WS_PORT" \
     timeout 120 "$GODOT" --headless --path . res://scenes/starter_e2e.tscn 2>&1 | grep -E "^E2E|^\[reason\]" | tee -a "$OUT/starter_e2e.log")
   [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+  if [ "$sc" = payments_on ]; then
+    GOT="$(psql "$DBURL" -Atc "SELECT string_agg(item_id || '=' || qty, ',' ORDER BY item_id) FROM inventory")"
+    ROWS="$(psql "$DBURL" -Atc "SELECT count(*) FROM item_grants")"
+    if [ "$GOT" = "item_essence_capsule=3,item_healing_potion=1" ] && [ "$ROWS" = 2 ]; then echo "E2E PASS: kit granted once after fulfilment (inventory $GOT, $ROWS grant rows)" | tee -a "$OUT/starter_e2e.log"
+    else echo "E2E FAIL: kit (inventory '$GOT', grant rows '$ROWS')" | tee -a "$OUT/starter_e2e.log"; rc=1; fi
+  fi
+  [ -n "$KITDIR" ] && rm -rf "$KITDIR"
   set -e
   cleanup; trap - EXIT; API_PID=""; WS_PID=""
 done

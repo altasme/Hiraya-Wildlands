@@ -97,6 +97,13 @@ func _payments_on() -> void:
 	_check("a second starter is refused (one per account)", not other.ok and other.code == "starter_already_purchased")
 	s._on_primary()
 	await _settle()
+	var center: Dictionary = await session.api.recovery_center()
+	var potions := 0
+	if center.ok:
+		for it: Dictionary in center.data.center.items:
+			if it.itemId == "item_healing_potion":
+				potions = int(it.qty)
+	_check("the server reports the 1 Healing Potion of the kit", potions == 1)
 	_check("only now does the player enter the world", boot._current is WorldScene)
 	_check("still exactly one Beast after entering", (await _owned()).size() == 1)
 

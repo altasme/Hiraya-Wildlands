@@ -173,7 +173,7 @@ describeDb("battle resolution and settlement are idempotent", () => {
       await mk("expired", null);
       const { migrate } = await import("../db/migrate.ts");
       const r = await migrate(old.client, all);
-      expect(r.applied).toEqual(["0015_battle_settlements.sql"]);
+      expect(r.applied[0]).toBe("0015_battle_settlements.sql");   // later migrations (0016 starter kit grants, ...) are applied after it
       const rows = (await old.client.query("SELECT battle_id, outcome FROM battle_settlements")).rows;
       expect(rows).toEqual([{ battle_id: endedId, outcome: "victory" }]);
       expect((await migrate(old.client, all)).applied).toEqual([]);   // re-running changes nothing

@@ -14,7 +14,7 @@ E2E PASS: login
 E2E PASS: tamer created through the API
 E2E PASS: profile says ready
 E2E PASS: starter pick shown
-E2E info: stage=3 error='' purchase_id='2a7f3d89-d29a-4500-83cb-0f6721fba484'
+E2E info: stage=3 error='' purchase_id='84f3fb02-d66a-4938-8b85-4bedeea26e9e'
 E2E PASS: purchase created and PENDING: waiting, not tamed
 E2E PASS: still no Beast while pending
 E2E PASS: polling a pending purchase does not advance
@@ -23,9 +23,11 @@ E2E PASS: after the server fulfils it the screen says tamed
 E2E PASS: exactly one tamed L1 Beast of the chosen species
 E2E PASS: a retry with the same key returns the same purchase (no second charge)
 E2E PASS: a second starter is refused (one per account)
+E2E PASS: the server reports the 1 Healing Potion of the kit
 E2E PASS: only now does the player enter the world
 E2E PASS: still exactly one Beast after entering
 E2E RESULT scenario=payments_on failures=0
+E2E PASS: kit granted once after fulfilment (inventory item_essence_capsule=3,item_healing_potion=1, 2 grant rows)
 E2E PASS: login
 E2E PASS: tamer created through the API
 E2E PASS: profile says ready
