@@ -32,6 +32,14 @@ var _body: Control
 var _message: Label
 
 ## "elem_flora" -> "Flora". The data only has ids; this is formatting, not a new name.
+const PORTRAIT_PATH := "res://assets/beasts/%s/%s__portrait.png"     # approved 512x512 portrait per species (ART)
+const CARD_PATH := "res://assets/beasts/%s/%s__card.png"             # approved 512x720 Beast card
+
+## The Beast's portrait or card for its species, or null when no art exists for it (the row then shows text only).
+static func species_art(species_id: String, card := false) -> Texture2D:
+	var p := (CARD_PATH if card else PORTRAIT_PATH) % [species_id, species_id]
+	return load(p) as Texture2D if ResourceLoader.exists(p) else null
+
 static func element_text(id: String) -> String:
 	return id.trim_prefix("elem_").capitalize() if id != "" else "Unknown"
 
@@ -181,6 +189,11 @@ func _build_list() -> void:
 		btn.custom_minimum_size = Vector2(0, maxf(ui.button_h() * 1.6, ui.tap_px() * 1.4))
 		btn.add_theme_font_size_override("font_size", ui.text_px())
 		btn.toggle_mode = true
+		var thumb := species_art(str(b.get("speciesId", "")))
+		if thumb != null:
+			btn.icon = thumb
+			btn.expand_icon = true
+			btn.add_theme_constant_override("icon_max_width", int(btn.custom_minimum_size.y * 0.9))
 		btn.button_pressed = str(b.id) == selected_id
 		btn.pressed.connect(select.bind(str(b.id)))
 		list.add_child(btn)
@@ -193,6 +206,22 @@ func _build_list() -> void:
 	if b.is_empty():
 		_label(T_SELECT, ui.text_px(), detail, "Hint")
 		return
+	var art := HBoxContainer.new()                  # portrait and card side by side above the text; sized from the tap size so a phone keeps room for the stats
+	art.name = "Art"
+	art.add_theme_constant_override("separation", 8)
+	for card in [false, true]:
+		var tex := species_art(str(b.get("speciesId", "")), card)
+		if tex != null:
+			var tr := TextureRect.new()
+			tr.name = "Card" if card else "Portrait"
+			tr.texture = tex
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			var h := ui.tap_px() * 2.6
+			tr.custom_minimum_size = Vector2(h * (0.711 if card else 1.0), h)
+			art.add_child(tr)
+	if art.get_child_count() > 0:
+		detail.add_child(art)
 	_label(display_name(b), ui.text_px() + 6, detail, "Name")
 	if str(b.get("nickname", "") if b.get("nickname", null) != null else "") != "":
 		_label("Species: %s" % str(b.name), ui.small_px(), detail, "Species")

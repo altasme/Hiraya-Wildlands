@@ -44,3 +44,23 @@ Screenshots: `documentation/review/web_preview/` (file names say desktop-browser
 
 ## Recommendation
 Use the Web build as a **fast development preview** for layout, UI flow, server connectivity (login, Tamer creation, same-origin proxy) and VFX timing/logic, and as the vehicle for the DES/ART review links. It should **not** be the primary preview for readability, touch, safe-area or performance decisions: those must come from the Redmi 14C (R-ENG-012). Re-assess when the client has a world scene.
+
+## Staging relay and smoke test (ENG, H-ENG-0084)
+Staging stack (temporary, KI-ENG-058): `TRUST_FORWARDED=1 node tools/web_preview/serve.ts --port 8080 --host 127.0.0.1`, then `RELAY_URL=wss://<worker-host>/__relay/connect RELAY_KEY=... node deploy/relay/agent.mjs`, then `CF_ACCOUNT_ID=... RELAY_KEY=... deploy/relay/deploy.sh` after a Web export. Without `TRUST_FORWARDED=1`, `serve.ts` drops visitor-supplied address headers and uses the socket address, so the API's per-address limits cannot be dodged by someone who reaches it directly. Builds are versioned (`b<hash>/index.*`, immutable); `index.html` is uploaded last with no-cache; old build folders are kept for open tabs and rollback.
+
+Human smoke test (desktop Chrome, then a phone; record the result of each step; the QA review that proposed it is the ENG subagent report of 2026-12-22, not a run):
+1. Fresh profile, open the URL. Expect the logo, then the world, no console errors. Note the load time.
+2. Do not log in. Expect to land in the world as a guest. A login screen means registration was refused (20 per hour per address): record it.
+3. Walk (arrows or WASD; on a phone the Up/Down/Left/Right buttons). Expect movement, art without streaks, NPCs and props.
+4. Walk into the forest until an encounter. Expect the confirmation (first fight is the guided one).
+5. Refresh. Expect the same confirmation.
+6. Fight, then Leaf Dart. Expect damage and no frozen UI.
+7. Use Capsule. Expect "Captured!", then Continue.
+8. Open Collection. Expect the starter and the captured Beast with portraits and cards.
+9. Phone: rotate and resize. Expect the layout to stay inside the screen.
+10. Mid-battle, airplane mode for 10 s, then restore. Expect reconnect and resume, or a clear message.
+11. Close the tab, reopen. Expect the same guest.
+Severity guide: blocker = offline with no explanation, first load never finishes, capture impossible; critical = refresh or reconnect loses the battle, guest stuck at login, touch unusable; major = layout breaks on rotation, guest lost on refresh, crash on a low-RAM phone; minor = card placement, missing ambient effects, no audio.
+
+### Guest accounts, registration limits and cleanup (D-ENG-067)
+Guest registrations send `guest: true` and must use `@guest.hiraya.test`; a normal signup cannot use that domain (`email_reserved`). Registration allowance: 20 per hour per address (IPv6 counted by /64) and 200 per hour for the whole server (PROPOSED numbers; `createApp` option `registerLimits`). The visitor address is `CF-Connecting-IP` when `TRUST_PROXY=1`, otherwise the connection address; `X-Forwarded-For` is never read. Caddy sets `CF-Connecting-IP` from `{client_ip}` (behind Cloudflare, add its ranges to Caddy's `trusted_proxies`). Cleanup, from the host's scheduler (not scheduled here): `DATABASE_URL=<owner url> node server/db/prune_guests.ts --days 14` (dry run), then `--apply`. It deletes only `is_guest` accounts idle for 14+ days and keeps any that have history the database protects (append-only battle settlements, ledgers, grants, harvests, purchases). On a copy of the staging data: 15 of 22 guests removed, the 7 who had finished a battle kept.

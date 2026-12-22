@@ -2,7 +2,7 @@
 # around the Tamer (no terrain: the server does not send tiles; blocked tiles come back as move_reject), markers for the NPCs and discovery points
 # the server lists, four step buttons and an Interact button per NPC/POI. Every rule stays on the server: a step is a request, an encounter is the
 # server's answer, and the pre-battle confirmation (PreBattleFlow + FormationScreen) and the battle screen are hosted here unchanged.
-# Not a world: no art, no camera, no collision, no pathing, no new mechanics.
+# Not a world: no camera, no collision, no pathing, no new mechanics. ART's placeholder (PH_) overworld is drawn behind the markers by WorldArt (R-ART-043); it falls back to the flat grid if it cannot load.
 class_name WorldScene
 extends Control
 
@@ -33,6 +33,8 @@ var _ready_once := false
 var _bg: ColorRect
 var _root: Control
 var tile := TILE
+var art: WorldArt                                # null or not ok: the flat placeholder grid is drawn instead
+var _t0 := Time.get_ticks_msec()
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -97,15 +99,26 @@ func _build() -> void:
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(left)
 	var tag := Label.new()
-	tag.text = "PLACEHOLDER WORLD VIEW (test host for the encounter flow, no terrain or art)"
+	tag.text = "PLACEHOLDER WORLD VIEW (PH_ art, test host for the encounter flow)"
 	tag.add_theme_font_size_override("font_size", ui.small_px())
 	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART        # never let the caption push the pad off a narrow screen
 	left.add_child(tag)
 	_map = Control.new()
 	_map.name = "Map"
 	_map.custom_minimum_size = Vector2(VIEW_W * tile, VIEW_H * tile)
+	_map.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN        # exactly VIEW_W x VIEW_H tiles, so the clip below is the drawn view
+	_map.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR        # no mipmap level mixing (ART: no mipmaps needed at scale 1.0)
+	_map.clip_contents = true                     # tall props and landmarks near the edge must not spill over the status line and the pad
 	_map.draw.connect(_draw_map)
 	left.add_child(_map)
+	art = WorldArt.load_default()
+	if art.ok:
+		var tick := Timer.new()                      # steps the water loop (about 5 frames a second); nothing else moves on its own
+		tick.wait_time = 0.1
+		tick.timeout.connect(func() -> void: if _map.is_visible_in_tree(): _map.queue_redraw())
+		add_child(tick)
+		tick.start()
 	_status = Label.new()
 	_status.name = "Status"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -294,15 +307,23 @@ func _add_interact(text: String, available: bool, cb: Callable, node_name: Strin
 func _draw_map() -> void:
 	var origin := pos - Vector2i(VIEW_W / 2, VIEW_H / 2)
 	var font := ThemeDB.fallback_font
-	for gy in VIEW_H:
-		for gx in VIEW_W:
-			var r := Rect2(gx * tile, gy * tile, tile - 2, tile - 2)
-			_map.draw_rect(r, Color(0.16, 0.2, 0.24) if (gx + gy) % 2 == 0 else Color(0.18, 0.22, 0.26))
-	for n in snapshot.get("npcs", []):
-		_mark(origin, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
+	var npcs: Array = snapshot.get("npcs", [])
+	if art != null and art.ok:
+		art.draw(_map, pos, Vector2i(VIEW_W, VIEW_H), float(tile), Time.get_ticks_msec() - _t0, npcs, WorldArt.gate_open(npcs))
+		if art.animating():
+			_map.queue_redraw.call_deferred()          # the Tamer is sliding one tile: redraw every frame until it stops
+	else:
+		for gy in VIEW_H:
+			for gx in VIEW_W:
+				var r := Rect2(gx * tile, gy * tile, tile - 2, tile - 2)
+				_map.draw_rect(r, Color(0.16, 0.2, 0.24) if (gx + gy) % 2 == 0 else Color(0.18, 0.22, 0.26))
+	for n in npcs:
+		if not (art != null and art.ok and WorldArt.has_npc_art(str(n.id))):
+			_mark(origin, Vector2i(int(n.x), int(n.y)), Color(0.85, 0.55, 0.2), "N", font)
 	for p in snapshot.get("pois", []):
-		_mark(origin, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)
-	_mark(origin, pos, Color(0.4, 0.85, 0.45), "T", font)
+		_mark(origin, Vector2i(int(p.x), int(p.y)), Color(0.3, 0.7, 0.85), "P", font)      # discovery points have no art yet
+	if not (art != null and art.ok):
+		_mark(origin, pos, Color(0.4, 0.85, 0.45), "T", font)
 
 func _mark(origin: Vector2i, at: Vector2i, color: Color, letter: String, font: Font) -> void:
 	var g := at - origin

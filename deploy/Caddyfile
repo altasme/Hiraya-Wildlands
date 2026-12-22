@@ -1,11 +1,17 @@
 # Reverse proxy with automatic TLS (D-ENG-016, PROPOSED). SITE_ADDRESS is a domain in production
 # (Caddy obtains a certificate) or :80 for local runs.
 {$SITE_ADDRESS::80} {
+	# The API trusts only CF-Connecting-IP for the visitor address (TRUST_PROXY=1, D-ENG-067). Caddy overwrites whatever the visitor sent with the address it saw;
+	# behind Cloudflare, add the Cloudflare ranges to `servers { trusted_proxies ... }` so {client_ip} is the real visitor.
 	handle_path /api/* {
-		reverse_proxy api:3000
+		reverse_proxy api:3000 {
+			header_up CF-Connecting-IP {client_ip}
+		}
 	}
 	handle /ws* {
-		reverse_proxy realtime:3001
+		reverse_proxy realtime:3001 {
+			header_up CF-Connecting-IP {client_ip}
+		}
 	}
 	respond /health "ok" 200
 }

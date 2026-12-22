@@ -17,6 +17,16 @@ export function normalizeEmail(raw: unknown): string {
   return e;
 }
 
+/** Email domain of throwaway browser-prototype accounts (D-ENG-067). Only a registration that declares itself a guest may use it; a normal signup may not. */
+export const GUEST_EMAIL_DOMAIN = "guest.hiraya.test";
+
+/** A guest registration must use the guest domain; a normal one must not. The flag grants nothing: it only labels the account (accounts.is_guest). */
+export function checkGuestEmail(email: string, guest: boolean): void {
+  const isGuestDomain = email.endsWith("@" + GUEST_EMAIL_DOMAIN);
+  if (isGuestDomain && !guest) throw new ValidationError("email", "email_reserved", "that email domain is reserved");
+  if (guest && !isGuestDomain) throw new ValidationError("email", "invalid_email", "a guest registration must use the guest email domain");
+}
+
 export function checkPassword(raw: unknown, email: string): string {
   if (typeof raw !== "string") throw new ValidationError("password", "invalid_password", "password must be a string");
   if (raw.length < 8) throw new ValidationError("password", "password_too_short", "password must be at least 8 characters");

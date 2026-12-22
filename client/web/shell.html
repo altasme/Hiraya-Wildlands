@@ -117,6 +117,11 @@ const GODOT_CONFIG = $GODOT_CONFIG;
 	if (q.get('api')) { cfg.HIRAYA_API_URL = q.get('api'); }
 	if (q.get('ws')) { cfg.HIRAYA_WS_URL = q.get('ws'); }
 	if (q.get('density')) { cfg.HIRAYA_UI_DENSITY = q.get('density'); }
+	// Hosted default: same origin (/api and /ws are proxied to the game server). Query overrides above still win.
+	if (!cfg.HIRAYA_API_URL && /^https?:$/.test(window.location.protocol)) { cfg.HIRAYA_API_URL = window.location.origin + '/api'; }
+	if (!cfg.HIRAYA_WS_URL && /^https?:$/.test(window.location.protocol)) { cfg.HIRAYA_WS_URL = (window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host + '/ws'; }
+	// Login-free prototype entry (D-ENG-064): on by default in this shell, ?guest=0 shows the normal login screens.
+	if (q.get('guest') !== '0') { cfg.HIRAYA_GUEST = '1'; }
 	window.HIRAYA_CONFIG = cfg;   // read by res://src/net/web_config.gd (the Web build has no process environment)
 })();
 const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;

@@ -6,7 +6,7 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 ## A. Blocking rows (affected work stops; everything else continues)
 | ID | Needs | From | Blocks | Status and latest evidence | Workaround while waiting |
 |---|---|---|---|---|---|
-| DR-01 | (H-ART-0118: director chose a staged release within 153, no top-up; G1 approval is the next gate) Credits beyond the 153, or staged release; which of alternatives 1/2/3/5 in the audit §3 | Director | every generation-dependent pack (forest kit, hub, gate, river, cave, backdrops, NPC painting, card art) | OPEN; gap expected 20 to 76 credits for the full scope | procedural and documentation work only |
+| DR-01 | (H-ART-0120, D-ART-071: all production HELD; G1 not approved; production authorised only after ENG's working browser build confirms art needs) Credits beyond the 153, or staged release; which of alternatives 1/2/3/5 in the audit §3 | Director | every generation-dependent pack (forest kit, hub, gate, river, cave, backdrops, NPC painting, card art) | OPEN; gap expected 20 to 76 credits for the full scope | procedural and documentation work only |
 | DR-02 | (director prefers N-B flattened, D-ART-070; facings count still open) N-A or N-B NPC production (and facings D1/D3/D4) | Director (DES supports either, D-DES-062) | NPC painting, Warden portrait, player-layer sequencing | OPEN; comparison in `NPC_SPRITE_APPROACH_COMPARISON_v1.md` | none; no painting is authorised anyway |
 | DR-03 | Card interaction and layout confirmed (DES-1..6 standing rulings restated; ENG-1..5 feasibility; device) | DES (rulings done, no layout approved), ENG (feasibility), device | bulk combat card production (24 + Basic Attack) | PARTLY: DES rulings in D-DES-062 §4; ENG not answered; no device | keep the four Option A cards as the baseline, 0 production |
 | DR-04 | Card art source: generate, or reuse portraits and tints | Director with DES | cost line of 0 or 24 to 48 credits | PROOF SUBMITTED (H-ART-0118, 0 credits), awaiting DES approval | none |
@@ -22,6 +22,13 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 | DR-12 | Palette-map shader owner (only if layered NPCs) | ENG | OPEN, conditional on DR-02 |
 | DR-15 | R-ART-039: Godot Web compatibility (compressed VRAM, mipmaps, premultiplied alpha, backdrop format, memory, per-habitat loading) | ENG | OPEN (H-ART-0118); ENG shared register DR-09 covers world/NPC art |
 | DR-16 | R-ART-040: card-art look approval; PS-3 layout and landmark placement adoption; obstacle-map author | DES, director for PS-3 | OPEN (H-ART-0118); DES register DEP-02, DEP-06, DEP-12 |
+| DR-17 | R-ART-041: overworld art integration (tile size, TileMap, import, y-sort, collision, loading, staging swap) | ENG | OPEN (H-ART-0121) |
+| DR-18 | R-ART-042: Cave Gate footprint, cave clusters, signposts, Glimmer Hollow wording | DES | OPEN (H-ART-0121) |
+| DR-19 | Authorise stage O1 (5 images, expected 8 credits, cap 10) | Director | OPEN; plan only, nothing spent |
+| DR-20 | R-ART-043: ENG integrates the placeholder world (layer JSON location, draw order, validator kinds) | ENG | OPEN (H-ART-0122) |
+| DR-21 | R-ART-044: placeholder Tamer review, frame/pivot, step timing, import, recolour, test hook | ENG | OPEN (H-ART-0124) |
+| DR-22 | R-ART-045: VS-1 minimum appearance set | DES | OPEN (H-ART-0124) |
+| DR-23 | Authorise Tamer stage S1 (4 images, expected 6 credits, cap 8) after ENG review | Director | OPEN; plan only |
 | DR-13 | Capsule item icon appearance | DES / director | OPEN (blocks one UI icon) |
 | DR-14 | Real display names and wording for NPC/world text (string keys exist, D-DES-060/061) | DES | OPEN, no art impact |
 

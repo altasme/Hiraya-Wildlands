@@ -23,7 +23,16 @@ func _ready() -> void:
 	_card.add_theme_constant_override("separation", 14)
 	center.add_child(_card)
 
+const LOGO := "res://assets/brand/hiraya__logo_cutout_v1.png"      # ART's logo (PROPOSED); shown above the game title on the account screens
+
 func _title(text: String) -> void:
+	if text == "Hiraya Wildlands" and ResourceLoader.exists(LOGO):
+		var logo := TextureRect.new()
+		logo.texture = load(LOGO) as Texture2D
+		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		logo.custom_minimum_size = Vector2(0, 90)
+		_card.add_child(logo)
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", 40)
