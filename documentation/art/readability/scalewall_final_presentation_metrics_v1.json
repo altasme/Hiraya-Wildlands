@@ -1,0 +1,42 @@
+{
+ "preview_M420_px": [
+  602,
+  436
+ ],
+ "preview_L480_px": [
+  685,
+  496
+ ],
+ "fullres_px": [
+  1439,
+  1032
+ ],
+ "silhouette_h_px": 1032,
+ "silhouette_aspect": 1.394,
+ "mudhorn_aspect": 1.348,
+ "scalewall_visible_body_mass_vs_mudhorn_at_M420": 0.955,
+ "scalewall_visible_body_mass_vs_mudhorn_at_L480": 1.248,
+ "anchors_M420_file_fractions": {
+  "ground": [
+   0.56,
+   0.979
+  ],
+  "body": [
+   0.52,
+   0.55
+  ],
+  "cast_eye": [
+   0.89,
+   0.49
+  ]
+ },
+ "edge": {
+  "semi_transparent_ring_px": 16239,
+  "ring_px_with_magenta_tint": 0,
+  "opaque_components": 1,
+  "largest_component_share": 1.0,
+  "stray_islands_under_100px": 0,
+  "interior_holes": 1,
+  "largest_hole_px": 1760
+ }
+}

@@ -371,6 +371,14 @@
 - Next: ENG-009
 
 
+### H-ART-0097 — 2026-12-22 — Scalewall final concept presentation (Candidate A + Face 2), 0 credits
+- Director: Face 2 selected; no further face generation; prepare final presentation (full-size with correct scaling, 64 px vs all eight, cut-out and edge inspection on game backgrounds, useful views, credit and status report); direction approved, not a production asset; review before the seven Beasts.
+- Changed (new files only): `concepts/beast_direction/scalewall_v3/final/` (full-res concept, M420 and L480 contract-size previews), `readability/make_scalewall_final_presentation.py` and outputs (`scalewall_final_*`), `scalewall_final_concept_presentation_v1.md`.
+- Credits: 0 this step; Scalewall total 5; **180 left**; ledger 250 / 70 used.
+- Evidence: body mass 0.955 x Mudhorn at M420 (size class counts full silhouette height; keep M recommended, DES owns it); 64 px overlap 0.515; 0 magenta edge pixels, 1 component; faint pale edge under toes on checker to re-check at production.
+- Not done: no front/rear views (generation needed; not authorised; not required for static battlers), no production files, no import or integration, no in-build or device check, reader test (B-3) blocked on testers, seven Beasts and VFX not started. Request for DES (to go on ART's own row only): add the Candidate A + Face 2 note to the Scalewall brief once the director approves the final concept.
+- Status: concept; asset levels Specified and Created only.
+
 ### H-ART-0096 — 2026-12-22 — Scalewall Candidate A face refinement submitted (2 credits; concept only)
 - Director: up to 4 credits for the face; keep body, tail, stacks and silhouette, steel dominant, restrained burnt orange; reapply colour and edge treatment; submit full-size and 64 px comparisons vs Mudhorn and the other seven; no replacement, import, integration or seven-Beast work until review; B-3 open.
 - Credits: **2 spent (face 1, face 2), Scalewall total 5, 180 left**; ledger 250 / 70 used. Stopped at 2; 2 under the limit.
