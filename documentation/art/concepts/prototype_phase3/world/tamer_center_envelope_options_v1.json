@@ -1,0 +1,104 @@
+[
+ {
+  "left_extension_tiles": 0,
+  "right_extension_tiles": 4,
+  "envelope_tiles_x": [
+   44,
+   51
+  ],
+  "envelope_tiles_y": [
+   44,
+   49
+  ],
+  "free_plaza_tiles_left_in_hub": 4,
+  "free_plaza_tiles_right_in_hub": 4,
+  "roof_band_rows_above_hub_top": 2,
+  "north_road_lanes_under_roof_band": [
+   47,
+   48,
+   49
+  ],
+  "meets_DES_3_free_tiles_each_side": true
+ },
+ {
+  "left_extension_tiles": 1,
+  "right_extension_tiles": 3,
+  "envelope_tiles_x": [
+   43,
+   50
+  ],
+  "envelope_tiles_y": [
+   44,
+   49
+  ],
+  "free_plaza_tiles_left_in_hub": 3,
+  "free_plaza_tiles_right_in_hub": 5,
+  "roof_band_rows_above_hub_top": 2,
+  "north_road_lanes_under_roof_band": [
+   47,
+   48,
+   49
+  ],
+  "meets_DES_3_free_tiles_each_side": true
+ },
+ {
+  "left_extension_tiles": 2,
+  "right_extension_tiles": 2,
+  "envelope_tiles_x": [
+   42,
+   49
+  ],
+  "envelope_tiles_y": [
+   44,
+   49
+  ],
+  "free_plaza_tiles_left_in_hub": 2,
+  "free_plaza_tiles_right_in_hub": 6,
+  "roof_band_rows_above_hub_top": 2,
+  "north_road_lanes_under_roof_band": [
+   47,
+   48,
+   49
+  ],
+  "meets_DES_3_free_tiles_each_side": false
+ },
+ {
+  "left_extension_tiles": 3,
+  "right_extension_tiles": 1,
+  "envelope_tiles_x": [
+   41,
+   48
+  ],
+  "envelope_tiles_y": [
+   44,
+   49
+  ],
+  "free_plaza_tiles_left_in_hub": 1,
+  "free_plaza_tiles_right_in_hub": 7,
+  "roof_band_rows_above_hub_top": 2,
+  "north_road_lanes_under_roof_band": [
+   47,
+   48
+  ],
+  "meets_DES_3_free_tiles_each_side": false
+ },
+ {
+  "left_extension_tiles": 4,
+  "right_extension_tiles": 0,
+  "envelope_tiles_x": [
+   40,
+   47
+  ],
+  "envelope_tiles_y": [
+   44,
+   49
+  ],
+  "free_plaza_tiles_left_in_hub": 0,
+  "free_plaza_tiles_right_in_hub": 8,
+  "roof_band_rows_above_hub_top": 2,
+  "north_road_lanes_under_roof_band": [
+   47
+  ],
+  "meets_DES_3_free_tiles_each_side": false
+ }
+]
