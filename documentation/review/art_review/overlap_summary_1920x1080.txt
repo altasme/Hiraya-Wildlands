@@ -1,82 +1,116 @@
-approved 40 overlaps; same-side sprite over another Beast HP bar/label:
-  layout 1 sprite player/front covers mid hp 9% of it
-  layout 1 sprite player/front covers mid lab 9% of it
-  layout 1 sprite player/mid covers back hp 38% of it
-  layout 1 sprite player/mid covers back lab 38% of it
-  layout 1 sprite enemy/front covers mid hp 78% of it
-  layout 1 sprite enemy/front covers mid lab 78% of it
-  layout 1 sprite enemy/mid covers back hp 26% of it
-  layout 1 sprite enemy/mid covers back lab 26% of it
-  layout 2 sprite player/front covers mid hp 73% of it
-  layout 2 sprite player/front covers mid lab 73% of it
+approved 56 overlaps; same-side sprite over another Beast HP bar/label:
+  layout 1 sprite player/front covers mid hp 11% of it
+  layout 1 sprite player/front covers mid lab 11% of it
+  layout 1 sprite player/mid covers back hp 34% of it
+  layout 1 sprite player/mid covers back lab 34% of it
+  layout 1 sprite enemy/front covers mid hp 77% of it
+  layout 1 sprite enemy/front covers mid lab 77% of it
+  layout 1 sprite enemy/mid covers back hp 23% of it
+  layout 1 sprite enemy/mid covers back lab 23% of it
+  layout 2 sprite player/front covers mid hp 72% of it
+  layout 2 sprite player/front covers mid lab 72% of it
   layout 2 sprite enemy/front covers mid hp 51% of it
   layout 2 sprite enemy/front covers mid lab 51% of it
   layout 3 sprite player/front covers mid hp 37% of it
   layout 3 sprite player/front covers mid lab 37% of it
-  layout 3 sprite player/mid covers back hp 51% of it
-  layout 3 sprite player/mid covers back lab 51% of it
-  layout 3 sprite enemy/front covers mid hp 3% of it
-  layout 3 sprite enemy/front covers mid lab 3% of it
-  layout 3 sprite enemy/mid covers back hp 4% of it
-  layout 3 sprite enemy/mid covers back lab 4% of it
-  layout 4 sprite player/mid covers back hp 59% of it
-  layout 4 sprite player/mid covers back lab 59% of it
-  layout 4 sprite enemy/front covers mid hp 68% of it
-  layout 4 sprite enemy/front covers mid lab 68% of it
-  layout 4 sprite enemy/mid covers back hp 55% of it
-  layout 4 sprite enemy/mid covers back lab 55% of it
-  layout 5 sprite player/front covers mid hp 3% of it
-  layout 5 sprite player/front covers mid lab 3% of it
-  layout 5 sprite player/mid covers back hp 55% of it
-  layout 5 sprite player/mid covers back lab 55% of it
+  layout 3 sprite player/mid covers back hp 47% of it
+  layout 3 sprite player/mid covers back lab 47% of it
+  layout 3 sprite enemy/front covers mid hp 5% of it
+  layout 3 sprite enemy/front covers mid lab 5% of it
+  layout 3 sprite enemy/mid covers back hp 2% of it
+  layout 3 sprite enemy/mid covers back lab 2% of it
+  layout 4 sprite player/front covers mid hp 2% of it
+  layout 4 sprite player/front covers mid lab 2% of it
+  layout 4 sprite player/mid covers back hp 54% of it
+  layout 4 sprite player/mid covers back lab 54% of it
+  layout 4 sprite enemy/front covers mid hp 67% of it
+  layout 4 sprite enemy/front covers mid lab 67% of it
+  layout 4 sprite enemy/mid covers back hp 50% of it
+  layout 4 sprite enemy/mid covers back lab 50% of it
+  layout 5 sprite player/front covers mid hp 5% of it
+  layout 5 sprite player/front covers mid lab 5% of it
+  layout 5 sprite player/mid covers back hp 50% of it
+  layout 5 sprite player/mid covers back lab 50% of it
   layout 5 sprite enemy/front covers mid hp 37% of it
   layout 5 sprite enemy/front covers mid lab 37% of it
-  layout 5 sprite enemy/mid covers back hp 59% of it
-  layout 5 sprite enemy/mid covers back lab 59% of it
+  layout 5 sprite enemy/mid covers back hp 54% of it
+  layout 5 sprite enemy/mid covers back lab 54% of it
   layout 6 sprite player/front covers mid hp 51% of it
   layout 6 sprite player/front covers mid lab 51% of it
-  layout 6 sprite enemy/front covers mid hp 68% of it
-  layout 6 sprite enemy/front covers mid lab 68% of it
-  layout 6 sprite enemy/mid covers back hp 4% of it
-  layout 6 sprite enemy/mid covers back lab 4% of it
-candidate 40 overlaps; same-side sprite over another Beast HP bar/label:
-  layout 1 sprite player/mid covers back hp 31% of it
-  layout 1 sprite player/mid covers back lab 31% of it
+  layout 6 sprite enemy/front covers mid hp 67% of it
+  layout 6 sprite enemy/front covers mid lab 67% of it
+  layout 6 sprite enemy/mid covers back hp 2% of it
+  layout 6 sprite enemy/mid covers back lab 2% of it
+  layout 7 sprite player/front covers mid hp 72% of it
+  layout 7 sprite player/front covers mid lab 72% of it
+  layout 7 sprite enemy/front covers mid hp 5% of it
+  layout 7 sprite enemy/front covers mid lab 5% of it
+  layout 7 sprite enemy/mid covers back hp 50% of it
+  layout 7 sprite enemy/mid covers back lab 50% of it
+  layout 8 sprite player/front covers mid hp 77% of it
+  layout 8 sprite player/front covers mid lab 77% of it
+  layout 8 sprite player/mid covers back hp 47% of it
+  layout 8 sprite player/mid covers back lab 47% of it
+  layout 8 sprite enemy/front covers mid hp 51% of it
+  layout 8 sprite enemy/front covers mid lab 51% of it
+  layout 8 sprite enemy/mid covers back hp 54% of it
+  layout 8 sprite enemy/mid covers back lab 54% of it
+candidate 58 overlaps; same-side sprite over another Beast HP bar/label:
+  layout 1 sprite player/front covers mid hp 1% of it
+  layout 1 sprite player/front covers mid lab 1% of it
+  layout 1 sprite player/mid covers back hp 27% of it
+  layout 1 sprite player/mid covers back lab 27% of it
   layout 1 sprite enemy/front covers mid hp 42% of it
   layout 1 sprite enemy/front covers mid lab 42% of it
-  layout 1 sprite enemy/mid covers back hp 35% of it
-  layout 1 sprite enemy/mid covers back lab 35% of it
-  layout 2 sprite player/front covers mid hp 69% of it
-  layout 2 sprite player/front covers mid lab 69% of it
-  layout 2 sprite player/mid covers back hp 3% of it
-  layout 2 sprite player/mid covers back lab 3% of it
+  layout 1 sprite enemy/mid covers back hp 31% of it
+  layout 1 sprite enemy/mid covers back lab 31% of it
+  layout 2 sprite player/front covers mid hp 68% of it
+  layout 2 sprite player/front covers mid lab 68% of it
+  layout 2 sprite player/mid covers back hp 1% of it
+  layout 2 sprite player/mid covers back lab 1% of it
   layout 2 sprite enemy/front covers mid hp 43% of it
   layout 2 sprite enemy/front covers mid lab 43% of it
   layout 3 sprite player/front covers mid hp 48% of it
   layout 3 sprite player/front covers mid lab 48% of it
-  layout 3 sprite player/mid covers back hp 41% of it
-  layout 3 sprite player/mid covers back lab 41% of it
-  layout 3 sprite enemy/front covers mid hp 8% of it
-  layout 3 sprite enemy/front covers mid lab 8% of it
-  layout 4 sprite player/front covers mid hp 0% of it
-  layout 4 sprite player/front covers mid lab 0% of it
-  layout 4 sprite player/mid covers back hp 30% of it
-  layout 4 sprite player/mid covers back lab 30% of it
+  layout 3 sprite player/mid covers back hp 37% of it
+  layout 3 sprite player/mid covers back lab 37% of it
+  layout 3 sprite enemy/front covers mid hp 10% of it
+  layout 3 sprite enemy/front covers mid lab 10% of it
+  layout 4 sprite player/front covers mid hp 2% of it
+  layout 4 sprite player/front covers mid lab 2% of it
+  layout 4 sprite player/mid covers back hp 26% of it
+  layout 4 sprite player/mid covers back lab 26% of it
   layout 4 sprite enemy/front covers mid hp 55% of it
   layout 4 sprite enemy/front covers mid lab 55% of it
-  layout 4 sprite enemy/mid covers back hp 52% of it
-  layout 4 sprite enemy/mid covers back lab 52% of it
-  layout 5 sprite player/front covers mid hp 8% of it
-  layout 5 sprite player/front covers mid lab 8% of it
-  layout 5 sprite player/mid covers back hp 52% of it
-  layout 5 sprite player/mid covers back lab 52% of it
+  layout 4 sprite enemy/mid covers back hp 47% of it
+  layout 4 sprite enemy/mid covers back lab 47% of it
+  layout 5 sprite player/front covers mid hp 10% of it
+  layout 5 sprite player/front covers mid lab 10% of it
+  layout 5 sprite player/mid covers back hp 47% of it
+  layout 5 sprite player/mid covers back lab 47% of it
   layout 5 sprite enemy/front covers mid hp 48% of it
   layout 5 sprite enemy/front covers mid lab 48% of it
-  layout 5 sprite enemy/mid covers back hp 30% of it
-  layout 5 sprite enemy/mid covers back lab 30% of it
+  layout 5 sprite enemy/mid covers back hp 26% of it
+  layout 5 sprite enemy/mid covers back lab 26% of it
   layout 6 sprite player/front covers mid hp 43% of it
   layout 6 sprite player/front covers mid lab 43% of it
-  layout 6 sprite player/mid covers back hp 3% of it
-  layout 6 sprite player/mid covers back lab 3% of it
+  layout 6 sprite player/mid covers back hp 1% of it
+  layout 6 sprite player/mid covers back lab 1% of it
   layout 6 sprite enemy/front covers mid hp 55% of it
   layout 6 sprite enemy/front covers mid lab 55% of it
+  layout 7 sprite player/front covers mid hp 68% of it
+  layout 7 sprite player/front covers mid lab 68% of it
+  layout 7 sprite player/mid covers back hp 1% of it
+  layout 7 sprite player/mid covers back lab 1% of it
+  layout 7 sprite enemy/front covers mid hp 10% of it
+  layout 7 sprite enemy/front covers mid lab 10% of it
+  layout 7 sprite enemy/mid covers back hp 47% of it
+  layout 7 sprite enemy/mid covers back lab 47% of it
+  layout 8 sprite player/front covers mid hp 42% of it
+  layout 8 sprite player/front covers mid lab 42% of it
+  layout 8 sprite player/mid covers back hp 37% of it
+  layout 8 sprite player/mid covers back lab 37% of it
+  layout 8 sprite enemy/front covers mid hp 43% of it
+  layout 8 sprite enemy/front covers mid lab 43% of it
+  layout 8 sprite enemy/mid covers back hp 26% of it
+  layout 8 sprite enemy/mid covers back lab 26% of it

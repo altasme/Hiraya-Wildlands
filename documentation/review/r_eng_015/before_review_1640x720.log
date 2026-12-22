@@ -1,0 +1,128 @@
+== layout 1 variant approved : beast_ph_01,beast_ph_02,beast_ph_03|beast_ph_04,beast_ph_05,beast_ph_06
+REVIEW COVERAGE: 164 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (713.1, 428.61), S: (295.2, 300.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (379.26, 368.04), S: (372.48, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (211.44, 346.86), S: (166.92, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1311.5, 428.61), S: (574.4, 300.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1731.02, 368.04), S: (325.76, 279.04)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (1990.82, 346.86), S: (347.36, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 1 variant candidate : beast_ph_01,beast_ph_02,beast_ph_03|beast_ph_04,beast_ph_05,beast_ph_06
+REVIEW COVERAGE: 220 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (733.9, 428.61), S: (253.6, 300.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (393.02, 368.04), S: (344.96, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (210.92, 346.86), S: (167.96, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1385.5, 428.61), S: (426.4, 300.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1712.78, 368.04), S: (362.24, 279.04)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2007.98, 346.86), S: (313.04, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 2 variant approved : beast_ph_07,beast_ph_08,beast_ph_01|beast_ph_02,beast_ph_03,beast_ph_04
+REVIEW COVERAGE: 434 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (583.5, 332.61), S: (554.4, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (457.66, 329.64), S: (215.68, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (198.96, 378.06), S: (191.88, 195.52)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1365.9, 380.61), S: (465.6, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1791.18, 368.04), S: (205.44, 279.04)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (1977.82, 378.06), S: (373.36, 195.52)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 2 variant candidate : beast_ph_07,beast_ph_08,beast_ph_01|beast_ph_02,beast_ph_03,beast_ph_04
+REVIEW COVERAGE: 341 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (591.9, 332.61), S: (537.6, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (448.7, 329.64), S: (233.6, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (212.48, 378.06), S: (164.84, 195.52)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1383.1, 380.61), S: (431.2, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1790.54, 368.04), S: (206.72, 279.04)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2025.92, 378.06), S: (277.16, 195.52)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 3 variant approved : beast_ph_05,beast_ph_06,beast_ph_07|beast_ph_08,beast_ph_01,beast_ph_02
+REVIEW COVERAGE: 537 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (657.1, 380.61), S: (407.2, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (351.74, 368.04), S: (427.52, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (114.72, 315.66), S: (360.36, 257.92)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1463.9, 332.61), S: (269.6, 396.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1775.82, 406.44), S: (236.16, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2013.18, 346.86), S: (302.64, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 3 variant candidate : beast_ph_05,beast_ph_06,beast_ph_07|beast_ph_08,beast_ph_01,beast_ph_02
+REVIEW COVERAGE: 375 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (634.3, 380.61), S: (452.8, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (372.86, 368.04), S: (385.28, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (120.18, 315.66), S: (349.44, 257.92)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1452.7, 332.61), S: (292.0, 396.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1792.46, 406.44), S: (202.88, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2024.36, 346.86), S: (280.28, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 4 variant approved : beast_ph_03,beast_ph_04,beast_ph_05|beast_ph_06,beast_ph_07,beast_ph_08
+REVIEW COVERAGE: 871 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (732.3, 380.61), S: (256.8, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (335.74, 406.44), S: (459.52, 240.64)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (162.56, 346.86), S: (264.68, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1331.5, 380.61), S: (534.4, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1672.14, 329.64), S: (443.52, 317.44)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2076.88, 315.66), S: (175.24, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 4 variant candidate : beast_ph_03,beast_ph_04,beast_ph_05|beast_ph_06,beast_ph_07,beast_ph_08
+REVIEW COVERAGE: 73 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (731.5, 380.61), S: (258.4, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (394.94, 406.44), S: (341.12, 240.64)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (147.74, 346.86), S: (294.32, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1357.9, 380.61), S: (481.6, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1678.86, 329.64), S: (430.08, 317.44)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2069.6, 315.66), S: (189.8, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 5 variant approved : beast_ph_08,beast_ph_07,beast_ph_06|beast_ph_05,beast_ph_04,beast_ph_03
+REVIEW COVERAGE: 3 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (725.9, 332.61), S: (269.6, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (343.74, 329.64), S: (443.52, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (121.22, 346.86), S: (347.36, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1395.1, 380.61), S: (407.2, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1664.14, 406.44), S: (459.52, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2081.04, 346.86), S: (166.92, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 5 variant candidate : beast_ph_08,beast_ph_07,beast_ph_06|beast_ph_05,beast_ph_04,beast_ph_03
+REVIEW COVERAGE: 408 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (714.7, 332.61), S: (292.0, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (350.46, 329.64), S: (430.08, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (138.38, 346.86), S: (313.04, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1372.3, 380.61), S: (452.8, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1723.34, 406.44), S: (341.12, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2080.52, 346.86), S: (167.96, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 6 variant approved : beast_ph_02,beast_ph_08,beast_ph_04|beast_ph_06,beast_ph_01,beast_ph_07
+REVIEW COVERAGE: 1260 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (627.9, 380.61), S: (465.6, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (457.66, 329.64), S: (215.68, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (108.22, 378.06), S: (373.36, 195.52)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1331.5, 380.61), S: (534.4, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1775.82, 406.44), S: (236.16, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (1984.32, 315.66), S: (360.36, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 6 variant candidate : beast_ph_02,beast_ph_08,beast_ph_04|beast_ph_06,beast_ph_01,beast_ph_07
+REVIEW COVERAGE: 367 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (645.1, 380.61), S: (431.2, 348.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (448.7, 329.64), S: (233.6, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (156.32, 378.06), S: (277.16, 195.52)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1357.9, 380.61), S: (481.6, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1792.46, 406.44), S: (202.88, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (1989.78, 315.66), S: (349.44, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 7 variant approved : beast_ph_07,beast_ph_08,beast_ph_07|beast_ph_08,beast_ph_07,beast_ph_08
+REVIEW COVERAGE: 7 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (583.5, 332.61), S: (554.4, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (457.66, 329.64), S: (215.68, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (114.72, 315.66), S: (360.36, 257.92)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1463.9, 332.61), S: (269.6, 396.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1672.14, 329.64), S: (443.52, 317.44)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2076.88, 315.66), S: (175.24, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 7 variant candidate : beast_ph_07,beast_ph_08,beast_ph_07|beast_ph_08,beast_ph_07,beast_ph_08
+REVIEW COVERAGE: 0 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (591.9, 332.61), S: (537.6, 396.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (448.7, 329.64), S: (233.6, 317.44)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (120.18, 315.66), S: (349.44, 257.92)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1452.7, 332.61), S: (292.0, 396.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1678.86, 329.64), S: (430.08, 317.44)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2069.6, 315.66), S: (189.8, 257.92)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 8 variant approved : beast_ph_04,beast_ph_06,beast_ph_02|beast_ph_02,beast_ph_04,beast_ph_06
+REVIEW COVERAGE: 971 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (573.5, 428.61), S: (574.4, 300.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (351.74, 368.04), S: (427.52, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (143.58, 346.86), S: (302.64, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1365.9, 380.61), S: (465.6, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1664.14, 406.44), S: (459.52, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (1990.82, 346.86), S: (347.36, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
+== layout 8 variant candidate : beast_ph_04,beast_ph_06,beast_ph_02|beast_ph_02,beast_ph_04,beast_ph_06
+REVIEW COVERAGE: 341 of 76088 HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)
+REVIEW player/front: sprite rect=[P: (647.5, 428.61), S: (426.4, 300.8)] hp=[P: (729.7, 763.41), S: (262.0, 18.0)] label=[P: (729.7, 735.41), S: (262.0, 26.0)]
+REVIEW player/mid: sprite rect=[P: (372.86, 368.04), S: (385.28, 279.04)] hp=[P: (434.5, 681.08), S: (262.0, 18.0)] label=[P: (434.5, 653.08), S: (262.0, 26.0)]
+REVIEW player/back: sprite rect=[P: (154.76, 346.86), S: (280.28, 226.72)] hp=[P: (163.9, 607.58), S: (262.0, 18.0)] label=[P: (163.9, 579.58), S: (262.0, 26.0)]
+REVIEW enemy/front: sprite rect=[P: (1383.1, 380.61), S: (431.2, 348.8)] hp=[P: (1467.7, 763.41), S: (262.0, 18.0)] label=[P: (1467.7, 735.41), S: (262.0, 26.0)]
+REVIEW enemy/mid: sprite rect=[P: (1723.34, 406.44), S: (341.12, 240.64)] hp=[P: (1762.9, 681.08), S: (262.0, 18.0)] label=[P: (1762.9, 653.08), S: (262.0, 26.0)]
+REVIEW enemy/back: sprite rect=[P: (2007.98, 346.86), S: (313.04, 226.72)] hp=[P: (2033.5, 607.58), S: (262.0, 18.0)] label=[P: (2033.5, 579.58), S: (262.0, 26.0)]
