@@ -483,6 +483,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0129 — 2026-12-22 — Walk rebuilt from the SpriteCast pose reference (director: yes) (0 credits)
+- `documentation/art/tamer/make_tamer_walk_v2.py` and `WALK_V2_FROM_REFERENCE_v1.md`: duty factor 0.60 with double support, planted foot locked to the ground by construction (stride = 0.6 x ground px per cycle), smaller bob and sway, longer legs in the down/up views so the IK no longer lifts the planted foot. Geometric foot drift 0.0 px in all four views (v1: 2.3 down, 1.1 up).
+- `client/assets/world/placeholder/world_ph__tamer_sheet.png` is now v2 (same layout and speed rule, so no code change; `_licenses.md` row updated). Engine render probe inspected; `validate:assets` 0 errors.
+- Limits: down/up legs still cross in places and look stiff; placeholder mannequin; no browser or device test; no designed Tamer. Credits 0 spent, 153 left. Drafts uncommitted.
+
 ### H-ART-0128 — 2026-12-22 — SpriteCast free mannequin walk test (director-approved, 0 credits, no keys)
 - Reviewed the mannequin render path (local, no key, no CDN), ran it in a scratchpad venv, kept only our own outputs: `documentation/art/tamer/SPRITECAST_MANNEQUIN_TEST_v1.md`, `spritecast_test/` (spec and contact sheet). Nothing third-party copied into the repo.
 - Finding: the 3D walk has far better arm swing, counter-rotation and foot roll than my 2D study; stance foot speed near constant (rough). Proportions are realistic, so it is a motion guide only. Mannequin licence is unstated [VERIFY].
