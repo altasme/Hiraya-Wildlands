@@ -288,6 +288,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0077 — 2026-12-22 — Habitat encounter behaviour specification (D-DES-066)
+- Changed: new `design/habitat_encounter_spec.md`; D-DES-066; From-DES line in engineering.md
+- Evidence: docs only; code read (`encounter/rules.ts`, `world/service.ts`), not re-run; `validate:data`, `check_handoff`
+- NOT done: gaps E-1…E-5 undecided; no tests run by DES; no change to data or code
+
 ### H-DES-0076 — 2026-12-22 — Browser deployment brief under design freeze (D-DES-065)
 - Changed: new `design/browser_deployment_brief.md`; D-DES-065; From-DES line in engineering.md
 - Evidence: docs only; `validate:data`, `check_handoff`
