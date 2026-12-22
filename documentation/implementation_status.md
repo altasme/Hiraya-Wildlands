@@ -52,3 +52,5 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Windows desktop export | VS-1 platform | **EXPORT BUILDS (PE32+); NOT RUN** |
 | Battle layout R-ENG-015 (wider pitch, anchors, HUD above art) | VS-1 battle | **IMPLEMENTED + TESTED (GdUnit4 194, xvfb render) + INTEGRATED; NOT device-verified; awaiting DES confirmation (R-ENG-021)** |
 | Add to party (server) | VS-1 collection | **IMPLEMENTED + TESTED (formation.test.ts); client integration pending (H-ENG-0071)** |
+| Free starter, never harvestable (X-1) | VS-1 journey | **IMPLEMENTED + TESTED (server 456, GdUnit4 198) + INTEGRATED; NOT device-verified (D-ENG-059)** |\n
+| Taming demonstration (option A) | VS-1 taming | **TESTED ONLY (server `taming_demo.test.ts`, isolated test DB, payments off); no player-facing taming flow; client sheet parked (D-ENG-061)** |\n

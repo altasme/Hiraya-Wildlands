@@ -137,6 +137,13 @@ export function createApp(opts: AppOptions): RequestListener {
         await auth(req);
         return send(res, 200, { starters: collectionSvc().starters() });
       }
+      case "POST /starters/claim": {                 // the free starter (director 2026-12-22): exactly one per account, idempotent, never harvestable; never touches payments
+        const ctx = await auth(req);
+        limit(limits.purchase, ctx.accountId);
+        const b = await body(req);
+        const r = await collectionSvc().claimStarter(ctx.accountId, b["speciesId"]);
+        return send(res, r.granted ? 201 : 200, r);
+      }
       case "POST /purchases": {
         const pay = payments();
         const ctx = await auth(req);

@@ -65,12 +65,15 @@ func test_the_pick_screen_lists_the_three_starters_with_the_approved_banner() ->
 	scr.pick("beast_ph_02")
 	assert_bool((scr.find_child("Primary", true, false) as Button).disabled).is_false()
 
-func test_the_confirmation_shows_the_servers_price_not_a_hardcoded_one() -> void:
+func test_the_confirmation_says_the_starter_is_free_and_final_with_no_price() -> void:
 	var scr := await _screen(12300)
 	scr.pick("beast_ph_01")
 	scr._on_primary()
-	assert_str(_label(scr, "Question")).is_equal("Buy Beast Ph 01 for ₱123?")
-	assert_str((scr.find_child("Primary", true, false) as Button).text).is_equal("Pay ₱123")
+	assert_str(_label(scr, "Question")).is_equal("Choose Beast Ph 01 as your first Beast?")
+	assert_str(_label(scr, "Free")).is_equal("Your first Beast is free.")
+	assert_str((scr.find_child("Primary", true, false) as Button).text).is_equal("Choose")
+	for l in scr.find_children("*", "Label", true, false):
+		assert_bool((l as Label).text.contains("₱")).is_false()
 
 func test_paying_sends_the_item_and_target_but_never_a_price() -> void:
 	var scr := await _screen()
@@ -113,7 +116,7 @@ func test_a_failed_payment_says_so_and_the_choice_can_be_retried() -> void:
 	assert_int(scr.stage).is_equal(StarterScreen.Stage.CONFIRM)
 	assert_str(scr.error_text()).is_equal("Payment didn't go through. You were not charged.")
 
-func test_when_purchases_are_off_the_player_may_continue_without_a_beast() -> void:
+func test_dormant_paid_path_when_purchases_are_off_the_player_may_continue_without_a_beast() -> void:
 	var scr := await _screen()
 	scr.pick("beast_ph_01")
 	scr._on_primary()
@@ -137,3 +140,32 @@ func test_the_idempotency_key_is_a_stable_uuid_per_species() -> void:
 	assert_bool(uuid.search(k) != null).is_true()                                   # the server rejects anything else (invalid_idem_key)
 	assert_str(StarterScreen.idem_key("beast_ph_01")).is_equal(k)                  # same species, same key: a restart resumes the purchase
 	assert_str(StarterScreen.idem_key("beast_ph_02")).is_not_equal(k)
+
+func test_choosing_sends_only_the_species_and_the_server_grants_the_free_starter() -> void:
+	var scr := await _screen()
+	scr.pick("beast_ph_02")
+	scr._on_primary()
+	replies.append({"status": 201, "text": JSON.stringify({"granted": true, "beast": {"id": "b1", "speciesId": "beast_ph_02"}})})
+	await scr.claim()
+	assert_str(calls[calls.size() - 1].url).ends_with("/starters/claim")
+	assert_str(calls[calls.size() - 1].body).is_equal('{"speciesId":"beast_ph_02"}')       # the species only: no price, no purchase
+	assert_int(scr.stage).is_equal(StarterScreen.Stage.DONE)
+	assert_str(_label(scr, "Done")).is_equal("Beast Ph 02 is tamed!")
+	var got := []
+	scr.finished.connect(func(next: String) -> void: got.append(next))
+	scr._on_primary()
+	assert_array(got).is_equal(["ready"])
+	assert_int(calls.filter(func(c: Dictionary) -> bool: return str(c.url).ends_with("/purchases")).size()).is_equal(0)   # nothing was bought
+
+func test_a_refused_claim_says_so_and_keeps_the_choice_screen() -> void:
+	var scr := await _screen()
+	scr.pick("beast_ph_01")
+	scr._on_primary()
+	replies.append({"status": 409, "text": '{"error":{"code":"starter_already_chosen","message":"x"}}'})
+	await scr.claim()
+	assert_int(scr.stage).is_equal(StarterScreen.Stage.PICK)
+	assert_str(scr.error_text()).is_equal("You already have your first Beast.")
+	scr._on_primary()
+	replies.append({"status": 0, "text": ""})
+	await scr.claim()
+	assert_str(scr.error_text()).is_equal("Can't reach the game")

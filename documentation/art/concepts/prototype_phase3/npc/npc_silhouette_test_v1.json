@@ -1,0 +1,59 @@
+{
+ "pairwise_silhouette_IoU_at_112px_aligned_at_feet": {
+  "Trail Scout|River Angler": 0.615,
+  "Trail Scout|Cave Prospector": 0.66,
+  "Trail Scout|Gate Warden": 0.59,
+  "River Angler|Cave Prospector": 0.644,
+  "River Angler|Gate Warden": 0.653,
+  "Cave Prospector|Gate Warden": 0.617
+ },
+ "bbox_w_h_px": {
+  "Trail Scout": [
+   42,
+   112
+  ],
+  "River Angler": [
+   86,
+   118
+  ],
+  "Cave Prospector": [
+   67,
+   104
+  ],
+  "Gate Warden": [
+   57,
+   122
+  ]
+ },
+ "pairwise_silhouette_IoU_at_84px": {
+  "Trail Scout|River Angler": 0.611,
+  "Trail Scout|Cave Prospector": 0.656,
+  "Trail Scout|Gate Warden": 0.586,
+  "River Angler|Cave Prospector": 0.646,
+  "River Angler|Gate Warden": 0.66,
+  "Cave Prospector|Gate Warden": 0.625
+ },
+ "hook_area_px_outside_body_column": {
+  "Trail Scout": 378,
+  "River Angler": 1303,
+  "Cave Prospector": 845,
+  "Gate Warden": 1250
+ },
+ "pairwise_hook_region_IoU_outside_body_column": {
+  "Trail Scout|River Angler": 0.256,
+  "Trail Scout|Cave Prospector": 0.309,
+  "Trail Scout|Gate Warden": 0.19,
+  "River Angler|Cave Prospector": 0.397,
+  "River Angler|Gate Warden": 0.343,
+  "Cave Prospector|Gate Warden": 0.347
+ },
+ "palette_mean_colour_deltaE76": {
+  "Trail Scout|River Angler": 23.6,
+  "Trail Scout|Cave Prospector": 17.9,
+  "Trail Scout|Gate Warden": 32.0,
+  "River Angler|Cave Prospector": 24.3,
+  "River Angler|Gate Warden": 19.1,
+  "Cave Prospector|Gate Warden": 23.0
+ },
+ "note": "Procedural construction drawings; IoU tests the hook shapes of the briefs, not final painted art. No adopted threshold exists (DES gives a rule, not a number). Beast pairs at 64 px for comparison: 0.21 to 0.56."
+}

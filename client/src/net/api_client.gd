@@ -67,6 +67,11 @@ func starters() -> Dictionary:
 func create_purchase(sku_id: String, target_id: String, idem_key: String) -> Dictionary:
 	return await _call("POST", "/purchases", {"skuId": sku_id, "targetId": target_id, "idemKey": idem_key}, true)
 
+## The FREE starter (director 2026-12-22): exactly one per account, tamed and battle-ready, never harvestable; a repeat returns the same Beast. Sends the species
+## only (no price, no purchase). Reply: {beast, granted}. Refusals: invalid_target, starter_already_chosen, starter_already_purchased.
+func claim_starter(species_id: String) -> Dictionary:
+	return await _call("POST", "/starters/claim", {"speciesId": species_id}, true)
+
 ## One purchase with its status (created, pending, paid, fulfilled, failed, expired, ...).
 func purchase(purchase_id: String) -> Dictionary:
 	return await _call("GET", "/purchases/%s" % purchase_id, null, true)
@@ -94,6 +99,11 @@ func formation() -> Dictionary:
 ## Saves the DEFAULT formation (out of battle only). `expected_version` guards against a change made elsewhere.
 func save_formation(positions: Dictionary, reserve: Array, expected_version: int) -> Dictionary:
 	return await _call("PUT", "/formation", {"positions": positions, "reserve": reserve, "expectedVersion": expected_version}, true)
+
+## Adds ONE tamed Beast to the party (first free position, else reserve). Server-authoritative and retry-safe: a repeat answers `added: false`, never duplicates,
+## never replaces a member. Reply: {formation, added}. Refusals: unknown_beast, beast_not_ready, party_too_large, formation_locked.
+func add_to_party(beast_id: String) -> Dictionary:
+	return await _call("POST", "/formation/add", {"beastId": beast_id}, true)
 
 ## Balances and the last entries of each ledger (UX wallet.md). Server values only.
 func wallet() -> Dictionary:

@@ -257,6 +257,18 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
     expect((await formation.get(a)).positions.back).toBeNull();
   });
 
+  it("X-4 (director): an NPC Tamer can be challenged with fewer than three Beasts (one battle-ready is enough); formation rules still apply", async () => {
+    const { a, ids } = await tamer(34, 51, 1);
+    const r = await world.step(a, 33, 51);                                   // the Trail Scout challenges on sight
+    expect(r.type).toBe("challenge");
+    if (r.type !== "challenge") return;
+    expect(Object.values(r.battle.view.state.units).filter((x) => x.side === "player").map((x) => x.uid)).toEqual([ids[0]]);
+    const two = await tamer(34, 51, 2);
+    await db().client.query("UPDATE beasts SET hp = 0 WHERE id = $1", [two.ids[1]]);       // a fainted Beast is not battle-ready: still one is enough
+    const r2 = await world.step(two.a, 33, 51);
+    expect(r2.type).toBe("challenge");
+  });
+
   async function apiUser(): Promise<{ accountId: string; accessToken: string }> {
     const r = await fetch(`${base}/auth/register`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: `f${randomUUID()}@example.com`, password: "password123" }) });
     return await r.json() as { accountId: string; accessToken: string };
