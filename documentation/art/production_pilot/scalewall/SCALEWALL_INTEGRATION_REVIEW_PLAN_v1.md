@@ -34,5 +34,13 @@ Source: `documentation/art/production_pilot/scalewall/beast_ph_06__battler_v2.pn
 ## Not decided here
 Portrait and card (after the pass); the other seven (the director's gate: if Scalewall passes, he may approve the pipeline, still with individual asset review); body-height sizing ruling (DES); B-3 stays a separate OPEN / NOT VERIFIED acceptance item and is not closed by this.
 
-## Device test owner (director, 2026-12-22)
-The director will run the Redmi 14C check himself. He needs an ENG build that shows the Scalewall candidate (R-ART-030 first). When he tests, please send: (1) screenshots or photos of Front, Mid and Back with the device held at normal viewing distance; (2) the build id or date; (3) one line per defect (what, which row, how bad); (4) whether the 1.5 cm-class eye/visor and tail loop read at arm's length; (5) any lag or heat. ART logs them in the defects table and does not mark "device-verified" until his result is recorded. The Windows check stays with ENG.
+## Device test owner (director correction, 2026-12-22): ENG
+Replaces the earlier note that the director would test. ENG owns the Godot build, battle scene and device integration, so **ENG runs the Redmi 14C validation under R-ART-030**, on the **actual physical device; emulator results are not device verification** and will be recorded as emulator-only.
+ENG evidence required:
+1. Device model and Android version.
+2. Build / commit tested.
+3. Front, Mid and Back screenshots at actual render size.
+4. Performance observations, including any frame-rate issue.
+5. Any import, scaling, filtering, transparency or clipping defect.
+If ENG has no physical Redmi 14C, ENG reports that limitation and **device verification stays PENDING** (ART will not mark it, and will not accept an emulator or another phone as the Redmi 14C).
+ART then reviews the submitted evidence against the checklist above and documents the visual findings in `handoff/art.md` and a findings note. Windows evidence also comes from ENG. The other seven Beasts do not start until the director has reviewed the Scalewall pilot results.
