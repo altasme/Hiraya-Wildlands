@@ -124,3 +124,4 @@ The package is **ready for the dry run** when every MUST row is PASS or N/A and 
 | 2026-12-22 | Added the "Stage reached" column and legend (defined / produced / integrated / playtest-ready, DR-1), rows G-1…G-3, T-3, T-4, S-4, R-1, R-2; "Trainer Center" renamed "Tamer Center" (director) |
 | 2026-12-22 | B-3 approved as the proof requirement but kept OPEN (needs ART's proof and the three-tester reader test); row K-6 added for DES-1…DES-6 (approved requirements for proof, gate OPEN); D-DES-048 |
 | 2026-12-22 | B-3 owner set to ART for the proof and reader test, with target deadlines; DES review checklist added (`b3_review_checklist.md`); B-3 stays OPEN (D-DES-049) |
+| 2026-12-22 | B-3 reader-test protocol clarified (Option (a): six-Beast familiarisation, free-text descriptions mapped by DES; director supplies readers and observer and confirms the schedule); criteria unchanged; B-3 OPEN (D-DES-050) |
