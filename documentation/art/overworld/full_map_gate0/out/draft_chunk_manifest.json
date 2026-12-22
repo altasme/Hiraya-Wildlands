@@ -1,0 +1,187 @@
+{
+ "_status": "DRAFT chunk block for art-layer JSON v2 (PROPOSED, not sent to ENG)",
+ "px_per_tile": 128,
+ "world_scale": 0.5,
+ "origin_tile": [
+  34,
+  42
+ ],
+ "size_px": [
+  5248,
+  1664
+ ],
+ "gutter_px": 4,
+ "chunk_tiles": 8,
+ "chunks": [
+  {
+   "file": "chunk_c0_r0.png",
+   "col": 0,
+   "row": 0,
+   "x_px": 0,
+   "y_px": 0,
+   "w": 1024,
+   "h": 1024,
+   "gutter_px": 4,
+   "tiles": [
+    34,
+    42,
+    8,
+    8
+   ]
+  },
+  {
+   "file": "chunk_c1_r0.png",
+   "col": 1,
+   "row": 0,
+   "x_px": 1024,
+   "y_px": 0,
+   "w": 1024,
+   "h": 1024,
+   "gutter_px": 4,
+   "tiles": [
+    42,
+    42,
+    8,
+    8
+   ]
+  },
+  {
+   "file": "chunk_c2_r0.png",
+   "col": 2,
+   "row": 0,
+   "x_px": 2048,
+   "y_px": 0,
+   "w": 1024,
+   "h": 1024,
+   "gutter_px": 4,
+   "tiles": [
+    50,
+    42,
+    8,
+    8
+   ]
+  },
+  {
+   "file": "chunk_c3_r0.png",
+   "col": 3,
+   "row": 0,
+   "x_px": 3072,
+   "y_px": 0,
+   "w": 1024,
+   "h": 1024,
+   "gutter_px": 4,
+   "tiles": [
+    58,
+    42,
+    8,
+    8
+   ]
+  },
+  {
+   "file": "chunk_c4_r0.png",
+   "col": 4,
+   "row": 0,
+   "x_px": 4096,
+   "y_px": 0,
+   "w": 1152,
+   "h": 1024,
+   "gutter_px": 4,
+   "tiles": [
+    66,
+    42,
+    9,
+    8
+   ]
+  },
+  {
+   "file": "chunk_c0_r1.png",
+   "col": 0,
+   "row": 1,
+   "x_px": 0,
+   "y_px": 1024,
+   "w": 1024,
+   "h": 640,
+   "gutter_px": 4,
+   "tiles": [
+    34,
+    50,
+    8,
+    5
+   ]
+  },
+  {
+   "file": "chunk_c1_r1.png",
+   "col": 1,
+   "row": 1,
+   "x_px": 1024,
+   "y_px": 1024,
+   "w": 1024,
+   "h": 640,
+   "gutter_px": 4,
+   "tiles": [
+    42,
+    50,
+    8,
+    5
+   ]
+  },
+  {
+   "file": "chunk_c2_r1.png",
+   "col": 2,
+   "row": 1,
+   "x_px": 2048,
+   "y_px": 1024,
+   "w": 1024,
+   "h": 640,
+   "gutter_px": 4,
+   "tiles": [
+    50,
+    50,
+    8,
+    5
+   ]
+  },
+  {
+   "file": "chunk_c3_r1.png",
+   "col": 3,
+   "row": 1,
+   "x_px": 3072,
+   "y_px": 1024,
+   "w": 1024,
+   "h": 640,
+   "gutter_px": 4,
+   "tiles": [
+    58,
+    50,
+    8,
+    5
+   ]
+  },
+  {
+   "file": "chunk_c4_r1.png",
+   "col": 4,
+   "row": 1,
+   "x_px": 4096,
+   "y_px": 1024,
+   "w": 1152,
+   "h": 640,
+   "gutter_px": 4,
+   "tiles": [
+    66,
+    50,
+    9,
+    5
+   ]
+  }
+ ],
+ "layers_not_baked": [
+  "tamer",
+  "npcs",
+  "beasts",
+  "tamer_center",
+  "occluders (canopies, bridge rails, posts)",
+  "vfx",
+  "water sparkle (masked by mask_water)"
+ ],
+ "fallback": "tile renderer WorldArt stays selectable"
+}

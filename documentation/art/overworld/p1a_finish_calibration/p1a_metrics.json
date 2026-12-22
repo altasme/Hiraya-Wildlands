@@ -1,0 +1,30 @@
+{
+ "V1": {
+  "logical_w_px": 384,
+  "logical_h_px": 252,
+  "tiles_h": 3.93,
+  "door_vs_tamer_visible_est": 0.79,
+  "midfreq_texture_std": 15.96,
+  "specular_fraction_pct": 2.71
+ },
+ "V2": {
+  "logical_w_px": 384,
+  "logical_h_px": 239,
+  "tiles_h": 3.73,
+  "door_vs_tamer_visible_est": 0.75,
+  "midfreq_texture_std": 16.71,
+  "specular_fraction_pct": 0.37
+ },
+ "V3": {
+  "logical_w_px": 384,
+  "logical_h_px": 248,
+  "tiles_h": 3.87,
+  "door_vs_tamer_visible_est": 0.77,
+  "midfreq_texture_std": 16.64,
+  "specular_fraction_pct": 2.11
+ },
+ "R2": {
+  "midfreq_texture_std": 13.67,
+  "specular_fraction_pct": 0.08
+ }
+}

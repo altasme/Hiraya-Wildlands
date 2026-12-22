@@ -1,0 +1,171 @@
+{
+ "checks": {
+  "C1_luma_bands": {
+   "path": {
+    "tiles": 103,
+    "mean_luma": 181.3,
+    "band": [
+     62,
+     72
+    ],
+    "out_of_band": 103,
+    "fail": true
+   },
+   "open_ground": {
+    "tiles": 301,
+    "mean_luma": 215.4,
+    "band": [
+     52,
+     58
+    ],
+    "out_of_band": 301,
+    "fail": true
+   },
+   "water_shallow": {
+    "tiles": 55,
+    "mean_luma": 120.8,
+    "band": [
+     42,
+     48
+    ],
+    "out_of_band": 55,
+    "fail": true
+   },
+   "water_deep": {
+    "tiles": 16,
+    "mean_luma": 120.8,
+    "band": [
+     18,
+     28
+    ],
+    "out_of_band": 16,
+    "fail": true
+   },
+   "blocked_ground": {
+    "tiles": 38,
+    "mean_luma": 95.5,
+    "band": [
+     30,
+     40
+    ],
+    "out_of_band": 38,
+    "fail": true
+   }
+  },
+  "C2_blocked_boundary_visible": {
+   "pairs": 99,
+   "too_similar": 0,
+   "examples": []
+  },
+  "C3_false_obstacle": {
+   "median_walkable_edge": 0.0,
+   "flagged": 194,
+   "examples": [
+    {
+     "tile": [
+      35,
+      42
+     ],
+     "edge": 0.38
+    },
+    {
+     "tile": [
+      36,
+      42
+     ],
+     "edge": 0.38
+    },
+    {
+     "tile": [
+      37,
+      42
+     ],
+     "edge": 0.38
+    },
+    {
+     "tile": [
+      39,
+      42
+     ],
+     "edge": 0.54
+    },
+    {
+     "tile": [
+      40,
+      42
+     ],
+     "edge": 0.16
+    },
+    {
+     "tile": [
+      46,
+      42
+     ],
+     "edge": 0.17
+    },
+    {
+     "tile": [
+      47,
+      42
+     ],
+     "edge": 0.17
+    },
+    {
+     "tile": [
+      49,
+      42
+     ],
+     "edge": 0.17
+    }
+   ]
+  },
+  "C4_bridge_vs_water": {
+   "bridge_tiles": 20,
+   "too_similar": 0,
+   "examples": []
+  },
+  "C5_entrance_spawn_in_band": {
+   "flagged": 2,
+   "examples": [
+    {
+     "tile": [
+      46,
+      50
+     ],
+     "luma": 223.6
+    },
+    {
+     "tile": [
+      48,
+      51
+     ],
+     "luma": 223.6
+    }
+   ]
+  }
+ },
+ "flags": [],
+ "summary": {
+  "tiles": 533,
+  "tiles_flagged": 513,
+  "bands_failed": [
+   "path",
+   "open_ground",
+   "water_shallow",
+   "water_deep",
+   "blocked_ground"
+  ],
+  "C2_similar_pairs": 0,
+  "C3_flagged": 194,
+  "C4_flagged": 0,
+  "C5_flagged": 2
+ },
+ "thresholds_PROPOSED": {
+  "tol": 8.0,
+  "min_boundary_dist": 22.0,
+  "edge_k": 2.6,
+  "min_bridge_dist": 40.0,
+  "class_fail_frac": 0.2
+ },
+ "pass": false
+}
