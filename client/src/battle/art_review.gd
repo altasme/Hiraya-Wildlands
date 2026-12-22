@@ -47,8 +47,44 @@ func _ready() -> void:
 		await get_tree().process_frame
 	await get_tree().create_timer(0.6).timeout
 	var out := OS.get_environment("HIRAYA_REVIEW_OUT")
+	var shown := get_viewport().get_texture().get_image()
 	if out != "":
-		get_viewport().get_texture().get_image().save_png(out)
+		shown.save_png(out)
+	# COVERAGE (pixel proof for R-ENG-015): draw the same frame with every sprite hidden; any pixel of a name/HP/info rect that differs between the two
+	# frames is covered by art. 0 differing pixels = nothing hides the HUD. Rects are canvas units; scale them to the captured image.
+	for i in 3:
+		await get_tree().process_frame
+	var again := get_viewport().get_texture().get_image()        # same frame content a moment later: anything that differs here is animation, not art
+	for spr in s.find_children("Sprite", "Sprite2D", true, false):
+		(spr as Sprite2D).visible = false
+	for i in 3:
+		await get_tree().process_frame
+	var bare := get_viewport().get_texture().get_image()
+	var k := float(shown.get_width()) / get_viewport().get_visible_rect().size.x
+	var covered := 0
+	var total := 0
+	for hud_name in ["NameLabel", "HpBar", "Info"]:
+		for node in s.find_children(hud_name, "Control", true, false):
+			var r := (node as Control).get_global_rect()
+			var x0 := clampi(int(r.position.x * k), 0, shown.get_width() - 1)
+			var y0 := clampi(int(r.position.y * k), 0, shown.get_height() - 1)
+			var x1 := clampi(int((r.position.x + r.size.x) * k), 0, shown.get_width())
+			var y1 := clampi(int((r.position.y + r.size.y) * k), 0, shown.get_height())
+			var bad := 0
+			for yy in range(y0, y1):
+				for xx in range(x0, x1):
+					total += 1
+					var a := shown.get_pixel(xx, yy)
+					var b := bare.get_pixel(xx, yy)
+					var c := again.get_pixel(xx, yy)
+					if maxf(maxf(absf(c.r - b.r), absf(c.g - b.g)), absf(c.b - b.b)) > 0.25 and maxf(maxf(absf(a.r - c.r), absf(a.g - c.g)), absf(a.b - c.b)) <= 0.25:      # art seen faintly through a translucent plate (up to 22 %) is not "covered"
+						bad += 1
+			covered += bad
+			if bad > 0 and OS.get_environment("HIRAYA_REVIEW_DETAIL") != "":
+				print("REVIEW detail: %s of %s covered %d px of %d" % [hud_name, node.get_parent().get_parent().name, bad, (x1 - x0) * (y1 - y0)])
+	print("REVIEW COVERAGE: %d of %d HUD pixels change by more than 25 percent when sprites are hidden (0 = art never hides the HUD)" % [covered, total])
+	for spr in s.find_children("Sprite", "Sprite2D", true, false):
+		(spr as Sprite2D).visible = true
 	# measured facts: sprite rects per slot (for overlap checks), in this viewport's canvas pixels
 	for side in ["player", "enemy"]:
 		for row in ["front", "mid", "back"]:

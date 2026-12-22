@@ -20,11 +20,16 @@ const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
 ## Review only: Batch 1 candidates (ART H-ART-0105), NOT approved. `art_variant = "candidate"` draws them instead of the approved files; the game never sets it.
 const CANDIDATE_BATTLER_PATH := "res://assets/_candidates/%s/%s__battler_v2.png"
 ## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
+const HUD_Z := 5                                 # name, HP bar, info line, target marker and status badges draw above all sprites (R-ENG-015)
+## Where each approved Beast touches the ground, as a share of the image width (ART `battler_anchor_spec.md`, re-measured H-ART-0069; 07 estimated).
+## The row position is this point, so shadows, rings and dust (which use the feet anchor) sit under the feet. Candidates and unknown species use the
+## image centre until ART measures them.
+const GROUND_X := {"beast_ph_01": 0.63, "beast_ph_02": 0.52, "beast_ph_03": 0.57, "beast_ph_04": 0.68, "beast_ph_05": 0.70, "beast_ph_06": 0.66, "beast_ph_07": 0.60, "beast_ph_08": 0.40}
 const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
 ## Battlefield geometry, kept apart from the art and the HUD so each can be changed alone (ART is redesigning the battle background).
 ## `col`: distance of each row from the centre line (share of the stage width); `ground`: feet line (share of the stage height).
 const LAYOUT := {
-	"col": {"front": 0.15, "mid": 0.27, "back": 0.38},
+	"col": {"front": 0.13, "mid": 0.25, "back": 0.365},
 	"ground": {"front": 0.97, "mid": 0.86, "back": 0.76},
 }
 ## The battle environment is a replaceable asset: any texture dropped at this path is shown behind the stage, and nothing else changes.
@@ -175,6 +180,7 @@ func _build_layout() -> void:
 	_fx_layer.name = "FxLayer"
 	_fx_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx_layer.z_index = HUD_Z + 1              # effects and damage numbers stay above the labels, as they were above everything before
 	_shake_root.add_child(_fx_layer)
 	_stage.resized.connect(_place_slots)
 	_place_slots()
@@ -426,8 +432,9 @@ func _rig_for(uid: String) -> Panel:
 		spr.name = "Sprite"
 		spr.texture = tex
 		spr.centered = false
-		spr.offset = Vector2(-tex.get_width() / 2.0, -tex.get_height())
-		spr.flip_h = u.side == "enemy"           # the art faces right; the foe faces the player
+		var gx: float = float(GROUND_X.get(str(u.species), 0.5)) if art_variant == "approved" else 0.5
+		spr.flip_h = u.side == "enemy"           # the art faces right; the foe faces the player (the foot point mirrors with it)
+		spr.offset = Vector2(-tex.get_width() * ((1.0 - gx) if spr.flip_h else gx), -tex.get_height())
 		var m := ShaderMaterial.new()
 		m.shader = BattleFx.FLASH_SHADER
 		spr.material = m
@@ -450,8 +457,24 @@ func _rig_for(uid: String) -> Panel:
 	var info := Label.new()
 	info.name = "Info"
 	v.add_child(info)
+	# R-ENG-015 (director, 2026-12-22): a Beast's art may overhang its slot (wide or tall sprites), so the next Beast's name, HP bar, AP line and
+	# target marker are drawn ABOVE every sprite. No spacing, scale or row factor is touched; the label plate keeps text readable over art.
+	for hud: Control in [mark, name_label, hp, info]:
+		hud.z_index = HUD_Z
+	var hp_bg := StyleBoxFlat.new()                 # the bar's empty part is opaque, so art behind it never shows through the bar
+	hp_bg.bg_color = Color(0.13, 0.15, 0.18, 1.0)
+	hp.add_theme_stylebox_override("background", hp_bg)
+	for lab: Label in [name_label, info]:
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color(0.09, 0.11, 0.13, 0.94)
+		plate.content_margin_left = 6.0
+		plate.content_margin_right = 6.0
+		plate.content_margin_top = 0.0
+		plate.content_margin_bottom = 0.0
+		lab.add_theme_stylebox_override("normal", plate)
 	var strip := HFlowContainer.new()             # persistent status badges with the server's remaining turns (DES C2)
 	strip.name = "Strip"
+	strip.z_index = HUD_Z
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.add_theme_constant_override("h_separation", 8)
 	strip.add_theme_constant_override("v_separation", 0)

@@ -5,13 +5,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; OUT="${1:?out dir}"; RES="${RES:-1640x720}"; GODOT="${GODOT_BIN:-$ROOT/.tools/Godot_v4.8-stable_linux.x86_64}"
 mkdir -p "$OUT"
 (cd "$ROOT/client" && "$GODOT" --headless --import >/dev/null 2>&1; "$GODOT" --headless --import >/dev/null 2>&1) || true   # the review reads imported textures
-# Every Beast appears in every row: six layouts of three Beasts per side (player | enemy), then the same three layouts rotated.
+# Every Beast appears in every row: six layouts (then two stress layouts: the four largest Class L Beasts in all rows, and the three widest Beasts) of three Beasts per side (player | enemy), then the same three layouts rotated.
 LAYOUTS=("beast_ph_01,beast_ph_02,beast_ph_03|beast_ph_04,beast_ph_05,beast_ph_06"
          "beast_ph_07,beast_ph_08,beast_ph_01|beast_ph_02,beast_ph_03,beast_ph_04"
          "beast_ph_05,beast_ph_06,beast_ph_07|beast_ph_08,beast_ph_01,beast_ph_02"
          "beast_ph_03,beast_ph_04,beast_ph_05|beast_ph_06,beast_ph_07,beast_ph_08"
          "beast_ph_08,beast_ph_07,beast_ph_06|beast_ph_05,beast_ph_04,beast_ph_03"
-         "beast_ph_02,beast_ph_08,beast_ph_04|beast_ph_06,beast_ph_01,beast_ph_07")
+         "beast_ph_02,beast_ph_08,beast_ph_04|beast_ph_06,beast_ph_01,beast_ph_07"
+         "beast_ph_07,beast_ph_08,beast_ph_07|beast_ph_08,beast_ph_07,beast_ph_08"
+         "beast_ph_04,beast_ph_06,beast_ph_02|beast_ph_02,beast_ph_04,beast_ph_06")
 : > "$OUT/review_${RES}.log"
 n=0
 for L in "${LAYOUTS[@]}"; do
@@ -19,7 +21,7 @@ for L in "${LAYOUTS[@]}"; do
   for V in approved candidate; do
     echo "== layout $n variant $V : $L" >> "$OUT/review_${RES}.log"
     HIRAYA_REVIEW_LAYOUT="$L" HIRAYA_REVIEW_VARIANT="$V" HIRAYA_REVIEW_OUT="$OUT/L${n}_${V}_${RES}.png" \
-      timeout 120 xvfb-run -a -s "-screen 0 ${RES}x24" "$GODOT" --path "$ROOT/client" --rendering-driver opengl3 --resolution "$RES" res://scenes/art_review.tscn 2>&1 | grep -E "^REVIEW|SCRIPT ERROR" >> "$OUT/review_${RES}.log" || true
+      timeout 120 xvfb-run -a -s "-screen 0 ${RES}x24" "$GODOT" --path "$ROOT/client" --rendering-driver opengl3 --resolution "$RES" res://scenes/art_review.tscn 2>&1 | grep -E "^REVIEW|SCRIPT ERROR|Parse Error" >> "$OUT/review_${RES}.log" || true
   done
   python3 - "$OUT/L${n}_approved_${RES}.png" "$OUT/L${n}_candidate_${RES}.png" "$OUT/compare_L${n}_${RES}.png" <<'PY'
 import sys

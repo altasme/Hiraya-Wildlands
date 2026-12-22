@@ -42,7 +42,7 @@ Remaining VS-1 content gate (1 region, 3 habitats, 8 Beasts, 24 cards, 3–4 NPC
 | M1 done | all eight Beasts in battle, candidate review tool, Windows preset, loop audit | none | done |
 | M2 first full loop (desktop) | taming screen, party/add to party, battle result + EXP/level display; first-capture path with the kit | **DES `starter_kit.json`**, director go-ahead per step | 4–6 |
 | M3 Tamer Center | recovery screen with DES badges, healing item use, harvest + wallet entry points (feature-flag aware) | DES specs exist; director approval | 3–4 |
-| M4 R-ENG-015 fix and layout sign-off | chosen option applied, re-measured at 1640×720 and 1920×1080 | **director/DES/ART decision** | 1–2 |
+| M4 R-ENG-015 layout sign-off | option 1 applied (H-ENG-0070); DES confirmation R-ENG-021 pending | **DES confirmation** | 0 (waiting) |
 | M5 world presentation | placeholder terrain, NPC/POI markers, Cave Gate, region polish | ART tiles (not required for a placeholder) | 3–5 |
 | M6 devices | Windows run, Redmi 14C APK capture, measurements (1.2 cm Back row, frame times) | **phone + person**, APK delivery decision | 1–2 plus device time |
 | M7 content gate review | 24 cards, 3–4 NPCs, 2 POIs verified in play | DES content, ART | 2–3 |

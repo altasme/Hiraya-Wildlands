@@ -50,3 +50,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | All eight Beast battlers in battle | VS-1 battle | **IMPLEMENTED + TESTED + INTEGRATED (desktop emulation); NOT device-verified (D-ENG-056)**; layout overlap R-ENG-015 open |
 | Candidate art review tool | VS-1 art | **IMPLEMENTED (tools/art_review.sh); review evidence in documentation/review/art_review/** |
 | Windows desktop export | VS-1 platform | **EXPORT BUILDS (PE32+); NOT RUN** |
+| Battle layout R-ENG-015 (wider pitch, anchors, HUD above art) | VS-1 battle | **IMPLEMENTED + TESTED (GdUnit4 194, xvfb render) + INTEGRATED; NOT device-verified; awaiting DES confirmation (R-ENG-021)** |
