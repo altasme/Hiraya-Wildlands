@@ -31,3 +31,17 @@ Anchors for the candidates (PROPOSED, fractions of the candidate file; ART compu
 ## What ART will do with the results
 Fix only defects that stop an asset displaying correctly or meeting the agreed visual direction (director, 2026-12-22); no redesign cycle without a concrete issue. Each defect gets a row: Beast, file, cell, screenshot, severity, owner, proposed fix.
 Status of everything here: produced yes; imported no; integrated no; visually reviewed no; device-verified no.
+
+
+## Anchor method note (H-ART-0108b)
+ART's published approved table is reproduced, within 0.01 for the seven walkers, by: **pixel-weighted mean x of the opaque pixels (alpha > 127) in the lowest 3 % of opaque rows**; ground y = bottom of the opaque pixels. DES reports its own alpha measure differing by up to 0.05 (e.g. Sprigdeer 0.65 vs 0.63); the sensitivity columns show the method matters (alpha threshold 1 / lowest 6 % of rows), so ART asks DES for its exact method and does not change the published table. For the **candidates** use this method (column 5); it replaces the earlier candidate table above. Anchors for Sparkeel (eel; the lowest point is the tail tip) and Glimmerbat (flyer) are not foot positions: keep ENG/DES's existing rule for them (Glimmerbat hover per R-ENG-007).
+| Beast | Published ground x | Recomputed, approved file | Sensitivity (alpha>0 / lowest 6 %) | **Candidate ground x** | Candidate ground y |
+|---|---|---|---|---|---|
+| Sprigdeer | 0.63 | 0.63 | 0.63 / 0.62 | **0.68** | 0.979 |
+| Mudhorn | 0.52 | 0.53 | 0.52 / 0.51 | **0.58** | 0.982 |
+| Hoodfang | 0.57 | 0.58 | 0.57 / 0.55 | **0.51** | 0.982 |
+| Sailback | 0.68 | 0.67 | 0.67 / 0.63 | **0.73** | 0.979 |
+| Sparkeel | 0.7 | 0.69 | 0.70 / 0.67 | **0.04** | 0.979 |
+| Scalewall | 0.66 | 0.65 | 0.65 / 0.59 | **0.53** | 0.982 |
+| Glimmerbat | flyer rule | 0.40 | 0.40 / 0.39 | **0.47** | 0.984 |
+| Stinkbloom | 0.4 | 0.40 | 0.41 / 0.43 | **0.45** | 0.984 |
