@@ -1,0 +1,530 @@
+[
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_01/beast_ph_01__battler_v2.png",
+  "size_px": [
+   317,
+   376
+  ],
+  "bytes": 132283,
+  "sha256": "d8848a0d9568b707",
+  "size_class_h": 360,
+  "approved_original": "client/assets/beasts/beast_ph_01/beast_ph_01__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_01/beast_ph_01__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_01/beast_ph_01__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 321518,
+  "sha256": "5ddcc95325044e11",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_01/beast_ph_01__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_01/beast_ph_01__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_01",
+  "name": "Sprigdeer",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_01/beast_ph_01__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 548261,
+  "sha256": "891a4f05c102fd2e",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_01/beast_ph_01__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_01/beast_ph_01__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_02/beast_ph_02__battler_v2.png",
+  "size_px": [
+   539,
+   436
+  ],
+  "bytes": 354123,
+  "sha256": "928864aad7f02f8e",
+  "size_class_h": 420,
+  "approved_original": "client/assets/beasts/beast_ph_02/beast_ph_02__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_02/beast_ph_02__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_02/beast_ph_02__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 403046,
+  "sha256": "3ef87574de5a9051",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_02/beast_ph_02__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_02/beast_ph_02__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_02",
+  "name": "Mudhorn",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_02/beast_ph_02__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 583676,
+  "sha256": "84736636155bfd7b",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_02/beast_ph_02__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_02/beast_ph_02__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_03/beast_ph_03__battler_v2.png",
+  "size_px": [
+   323,
+   436
+  ],
+  "bytes": 208085,
+  "sha256": "2a20ec316cfb0093",
+  "size_class_h": 420,
+  "approved_original": "client/assets/beasts/beast_ph_03/beast_ph_03__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_03/beast_ph_03__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_03/beast_ph_03__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 277559,
+  "sha256": "6d48ff2a1bb91cf3",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_03/beast_ph_03__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_03/beast_ph_03__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_03",
+  "name": "Hoodfang",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_03/beast_ph_03__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 574507,
+  "sha256": "79129ce7936f890d",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_03/beast_ph_03__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_03/beast_ph_03__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_04/beast_ph_04__battler_v2.png",
+  "size_px": [
+   533,
+   376
+  ],
+  "bytes": 228790,
+  "sha256": "06ad6bf1292200bf",
+  "size_class_h": 360,
+  "approved_original": "client/assets/beasts/beast_ph_04/beast_ph_04__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_04/beast_ph_04__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_04/beast_ph_04__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 255369,
+  "sha256": "0c71355591a9cc5c",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_04/beast_ph_04__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_04/beast_ph_04__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_04",
+  "name": "Sailback",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_04/beast_ph_04__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 525636,
+  "sha256": "f4b555d4485cfce5",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_04/beast_ph_04__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_04/beast_ph_04__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_05/beast_ph_05__battler_v2.png",
+  "size_px": [
+   566,
+   436
+  ],
+  "bytes": 210563,
+  "sha256": "8ad7363b8fff7bcc",
+  "size_class_h": 420,
+  "approved_original": "client/assets/beasts/beast_ph_05/beast_ph_05__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_05/beast_ph_05__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_05/beast_ph_05__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 263091,
+  "sha256": "5dfd1ed8dd67850d",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_05/beast_ph_05__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_05/beast_ph_05__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_05",
+  "name": "Sparkeel",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_05/beast_ph_05__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 512490,
+  "sha256": "10ea540dd4f60dde",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_05/beast_ph_05__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_05/beast_ph_05__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_06/beast_ph_06__battler_v2.png",
+  "size_px": [
+   602,
+   436
+  ],
+  "bytes": 410606,
+  "sha256": "d7f2fd152805d3d3",
+  "size_class_h": 420,
+  "approved_original": "client/assets/beasts/beast_ph_06/beast_ph_06__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_06/beast_ph_06__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_06/beast_ph_06__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 339998,
+  "sha256": "46599768e03b2d16",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_06/beast_ph_06__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_06/beast_ph_06__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_06",
+  "name": "Scalewall",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_06/beast_ph_06__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 315221,
+  "sha256": "8293cb5d11fcab05",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_06/beast_ph_06__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_06/beast_ph_06__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_07/beast_ph_07__battler_v2.png",
+  "size_px": [
+   672,
+   496
+  ],
+  "bytes": 325804,
+  "sha256": "083b2de6c402d08c",
+  "size_class_h": 480,
+  "approved_original": "client/assets/beasts/beast_ph_07/beast_ph_07__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_07/beast_ph_07__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_07/beast_ph_07__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 255109,
+  "sha256": "23e6eca7775539e8",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_07/beast_ph_07__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_07/beast_ph_07__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_07",
+  "name": "Glimmerbat",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_07/beast_ph_07__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 230370,
+  "sha256": "5ae91be006d1207a",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_07/beast_ph_07__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_07/beast_ph_07__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "kind": "battler",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_08/beast_ph_08__battler_v2.png",
+  "size_px": [
+   365,
+   496
+  ],
+  "bytes": 223727,
+  "sha256": "0e6847d3f6d86b9e",
+  "size_class_h": 480,
+  "approved_original": "client/assets/beasts/beast_ph_08/beast_ph_08__battler.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_08/beast_ph_08__battler_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "kind": "portrait",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_08/beast_ph_08__portrait_v2.png",
+  "size_px": [
+   512,
+   512
+  ],
+  "bytes": 287614,
+  "sha256": "ac533f659f0759f2",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_08/beast_ph_08__portrait.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_08/beast_ph_08__portrait_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ },
+ {
+  "beast": "beast_ph_08",
+  "name": "Stinkbloom",
+  "kind": "card",
+  "candidate_file": "documentation/art/production_pilot/batch1/beast_ph_08/beast_ph_08__card_v2.png",
+  "size_px": [
+   512,
+   720
+  ],
+  "bytes": 547431,
+  "sha256": "1e160b44f201356f",
+  "size_class_h": null,
+  "approved_original": "client/assets/beasts/beast_ph_08/beast_ph_08__card.png",
+  "proposed_test_destination": "client/assets/_candidates/beast_ph_08/beast_ph_08__card_v2.png",
+  "status": {
+   "produced": true,
+   "imported": false,
+   "integrated": false,
+   "visually_reviewed": false,
+   "device_verified": false
+  }
+ }
+]
