@@ -216,6 +216,10 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0066 — 2026-12-22 — PS-1 answered: three starters (D-DES-054)
+- Changed: `prototype_requirements.md` (F1, §1.2, §5 D-1, §8), D-DES-054, From-DES lines in engineering.md and art.md
+- NOT done: PS-2, PS-3, PS-4 open; NPC visual briefs for ART (R-ART-034 item 2) not written
+
 ### H-DES-0065 — 2026-12-22 — Playable-prototype requirements (D-DES-053)
 - Task: authoritative requirements for starter selection, first area, habitat encounters, NPC Tamer battles
 - Changed: new `documentation/design/prototype_requirements.md`; D-DES-053; "From DES" line in `handoff/engineering.md`
