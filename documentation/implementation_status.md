@@ -61,3 +61,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | World art (PH_ overworld) in the world scene | VS-1 browser prototype | **IMPLEMENTED, checked in Chromium (local web build); ambient effects not done; NOT device-verified (D-ENG-066)** |\n
 | Beast portrait/card in Collection, logo on account screens | VS-1 browser prototype | **IMPLEMENTED, checked in Chromium (local); card placement PROPOSED; NOT device-verified (D-ENG-066)** |\n
 | Permanent staging host package + browser E2E | VS-1 browser prototype | **PACKAGE VERIFIED IN CONTAINER (compose first run, health, restart, backup/restore drill, E2E 13/13); NO PERMANENT HOST (KI-ENG-062); HTTPS/real VPS/phone untested (D-ENG-069, H-ENG-0088)** |
+| Windows playtest ZIP | VS-1 browser prototype | **BUILT; verified on Linux (extract, first run, restart persistence, E2E 13/13); WINDOWS UNTESTED (KI-ENG-065); local only, no payments (D-ENG-071, H-ENG-0093)** |

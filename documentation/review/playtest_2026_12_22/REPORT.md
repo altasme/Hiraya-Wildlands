@@ -42,6 +42,7 @@ Zero uncaught page errors; zero websocket drops; every API call 2xx in the main 
 - **PT-12 [VERIFIED] Guest has no identity.** Tamer name and starter choice are never shown or offered (the starter is fixed). Fine for a demo, confusing as a first experience.
 
 **Low**
+- **PT-17 [VERIFIED once, found later while testing the ZIP] An NPC Tamer can ambush a brand-new player.** Walking west along the start row (y 51) made PH_Scout (L4 Beast Ph 08 + L4 Beast Ph 02) challenge a level-1 starter in 3 of 5 later runs that took that route; the screen looks like a wild encounter but the player cannot reasonably win. DES: confirm NPC placement/sight and the first-session difficulty; ENG: no change made.
 - **PT-13 [VERIFIED]** Boot screen: default grey background, small logo, "Entering the demo..."; first paint of the world takes about 10 s in this software-GL run (real devices unmeasured; hosted first load is about 24 MB).
 - **PT-14 [VERIFIED]** "Reserve ..." caption with nothing beneath it; "Not now" wording does not say the encounter stays pending (the world later says it does).
 - **PT-15 [OBS]** Tamer sprite is a grey placeholder figure facing left/away; no audio; no ambient effects (known: PH_ art, no audio).

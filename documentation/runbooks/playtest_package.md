@@ -1,0 +1,13 @@
+# Windows playtest ZIP (ENG, D-ENG-071)
+Purpose: a self-contained local build the director can extract and play on Windows with no installs, no Docker and no hosting. Local prototype only: nothing is deployed, no payments (sandbox stub, all flags off), no accounts needed (guest entry).
+
+Build (ENG machine, from the repository root, after exporting the Web build to `build/web`):
+```bash
+sh tools/playtest_package/build.sh build/web build/playtest
+```
+Output: `build/playtest/HirayaWildlands_Playtest_<commit>.zip` and `.zip.sha256`. Contents: `web/` (Godot export), `app/` (server source, `data/`, `pg` and `ws`, web server, `launcher.mjs`), `runtime/node` (Windows Node.js, checksum-verified against nodejs.org), `runtime/pgsql` (EDB PostgreSQL 16 Windows binaries, trimmed to bin/lib/share; EDB publishes no checksum, the SHA-256 seen is written into BUILD_INFO.txt), `START_GAME.bat`, `STOP_GAME.bat`, `START_HERE.txt`, `WINDOWS_FIRST_RUN_CHECKLIST.txt`, `BUILD_INFO.txt`, `LICENSES.txt`. The ZIP is not committed (about 114 MB) and is not uploaded anywhere.
+
+How it runs: `launcher.mjs start` creates `userdata/` (config with generated secrets, PostgreSQL data, logs) on first run, initialises PostgreSQL (`initdb`, scram auth), creates the `hiraya` database and `hiraya_app` role, applies all migrations, starts the API, realtime gateway and web server, all bound to 127.0.0.1 (`BIND_HOST`), ports 18080 web / 18000 api / 18001 realtime / 15432 postgres (editable in `userdata/config.json`), waits for health, opens the browser. Ctrl+C, closing the window or `STOP_GAME.bat` stops everything (database with `pg_ctl stop -m fast`). Progress persists in `userdata/`; delete it (game stopped) to reset.
+
+Verified by ENG (Linux, 2026-12-22, same launcher and scripts, system PostgreSQL 16 instead of the Windows binaries, run as a non-root user): clean extraction, SHA-256 check, first-run initialisation and 20 migrations, start/stop/restart with data kept (account, Beasts, grant rows), second start skips setup, double start detected, port conflict reported, Ctrl+C shutdown leaves no processes, all four ports bound to 127.0.0.1, no password or secret text in the logs, feature flags all off, browser E2E 13/13 against the extracted package (`documentation/review/playtest_package/`).
+NOT verified (no Windows machine): any Windows behaviour: `.bat` files, SmartScreen, `node.exe`/`postgres.exe` starting, `initdb` and `pg_ctl` on Windows, `taskkill`, `cmd /c start`, Firewall prompts, antivirus, a missing Visual C++ runtime, Windows paths with spaces. Use `WINDOWS_FIRST_RUN_CHECKLIST.txt` for the first real run.
