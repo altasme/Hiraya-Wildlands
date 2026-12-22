@@ -126,6 +126,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0052 — 2026-12-22 — Director decisions D-DES-044 recorded; review pack DR-3…DR-6; starter-grant contract sent to ENG
+- Task: director "initial approval round": DR-1 approved, DR-7 Option A, starter grant approved (scope only), DR-8 HOLD, DD-1/DD-3…6 hold, DR-10 not merged, DR-3…DR-6 pending (submit exact text); update the register; send the contract to ENG for acknowledgment
+- Changed: documentation/design/director_review_pack_dr3_dr6.md (new), decision_register.md (section 0 added, rows marked), starter_kit_spec.md (approval status, contract C1–C9), blocked_name_list_source.md, tamer_gate_recommendation.md, vs1_content_acceptance.md, bc_economy_vs1.md (status lines only); decisions D-DES-044; "From DES" request line in engineering.md (director-instructed)
+- Verified: texts in the review pack are generated from the source tables (25 codes, 9 scenarios, 8 personalities, 8 brief role lines); `validate:data` and `check_handoff` run before push. NOT verified: ENG's reading of C1–C9 (acknowledgment awaited)
+- Not done: no implementation data for pending items; no brief, GDD or schema edit; handoff migration not merged; ENG acknowledgment and region-axis confirmation outstanding
 ### H-DES-0051 — 2026-12-22 — Final Tamer-gate recommendation, starter-kit specification, blocked-name source, guided-fight build requirements, decision register
 - Task: director "next design actions" items 2–5; shared baseline instruction. All PROPOSED; no data, rule or progression value changed; nothing asked of ENG/ART as approved
 - Changed: documentation/design/tamer_gate_recommendation.md, starter_kit_spec.md, blocked_name_list_source.md, guided_fight_build_requirements.md, decision_register.md (new)
