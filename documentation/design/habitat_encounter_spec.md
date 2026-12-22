@@ -122,4 +122,4 @@ Decisions still needed from the director (nothing resolved or withdrawn here):
 Reason for the recommendation: without 1–3 the Sprigdeer starter loses almost all of its first ten fights (simulation: 9.8 losses against about 3–4 with them). If the director declines any of 1–3, the exact reversal values are in `browser_first_rulings.md` §2 and ENG switches the layer off by data. Until the director answers, the current build and data stand unchanged.
 
 ## 12. Remaining director decisions from this specification
-E-1 and E-2 are decided (D-DES-068). Remaining: KI-DES-051 items DD-2a to DD-2e, presented one by one in `ki_des_051_decision_pack.md`.
+E-1, E-2 (D-DES-068) and KI-DES-051 DD-2a to DD-2e (D-DES-070) are decided. Open: ENG verification of the bridge change (HE-1 bridge part).

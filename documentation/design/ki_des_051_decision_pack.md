@@ -1,6 +1,6 @@
 # KI-DES-051 decision pack: DD-2a to DD-2e, one by one (DES, D-DES-068)
 
-Owner: DES. 2026-12-22. For the director's review. **Status of all five: NOT YET APPROVED by the director's latest instruction. DES changes nothing in data, code or records until each is decided.** The older records (D-DES-041, D-DES-046) say they were approved and applied; the director's position is that they are not yet approved, so this pack presents them as open and the current build as running on unconfirmed values (flagged). Every number is from DES simulation on the real engine (600 simulated accounts, `starter_parity.md` §5 and §10); **no human playtest**. All values are PROPOSED, none is CLIENT-APPROVED. No decision here touches DD-1, taming, the Warden gate rules, texts or art.
+Owner: DES. 2026-12-22. For the director's review. **DIRECTOR DECISION 2026-12-22 (D-DES-070): APPROVE ALL AS RECOMMENDED, for the VS-1 build. DD-2b, DD-2c and DD-2d are approved dependent on DD-2a. The wording quoted under each item as "Exact wording" is the approved text. The sentence below was written before the decision and is kept as history: until the decision, DES changed nothing.** *(Earlier status: NOT YET APPROVED.)* The older records (D-DES-041, D-DES-046) say they were approved and applied; the director's position is that they are not yet approved, so this pack presents them as open and the current build as running on unconfirmed values (flagged). Every number is from DES simulation on the real engine (600 simulated accounts, `starter_parity.md` §5 and §10); **no human playtest**. All values are PROPOSED, none is CLIENT-APPROVED. No decision here touches DD-1, taming, the Warden gate rules, texts or art.
 
 ## Overview and dependencies
 | Item | Needs | Independent of |
@@ -52,5 +52,8 @@ Order to decide: a first, then b, c, d, e. Rejecting a changes the answers to b,
 - **If not approved (i.e. the director wants two-Beast fights):** DES specifies the rule, ENG builds it, DES re-runs the starter and NPC studies; this reopens balance work and is not in the VS-1 build.
 - **DES recommendation: approve.**
 
-## What DES needs back
+## Director decision (2026-12-22, D-DES-070)
+DD-2a APPROVED · DD-2b APPROVED (dependent on DD-2a) · DD-2c APPROVED (dependent on DD-2a) · DD-2d APPROVED (dependent on DD-2a) · DD-2e APPROVED. Approved for the VS-1 build on simulation evidence only (600 simulated accounts); the real player experience must be evaluated in the first external playtest, and the metrics are kept as playtest validation targets (`playtest/vs1_playtest_plan.md` §8b). Not CLIENT-APPROVED.
+
+## What DES needed back (history)
 Yes or no for each of DD-2a, DD-2b, DD-2c, DD-2d, DD-2e. Until then no data, code or record changes; ENG keeps the current build. A single "approve all as recommended" is enough if you prefer.

@@ -97,6 +97,18 @@ Reports (DES): a one-page summary per tester and a pooled table matching §3. Pr
 | Cultural concern raised by a tester | flag to the director, `[VERIFY]` the source, change text if needed |
 Exit criteria are met when: 3 outside testers complete the loop (one on each platform at least once), reconciliation runs clean after each session, the combat automated tests pass, and no S0/S1 remains open.
 
+## 8b. DD-2 validation targets (D-DES-070)
+DD-2a to DD-2e are director-approved for VS-1 on **simulation evidence only** (600 simulated accounts, DES engine runs). The numbers below are **targets to check in the first external playtest, not proof of balance.** A metric outside its band for 3 of 5 testers follows the §8 rules (open or update a KI, propose a value change, the director approves).
+| Target (simulation value) | Playtest band | Source |
+|---|---|---|
+| First guided fight won by the player (100 % in all three starter paths) | at least 4 of 5 testers win it within the 3 attempts | `starter_parity.md` §5 |
+| Losses in the first ten wild fights: Sprigdeer 3.2, Mudhorn 4.2, Hoodfang 3.8 | each starter's average between 2 and 6; no starter more than 2 above another | §5 |
+| Longest loss streak in the first ten: 2.4 / 3.1 / 2.9 | at most 4 for 4 of 5 testers | §5 |
+| Median wild encounters to level 3: 3; to level 5: 7–8 | to level 3 within 2–6; to level 5 within 5–12 | §5 |
+| Warden first-attempt win at the recommended level 7: about 50 % (L6 24 %, L8 72 %, L9 91 %) | pooled 30–60 % at level 7 (rule in §8: below 30 % or above 70 % changes the hint or gate) | §10.3 |
+| Every wild habitat encounter shows exactly one Beast (DD-2e) | 100 % of observed encounters | `habitat_encounter_spec.md` §4 |
+| Tester perception: first hour felt fair for the chosen starter (survey) | no starter rated clearly worse than the others | `vs1_survey.md` |
+
 ## 9. Desk test (can run now, before a playable build)
 **Status 2026-12-21:** partly run by DES alone: see `desk_test_report.md` (ID, value, wording and pacing checks done; the two-person checks are still open).
 Using `tools/balance_sim` and `documentation/design/ux/`: (1) walk the six flows with a non-team reader against the wireframes; (2) read the quest chain aloud; (3) have two people play a paper battle with the cards table to check readability; (4) check the BC/potion/capsule arithmetic with real R ratios. Output: S2/S3 issues only; no exit-criteria credit.
