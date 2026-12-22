@@ -517,6 +517,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0139 — 2026-12-22 — V1 Concept Validation executed and stopped (8 concepts, 9 credits)
+- Director authorised V1 only (8 images, expected 12, hard cap 15). Generated 9 jobs (8 kept, 1 rejected hub retry), **9 credits spent, 144 left**, yield 89 percent, retry factor 1.125 (small sample). Files and prompts in `documentation/art/concepts/v1_premium/`; report `V1_REPORT_v1.md` (Tamer Center silhouettes A/B/C for selection, four habitat concepts, landmark frame, observations, revised V2 estimate, dependencies).
+- Findings: premium finish achieved at concept level; "push simpler" not met (too detailed for 64 px and mobile); river bridge off-family; concepts are scenic, not the game camera. PW-D1 now has concrete cases. Selection and V2 await the director. Generation stopped.
+- Not done: V2, P1-P4, any other generation, integration, ENG request. `decisions.md` unchanged. Handoff drafts uncommitted.
+
 ### H-ART-0138 — 2026-12-22 — Style Guide v2 approved (D-ART-076); premium production estimate (docs only, 0 credits)
 - Director gave final approval of `PAINTED_WORLD_STYLE_GUIDE_v2.md`; recorded as D-ART-076 and the guide's status line updated (palettes, bands and technical targets stay PROPOSED). Production on hold; 153 credits reserved.
 - New `documentation/art/PREMIUM_PRODUCTION_ESTIMATE_v1.md` (PROPOSED, not a stage): V1 concept validation (8 images, 10 / 12 / 15 credits), V2 in-engine slice (8, 10 / 12 / 15), P1-P4 environment (46 images, 54 / 68 / 88), environment total 74 / 92 / 118. With the earlier-plan items outside it (Tamer S1, NPC sprites, backdrops, 22 / 28 / 36) the combined 96 / 120 / 154 exceeds 153 at the maximum factor. Lists technical dependencies (PW-E1..E8 ENG, PW-D DES), retry risks, unmeasured yield and per-resolution cost, and budget levers. Recommends authorising V1 only if the director proceeds.
