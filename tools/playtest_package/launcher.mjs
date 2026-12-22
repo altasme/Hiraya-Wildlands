@@ -140,7 +140,7 @@ async function start() {
   startPostgres();
   await prepareDatabase();
   const db = `postgres://hiraya_app:${cfg.appPassword}@127.0.0.1:${cfg.ports.postgres}/hiraya`;
-  const common = { DATABASE_URL: db, ACCESS_TOKEN_SECRET: cfg.tokenSecret, TRUST_PROXY: "1", PAYMENT_PROVIDER: "sandbox", SANDBOX_WEBHOOK_SECRET: cfg.sandboxSecret, NODE_ENV: "production", SANDBOX_PAYMENTS: "" };
+  const common = { DATABASE_URL: db, ACCESS_TOKEN_SECRET: cfg.tokenSecret, BIND_HOST: "127.0.0.1", PAYMENT_PROVIDER: "sandbox", SANDBOX_WEBHOOK_SECRET: cfg.sandboxSecret, NODE_ENV: "production", SANDBOX_PAYMENTS: "" };
   say("Starting the game services...");
   children = [
     startChild("api", [join(APP, "server", "apps", "api", "src", "main.ts")], { ...common, PORT: String(cfg.ports.api) }, APP),
