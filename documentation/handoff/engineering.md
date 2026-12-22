@@ -145,6 +145,8 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0086 — 2026-12-22 — Staging database reset (director: "Reset staging DB")
+Staging database `hiraya_live` (inside the ENG container only; not the repo, not any real account store) was dropped and rebuilt from the 19 migrations: all 22 old guest accounts and their data are gone. A dump of the old data was kept in the ENG scratchpad only. The prototype-only capsule trigger (3 Essence Capsules per starter Beast, stand-in for the missing starter kit, R-ENG-019) was re-applied; one guest who arrived during the reset gap got the same 3 capsules by hand. Nothing in the repository changed. API, realtime and relay are up; `/api/health` through the hosted URL is ok.
 ### H-ENG-0085 — 2026-12-22 — Server items decided by the director and done (KI-ENG-060): address trust, signup cap, guest domain, guest cleanup
 **Implemented + vitest (+7 cases, 470 -> 477 server tests incl. DB) + live on staging. Director's four answers: socket address (recommended), cap + IPv6 /64, reserve guest domain, delete after 14 days.**
 - **Address trust:** the API believes only `CF-Connecting-IP` (when `TRUST_PROXY=1`), otherwise the connection address; `X-Forwarded-For` is never read (`accounts/client_address.ts`). Caddy now sets `CF-Connecting-IP` from `{client_ip}`; `serve.ts` sets it from the socket unless `TRUST_FORWARDED=1`. Consequence to know: on a host with no proxy that sets it, all visitors would share one address bucket.
