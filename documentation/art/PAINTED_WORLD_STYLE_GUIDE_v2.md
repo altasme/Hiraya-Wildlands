@@ -3,8 +3,9 @@
 | Field | Value |
 |---|---|
 | Owner | ART |
-| Date | 2026-12-22 (H-ART-0136) |
+| Date | 2026-12-22 (H-ART-0136; clarified H-ART-0137) |
 | Status | **PROPOSED, submitted for final director approval.** It is not approved until the director says so. v1 (`PAINTED_WORLD_STYLE_GUIDE_v1.md`) is kept unchanged as history; this v2 is the consolidated revision. |
+| Clarifications after approval of direction (H-ART-0137) | §4.3 luma bands now non-overlapping; §1.2 tests split asset vs scene level; §7.1 gameplay footprint vs visual sprite and overhang. Direction approved by the director 2026-12-22; **final document approval still pending**. |
 | What this revises | v1 plus the director's review (2026-12-22): aligned with the painted-world direction subject to the revisions below, and a new quality benchmark. All of it is listed in §0.2. |
 | Production | **On hold.** No images, no assets, no O1-O5, no credits spent. The 153 remaining credits are reserved until the director separately authorises a specific production stage. |
 | Builds on | `style_guide.md`, `world_art_bible.md`, `environment_art_standards.md`, `OVERWORLD_ENVIRONMENT_PLAN_v1.md`, `BROWSER_PRODUCTION_PLAN_v1.md`, `DIRECTOR_REVIEW_COMPANION_v1.md`. |
@@ -49,15 +50,17 @@ Renumbering: v1 §1-§11 map to v2 §1-§15 as laid out here; v1 stays available
 | Polish | seamless tiles and transitions, no placeholder-looking shapes, consistent edge quality, no scale mistakes |
 
 ### 1.2 How quality will be judged (NEW, PROPOSED review tests)
-Applied to any painted sample before it is called good; failing any one is reported as a failure:
-1. **Three-second thumbnail test:** a blurred screenshot reads as the right habitat and the right focal point.
-2. **Silhouette test:** each landmark and prop reads as a black shape at 64 px.
-3. **Greyscale test:** walkable, blocked and water remain distinguishable (§4).
-4. **Colour-vision test:** simulated deuteranopia keeps the same reading.
-5. **Phone-size test:** at about 6 inch the player can answer the six readability questions (§4.1).
-6. **Side-by-side test with the approved Beast portraits:** no clash of palette, edge quality or finish.
-7. **Director review of a real in-engine screenshot** (not a flat mockup): required before any set is called validated.
-These are proposed criteria, not measurements; no painted environment asset exists yet, so **no quality claim can be made today**.
+Failing any applicable test is reported as a failure. Tests are split by level; no painted asset exists yet, so **no quality claim can be made today**.
+| # | Test | Asset level (single prop, tile, landmark, sprite) | Scene level (assembled in-engine view) |
+|---|---|---|---|
+| 1 | Three-second thumbnail: blurred image reads as the right habitat and focal point | not applicable | **required** |
+| 2 | Silhouette: reads as a black shape at 64 px | **required** | scene check only for landmark distinctness |
+| 3 | Greyscale: walkable, blocked and water stay distinguishable | tile/prop checked against its class band (§4.3) | **required** |
+| 4 | Colour-vision (simulated deuteranopia) | **required** for water, state and rim cues | **required** |
+| 5 | Phone-size (about 6 inch): the six readability questions (§4.1) | legibility of the asset's key shapes | **required** (the six questions apply to scenes) |
+| 6 | Side by side with approved Beast portraits: no clash of palette, edge quality or finish | **required** | optional spot check |
+| 7 | **Director review of a real in-engine screenshot** (not a flat mockup) | not sufficient alone | **mandatory** before any set is called validated |
+Assets must pass their asset-level tests before being placed in a scene; scenes must pass the scene-level tests and test 7 before validation. Test 7 and the director review are retained for every set.
 
 ### 1.3 Priority rule when goals conflict (NEW, PROPOSED)
 Gameplay readability first, then mobile and browser performance, then richness. A beautiful scene that makes navigation unclear fails (existing standard). "Premium" is achieved by composition, lighting and silhouette, not by adding detail.
@@ -126,7 +129,15 @@ Mean luma (0.2126 R + 0.7152 G + 0.0722 B on displayed sRGB values, not linearis
 Findings: hub paving is the brightest area and competes with the Tamer; road (66) is barely lighter than forest ground (60), short of the 10-15 % rule; water (58) and forest (60) are separated only by hue; blocked rock (38) is correctly darkest.
 
 ### 4.3 Proposed value targets for the painted set (NEW, PROPOSED, to be validated)
-Ordering lightest to darkest per habitat: **path > open ground > roadside decals > blocked obstacles > deep water / void**, with landmarks carrying the strongest local contrast. Luma bands: path 62-72, open ground 48-58, obstacles 25-40, deep water 30-42, hub paving at most 70. Water and forest ground must differ by at least 12 luma points **and** in hue. `[VERIFY]` on a real phone panel.
+Ordering lightest to darkest per habitat, with **non-overlapping bands** so the hierarchy holds: **path > open ground > shallow water > blocked obstacles > deep water / void**, with landmarks carrying the strongest local contrast (a landmark may exceed its class band locally, never the path band).
+| Class | Proposed luma band | Note |
+|---|---|---|
+| Walkable path | 62-72 (hub paving at most 70) | at least 10 points above adjacent open ground |
+| Open ground | 52-58 | quietest walkable value |
+| Shallow water (walkable only if DES says so) | 42-48 | separated from ground by hue, a foam or stone rim and a defined edge, not value alone |
+| Blocked obstacles | 30-40 | darkest solid class a player must read as "blocked"; hard value edge plus base shadow |
+| Deep water / void | 18-28 | darker and cooler than every obstacle that borders it |
+Bands are separated by at least 2 points; where a boundary borders another class, aim for 6 or more. Water vs forest ground differ by at least 12 points (deep) and in hue; shallow water relies on hue, rim and edge, and must pass the greyscale test by its rim. All bands are **PROPOSED, measured nowhere on painted art**; `[VERIFY]` on a real phone panel. (v2 first draft had obstacles 25-40 overlapping deep water 30-42; corrected here.)
 
 ### 4.4 Tests (EXISTING method, extended, PROPOSED)
 5-second readability, greyscale, simulated deuteranopia, phone-size preview; failure on any is a failed scene. Water must stay readable in greyscale (value and a rim or foam edge, not hue alone). Text and signage in the world must remain legible at phone size (§10).
@@ -167,8 +178,11 @@ Any extra set-dressing landmark (for example a notable tree or rock formation) i
 **Purpose (from DES, `ux/trainer_center.md` as written; ART does not decide function):** the Center is where Beasts recover and where Healing Potion and Beast Candy are sold; defeat returns the player to the last Tamer Center visited. Exterior only in art; the screen opens on interaction.
 **Direction:** an **original, iconic fantasy institution** suited to its purpose (care, recovery and return), its surroundings (the hub) and the world identity (§2); it should not read as a generic or franchise building. The visual idea to explore: a **sanctuary of care and return**: a welcoming, memorable silhouette with a clear crowning element (a luminous beacon or lantern-like feature the player can see from the roads), carved pale stone grounded by living wood and growth, with a legible entrance and a calm, safe feeling.
 **Brief (proposed constraints):**
-- Readable from all hub roads; the entrance (46,50) clear and obvious; the building is the brightest *landmark* but not brighter than the hub's readability rules allow (§4.3).
-- Keep the DES footprint of 4 x 3 tiles (x44-47, y47-49, 256 x 192 px) and the **roof-taper invariant** (D-DES-062: upper roof opaque only at x <= 46 in rows y44-46; eaves in rows 47-50 at most 2 tiles west and 1 east; row 50 and the entrance clear). **If an iconic silhouette needs a larger footprint, that is a DES decision (§15), not an ART assumption.**
+- Readable from all hub roads.
+- **Gameplay footprint vs visual sprite (distinguished):** the **DES-approved gameplay footprint** is 4 x 3 tiles (x44-47, y47-49, 256 x 192 px), entrance (46,50). It defines what blocks movement and is **not changed by ART**. The **visual sprite** may be larger than the footprint (roof, beacon, eaves, growth) as **overhang** drawn over non-blocking tiles; overhang is purely visual and never defines or alters collision. The current placeholder sprite is 448 x 384 px.
+- **Permitted overhang (PROPOSED, bounded by the roof-taper invariant, D-DES-062, unchanged):** above the footprint, roof and beacon may rise into rows y44-46 but are opaque only at x <= 46 there; eaves in rows 47-50 extend at most 2 tiles west and 1 east of the footprint; row 50 and the entrance tile stay clear and unobscured. Nothing outside those limits is permitted without DES approval. Sprite size, anchor and sort point must be agreed with ENG (`[E]`).
+- **If an iconic silhouette needs more than this** (a wider footprint, or overhang beyond the taper), that is a DES decision (PW-D1), not an ART assumption.
+- The building is the brightest landmark but not brighter than the readability rules allow (§4.3); entrance obvious from all hub roads.
 - Name on signage in English ("Tamer Center", §10); no cross, religious or franchise symbol; no round-emblem-on-red-roof pattern.
 - Material and silhouette options to explore at concept stage (not authorised): three concept silhouettes that differ in overall shape, not in detail, judged by the silhouette and thumbnail tests (§1.2).
 - Painted building may be taller than its footprint via roof or beacon layers, subject to the invariant above and to ENG's layering (`[E]`).
@@ -220,7 +234,7 @@ A scene fails if it breaks any two checks.
 
 ### 12.1 Asset requirements (EXISTING / DERIVED)
 - 64 px logic grid; terrain atlas tiles of 64 px with a 2 px extruded gutter (pitch 68, current ENG reader supports it); transitions as feathered overlays; `world_ph__`-style naming and validator rules (`^[a-z0-9]+(?:_[a-z0-9]+)*__...`, a `_licenses.md` row per file).
-- The painted kit plan is **30 images in stages O1-O5** (`OVERWORLD_ENVIRONMENT_PLAN_v1.md`; 35 / 46 / 60 credits), **all unauthorised**. **Caveat (NEW, honest):** those estimates were sized for the earlier "simpler" kit; a premium bar, bespoke landmarks and a concept-first validation step may need more images, higher resolution, more retries or a different budget. **They have not been re-estimated here.** A re-estimate would be the next step only if the director asks for it.
+- The painted kit plan is **30 images in stages O1-O5** (`OVERWORLD_ENVIRONMENT_PLAN_v1.md`; 35 / 46 / 60 credits), **all unauthorised**. **Caveat (NEW, honest):** those estimates were sized for the earlier "simpler" kit; a premium bar, bespoke landmarks and a concept-first validation step may need more images, higher resolution, more retries or a different budget. **They have not been re-estimated here.** Director: the estimates must be reconsidered against the premium benchmark **before any stage is authorised**; all 153 credits remain reserved. A re-estimate would be the next step only if the director asks for it.
 - Replacement rule: painted assets replace placeholders one-for-one keeping ids, sizes, anchors and the art-layer data, so ENG's integration does not change. Hero landmarks (Tamer Center, gate) may need new sizes, which require an agreed change.
 - Each asset records: source, method, licence, size, anchor, sort point and status (concept-selected, produced, imported, integrated, visually validated, device-verified: kept separate).
 
