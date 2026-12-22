@@ -374,6 +374,15 @@
 - Next: ENG-009
 
 
+### H-ART-0101 — 2026-12-22 — Scalewall production-art pilot: candidate battler, checks, ENG export spec (0 credits)
+- Director: B-3 reader test deferred (stays OPEN / NOT VERIFIED, kept in the acceptance checklist); next milestone is the Scalewall production pilot (Candidate A, Face 2, class M). No overwrite of approved Scalewall/Mudhorn, no import/integration, no VFX, other seven not started, no credits without a quote, drafts uncommitted.
+- Created: `documentation/art/production_pilot/scalewall/` with `beast_ph_06__battler_v2.png` (602x436, RGBA, silhouette 420 = class M), `make_production_battler.py`, `make_pilot_review.py`, review sheets (fullsize, display_size, backgrounds, edges, vs_concept), `scalewall_pilot_checks_v1.json`, `SCALEWALL_PRODUCTION_PILOT_v1.md` (export spec, concept comparison, effort estimate). Decision D-ART-056.
+- Evidence: checks pass (one component, no islands, 8 px transparent padding, 0 magenta edge px; an initial alpha-haze fault was found and fixed); production vs concept overlap 0.997, colour diff mean 6.1/255, no repainting; eye glow 37/26/17 px at Front/Mid/Back nominal heights.
+- Credits: 0; spent 32 of 185; 153 left.
+- Status: production CANDIDATE only. Not approved, not imported, not integrated, not Godot-import-checked, not device-verified. Display sizes and backdrops nominal/PROPOSED.
+- Not done: portrait/card for the redesign, painter's cleanup (unestimated), ENG import, in-build or Redmi 14C check, other seven Beasts, VFX, B-3.
+- Next: director review; then repeat the pipeline on the seven if approved.
+
 ### H-ART-0100 — 2026-12-22 — Sailback restored to Variant A (0 credits)
 - Director: switch Sailback back to Variant A (prominent sail is core identity); keep the 64 px overlap as a known consideration; include Sailback in the independent readability review; no credits or new variants; other seven selections unchanged; concept-direction only.
 - Changed: `readability/make_phase2_review.py` (04 pick), regenerated `phase2_*` sheets, metrics and small-size sheet, `phase2/selected/` (04 = A + expression pass, B moved to `selected/superseded/`), `phase2_concept_selection_v1.md`, reader-test README note. Decision D-ART-055.

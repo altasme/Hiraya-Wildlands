@@ -1,0 +1,94 @@
+{
+ "file": {
+  "name": "beast_ph_06__battler_v2.png",
+  "size_px": [
+   602,
+   436
+  ],
+  "mode": "RGBA",
+  "silhouette_h_px": 420,
+  "silhouette_w_px": 586,
+  "padding_px": 8,
+  "bytes": 410606
+ },
+ "checks": {
+  "border_8px_fully_transparent": true,
+  "size_class_M_silhouette_420": true,
+  "mode_RGBA_8bit": true,
+  "opaque_components": 1,
+  "stray_islands_lt_100px": 0,
+  "any_alpha_components": 1,
+  "semi_transparent_px": 7974,
+  "ring_to_boundary_ratio": 1.22,
+  "edge_colour_mean_abs_diff_to_nearest_solid_p95": 59.4,
+  "edge_colour_mean_abs_diff_to_nearest_solid_mean": 10.5,
+  "magenta_tinted_edge_px": 0,
+  "very_bright_semi_transparent_px": 480,
+  "colour_under_zero_alpha_px": 0
+ },
+ "colour": {
+  "bright_orange_share": 0.0028,
+  "orange_hued_any_brightness": 0.244,
+  "low_sat_grey": 0.338,
+  "very_dark": 0.336
+ },
+ "vs_concept": {
+  "concept_native_px": [
+   1440,
+   1032
+  ],
+  "production_px": [
+   586,
+   420
+  ],
+  "alpha_iou": 0.997,
+  "concept_area_vs_production_area": 0.9992,
+  "mean_abs_colour_diff_interior": 6.13,
+  "p95_colour_diff_interior": 21.3,
+  "mean_luma_concept": 73.1,
+  "mean_luma_production": 73.2
+ },
+ "display_size_readability": {
+  "file 1:1 (420)": {
+   "silhouette_px": [
+    586,
+    420
+   ],
+   "eye_glow_area_px": 82,
+   "nominal_cm": 2.73
+  },
+  "device floor Front 284": {
+   "silhouette_px": [
+    396,
+    284
+   ],
+   "eye_glow_area_px": 37,
+   "nominal_cm": 1.85
+  },
+  "device floor Mid 231": {
+   "silhouette_px": [
+    322,
+    231
+   ],
+   "eye_glow_area_px": 26,
+   "nominal_cm": 1.5
+  },
+  "mockup Front 240": {
+   "silhouette_px": [
+    335,
+    240
+   ],
+   "eye_glow_area_px": 27,
+   "nominal_cm": 1.56
+  },
+  "device floor Back 184": {
+   "silhouette_px": [
+    257,
+    184
+   ],
+   "eye_glow_area_px": 17,
+   "nominal_cm": 1.2
+  }
+ },
+ "note_display": "Nominal Redmi 14C: 153.7 game px per cm (unmeasured). Rows scale/heights are ENG/DES-owned; the real battle scale is unmeasured."
+}
