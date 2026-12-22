@@ -6,7 +6,7 @@ Owner: Game Design (DES). Task: DES-004. Implements GDD v2.1 §5.5, §7, §8 (an
 ## 0. Status of this document — read first
 - The client approved the **system**: formation-based, turn-based card combat; three rows (Front,
   Mid, Back), with Front → Mid → Back as the default target priority; per-Beast AP; each Beast has
-  its own cards; 12 elements with +25% / −20% / neutral; no regeneration after battle; Trainer Center
+  its own cards; 12 elements with +25% / −20% / neutral; no regeneration after battle; Tamer Center
   and recovery items. These are marked **CA**.
 - **Every number and most procedures are PROPOSED (P)** (D-09, D-10, and D-DES-005 for details added
   here). They are a development baseline to build and balance against. **They are not client
@@ -382,10 +382,10 @@ award are applied in a loop. **[new P]** On level-up, current HP rises by the ma
 
 ## CR-19 After battle — CA / P
 - **HP persists** (CA: no automatic regeneration). AP, statuses, cooldowns and Defend reset (P).
-- **Defeat (P):** the Tamer returns to the last Trainer Center visited; fainted Beasts stay at 0 HP;
+- **Defeat (P):** the Tamer returns to the last Tamer Center visited; fainted Beasts stay at 0 HP;
   no Beasts, BC or BE are lost.
 - Return to the saved overworld position; 2 s of no encounter checks and NPC sight immunity (GDD §5.6).
-- Recovery: Trainer Center (P: 2 min per fainted Beast, 30 s per damaged Beast), Healing Potion
+- Recovery: Tamer Center (P: 2 min per fainted Beast, 30 s per damaged Beast), Healing Potion
   500 BC (CA price; P: 30% max HP, e.g. 52 → +15), Beast Candy ₱350 full restore (CA).
 
 ## CR-20 Persistence and disconnects — TR

@@ -111,7 +111,7 @@ VS-1 demonstrates the actual core gameplay, in this order of build:
 | Ability cards | ~24 | P |
 | NPC Tamers | 3–4 incl. 1 regional challenger | P |
 | Discovery locations | 2 | P |
-| Trainer Center | 1 | P |
+| Tamer Center | 1 | P |
 
 VS-1 runs against a real server instance (one player at a time is enough) so that capture, taming,
 progression, harvesting and both ledgers are server-authoritative from the first build (TR).
@@ -506,7 +506,7 @@ Same status reapplied refreshes duration (no stacking). All values in data. Data
 `damage = max(1, floor(floor(card.power × ATK / max(1, DEF)) × attack_mod / 100) × variance / 100)`,
 variance 90–110 on the `combat` stream. Defend and Guard apply after.
 - **Victory:** all enemy Beasts fainted, or a capture succeeded.
-- **Defeat:** all of the player's party Beasts fainted. P: Tamer returns to the last Trainer Center
+- **Defeat:** all of the player's party Beasts fainted. P: Tamer returns to the last Tamer Center
   visited; fainted Beasts stay at 0 HP (CA: no automatic regeneration); no Beasts, BC or BE lost.
 - **Flee:** wild battles only; no rewards.
 - Fainted Beasts can't act or be switched in until recovered (§9).
@@ -527,7 +527,7 @@ disconnects and Android process death don't lose state.
 ---
 
 # 9. BEAST RECOVERY — CA
-Beasts do not regenerate health after battles. Recovery: bring the Beast to a Trainer Center (takes
+Beasts do not regenerate health after battles. Recovery: bring the Beast to a Tamer Center (takes
 time), or use purchased recovery items.
 
 | Item | Price | Effect | Status |
@@ -535,7 +535,7 @@ time), or use purchased recovery items.
 | Healing Potion | 500 BC | Restores a small portion of health | CA (P: 30% max HP) |
 | Beast Candy | ₱350 | Fully restores health | CA |
 
-Trainer Center recovery duration: TBD (CA) → P (D-28): 2 minutes per fainted Beast, 30 s per
+Tamer Center recovery duration: TBD (CA) → P (D-28): 2 minutes per fainted Beast, 30 s per
 damaged Beast, real time, runs while the player does other things. Beast Candy is processed as a
 PHP purchase (§10) and qualifies for referral commissions (CA, §11.5).
 Recovery design objective — CA: resource management and an optional convenience purchase.
@@ -841,7 +841,7 @@ original game identity.
 | Essence Capsule | Item activated in battle to capture a wild Beast |
 | BC / BE | Beast Coins (regular) / Beast Essence (premium) |
 | AP | Attack Points, per Beast |
-| Trainer Center | Recovery location (v1 name, CA) |
+| Tamer Center | Recovery location. v1 name "Trainer Center" (CA, D-16); renamed "Tamer Center" by the director (D-ART-038, D-DES-043); client confirmation pending (KI-ART-005). Identifiers keep `trainer_center` |
 | HIRAYA NETWORK | Six-level referral program |
 | VS-1 | Vertical Slice 1 (§2.2) |
 | Web2 | Centralized servers and accounts, no blockchain. Not "browser game" |

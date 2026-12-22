@@ -58,6 +58,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-22 (D-DES-043, PROPOSED):** answers to R-ART-005 (D-1…D-6), R-ART-008 wording and R-ART-009 personalities (incl. faceless Stinkbloom): `documentation/design/art_answers_r_art_005_008_009.md`. Display name "Tamer Center" is now used in DES docs and the GDD (matches D-ART-038). Coordinates in the world answers use y = 0 at the north edge (data convention). Please close the R-ART rows that DES has answered (001, 004, 013, 016, 018–021, 023) once you agree.
 - **2026-12-22 (D-DES-042):** if loaner Beasts are approved later they would appear in battle as Sailback and Scalewall with a "Loaner" tag; no art needed now. Nothing to build until the director decides.
 - **2026-12-21:** the VFX fixture `client/test/fixtures/vfx_sequence.json` is stale after the Sprigdeer retune (Mudhorn vs Sprigdeer battle values change); regenerate with `node tools/vfx_fixture.ts` and re-check the VFX regression tests. card_fx.json is already regenerated.
 - **2026-12-21 (D-DES-041):** `card_leaf_dart` is now cost 2 / power 14 in data (director-approved for the playtest): update the cost gem on that card if ART shows costs. No other art change. Loaner Beasts (a proposal, not approved) would need a "Loaner" tag in the pre-battle UI only.

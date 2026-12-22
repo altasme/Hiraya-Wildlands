@@ -12,7 +12,7 @@ Related: `vs1_content_package.md` §8a (finding S1), `bc_economy_vs1.md`, `vs1_f
 5. **Separate finding, not caused by this pass:** a player with one or two Beasts cannot win a Tamer battle at parity level (0 % with one Beast, 0–6 % with two); three Beasts win 47–57 % today and 68–83 % after the retune. Reaching the Scout, the Angler and the Warden needs **three battle-ready Beasts**, that is ₱900 in sandbox purchases (starter ₱300 plus two Common tamings ₱300 each, CA prices). §7 and `known_issues.md` KI-DES-044.
 
 ## 2. Method and limits (read before trusting any number)
-- Real engine (`tools/balance_sim`), real data, deterministic seeds. Player AI `elemental`, wild AI `aggressive`, NPC AI as in their data. Full HP at the start of every fight (the Trainer Center is free; time cost not modelled). A lost or fled fight gives no EXP.
+- Real engine (`tools/balance_sim`), real data, deterministic seeds. Player AI `elemental`, wild AI `aggressive`, NPC AI as in their data. Full HP at the start of every fight (the Tamer Center is free; time cost not modelled). A lost or fled fight gives no EXP.
 - Wild pool = `data/habitats/hab_dense_forest.json` (rarity first, then species, then level uniform 2–7). The server creates **single** wild Beasts only; the data parameter `wild_two_chance_percent` (15 %) is not used by the server, so it is not simulated (KI-DES-043).
 - A "one-Beast campaign" fights every encounter once. Real players can flee (75 %) or rest, so these are pessimistic for a player who plays carefully and optimistic for one who never flees.
 - Results are near-deterministic per matchup (KI-DES-016): most single matchups are 0 % or 100 %, so pool-weighted rates are mostly a count of matchups. Cells use 30 engine runs; the grid search used 12–30; differences under 5 points are noise.
@@ -128,7 +128,7 @@ Quest M01 is held (D-DES-023). This flow uses **no quest**; it is data on the ac
 | 3 | Pre-battle confirmation as approved (U2/U3): one position; the enemy is shown by species and level only |
 | 4 | Hint H2 (formation, Fight / Not now), H3 (AP and cards), then **H3b** (new): "This Beast is weak to your element. Use your first card." shown when the card dock opens, naming the card |
 | 5 | When the wild Beast falls under half HP, H5 (capture); the player owns 3 Essence Capsules (starter kit, DD-1). **Capture is optional**: winning by KO is the same win |
-| 6 | On a win `first_fight_done = true`; hint H6 if captured (taming is optional and priced), H7/H8 at the first faint or Trainer Center visit |
+| 6 | On a win `first_fight_done = true`; hint H6 if captured (taming is optional and priced), H7/H8 at the first faint or Tamer Center visit |
 | 7 | If the guided fight is lost or fled, the same fixed encounter is offered again at the next check (up to 3 times); after that the account continues as normal |
 | 8 | **Early band (layer C):** encounters 2–6 of an account use wild levels 2–3 from the normal species pool; from the 7th on the habitat's own range applies. The counter is the number of resolved wild encounters |
 | 9 | Everything else is the standard flow: no extra rewards, no extra EXP, no hidden stat help. Captured Beasts, taming, formation and persistence follow the approved rules |

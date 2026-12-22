@@ -26,12 +26,12 @@ outfit and hair. Names and teams come in DES-009.
 sprite and a name box. Reason: portraits cost generation operations; a portrait for every NPC can be added after the
 cost is measured (ART-004/005). If Art's measured cost is low, DES can extend to all 4.
 
-## 4. Trainer Center
+## 4. Tamer Center
 **Exterior only.** Recovery is a UI screen opened by interacting with the building (GDD §9; TECH ARCH §3.2
 `TrainerCenter`: interact → recovery screen). No interior map. The screen uses the shared UI skin (ART-007b).
 
 ## 5. Already counted by Art (unchanged)
-3 habitats (ground, decor, battle background each) · 2 Discovery POIs · Trainer Center exterior ·
+3 habitats (ground, decor, battle background each) · 2 Discovery POIs · Tamer Center exterior ·
 8 Beasts (rig, 6 clips, portrait, card) · 12 element VFX sets in production order of the roster elements
 (Flora, Terra, Venom, Aqua, Volt, Mecha, Arcane first).
 

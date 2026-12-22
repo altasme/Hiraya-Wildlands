@@ -33,9 +33,9 @@ Gap damping (repeat income only): `gap = average active level − enemy level`; 
 ### 1.3 Spending (everything BC can buy in VS-1)
 | Sink | Price | Status | Note |
 |---|---|---|---|
-| Essence Capsule (Trainer Center shop) | **100 BC** | P | `data/items/item_essence_capsule.json` |
-| Healing Potion (Trainer Center shop) | **500 BC** | **CA** | heals 30 % of max HP (P); cannot revive a fainted Beast (P default) |
-| Beast recovery at the Trainer Center | **free** (30 s per damaged Beast, 2 min per fainted, P) | CA principle | not a sink |
+| Essence Capsule (Tamer Center shop) | **100 BC** | P | `data/items/item_essence_capsule.json` |
+| Healing Potion (Tamer Center shop) | **500 BC** | **CA** | heals 30 % of max HP (P); cannot revive a fainted Beast (P default) |
+| Beast recovery at the Tamer Center | **free** (30 s per damaged Beast, 2 min per fainted, P) | CA principle | not a sink |
 | Taming, starter Beast, Beast Candy (₱350) | PHP only, never BC | CA | not BC |
 | Other VS-1 BC expenses | **none**: no entry fees, no fast travel, no repair, no crafting, no equipment, no training, no NPC service. Those are CA BC uses of later milestones | CA (later) | stated so nobody assumes a hidden sink |
 Capsule price in battle terms: a Common L3 win pays 30 BC, so one capsule is 3–4 early wins; at the forest average (L4.5, 55 BC mean) it is 2 wins.
@@ -48,7 +48,7 @@ EXP rule: `floor(level × exp_yield ÷ 5)` (Common 100, Rare 180), one Beast get
 | 2 | PH_Hoodfang L3 (Common) | win by KO | +30 | 60 | **L3** (30 left) | 50 | 3 |
 | 3 | PH_Stinkbloom L2 (Rare) | win by KO | +30 | 72 | **L4** (28 left) | 80 | 3 |
 | 4 | PH_Sprigdeer L3 (Common, new species) | **captured** with 1 capsule | 0 | 60 | L4 (88/116) | 80 | **2** |
-| 5 | PH_Mudhorn L3 | lost (rests at the Trainer Center, free) | 0 | 0 | L4 | 80 | 2 |
+| 5 | PH_Mudhorn L3 | lost (rests at the Tamer Center, free) | 0 | 0 | L4 | 80 | 2 |
 | 6 | PH_Hoodfang L2 | win by KO | +20 | 40 | **L5** (12 left) | **100** | 2 |
 After six encounters (about 10–15 minutes): **100 BC, 2 capsules, 1 potion, Beast L5, one captured Beast** (needs taming, sandbox ₱300). The player can buy 1 capsule now (back to 3) and still has the potion.
 
@@ -85,7 +85,7 @@ How to read it: a 60-minute session is about 30 encounters. By then a player has
 | How long until the first capsule is paid for? | the first 100 BC arrives around encounter 5–6 (example 1); the median account has re-bought one capsule by encounter 10 |
 | Is there a stretch with 0 capsules and 0 BC? | only in the unlucky tail of the first 10 encounters (10th percentile: 0–2 capsules, 5–85 BC). A player can always keep fighting: capsules are optional, EXP and BC do not depend on them |
 | Does BC block anything outside capture? | no. Recovery is free, taming and Candy are PHP, the Warden and the gate need Beasts, not BC |
-| Is the potion worth 500 BC? | it costs about 10 average wins (about 15–20 at L2–4), heals 30 % of one Beast and cannot revive; the free Trainer Center is the main loop, so it stays a convenience, never a requirement |
+| Is the potion worth 500 BC? | it costs about 10 average wins (about 15–20 at L2–4), heals 30 % of one Beast and cannot revive; the free Tamer Center is the main loop, so it stays a convenience, never a requirement |
 | What does a Rare or Epic capture cost? | Stinkbloom L4 at 50 % HP: 45 % chance, 2.2 capsules on average = about 220 BC; Glimmerbat L9 at 50 % HP: 22 %, about 4.5 capsules = about 450 BC; the first Epic is also a free POI encounter once |
 **Sensitivity (Sprigdeer starter, same model; median balance / capsules in stock at 30 encounters):**
 | Capsule price | Battle BC | balance | stock | verdict |

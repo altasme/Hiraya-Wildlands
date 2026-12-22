@@ -13,7 +13,7 @@ Nothing here changes a rule. It says what to measure, how, with whom, and which 
 | Needed | Source | Needed for |
 |---|---|---|
 | Server (dev/test) with real `data/`, accounts, battles, captures, payments in **sandbox** (D-31): no real money moves | ENG-006…010 | everything |
-| Overworld with the three habitats, hub and Trainer Center (placeholder art is acceptable) | ENG-011/12, ART | exploration |
+| Overworld with the three habitats, hub and Tamer Center (placeholder art is acceptable) | ENG-011/12, ART | exploration |
 | Taming and harvest working end to end; both ledgers reconcile | ENG-007, harvest task | exit criteria |
 | Starter pick, capture, quest tracker | UX docs, R-DES-008 | tasks 1–7 |
 | Telemetry event log (§6) | ENG (new request R-DES-009) | metrics |
@@ -36,7 +36,7 @@ Until these exist the plan can run only as a **paper/desk test** (§9), which is
 | Party cap 3 (D-DES-016) | Do players understand and accept it? | survey Q; confusion events | ≥ 80 % understand without help | wording |
 | BC amounts (KI-DES-018, R ≈ 50 BC) | Is BC income useful but not trivial? | BC earned per hour, items bought, potions used, BC left unspent | after 60 min of play the tester's BC covers 1–3 capsules, and ≥ 70 % answer 4–5 on S16 ("enough BC to buy what I wanted") without hoarding more than 10 R unspent | R, capsule price, potion price check |
 | Capsule price (TBD) | Is capture cost felt as fair? | capsules per captured Beast, capture success rate by HP band, captures per hour | 1.5–3 capsules per capture; 2–4 captures/hour | capsule price |
-| Healing Potion 30 % (P) and recovery 30 s / 2 min (P) | Do players use Trainer Center or wait? | potion uses per hour; recovery waiting time; "recovery annoying" answers | ~1 potion/hour; ≤ 25 % call recovery annoying | heal %, recovery times |
+| Healing Potion 30 % (P) and recovery 30 s / 2 min (P) | Do players use Tamer Center or wait? | potion uses per hour; recovery waiting time; "recovery annoying" answers | ~1 potion/hour; ≤ 25 % call recovery annoying | heal %, recovery times |
 | Encounter rate (GDD §5.1) | Does it feel too frequent or rare? | steps per encounter | 6–14 (model 9.2); ≤ 20 % call it wrong | habitat base %, pity |
 | Cave range 5–12 (KI-DES-019) | Do players capture L10+ wild Beasts and harvest at par? | wild levels captured; any harvest of an un-levelled capture | count only (no pass band) | cave range |
 | Q-W1 (Volt/Arcane wild) | Do players enjoy Sparkeel/Glimmerbat? | survey; usage in teams | informational only: this is a client question | Q-W1 evidence |

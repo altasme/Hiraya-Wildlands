@@ -1,4 +1,4 @@
-# VS-1 region: layout, habitats, discovery points, Trainer Center, NPC Tamers and the regional challenger (DES-009)
+# VS-1 region: layout, habitats, discovery points, Tamer Center, NPC Tamers and the regional challenger (DES-009)
 
 Owner: DES. Date: 2026-12-21. Status: **PROPOSED** unless a line says CLIENT-APPROVED (CA). Names are placeholders (`PH_`).
 Written data: `data/habitats/*.json` (3 files, validated). Region, POI, NPC and challenger **data files wait for ENG's schemas** (R-DES-006); the tables below are written in the shape those files will take.
@@ -7,7 +7,7 @@ Evidence: DES prototype sim (`balance/review_runs.py npc`, `balance/npc/*.py`, o
 Cultural care (DESIGN.md §4): no NPC, place or Beast refers to a real ethnic or indigenous group or to a sacred site; all names are generic placeholders.
 
 ## 1. Region `region_ph_01` — "PH_Region One" (ENG's placeholder id)
-CA: one region with its own identity, encounter pools, NPC Tamers, landmarks and objectives (GDD §3.1). VS-1 count: 1 region (P), 3 habitats, 2 discovery locations, 3–4 NPC Tamers incl. 1 regional challenger, 1 Trainer Center (GDD §2.2).
+CA: one region with its own identity, encounter pools, NPC Tamers, landmarks and objectives (GDD §3.1). VS-1 count: 1 region (P), 3 habitats, 2 discovery locations, 3–4 NPC Tamers incl. 1 regional challenger, 1 Tamer Center (GDD §2.2).
 
 Size (P, answers the map part of **Q-W2**): **96 × 64 tiles** (64 px tiles = 6,144 × 4,096 px). Players cross the whole region in a few minutes; most time is spent in habitats.
 
@@ -21,15 +21,15 @@ Size (P, answers the map part of **Q-W2**): **96 × 64 tiles** (64 px tiles = 6,
  │  FOREST            hub road               RIVER / LAKE             │
  │  hab_dense_forest  ───────●───────  hab_river_lake                 │
  │  ◆ PH_Scout     PH_Hub town (spawn,    ◆ PH_Angler  PH_Eel Pool    │
- │                 Trainer Center)          (POI A)                   │
+ │                 Tamer Center)          (POI A)                   │
  │                       ◆ PH_Prospector (cave road, optional)        │
  └──────────────────────────────────────────────────────────────────┘
 ```
-- **PH_Hub** (centre-south, about tile 48, 12): spawn point, Trainer Center (exterior only, art counts), shop counter, Tamer-creation exit.
+- **PH_Hub** (centre-south, spawn tile **(48, 51)**; coordinates are (x, y) with **y = 0 at the north edge and y growing southward**, the convention of `data/regions/region_ph_01.json`; an earlier draft wrote "48, 12", which counted from the south edge, 64 − 51 = 13): spawn point, Tamer Center (exterior only, art counts), shop counter, Tamer-creation exit.
 - **Dense forest** (west and north-west of the hub): starts 8 tiles from the hub, about 30 × 40 tiles. First habitat the player meets.
 - **River and lake** (east): 12 tiles from the hub, about 28 × 36 tiles; a footbridge crosses the river.
 - **Cave** (north): entrance through the **Cave Gate** (a blocked passage). Beyond it: cave mouth, tunnels, deep chamber (POI B). About 30 × 24 tiles.
-- Gate rule (P, GDD §3.3 CA lists defeating regional challengers as a region/objective unlock): the Cave Gate opens for a Tamer once they have defeated PH_Warden. Defeat has no penalty (return to the Trainer Center, no loss of Beasts, BC or BE; CR-19) and the challenger can be retried at once.
+- Gate rule (P, GDD §3.3 CA lists defeating regional challengers as a region/objective unlock): the Cave Gate opens for a Tamer once they have defeated PH_Warden. Defeat has no penalty (return to the Tamer Center, no loss of Beasts, BC or BE; CR-19) and the challenger can be retried at once.
 - Distances are design targets (P); tile speed is an ENG/ART value (TBD).
 
 ## 2. Habitats (data written; PROPOSED, D-DES-015)
@@ -54,7 +54,7 @@ Rarity is rolled first, then species, then level (uniform in the range).
 
 Both POIs are the guaranteed source of the two Q-W1 species even if the client rejects wild pools. Repeatable POIs (24 h, GDD §5.3) are **TBD**: a repeatable Epic source is a farming risk (KI-DES-006, economy review). No shrine, burial or sacred-site wording is used; they are natural features (a pool, a hollow).
 
-## 4. Trainer Center (1; CA name)
+## 4. Tamer Center (1; CA name)
 Located in PH_Hub. Exterior only for art (R-ART-004 answer); services are menus.
 | Service | Status |
 |---|---|
@@ -116,7 +116,7 @@ DES uses the engine's three profiles and defines none of its own (the earlier DE
 | Reward | first-defeat BC (TBD), EXP, opens the Cave Gate |
 | Note | The Warden's formation is part of the configuration: other orders of the same three Beasts give 4 % to 91 % player win rates (§7). Any change needs a re-test |
 
-Art needs (for ART-003 placeholders): 4 NPC Tamers (art counts doc) incl. a dialogue portrait for the Warden; set pieces: Trainer Center exterior, Cave Gate, footbridge, two POI props (pool nest, glowing hollow), 3 habitat tile sets, hub tile set.
+Art needs (for ART-003 placeholders): 4 NPC Tamers (art counts doc) incl. a dialogue portrait for the Warden; set pieces: Tamer Center exterior, Cave Gate, footbridge, two POI props (pool nest, glowing hollow), 3 habitat tile sets, hub tile set.
 
 ## 6. How the configurations were chosen
 Search over **all 336 ordered teams** for the Warden (player at L8, each of 13 player team sets in all 6 formations = 78 formations; acceptance P: mean player win 40–60 % **and** at least 85 % of team sets have a formation that wins ≥ 55 %): 14 teams pass (`balance/out/npc_search.md`). `03/06/04` was chosen because it passes without an Epic or a Q-W1 species and covers three different elements. Player team sets: the starters; the starters with one replaced by 04, 06 or 08 (9 sets); a tank-heavy, a striker-heavy and a support-heavy team. Regular NPCs: target 60–80 % mean player win, every team set winnable.

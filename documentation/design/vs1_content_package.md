@@ -2,7 +2,7 @@
 
 Owner: DES. Date: 2026-12-21. Status labels: **CA** CLIENT-APPROVED · **DIR** director-approved · **P** PROPOSED · **TBD** · **TR** technical requirement.
 Companion files: `vs1_first_session.md` (first-session guidance, world text, UX copy), `vs1_content_acceptance.md` (acceptance checklist).
-Director direction (2026-12-21): the first external playtest starts only when the **complete VS-1 content package** exists: 1 region · 3 habitats · 8 Beasts · 24 combat cards · 3–4 NPC Tamers incl. 1 regional challenger · 2 discovery locations · 1 Trainer Center (GDD §2.2).
+Director direction (2026-12-21): the first external playtest starts only when the **complete VS-1 content package** exists: 1 region · 3 habitats · 8 Beasts · 24 combat cards · 3–4 NPC Tamers incl. 1 regional challenger · 2 discovery locations · 1 Tamer Center (GDD §2.2).
 No approved mechanic was changed. Every new number below is **P** and sits in `data/` or in a named table, never in code. No conversion rate, BE value or referral value was invented (`be_to_php` and the four referral fields stay `null`).
 
 ## 1. Audit result in one table
@@ -15,7 +15,7 @@ No approved mechanic was changed. Every new number below is **P** and sits in `d
 | Combat cards | 24 + Basic Attack | §4 below, `cards.md`, `combat_rules.md` CR-05…CR-12 | `data/cards/` (25), `data/statuses/` (6) | engine | **Ready** |
 | NPC Tamers | 4 (3 regular + 1 challenger) | `world/vs1_region.md` §5, §5a below | `data/npcs/` (4) | server; **no BC reward** | **Ready except rewards (§6)** |
 | Discovery locations | 2 | `world/vs1_region.md` §3 | `data/pois/` (2) | server; **no discovery BC** | **Ready except rewards (§6)** |
-| Trainer Center | 1 | `world/vs1_region.md` §4, `ux/` (trainer_center) | `data/economy/recovery.json` | recovery + wallet on server; **no Trainer Center screen in a scene** | **Spec ready; screen not built** |
+| Tamer Center | 1 | `world/vs1_region.md` §4, `ux/` (trainer_center) | `data/economy/recovery.json` | recovery + wallet on server; **no Tamer Center screen in a scene** | **Spec ready; screen not built** |
 | Essence Capsule (capture needs it) | **0 before this task** | `ux/capture.md`, CR-16 | **`data/items/item_essence_capsule.json` added now (price P)** | server consumes `item_essence_capsule`; **no shop, no gift** | **Gap closed in data; ENG must add shop + starter kit** |
 | BC income | none | `bc_rewards_analysis.md` (structure DIR, D-DES-014) | amounts were TBD | **no BC reward code, no schema fields** | **Gap: amounts now P in §6; ENG schema needed** |
 | First-time player guidance | none without quests | quest M01 held (D-DES-023) | — | — | **Gap: quest-free plan in `vs1_first_session.md`** |
@@ -145,7 +145,7 @@ Structure is **DIR** (D-DES-014): battle BC grows with enemy level and species r
 | First visit of a discovery location (never damped) | Eel Pool **100 BC** · Glimmer Hollow **250 BC** | S / M |
 | First defeat of each species per Tamer (optional, §6a) | **50 BC** | 1 R |
 **Faucet/sink check (30 battles/h, P):** about 1,500 BC/h faucet on-level; capsules ≈ 6 × 100 BC and potions ≈ 500 BC/h as sinks; the net stays positive, so BC is never the blocker. Capture cost: Common 45 % at full HP → about 2.2 capsules (≈ 220 BC ≈ 4–5 battles); Epic 15 % → about 6.7 capsules at full HP (≈ 670 BC), 4.5 at half HP.
-**ENG dependencies:** (a) schema fields (ENG-owned): `bc_yield` on Beast, one-time reward entries on NPC and POI, a starter-kit config; (b) the BC ledger credit with idempotent settlement (D-ENG-041 pattern); (c) the Trainer Center shop sale of capsules; (d) the starter-kit grant after the starter purchase. Until (a) exists these values live only here (DES does not edit `data/_schema/`). **Not decided:** anti-bot fatigue (DEFERRED), drop tables (VS-1 has none), selling items.
+**ENG dependencies:** (a) schema fields (ENG-owned): `bc_yield` on Beast, one-time reward entries on NPC and POI, a starter-kit config; (b) the BC ledger credit with idempotent settlement (D-ENG-041 pattern); (c) the Tamer Center shop sale of capsules; (d) the starter-kit grant after the starter purchase. Until (a) exists these values live only here (DES does not edit `data/_schema/`). **Not decided:** anti-bot fatigue (DEFERRED), drop tables (VS-1 has none), selling items.
 
 ## 7. Formation and pre-battle review against the approved design (item 7)
 Reviewed: `documentation/review/formation/` (6 screenshots, desktop container render only), `client/src/ui/formation_screen.gd`, `client/src/battle/prebattle_flow.gd`, `server/tests/encounter_persistence.test.ts` (titles read), D-ENG-039…043. **Not run:** Godot or server tests (no Godot/DB here), nothing on a phone.
@@ -170,7 +170,7 @@ Verdict: **conforms to the approved design on rules and disclosure; presentation
 | ID | Question | Resolution | Blocks playtest? |
 |---|---|---|---|
 | KI-DES-026(2) | capsule source | **P:** shop 100 BC + starter kit of 3 (§6) | no, once ENG builds it |
-| KI-DES-026(3) | Healing Potion on a fainted Beast | **P default: not allowed**; only Trainer Center time or Beast Candy revive. ENG already implements this (`recovery.ts`) | no |
+| KI-DES-026(3) | Healing Potion on a fainted Beast | **P default: not allowed**; only Tamer Center time or Beast Candy revive. ENG already implements this (`recovery.ts`) | no |
 | KI-DES-018 | BC amounts, capsule price, `bc_yield` | **P** values in §6; DD-1 | until approved |
 | KI-DES-019 | cave wild levels 5–12 | default keep, watch telemetry (DD-4) | no |
 | KI-DES-021 | Warden L7 first-attempt win | 33 % at player L7, 57 % at L8 (engine): recommended level 8 hint; confirm in playtest | no |
@@ -213,7 +213,7 @@ The client-facing questions in §8 stay with the client; none blocks the build.
 | 8 Beast briefs, size classes, card clips | ART | **Ready** (ART has built battlers/portraits/cards for all 8) |
 | 3 habitat identities (§5), landmarks, zone cues | ART | **Ready**; ART needs the real map layout from DES/ENG first |
 | 4 NPC Tamers: roles, positions, text (`vs1_first_session.md` §3) | ART | **Ready** for outfit/hair layers; only the Warden gets a dialogue portrait (`world/vs1_art_counts.md`) |
-| Trainer Center (exterior only), Cave Gate, footbridge, 2 POI props | ART | **Ready**; no interior (R-ART-004 answered) |
+| Tamer Center (exterior only), Cave Gate, footbridge, 2 POI props | ART | **Ready**; no interior (R-ART-004 answered) |
 | Formation / pre-battle screens (R-ART-018) | ART | **Ready**: `ux/formation_setup.md` is the rule source; wireframes still ART's |
 | Cards, statuses, interactions I1–I9 | ENG | **Ready** (already built and tested) |
 | Region map layout (real, 96×64) | ENG+ART | **Not specified beyond zone sizes/distances**: DES will supply a tile-level layout on request (next task N3) |
@@ -230,7 +230,7 @@ All **P**; none changes a rule. ART may build on them; the director may change a
 | ID | Answer |
 |---|---|
 | R-ART-020 backdrops | **3 backdrops, one per habitat** (forest, river/lake, cave), no shared fallback. A battle uses the backdrop of the zone where it starts: wild encounters by habitat; Scout = forest; Angler and Eel Pool = river; Prospector, Warden and Glimmer Hollow = cave. The hub has no encounters and no battles. The open centre of at least 280 game px (P, `battlefield_scale.md` R2) stays empty; positions and scale are unchanged until ENG's Redmi 14C measurements |
-| R-ART-021 hub scope | P0: Trainer Center exterior with a shop-counter prop, the three exit roads (forest west, river east via bridge, cave gate north) with signposts, spawn point. P1 (only if credits remain): two background buildings. No other NPC in the hub (the keeper in the quests is held with the quest system). NPC visual cues proposed by ART are accepted if they are function-based (hat, pack, tool); no named-group motif (DESIGN.md §4) |
+| R-ART-021 hub scope | P0: Tamer Center exterior with a shop-counter prop, the three exit roads (forest west, river east via bridge, cave gate north) with signposts, spawn point. P1 (only if credits remain): two background buildings. No other NPC in the hub (the keeper in the quests is held with the quest system). NPC visual cues proposed by ART are accepted if they are function-based (hat, pack, tool); no named-group motif (DESIGN.md §4) |
 | R-ART-023 card anatomy | A card shows: **name** (longest is 15 characters with the `PH_` prefix, so a 16-character limit; shown without the prefix if DD-3 says so), **AP cost 0–3**, **element**, **power number** (none on pure buffs/heals), **target glyph** for non-default targets, **effect strip** (status or heal), **cooldown badge**. Effect text limit 24 characters ("Heal 15% max HP"). **Five** cards have cooldowns, not four: Ground Stomp 1, Bloom Haze 1, Shock Coil 2, Iron Guard 2, Rune Boon 2 (data). Target glyphs needed: `row_back`, `any`, `ally`, `all_allies`, `all_enemies` (`priority` is the default and needs none; `self` is unused by cards). Effect glyphs: Guard, Heal, Poison, Slow, Stun, Empower (Burn is a status badge only; no VS-1 card applies it). Elements: 7 (Flora, Terra, Venom, Aqua, Volt, Mecha, Arcane) plus none for Basic Attack. Cost gems for 0–3 (Basic Attack is 0; no card costs 4–5 in VS-1). "Guard on self" cards show the Guard glyph plus the attack, as ART says. **Dock vs detail:** the combat dock must show name, cost, element, target and effect glyphs, cooldown; card art is **not required in the dock** (legibility first) and may appear in the collection/detail view. **24 is final for the playtest; the level-20 slot stays empty** (KI-DES-008 default) |
 | R-ART-024 (director) | DES view only: option A (no new card art) is enough for play. DES does not decide credits |
 

@@ -1,6 +1,6 @@
 # VS-1 UX flows (DES-010): conventions
 
-Owner: DES. Date: 2026-12-21. Scope: DES-010 (Tamer creation, capture, taming purchase, harvest confirmation, Trainer Center, Wallet balances) and DES-012 (purchase history, withdrawal, referral dashboard).
+Owner: DES. Date: 2026-12-21. Scope: DES-010 (Tamer creation, capture, taming purchase, harvest confirmation, Tamer Center, Wallet balances) and DES-012 (purchase history, withdrawal, referral dashboard).
 Status labels as in the GDD: **CA** CLIENT-APPROVED · **P** PROPOSED · **TBD** · **TR** TECHNICAL REQUIREMENT. A flow that is not CA is a PROPOSED interaction around CA requirements. Strings are placeholders (`ux.<screen>.<key>`), English first; ENG puts them in a string table so they can be translated (Filipino later, TBD).
 
 ## Files
