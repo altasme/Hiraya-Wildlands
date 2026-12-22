@@ -216,6 +216,10 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0072 — 2026-12-22 — D-6 architecture accepted, wording not approved (D-DES-061)
+- Changed: status note and change-log line in `design/text/README.md`; D-DES-061; From-DES line in engineering.md. No text, key or derived reference changed
+- NOT done: final wording review (waits for OPEN-5, OPEN-6 and visible strings in the connected client); ENG loader and validation
+
 ### H-DES-0071 — 2026-12-22 — D-6 string-key list delivered (D-DES-060)
 - Changed: new `documentation/design/text/prototype_strings_v1.json` and `README.md`; D-DES-060; From-DES line in engineering.md
 - Evidence: scripted check of the JSON (unique keys, key pattern, parameter sets equal, alias targets exist): 67 strings, 56 PROPOSED, 11 DERIVED
