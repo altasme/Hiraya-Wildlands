@@ -1,0 +1,6 @@
+This package contains third-party software, unmodified apart from removing unused files (documentation, admin tools):
+ - Node.js (https://nodejs.org) - MIT licence, see runtime\node\LICENSE.
+ - PostgreSQL (https://www.postgresql.org) Windows binaries distributed by EDB - PostgreSQL licence, see runtime\pgsql\share or the PostgreSQL website.
+ - Godot Engine (https://godotengine.org) - MIT licence (the web export contains the engine).
+ - npm packages "pg" and "ws" (MIT) in app\node_modules.
+Hiraya Wildlands game code, data and placeholder art: property of the project; prototype for internal playtest only.

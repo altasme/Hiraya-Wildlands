@@ -1,0 +1,22 @@
+FIRST-RUN VALIDATION CHECKLIST (for the first real Windows test; ENG could not run Windows)
+Please note PASS or FAIL and anything odd for each line, and send it back with the files in userdata\logs\ if anything failed.
+
+Setup
+ [ ] 1. ZIP extracted to a normal folder (e.g. C:\Hiraya). Windows version: ______   Browser: ______
+ [ ] 2. Double-click START_GAME.bat: no SmartScreen block (or you chose "More info -> Run anyway"); no administrator prompt.
+ [ ] 3. First run shows "First run: creating the local database" then "Database ready: migrate: 20 applied ..." (no red/error text).
+ [ ] 4. The window ends with "The game is running at http://127.0.0.1:18080/" and the browser opens by itself.
+Play
+ [ ] 5. Game opens straight into the map as a guest (no sign-up screen). Time until the map appears: ______ s
+ [ ] 6. Movement: arrow keys/WASD and the on-screen buttons move the Tamer.
+ [ ] 7. Walking west into the forest triggers a wild encounter ("Your formation" screen). "Fight" starts the battle.
+ [ ] 8. Battle: Leaf Dart and Basic Attack work; HP changes; the log updates.
+ [ ] 9. Use Capsule captures the Beast ("Captured!"); Continue returns to the map.
+ [ ] 10. Collection lists the starter and the captured Beast (with pictures); Back returns.
+ [ ] 11. Press F5: you are back on the same tile (and in the same battle round if you refresh mid-battle).
+Shutdown and persistence
+ [ ] 12. Close the browser tab, then press Ctrl+C in the START_GAME window (or run STOP_GAME.bat): it says the game is stopped.
+ [ ] 13. In Task Manager there is no node.exe or postgres.exe left from the game.
+ [ ] 14. Start again with START_GAME.bat: the second start is quick (no "creating the database"), and the browser shows your previous Beasts in Collection.
+Safety
+ [ ] 15. Nothing asked for a payment, card, wallet or login; Windows Firewall did not need to allow anything for the game to work.

@@ -1,0 +1,48 @@
+HIRAYA WILDLANDS - LOCAL PLAYTEST PROTOTYPE (Windows)
+=====================================================
+This is a LOCAL PROTOTYPE BUILD for the director's playtest. It is NOT a production deployment:
+ - everything runs on your own PC (nothing is uploaded; it listens only on 127.0.0.1),
+ - there are no real accounts, no real payments, no purchases and no blockchain features (all switched off),
+ - the art is placeholder, there is no sound, and many screens are unfinished.
+See BUILD_INFO.txt for the exact version.
+
+QUICK START
+ 1. Right-click the ZIP file -> Properties -> tick "Unblock" if you see it -> OK. (Avoids Windows SmartScreen blocking the scripts.)
+ 2. Right-click the ZIP -> "Extract All..." to a short normal folder, for example C:\Hiraya  (not inside the ZIP, not in "Program Files").
+ 3. Double-click START_GAME.bat   (a normal double-click; do NOT "Run as administrator" - the database refuses to run that way).
+ 4. First run only: it creates the local database (about 1 minute). Windows may ask whether to allow "node.exe" or "postgres.exe"
+    on the network: you can choose "Cancel / Don't allow" - the game only talks to your own PC.
+ 5. Your browser opens the game at http://127.0.0.1:18080/ . You enter as a guest automatically (no sign-up).
+ 6. Keep the black START_GAME window open while you play. To quit: press Ctrl+C in that window, or close it, or double-click STOP_GAME.bat.
+
+HOW TO PLAY (what the prototype currently offers)
+ - Move: arrow keys or W/A/S/D (one tile per key press), or the Up/Down/Left/Right buttons.
+ - Walk west from the start square into the green forest. Within a few steps a wild Beast appears.
+ - "Fight" starts the battle. Choose Basic Attack, a card such as Leaf Dart, Defend, Use Capsule (capture) or Flee.
+ - Weaken the wild Beast, then "Use Capsule" to try to capture it. "Continue" returns you to the map.
+ - "Collection" shows your Beasts. A captured Beast cannot battle yet (taming is not available in this build).
+ - Refresh the browser page (F5) any time: you come back to the same place, even in the middle of a battle.
+
+YOUR PROGRESS
+ - Saved automatically in the "userdata" folder next to START_GAME.bat, and kept between launches.
+ - To start over from scratch: run STOP_GAME.bat, then delete the "userdata" folder.
+ - Use the same browser each time (your guest login is remembered by the browser). A different browser or a cleared browser
+   creates a new guest; the old one stays in the database.
+ - Limit: at most 20 new guests per hour on one PC (a safety rule that stays on).
+
+TROUBLESHOOTING
+ - "Port ... is already used": another program uses it. Close it, or edit the numbers in userdata\config.json (stop the game first).
+ - "Visual C++" / "VCRUNTIME140.dll" / "MSVCP140.dll" error from PostgreSQL: install Microsoft "Visual C++ Redistributable 2015-2022 (x64)"
+   from microsoft.com, then start again.
+ - "administrative permissions": you started it as administrator. Close it and double-click normally.
+ - Antivirus removed a file / "package incomplete": add the folder as an exception and extract the ZIP again.
+ - Page shows "starting" forever or a blank screen: wait 30 seconds, then press F5. Use a current Chrome, Edge or Firefox.
+   A very old PC may need a minute to load the 50 MB game file the first time.
+ - Something broke: run STOP_GAME.bat, then START_GAME.bat. If it still fails, send the files in userdata\logs\ (they contain no passwords).
+ - Delete the folder to uninstall. Nothing is installed anywhere else on your PC.
+
+WHAT STILL NEEDS THE DEVELOPER ENVIRONMENT
+ Nothing is needed to PLAY. Changing the game (code, data, art) and creating a new ZIP needs the ENG environment (Godot 4.8, Node, the repository).
+ Not in this build: online play, accounts with email sign-up (use ?guest=0 only for testing), payments, taming, party management, sound, final art.
+
+Included third-party software: Node.js (MIT licence) and PostgreSQL (PostgreSQL licence); see LICENSES.txt.
