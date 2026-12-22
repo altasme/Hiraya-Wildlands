@@ -148,6 +148,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0157 — 2026-12-22 — E1 Ground and Road production (9 of cap 15 credits; D-ART-090)
+- Director authorised E1 only. DES/ENG dependency rows R-ART-052/053 are still open (no replies on the repo); no DES-owned file changed; PROPOSED defaults used and labelled TBD.
+- Generated 9 jobs (grass A/B, forest, earth, paver, kerb, decals A/B, medallion), all with the Beast composite via `images=`. Zero-credit: min-cut seamless tiles, grade, 47-case road autotile modules (mask + kerb overlay atlases + index json), decal scatter, 17x9 assembly, validation (seam, periodicity, greyscale, Beast colour/light). Report `documentation/art/E1_GROUND_ROAD_REPORT_v1.md`; images `documentation/art/overworld/e1_ground_road/`; sources/tiles/atlases `documentation/art/source/e1_ground_road/` (tiles `cut/tile_*_final.png`, modules `cut/road/`, decals `cut/decals/`).
+- Credits: 9 spent, 6 of the E1 cap unspent, about 116 remain overall.
+- Defects: bright brick-like road, weak rim light, dark Beasts lose contrast on forest/earth, grass lattice faintly regular, procedural kerb arcs, 3 kerb shade steps. Not done: E2/E3, water, bridges, stairs, ENG integration, Godot render, device test.
+- Awaiting director review; no further generation authorised.
+
 ### H-ART-0156 — 2026-12-22 — Environment production plan v2 (PROPOSED; D-ART-089)
 - Director: ground and road not production-ready; asked for a revised short plan with credit estimate and small contingency, no production yet. Wrote `documentation/art/ENVIRONMENT_PRODUCTION_PLAN_v2.md`: grass family without baked flowers + decal scatter, small-paver town road from the reference image with autotile modules, transition design, inventory, phases E1/E2/E3 (30 expected, 7 contingency, cap 37 credits), acceptance criteria, dependencies. P1 plan v1 superseded. Requests R-ART-052 (DES), R-ART-053 (ENG, confirmation only). 0 credits; about 125 remain.
 - Not done: any generation, production, DES/ENG change. Awaiting director review and separate phase authorisations.
