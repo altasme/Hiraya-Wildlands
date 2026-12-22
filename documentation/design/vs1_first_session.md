@@ -39,7 +39,7 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | H7 | first Beast faints | "Fainted Beasts rest at the Tamer Center. It is free and takes a little time." |
 | H8 | first visit to the Tamer Center | "Rest your Beasts here. You can also buy Essence Capsules and Healing Potions with BC." |
 | H9 | first Tamer battle opens | "Tamer battles: a Tamer brings up to 3 Beasts, so bring 3 of your own. You cannot capture and you cannot flee. Losing costs nothing; try again." |
-| H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 7 do best." (recommended-level hint, never a block; provisional, subject to the final balance sweep, D-DES-041) |
+| H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 7 do best." (level 7 approved as DD-2d, D-DES-070; recommended-level hint, never a block; provisional, subject to the final balance sweep, D-DES-041) |
 | H11 | first level-up that unlocks a card | "New card unlocked! Cards come with levels." |
 | H12 | first Beast reaches Level 10 | "Harvesting is optional and permanent: the Beast is removed. Read the confirmation carefully before you decide." |
 Defend and Guard icon words, status badges and the Switch action reuse the approved VFX/UX copy (`vfx_followthrough.md`); no new text.
