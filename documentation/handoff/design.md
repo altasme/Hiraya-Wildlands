@@ -354,6 +354,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0086 — 2026-12-22 — Playable-demo minimum changes for the town (D-DES-076)
+- Changed: new `design/world/town_v2/DEMO_MINIMUM_CHANGES.md`; D-DES-076
+- Evidence: derived from the verified package (BFS reachability, `checkStep` 26 548 pairs); content gate untouched
+- NOT done: nothing applied; director decisions DQ-1…4, S1 open; no integrated build or playtest
+
 ### H-DES-0085 — 2026-12-22 — Town Package v2 adaptation package (D-DES-075)
 - Changed: new `design/world/town_v2/` (package, `verify_town_v2.py`, `verify_town_v2_checkstep.ts`, revised and option maps, draft covers, verify outputs); D-DES-075; From-DES lines in art.md and engineering.md
 - Evidence: verifier on ART map 6 FAIL (west forest cut off, NPC tiles blocking cafe door, bridge deck, dock end, Scout facing, gate limit); on DES revised map only the PROPOSED gate limit (55 > 40) and the Scout sight item remain; `checkStep` on 26 548 tile pairs for both variants, 0 mismatches
