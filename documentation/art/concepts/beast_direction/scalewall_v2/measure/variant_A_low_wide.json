@@ -1,0 +1,32 @@
+{
+ "candidate_provided": true,
+ "Mudhorn_vs_Scalewall_approved": {
+  "iou_64px_normalised": 0.599,
+  "iou_true_scale_ground_aligned_centred": 0.617,
+  "iou_true_scale_ground_aligned_best_shift": 0.632
+ },
+ "Mudhorn_vs_Scalewall_proposed": {
+  "iou_64px_normalised": 0.511,
+  "iou_true_scale_ground_aligned_centred": 0.583,
+  "iou_true_scale_ground_aligned_best_shift": 0.584
+ },
+ "Scalewall_proposed_vs_approved": {
+  "iou_64px_normalised": 0.646,
+  "iou_true_scale_ground_aligned_centred": 0.682,
+  "iou_true_scale_ground_aligned_best_shift": 0.689
+ },
+ "sizes_px": {
+  "Mudhorn (approved)": [
+   566,
+   420
+  ],
+  "Scalewall (approved)": [
+   652,
+   420
+  ],
+  "Scalewall (proposed)": [
+   435,
+   237
+  ]
+ }
+}

@@ -311,6 +311,14 @@
 - Next: ENG-009
 
 
+### H-ART-0088 — 2026-12-22 — Phase 1: Scalewall v2 candidate, comparison evidence, cost (0 credits)
+- Director: Phase 1 only (Scalewall), then wait; phases 2 and 3 not started; v2 files, never overwrite; the earlier 4/7/12 estimate and the 0.45 line are not automatically approved; no credits.
+- Changed: concept files under `concepts/beast_direction/` (director's sheet unchanged, `scalewall_v2/` candidate cut-out, three variant silhouettes, measurement json), `readability/make_scalewall_v2_review_sheet.py`, `scalewall_v2_review_sheet_v1.png`, `art/scalewall_v2_candidate_review_v1.md`; decision D-ART-044. No file in `client/assets` touched.
+- Evidence: existing `make_scalewall_mudhorn_comparison.py` on each image. Candidate vs Mudhorn 0.610 / 0.620 / 0.624 (approved 0.599 / 0.617 / 0.632): identity requirement met (machine, grey dominant 41 %, orange about 2 %), **silhouette separation not improved**; Variant C best (0.50 at true scale).
+- Credits: 0 spent, 185 left. Proposals only: Scalewall (a) 0, (b) 4/7/12; seven Beasts 28/49/84 (assumption); with P0 expected 249 (gap 64), maximum 342 (gap 157).
+- Blockers: director decision on (a) or (b); DES brief edit (R-ART-028); ENG imports and ring `.import`; R-ART-027.
+- Next: wait for the director's review.
+
 ### H-ART-0087 — 2026-12-22 — R-ART-028 ruled; Scalewall vs Mudhorn baseline; redesign proof requirements (0 credits)
 - Director ruling recorded (D-ART-043): Scalewall orange accent approved with conditions; DES to revise its brief wording; Scalewall-only redesign investigation approved, no credits; Mudhorn keeps horns and organic rocky anatomy; Hoodfang, Glimmerbat and Stinkbloom proposals NOT applied (pending); Sparkeel lightning not adopted (eel anatomy, shared combat effects); individual full-size images needed before any controlled-comparison claim; `asset_spec.md` changes remain separately pending.
 - Changed: new `readability/make_scalewall_mudhorn_comparison.py` (takes an individual candidate image), `scalewall_mudhorn_comparison_v1.png/.json`, new `scalewall_redesign_proof_requirements.md`; R-ART-028 row; D-ART-043. Approved assets untouched.
