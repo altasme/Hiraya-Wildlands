@@ -45,11 +45,11 @@ func test_both_approved_battlers_are_on_screen_instead_of_boxes() -> void:
 	assert_bool((mud.find_child("Sprite", true, false) as Sprite2D).flip_h).is_false()
 	assert_bool((s.find_child("Rig_wild_a", true, false).find_child("Sprite", true, false) as Sprite2D).flip_h).is_true()
 
-func test_a_species_without_art_yet_keeps_a_coloured_box() -> void:
+func test_a_species_without_art_keeps_a_coloured_box() -> void:        # was beast_ph_06 while only 01 and 02 had art; all eight do now (2026-12-22), so a species with no art file is used
 	var s := _screen()
 	await get_tree().process_frame
 	var first: Dictionary = data.battles[0].first.duplicate(true)
-	first.state.units.wild_a.speciesId = "beast_ph_06"
+	first.state.units.wild_a.speciesId = "beast_ph_09"
 	s._on_state(first)
 	assert_int(s.find_children("Body", "ColorRect", true, false).size()).is_equal(1)
 

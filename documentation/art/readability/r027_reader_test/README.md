@@ -7,6 +7,9 @@
 
 **Status: no tester has taken this test. No result exists. B-3 stays OPEN.** Source rule: DES answer to R-ART-027 (`documentation/design/art_requests_r_art_027_029_des_1_6.md`, director-approved): 3 testers, 64 px images of all 8 Beasts in random order on a neutral backdrop, each names the species; target: no confusion between Mudhorn and Scalewall in 3 of 3 testers. The pass rule is a DES proposal, unvalidated.
 ART cannot supply human testers. Nominate three people who have not seen the Beast art before (or note who has).
+## Concept-set note (H-ART-0100)
+All eight Beasts, Sailback included, are in the test sheets as built (approved art). If the redesigned concept set is ever tested, Sailback Variant A (giant sail, A + expression pass; file `phase2/selected/beast_ph_04__concept_selected_expr.png`) is part of it. Its Scalewall pair overlap at 64 px is 0.558 (below DES's 0.60 human-test trigger, but the highest in the selected set), so ART lists Sailback vs Scalewall as a pair to watch for human confusion alongside Mudhorn vs Scalewall. No concept condition has been built; ART will add one only if asked.
+
 ## Protocol (ART proposal; DES to confirm the familiarisation step)
 1. Show `familiarisation_sheet.png` (names and larger images) for 60 seconds, then remove it. DES's wording asks testers to "name the species" without saying how they learn the names; this step is ART's assumption.
 2. Show each tester two sheets, in the order printed in the key: **condition A** (the eight approved Beasts) and **condition B** (the same, with the Scalewall v2 reference in place of approved Scalewall; reference only, not final). Files: `tester_N_sheet_A.png`, `tester_N_sheet_B.png`. Positions are randomised per sheet (seed recorded in the script).

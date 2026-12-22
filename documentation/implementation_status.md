@@ -47,3 +47,6 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Starter kit grant | VS-1 journey | **BUILT + TESTED (8 server tests + live-server check); NOT ACTIVE in real data; no client text; not device-verified (D-ENG-053)**: atomic append-only grant on starter fulfilment; waits for DES's data file (R-ENG-019). No backfill. |
 | Collection list + Beast details | VS-1 journey 1 | **IMPLEMENTED + TESTED (8 GdUnit4 cases, 1 server test, live-server check); INTEGRATED via a button in the placeholder world scene; NOT device-verified; no screenshots (D-ENG-054)**: read-only, no actions. |
 | Reason-code wording (R-ENG-016) | VS-1 UX | **IMPLEMENTED + TESTED (188 GdUnit4 cases) + INTEGRATED in the world/formation text paths; NOT device-verified (D-ENG-055)**: 24 DES texts verbatim; `not_adjacent` held. |
+| All eight Beast battlers in battle | VS-1 battle | **IMPLEMENTED + TESTED + INTEGRATED (desktop emulation); NOT device-verified (D-ENG-056)**; layout overlap R-ENG-015 open |
+| Candidate art review tool | VS-1 art | **IMPLEMENTED (tools/art_review.sh); review evidence in documentation/review/art_review/** |
+| Windows desktop export | VS-1 platform | **EXPORT BUILDS (PE32+); NOT RUN** |
