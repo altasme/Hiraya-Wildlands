@@ -9,7 +9,7 @@ Affects: no DES file; ENG would apply the text to client strings after approval 
 | 1 | `blocked` | You can't go that way. | step into a blocked rectangle | overworld toast |
 | 2 | `occupied` | Someone is standing there. | another entity on the tile | toast |
 | 3 | `out_of_bounds` | That is the edge of the map. | step outside the region | toast |
-| 4 | `documentation/design/world/vs1_art_counts.md` line 15 (Cosmetic accessories row, third cell) | ``The `accessory` layer exists in the rig but is empty. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1`` | ``Cosmetic layers are not part of the static battler in VS-1. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1`` |
+| 4 | `not_adjacent` | Move one step at a time. | step is not exactly one tile (client bug or lag) | toast |
 | 5 | `gated` | This way is closed for now. | Cave Gate before `flag_ph_warden_defeated` | toast at the gate |
 | 6 | `locked` | This Tamer isn't ready to battle you yet. | NPC `requires` flag missing | NPC prompt |
 | 7 | `done` | You have already beaten this Tamer. | Warden rematch mode `once` | NPC prompt |
@@ -41,7 +41,7 @@ Affects: no DES file; ENG would build the fixture after approval (`client/test/`
 |---|---|---|---|---|---|
 | N1 | Guided first fight, all three paths | starter L1 vs the fixed L2 guided wild Beast: Sprigdeer vs Mudhorn path, Mudhorn vs Hoodfang path, Hoodfang vs Sprigdeer path (`guided_first_battle_spec.md` G3–G5) | player wins (engine: 100 % of 100 runs, about 4.4 / 2.1 / 3.0 rounds); capture is offered and allowed; guided state becomes done on win or capture; foe faint plays once | D-DES-041 G1–G9 | assertions on winner, capture offered, state transition; one recording per path; also one loss/flee case that leaves the state pending (G5) |
 | N2 | Retuned Sprigdeer duel | Sprigdeer vs Mudhorn, equal level | Leaf Dart costs 2 AP and uses power 14; AP display drops by 2; damage per `combat_rules.md` formula | D-DES-041 | numbers in log equal data; `card_fx.json` equals `data/` (generated-data check) |
-| N3 | Formation lock | pre-battle: choose 3 of 6, confirm | order locked at confirmation; a same-position Switch accepted; a Reposition request refused with the proposed `battle`-group text | D-DES-035/036 | server test titles + client capture |
+| N3 | Formation lock | pre-battle: choose 3 of 6, confirm | order locked at confirmation; a same-position Switch accepted; a Reposition request refused (ENG names the server reason code; no new text is proposed here) | D-DES-035/036 | server test titles + client capture |
 | N4 | Faint with reserve | active Beast faints, reserve exists | replacement enters the **same position**; player Beast stays visible, dimmed | D-DES-035, C7 (D-DES-036) | frame check: not alpha 0 |
 | N5 | Tamer battle 3 v 3 | player party vs PH_Scout roster | no capture action, no flee action offered; winner by faint count | D-DES-016, CR-19 | UI action list has no Capture/Flee |
 | N6 | Defeat | all player Beasts faint | defeat screen; no BC, EXP, item or Beast loss; return to the Tamer Center | CR-19 | ledgers unchanged |
@@ -79,10 +79,14 @@ Basis: director decisions D-ART-014/015 (static battlers plus reusable effects; 
 | 3 | `documentation/design/world/vs1_art_counts.md` line 35 | `8 Beasts (rig, 6 clips, portrait, card) · 12 element VFX sets in production order of the roster elements` | `8 Beasts (static battler, portrait, card) · 12 element VFX sets in production order of the roster elements` |
 | 4 | `documentation/design/world/vs1_art_counts.md` line 15 (Cosmetic accessories row, third cell) | `The `accessory` layer exists in the rig but is empty. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1` | `Cosmetic layers are not part of the static battler in VS-1. Premium cosmetics are a CA monetization stream (GDD §11) to be added after VS-1` |
 | 5 | `documentation/design/vs1_roster.md` note above the table (lines 18–19) | `... "Preferred row" below and in the briefs is only a design/art hint (silhouette, default AI placement); it is **not a rule** and no test or balance value may assume it.` | `... The roster lists no preferred row; the briefs no longer carry one. No test or balance value may assume a row.` |
-| 6 | `documentation/design/vs1_roster.md` table header | `| ID | Placeholder name | Element | Rarity | Habitat | Role | Preferred row | Size class | Notes |` | `| ID | Placeholder name | Element | Rarity | Habitat | Role | Size class | Notes |` (and the separator row loses one column) |
+| 6 | `documentation/design/vs1_roster.md` table header | the header row with a "Preferred row" column (shown below) | the same header without that column (shown below); the separator row loses one column |
 | 7 | `documentation/design/vs1_roster.md` the eight table rows | each row has a "Preferred row" cell (Mid, Front, Back, Front, Mid, Front, Back, Mid) | the same rows without that cell (listed below) |
 | 8 | the eight briefs, role line | see "Role lines" below | role kept, "preferred row" removed |
 | 9 | the eight briefs, field heading | ``- **Personality & motion (clips are exactly `idle`, `attack`, `cast`, `hit`, `faint`, `capture`):**`` | ``- **Personality & presentation cues (static battler; attack, cast, hit, faint and capture are shared effects, D-ART-015):**`` (the descriptive text after it stays as intent) |
+**Item 6: the roster header, before and after (exact):**
+Before: `| ID | Placeholder name | Element | Rarity | Habitat | Role | Preferred row | Size class | Notes |`
+After: `| ID | Placeholder name | Element | Rarity | Habitat | Role | Size class | Notes |`
+
 **Item 7: the eight roster rows after the edit** (before = the same rows with the "Preferred row" cell):
 | `beast_ph_01` | PH_Sprigdeer | Flora | Common | Dense forest | Support | S | **Starter** |
 | `beast_ph_02` | PH_Mudhorn | Terra | Common | Dense forest, Cave | Tank | M | **Starter** |
