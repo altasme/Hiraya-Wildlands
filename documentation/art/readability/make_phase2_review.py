@@ -11,7 +11,7 @@ F = ImageFont.load_default(); BG = "#F5F3EA"
 NAMES = {1: "Sprigdeer", 2: "Mudhorn", 3: "Hoodfang", 4: "Sailback", 5: "Sparkeel", 6: "Scalewall", 7: "Glimmerbat", 8: "Stinkbloom"}
 ELEM = {1: "Flora", 2: "Terra", 3: "Venom", 4: "Aqua", 5: "Volt", 6: "Mecha", 7: "Arcane", 8: "Flora"}
 CLS = {1: 360, 4: 360, 2: 420, 3: 420, 5: 420, 6: 420, 7: 480, 8: 480}
-PICK = {1: "expr", 2: "expr", 3: "expr", 4: "expr", 5: "expr", 7: "expr", 8: "a"}   # ART picks: variant a, then the expression pass where it was run (08 faceless: a)
+PICK = {1: "a", 2: "a", 3: "expr", 4: "b", 5: "expr", 7: "expr", 8: "a"}   # DIRECTOR SELECTIONS (concept direction, not production approval)
 def crop(im): return im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
 def appr(i): return crop(Image.open(f"{ROOT}/client/assets/beasts/beast_ph_0{i}/beast_ph_0{i}__battler.png").convert("RGBA"))
 def var(i, v): return crop(Image.open(f"{P2}/beast_ph_0{i}/cut_{v}.png").convert("RGBA"))
@@ -39,7 +39,7 @@ def tile(im, size=140, mode="c"):
 # ---- per-Beast sheets ----
 for i in (1, 2, 3, 4, 5, 7, 8):
     VS = [v for v in ["a", "b", "c", "expr"] if os.path.exists(f"{P2}/beast_ph_0{i}/cut_{v}.png")]
-    cols = [("Approved (unchanged)", base[i])] + [(("Concept " + v if v != "expr" else "a + expression pass") + (" (ART pick)" if PICK[i] == v else ""), var(i, v)) for v in VS]
+    cols = [("Approved (unchanged)", base[i])] + [(("Concept " + v if v != "expr" else "a + expression pass") + (" (DIRECTOR SELECTION)" if PICK[i] == v else ""), var(i, v)) for v in VS]
     res[f"beast_ph_0{i}"] = {"approved": metrics(i, base[i])}
     for v in VS: res[f"beast_ph_0{i}"][v] = metrics(i, var(i, v))
     H = 400; sc = [(n, fit(im, H)) for n, im in cols]; W = sum(s.width for _, s in sc) + 30*(len(sc)+1); sh = Image.new("RGB", (W, H+30+140*4+110), BG); d = ImageDraw.Draw(sh)
@@ -70,7 +70,7 @@ def eight(sel, label, path_full, path64):
             sh2.paste(tile(ims[k+1], 140, mode), (15+k*150, 30+r*150))
             if r == 0: d.text((15+k*150, 18), NAMES[k+1], fill="black", font=F)
     sh2.save(path64)
-eight(True, "Eight Beasts, ART picks (a) + Scalewall Candidate A Face 2", f"{HERE}/phase2_eight_beasts_redesign_fullsize_v1.png", f"{HERE}/phase2_eight_beasts_redesign_64px_v1.png")
+eight(True, "Eight Beasts, DIRECTOR SELECTIONS + Scalewall Candidate A Face 2", f"{HERE}/phase2_eight_beasts_redesign_fullsize_v1.png", f"{HERE}/phase2_eight_beasts_redesign_64px_v1.png")
 eight(False, "Eight Beasts, approved baseline + Scalewall Face 2", f"{HERE}/phase2_eight_beasts_baseline_fullsize_v1.png", f"{HERE}/phase2_eight_beasts_baseline_64px_v1.png")
 # redesign-set pair matrix (max pair overlap among the eight picks)
 pick = {j: (base[j] if j not in PICK else var(j, PICK[j])) for j in range(1, 9)}; mat = {}
@@ -80,7 +80,17 @@ res["redesign_set_pair_overlap_64px"] = dict(sorted(mat.items(), key=lambda kv: 
 for a in range(1, 9):
     for b in range(a+1, 9): basemat[f"{NAMES[a]}-{NAMES[b]}"] = round(iou(n64(base[a]), n64(base[b])), 3)
 res["baseline_set_pair_overlap_64px_top8"] = dict(sorted(basemat.items(), key=lambda kv: -kv[1])[:8])
+res["selected_variants"] = {NAMES[k]: v for k, v in PICK.items()}
+full = {}
+for a in range(1, 9):
+    for b in range(1, 9):
+        if a != b: full[f"{NAMES[a]}|{NAMES[b]}"] = round(iou(n64(pick[a]), n64(pick[b])), 3)
+res["selected_set_sailback_vs_all_64px"] = {NAMES[b]: full[f"Sailback|{NAMES[b]}"] for b in range(1, 9) if b != 4}
+res["selected_set_all_pairs_64px_sorted"] = dict(sorted({k: v for k, v in full.items() if k.split("|")[0] < k.split("|")[1]}.items(), key=lambda kv: -kv[1]))
+os.makedirs(f"{P2}/selected", exist_ok=True)
+for k, v in PICK.items(): var(k, v).save(f"{P2}/selected/beast_ph_0{k}__concept_selected_{v}.png")
+sca.save(f"{P2}/selected/beast_ph_06__concept_selected_candidateA_face2.png")
 json.dump(res, open(f"{HERE}/phase2_metrics_v1.json", "w"), indent=1)
 for k, v in res.items():
     if k.startswith("beast"): print(k, {x: (y["max_silhouette_overlap"], y["most_similar"], y["aspect_w_over_h"], y["body_h_share_proxy"]) for x, y in v.items()})
-print(res["redesign_set_pair_overlap_64px"]); print(res["baseline_set_pair_overlap_64px_top8"])
+print(res["redesign_set_pair_overlap_64px"]); print(res["selected_set_sailback_vs_all_64px"])

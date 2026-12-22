@@ -374,6 +374,14 @@
 - Next: ENG-009
 
 
+### H-ART-0099 — 2026-12-22 — Phase 2 concept selections applied; revised eight-Beast comparison (0 credits)
+- Director: selections 01 A (no expression pass), 02 A calm bison, 03 expression, 04 B, 05 expression, 06 Candidate A + Face 2 at M, 07 expression, 08 A faceless; fix Sprigdeer halo; recheck Sailback B at 64 px; keep silhouette-height sizing; B-3 open; no credits, import or VFX; drafts uncommitted.
+- Changed: `readability/make_phase2_review.py` (selections), regenerated `phase2_*` sheets and metrics, new `phase2_selected_silhouettes_small_sizes_v1.png`, `concepts/beast_direction/phase2/selected/` (eight selected concept files), `phase2_concept_selection_v1.md`; submission note marked superseded in part.
+- Credits: 0 this step; spent 32 of 185; **153 left**.
+- Evidence: Sprigdeer A has no halo (the halo was in the expression render); Sailback B overlap with Scalewall 0.472 (A 0.558) but its sail is lower and its silhouette is the plainest of the set; worst pair still Mudhorn-Scalewall 0.524 (baseline 0.515); Glimmerbat reads at 48/32 px as a winged shape, crystal spears vanish below 48 px.
+- Status: concept generated and direction selected for all eight; production-ready, imported, integrated, device-verified: none.
+- Not done: production files, import, integration, in-build or device check, VFX, reader test (testers needed). Separate decisions: DES body-height ruling, Scalewall class if body-only, production build authorisation.
+
 ### H-ART-0098 — 2026-12-22 — Phase 2: seven-Beast exaggerated redesign concepts submitted (27 credits; concepts only)
 - Director: Scalewall approved as direction (A + Face 2, M provisional); seven remaining Beasts authorised within the 185 total; individual and eight-Beast sheets, full size, silhouette, greyscale, 64 px; per-Beast credits; follow the actual body-height contract; concepts distinct from production; review before final. Mid-turn the director supplied an exaggerated reference sheet (fiercer expression); ART added a 6-credit expression pass.
 - Credits: 27 (01 to 07 except 08: 4 each; 08: 3). Spent 32 of 185 (Scalewall 5), **153 left**; ledger 250 / 97 used.

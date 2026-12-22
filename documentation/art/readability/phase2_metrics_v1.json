@@ -320,14 +320,14 @@
   }
  },
  "redesign_set_pair_overlap_64px": {
-  "Sailback-Scalewall": 0.558,
-  "Mudhorn-Scalewall": 0.525,
+  "Mudhorn-Scalewall": 0.524,
   "Hoodfang-Stinkbloom": 0.517,
-  "Mudhorn-Sailback": 0.491,
-  "Mudhorn-Sparkeel": 0.43,
+  "Sailback-Scalewall": 0.472,
+  "Sailback-Glimmerbat": 0.444,
+  "Mudhorn-Sparkeel": 0.429,
   "Scalewall-Glimmerbat": 0.426,
-  "Sprigdeer-Mudhorn": 0.423,
-  "Sailback-Glimmerbat": 0.423
+  "Sprigdeer-Mudhorn": 0.422,
+  "Sprigdeer-Glimmerbat": 0.413
  },
  "baseline_set_pair_overlap_64px_top8": {
   "Mudhorn-Scalewall": 0.515,
@@ -338,5 +338,53 @@
   "Sailback-Glimmerbat": 0.463,
   "Mudhorn-Sailback": 0.422,
   "Sprigdeer-Mudhorn": 0.407
+ },
+ "selected_variants": {
+  "Sprigdeer": "a",
+  "Mudhorn": "a",
+  "Hoodfang": "expr",
+  "Sailback": "b",
+  "Sparkeel": "expr",
+  "Glimmerbat": "expr",
+  "Stinkbloom": "a"
+ },
+ "selected_set_sailback_vs_all_64px": {
+  "Sprigdeer": 0.306,
+  "Mudhorn": 0.409,
+  "Hoodfang": 0.157,
+  "Sparkeel": 0.224,
+  "Scalewall": 0.472,
+  "Glimmerbat": 0.444,
+  "Stinkbloom": 0.304
+ },
+ "selected_set_all_pairs_64px_sorted": {
+  "Mudhorn|Scalewall": 0.524,
+  "Hoodfang|Stinkbloom": 0.517,
+  "Sailback|Scalewall": 0.472,
+  "Glimmerbat|Sailback": 0.444,
+  "Mudhorn|Sparkeel": 0.429,
+  "Glimmerbat|Scalewall": 0.426,
+  "Mudhorn|Sprigdeer": 0.422,
+  "Glimmerbat|Sprigdeer": 0.413,
+  "Mudhorn|Sailback": 0.409,
+  "Glimmerbat|Stinkbloom": 0.405,
+  "Glimmerbat|Mudhorn": 0.394,
+  "Sprigdeer|Stinkbloom": 0.391,
+  "Mudhorn|Stinkbloom": 0.384,
+  "Scalewall|Stinkbloom": 0.362,
+  "Hoodfang|Mudhorn": 0.358,
+  "Scalewall|Sprigdeer": 0.319,
+  "Hoodfang|Scalewall": 0.317,
+  "Sparkeel|Sprigdeer": 0.313,
+  "Sailback|Sprigdeer": 0.306,
+  "Sailback|Stinkbloom": 0.304,
+  "Hoodfang|Sprigdeer": 0.292,
+  "Sparkeel|Stinkbloom": 0.285,
+  "Glimmerbat|Sparkeel": 0.279,
+  "Hoodfang|Sparkeel": 0.224,
+  "Sailback|Sparkeel": 0.224,
+  "Scalewall|Sparkeel": 0.219,
+  "Glimmerbat|Hoodfang": 0.211,
+  "Hoodfang|Sailback": 0.157
  }
 }

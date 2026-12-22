@@ -1,5 +1,7 @@
 # Phase 2: seven-Beast exaggerated redesign concepts (H-ART-0098): submission for the director
 
+> **Superseded in part by `phase2_concept_selection_v1.md` (H-ART-0099): the director's selections replace ART's picks listed below. Kept as the record.**
+
 **Status: GENERATED CONCEPTS ONLY.** None is production-ready, imported, integrated or device-verified. Approved `beast_ph_0X__*` files and the Scalewall v2 reference are unchanged; each approved reference is shown beside its concepts. VFX not started. B-3 OPEN. Handoff migration untouched.
 
 ## Credits (per Beast, running balance)
