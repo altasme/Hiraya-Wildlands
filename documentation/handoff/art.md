@@ -360,6 +360,13 @@
 - Next: ENG-009
 
 
+### H-ART-0094 — 2026-12-22 — Exaggerated direction: Scalewall candidates A/B/C generated (3 credits; concepts only)
+- Director: exaggerated Beast art direction approved; credits authorised up to the 185 balance for this work; sequence Scalewall, then seven Beasts after review, then VFX (not started); approved assets untouched; no device claims.
+- Changed: `concepts/beast_direction/scalewall_v3/` (prompts, job ids, raw and cut-out images A/B/C), `readability/make_scalewall_v3_review.py` and outputs (`scalewall_v3_*` sheets, metrics), `scalewall_v3_candidates_review_v1.md`.
+- Credits: **3 spent (Scalewall: 3), 182 left**; ledger 250 / 68 used. Outputs: 3 concepts, status GENERATED CONCEPT.
+- Evidence: max 64 px silhouette overlap A 0.520, B 0.558, C 0.586 (approved 0.599). ART recommends A; orange is above the approved restraint (about 4-5 % vs about 2 %), needs a corrective pass; B too wide (2.7:1), C too tall and spindly.
+- Not done: no production battler/portrait/card, no import, no seven-Beast phase, no VFX, no in-engine or device check. Awaiting director review of the Scalewall direction.
+
 ### H-ART-0093 — 2026-12-22 — Director assigns ART ownership of the B-3 reader test; blocker reported (0 credits)
 - Director: ART organises, conducts and documents the three-tester test (proof within 3 working days, test within 2 working days after; independent readers; raw results, conditions and screenshots for review); DES keeps the criteria; B-3 stays OPEN. Report blockers with a revised date instead of reducing scope.
 - Changed: `readability/r027_reader_test/` README (ownership and conflict note), `answer_sheet.csv` (added confidence and observer-note columns), new `session_record_template.md`. Proof itself was delivered in H-ART-0091 (inside the 3-day target).
