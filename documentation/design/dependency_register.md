@@ -1,0 +1,23 @@
+# Shared dependency register (VS-1), started by DES 2026-12-22 (D-DES-063)
+
+Purpose: one place where a blocker is named, owned and dated. **Each department adds and updates only its own rows** (in its own handoff or by a DES-neutral "From X" line); DES never edits ENG or ART files. Format: ID · what is blocked · what is needed · owner of the answer · who is waiting · state. Rule: when a row needs the director, only the affected work stops; unrelated approved work continues.
+| ID | Blocked work | Needed | Answer owner | Waiting | State (2026-12-22) |
+|---|---|---|---|---|---|
+| DEP-01 | all starter data | DD-2a…c record: approved (D-DES-041/046) or not | director | DES, ENG | open (KI-DES-051) |
+| DEP-02 | ART/ENG placement and paths | approve the tile-level layout (PS-3, D-DES-063) | director | ART, ENG | open |
+| DEP-03 | ART NPC production plan | N-A (layered) or N-B (flattened) NPC sprites, credits | director | ART | open |
+| DEP-04 | starter kit active; capture for a new account | go-ahead for `data/economy/starter_kit.json`; trigger amendment | director | ENG | open (R-ENG-019) |
+| DEP-05 | ENG reason texts | approve or edit PROPOSED texts (decision_report §5) | director | ENG | open (R-ENG-016) |
+| DEP-06 | Tamer Center painted exterior | approve roof taper and footprint ruling | director | ART | open (R-ART-036) |
+| DEP-07 | NPC sprites loader | NPC frame 96×128, facings, ground method, zoom | ENG, ART | ART | open (R-ART-037) |
+| DEP-08 | bridge/Scout encounter behaviour | OPEN-2 answer | ENG | DES | open |
+| DEP-09 | taming wording while payments off | OPEN-5 | ENG, director | DES | open |
+| DEP-10 | optional labels | OPEN-6 | ENG | DES | open |
+| DEP-11 | capture hint/harvest eligibility of a purchased starter | OPEN-3 | client | DES | open |
+| DEP-12 | card dock layout | ENG-1…5 measurements, Redmi 14C | ENG | ART, DES | open |
+| DEP-13 | battlefield composition | R-ENG-015 revisit | director | DES, ENG | paused (D-DES-059) |
+| DEP-14 | BC economy, NPC and POI BC rewards, capsule price | approve complete figures | director | ENG | HOLD (DD-1) |
+| DEP-15 | B-3 reader test | readers, observer, schedule | director | ART | deferred (D-ART-056) |
+| DEP-16 | final acceptance | integrated build; Windows run; Redmi 14C run; human playtest | ENG, director | all | not started |
+| DEP-17 | Warden fight for a new player | whether a 3-Beast taming route is acceptable for the gate (see report §3) | director | DES | open |
+| DEP-18 | KI-DES-048 closing | DES confirms `data/onboarding/onboarding_vs1.json` equals spec §3 | DES | ENG | **closed by DES 2026-12-22: identical** |
