@@ -174,6 +174,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0059 — 2026-12-22 — ART notified of the B-3 protocol and deadlines (director-approved)
+- Task: director "notify ART immediately": proof 3 working days, reader test 2 working days after, schedule confirmation, full evidence package, DES review, B-3 OPEN until director approves closure
+- Changed: `documentation/handoff/art.md` (one "From DES" entry, under D-DES-007 and the director's instruction; no other ART-owned file); this entry
+- Verified: entry text matches `b3_review_checklist.md` and D-DES-048/049; `check_handoff` run before push. NOT done: ART's acknowledgment or schedule (not yet received); criteria, credits, assets, redesign, VFX, migration all unchanged
+- Dependency: ART's schedule confirmation and evidence; director review
 ### H-DES-0058 — 2026-12-22 — B-3 reader-test ownership (ART) and DES review checklist (D-DES-049)
 - Task: record the director's assignment; define DES's review so the criteria stay fixed
 - Changed: new `documentation/design/b3_review_checklist.md`; `vs1_content_acceptance.md` (B-3 owner/status, change log); `art_requests_r_art_027_029_des_1_6.md` (pointer); decisions D-DES-049; branch-only drafts `handoff/des/des_to_art.md`
