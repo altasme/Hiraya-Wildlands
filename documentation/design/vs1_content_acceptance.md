@@ -33,14 +33,14 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | T-4 | One name for the recovery location in all text: "Tamer Center" (identifiers unchanged) | grep strings in `client/`, `server/`, `data/`, docs | ALL | D | OPEN (DES docs and GDD updated 2026-12-22; ENG strings and ART files pending) |
 | S-4 | Playtest-ready sign-off: all MUST rows PASS or N/A, stage R, director signs | review | director | D | OPEN |
 | R-1 | Reason-code texts for the approved codes in `reason_codes_r_eng_016.md` (24 of 25; `not_adjacent` held) | strings test | ENG | D | OPEN (DR-3 partly approved, D-DES-045) |
-| R-2 | Living regression fixture N2–N9 passes (`vfx_fixture_scenarios.md`); N1 held pending a separate director decision | fixture run | ENG | D | OPEN (DR-4 partly approved, D-DES-045) |
+| R-2 | Living regression fixture N2–N9 passes (`vfx_fixture_scenarios.md`); N1 held pending independent review as a fixture scenario (the guided fight itself stays approved, D-DES-041) | fixture run | ENG | D | OPEN (DR-4 partly approved, D-DES-045) |
 
 ## B. Beasts
 | ID | MUST | Check | Owner | Stage reached | Status |
 |---|---|---|---|---|---|
 | B-1 | Each Beast can be met: wild (habitat) or POI | pools in `data/habitats`, `data/pois` | DES| D | **PASS** (01,02,03,08 forest; 04,05 river; 02,06,07 cave; 05, 07 also POI) |
 | B-2 | Each Beast has a battler, portrait and card image that pass `validate:assets` | `npm run validate:assets` | ART| P (r) | OPEN (ART reports all 8 built; not re-run) |
-| B-3 | Each Beast reads at 64 px (silhouette) and by element colour | ART review | ART| P (r) | OPEN |
+| B-3 | Each Beast is distinguishable from every other at 64 px by silhouette plus value (greyscale) contrast and material (DES ruling 2026-12-22, PROPOSED, R-ART-027; no overlap number; a 3-tester reader test decides pairs above the approved Mudhorn/Scalewall overlap); element is read from the UI element cue, not body hue | ART review | ART| P (r) | OPEN |
 | B-4 | Capture works on every species (chance 5–95 %, one roll) | server tests T-CAP-1…5 + one run per species | ENG| I (r) | OPEN |
 | B-5 | Taming creates a battle-ready Beast; price by rarity; sandbox only | payment tests + manual | ENG| I (r) | OPEN |
 | B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES| D | **PARTLY MET (simulation only)**: S-1/S-2 applied in `data/` (D-DES-041); engine shows a certain guided first win and 3–4 losses in the first ten for all starters (`starter_parity.md` §10). **Open:** ENG builds the guided fight and early band (`guided_first_battle_spec.md`); human playtest decides |
