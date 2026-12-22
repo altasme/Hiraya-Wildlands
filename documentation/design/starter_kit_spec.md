@@ -1,6 +1,20 @@
 # Starter grant: complete specification (PROPOSED; D-DES-040, DD-1 on HOLD)
 
-Owner: DES. Date: 2026-12-22. Status: **PROPOSED. The starter kit and every value here stay on hold; nothing is approved, nothing is built, no value is changed.** This is the full specification so that the director can approve or reject it as one unit and ENG can plan. Values: 3 Essence Capsules + 1 Healing Potion (P, DD-1). Starting BC 0 (P). Item data: `data/items/item_essence_capsule.json`, `item_healing_potion.json`. Related: `bc_economy_vs1.md` §1.1, ENG request R-ENG-018. The capsule is **activated, never thrown** in every string (CA, GDD §5.5).
+Owner: DES. Date: 2026-12-22. Status: **DIRECTOR-APPROVED (2026-12-22, D-DES-044) for the starter grant only: the quantities, the one-time grant after fulfilment, atomic server-authoritative transaction, unique grant key, existing stacks receive the items, append-only grant record. NOT approved: the wider BC economy, item prices, any change to DD-1. NOT built: ENG must not implement until it acknowledges the contract in section 0.** Sections 7 to 9 (text, tests) are PROPOSED detail. This is the full specification so that the director can approve or reject it as one unit and ENG can plan. Values: 3 Essence Capsules + 1 Healing Potion (P, DD-1). Starting BC 0 (P). Item data: `data/items/item_essence_capsule.json`, `item_healing_potion.json`. Related: `bc_economy_vs1.md` §1.1, ENG request R-ENG-018. The capsule is **activated, never thrown** in every string (CA, GDD §5.5).
+
+## 0. Contract for ENG acknowledgment (approved scope)
+| # | Clause |
+|--:|---|
+| C1 | Grant = 3 × `item_essence_capsule` + 1 × `item_healing_potion`; quantities and ids come from data, not code |
+| C2 | Triggered only by successful fulfilment of the starter purchase (`sku_starter_beast`); never at registration, login or Tamer creation |
+| C3 | One transaction, server-authoritative: starter Beast row, grant record, inventory change and purchase status all commit together or none do; the client sends nothing and never sees a price or quantity decision |
+| C4 | Append-only grant record, one row per item, with a **unique key** `(account_id, grant_id, item_id)`, `grant_id = starter_kit_v1`; rows are never updated or deleted |
+| C5 | Inventory is changed by adding the quantity (`qty = qty + n`) only when the grant row was newly inserted; existing stacks receive the items and are never replaced, capped or reset |
+| C6 | A duplicate request, a repeated callback or a reconciliation retry cannot add the kit twice (the unique key rejects it; the retry returns the first result) |
+| C7 | No ledger entry: BC, BE and PHP ledgers are not touched; items have no PHP value |
+| C8 | Nothing is clawed back if the starter is later refunded or removed in VS-1 (log for staff review) |
+| C9 | The schema shape (table and column names) is ENG's decision; DES asks only that C3 to C6 hold |
+**ENG is asked to acknowledge C1–C9 (accept, amend with a reason, or name a blocker) in its handoff before any implementation.** Acknowledgment is not approval of anything else.
 
 ## 1. What the player receives
 | Item | Quantity | Id |
@@ -55,6 +69,6 @@ Hint H5 (first weakened wild Beast, player owns a capsule) and H8 (shop) already
 7. BC ledger and balances unchanged by the grant.
 
 ## 9. Open questions (not decided here)
-1. **DD-1:** the director decides whether VS-1 grants a kit at all, and the values. Alternative (needs approval): no kit, capsules bought with BC only; then a new player cannot capture until BC is earned (not recommended: the first capture would take a long time).
+1. **Decided 2026-12-22 (D-DES-044):** VS-1 grants this kit. DD-1 (the wider BC economy: BC amounts, capsule price 100 BC, shop, rewards) **stays on hold**; the kit approval does not change it.
 2. Does the client want a free first capsule even if payments are live later (Q-FM6 area)? Open.
 3. Whether a captured-then-tamed second Beast gets any kit: no (one grant per account).

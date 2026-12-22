@@ -14,7 +14,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | C-6 | No `TBD` economy value is guessed: `be_to_php`, referral fields stay `null` | validator warnings = 5 | DES| D | **PASS** |
 
 
-## Readiness stages (added 2026-12-22, DR-1; PROPOSED until approved)
+## Readiness stages (added 2026-12-22; **APPROVED by the director, DR-1, D-DES-044**)
 | Stage | Meaning | Evidence |
 |---|---|---|
 | D = content-defined | rule, data or spec exists in an owned authoritative file and validates | file + validator |

@@ -1,6 +1,6 @@
 # R-ENG-005 (1): source for the Tamer-name blocked list (no list is invented here)
 
-Owner: DES. Date: 2026-12-22. Status: **UNRESOLVED; needs a director decision (DR-7).** DES does not write offensive terms from memory and does not treat a self-made list as safe: a short list misses most real abuse and can wrongly block ordinary Filipino names and words.
+Owner: DES. Date: 2026-12-22. Status: **DECIDED 2026-12-22 (D-DES-044): Option A for the closed VS-1 playtest** (no list is invented or maintained; staff review; format rules only). Options B, C and D stay open for any open release. DES does not write offensive terms from memory and does not treat a self-made list as safe: a short list misses most real abuse and can wrongly block ordinary Filipino names and words.
 ENG's contract (R-ENG-005): a plain text file, one term per line, English and Filipino, path configurable, loaded at server start.
 
 ## Options

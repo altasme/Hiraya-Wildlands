@@ -9,7 +9,7 @@ Evidence: `balance/starter/bc_session.ts` (real engine win rates; 500 simulated 
 | Item | Value | Status | Reason |
 |---|---|---|---|
 | Starting BC balance | **0 BC** | P | GDD §10.2 lists the BC sources (quests, defeating wild Beasts, boss raids, exploring, selling); a sign-up grant is not one of them, so DES does not add BC from nowhere. Alternative needing director/client approval: 100 BC welcome grant |
-| Starter kit items (not BC) | **3 Essence Capsules + 1 Healing Potion**, once per account, after the starter purchase | P (DD-1) | capture must work before the first capsule can be bought; the potion teaches the item |
+| Starter kit items (not BC) | **3 Essence Capsules + 1 Healing Potion**, once per account, after the starter purchase | **starter grant DIRECTOR-APPROVED 2026-12-22 (D-DES-044, `starter_kit_spec.md`); DD-1 otherwise on hold** | capture must work before the first capsule can be bought; the potion teaches the item |
 ### 1.2 Income (everything that pays BC in VS-1)
 | Source | Amount | Damped by level gap? | Frequency | Status |
 |---|---|---|---|---|
