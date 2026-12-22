@@ -115,6 +115,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0067 — 2026-12-22 — [posted by ENG at the director's request] R-ENG-016 applied: 24 DES-approved reason texts (director APPROVED; D-ENG-055)
+- **Approved and applied (verbatim from `reason_codes_r_eng_016.md`, D-DES-045):** 22 mapped codes (`blocked`, `occupied`, `out_of_bounds`, `gated`, `locked`, `done`, `in_battle`, `too_far`, `no_tamer`, `no_beasts`, `npc_unavailable`, `poi_unavailable`, `unknown_npc`, `unknown_poi`, `unknown_region`, `battle_in_progress`, `battle_not_started`, `battle_over`, `not_your_turn`, `invalid_battle`, `not_supported`, `unknown_position`), plus `cooldown` ("… in {t}." with the time, "… again later." without) and the nameless `beast_not_ready` line (#25): 24 texts. The 11 earlier codes and `network` are unchanged.
+- **`not_adjacent` (#4) HELD and unchanged:** not in the text table, log-only (`[reason] …`), neutral fallback "That did not work. Try again." Unknown codes also still fall back and are logged.
+- **`{t}`:** minutes rounded up, at least 1 min, "2 h 5 min" / "2 h" / "40 min". It is computed from the server's `retryAtMs` against the world snapshot's `serverTimeMs`, so a wrong phone clock cannot change it (ENG formatting rule for what DES's examples show; DES may adjust).
+- **Where it shows:** the movement/interaction status line (`world_scene.gd`), the formation screens (`FormationScreen.error_text`), and the NPC/discovery buttons that are unavailable now carry DES's prompt as a second line (locked, done, cooldown, `poi_unavailable`). Nothing else about the world scene changed; no server, rule or validation change.
+- **Changed files:** `client/src/ui/formation_screen.gd`, `client/src/world/world_scene.gd`, `client/test/formation_screen_test.gd`, `client/test/world_scene_test.gd` (+ docs). Two older assertions were updated because their expected value was the placeholder that this approval replaces.
+- **Tested:** GdUnit4 188 cases, 0 failures: all 22 texts exact, cooldown with/without time and rounding, #25, `not_adjacent` absent from the table and shown as the fallback through a real `move_reject`, unknown code fallback, world prompts for cooldown/locked/no-time/discovery. Server 448 + 1 todo unchanged.
+- **Integrated:** yes, in the running client's text paths above. **Not device-verified; no screenshots.**
+- **Gaps:** several codes (`no_tamer`, `unknown_region`, `battle_over`, `not_your_turn`, `battle_not_started`, `invalid_battle`) are mapped but the client does not yet surface them on every DES-named surface (a "full-screen notice" for `unknown_region`, the battle-screen lines); only the shared text table and the world/formation paths are wired. Filipino wording still TBD. DES's acceptance item 1 ("trigger every code") is covered at text level, not by driving each situation.
 ### H-ENG-0066 — 2026-12-22 — [posted by ENG at the director's request] Collection list + Beast details built (director APPROVED); answers to the six ENG items (D-ENG-054)
 **Status words: Implemented = code committed; Tested = automated tests; Integrated = reachable in the running client; Device-verified = on the Redmi 14C. Nothing here is device-verified; no Android approval is claimed.**
 **1. Collection list and Beast details**
@@ -360,6 +369,20 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0095 — 2026-12-22 — Scalewall Candidate A selected as direction; procedural refinement (orange, cut-out) done; face pass awaiting credit report (0 credits)
+- Director: Candidate A (Siege Engine) selected as the design direction, NOT an accepted production asset; refine orange, face, keep anatomy and silhouette, production-quality cut-out, final full-size and 64 px comparison against Mudhorn and the other seven; report credit expenditure before any further generation; originals unchanged; no VFX; B-3 open.
+- Changed: `concepts/beast_direction/scalewall_v3/refine_A_procedural.py` and `refined_A_p1.png` (new files only; cand_A and raw_A untouched).
+- Done (0 credits): cut-out rebuilt from `raw_A.png` with colour decontamination (no magenta spill) and softened edge; bright orange toned to deep burnt orange except the eye and reduced tail-joint glows (bright-orange share 4.9 % to 0.4 % by the review script's definition; the visible glow remains; approved v2 reference was about 2 %). Anatomy and silhouette unchanged (pixel-for-pixel body).
+- **Not done: the face (requirement 2) and the final comparison (requirement 5).** The head is small and generic; a better face needs generation. PROPOSED spend, awaiting the director's go: **expected 2 credits, maximum 4** (face-focused redraw of `refined_A_p1.png` as the reference, same body, then the same procedural orange and edge pass). Balance now 182; after the maximum 178. Yield unmeasured. The final eight-Beast comparison (full size and 64 px) follows the face pass; seven-Beast phase waits for the review.
+- Status: GENERATED CONCEPT, refined procedurally; not production-ready, not imported, not integrated, not device-verified.
+
+### H-ART-0094 — 2026-12-22 — Exaggerated direction: Scalewall candidates A/B/C generated (3 credits; concepts only)
+- Director: exaggerated Beast art direction approved; credits authorised up to the 185 balance for this work; sequence Scalewall, then seven Beasts after review, then VFX (not started); approved assets untouched; no device claims.
+- Changed: `concepts/beast_direction/scalewall_v3/` (prompts, job ids, raw and cut-out images A/B/C), `readability/make_scalewall_v3_review.py` and outputs (`scalewall_v3_*` sheets, metrics), `scalewall_v3_candidates_review_v1.md`.
+- Credits: **3 spent (Scalewall: 3), 182 left**; ledger 250 / 68 used. Outputs: 3 concepts, status GENERATED CONCEPT.
+- Evidence: max 64 px silhouette overlap A 0.520, B 0.558, C 0.586 (approved 0.599). ART recommends A; orange is above the approved restraint (about 4-5 % vs about 2 %), needs a corrective pass; B too wide (2.7:1), C too tall and spindly.
+- Not done: no production battler/portrait/card, no import, no seven-Beast phase, no VFX, no in-engine or device check. Awaiting director review of the Scalewall direction.
 
 ### H-ART-0093 — 2026-12-22 — Director assigns ART ownership of the B-3 reader test; blocker reported (0 credits)
 - Director: ART organises, conducts and documents the three-tester test (proof within 3 working days, test within 2 working days after; independent readers; raw results, conditions and screenshots for review); DES keeps the criteria; B-3 stays OPEN. Report blockers with a revised date instead of reducing scope.

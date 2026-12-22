@@ -1,0 +1,95 @@
+{
+ "note": "ART measurement, not a pass/fail; sizes are generated-concept sizes, not production battler sizes",
+ "approved_scalewall": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.418,
+   "Mudhorn": 0.599,
+   "Hoodfang": 0.278,
+   "Sailback": 0.472,
+   "Sparkeel": 0.26,
+   "Glimmerbat": 0.516,
+   "Stinkbloom": 0.341
+  },
+  "max_silhouette_overlap": 0.599,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.632,
+  "max_true_scale_overlap": 0.632,
+  "value_pattern_diff_vs_mudhorn": 25.7,
+  "min_value_pattern_diff": 21.4,
+  "colour": {
+   "bright_orange": 0.091,
+   "low_sat_grey": 0.175,
+   "very_dark": 0.125
+  },
+  "aspect_w_over_h": 1.55
+ },
+ "candidate_A": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.339,
+   "Mudhorn": 0.52,
+   "Hoodfang": 0.364,
+   "Sailback": 0.461,
+   "Sparkeel": 0.249,
+   "Glimmerbat": 0.398,
+   "Stinkbloom": 0.344
+  },
+  "max_silhouette_overlap": 0.52,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.536,
+  "max_true_scale_overlap": 0.536,
+  "value_pattern_diff_vs_mudhorn": 27.5,
+  "min_value_pattern_diff": 25.3,
+  "colour": {
+   "bright_orange": 0.048,
+   "low_sat_grey": 0.298,
+   "very_dark": 0.338
+  },
+  "aspect_w_over_h": 1.36
+ },
+ "candidate_B": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.289,
+   "Mudhorn": 0.398,
+   "Hoodfang": 0.171,
+   "Sailback": 0.558,
+   "Sparkeel": 0.116,
+   "Glimmerbat": 0.423,
+   "Stinkbloom": 0.247
+  },
+  "max_silhouette_overlap": 0.558,
+  "most_similar": "Sailback",
+  "mudhorn_true_scale_best_shift": 0.492,
+  "max_true_scale_overlap": 0.502,
+  "value_pattern_diff_vs_mudhorn": 22.0,
+  "min_value_pattern_diff": 16.1,
+  "colour": {
+   "bright_orange": 0.04,
+   "low_sat_grey": 0.371,
+   "very_dark": 0.397
+  },
+  "aspect_w_over_h": 2.7
+ },
+ "candidate_C": {
+  "silhouette_iou_64_vs_other_seven": {
+   "Sprigdeer": 0.34,
+   "Mudhorn": 0.586,
+   "Hoodfang": 0.343,
+   "Sailback": 0.493,
+   "Sparkeel": 0.225,
+   "Glimmerbat": 0.406,
+   "Stinkbloom": 0.32
+  },
+  "max_silhouette_overlap": 0.586,
+  "most_similar": "Mudhorn",
+  "mudhorn_true_scale_best_shift": 0.581,
+  "max_true_scale_overlap": 0.581,
+  "value_pattern_diff_vs_mudhorn": 22.5,
+  "min_value_pattern_diff": 21.0,
+  "colour": {
+   "bright_orange": 0.045,
+   "low_sat_grey": 0.281,
+   "very_dark": 0.371
+  },
+  "aspect_w_over_h": 1.35
+ }
+}
