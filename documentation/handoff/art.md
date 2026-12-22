@@ -430,6 +430,13 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0115 — 2026-12-22 — Review package v2: clean technical sheets, environment asset list, painted-proof quote (0 credits)
+- Director reviewed the concept sheets: NPC designs accepted as the visual-direction baseline (not final painted approval); landmarks continue (Tamer Center keeps its name, recovery by environmental design; Glimmer Hollow restrained, no religious imagery or symbols); region concept accepted as illustrative only, DES owns layout; no bulk production or generation spend. ART record D-ART-067.
+- Created: `documentation/art/PROTOTYPE_REVIEW_PACKAGE_v2.md`; `concepts/prototype_phase3/world/tamer_center_technical_sheet_v2.png`, `landmark_dimension_sheet_v2.png`, `make_technical_sheets.py`; landmark thumbnails re-captioned.
+- Painted NPC and Tamer Center proofs were requested but need credits: NOT produced; quoted set A (3 images, 4 / 5 / 6) and set B (5 images, 6 / 8 / 10) for the director's decision. Environment asset list separates approved facts from proposals.
+- Findings unchanged (no 512 x 384 placement clears the north road start; river south end; N-A/N-B ruling pending). DES/ENG have not answered R-ART-036/037. Credits 0; 153 left.
+- Not done: painted proofs, generation, assets in `client/`, final dimensions, device evidence. B-3 open; drafts uncommitted.
+
 ### H-ART-0114 — 2026-12-22 — NPC and region concept sketches, asset list, production sequence, credit estimate (0 credits)
 - Director (D-DES-058): NPC briefs, region-art clarifications, 256x192 footprint and painted size up to 512x384 approved for concept design; no credits, no production. ART record D-ART-066.
 - Created: `documentation/art/PROTOTYPE_CONCEPTS_AND_PRODUCTION_PLAN_v1.md` and `documentation/art/concepts/prototype_phase3/` (npc, world: construction sketches, silhouette test, region concept layout, Tamer Center envelope study, landmark thumbnails, scripts). Requests R-ART-036 (DES), R-ART-037 (ENG).
