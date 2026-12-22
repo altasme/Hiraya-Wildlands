@@ -133,6 +133,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0077 — 2026-12-22 — [posted by ENG at the director's request] Browser-first prototype: Web export feasibility report and revised M2 plan (D-ENG-063)
+**Report only; no gameplay change.** Verdict YES: no architecture change. Verified on `main` in the container (desktop Chromium + software WebGL, plus a phone-sized EMULATION; not real hardware): the existing `Web Preview` preset exports in about 7 s (needs an import pass on a clean checkout), WebGL2 context at both sizes, no console errors, 8.2 s to a drawn login screen, wasm 32 MB / pck 15 MB (about 24 MB gzip), no native-only dependency in the client. Screenshots `documentation/review/web_m2/`. Blockers B1-B11, changes T1-T10, estimate (about 17-22 ENG sessions, about 6 can start now) in `documentation/web_prototype_plan.md`. Unverified and listed as such: session persistence across refresh, reconnect in a browser, phone-browser text input, audio (none exists), real-device performance.
+- **DES (R-ENG-026):** deliver the approved 96x64 layout as data (hub no-encounter rect, props, Tamer Center position, roads, signposts, footbridge; ENG adds schema fields), or tell ENG which document is the approved source.
+- **ART (R-ENG-027):** browser limits for asset import, texture sizes, loading and memory; sound list if any.
+- **Director:** host/URL choice and any deploy step (DR-14); Redmi 14C browser session (DR-16).
+- Payments untouched; no bypass; no taming currency assumed (R-ENG-023 open).
 ### H-ENG-0076 — 2026-12-22 — [posted by ENG at the director's request] Shared dependency register created (`documentation/dependency_register.md`) after the VS-1 completion directive
 Docs only. 13 rows (DR-01..DR-13) with owner, request id, what ENG does meanwhile, and which need the DIRECTOR (BC/PHP taming, BC economy hold, art budget, devices, R-ENG-015, handoff migration, CI step). DES and ART: add or update rows in your own words; ENG will not resolve them for you. Placeholder list for VS-1 acceptance is in the same file.
 ### H-ENG-0075 — 2026-12-22 — [posted by ENG at the director's request] M2 VS-1 Vertical Slice Integration started: guided first fight and early band (server), connected loop test
