@@ -375,6 +375,13 @@
 - Next: ENG-009
 
 
+### H-ART-0105 — 2026-12-22 — Playable-prototype roadmap and Batch 1 (eight Beast candidates, 0 credits)
+- Director: concepts are the approved visual direction; produce, batch, hand to ENG; Redmi 14C validation, B-3 and DES run in parallel and do not gate production; no credits without approval; no replacement of approved assets; VFX not a priority; handoff drafts uncommitted. Required: a practical roadmap.
+- Created: `documentation/art/ART_PRODUCTION_ROADMAP_PLAYABLE_PROTOTYPE_v1.md` (deliverables, batches B1-B8, effort and credits, ENG-ready list, DES/ENG dependencies, milestones, risks); `documentation/art/production_pilot/batch1/` (7 new battlers + 8 portraits + 8 cards, scripts `make_battlers.py`, `make_portraits_cards.py`, `make_preview_sheet.py`, checks JSON, `batch1_preview_sheet_v1.png`, `README_BATCH1.md`). Decision D-ART-058. Nothing in `client/`.
+- Credits: 0; spent 32 of 185; 153 left. Environment/people/UI expected need about 188 (min 140, max 236): expected gap about 35, max about 83; nothing requested yet.
+- Status: Batch 1 produced (candidates) only; imported no, integrated no, visually reviewed no, device-verified no.
+- Not done: ENG import of B1, B2 fixes, B3 onward, ability cards, UI, VFX, B-3.
+
 ### H-ART-0104 — 2026-12-22 — R-ART-030 updated: ENG owns the physical Redmi 14C validation (0 credits)
 - Director correction: ENG, not the director, validates on the physical Redmi 14C (emulator is not verification; no device = limitation reported, verification PENDING). ART coordinates under R-ART-030 and reviews/documents the evidence. Other seven Beasts wait for the director's review of the Scalewall pilot results. Supersedes H-ART-0103's tester assignment.
 - Changed: review plan section "Device test owner", R-ART-030 text. Status unchanged: imported no, integrated no, visually reviewed no, device-verified no. No evidence has arrived yet.

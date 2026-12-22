@@ -1,0 +1,122 @@
+[
+ {
+  "beast": "beast_ph_01",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 651,
+  "portrait_upscale": 0.77,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "forest"
+ },
+ {
+  "beast": "beast_ph_02",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 888,
+  "portrait_upscale": 0.57,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "forest"
+ },
+ {
+  "beast": "beast_ph_03",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 750,
+  "portrait_upscale": 0.67,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "forest"
+ },
+ {
+  "beast": "beast_ph_04",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 837,
+  "portrait_upscale": 0.6,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "river"
+ },
+ {
+  "beast": "beast_ph_05",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 673,
+  "portrait_upscale": 0.75,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "river"
+ },
+ {
+  "beast": "beast_ph_06",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 795,
+  "portrait_upscale": 0.63,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "cave"
+ },
+ {
+  "beast": "beast_ph_07",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 977,
+  "portrait_upscale": 0.52,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "cave"
+ },
+ {
+  "beast": "beast_ph_08",
+  "portrait": [
+   512,
+   512
+  ],
+  "card": [
+   512,
+   720
+  ],
+  "portrait_source_crop_px": 819,
+  "portrait_upscale": 0.62,
+  "portrait_border4_transparent": true,
+  "card_habitat_placeholder": "forest"
+ }
+]
