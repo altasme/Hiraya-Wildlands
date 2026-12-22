@@ -1,6 +1,6 @@
 # Prototype string keys (dependency D-6, D-DES-060)
 
-Owner: DES. Date: 2026-12-22. Scope: the first playable region and the four prototype capabilities only. Status: every text is **PROPOSED** (DES wording, not approved, the director may edit any line) or **DERIVED** (copied from a data file or a CLIENT-APPROVED name). English only; **no localisation work**. Data file: `prototype_strings_v1.json` (67 keys). No gameplay rule, NPC visual brief, layout or data file was changed.
+Owner: DES. Date: 2026-12-22. Scope: the first playable region and the four prototype capabilities only. Status: every text is **PROPOSED** (DES wording, not approved, the director may edit any line) or **DERIVED** (copied from a data file or a CLIENT-APPROVED name). English only; **no localisation work**. **Director review (D-DES-061): the architecture is accepted as the implementation direction; the 56 PROPOSED entries are NOT finally approved and stay marked PROPOSED until final wording review, which DES submits after ENG resolves OPEN-5 and OPEN-6 and the strings are visible in the connected client.** Data file: `prototype_strings_v1.json` (67 keys). No gameplay rule, NPC visual brief, layout or data file was changed.
 
 ## 1. Why this is not under `data/`
 `npm run validate:data` rejects any unregistered `.json` under `data/`. DES does not edit `data/_schema/`. ENG decides: (a) add a schema and move the file to `data/text/strings_en.json` (DES keeps editing it there), or (b) load it from this folder. Either way keys and fields below are stable.
@@ -71,3 +71,4 @@ Owner: DES. Date: 2026-12-22. Scope: the first playable region and the four prot
 | Date | Change |
 |---|---|
 | 2026-12-22 | Created (D-DES-060), 67 keys, PROPOSED |
+| 2026-12-22 | Architecture accepted, wording not approved (D-DES-061); no text changed |
