@@ -1,0 +1,808 @@
+{
+ "envelope": [
+  40,
+  33,
+  59,
+  63
+ ],
+ "buildings": [
+  {
+   "id": "B01",
+   "name": "Tamer Center",
+   "placeholder_name": "PH_Tamer_Center",
+   "function_class": "3 service (DES-approved, the only one)",
+   "importance": 1,
+   "painted_tiles": "6 x 6.5",
+   "painted_px_at_64": "384 x 416",
+   "painted_px_authored_128": "768 x 832",
+   "ground_footprint_tiles": "x44-47, y47-49 (4x3 = 12 blocked tiles)",
+   "rear_garden_blocked_tiles": "x44-45, y44-46 (6 tiles)",
+   "visual_overhang": "west 2 (eaves, roof level), no east overhang above y47 (taper over the spine x47-49)",
+   "entrance_door_tile": "(46,50)",
+   "facing": "south (camera)",
+   "interaction_tile": "(46,50)  walkable, clear; next tile south (46,51) walkable",
+   "sorting_origin_tiles": "(46, 50) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(2944, 3200)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 hero, 3 candidates + 1 corrective",
+   "note": "FIXED footprint and entrance; stepped silhouette: tall block x42-45 (4x6.5, west eaves 2) + low porch x46-47 (2x3) carrying the door, so no art covers the spine x47-49 (D-DES-062 taper); DES painted 4x3 is too small for the door-scale rule, see ALT-TC"
+  },
+  {
+   "id": "B02",
+   "name": "Northwest home",
+   "placeholder_name": "PH_Northwest_home",
+   "function_class": "0 decorative",
+   "importance": 3,
+   "painted_tiles": "6 x 5.5",
+   "painted_px_at_64": "384 x 352",
+   "painted_px_authored_128": "768 x 704",
+   "ground_footprint_tiles": "x40-45, y37-38 (6x2 = 12 blocked tiles)",
+   "rear_garden_blocked_tiles": "x40-45, y34-36 (18 tiles)",
+   "visual_overhang": "north 0.5 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(42,39)",
+   "facing": "south (camera)",
+   "interaction_tile": "(42,39)  walkable, clear; next tile south (42,40) walkable",
+   "sorting_origin_tiles": "(43, 39) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(2752, 2496)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 home sheet (Option B)",
+   "note": ""
+  },
+  {
+   "id": "B03",
+   "name": "Market hall",
+   "placeholder_name": "PH_Market_hall",
+   "function_class": "0 decorative (looks like a shop; closed door, no service)",
+   "importance": 2,
+   "painted_tiles": "6 x 5.5",
+   "painted_px_at_64": "384 x 352",
+   "painted_px_authored_128": "768 x 704",
+   "ground_footprint_tiles": "x51-56, y37-38 (6x2 = 12 blocked tiles)",
+   "rear_garden_blocked_tiles": "x51-56, y34-36 (18 tiles)",
+   "visual_overhang": "north 0.5 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(53,39)",
+   "facing": "south (camera)",
+   "interaction_tile": "(53,39)  walkable, clear; next tile south (53,40) walkable",
+   "sorting_origin_tiles": "(54, 39) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(3456, 2496)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 shop sheet, awning",
+   "note": ""
+  },
+  {
+   "id": "B04",
+   "name": "Tea kiosk",
+   "placeholder_name": "PH_Tea_kiosk",
+   "function_class": "0 decorative",
+   "importance": 4,
+   "painted_tiles": "3 x 4",
+   "painted_px_at_64": "192 x 256",
+   "painted_px_authored_128": "384 x 512",
+   "ground_footprint_tiles": "x57-59, y37-38 (3x2 = 6 blocked tiles)",
+   "rear_garden_blocked_tiles": "x57-59, y35-36 (6 tiles)",
+   "visual_overhang": "north 0 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(58,39)",
+   "facing": "south (camera)",
+   "interaction_tile": "(58,39)  walkable, clear; next tile south (58,40) walkable",
+   "sorting_origin_tiles": "(58.5, 39) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(3744, 2496)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 small-structures sheet",
+   "note": ""
+  },
+  {
+   "id": "B05",
+   "name": "Craft workshop",
+   "placeholder_name": "PH_Craft_workshop",
+   "function_class": "0 decorative",
+   "importance": 3,
+   "painted_tiles": "6 x 5",
+   "painted_px_at_64": "384 x 320",
+   "painted_px_authored_128": "768 x 640",
+   "ground_footprint_tiles": "x51-56, y45-46 (6x2 = 12 blocked tiles)",
+   "rear_garden_blocked_tiles": "x51-56, y43-44 (12 tiles)",
+   "visual_overhang": "north 1 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(53,47)",
+   "facing": "south (camera)",
+   "interaction_tile": "(53,47)  walkable, clear; next tile south (53,48) walkable",
+   "sorting_origin_tiles": "(54, 47) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(3456, 3008)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 shop sheet",
+   "note": ""
+  },
+  {
+   "id": "B06",
+   "name": "Cafe",
+   "placeholder_name": "PH_Cafe",
+   "function_class": "0 decorative (terrace seating is set dressing)",
+   "importance": 2,
+   "painted_tiles": "5 x 5.2",
+   "painted_px_at_64": "320 x 333",
+   "painted_px_authored_128": "640 x 666",
+   "ground_footprint_tiles": "x41-45, y58-59 (5x2 = 10 blocked tiles)",
+   "rear_garden_blocked_tiles": "x41-45, y55-57 (15 tiles)",
+   "visual_overhang": "north 0.2 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(43,60)",
+   "facing": "south (camera)",
+   "interaction_tile": "(43,60)  walkable, clear; next tile south (43,61) walkable",
+   "sorting_origin_tiles": "(43.5, 60) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(2784, 3840)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 shop sheet + terrace furniture (E3)",
+   "note": ""
+  },
+  {
+   "id": "B07",
+   "name": "Southeast home",
+   "placeholder_name": "PH_Southeast_home",
+   "function_class": "0 decorative",
+   "importance": 3,
+   "painted_tiles": "5 x 5",
+   "painted_px_at_64": "320 x 320",
+   "painted_px_authored_128": "640 x 640",
+   "ground_footprint_tiles": "x52-56, y58-59 (5x2 = 10 blocked tiles)",
+   "rear_garden_blocked_tiles": "x52-56, y55-57 (15 tiles)",
+   "visual_overhang": "north 0 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(54,60)",
+   "facing": "south (camera)",
+   "interaction_tile": "(54,60)  walkable, clear; next tile south (54,61) walkable",
+   "sorting_origin_tiles": "(54.5, 60) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(3488, 3840)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 home sheet",
+   "note": ""
+  },
+  {
+   "id": "B08",
+   "name": "Greenhouse",
+   "placeholder_name": "PH_Greenhouse",
+   "function_class": "0 decorative",
+   "importance": 4,
+   "painted_tiles": "3 x 4",
+   "painted_px_at_64": "192 x 256",
+   "painted_px_authored_128": "384 x 512",
+   "ground_footprint_tiles": "x57-59, y58-59 (3x2 = 6 blocked tiles)",
+   "rear_garden_blocked_tiles": "x57-59, y56-57 (6 tiles)",
+   "visual_overhang": "north 0 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(58,60)",
+   "facing": "south (camera)",
+   "interaction_tile": "(58,60)  walkable, clear; next tile south (58,61) walkable",
+   "sorting_origin_tiles": "(58.5, 60) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(3744, 3840)",
+   "elevation": "none (flat; no stairs)",
+   "asset": "E2 small-structures sheet",
+   "note": ""
+  }
+ ],
+ "props": [
+  {
+   "prop": "lamp",
+   "tile": "(42,50)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(42.5,50.92)",
+   "sorting_origin_px": "(2720, 3259)",
+   "cls": "blocking",
+   "tag": "door_flank",
+   "visual_tiles": "1.1 x 3.0",
+   "min_gap": 1.0
+  },
+  {
+   "prop": "lamp",
+   "tile": "(48,50)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(48.5,50.92)",
+   "sorting_origin_px": "(3104, 3259)",
+   "cls": "blocking",
+   "tag": "door_flank",
+   "visual_tiles": "1.1 x 3.0",
+   "min_gap": 1.0
+  },
+  {
+   "prop": "planter",
+   "tile": "(42,46)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(42.5,46.92)",
+   "sorting_origin_px": "(2720, 3003)",
+   "cls": "blocking",
+   "tag": "building_front",
+   "visual_tiles": "1.3 x 1.2",
+   "min_gap": 0.3
+  },
+  {
+   "prop": "lamp",
+   "tile": "(53,54)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(53.5,54.92)",
+   "sorting_origin_px": "(3424, 3515)",
+   "cls": "blocking",
+   "tag": "plaza_corner",
+   "visual_tiles": "1.1 x 3.0",
+   "min_gap": 1.0
+  },
+  {
+   "prop": "lamp",
+   "tile": "(42,54)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(42.5,54.92)",
+   "sorting_origin_px": "(2720, 3515)",
+   "cls": "blocking",
+   "tag": "plaza_corner",
+   "visual_tiles": "1.1 x 3.0",
+   "min_gap": 1.0
+  },
+  {
+   "prop": "bench",
+   "tile": "(44,54)",
+   "tiles_blocked": 2,
+   "anchor_tiles": "(45.0,54.92)",
+   "sorting_origin_px": "(2880, 3515)",
+   "cls": "blocking",
+   "tag": "rest",
+   "visual_tiles": "1.6 x 1.1",
+   "min_gap": 0.4
+  },
+  {
+   "prop": "bench",
+   "tile": "(50,54)",
+   "tiles_blocked": 2,
+   "anchor_tiles": "(51.0,54.92)",
+   "sorting_origin_px": "(3264, 3515)",
+   "cls": "blocking",
+   "tag": "rest",
+   "visual_tiles": "1.6 x 1.1",
+   "min_gap": 0.4
+  },
+  {
+   "prop": "sign",
+   "tile": "(44,52)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(44.5,52.92)",
+   "sorting_origin_px": "(2848, 3387)",
+   "cls": "interactive",
+   "tag": "west_road_mouth",
+   "visual_tiles": "1.1 x 2.1",
+   "min_gap": 0.8
+  },
+  {
+   "prop": "sign",
+   "tile": "(52,49)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(52.5,49.92)",
+   "sorting_origin_px": "(3360, 3195)",
+   "cls": "interactive",
+   "tag": "east_road_mouth",
+   "visual_tiles": "1.1 x 2.1",
+   "min_gap": 0.8
+  },
+  {
+   "prop": "bench",
+   "tile": "(40,44)",
+   "tiles_blocked": 2,
+   "anchor_tiles": "(41.0,44.92)",
+   "sorting_origin_px": "(2624, 2875)",
+   "cls": "blocking",
+   "tag": "pocket_garden",
+   "visual_tiles": "1.6 x 1.1",
+   "min_gap": 0.4
+  },
+  {
+   "prop": "board",
+   "tile": "(43,43)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(43.5,43.92)",
+   "sorting_origin_px": "(2784, 2811)",
+   "cls": "interactive",
+   "tag": "pocket_garden_board",
+   "visual_tiles": "1.4 x 1.9",
+   "min_gap": 0.8
+  },
+  {
+   "prop": "shrub",
+   "tile": "(43,45)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(43.5,45.92)",
+   "sorting_origin_px": "(2784, 2939)",
+   "cls": "blocking",
+   "tag": "pocket_garden",
+   "visual_tiles": "0.9 x 0.9",
+   "min_gap": 0.3
+  },
+  {
+   "prop": "sign",
+   "tile": "(45,43)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(45.5,43.92)",
+   "sorting_origin_px": "(2912, 2811)",
+   "cls": "interactive",
+   "tag": "lane_sign",
+   "visual_tiles": "1.1 x 2.1",
+   "min_gap": 0.8
+  },
+  {
+   "prop": "shrub",
+   "tile": "(58,43)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(58.5,43.92)",
+   "sorting_origin_px": "(3744, 2811)",
+   "cls": "blocking",
+   "tag": "soften",
+   "visual_tiles": "0.9 x 0.9",
+   "min_gap": 0.3
+  },
+  {
+   "prop": "shrub",
+   "tile": "(58,45)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(58.5,45.92)",
+   "sorting_origin_px": "(3744, 2939)",
+   "cls": "blocking",
+   "tag": "soften",
+   "visual_tiles": "0.9 x 0.9",
+   "min_gap": 0.3
+  },
+  {
+   "prop": "tree",
+   "tile": "(49,59)",
+   "tiles_blocked": 1,
+   "anchor_tiles": "(49.5,59.92)",
+   "sorting_origin_px": "(3168, 3835)",
+   "cls": "landmark",
+   "tag": "hero_tree",
+   "visual_tiles": "4.6 x 4.9",
+   "min_gap": 1.5
+  },
+  {
+   "prop": "bench",
+   "tile": "(47,61)",
+   "tiles_blocked": 2,
+   "anchor_tiles": "(48.0,61.92)",
+   "sorting_origin_px": "(3072, 3963)",
+   "cls": "blocking",
+   "tag": "promenade",
+   "visual_tiles": "1.6 x 1.1",
+   "min_gap": 0.4
+  },
+  {
+   "prop": "bench",
+   "tile": "(51,61)",
+   "tiles_blocked": 2,
+   "anchor_tiles": "(52.0,61.92)",
+   "sorting_origin_px": "(3328, 3963)",
+   "cls": "blocking",
+   "tag": "promenade",
+   "visual_tiles": "1.6 x 1.1",
+   "min_gap": 0.4
+  }
+ ],
+ "npc_placeholders": [
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "market keeper",
+   "tile": "(52,39)",
+   "sorting_origin_px": "(3360, 2560)"
+  },
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "cafe guest",
+   "tile": "(44,62)",
+   "sorting_origin_px": "(2848, 4032)"
+  },
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "plaza stroller",
+   "tile": "(52,52)",
+   "sorting_origin_px": "(3360, 3392)"
+  },
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "pocket garden visitor",
+   "tile": "(42,43)",
+   "sorting_origin_px": "(2720, 2816)"
+  },
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "promenade stroller",
+   "tile": "(54,62)",
+   "sorting_origin_px": "(3488, 4032)"
+  },
+  {
+   "kind": "ambient NPC placeholder (unapproved, no function)",
+   "label": "home resident",
+   "tile": "(44,39)",
+   "sorting_origin_px": "(2848, 2560)"
+  }
+ ],
+ "signposts": [
+  {
+   "kind": "signpost placeholder (unapproved text)",
+   "tile": "(42,50)",
+   "sorting_origin_px": "(2720, 3259)"
+  },
+  {
+   "kind": "signpost placeholder (unapproved text)",
+   "tile": "(52,49)",
+   "sorting_origin_px": "(3360, 3195)"
+  },
+  {
+   "kind": "signpost placeholder (unapproved text)",
+   "tile": "(45,43)",
+   "sorting_origin_px": "(2912, 2811)"
+  }
+ ],
+ "lanes": {
+  "Lane L1 W": [
+   40,
+   40,
+   47,
+   42
+  ],
+  "Lane L1 E": [
+   50,
+   40,
+   60,
+   42
+  ]
+ },
+ "plaza": [
+  41,
+  50,
+  54,
+  55
+ ],
+ "promenade": [
+  40,
+  60,
+  60,
+  63
+ ],
+ "inventory": {
+  "ground_zero_credit": [
+   "grass A/B, forest floor, earth path, paver (E1, produced)",
+   "road/lane/plaza autotile 47 cases (E1, produced)",
+   "decals (E1 produced) scattered by rules with the exclusion mask",
+   "plaza medallion (E1 produced)",
+   "lane and promenade use the same paver module (zero credit)"
+  ],
+  "buildings": [
+   {
+    "id": "B01",
+    "name": "Tamer Center",
+    "painted_tiles": "6 x 6.5",
+    "tex_mb_rgba_at_128": 2.44,
+    "art": "E2 hero, 3 candidates + 1 corrective"
+   },
+   {
+    "id": "B02",
+    "name": "Northwest home",
+    "painted_tiles": "6 x 5.5",
+    "tex_mb_rgba_at_128": 2.06,
+    "art": "E2 home sheet (Option B)"
+   },
+   {
+    "id": "B03",
+    "name": "Market hall",
+    "painted_tiles": "6 x 5.5",
+    "tex_mb_rgba_at_128": 2.06,
+    "art": "E2 shop sheet, awning"
+   },
+   {
+    "id": "B04",
+    "name": "Tea kiosk",
+    "painted_tiles": "3 x 4",
+    "tex_mb_rgba_at_128": 0.75,
+    "art": "E2 small-structures sheet"
+   },
+   {
+    "id": "B05",
+    "name": "Craft workshop",
+    "painted_tiles": "6 x 5",
+    "tex_mb_rgba_at_128": 1.88,
+    "art": "E2 shop sheet"
+   },
+   {
+    "id": "B06",
+    "name": "Cafe",
+    "painted_tiles": "5 x 5.2",
+    "tex_mb_rgba_at_128": 1.63,
+    "art": "E2 shop sheet + terrace furniture (E3)"
+   },
+   {
+    "id": "B07",
+    "name": "Southeast home",
+    "painted_tiles": "5 x 5",
+    "tex_mb_rgba_at_128": 1.56,
+    "art": "E2 home sheet"
+   },
+   {
+    "id": "B08",
+    "name": "Greenhouse",
+    "painted_tiles": "3 x 4",
+    "tex_mb_rgba_at_128": 0.75,
+    "art": "E2 small-structures sheet"
+   }
+  ],
+  "props_placed": {
+   "lamp": 4,
+   "planter": 1,
+   "bench": 5,
+   "sign": 3,
+   "board": 1,
+   "shrub": 3,
+   "tree": 1
+  },
+  "phases": [
+   {
+    "phase": "E2a Tamer Center hero",
+    "content": "Tamer Center stepped hero facade 3 candidates + 1 corrective",
+    "jobs_base": 4,
+    "jobs_expected": 6,
+    "contingency": 2,
+    "cap": 8
+   },
+   {
+    "phase": "E2b Homes",
+    "content": "home sheets (2 designs x colour variants)",
+    "jobs_base": 2,
+    "jobs_expected": 3,
+    "contingency": 1,
+    "cap": 4
+   },
+   {
+    "phase": "E2c Shops",
+    "content": "market hall, workshop, cafe (2 sheets, awnings, shutters)",
+    "jobs_base": 2,
+    "jobs_expected": 3,
+    "contingency": 1,
+    "cap": 4
+   },
+   {
+    "phase": "E2d Small structures",
+    "content": "tea kiosk, greenhouse (1 sheet)",
+    "jobs_base": 1,
+    "jobs_expected": 2,
+    "contingency": 1,
+    "cap": 3
+   },
+   {
+    "phase": "E3a Trees",
+    "content": "hero tree + tree sheet incl. blossom variant",
+    "jobs_base": 2,
+    "jobs_expected": 3,
+    "contingency": 1,
+    "cap": 4
+   },
+   {
+    "phase": "E3b Shrubs and flowers",
+    "content": "shrubs, flower planters, hedge",
+    "jobs_base": 1,
+    "jobs_expected": 2,
+    "contingency": 1,
+    "cap": 3
+   },
+   {
+    "phase": "E3c Street furniture",
+    "content": "lamp, bench, planter, notice board, signpost, wall lanterns (2 sheets, Beast-matched redo of the unapproved P1 sprites)",
+    "jobs_base": 2,
+    "jobs_expected": 3,
+    "contingency": 1,
+    "cap": 4
+   },
+   {
+    "phase": "E3d Set dressing",
+    "content": "cafe tables/umbrellas, crates, barrels, bike rack, stall goods (1 sheet)",
+    "jobs_base": 1,
+    "jobs_expected": 2,
+    "contingency": 1,
+    "cap": 3
+   },
+   {
+    "phase": "E3e Garden walls and hedges",
+    "content": "rear-garden modules and fence pieces (1 sheet)",
+    "jobs_base": 1,
+    "jobs_expected": 2,
+    "contingency": 1,
+    "cap": 3
+   }
+  ],
+  "totals": {
+   "base": 16,
+   "expected": 26,
+   "cap": 36
+  },
+  "building_texture_rgba_mb": 13.1
+ },
+ "placement_rules": [
+  {
+   "rule": "R1 footprints stay off routes and entrances",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R2 landmark clear zones (focal points) free of props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R3 no prop visually covers a landmark",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R4 prop stands on an allowed surface",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R5 minimum spacing between props",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R6 props do not visually compete; aprons clear",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R7 visual coverage of routes/entrances at most 0.6 tile wide",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R8 no vegetation clusters (at most 1 neighbour in 2 tiles)",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "R9 object count within view limit",
+   "ok": true,
+   "detail": "18 props"
+  }
+ ],
+ "tile_rules": [
+  {
+   "rule": "T1 every blocked tile inside the envelope or hub",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T2 N5: no new blocked tile is 4-adjacent to a road or lane tile",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T3 N5b: no blocked tile on a road or lane tile",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T4 each door has a clear interaction tile and a walkable tile in front of it",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T5 door tile sits directly below the footprint",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T6 N6: no painted building area (incl. eaves) over any road, lane tile, or another door tile",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T7 painted area inside the envelope",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "T8 rear garden covers the painted area (no hidden walkable tile, overhang <= 1 tile)",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "N3 every walkable envelope tile reachable from spawn with 4-directional steps",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "N4 fixed anchors unchanged: TC footprint x44-47,y47-49, entrance (46,50), spawn (48,51) walkable, spine, W road, E road not blocked",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "N-first-session: spawn to Tamer Center entrance is 3 steps",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
+   "rule": "navigation: every destination reachable",
+   "ok": true,
+   "detail": "all clear"
+  }
+ ],
+ "nav": [
+  {
+   "route": "spawn to Tamer Center entrance (3 today)",
+   "steps": 3
+  },
+  {
+   "route": "spawn to Northwest home door tile",
+   "steps": 20
+  },
+  {
+   "route": "spawn to Market hall door tile",
+   "steps": 17
+  },
+  {
+   "route": "spawn to Tea kiosk door tile",
+   "steps": 22
+  },
+  {
+   "route": "spawn to Craft workshop door tile",
+   "steps": 9
+  },
+  {
+   "route": "spawn to Cafe door tile",
+   "steps": 14
+  },
+  {
+   "route": "spawn to Southeast home door tile",
+   "steps": 15
+  },
+  {
+   "route": "spawn to Greenhouse door tile",
+   "steps": 19
+  },
+  {
+   "route": "spawn to Cave Gate approach (48,33) (spine; unchanged by town)",
+   "steps": 20
+  },
+  {
+   "route": "spawn to west road edge (40,52)",
+   "steps": 9
+  },
+  {
+   "route": "spawn to east road edge (59,48)",
+   "steps": 14
+  },
+  {
+   "route": "spawn to sign 1 (adjacent tile)",
+   "steps": 6
+  },
+  {
+   "route": "spawn to sign 2 (adjacent tile)",
+   "steps": 5
+  },
+  {
+   "route": "spawn to sign 3 (adjacent tile)",
+   "steps": 12
+  },
+  {
+   "route": "spawn to NPC slot \"market keeper\" (adjacent tile)",
+   "steps": 15
+  },
+  {
+   "route": "spawn to NPC slot \"cafe guest\" (adjacent tile)",
+   "steps": 14
+  },
+  {
+   "route": "spawn to NPC slot \"plaza stroller\" (adjacent tile)",
+   "steps": 4
+  },
+  {
+   "route": "spawn to NPC slot \"pocket garden visitor\" (adjacent tile)",
+   "steps": 15
+  },
+  {
+   "route": "spawn to NPC slot \"promenade stroller\" (adjacent tile)",
+   "steps": 16
+  },
+  {
+   "route": "spawn to NPC slot \"home resident\" (adjacent tile)",
+   "steps": 17
+  }
+ ],
+ "blocked_tiles": 225,
+ "walkable_tiles": 395
+}

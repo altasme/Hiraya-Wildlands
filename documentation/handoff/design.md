@@ -331,6 +331,26 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0084 — 2026-12-22 — Collision cover applied on the DES branch, held from main (D-DES-074)
+- Changed: `data/regions/region_ph_01.json` on branch only (commit 1971041); D-DES-074; dependency DEP-25; R-ENG-030 From-DES line
+- Evidence: `validate:data` 65 files 0 errors; rules-level 1 866 step checks 0 failures; DB-backed WorldService scratch test 8/8; full server suite 481 pass before, **455 pass / 26 FAIL after** (all `blocked`, tests walk y=30 across tree clusters)
+- NOT done: not on main; failing tests not accepted; ENG test-lane fix pending; live gateway-level (websocket) step test of water/footprint not run separately; town collision cover untouched
+
+### H-DES-0083 — 2026-12-22 — Town adaptation review prepared (D-DES-073)
+- Changed: new `design/world/town_adaptation_review_protocol.md`, `design/world/tilemap/verify_layout.py`, `design/world/tilemap/collision_cover_draft_v1.json` (unapplied); D-DES-073; dependency register DEP-25
+- Evidence: `verify_layout.py` on the current approved tile map, 22 checks pass; `validate:data` unchanged
+- NOT done: no ART masterplan received; no revised map; collision cover not applied to `data/` (awaits director); no ENG code or schema touched
+
+### H-DES-0082 — 2026-12-22 — Town envelope decisions recorded (D-DES-072)
+- Changed: `design/art_first_town_assessment.md` §8; D-DES-072; dependency register DEP-22/23; From-DES line in art.md
+- Evidence: docs only; no data, map or collision change
+- NOT done: waiting for ART's complete masterplan and footprint sheets; revised map, collision, navigation verification and requirement deltas follow the review; director approval of the revised design still required
+
+### H-DES-0081 — 2026-12-22 — ART-first town environment assessment (D-DES-071)
+- Changed: new `design/art_first_town_assessment.md`; D-DES-071; From-DES lines in art.md and engineering.md; dependency register DEP-22…24
+- Evidence: docs only, from the existing tile map, region data and ART hub analysis (read, not changed)
+- NOT done: no map, data or scope change; director questions Q1–Q6 open; ART proposal not yet received
+
 ### H-DES-0080 — 2026-12-22 — KI-DES-051 approved: DD-2a…e recorded (D-DES-070)
 - Changed: decisions.md D-DES-070 (verbatim wording, history link); `ki_des_051_decision_pack.md` (decision section, status); `playtest/vs1_playtest_plan.md` §8b (validation targets); status lines in `starter_parity.md`, `vs1_first_session.md` (H10), `habitat_encounter_spec.md`, `dependency_register.md`, `vs1_requirements_matrix.md`; KI-DES-051 resolved
 - Evidence: data values confirmed unchanged (`beast_ph_01` 44/10/9/10, `card_leaf_dart` 2/14); hint text already reads level 7; `validate:data`, `check_handoff`

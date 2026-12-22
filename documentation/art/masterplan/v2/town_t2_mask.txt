@@ -1,0 +1,51 @@
+# per-tile walkability mask, envelope x40-59 (columns) y33-63 (rows), PROPOSED, ART. Legend:
+#   .  walkable open ground (grass)
+#   p  walkable paved (plaza, forecourt, promenade)
+#   =  walkable road (DES, existing)
+#   l  walkable lane (NEW secondary route, 2 wide, PROPOSED)
+#   E  walkable door/interaction tile (directly in front of a door)
+#   S  walkable spawn (48,51)
+#   B  BLOCKED building ground footprint
+#   h  BLOCKED rear garden (hedge, planting) under the painted facade
+#   T  BLOCKED tree trunk (1 tile)
+#   L  BLOCKED lamp (1 tile)
+#   b  BLOCKED bench (2x1 tiles)
+#   P  BLOCKED planter (1 tile)
+#   s  BLOCKED shrub (1 tile)
+#   N  BLOCKED notice board (1 tile)
+#   G  BLOCKED signpost placeholder (1 tile)
+#   n  BLOCKED ambient NPC placeholder (stands still, no function)
+#   C  BLOCKED Tamer Center (DES)
+#   #  BLOCKED cliff/wall (DES)
+# x: 01234567890123456789
+33 .......===..........
+34 hhhhhh.===.hhhhhh...
+35 hhhhhh.===.hhhhhhhhh
+36 hhhhhh.===.hhhhhhhhh
+37 BBBBBB.===.BBBBBBBBB
+38 BBBBBB.===.BBBBBBBBB
+39 ppEpnp.===.pnEppppEp
+40 lllllll===llllllllll
+41 lllllll===llllllllll
+42 .......===..........
+43 ..nN.G.===.hhhhhh.s.
+44 bb..hh.=.=.hhhhhh...
+45 ...shh.===.BBBBBB.s.
+46 ..P.hh.===.BBBBBB..=
+47 ....BBBB==.ppEppp===
+48 ....BBBB...pppp=====
+49 ....BBBB...pGp======
+50 .pLpppEpLppppp===.==
+51 ==ppppppSppppp====..
+52 ==ppGpppppppnp......
+53 ==pppppppppppp......
+54 .pLpbbppppbbpL......
+55 .hhhhh......hhhhh...
+56 .hhhhh......hhhhhhhh
+57 .hhhhh......hhhhhhhh
+58 .BBBBB......BBBBBBBB
+59 .BBBBB...T..BBBBBBBB
+60 pppEppppppppppEpppEp
+61 pppppppbbppbbppppppp
+62 ppppnpppppppppnppppp
+63 ####################
