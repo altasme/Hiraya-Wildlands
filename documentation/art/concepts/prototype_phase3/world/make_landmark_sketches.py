@@ -79,7 +79,7 @@ def sheet():
     box(ex + int(150 * sc), ey + int(220 * sc), int(40 * sc), int(40 * sc), (130, 180, 196)); box(ex + int(322 * sc), ey + int(220 * sc), int(40 * sc), int(40 * sc), (130, 180, 196))
     d.rectangle([ex + int(128 * sc), ey + int(192 * sc) + 120, ex + int(384 * sc), ey + int(192 * sc) + 120], outline=(255, 235, 60))
     box(ex + int(480 * sc), ey + int(272 * sc), int(56 * sc), int(112 * sc), (94, 154, 75)); label(ex + int(430 * sc), ey + int(386 * sc), "Tamer 56x112", 13)
-    label(x, y + 290, "Healer/shop building, reads as 'recover here' by a lamp/sign motif (no emblem); concept only", 13)
+    label(x, y + 290, "Tamer Center: recovery cued by lantern and rest bench; no emblem or cross; concept only", 13)
     # Cave Gate closed/open, 384 px wide
     x, y = 560, 60; sc = 0.55
     for i, state in enumerate(("closed", "open")):
