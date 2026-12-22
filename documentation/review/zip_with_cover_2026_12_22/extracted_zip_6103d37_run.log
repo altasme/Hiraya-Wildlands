@@ -1,0 +1,42 @@
+== sha check
+HirayaWildlands_Playtest_6103d37.zip: OK
+The game is running at http://127.0.0.1:18080/
+Keep this window open while you play. To quit: press Ctrl+C here, close this window, or run STOP_GAM
+
+== bind addresses
+15432 127.0.0.1
+18080 127.0.0.1
+18001 127.0.0.1
+18000 127.0.0.1
+== E2E
+PASS  guest entry: register, Tamer and free starter all 201  - 201 POST /auth/register, 201 POST /tamer, 201 P
+PASS  world loads: websocket authenticated and world_state received  - region region_ph_01 at (48,51), 4 NPCs
+PASS  canvas is drawn (not a blank frame)  - 774391 bytes
+PASS  movement: server accepted steps with a changing position  - 4 replies, y 52,53,54,55
+PASS  encounter: walking in the forest triggered a WILD encounter  - after 7 steps, beast_ph_02 in hab_dense_f
+PASS  confirmation: Fight started the battle (battle_events received)
+PASS  battle: a card was played and the server resolved the round
+PASS  battle completes  - 2 capsule attempt(s)
+PASS  capture: the server recorded a captured Beast  - [{"type":"capture_attempt","uid":"cd97d8ab-b502-4f5b-ad
+PASS  server state: starter retained and a captured Beast exists  - beast_ph_01:tamed, beast_ph_02:captured
+PASS  collection: the Collection screen loaded the account's Beasts  - GET /beasts x1 after opening
+PASS  refresh: session recovered (same account, no new registration, world restored)  - account same
+PASS  no uncaught page errors
+
+13/13 steps passed against http://127.0.0.1:18080
+== held movement
+PASS  world loads
+PASS  hold down: continuous steps while held (2.3 s)  - 9 requests, 9 accepted, 0 refused, gaps ms 318,310,279,280,253,3
+PASS  hold down: steps stop after release
+PASS  hold right: continuous steps while held (2.1 s)  - 8 requests, 8 accepted, 0 refused, gaps ms 274,324,289,259,306,
+PASS  hold right: steps stop after release
+PASS  hold up: continuous steps while held (2.2 s)  - 8 requests, 8 accepted, 0 refused, gaps ms 278,275,297,258,354,263
+PASS  hold up: steps stop after release
+PASS  hold left: continuous steps while held (2.2 s)  - 8 requests, 8 accepted, 0 refused, gaps ms 281,285,284,266,272,3
+PASS  hold left: steps stop after release
+PASS  tap: a short press moves exactly one tile  - 1 request(s)
+PASS  no uncaught page errors
+
+11/11 steps passed
+The game is stopped. Your progress is saved in /tmp/ptest/HirayaWildlands_Playtest_6103d37/userdata
+(clean if none above)
