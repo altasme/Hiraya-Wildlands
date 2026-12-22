@@ -144,6 +144,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0146 — 2026-12-22 — Full-map Gate 0 executed and stopped (0 credits, no generation; Gate 1 NOT authorised)
+- Built under `documentation/art/overworld/full_map_gate0/` (scripts + out): 128 px/tile paint guide, collision/walkable/encounter/entrance/footprint overlays and masks from the DES map; readability checker (C1–C7); chunk slicer, reference loader and Godot loader mock; continuity demo. Reports: `documentation/art/FULL_MAP_GATE0_REPORT_v1.md`, `documentation/art/FULL_MAP_PRODUCTION_ROUTES_AND_GATE1_v1.md`.
+- Findings: 112/112 views pixel-identical from 10 chunks (Python); Godot fractional-scale render max diff 1 with 4 px gutter and `clip_uv=false`, up to 33 without (seams); ETC2 and S3TC about 4.3 MB for the whole slice (measured on import, no mipmaps); checker detected all 4 planted faults; the Stage A look fails the proposed luma bands for water, open ground and blocked ground; luma scale is 0–100 (guide formula). Generation API documents no edit/inpaint/reference endpoint [VERIFY]. Route comparison: plates alone weak on cohesion, hybrid risks a quality step, human painter best expected cohesion but needs a budget decision (unquoted estimate $4k–12k, 4–10 weeks). 25–40 credit figure withdrawn; new ranges stated with assumptions.
+- No change to `client/`, DES files or Stage A sources. Not done: Gate 1, any painted proof, ENG request, device/web build test. Handoff drafts untouched.
+
 ### H-ART-0145 — 2026-12-22 — Full-map painted overworld proposal (docs only, 0 credits; Pass 2 of the tile correction cancelled by director)
 - Created `documentation/art/FULL_MAP_PAINTED_PROPOSAL_v1.md`: master-painting-sliced-into-chunks concept, layer split (what is baked vs sprite), collision/walkability preservation via a DES-derived paint guide, 128 px/tile recommendation with memory arithmetic, Godot reader plan (ENG, not requested), cost and risk, current-vs-painted comparison table, gated path. Figures in `documentation/art/overworld/full_map_proposal/` (baseline render, paint guide, chunk plan). Derived render files restored from git; nothing in `client/` changed.
 - Not done: any painted proof (needs generation), ENG request, Gate 0 scripts. Unknown: API inpaint/reference support, device texture limits ([VERIFY]).

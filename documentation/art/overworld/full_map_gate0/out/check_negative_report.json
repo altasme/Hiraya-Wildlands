@@ -1,0 +1,760 @@
+{
+ "checks": {
+  "C1_luma_bands": {
+   "path_or_open": {
+    "tiles": 198,
+    "mean_luma": 67.7,
+    "band": [
+     52,
+     72
+    ],
+    "out_of_band": 0,
+    "fail": false
+   },
+   "path": {
+    "tiles": 102,
+    "mean_luma": 63.4,
+    "band": [
+     62,
+     72
+    ],
+    "out_of_band": 1,
+    "fail": false
+   },
+   "open_ground": {
+    "tiles": 103,
+    "mean_luma": 65.8,
+    "band": [
+     52,
+     58
+    ],
+    "out_of_band": 75,
+    "fail": true
+   },
+   "water_shallow": {
+    "tiles": 55,
+    "mean_luma": 58.5,
+    "band": [
+     42,
+     48
+    ],
+    "out_of_band": 55,
+    "fail": true
+   },
+   "water_deep": {
+    "tiles": 16,
+    "mean_luma": 57.7,
+    "band": [
+     18,
+     28
+    ],
+    "out_of_band": 16,
+    "fail": true
+   },
+   "blocked_ground": {
+    "tiles": 38,
+    "mean_luma": 53.8,
+    "band": [
+     30,
+     40
+    ],
+    "out_of_band": 28,
+    "fail": true
+   }
+  },
+  "C2_blocked_boundary_visible": {
+   "pairs": 99,
+   "too_similar": 10,
+   "examples": [
+    {
+     "a": [
+      36,
+      42
+     ],
+     "b": [
+      36,
+      43
+     ],
+     "dist": 14.7
+    },
+    {
+     "a": [
+      34,
+      43
+     ],
+     "b": [
+      35,
+      43
+     ],
+     "dist": 12.3
+    },
+    {
+     "a": [
+      37,
+      43
+     ],
+     "b": [
+      38,
+      43
+     ],
+     "dist": 14.7
+    },
+    {
+     "a": [
+      37,
+      45
+     ],
+     "b": [
+      38,
+      45
+     ],
+     "dist": 9.8
+    },
+    {
+     "a": [
+      38,
+      45
+     ],
+     "b": [
+      39,
+      45
+     ],
+     "dist": 9.8
+    },
+    {
+     "a": [
+      44,
+      46
+     ],
+     "b": [
+      44,
+      47
+     ],
+     "dist": 4.2
+    },
+    {
+     "a": [
+      45,
+      46
+     ],
+     "b": [
+      45,
+      47
+     ],
+     "dist": 8.1
+    },
+    {
+     "a": [
+      46,
+      46
+     ],
+     "b": [
+      46,
+      47
+     ],
+     "dist": 17.2
+    },
+    {
+     "a": [
+      36,
+      47
+     ],
+     "b": [
+      36,
+      48
+     ],
+     "dist": 21.0
+    },
+    {
+     "a": [
+      38,
+      47
+     ],
+     "b": [
+      38,
+      48
+     ],
+     "dist": 15.3
+    }
+   ]
+  },
+  "C3_false_obstacle": {
+   "median_walkable_edge": 1.04,
+   "flagged": 28,
+   "examples": [
+    {
+     "tile": [
+      35,
+      42
+     ],
+     "edge": 3.22
+    },
+    {
+     "tile": [
+      36,
+      42
+     ],
+     "edge": 2.92
+    },
+    {
+     "tile": [
+      37,
+      42
+     ],
+     "edge": 2.97
+    },
+    {
+     "tile": [
+      38,
+      42
+     ],
+     "edge": 2.92
+    },
+    {
+     "tile": [
+      39,
+      42
+     ],
+     "edge": 2.88
+    },
+    {
+     "tile": [
+      35,
+      43
+     ],
+     "edge": 2.78
+    },
+    {
+     "tile": [
+      38,
+      43
+     ],
+     "edge": 2.74
+    },
+    {
+     "tile": [
+      35,
+      45
+     ],
+     "edge": 2.95
+    },
+    {
+     "tile": [
+      37,
+      46
+     ],
+     "edge": 2.73
+    },
+    {
+     "tile": [
+      44,
+      46
+     ],
+     "edge": 3.65
+    },
+    {
+     "tile": [
+      45,
+      46
+     ],
+     "edge": 4.2
+    },
+    {
+     "tile": [
+      37,
+      47
+     ],
+     "edge": 2.83
+    },
+    {
+     "tile": [
+      42,
+      47
+     ],
+     "edge": 4.22
+    },
+    {
+     "tile": [
+      49,
+      47
+     ],
+     "edge": 4.04
+    },
+    {
+     "tile": [
+      60,
+      47
+     ],
+     "edge": 4.58
+    },
+    {
+     "tile": [
+      72,
+      47
+     ],
+     "edge": 3.13
+    },
+    {
+     "tile": [
+      52,
+      48
+     ],
+     "edge": 18.09
+    },
+    {
+     "tile": [
+      53,
+      48
+     ],
+     "edge": 18.08
+    },
+    {
+     "tile": [
+      60,
+      48
+     ],
+     "edge": 3.55
+    },
+    {
+     "tile": [
+      72,
+      48
+     ],
+     "edge": 2.95
+    },
+    {
+     "tile": [
+      43,
+      49
+     ],
+     "edge": 3.41
+    },
+    {
+     "tile": [
+      48,
+      49
+     ],
+     "edge": 3.3
+    },
+    {
+     "tile": [
+      52,
+      49
+     ],
+     "edge": 18.0
+    },
+    {
+     "tile": [
+      71,
+      49
+     ],
+     "edge": 2.88
+    },
+    {
+     "tile": [
+      63,
+      51
+     ],
+     "edge": 2.76
+    },
+    {
+     "tile": [
+      62,
+      52
+     ],
+     "edge": 2.71
+    },
+    {
+     "tile": [
+      38,
+      54
+     ],
+     "edge": 2.9
+    },
+    {
+     "tile": [
+      39,
+      54
+     ],
+     "edge": 2.72
+    }
+   ]
+  },
+  "C4_bridge_vs_water": {
+   "bridge_tiles": 21,
+   "too_similar": 1,
+   "examples": [
+    {
+     "tile": [
+      69,
+      45
+     ],
+     "dist": 0.0
+    }
+   ]
+  },
+  "C5_entrance_spawn_in_band": {
+   "flagged": 0,
+   "examples": []
+  },
+  "C6_looks_like_wrong_side": {
+   "flagged": 29,
+   "examples": [
+    {
+     "tile": [
+      35,
+      42
+     ],
+     "blocked": false,
+     "d_own": 35.1,
+     "d_other": 22.6
+    },
+    {
+     "tile": [
+      36,
+      43
+     ],
+     "blocked": true,
+     "d_own": 99.6,
+     "d_other": 76.2
+    },
+    {
+     "tile": [
+      37,
+      43
+     ],
+     "blocked": true,
+     "d_own": 68.9,
+     "d_other": 18.4
+    },
+    {
+     "tile": [
+      39,
+      43
+     ],
+     "blocked": true,
+     "d_own": 76.1,
+     "d_other": 39.0
+    },
+    {
+     "tile": [
+      35,
+      44
+     ],
+     "blocked": false,
+     "d_own": 25.7,
+     "d_other": 15.1
+    },
+    {
+     "tile": [
+      37,
+      44
+     ],
+     "blocked": true,
+     "d_own": 83.8,
+     "d_other": 53.4
+    },
+    {
+     "tile": [
+      35,
+      45
+     ],
+     "blocked": false,
+     "d_own": 108.8,
+     "d_other": 48.9
+    },
+    {
+     "tile": [
+      36,
+      45
+     ],
+     "blocked": true,
+     "d_own": 51.0,
+     "d_other": 32.6
+    },
+    {
+     "tile": [
+      37,
+      45
+     ],
+     "blocked": true,
+     "d_own": 85.5,
+     "d_other": 63.6
+    },
+    {
+     "tile": [
+      38,
+      46
+     ],
+     "blocked": false,
+     "d_own": 91.7,
+     "d_other": 67.2
+    },
+    {
+     "tile": [
+      39,
+      46
+     ],
+     "blocked": false,
+     "d_own": 75.3,
+     "d_other": 18.7
+    },
+    {
+     "tile": [
+      44,
+      46
+     ],
+     "blocked": false,
+     "d_own": 42.8,
+     "d_other": 19.9
+    },
+    {
+     "tile": [
+      39,
+      47
+     ],
+     "blocked": true,
+     "d_own": 59.0,
+     "d_other": 27.6
+    },
+    {
+     "tile": [
+      45,
+      47
+     ],
+     "blocked": true,
+     "d_own": 44.2,
+     "d_other": 11.8
+    },
+    {
+     "tile": [
+      46,
+      47
+     ],
+     "blocked": true,
+     "d_own": 64.2,
+     "d_other": 23.9
+    },
+    {
+     "tile": [
+      47,
+      47
+     ],
+     "blocked": true,
+     "d_own": 50.7,
+     "d_other": 4.0
+    },
+    {
+     "tile": [
+      49,
+      47
+     ],
+     "blocked": false,
+     "d_own": 39.3,
+     "d_other": 16.2
+    },
+    {
+     "tile": [
+      38,
+      48
+     ],
+     "blocked": false,
+     "d_own": 58.1,
+     "d_other": 34.5
+    },
+    {
+     "tile": [
+      43,
+      48
+     ],
+     "blocked": false,
+     "d_own": 49.0,
+     "d_other": 22.6
+    },
+    {
+     "tile": [
+      48,
+      48
+     ],
+     "blocked": false,
+     "d_own": 26.8,
+     "d_other": 21.2
+    },
+    {
+     "tile": [
+      38,
+      49
+     ],
+     "blocked": false,
+     "d_own": 77.3,
+     "d_other": 42.8
+    },
+    {
+     "tile": [
+      43,
+      49
+     ],
+     "blocked": false,
+     "d_own": 51.7,
+     "d_other": 34.8
+    },
+    {
+     "tile": [
+      48,
+      49
+     ],
+     "blocked": false,
+     "d_own": 38.4,
+     "d_other": 15.9
+    },
+    {
+     "tile": [
+      73,
+      50
+     ],
+     "blocked": true,
+     "d_own": 76.3,
+     "d_other": 21.7
+    },
+    {
+     "tile": [
+      70,
+      51
+     ],
+     "blocked": true,
+     "d_own": 122.9,
+     "d_other": 45.4
+    },
+    {
+     "tile": [
+      70,
+      52
+     ],
+     "blocked": true,
+     "d_own": 108.7,
+     "d_other": 56.6
+    },
+    {
+     "tile": [
+      71,
+      52
+     ],
+     "blocked": false,
+     "d_own": 115.7,
+     "d_other": 73.9
+    },
+    {
+     "tile": [
+      70,
+      54
+     ],
+     "blocked": true,
+     "d_own": 61.8,
+     "d_other": 45.0
+    },
+    {
+     "tile": [
+      71,
+      54
+     ],
+     "blocked": true,
+     "d_own": 56.0,
+     "d_other": 32.8
+    }
+   ]
+  },
+  "C7_class_outlier": {
+   "flagged": 7,
+   "examples": [
+    {
+     "tile": [
+      65,
+      46
+     ],
+     "class": "water_shallow",
+     "dist": 76.6,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      70,
+      51
+     ],
+     "class": "water_shallow",
+     "dist": 166.3,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      69,
+      52
+     ],
+     "class": "water_shallow",
+     "dist": 72.0,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      70,
+      52
+     ],
+     "class": "water_shallow",
+     "dist": 171.5,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      68,
+      50
+     ],
+     "class": "water_deep",
+     "dist": 184.9,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      69,
+      45
+     ],
+     "class": "bridge",
+     "dist": 167.4,
+     "limit": 70.0
+    },
+    {
+     "tile": [
+      60,
+      47
+     ],
+     "class": "path",
+     "dist": 82.1,
+     "limit": 70.0
+    }
+   ]
+  }
+ },
+ "flags": [],
+ "summary": {
+  "tiles": 533,
+  "tiles_flagged": 199,
+  "bands_failed": [
+   "open_ground",
+   "water_shallow",
+   "water_deep",
+   "blocked_ground"
+  ],
+  "C2_similar_pairs": 10,
+  "C3_flagged": 28,
+  "C4_flagged": 1,
+  "C5_flagged": 0,
+  "C6_flagged": 29,
+  "C7_flagged": 7
+ },
+ "thresholds_PROPOSED": {
+  "tol": 6.0,
+  "min_boundary_dist": 22.0,
+  "edge_k": 2.6,
+  "min_bridge_dist": 40.0,
+  "class_fail_frac": 0.2
+ },
+ "pass": false
+}
