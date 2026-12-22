@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "key": "G1_HUB",
+   "job_id": "ef7867c2-209b-4a7d-b117-c352321cf3ca",
+   "w": 1024,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G1_HUB_ef7867.png"
+  },
+  {
+   "key": "G2_ROAD",
+   "job_id": "037aac2f-d7b6-45ff-b854-49a2e3ac4b29",
+   "w": 1024,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G2_ROAD_037aac.png"
+  },
+  {
+   "key": "G3_FOREST",
+   "job_id": "837c73ac-3118-46de-9799-61c1e0a9a9c4",
+   "w": 1024,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G3_FOREST_837c73.png"
+  },
+  {
+   "key": "G6_TC_A",
+   "job_id": "7feddafa-47be-4986-9299-7c7570a5eb83",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G6_TC_A_7fedda.png"
+  },
+  {
+   "key": "G7_TC_A_WARM",
+   "job_id": "d180a0bb-537f-4bf1-b449-f0b915041322",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G7_TC_A_WARM_d180a0.png"
+  },
+  {
+   "key": "G9_TREES",
+   "job_id": "0c0d5316-d755-421b-b063-c3467e94c05d",
+   "w": 1536,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G9_TREES_0c0d53.png"
+  },
+  {
+   "key": "G10_ROCKS_BUSHES",
+   "job_id": "0bc6c461-ce98-4faa-b323-c0e7bccbb67e",
+   "w": 1536,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G10_ROCKS_BUSHES_0bc6c4.png"
+  },
+  {
+   "key": "G11_HUB_PROPS",
+   "job_id": "75ba682c-048d-41d9-bcb1-4af0ae210aaf",
+   "w": 1536,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "error": null,
+   "file": "raw_G11_HUB_PROPS_75ba68.png"
+  }
+ ]
+}

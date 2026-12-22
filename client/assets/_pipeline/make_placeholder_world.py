@@ -35,6 +35,11 @@ PRI = {c: i for i, c in enumerate(CLASSES)}
 rng = np.random.default_rng(20261222)
 def shash(*a): return zlib.crc32(repr(a).encode())   # stable across runs (python hash() of str is randomised)
 def hx(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+# ---- PAINTED STAGE A (H-ART-0142): set PAINTED_STAGE_A=1 to APPEND painted ground sub-tiles, painted overlays, painted prop frames and the painted Tamer Center. Legacy atlas cells, legacy overlay order and legacy prop frames are NOT changed, so the art layer JSON ENG already copied still renders the placeholder world.
+PAINT = os.environ.get("PAINTED_STAGE_A", "") == "1"; CUTD = ROOT + "/documentation/art/source/stage_a/cut"; PAINTED_CLS = ("hub", "road", "forest"); TC_VARIANT = os.environ.get("TC_VARIANT", "warm")
+SUB = 8                                                                  # a painted ground family is 512 px = 8 x 8 game tiles; cell (x, y) uses sub-tile (x % 8, y % 8), so neighbours join seamlessly
+def painted_family(cls): return Image.open(f"{CUTD}/ground_{cls}_512.png").convert("RGBA")
+def painted_sub(cls, sx, sy): return painted_family(cls).crop((sx * 64, sy * 64, sx * 64 + 64, sy * 64 + 64))
 # ---------------- drawing helpers ----------------
 def font(sz):
     try: return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", sz)
@@ -136,19 +141,25 @@ PAD = int(os.environ.get('ATLAS_GUTTER_PX', '2')); PITCH = T + 2 * PAD   # DEFAU
 def put_cell(atlas, im, col, row):
     ox, oy = col * PITCH, row * PITCH; big = Image.new("RGBA", (PITCH, PITCH)); a = np.array(im); a = np.pad(a, ((PAD, PAD), (PAD, PAD), (0, 0)), mode="edge"); atlas.paste(Image.fromarray(a, "RGBA"), (ox, oy))
 GROUND_V = 4; VARS = {c: GROUND_V for c in CLASSES}
-gtiles = {}; ga = Image.new("RGBA", (8 * PITCH, ((len(CLASSES) * GROUND_V + 7) // 8) * PITCH))
+gtiles = {}; PAINTED_BASE = {c: len(CLASSES) * GROUND_V + i * SUB * SUB for i, c in enumerate(PAINTED_CLS)}
+ga = Image.new("RGBA", (8 * PITCH, ((len(CLASSES) * GROUND_V + (SUB * SUB * len(PAINTED_CLS) if PAINT else 0) + 7) // 8) * PITCH))
 for i, cls in enumerate(CLASSES):
     for v in range(GROUND_V): n = i * GROUND_V + v; im = tex(cls, v); put_cell(ga, im, n % 8, n // 8); gtiles[f"{cls}_{v}"] = n
+if PAINT:
+    for cls in PAINTED_CLS:
+        for sy in range(SUB):
+            for sx in range(SUB): n = PAINTED_BASE[cls] + sx + sy * SUB; put_cell(ga, painted_sub(cls, sx, sy), n % 8, n // 8); gtiles[f"{cls}_p{sx}_{sy}"] = n
 ga.save(OUT + "/world_ph__terrain_atlas.png", optimize=True)
 def gtex(cls, v): n = gtiles[f"{cls}_{v % GROUND_V}"]; return ga.crop(((n % 8) * PITCH + PAD, (n // 8) * PITCH + PAD, (n % 8) * PITCH + PAD + T, (n // 8) * PITCH + PAD + T))
 # overlay (transition) tiles keyed by (higher-priority class P, 8-bit neighbour mask, variant 0/1)
 DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]   # N E S W NE SE SW NW
 def edge_disp(phase, amp=4.5):
     t = np.arange(T); return amp * (np.sin(2 * math.pi * (t * 2 + phase) / T) * .6 + np.sin(2 * math.pi * (t * 5 + phase * 3) / T) * .4)
-def overlay_alpha(P, mask):
-    F = {"rock": 11, "road": 12, "hub": 14, "bridge": 6, "water": 12}.get(P, 15); soft = 5 if P in ("rock", "bridge") else 8
+def overlay_alpha(P, mask, painted=False):
+    F = {"rock": 11, "road": 12, "hub": 14, "bridge": 6, "water": 12}.get(P, 15); soft = 5 if P in ("rock", "bridge") else 8; amp = 4.5
+    if painted: F = {"hub": 19, "road": 17, "forest": 21}[P]; soft = 11; amp = 7.5          # painted: wider, softer, more organic feather
     yy, xx = np.mgrid[0:T, 0:T].astype(float); a = np.zeros((T, T))
-    dN = edge_disp(3)[None, :]; dS = edge_disp(11)[None, :]; dW = edge_disp(7)[:, None]; dE = edge_disp(17)[:, None]
+    dN = edge_disp(3, amp)[None, :]; dS = edge_disp(11, amp)[None, :]; dW = edge_disp(7, amp)[:, None]; dE = edge_disp(17, amp)[:, None]
     if mask & 1: a = np.maximum(a, np.clip((F + dN - yy) / soft + .5, 0, 1))
     if mask & 2: a = np.maximum(a, np.clip((F + dE - (T - 1 - xx)) / soft + .5, 0, 1))
     if mask & 4: a = np.maximum(a, np.clip((F + dS - (T - 1 - yy)) / soft + .5, 0, 1))
@@ -167,6 +178,13 @@ def overlay_index(P, mask, v, onto_water):
     dark = {"rock": .45, "road": .8, "hub": .85, "bridge": .55}.get(P, .88); rgb = rgb * (1 - (1 - dark) * edge[..., None])
     if onto_water and P != "bridge": rgb = rgb * (1 - .35 * edge[..., None]) + np.array([245, 250, 255.]) * (.35 * edge[..., None] * (a < .6)[..., None])
     out = np.dstack([np.clip(rgb, 0, 255), a * 255]).astype(np.uint8); ov_keys[k] = len(ov_imgs); ov_imgs.append(Image.fromarray(out, "RGBA")); return ov_keys[k]
+def overlay_index_sub(P, mask, sx, sy, onto_water):
+    k = (P, mask, "p", sx, sy, onto_water)
+    if k in ov_keys: return ov_keys[k]
+    a = overlay_alpha(P, mask, True); t = np.array(painted_sub(P, sx, sy), float); edge = a * (1 - a) * 4; rgb = t[..., :3]
+    rgb = rgb * (1 - .06 * edge[..., None])                                  # painted: only a very soft edge shade (no outline)
+    if onto_water: rgb = rgb * (1 - .25 * edge[..., None]) + np.array([245, 250, 255.]) * (.25 * edge[..., None] * (a < .6)[..., None])
+    out = np.dstack([np.clip(rgb, 0, 255), a * 255]).astype(np.uint8); ov_keys[k] = len(ov_imgs); ov_imgs.append(Image.fromarray(out, "RGBA")); return ov_keys[k]
 cell_ground = np.zeros((H, W), int); cell_over = {}
 def vt(x, y): return (x * 7 + y * 13 + (x * y) % 5) % GROUND_V
 for y in range(H):
@@ -181,6 +199,22 @@ for y in range(H):
             m = byP[P]
             if m & 15 or m & 240: lst.append(overlay_index(P, m, (x + y) % 2, cls == "water"))
         if lst: cell_over[(x, y)] = lst
+if PAINT:                                                                    # second pass: same neighbour logic, painted material, appended indices
+    cell_over_legacy = cell_over; cell_over = {}
+    for y in range(H):
+        for x in range(W):
+            cls = GC[y, x]; byP = collections.defaultdict(int)
+            for bit, (dx, dy) in enumerate(DIRS):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < W and 0 <= ny < H and PRI[GC[ny, nx]] > PRI[cls] and not (GC[ny, nx] == "bridge" and cls != "water"): byP[GC[ny, nx]] |= 1 << bit
+            lst = []
+            for P_ in sorted(byP, key=lambda p: PRI[p]):
+                m = byP[P_]
+                if m & 15 or m & 240: lst.append(overlay_index_sub(P_, m, x % SUB, y % SUB, cls == "water") if P_ in PAINTED_CLS else overlay_index(P_, m, (x + y) % 2, cls == "water"))
+            if lst: cell_over[(x, y)] = lst
+    for y in range(H):
+        for x in range(W):
+            if GC[y, x] in PAINTED_CLS: cell_ground[y, x] = PAINTED_BASE[GC[y, x]] + (x % SUB) + (y % SUB) * SUB
 ncol = 16; oa = Image.new("RGBA", (ncol * PITCH, ((len(ov_imgs) + ncol - 1) // ncol) * PITCH))
 for i, im in enumerate(ov_imgs): put_cell(oa, im, i % ncol, i // ncol)
 oa.save(OUT + "/world_ph__overlay_atlas.png", optimize=True)
@@ -281,14 +315,35 @@ add("prop_pebbles", c, (20, 22))
 c = Canvas(48, 36); r = np.random.default_rng(9)
 for x, y in ((12, 22), (26, 14), (34, 26), (20, 28)): c.poly([(x - 6, y), (x, y - 4), (x + 7, y + 1), (x, y + 5)], [(230, 140, 50, 255), (210, 90, 40, 255), (240, 190, 70, 255), (190, 110, 50, 255)][int(x) % 4])
 add("prop_leaves", c, (24, 30))
+# painted props (Stage A): sprites cut from the kit sheets, fitted by target size, APPENDED as new frames (legacy frames untouched)
+PPROPS = {}
+def sprite(nm): return Image.open(f"{CUTD}/sprite_{nm}.png").convert("RGBA")
+def fit_prop(im, tw=None, th=None, k=None):
+    k = k if k is not None else (tw / im.width if tw else th / im.height); sw, sh = max(1, round(im.width * k)), max(1, round(im.height * k)); sp = im.resize((sw, sh), Image.LANCZOS)
+    pad = 10; fw, fh = sw + 2 * pad, sh + pad + 8; fr = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
+    sh_im = Image.new("RGBA", (fw, fh), (0, 0, 0, 0)); d = ImageDraw.Draw(sh_im); rx = sw * .36; ry = max(3, sw * .06); cy = pad + sh - 3; d.ellipse([fw / 2 - rx, cy - ry, fw / 2 + rx, cy + ry], fill=(24, 44, 28, 70)); sh_im = sh_im.filter(ImageFilter.GaussianBlur(2.2))
+    fr.alpha_composite(sh_im); fr.alpha_composite(sp, (pad, pad)); return fr, (fw // 2, pad + sh - 3)
+if PAINT:
+    k_t = 200.0 / sprite("tree_round").width
+    for pid, nm in (("prop_tree_a", "tree_round"), ("prop_tree_b", "tree_slender"), ("prop_tree_c", "tree_blossom"), ("prop_tree_hero", "tree_hero")): PPROPS[pid] = fit_prop(sprite(nm), k=k_t)
+    for pid, nm, tw in (("prop_rock_b", "rock_large", 128), ("prop_rock_a", "rock_medium", 100), ("prop_rock_small", "rock_pebbles", 64), ("prop_bush_a", "bush_plain", 96), ("prop_bush_berry", "bush_berry", 96)): PPROPS[pid] = fit_prop(sprite(nm), tw=tw)
+    for pid, nm, th in (("prop_lantern_post", "lantern_post", 150), ("prop_planter", "planter", 84), ("prop_signpost", "signpost", 100)): PPROPS[pid] = fit_prop(sprite(nm), th=th)
 # pack props
 PIDS = sorted(PROPS); mw = 0; x = y = rh = 0; AW = 1024; frames = {}
 for pid in PIDS:
     im, anc = PROPS[pid]
     if x + im.width > AW: x = 0; y += rh + 2; rh = 0
     frames[pid] = {"x": x, "y": y, "w": im.width, "h": im.height, "anchor": list(anc)}; x += im.width + 2; rh = max(rh, im.height)
+legacy_frames = dict(frames); xtra = {}
+if PAINT:                                                                   # append painted frames below the legacy block; ids stay the same (hero tree is new)
+    x = 0; y += rh + 2; rh = 0
+    for pid in sorted(PPROPS):
+        im, anc = PPROPS[pid]
+        if x + im.width > AW: x = 0; y += rh + 2; rh = 0
+        xtra[pid] = {"x": x, "y": y, "w": im.width, "h": im.height, "anchor": list(anc)}; x += im.width + 2; rh = max(rh, im.height)
 pa = Image.new("RGBA", (AW, y + rh + 2))
-for pid in PIDS: f = frames[pid]; pa.alpha_composite(PROPS[pid][0], (f["x"], f["y"]))
+for pid in PIDS: f = legacy_frames[pid]; pa.alpha_composite(PROPS[pid][0], (f["x"], f["y"]))
+for pid, f in xtra.items(): pa.alpha_composite(PPROPS[pid][0], (f["x"], f["y"])); frames[pid] = f
 pa.save(OUT + "/world_ph__props_atlas.png", optimize=True)
 # ---------------- landmarks and characters ----------------
 def save(name, im, anchor): im.save(OUT + f"/world_ph__{name}.png", optimize=True); return {"file": f"world_ph__{name}.png", "w": im.width, "h": im.height, "anchor": list(anchor)}
@@ -310,7 +365,14 @@ def tamer_center():
     return c.out()
 im = tamer_center(); arr = np.array(im); arr[:192, :128, 3] = 0; arr[:192, 320:, 3] = 0    # enforce DES taper: rows y44-46 opaque only at x<=46 (image x 128-320)
 arr[:, :0, 3] = 0; im = Image.fromarray(arr, "RGBA"); LM["tamer_center"] = save("tamer_center", im, (0, 0)); LM["tamer_center"]["world_origin_px"] = [44 * T - 128, 47 * T - 192]
-LM["tamer_center"]["note"] = "448x384 inside the 512x384 envelope; image y 0-191 = tile rows 44-46 (opaque only in x 128-319 = tiles 44-46); rows 47-49 below; row 50 and entrance (46,50) clear; door at image x 256-319."
+if PAINT:
+    src = Image.open(f"{CUTD}/landmark_tamer_center_{TC_VARIANT}.png").convert("RGBA"); HS = 300; WS = round(src.width * HS / src.height); sp = src.resize((WS, HS), Image.LANCZOS)
+    DOOR = {"warm": 0.653, "plain": 0.725}[TC_VARIANT]; x0 = round(288 - DOOR * WS); box = Image.new("RGBA", (448, 384), (0, 0, 0, 0))
+    shd = Image.new("RGBA", (448, 384), (0, 0, 0, 0)); ImageDraw.Draw(shd).ellipse([x0 + WS * .06, 384 - 20, x0 + WS * .96, 384 - 2], fill=(24, 44, 28, 80)); shd = shd.filter(ImageFilter.GaussianBlur(4)); box.alpha_composite(shd)
+    box.alpha_composite(sp, (x0, 384 - 6 - HS)); ba = np.array(box); viol = int((ba[:192, 320:, 3] > 10).sum()); ba[:192, 320:, 3] = 0   # DES taper (D-DES-062): rows y44-46 opaque only at x <= 46
+    LM["tamer_center"] = save("tamer_center_a", Image.fromarray(ba, "RGBA"), (0, 0)); LM["tamer_center"]["world_origin_px"] = [44 * T - 128, 47 * T - 192]
+    LM["tamer_center"]["note"] = f"PAINTED (Beacon Tower, {TC_VARIANT}); same 448x384 box and origin as the placeholder; sprite {WS}x{HS} at x {x0}; door centre x 288 = entrance tile 46; taper violations masked: {viol} px; walls sit within footprint x128-383 +- overhang"
+else: LM["tamer_center"]["note"] = "448x384 inside the 512x384 envelope; image y 0-191 = tile rows 44-46 (opaque only in x 128-319 = tiles 44-46); rows 47-49 below; row 50 and entrance (46,50) clear; door at image x 256-319."
 def gate(open_):
     c = Canvas(384, 192, 2); shadow(c, 192, 186, 170, 6, 70); st = hx("#74708C")
     c.poly([(0, 192), (0, 70), (40, 40), (344, 40), (384, 70), (384, 192)], shade(st, .7))
@@ -376,7 +438,14 @@ for ch in "i": protected |= {(int(x), int(y)) for y, x in zip(*np.where(A == ch)
 for y in range(H):
     for x in range(W):
         if A[y, x] == "e": protected.add((x, y))
-def P(pid, wx, wy, layer="sort"): placed.append({"id": pid, "x": int(wx), "y": int(wy), "layer": layer})
+PLACEHOLDER_DECALS = {"prop_tuft", "prop_flowers_pink", "prop_flowers_white", "prop_flowers_blue", "prop_flowers_orange", "prop_mushroom_red", "prop_leaves", "prop_stump", "prop_log", "prop_pebbles"}
+PLACEHOLDER_HUB = {"prop_bench", "prop_barrel", "prop_crate"}
+def P(pid, wx, wy, layer="sort"):
+    if PAINT:
+        cx, cy = min(W - 1, max(0, int(wx) // T)), min(H - 1, max(0, int(wy) // T))
+        if (pid in PLACEHOLDER_DECALS and GC[cy, cx] in PAINTED_CLS) or (pid in PLACEHOLDER_HUB and GC[cy, cx] in PAINTED_CLS): return     # the painted ground already carries tufts, flowers and pebbles; placeholder hub furniture waits for painted versions
+        if pid in ("prop_tree_a", "prop_tree_b", "prop_tree_c") and shash(int(wx), int(wy)) % 8 == 0: pid = "prop_tree_hero"
+    placed.append({"id": pid, "x": int(wx), "y": int(wy), "layer": layer})
 r = np.random.default_rng(77)
 # 1. blocking trees/boulders on the DES T clusters: one tree per 2x2 block plus fillers (visual only; collision stays DES's map)
 lab, n = nd.label(A == "T")
