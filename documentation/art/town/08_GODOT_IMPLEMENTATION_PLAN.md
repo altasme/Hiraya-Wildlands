@@ -25,7 +25,7 @@ The **server stays the only authority**: `data/regions/region_ph_01.json` `block
 
 ## 4. Performance
 
-Sorted objects in a 17 x 9 view: mean 21.6, max 39 (one draw each; atlas batching applies). Ground: 153 cells plus margin, up to 3 overlays. A per-16-tile spatial index (G7) is optional at these counts. Required instrumentation: `?perf=1` HUD (G8).
+Sorted objects in a 17 x 9 view: mean 21.5, max 39 (one draw each; atlas batching applies). Ground: 153 cells plus margin, up to 3 overlays. A per-16-tile spatial index (G7) is optional at these counts. Required instrumentation: `?perf=1` HUD (G8).
 
 ## 5. ENG work list
 

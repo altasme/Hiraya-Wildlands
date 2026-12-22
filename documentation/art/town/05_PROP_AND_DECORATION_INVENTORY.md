@@ -110,10 +110,10 @@ Every visible instance is in `data/reference_registry.csv`; positions, sorting o
 | NPC-02 | ambient characters | plaza walker | (49.7,52.3)-(50.9,54.2) | (50.3,54.2) |
 | NPC-03 | ambient characters | hero in plaza centre | (45.1,55.0)-(46.3,56.8) | (45.7,56.8) |
 | NPC-04 | ambient characters | north path walker | (55.0,39.5)-(56.2,41.3) | (55.6,41.3) |
-| NPC-05 | ambient characters | bridge walker | (63.6,52.5)-(64.8,54.3) | (64.2,54.3) |
-| NPC-06 | ambient characters | cafe guest | (31.4,58.8)-(32.6,60.7) | (32.0,60.7) |
+| NPC-05 | ambient characters | bridge walker | (59.9,53.2)-(61.1,55.0) | (60.5,55.0) |
+| NPC-06 | ambient characters | cafe guest | (32.9,59.2)-(34.1,61.0) | (33.5,61.0) |
 | NPC-07 | ambient characters | stall vendor | (37.4,57.3)-(38.6,59.2) | (38.0,59.2) |
 | NPC-08 | ambient characters | stall customer | (36.5,58.7)-(37.7,60.5) | (37.1,60.5) |
-| NPC-09 | ambient characters | fisher on dock | (64.1,61.3)-(65.3,63.2) | (64.7,63.2) |
+| NPC-09 | ambient characters | fisher on dock | (62.9,61.2)-(64.1,63.0) | (63.5,63.0) |
 
 Vegetation (26 trees, 12 shrubs, 12 flower patches, 20 rocks) is listed with boxes in the CSV. Every sprite has a stable string id of the form `town_<kind>_<name>_<nn>`; nothing is hardcoded in scenes.

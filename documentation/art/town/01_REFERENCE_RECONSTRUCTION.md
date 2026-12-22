@@ -138,11 +138,11 @@ Source: `reference/director_reference_town_v1.png` (1672 x 941 px), read at 2x i
 | NPC-02 | plaza walker | (992, 465, 1028, 520) | (49.7,52.3)-(50.9,54.2) |
 | NPC-03 | hero in plaza centre | (852, 545, 888, 600) | (45.1,55.0)-(46.3,56.8) |
 | NPC-04 | north path walker | (1150, 80, 1186, 135) | (55.0,39.5)-(56.2,41.3) |
-| NPC-05 | bridge walker | (1407, 470, 1443, 525) | (63.6,52.5)-(64.8,54.3) |
-| NPC-06 | cafe guest | (442, 660, 478, 715) | (31.4,58.8)-(32.6,60.7) |
+| NPC-05 | bridge walker | (1297, 490, 1333, 545) | (59.9,53.2)-(61.1,55.0) |
+| NPC-06 | cafe guest | (487, 670, 523, 725) | (32.9,59.2)-(34.1,61.0) |
 | NPC-07 | stall vendor | (622, 615, 658, 670) | (37.4,57.3)-(38.6,59.2) |
 | NPC-08 | stall customer | (594, 655, 630, 710) | (36.5,58.7)-(37.7,60.5) |
-| NPC-09 | fisher on dock | (1422, 735, 1458, 790) | (64.1,61.3)-(65.3,63.2) |
+| NPC-09 | fisher on dock | (1387, 730, 1423, 785) | (62.9,61.2)-(64.1,63.0) |
 | PRP-01 | cafe table A with umbrella and 2 chairs | (285, 610, 360, 690) | (26.2,57.2)-(28.7,59.8) |
 | PRP-02 | cafe table B with 2 chairs and drink | (365, 670, 445, 735) | (28.8,59.2)-(31.5,61.3) |
 | PRP-03 | cafe table C with umbrella and 2 chairs | (510, 650, 590, 735) | (33.7,58.5)-(36.3,61.3) |

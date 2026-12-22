@@ -10,6 +10,13 @@ pm, wm = pickle.load(open(os.path.join(HERE, "data", "water_path_masks.pkl"), "r
 def tb(box): a = R.to_tile(box[0], box[1]); c = R.to_tile(box[2], box[3]); return (a[0], a[1], c[0], c[1])
 E_ = RR.entries()
 for e in E_: e["tile_box"] = [round(v, 2) for v in tb(e["box"])]; e["base_tile_y"] = round(R.to_tile(0, e["base"])[1], 2); e["cx_tile"] = round((e["tile_box"][0]+e["tile_box"][2])/2, 2)
+# v2.1 (H-ART-0169): DES finding D2-D4 accepted; ambient NPC tiles as in DES's revised map (documentation/design/world/town_v2). Originals kept in "orig_tile".
+NPC_TILES = {"NPC-05": (60, 54), "NPC-06": (33, 60), "NPC-09": (63, 62)}   # blocked tiles (DES numbering in verify_town_v2.py); the other six keep ART tiles
+for e in E_:
+    if e["id"] in NPC_TILES:
+        tx, ty = NPC_TILES[e["id"]]; e["orig_tile"] = [math.floor(e["cx_tile"]), math.floor(e["base_tile_y"]-0.01)]
+        cx, by = R.to_px(tx+0.5, ty+1.0); e["box"] = [round(cx-18), round(by-55), round(cx+18), round(by)]; e["base"] = round(by)
+        e["tile_box"] = [round(v, 2) for v in tb(e["box"])]; e["base_tile_y"] = round(R.to_tile(0, e["base"])[1], 2); e["cx_tile"] = round((e["tile_box"][0]+e["tile_box"][2])/2, 2)
 BYCAT = {}
 for e in E_: BYCAT.setdefault(e["cat"], []).append(e)
 rows = [list(r) for r in R.ROWS[:63]] + [list(R.ROWS[62]) for _ in range(6)] + [list("#"*96)]
@@ -95,6 +102,7 @@ def build():
         for tx in range(73, 78): rows[ty][tx] = "~"
     for ty in range(44, 69):
         if rows[ty][73] == "~": rows[ty][73] = "r"
+    for tx in range(17, 23): rows[46][tx] = "="      # v2.1: west lane (DES D1), 6 tiles, ART paints a lane or stair landing here
     rows[51][48] = "S"; rows[50][46] = "e"; rows[51][28] = "s"
 build()
 BLOCK = set("#T~C")

@@ -13,10 +13,10 @@ Images: `images/p6_navigation_overlay.png` (walkable, blocked, doors, interactio
 
 ## 2. Validation by ART (a geometry check, not DES validation)
 
-- Walkable tiles in the frame: 588; unreachable from spawn: **0**.
+- Walkable tiles in the frame: 592; unreachable from spawn: **0**.
 - Doors reachable: **15 of 15** (interaction tiles below).
 - Repairs applied beyond the reference-read floor (20): door gap ('BLD-02', 30, 49, 2); door gap ('BLD-03', 22, 51, 2); door gap ('BLD-04', 33, 54, 1); door gap ('BLD-05', 23, 57, 1); door gap ('BLD-06', 32, 59, 1); door gap ('BLD-09', 57, 48, 2); door gap ('BLD-11', 56, 60, 2); door gap ('BLD-13', 69, 62, 1); sealed (2, 18, 54); sealed (4, 18, 60); sealed (4, 20, 40); linked (2, 22, 51, 1); linked (2, 30, 49, 1); sealed (3, 50, 65); linked (10, 55, 65, 1); linked (2, 56, 60, 2); linked (2, 57, 48, 2); sealed (1, 60, 62); linked (14, 63, 62, 1); sealed (3, 71, 60)
-- Collision cover: 160 rectangles for the whole map.
+- Collision cover: 161 rectangles for the whole map.
 
 ## 3. Pacing against DES's current limits
 
@@ -63,11 +63,11 @@ Interaction tile is the walkable tile in front of the door. House doors have no 
 | NPC-02 | plaza walker | (50.33, 54.17) | (50, 54) |
 | NPC-03 | hero in plaza centre | (45.67, 56.83) | (45, 56) |
 | NPC-04 | north path walker | (55.6, 41.33) | (55, 41) |
-| NPC-05 | bridge walker | (64.17, 54.33) | (64, 54) |
-| NPC-06 | cafe guest | (32.0, 60.67) | (32, 60) |
+| NPC-05 | bridge walker | (60.5, 55.0) | (60, 54) |
+| NPC-06 | cafe guest | (33.5, 61.0) | (33, 60) |
 | NPC-07 | stall vendor | (38.0, 59.17) | (38, 59) |
 | NPC-08 | stall customer | (37.07, 60.5) | (37, 60) |
-| NPC-09 | fisher on dock | (64.67, 63.17) | (64, 63) |
+| NPC-09 | fisher on dock | (63.5, 63.0) | (63, 62) |
 
 ## 6. Sorting
 
@@ -75,4 +75,4 @@ Draw order by sorting origin y ascending, ties by x (placement standard R1-R9). 
 
 ## 7. Camera visibility (17 x 9 tiles, centred on every walkable tile)
 
-588 windows: sorted objects in view min 6, mean 21.6, p95 34, **max 39** (trees, props, buildings, NPCs; ground cells excluded). Plus 17 x 9 ground cells with up to 3 overlays each.
+592 windows: sorted objects in view min 6, mean 21.5, p95 34, **max 39** (trees, props, buildings, NPCs; ground cells excluded). Plus 17 x 9 ground cells with up to 3 overlays each.
