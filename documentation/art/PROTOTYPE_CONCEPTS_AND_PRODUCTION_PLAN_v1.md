@@ -73,6 +73,8 @@ Names: `hab_forest__<family>_<name>_<variant>.png`, `npc_ph_0N__sprite_<dir>.png
 | **Total with N-A** | **90 / 119 / 150** |
 Both fit within 153 even at the maximum (N-A leaves 3, N-B leaves 27). Packs W1-W6 alone (26 first-attempt images) cost 30 / 38 / 48. **Option P, painted concepts first** (not requested): one painted concept per NPC (4) plus Tamer Center, gate, bridge (3) = 7 images, about 8 / 10 / 13 credits; it would show real style before the production spend.
 
+> **Correction (H-ART-0116):** the layered NPC figure above (30 / 39 / 48) matches only option A1 at three facings and omits the portrait; separate prop layers (A2) cost about 63 / 79 / 103. See `NPC_SPRITE_APPROACH_COMPARISON_v1.md`; no approach is chosen.
+
 ## 7. Proposed production sequence (follows ENG M2-M7; every step needs approval and a batch report)
 | Step | Content | Credits (expected) | ENG milestone | Needs |
 |---|---|---:|---|---|
