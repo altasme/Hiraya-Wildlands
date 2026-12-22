@@ -64,7 +64,7 @@ Discovery locations (Eel Pool, Glimmer Hollow) and NPC challenges are authored, 
 | E-5 | Cue name `cue_<habitat_id>`: art for the three cues is ART's (no new request here) | ART |
 
 ## 9. Layers recorded elsewhere and not reopened
-The **guided first fight** and the **early level band** (first six wild encounters at levels 2–3) change only the species or level of the rolled encounter; they are recorded as approved for the VS-1 build (D-DES-041/046), with KI-DES-051 still open. This document does not alter, confirm or withdraw them.
+The **guided first fight** and the **early level band** (first six wild encounters at levels 2–3) change only the species or level of the rolled encounter; they are **director-approved for the VS-1 build (D-DES-070, 2026-12-22; history D-DES-041, D-DES-046, KI-DES-051)**, on simulation evidence only. This document does not alter them.
 
 ## 10. Acceptance (testable; seeded RNG scripted by the test)
 | ID | Test | Expected |
