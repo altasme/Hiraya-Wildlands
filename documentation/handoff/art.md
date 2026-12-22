@@ -375,6 +375,9 @@
 - Next: ENG-009
 
 
+### H-ART-0103 — 2026-12-22 — Scalewall pilot: director will run the Redmi 14C check (0 credits)
+- Director: "I will test it". Recorded in `SCALEWALL_INTEGRATION_REVIEW_PLAN_v1.md` (what to send back). Still blocked on ENG: R-ART-030 import and a build showing the candidate. Device-verified stays NO until his result is recorded. Windows check stays with ENG.
+
 ### H-ART-0102 — 2026-12-22 — Scalewall pilot accepted for validation; import and in-game review plan, request R-ART-030 to ENG (0 credits)
 - Director: conditional approval of the Scalewall pipeline; candidate is the pilot asset for validation; NOT final approval; seven others NOT authorised; ENG imports to Godot, then review at Front/Mid/Back, Windows and physical Android (Redmi 14C preferred); portrait and card only after integration review; no credits, no replacement, no VFX; B-3 separate and open.
 - Created: `documentation/art/production_pilot/scalewall/SCALEWALL_INTEGRATION_REVIEW_PLAN_v1.md` (status ladder, import request with non-overwriting path, anchors, review checklist). Request R-ART-030 on this file's ART rows to ENG. Decision D-ART-057. No `client/` change; nothing imported (no Godot here).

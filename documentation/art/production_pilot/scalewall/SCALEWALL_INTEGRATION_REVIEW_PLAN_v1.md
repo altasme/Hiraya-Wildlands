@@ -33,3 +33,6 @@ Source: `documentation/art/production_pilot/scalewall/beast_ph_06__battler_v2.pn
 
 ## Not decided here
 Portrait and card (after the pass); the other seven (the director's gate: if Scalewall passes, he may approve the pipeline, still with individual asset review); body-height sizing ruling (DES); B-3 stays a separate OPEN / NOT VERIFIED acceptance item and is not closed by this.
+
+## Device test owner (director, 2026-12-22)
+The director will run the Redmi 14C check himself. He needs an ENG build that shows the Scalewall candidate (R-ART-030 first). When he tests, please send: (1) screenshots or photos of Front, Mid and Back with the device held at normal viewing distance; (2) the build id or date; (3) one line per defect (what, which row, how bad); (4) whether the 1.5 cm-class eye/visor and tail loop read at arm's length; (5) any lag or heat. ART logs them in the defects table and does not mark "device-verified" until his result is recorded. The Windows check stays with ENG.
