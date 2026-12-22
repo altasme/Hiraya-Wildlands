@@ -23,5 +23,7 @@ Hub rectangle x 40-55, y 46-58 (16 x 13 tiles). Open neutral ground around the s
 ## 4. Honest assessment
 The hub is **sparse, not rich**: one building and open ground cannot reproduce the reference's density. Richness needs more buildings/POIs than the approved map holds. Placeholders: Tamer Center box, water tiles, NPC slot markers. Props are earlier graded sprites, not final modular assets; modular buildings do not exist yet. No collision shapes, sorting or navigation have been run in Godot.
 
+**Director update (D-ART-093): the hub is completed within current scope; no expansion request goes to DES; R-ART-056 is a narrow review only.**
+
 ## 5. Not done / blockers
 1. Godot scene (ENG owns integration; needs the placement data layer, R-ART-057). 2. Approved Tamer Center art in the hub. 3. Shops, houses, services (need a DES decision on buildings, footprints, entrances, NPCs: R-ART-056). 4. Building assets (each would need credits; none authorised; E2/E3 not authorised). 5. NPC placement (DES). 6. Water, bridge, cave and waterfall art.
