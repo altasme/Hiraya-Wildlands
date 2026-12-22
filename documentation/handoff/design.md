@@ -126,6 +126,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0051 — 2026-12-22 — Final Tamer-gate recommendation, starter-kit specification, blocked-name source, guided-fight build requirements, decision register
+- Task: director "next design actions" items 2–5; shared baseline instruction. All PROPOSED; no data, rule or progression value changed; nothing asked of ENG/ART as approved
+- Changed: documentation/design/tamer_gate_recommendation.md, starter_kit_spec.md, blocked_name_list_source.md, guided_fight_build_requirements.md, decision_register.md (new)
+- Verified: baseline `origin/main` 7535973 has green server, client and handoff checks; win rates quoted from the existing engine runs (`tamer_gate_comparison.md`); item and inventory facts read from `server/db/migrations` and `payments/src/service.ts`. NOT verified: any server behaviour of the proposed grant, human play
+- Not done: ENG confirmation of the region axis (no reply on record); blocked-name source (director); DD-1; R-ENG-015 device values; handoff migration stays unmerged (drafts on this branch only)
 ### H-DES-0050 — 2026-12-22 — Calibration round 2 follow-through: R-ENG-016/017, R-ART-005/008/009, Tamer Center, region axis, KI-DES-044 reassessment, acceptance stages (D-DES-043)
 - Task: director post-calibration actions 1–7 (all PROPOSED; no data or rule change except the display name)
 - Changed: documentation/design/calibration_round2_des.md, reason_codes_r_eng_016.md, vfx_fixture_scenarios.md, art_answers_r_art_005_008_009.md, tamer_gate_reassessment.md (new); vs1_content_acceptance.md (Stage reached column, readiness legend, rows G-1…G-3, T-3, T-4, S-4, R-1, R-2); "Trainer Center" → "Tamer Center" in 19 DES-owned files incl. GDD display text and `data/habitats/hab_dense_forest.json` description; `vs1_region.md` y-axis clarified; decisions D-DES-043
