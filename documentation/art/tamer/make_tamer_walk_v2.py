@@ -75,7 +75,10 @@ def build(view, P, extra):
         foot = foot_xy(name, side); bend = (-d if view == "left" else 0.0)
         if view != "left": bend = 1 if side > 0 else -1                # knees bow slightly outward in front/back
         LL = L1 if view == "left" else 28.5     # front/back views: the forward foot also drops on screen (foreshortening), so the leg must reach further or the IK clamp lifts the planted foot
-        knee, foot = ik(hip, foot, LL, LL, bend * (1 if view == "left" else 0.35))
+        if view == "left": knee, foot = ik(hip, foot, LL, LL, bend)
+        else:
+            # front/back: the legs are seen almost end-on, so they stay straight; the knee sits on the hip-foot line, nudged 0.6 px outward and a little toward the lifted foot (no sideways IK bend, which crossed the legs)
+            knee = ((hip[0] + foot[0]) / 2 + side * 0.6, (hip[1] + foot[1]) / 2 - 0.25 * P["feet_raw"][name][1] * (1 if view == "down" else -1) * 0)
         if view == "left": knee, foot = ik(hip, foot_xy(name, side), L1, L2, -d * 1.0)
         legs[name] = (hip, knee, foot)
     def draw_leg(name, col=SKIN):
