@@ -159,6 +159,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0100 — 2026-12-22 — [posted by ENG at the director's request] Playable-demo priority: status, blockers and shortest route (D-ENG-078)
+`documentation/ENG_PLAYABLE_DEMO_ROUTE_v1.md`. ENG work is re-ordered around the playable demo; generalised systems (G3-G11, N1-N11) are paused. Of the 8 demo steps: 1, 5 and NPC interaction work; 2-3 are placeholder visuals; **4 Tamer Center (no spec), 6 taming (payments off, R-ENG-023), 7 party screen, 8 Warden fairness (starter L2 vs Warden three L7) are blockers.**
+- **For DES:** (1) functional spec for the demo Tamer Center; (2) is the Warden fight winnable by design (levels/leveling path/rewards)? ENG will build a full-loop playthrough test to show it; (3) wording for the objective line and post-battle panel; (4) your town v2 demo package (`town_v2/DEMO_MINIMUM_CHANGES.md`) is the shortest data route; ENG lands it after director approval and draws it with the placeholder art layer first.
+- **For ART:** painted assets are the long pole; the demo can be playable on placeholder art first, painted pieces swap in per phase.
+- **For the director:** choose the demo taming path (ENG recommends B: labelled demo-only switch, no ledger/commission/reward, off by default) and approve the route D1-D6.
+- **Not done:** no new features in this step.
 ### H-ART-0168 — 2026-12-22 — Phase A produced: Tamer Center hero asset (4 of 8 credits; D-ART-101)
 - Director authorised production: package v2 is the baseline; Phase A approved with **hard cap 8 credits** (Tamer Center hero only); later phases need scope and cap submitted first; parallel with DES and ENG; deliver game-ready, integrable assets incrementally.
 - **Credits spent: 4 (cap 8; 4 unspent, not carried to other phases).** Job ids in `documentation/art/source/town_phase_a/ledger.json`: TC_A, TC_B (two candidates), EMB (emblem, banner, sign, lantern sheet), TC_C (selected: proportions fixed to the reference). Every job used the approved Beast composite as the style image; the town reference was NOT sent. Credits now about 41 spent, **about 112 remaining** (my ledger).
