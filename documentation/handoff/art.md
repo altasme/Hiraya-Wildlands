@@ -371,6 +371,13 @@
 - Next: ENG-009
 
 
+### H-ART-0098 — 2026-12-22 — Phase 2: seven-Beast exaggerated redesign concepts submitted (27 credits; concepts only)
+- Director: Scalewall approved as direction (A + Face 2, M provisional); seven remaining Beasts authorised within the 185 total; individual and eight-Beast sheets, full size, silhouette, greyscale, 64 px; per-Beast credits; follow the actual body-height contract; concepts distinct from production; review before final. Mid-turn the director supplied an exaggerated reference sheet (fiercer expression); ART added a 6-credit expression pass.
+- Credits: 27 (01 to 07 except 08: 4 each; 08: 3). Spent 32 of 185 (Scalewall 5), **153 left**; ledger 250 / 97 used.
+- Changed (new files only): `concepts/beast_direction/phase2/` (refs, prompts, job ids, raw and cut-out concepts), `concepts/beast_direction/director_exaggerated_reference_b3_check_v1.*`, `readability/make_phase2_review.py`, `measure_body_height.py`, `phase2_*` sheets and metrics, `body_height_measure_v1.json`, `phase2_beast_redesign_submission_v1.md`.
+- Findings: Sailback pick 0.558 vs Scalewall; Mudhorn expression reads bear-like (conflicts with the horned-bison ruling); Sprigdeer pass weak with pink edge halo; Sparkeel fringe; sizing conflict (spec says body height, files and spec definition use whole-silhouette height); my earlier Scalewall body-mass figure (0.955) included tail and stacks, body-only is about 0.79 at M (about 1.03 at L).
+- Not done: no production files, import, integration, in-build or device check; no VFX; B-3 open (testers needed). Needs the director: pick per Beast, Mudhorn head ruling, body-height ruling (then DES class for Scalewall).
+
 ### H-ART-0097 — 2026-12-22 — Scalewall final concept presentation (Candidate A + Face 2), 0 credits
 - Director: Face 2 selected; no further face generation; prepare final presentation (full-size with correct scaling, 64 px vs all eight, cut-out and edge inspection on game backgrounds, useful views, credit and status report); direction approved, not a production asset; review before the seven Beasts.
 - Changed (new files only): `concepts/beast_direction/scalewall_v3/final/` (full-res concept, M420 and L480 contract-size previews), `readability/make_scalewall_final_presentation.py` and outputs (`scalewall_final_*`), `scalewall_final_concept_presentation_v1.md`.

@@ -1,0 +1,65 @@
+{
+ "beast_ph_01": {
+  "silhouette_h": 360,
+  "silhouette_w": 352,
+  "body_h": 196,
+  "body_share": 0.544,
+  "body_area_share": 0.534
+ },
+ "beast_ph_02": {
+  "silhouette_h": 419,
+  "silhouette_w": 565,
+  "body_h": 412,
+  "body_share": 0.983,
+  "body_area_share": 0.826
+ },
+ "beast_ph_03": {
+  "silhouette_h": 420,
+  "silhouette_w": 304,
+  "body_h": 420,
+  "body_share": 1.0,
+  "body_area_share": 0.904
+ },
+ "beast_ph_04": {
+  "silhouette_h": 359,
+  "silhouette_w": 701,
+  "body_h": 283,
+  "body_share": 0.788,
+  "body_area_share": 0.705
+ },
+ "beast_ph_05": {
+  "silhouette_h": 419,
+  "silhouette_w": 493,
+  "body_h": 180,
+  "body_share": 0.43,
+  "body_area_share": 0.55
+ },
+ "beast_ph_06": {
+  "silhouette_h": 419,
+  "silhouette_w": 652,
+  "body_h": 418,
+  "body_share": 0.998,
+  "body_area_share": 0.961
+ },
+ "beast_ph_07": {
+  "silhouette_h": 478,
+  "silhouette_w": 675,
+  "body_h": 408,
+  "body_share": 0.854,
+  "body_area_share": 0.852
+ },
+ "beast_ph_08": {
+  "silhouette_h": 479,
+  "silhouette_w": 321,
+  "body_h": 243,
+  "body_share": 0.507,
+  "body_area_share": 0.561
+ },
+ "scalewall_face2_concept": {
+  "silhouette_h": 1030,
+  "silhouette_w": 1438,
+  "body_h": 777,
+  "body_share": 0.754,
+  "body_area_share": 0.679
+ }
+}
