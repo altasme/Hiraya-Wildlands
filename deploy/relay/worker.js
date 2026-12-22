@@ -1,6 +1,7 @@
 // Hiraya Wildlands STAGING relay (ENG, D-ENG-064; the director approved it explicitly on 2026-12-22). TEMPORARY. Gives the browser prototype a public https origin for /api and /ws
 // while the game server runs on a machine that cannot accept inbound connections (the ENG cloud container). The server host opens ONE outbound WebSocket to /__relay/connect
 // (secret key); public requests for /api/* and /ws are forwarded over it to the unchanged local stack and the answer is streamed back. No game rules, no storage, no payment logic.
+// cf-connecting-ip (set by Cloudflare, not forgeable by the visitor) is forwarded so the API's per-address rate limits (TRUST_PROXY=1) count each visitor, not the relay.
 // Not a production edge: one agent, bodies are relayed as base64.
 export class Relay {
   constructor(state, env) { this.env = env; this.agent = null; this.pending = new Map(); this.socks = new Map(); this.n = 0; }
@@ -40,7 +41,7 @@ export class Relay {
       if (buf.length > 512 * 1024) return new Response("request too large", { status: 413 });
       body = b64(buf);
     }
-    const headers = [...request.headers].filter(([k]) => !["host", "connection", "upgrade", "origin", "referer"].includes(k) && !k.startsWith("cf-") && !k.startsWith("x-forwarded") && k !== "x-real-ip");
+    const headers = [...request.headers].filter(([k]) => !["host", "connection", "upgrade", "origin", "referer"].includes(k) && (!k.startsWith("cf-") || k === "cf-connecting-ip") && !k.startsWith("x-forwarded") && k !== "x-real-ip");
     return await new Promise((resolve) => {
       const timer = setTimeout(() => { this.pending.delete(id); resolve(new Response("The staging server did not answer in time.", { status: 504 })); }, 60000);
       this.pending.set(id, { resolve: (r) => { clearTimeout(timer); resolve(r); } });
