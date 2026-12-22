@@ -182,3 +182,60 @@ func test_an_unavailable_tamer_shows_DES_prompt_with_the_server_time() -> void:
 	assert_bool((w.find_child("Npc_npc_ph_02", true, false) as Button).text.ends_with("This Tamer isn't ready to battle you yet.")).is_true()
 	assert_bool((w.find_child("Npc_npc_ph_03", true, false) as Button).text.ends_with("This Tamer will battle you again later.")).is_true()
 	assert_bool((w.find_child("Poi_poi_ph_01", true, false) as Button).text.ends_with("There is nothing to find here right now.")).is_true()
+
+# --- held input (D-ENG-072): holding a direction walks continuously, one request per step gap, never faster than the server allows ---------------------------
+
+func _key(code: Key, down: bool) -> void:
+	var ev := InputEventKey.new()
+	ev.keycode = code
+	ev.physical_keycode = code
+	ev.pressed = down
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+
+func _steps(rt: FakeRt) -> Array:
+	return rt.sent.filter(func(m: Array) -> bool: return m[0] == "move_step")
+
+func test_a_held_key_keeps_stepping_and_stops_on_release() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	var rt: FakeRt = a[1]
+	_key(KEY_RIGHT, true)
+	await _settle()
+	assert_int(_steps(rt).size()).is_equal(1)                                   # the press itself steps at once
+	assert_that(_steps(rt)[0]).is_equal(["move_step", 13, 30])
+	await _settle()
+	assert_int(_steps(rt).size()).is_equal(1)                                   # nothing more until the server answers
+	rt.move_ok.emit(13, 30)
+	await get_tree().create_timer(0.1).timeout
+	assert_int(_steps(rt).size()).is_equal(1)                                   # and not before the step gap (the server allows 4 steps a second)
+	await get_tree().create_timer(0.3).timeout
+	assert_int(_steps(rt).size()).is_equal(2)                                   # still held: the next step left by itself
+	assert_that(_steps(rt)[1]).is_equal(["move_step", 14, 30])
+	_key(KEY_RIGHT, false)
+	rt.move_ok.emit(14, 30)
+	await get_tree().create_timer(0.4).timeout
+	assert_int(_steps(rt).size()).is_equal(2)                                   # released: no more steps
+	assert_str(w.held_dir()).is_equal("")
+
+func test_the_last_pressed_direction_wins_and_the_one_underneath_resumes() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	_key(KEY_RIGHT, true)
+	_key(KEY_UP, true)
+	await _settle()
+	assert_str(w.held_dir()).is_equal("up")
+	_key(KEY_UP, false)
+	assert_str(w.held_dir()).is_equal("right")
+	_key(KEY_RIGHT, false)
+	assert_str(w.held_dir()).is_equal("")
+
+func test_a_tap_moves_one_tile() -> void:
+	var a := _world()
+	var rt: FakeRt = a[1]
+	_key(KEY_LEFT, true)
+	_key(KEY_LEFT, false)
+	await _settle()
+	rt.move_ok.emit(11, 30)
+	await get_tree().create_timer(0.4).timeout
+	assert_int(_steps(rt).size()).is_equal(1)

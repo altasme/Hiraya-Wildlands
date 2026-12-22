@@ -29,12 +29,12 @@ const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
 ## Battlefield geometry, kept apart from the art and the HUD so each can be changed alone (ART is redesigning the battle background).
 ## `col`: distance of each row from the centre line (share of the stage width); `ground`: feet line (share of the stage height).
 const LAYOUT := {
-	"col": {"front": 0.13, "mid": 0.25, "back": 0.365},
+	"col": {"front": 0.18, "mid": 0.30, "back": 0.42},      # pitch kept (0.12 / 0.11); the whole group moved outwards so the two sides stand well apart on the backdrop (front was 0.13, back 0.365)
 	"ground": {"front": 0.97, "mid": 0.86, "back": 0.76},
 }
 ## The battle environment is a replaceable asset: any texture dropped at this path is shown behind the stage, and nothing else changes.
 ## Absent = the plain colour below (the fallback that always works). Never hardcode an environment into the scene.
-const ENVIRONMENT_PATH := "res://assets/environments/battle_default.png"
+const ENVIRONMENT_PATH := "res://assets/environments/battle_bg__hab_forest_v0.png"      # ART Tier 0 forest backdrop (temporary stand-in, D-ENG-072); the path is the only thing that changes when the final one arrives
 const FALLBACK_BG := Color("20262c")
 
 var rt: RealtimeClient

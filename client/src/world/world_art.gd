@@ -25,11 +25,12 @@ const TAMER_FILE := "world_ph__tamer_sheet.png"
 const TAMER_FRAME := Vector2(96.0, 144.0)
 const TAMER_PIVOT := Vector2(48.0, 128.0)
 const TAMER_ROWS := {"down": 0, "up": 1, "left": 2, "right": 3}
-const CYCLE_PX := {"down": 32.0, "up": 32.0, "left": 64.0, "right": 64.0}   # ground px per 8-frame walk cycle, so the feet do not slide
 const IDLE_FRAMES := 6
 const IDLE_FPS := 6.0
 const WALK_FRAMES := 8
-const STEP_MS := 220.0                             # time to slide one tile (PROPOSED; ENG/DES may tune to the real step cadence)
+const STEP_MS := 260.0                             # time to slide one tile = the step cadence of a held key (WorldScene.STEP_GAP_MS; the server allows 4 steps a second)
+const WALK_FPS := 14.0                             # walk frames a second while moving (time based: the sheet's 32/64 px feet-lock cycle would need 60+ fps at 4 tiles a second)
+const LINGER_MS := 180.0                           # keeps the walk pose across the short gap between two chained steps (server round trip) while a direction is held
 const GATE_NPC := "npc_ph_04"                      # the Gate Warden; the Cave Gate opens once the server reports that fight as done
 
 var ok := false
@@ -46,7 +47,10 @@ var _seen := Vector2i(-99999, -99999)              # the Tamer tile last drawn
 var _from := Vector2.ZERO                          # float tile position the current slide started from
 var _fp := Vector2.ZERO                            # float tile position of the Tamer now
 var _t0 := 0.0                                     # time the current slide started
-var _dist := 0.0                                   # ground px walked, drives the walk frame
+var _walk_t := 0.0                                 # seconds spent walking, drives the walk frame
+var _held := ""                                    # direction held right now ("" = none)
+var _slide_end := -1.0e9                           # time (ms) the last slide finished, for the linger
+var _clock := 0.0                                  # the last time_ms drawn, for the walk clock
 var _facing := "down"
 var _moving := false
 
@@ -93,7 +97,14 @@ static func has_npc_art(id: String) -> bool:
 
 ## True while the Tamer slides between tiles, so the scene redraws every frame instead of at the slow tick.
 func animating() -> bool:
-	return _moving
+	return _moving or _held != ""
+
+## The input state, called every frame by the scene: the direction held ("" = none). The Tamer turns to face it at once (also against a wall),
+## and the walk pose continues between two chained steps. Presentation only.
+func set_input(dir: String, _now_ms: int) -> void:
+	_held = dir
+	if dir != "":
+		_facing = dir
 
 func _update_tamer(center: Vector2i, now: float) -> void:
 	var d := center - _seen
@@ -109,10 +120,9 @@ func _update_tamer(center: Vector2i, now: float) -> void:
 	_seen = center
 	var t := clampf((now - _t0) / STEP_MS, 0.0, 1.0)
 	if d.x != 0 or d.y != 0 or _moving:
-		var prev := _fp
 		_fp = _from.lerp(Vector2(center), t)
-		if t < 1.0 or prev != _fp:
-			_dist += (_fp - prev).length() * T
+		if _moving and t >= 1.0:
+			_slide_end = now
 		_moving = t < 1.0
 	if not _moving:
 		_fp = Vector2(center)
@@ -193,9 +203,13 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 
 func _draw_tamer(canvas: CanvasItem, origin_px: Vector2, s: float, now: float) -> void:
 	var col: int
-	if _moving:
-		col = IDLE_FRAMES + (int(_dist / float(CYCLE_PX[_facing]) * float(WALK_FRAMES)) % WALK_FRAMES)
+	var dt := clampf((now - _clock) / 1000.0, 0.0, 0.1) if _clock > 0.0 else 0.0
+	_clock = now
+	if _moving or (_held != "" and now - _slide_end <= LINGER_MS):
+		_walk_t += dt
+		col = IDLE_FRAMES + (int(_walk_t * WALK_FPS) % WALK_FRAMES)
 	else:
+		_walk_t = 0.0
 		col = int(now / 1000.0 * IDLE_FPS) % IDLE_FRAMES
 	var feet := (_fp + Vector2(0.5, 0.5)) * T - origin_px
 	var src := Rect2(Vector2(float(col), float(int(TAMER_ROWS[_facing]))) * TAMER_FRAME, TAMER_FRAME)
