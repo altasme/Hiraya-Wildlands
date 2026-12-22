@@ -33,20 +33,20 @@
    "placeholder_name": "PH_Northwest_home",
    "function_class": "0 decorative",
    "importance": 3,
-   "painted_tiles": "6 x 5.5",
-   "painted_px_at_64": "384 x 352",
-   "painted_px_authored_128": "768 x 704",
-   "ground_footprint_tiles": "x40-45, y37-38 (6x2 = 12 blocked tiles)",
-   "rear_garden_blocked_tiles": "x40-45, y34-36 (18 tiles)",
-   "visual_overhang": "north 0.5 (parapet over the first tile behind the rear garden); none sideways",
-   "entrance_door_tile": "(42,39)",
+   "painted_tiles": "5 x 5.2",
+   "painted_px_at_64": "320 x 333",
+   "painted_px_authored_128": "640 x 666",
+   "ground_footprint_tiles": "x41-45, y37-38 (5x2 = 10 blocked tiles)",
+   "rear_garden_blocked_tiles": "x41-45, y34-36 (15 tiles)",
+   "visual_overhang": "north 0.2 (parapet over the first tile behind the rear garden); none sideways",
+   "entrance_door_tile": "(43,39)",
    "facing": "south (camera)",
-   "interaction_tile": "(42,39)  walkable, clear; next tile south (42,40) walkable",
-   "sorting_origin_tiles": "(43, 39) = bottom edge of the footprint, centre",
-   "sorting_origin_px": "(2752, 2496)",
+   "interaction_tile": "(43,39)  walkable, clear; next tile south (43,40) walkable",
+   "sorting_origin_tiles": "(43.5, 39) = bottom edge of the footprint, centre",
+   "sorting_origin_px": "(2784, 2496)",
    "elevation": "none (flat; no stairs)",
-   "asset": "E2 home sheet (Option B)",
-   "note": ""
+   "asset": "E2 home sheet (Option B, narrower)",
+   "note": "starts at x41 so the DES forest tile (39,38) stays reachable through x40"
   },
   {
    "id": "B03",
@@ -189,10 +189,10 @@
   },
   {
    "prop": "lamp",
-   "tile": "(48,50)",
+   "tile": "(49,50)",
    "tiles_blocked": 1,
-   "anchor_tiles": "(48.5,50.92)",
-   "sorting_origin_px": "(3104, 3259)",
+   "anchor_tiles": "(49.5,50.92)",
+   "sorting_origin_px": "(3168, 3259)",
    "cls": "blocking",
    "tag": "door_flank",
    "visual_tiles": "1.1 x 3.0",
@@ -409,8 +409,8 @@
   {
    "kind": "ambient NPC placeholder (unapproved, no function)",
    "label": "home resident",
-   "tile": "(44,39)",
-   "sorting_origin_px": "(2848, 2560)"
+   "tile": "(45,39)",
+   "sorting_origin_px": "(2912, 2560)"
   }
  ],
  "signposts": [
@@ -475,9 +475,9 @@
    {
     "id": "B02",
     "name": "Northwest home",
-    "painted_tiles": "6 x 5.5",
-    "tex_mb_rgba_at_128": 2.06,
-    "art": "E2 home sheet (Option B)"
+    "painted_tiles": "5 x 5.2",
+    "tex_mb_rgba_at_128": 1.63,
+    "art": "E2 home sheet (Option B, narrower)"
    },
    {
     "id": "B03",
@@ -610,7 +610,7 @@
    "expected": 26,
    "cap": 36
   },
-  "building_texture_rgba_mb": 13.1
+  "building_texture_rgba_mb": 12.7
  },
  "placement_rules": [
   {
@@ -706,6 +706,11 @@
    "detail": "all clear"
   },
   {
+   "rule": "T9 cave road corridor y25-32 clear: no blocked, lane, painted or prop tile in y<33",
+   "ok": true,
+   "detail": "all clear"
+  },
+  {
    "rule": "N4 fixed anchors unchanged: TC footprint x44-47,y47-49, entrance (46,50), spawn (48,51) walkable, spine, W road, E road not blocked",
    "ok": true,
    "detail": "all clear"
@@ -728,7 +733,7 @@
   },
   {
    "route": "spawn to Northwest home door tile",
-   "steps": 20
+   "steps": 17
   },
   {
    "route": "spawn to Market hall door tile",
@@ -756,7 +761,7 @@
   },
   {
    "route": "spawn to Cave Gate approach (48,33) (spine; unchanged by town)",
-   "steps": 20
+   "steps": 18
   },
   {
    "route": "spawn to west road edge (40,52)",
@@ -776,7 +781,7 @@
   },
   {
    "route": "spawn to sign 3 (adjacent tile)",
-   "steps": 12
+   "steps": 10
   },
   {
    "route": "spawn to NPC slot \"market keeper\" (adjacent tile)",
@@ -800,9 +805,9 @@
   },
   {
    "route": "spawn to NPC slot \"home resident\" (adjacent tile)",
-   "steps": 17
+   "steps": 14
   }
  ],
- "blocked_tiles": 225,
- "walkable_tiles": 395
+ "blocked_tiles": 220,
+ "walkable_tiles": 400
 }

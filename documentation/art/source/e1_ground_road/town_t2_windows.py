@@ -9,10 +9,11 @@ Tl = 128; GW, GH = 17, 9
 FS = ImageFont.truetype("DejaVuSans.ttf", 18)
 idx = json.load(open("cut/road/road_autotile_index.json")); am = np.asarray(Image.open("cut/road/road_mask_atlas.png"), float)/255; ao = np.asarray(Image.open("cut/road/road_kerb_overlay_atlas.png"), float)
 def paved(x, y):
-    if not (T.EX0 <= x < T.EX1 and T.EY0 <= y < T.EY1): return 0 <= x < 96 and T.DES(x, y) == "="
+    if not (T.EX0 <= x < T.EX1 and T.EY0 <= y < T.EY1): return 0 <= x < 96 and 0 <= y < 64 and T.DES(x, y) in "=i"
     if any(b["fp"][0] <= x < b["fp"][2] and b["fp"][1] <= y < b["fp"][3] for b in T.B) or any(b["rear"][0] <= x < b["rear"][2] and b["rear"][1] <= y < b["rear"][3] for b in T.B) or T.DES(x, y) == "C": return False
+    if T.DES(x, y) == "i": return True
     return (x, y) in T.ROADT or (x, y) in T.LANET or any(r[0] <= x < r[2] and r[1] <= y < r[3] for r in [T.PLAZA]+T.FORE)
-def forest(x, y): return x < 40 and 0 <= x < 96 and T.DES(x, y) in "fT"
+def forest(x, y): return x < 40 and 0 <= x < 96 and 0 <= y < 64 and T.DES(x, y) in "fT"
 def ground(wx0, wy0):
     W_, H_ = GW*Tl, GH*Tl; g = C.ground_field(W_, H_, seed=wx0*7+wy0*3+5)
     grid = np.zeros((GH+2, GW+2), bool); fo = np.zeros((GH, GW))

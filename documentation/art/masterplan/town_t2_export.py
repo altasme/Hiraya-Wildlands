@@ -53,6 +53,24 @@ inv = dict(ground_zero_credit=["grass A/B, forest floor, earth path, paver (E1, 
     buildings=[dict(id=b["id"], name=b["name"], painted_tiles=s["painted_tiles"], tex_mb_rgba_at_128=tex[b["id"]], art=b["art"]) for b, s in zip(T.B, sheet)],
     props_placed=props_n, phases=phases, totals=tot, building_texture_rgba_mb=buildings_mb)
 json.dump(dict(envelope=[T.EX0, T.EY0, T.EX1-1, T.EY1-1], buildings=sheet, props=pr, npc_placeholders=npcs, signposts=sgn, lanes=T.LANES, plaza=T.PLAZA, promenade=T.PROM, inventory=inv, placement_rules=T.RES, tile_rules=T.TR, nav=[dict(route=n, steps=d) for n, d in T.NAV], blocked_tiles=nblk, walkable_tiles=nwalk), open(OUT+"/town_t2_masterplan.json", "w"), indent=1)
+
+# ---------------- per-asset size and load model (ESTIMATES) ----------------
+import glob
+RATIO = (0.25, 0.35, 0.45)   # PNG bytes / raw RGBA bytes: measured mean 0.35, range 0.24-0.45 on the 7 graded sprites; buildings unknown
+FIRST = {"B01", "B05", "B06", "B07"}   # visible from the spawn camera (x39.5-56.5, y46.5-55.5) or one screen away
+assets = []
+for b, s_ in zip(T.B, sheet):
+    wt = max(r[2] for r in T.vrs(b))-min(r[0] for r in T.vrs(b)); ht = b["fp"][3]-min(r[1] for r in T.vrs(b)); raw = wt*128*ht*128*4/1048576
+    assets.append(dict(id=b["id"], name=b["name"], px_128=f"{round(wt*128)} x {round(ht*128)}", px_64=f"{round(wt*64)} x {round(ht*64)}", raw_rgba_mb_128=round(raw, 2), raw_rgba_mb_64=round(raw/4, 2), png_mb_128=[round(raw*r, 2) for r in RATIO], load="first load (hub)" if b["id"] in FIRST else "stream after the world appears"))
+cutd = HERE+"/../source/e1_ground_road/cut"
+def kb(pat): return sum(os.path.getsize(f) for f in glob.glob(pat))/1048576
+ground = dict(tiles_png_mb=round(kb(cutd+"/tile_*_final.png"), 2), decals_png_mb=round(kb(cutd+"/decals/*.png"), 2), road_atlases_png_mb=round(kb(cutd+"/road/*.png"), 2), medallion_png_mb=round(os.path.getsize(glob.glob(HERE+"/../source/e1_ground_road/raw_E1_MEDALLION_*.png")[0])/1048576, 2))
+propf = {n: round(os.path.getsize(f"{HERE}/../source/direction_test_beast_match/cut/dt_{n}_graded.png")/1048576, 2) for n in ("tree", "shrub", "lamp", "bench", "planter", "board", "sign")}
+first_b = sum(a["png_mb_128"][1] for a in assets if a["load"].startswith("first")); stream_b = sum(a["png_mb_128"][1] for a in assets if a["load"].startswith("stream"))
+sizes = dict(assumption="PNG size = raw RGBA x 0.35 (range 0.25-0.45); Godot web export recompresses, ENG measures", assets=assets, ground_e1_on_disk=ground, prop_sprites_current_mb=propf,
+    first_load_buildings_png_mb_est=round(first_b, 2), stream_buildings_png_mb_est=round(stream_b, 2), first_load_buildings_png_mb_at_64=round(first_b/4, 2), des_browser_headroom_mb="about 6 compressed (24 of 30 MB used, D-DES-073)")
+json.dump(sizes, open(OUT+"/town_t2_asset_sizes.json", "w"), indent=1)
+print("sizes", json.dumps({k: v for k, v in sizes.items() if k != "assets"}))
 # ---------------- plan render ----------------
 S = 34; X0, Y0, X1, Y1 = 36, 30, 64, 64; PW, PH_ = (X1-X0)*S, (Y1-Y0)*S
 im = Image.new("RGB", (PW+360, PH_+60), (22, 24, 28)); d = ImageDraw.Draw(im)

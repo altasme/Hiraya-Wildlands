@@ -19,12 +19,12 @@
 #   #  BLOCKED cliff/wall (DES)
 # x: 01234567890123456789
 33 .......===..........
-34 hhhhhh.===.hhhhhh...
-35 hhhhhh.===.hhhhhhhhh
-36 hhhhhh.===.hhhhhhhhh
-37 BBBBBB.===.BBBBBBBBB
-38 BBBBBB.===.BBBBBBBBB
-39 ppEpnp.===.pnEppppEp
+34 .hhhhh.===.hhhhhh...
+35 .hhhhh.===.hhhhhhhhh
+36 .hhhhh.===.hhhhhhhhh
+37 .BBBBB.===.BBBBBBBBB
+38 .BBBBB.===.BBBBBBBBB
+39 pppEpn.===.pnEppppEp
 40 lllllll===llllllllll
 41 lllllll===llllllllll
 42 .......===..........
@@ -35,7 +35,7 @@
 47 ....BBBB==.ppEppp===
 48 ....BBBB...pppp=====
 49 ....BBBB...pGp======
-50 .pLpppEpLppppp===.==
+50 .pLpppEppLpppp===.==
 51 ==ppppppSppppp====..
 52 ==ppGpppppppnp......
 53 ==pppppppppppp......

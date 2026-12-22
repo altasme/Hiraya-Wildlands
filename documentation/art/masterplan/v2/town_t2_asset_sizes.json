@@ -1,0 +1,136 @@
+{
+ "assumption": "PNG size = raw RGBA x 0.35 (range 0.25-0.45); Godot web export recompresses, ENG measures",
+ "assets": [
+  {
+   "id": "B01",
+   "name": "Tamer Center",
+   "px_128": "768 x 832",
+   "px_64": "384 x 416",
+   "raw_rgba_mb_128": 2.44,
+   "raw_rgba_mb_64": 0.61,
+   "png_mb_128": [
+    0.61,
+    0.85,
+    1.1
+   ],
+   "load": "first load (hub)"
+  },
+  {
+   "id": "B02",
+   "name": "Northwest home",
+   "px_128": "640 x 666",
+   "px_64": "320 x 333",
+   "raw_rgba_mb_128": 1.63,
+   "raw_rgba_mb_64": 0.41,
+   "png_mb_128": [
+    0.41,
+    0.57,
+    0.73
+   ],
+   "load": "stream after the world appears"
+  },
+  {
+   "id": "B03",
+   "name": "Market hall",
+   "px_128": "768 x 704",
+   "px_64": "384 x 352",
+   "raw_rgba_mb_128": 2.06,
+   "raw_rgba_mb_64": 0.52,
+   "png_mb_128": [
+    0.52,
+    0.72,
+    0.93
+   ],
+   "load": "stream after the world appears"
+  },
+  {
+   "id": "B04",
+   "name": "Tea kiosk",
+   "px_128": "384 x 512",
+   "px_64": "192 x 256",
+   "raw_rgba_mb_128": 0.75,
+   "raw_rgba_mb_64": 0.19,
+   "png_mb_128": [
+    0.19,
+    0.26,
+    0.34
+   ],
+   "load": "stream after the world appears"
+  },
+  {
+   "id": "B05",
+   "name": "Craft workshop",
+   "px_128": "768 x 640",
+   "px_64": "384 x 320",
+   "raw_rgba_mb_128": 1.88,
+   "raw_rgba_mb_64": 0.47,
+   "png_mb_128": [
+    0.47,
+    0.66,
+    0.84
+   ],
+   "load": "first load (hub)"
+  },
+  {
+   "id": "B06",
+   "name": "Cafe",
+   "px_128": "640 x 666",
+   "px_64": "320 x 333",
+   "raw_rgba_mb_128": 1.63,
+   "raw_rgba_mb_64": 0.41,
+   "png_mb_128": [
+    0.41,
+    0.57,
+    0.73
+   ],
+   "load": "first load (hub)"
+  },
+  {
+   "id": "B07",
+   "name": "Southeast home",
+   "px_128": "640 x 640",
+   "px_64": "320 x 320",
+   "raw_rgba_mb_128": 1.56,
+   "raw_rgba_mb_64": 0.39,
+   "png_mb_128": [
+    0.39,
+    0.55,
+    0.7
+   ],
+   "load": "first load (hub)"
+  },
+  {
+   "id": "B08",
+   "name": "Greenhouse",
+   "px_128": "384 x 512",
+   "px_64": "192 x 256",
+   "raw_rgba_mb_128": 0.75,
+   "raw_rgba_mb_64": 0.19,
+   "png_mb_128": [
+    0.19,
+    0.26,
+    0.34
+   ],
+   "load": "stream after the world appears"
+  }
+ ],
+ "ground_e1_on_disk": {
+  "tiles_png_mb": 4.6,
+  "decals_png_mb": 3.59,
+  "road_atlases_png_mb": 0.09,
+  "medallion_png_mb": 1.79
+ },
+ "prop_sprites_current_mb": {
+  "tree": 0.59,
+  "shrub": 0.19,
+  "lamp": 0.12,
+  "bench": 0.16,
+  "planter": 0.2,
+  "board": 0.17,
+  "sign": 0.1
+ },
+ "first_load_buildings_png_mb_est": 2.63,
+ "stream_buildings_png_mb_est": 1.81,
+ "first_load_buildings_png_mb_at_64": 0.66,
+ "des_browser_headroom_mb": "about 6 compressed (24 of 30 MB used, D-DES-073)"
+}

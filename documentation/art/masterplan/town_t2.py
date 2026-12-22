@@ -11,7 +11,7 @@ DES = lambda x, y: ROWS[y][x]
 # ---------------- buildings (tile-aligned; fp = blocked ground footprint [x0,y0,x1,y1) ; rear = blocked rear garden rows behind (hedge/planting) ; vis = painted size in tiles) ----------------
 B = [
  dict(id="B01", name="Tamer Center", cls="3 service (DES-approved, the only one)", fp=(44, 47, 48, 50), rear=(44, 44, 46, 47), vis=(7.0, 6.5), vrects=[(42.0, 43.5, 46.0, 50.0), (46.0, 47.0, 48.0, 50.0)], over=dict(W=2, N=3.5), door=(46, 50), imp=1, art="E2 hero, 3 candidates + 1 corrective", note="FIXED footprint and entrance; stepped silhouette: tall block x42-45 (4x6.5, west eaves 2) + low porch x46-47 (2x3) carrying the door, so no art covers the spine x47-49 (D-DES-062 taper); DES painted 4x3 is too small for the door-scale rule, see ALT-TC"),
- dict(id="B02", name="Northwest home", cls="0 decorative", fp=(40, 37, 46, 39), rear=(40, 34, 46, 37), vis=(6.0, 5.5), over=dict(N=0.5), door=(42, 39), imp=3, art="E2 home sheet (Option B)"),
+ dict(id="B02", name="Northwest home", cls="0 decorative", fp=(41, 37, 46, 39), rear=(41, 34, 46, 37), vis=(5.0, 5.2), over=dict(N=0.5), door=(43, 39), imp=3, art="E2 home sheet (Option B, narrower)", note="starts at x41 so the DES forest tile (39,38) stays reachable through x40"),
  dict(id="B03", name="Market hall", cls="0 decorative (looks like a shop; closed door, no service)", fp=(51, 37, 57, 39), rear=(51, 34, 57, 37), vis=(6.0, 5.5), over=dict(N=0.5), door=(53, 39), imp=2, art="E2 shop sheet, awning"),
  dict(id="B04", name="Tea kiosk", cls="0 decorative", fp=(57, 37, 60, 39), rear=(57, 35, 60, 37), vis=(3.0, 4.0), over={}, door=(58, 39), imp=4, art="E2 small-structures sheet"),
  dict(id="B05", name="Craft workshop", cls="0 decorative", fp=(51, 45, 57, 47), rear=(51, 43, 57, 45), vis=(6.0, 5.0), over={}, door=(53, 47), imp=3, art="E2 shop sheet"),
@@ -36,7 +36,7 @@ for y in range(EY0, EY1):
         if DES(x, y) in "CGT#~" and (x, y) not in BLK: BLK[(x, y)] = DES(x, y)
 # ---------------- props, tile snapped. (prop, tx, ty, tag).  bench occupies tx, tx+1 ----------------
 PR = [
- ("lamp", 42, 50, "door_flank"), ("lamp", 48, 50, "door_flank"), ("planter", 42, 46, "building_front"),
+ ("lamp", 42, 50, "door_flank"), ("lamp", 49, 50, "door_flank"), ("planter", 42, 46, "building_front"),
  ("lamp", 53, 54, "plaza_corner"), ("lamp", 42, 54, "plaza_corner"),
  ("bench", 44, 54, "rest"), ("bench", 50, 54, "rest"), ("sign", 44, 52, "west_road_mouth"), ("sign", 52, 49, "east_road_mouth"),
  ("bench", 40, 44, "pocket_garden"), ("board", 43, 43, "pocket_garden_board"), ("shrub", 43, 45, "pocket_garden"), ("sign", 45, 43, "lane_sign"),
@@ -44,7 +44,7 @@ PR = [
  ("tree", 49, 59, "hero_tree"),
  ("bench", 47, 61, "promenade"), ("bench", 51, 61, "promenade"),
 ]
-NPC = [("market keeper", 52, 39), ("cafe guest", 44, 62), ("plaza stroller", 52, 52), ("pocket garden visitor", 42, 43), ("promenade stroller", 54, 62), ("home resident", 44, 39)]
+NPC = [("market keeper", 52, 39), ("cafe guest", 44, 62), ("plaza stroller", 52, 52), ("pocket garden visitor", 42, 43), ("promenade stroller", 54, 62), ("home resident", 45, 39)]
 NPCT = {(x, y): n for n, x, y in NPC}
 SIGNS = [("sign", 42, 50), ("sign", 52, 49), ("sign", 45, 43)]
 def prop_tiles(p, tx, ty):
@@ -119,6 +119,7 @@ NAV = [("spawn to Tamer Center entrance (3 today)", dist(SPAWN, TC_DOOR))] + [(f
 NAV += [(f"spawn to sign {i+1} (adjacent tile)", min([dist(SPAWN, n) for n in nb((s[1], s[2])) if walkable(*n)] or [None], key=lambda v: 999 if v is None else v)) for i, s in enumerate(SIGNS)]
 NAV += [(f'spawn to NPC slot "{n}" (adjacent tile)', min([dist(SPAWN, m) for m in nb((x, y)) if walkable(*m)] or [None], key=lambda v: 999 if v is None else v)) for n, x, y in NPC]
 for n, d in NAV: pass
+chk("T9 cave road corridor y25-32 clear: no blocked, lane, painted or prop tile in y<33", [t for t in list(BLK)+list(LANET) if t[1] < EY0 and EX0 <= t[0] < EX1 and DES(*t) not in "T#"] + [b["id"] for b in B for r in vrs(b) if r[1] < EY0])
 chk("N4 fixed anchors unchanged: TC footprint x44-47,y47-49, entrance (46,50), spawn (48,51) walkable, spine, W road, E road not blocked", [] if (B[0]["fp"] == (44, 47, 48, 50) and TC_DOOR == (46, 50) and walkable(*SPAWN)) else ["anchor moved"])
 chk("N-first-session: spawn to Tamer Center entrance is 3 steps", [] if dist(SPAWN, TC_DOOR) == 3 else [dist(SPAWN, TC_DOOR)])
 chk("navigation: every destination reachable", [n for n, d in NAV if d is None])
