@@ -26,6 +26,9 @@ Sender: DES. Updated 2026-12-22 at main 91eaa98. Receiver: ART acknowledges each
 ## B2. Answered 2026-12-22 (D-DES-047, approved D-DES-048): see `design/art_requests_r_art_027_029_des_1_6.md`
 R-ART-028 and R-ART-029 applied to `beast_ph_06.md`. **R-ART-027 (B-3 criteria) and DES-1…DES-6 (card interaction) are APPROVED as proof requirements** (not completed gates; no combat-rule change). ART may build the proof; **B-3 stays OPEN** until the proof exists and the three-tester Mudhorn-versus-Scalewall reader test is completed and reviewed. No credits, redesign or VFX expansion authorized.
 
+## B3. B-3 ownership (D-DES-049)
+ART owns the R-ART-027 proof (3 working days) and the three-tester 64 px reader test (2 working days after the proof); protocol and evidence list in `design/b3_review_checklist.md`; readers do not get the two Beasts identified beforehand; deadlines are targets, report blockers with revised dates; DES reviews, the director decides; B-3 OPEN.
+
 ## C. Unresolved / needs from ART
 | ID | Item |
 |---|---|
