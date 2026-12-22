@@ -237,6 +237,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0074 — 2026-12-22 — VS-1 audit, matrix, dependency register, tile layout, acceptance report (D-DES-063)
+- Changed: new `design/vs1_requirements_matrix.md`, `design/dependency_register.md`, `design/vs1_final_acceptance_report.md`, `design/world/tilemap/` (README, tile map txt/json, generator); D-DES-063; From-DES lines in engineering.md and art.md
+- Evidence: `validate:data`, `check_handoff`; tile-map verifier; ENG onboarding file diff against spec (identical)
+- NOT done: VS-1 is not complete; no integrated build, no device run, no human playtest; director decisions in report §5 pending; battlefield study paused
+
 ### H-DES-0073 — 2026-12-22 — Consolidated rulings on ART and ENG requests (D-DES-062)
 - Changed: new `documentation/design/decision_report_2026_12_22.md`; D-DES-062; KI-DES-043/044 updates, KI-DES-051; From-DES lines in art.md and engineering.md
 - Evidence: documents, data and server code read; no data changed; validators run before commit
