@@ -10,8 +10,14 @@ func _ready() -> void:
 	if session == null:
 		session = get_node("/root/Session")
 	_show_message("Connecting...")
-	_go(await session.restore())
-	session.signed_out.connect(func() -> void: _go("login"))
+	var first: String = await session.restore()
+	if first == "login" and GuestEntry.enabled():
+		_show_message("Entering the demo...")
+		first = await GuestEntry.enter(session.api)
+		if first == "ready":
+			first = await session.load_profile()
+	_go(first)
+	session.signed_out.connect(func() -> void: _go("login" if not GuestEntry.enabled() else "guest"))
 
 func _go(next: String) -> void:
 	if _current:
@@ -21,6 +27,10 @@ func _go(next: String) -> void:
 		"login": _current = _screen(LoginScreen.new())
 		"register": _current = _screen(RegisterScreen.new())
 		"tamer_creation": _current = _screen(TamerCreationScreen.new())
+		"guest":
+			_without_beast = false
+			var again: String = await GuestEntry.enter(session.api)
+			_go(await session.load_profile() if again == "ready" else "login")
 		"ready": await _enter()
 		"ready_without_beast":
 			_without_beast = true
