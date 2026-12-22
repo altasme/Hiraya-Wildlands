@@ -4,7 +4,7 @@
   documentation/art/overworld/placeholder_world/world_ph__art_layer_v1.json  the art layer data (ENG decides where it lives in the client).
   documentation/art/overworld/placeholder_world/  preview renders composed ONLY from those files (proves the data is sufficient).
 Tile 64 px (PROPOSED). Placeholder art: to be replaced by painted assets keeping ids, sizes and anchors."""
-import os, json, math, collections, sys
+import os, json, math, collections, sys, zlib
 import numpy as np, scipy.ndimage as nd
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -33,6 +33,7 @@ GC = np.array([[ground(x, y) for x in range(W)] for y in range(H)])
 CLASSES = ["water", "cave", "forest", "riverground", "hub", "road", "bridge", "rock"]   # priority low -> high (higher feathers onto lower)
 PRI = {c: i for i, c in enumerate(CLASSES)}
 rng = np.random.default_rng(20261222)
+def shash(*a): return zlib.crc32(repr(a).encode())   # stable across runs (python hash() of str is randomised)
 def hx(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 # ---------------- drawing helpers ----------------
 def font(sz):
@@ -62,7 +63,7 @@ def wraps(fn):
     for dx in (-T, 0, T):
         for dy in (-T, 0, T): fn(dx, dy)
 def tex(cls, v):
-    r = np.random.default_rng(hash((cls, v)) % (2 ** 32))
+    r = np.random.default_rng(shash(cls, v))
     base = {"forest": "#68B04A", "riverground": "#B8C878", "hub": "#E0CD96", "road": "#CDA56A", "cave": "#85819A", "water": "#3AA6CC", "bridge": "#9A6638", "rock": "#56586A"}[cls]
     b = np.array(hx(base), float)[None, None, :]
     lo = wnoise(5, 1, 1000 + v + 31 * CLASSES.index(cls)); mid = wnoise(2, 1, 2000 + v + 31 * CLASSES.index(cls)); hi = r.normal(0, 1, (T, T))
@@ -131,12 +132,15 @@ def tex(cls, v):
             feat(lambda dx, dy, pts=pts: (c.poly([(px + dx, py + dy) for px, py in pts], (96, 98, 116, 255)), c.poly([(px + dx - 1.5, py + dy - 1.5) for px, py in pts[:4]], (122, 124, 142, 255))))
     ov = c.out(); im.alpha_composite(ov); return im
 # ---------------- atlases ----------------
+PAD = 2; PITCH = T + 2 * PAD     # atlas cell pitch 68: 2 px extruded gutter so linear filtering and sub-pixel scrolling cannot bleed neighbouring cells
+def put_cell(atlas, im, col, row):
+    ox, oy = col * PITCH, row * PITCH; big = Image.new("RGBA", (PITCH, PITCH)); a = np.array(im); a = np.pad(a, ((PAD, PAD), (PAD, PAD), (0, 0)), mode="edge"); atlas.paste(Image.fromarray(a, "RGBA"), (ox, oy))
 GROUND_V = 4; VARS = {c: GROUND_V for c in CLASSES}
-gtiles = {}; ga = Image.new("RGBA", (8 * T, ((len(CLASSES) * GROUND_V + 7) // 8) * T))
+gtiles = {}; ga = Image.new("RGBA", (8 * PITCH, ((len(CLASSES) * GROUND_V + 7) // 8) * PITCH))
 for i, cls in enumerate(CLASSES):
-    for v in range(GROUND_V): n = i * GROUND_V + v; im = tex(cls, v); ga.paste(im, ((n % 8) * T, (n // 8) * T)); gtiles[f"{cls}_{v}"] = n
+    for v in range(GROUND_V): n = i * GROUND_V + v; im = tex(cls, v); put_cell(ga, im, n % 8, n // 8); gtiles[f"{cls}_{v}"] = n
 ga.save(OUT + "/world_ph__terrain_atlas.png", optimize=True)
-def gtex(cls, v): n = gtiles[f"{cls}_{v % GROUND_V}"]; return ga.crop(((n % 8) * T, (n // 8) * T, (n % 8 + 1) * T, (n // 8 + 1) * T))
+def gtex(cls, v): n = gtiles[f"{cls}_{v % GROUND_V}"]; return ga.crop(((n % 8) * PITCH + PAD, (n // 8) * PITCH + PAD, (n % 8) * PITCH + PAD + T, (n // 8) * PITCH + PAD + T))
 # overlay (transition) tiles keyed by (higher-priority class P, 8-bit neighbour mask, variant 0/1)
 DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]   # N E S W NE SE SW NW
 def edge_disp(phase, amp=4.5):
@@ -177,14 +181,14 @@ for y in range(H):
             m = byP[P]
             if m & 15 or m & 240: lst.append(overlay_index(P, m, (x + y) % 2, cls == "water"))
         if lst: cell_over[(x, y)] = lst
-ncol = 16; oa = Image.new("RGBA", (ncol * T, ((len(ov_imgs) + ncol - 1) // ncol) * T))
-for i, im in enumerate(ov_imgs): oa.paste(im, ((i % ncol) * T, (i // ncol) * T))
+ncol = 16; oa = Image.new("RGBA", (ncol * PITCH, ((len(ov_imgs) + ncol - 1) // ncol) * PITCH))
+for i, im in enumerate(ov_imgs): put_cell(oa, im, i % ncol, i // ncol)
 oa.save(OUT + "/world_ph__overlay_atlas.png", optimize=True)
 # ---------------- props ----------------
 PROPS = {}   # id -> (Image, anchor)
 def add(pid, c, anchor): PROPS[pid] = (c.out() if isinstance(c, Canvas) else c, anchor)
 def tree(pid, kind):
-    c = Canvas(192, 224); shadow(c, 96, 206, 54, 12); r = np.random.default_rng(abs(hash(pid)) % 2 ** 32)
+    c = Canvas(192, 224); shadow(c, 96, 206, 54, 12); r = np.random.default_rng(shash(pid))
     trunk = hx("#6B4426"); c.poly([(86, 205), (90, 120), (104, 120), (110, 205)], trunk + (255,)); c.line([(94, 130), (96, 200)], shade(trunk, .7), 2); c.line([(103, 140), (104, 190)], shade(trunk, 1.25), 1.4)
     pal = {"a": "#3E9A48", "b": "#69B83F", "c": "#4AA58A", "willow": "#7FB85A"}[kind]; col = hx(pal)
     if kind == "willow":
@@ -220,7 +224,7 @@ c = Canvas(128, 64); shadow(c, 64, 54, 50, 6); c.rr(8, 22, 120, 52, 12, hx("#7A4
 c.line([(14, 30), (92, 30)], hx("#946238") + (255,), 2); c.ell(30, 14, 52, 28, (96, 170, 70, 255)); add("prop_log", c, (64, 54))
 c = Canvas(64, 56); shadow(c, 32, 48, 24, 5); c.rr(10, 20, 54, 46, 6, hx("#7A4E2C") + (255,)); c.ell(10, 10, 54, 32, hx("#C99A62") + (255,)); c.ell(18, 14, 46, 28, hx("#A87A46") + (255,), hx("#7A4E2C") + (255,), 1); c.ell(26, 18, 38, 24, hx("#C99A62") + (255,), hx("#7A4E2C") + (255,), 1); add("prop_stump", c, (32, 48))
 def flowers(pid, col):
-    c = Canvas(48, 40); r = np.random.default_rng(abs(hash(pid)) % 2 ** 32)
+    c = Canvas(48, 40); r = np.random.default_rng(shash(pid))
     for x in (10, 22, 34): c.line([(x, 34), (x + r.uniform(-2, 2), 18 + r.uniform(-3, 3))], (60, 130, 50, 255), 1.2); c.line([(x, 34), (x - 7, 26)], (80, 160, 60, 255), 1.4)
     for x, y in ((10, 16), (24, 12), (36, 18)):
         for a in range(5): ang = a * 2 * math.pi / 5; c.ell(x + 3.5 * math.cos(ang) - 3, y + 3.5 * math.sin(ang) - 3, x + 3.5 * math.cos(ang) + 3, y + 3.5 * math.sin(ang) + 3, col)
@@ -362,7 +366,7 @@ def hat_warden(c, cx, hy): c.poly([(cx - 22, hy - 4), (cx - 18, hy - 26), (cx, h
 def ex_warden(c, cx, t): c.poly([(cx - 22, 64 - t), (cx - 34, 114), (cx + 34, 114), (cx + 22, 64 - t)], (150, 70, 70, 120)); c.line([(cx + 28, 8), (cx + 30, 120)], (110, 80, 46, 255), 3.5); c.ell(cx + 22, 0, cx + 38, 16, (120, 200, 230, 255), (70, 90, 110, 255), 2); c.rr(cx - 16, 70 - t, cx + 16, 82 - t, 3, (190, 196, 214, 255))
 NPCS = {"scout": person("scout", (236, 190, 150), (80, 50, 30), (96, 150, 76), (150, 130, 90), ex_scout, hat_scout), "angler": person("angler", (222, 170, 130), (70, 70, 80), (70, 130, 170), (110, 100, 80), ex_angler, hat_angler),
         "prospector": person("prospector", (200, 150, 110), (60, 40, 30), (190, 130, 70), (90, 80, 100), ex_pros, hat_pros), "warden": person("warden", (230, 180, 140), (200, 200, 210), (120, 130, 170), (80, 80, 110), ex_warden, hat_warden, 6),
-        "player": person("player", (240, 196, 156), (60, 40, 70), (230, 170, 60), (70, 90, 120), ex_none)}
+        "player": person("player", (170, 170, 170), (60, 60, 60), (90, 130, 170), (150, 150, 150), ex_none)}
 for k, im in NPCS.items(): NPC[k] = save(f"npc_{k}", im, (48, 122)); NPC[k]["note"] = "PH_ 96x128 single facing; feet at tile centre (anchor x 48, y 122 placed at tile centre); collision one tile; Warden drawn about 122 px tall, not scaled"
 # ---------------- art layer JSON (what ENG reads) ----------------
 placed = []; used = set(); blocked = set(zip(*np.where(np.isin(A, list("#T~CG")))))   # (y,x) cells that block per DES collision
@@ -451,10 +455,10 @@ ambient = [{"id": "fireflies_forest", "rect_tiles": list(FOREST), "texture": "cl
 layer = {"status": "PLACEHOLDER (PH_), procedural, 0 credits; replace images, keep ids, sizes, anchors", "source_map": "documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt", "tile_px": T, "size_tiles": [W, H],
          "collision_note": "Collision stays DES's tile map letters (# T ~ C G blocked). Props only dress those cells; flat decals and non-T props never change collision.",
          "layers_draw_order": ["ground", "overlays", "decals", "sorted (props, NPCs, landmarks, y-sort by anchor y)"],
-         "ground_atlas": {"file": "world_ph__terrain_atlas.png", "columns": 8, "tiles": gtiles, "water_animation": "water_0..3 are one seamless loop; step the variant index to animate (about 4-6 fps)"},
-         "overlay_atlas": {"file": "world_ph__overlay_atlas.png", "columns": ncol, "count": len(ov_imgs), "meaning": "cell draws overlays in list order on top of its ground tile (higher-priority neighbour classes feather into it)"},
+         "ground_atlas": {"file": "world_ph__terrain_atlas.png", "columns": 8, "tile_px": T, "cell_pitch_px": PITCH, "margin_px": PAD, "tile_origin": "col*pitch+margin, row*pitch+margin", "tiles": gtiles, "water_animation": "water_0..3 are one seamless loop; step the variant index to animate (about 4-6 fps)"},
+         "overlay_atlas": {"file": "world_ph__overlay_atlas.png", "columns": ncol, "tile_px": T, "cell_pitch_px": PITCH, "margin_px": PAD, "index_to_cell": "col = i % columns, row = i // columns", "count": len(ov_imgs), "meaning": "cell draws overlays in list order on top of its ground tile (higher-priority neighbour classes feather into it)"},
          "props_atlas": {"file": "world_ph__props_atlas.png", "frames": frames},
-         "ground": cell_ground.tolist(), "overlays": {f"{x},{y}": v for (x, y), v in cell_over.items()},
+         "conventions": {"ground": "[row y][col x] atlas tile index", "overlays": "key \"x,y\" = col,row; value = overlay indices drawn in order (max 3)", "props": "x,y = world px of the prop ANCHOR (the y-sort point); frame anchor is in props_atlas.frames; layer sort = y-sorted with characters, decal = flat under characters; sort by y", "landmarks": "x,y = world px of the image top-left; sort_y = world y to sort at (null = flat decal)", "characters": "tile = cell; feet anchor (48,122) is placed at the tile centre", "camera": "snap the camera to integer pixels; no mipmaps needed at scale 1.0"}, "ground": cell_ground.tolist(), "overlays": {f"{x},{y}": v for (x, y), v in cell_over.items()},
          "ground_class_names": CLASSES, "ground_class_per_cell": ["".join(str(CLASSES.index(GC[y, x])) for x in range(W)) for y in range(H)],
          "props": placed, "landmarks": landmarks, "characters": npcs, "ambient_zones": ambient}
 json.dump(layer, open(PREV + "/world_ph__art_layer_v1.json", "w"), separators=(",", ":"))
@@ -468,8 +472,8 @@ def render(x0, y0, cw, ch, scale=1.0, path=None):
         for x in range(cw):
             gx, gy = x0 + x, y0 + y
             if not (0 <= gx < W and 0 <= gy < H): continue
-            n = L["ground"][gy][gx]; cv.paste(GA.crop(((n % 8) * T, (n // 8) * T, (n % 8 + 1) * T, (n // 8 + 1) * T)), (x * T, y * T))
-            for o in L["overlays"].get(f"{gx},{gy}", []): cv.alpha_composite(OA.crop(((o % ncol) * T, (o // ncol) * T, (o % ncol + 1) * T, (o // ncol + 1) * T)), (x * T, y * T))
+            n = L["ground"][gy][gx]; cv.paste(GA.crop(((n % 8) * PITCH + PAD, (n // 8) * PITCH + PAD, (n % 8) * PITCH + PAD + T, (n // 8) * PITCH + PAD + T)), (x * T, y * T))
+            for o in L["overlays"].get(f"{gx},{gy}", []): cv.alpha_composite(OA.crop(((o % ncol) * PITCH + PAD, (o // ncol) * PITCH + PAD, (o % ncol) * PITCH + PAD + T, (o // ncol) * PITCH + PAD + T)), (x * T, y * T))
     items = []; ox, oy = x0 * T, y0 * T
     for p in L["props"]:
         f = L["props_atlas"]["frames"][p["id"]]; im = PA.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"])); px, py = p["x"] - f["anchor"][0] - ox, p["y"] - f["anchor"][1] - oy

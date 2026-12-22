@@ -26,6 +26,9 @@ Rule (director, 2026-12-22): work in parallel; when a row needs the director, st
 | DR-18 | R-ART-042: Cave Gate footprint, cave clusters, signposts, Glimmer Hollow wording | DES | OPEN (H-ART-0121) |
 | DR-19 | Authorise stage O1 (5 images, expected 8 credits, cap 10) | Director | OPEN; plan only, nothing spent |
 | DR-20 | R-ART-043: ENG integrates the placeholder world (layer JSON location, draw order, validator kinds) | ENG | OPEN (H-ART-0122) |
+| DR-21 | R-ART-044: placeholder Tamer review, frame/pivot, step timing, import, recolour, test hook | ENG | OPEN (H-ART-0124) |
+| DR-22 | R-ART-045: VS-1 minimum appearance set | DES | OPEN (H-ART-0124) |
+| DR-23 | Authorise Tamer stage S1 (4 images, expected 6 credits, cap 8) after ENG review | Director | OPEN; plan only |
 | DR-13 | Capsule item icon appearance | DES / director | OPEN (blocks one UI icon) |
 | DR-14 | Real display names and wording for NPC/world text (string keys exist, D-DES-060/061) | DES | OPEN, no art impact |
 
