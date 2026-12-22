@@ -324,6 +324,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0083 — 2026-12-22 — Town adaptation review prepared (D-DES-073)
+- Changed: new `design/world/town_adaptation_review_protocol.md`, `design/world/tilemap/verify_layout.py`, `design/world/tilemap/collision_cover_draft_v1.json` (unapplied); D-DES-073; dependency register DEP-25
+- Evidence: `verify_layout.py` on the current approved tile map, 22 checks pass; `validate:data` unchanged
+- NOT done: no ART masterplan received; no revised map; collision cover not applied to `data/` (awaits director); no ENG code or schema touched
+
 ### H-DES-0082 — 2026-12-22 — Town envelope decisions recorded (D-DES-072)
 - Changed: `design/art_first_town_assessment.md` §8; D-DES-072; dependency register DEP-22/23; From-DES line in art.md
 - Evidence: docs only; no data, map or collision change
