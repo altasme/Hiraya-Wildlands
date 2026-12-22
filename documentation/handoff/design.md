@@ -216,6 +216,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0067 — 2026-12-22 — Free non-harvestable starter, no loaners (D-DES-055)
+- Changed: `prototype_requirements.md` (new section A, patched §1, §5, §8), D-DES-055, From-DES lines (engineering.md, art.md)
+- Flagged: CA ₱300 conflict (X-1), lost commission (X-2), taming needs sandbox payments (X-3), PS-5 gate
+- NOT done: no data, validator, client or server change; `starter_kit_spec.md`, `ux/tamer_creation.md`, `vs1_first_session.md` still carry the ₱300 wording until ENG confirms (pointer added in the requirements file)
+
 ### H-DES-0066 — 2026-12-22 — PS-1 answered: three starters (D-DES-054)
 - Changed: `prototype_requirements.md` (F1, §1.2, §5 D-1, §8), D-DES-054, From-DES lines in engineering.md and art.md
 - NOT done: PS-2, PS-3, PS-4 open; NPC visual briefs for ART (R-ART-034 item 2) not written
