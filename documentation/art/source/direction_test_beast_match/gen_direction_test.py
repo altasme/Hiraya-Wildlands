@@ -20,13 +20,20 @@ P = {
            "(4) a wooden park bench about 1.5 units wide seen straight from the front with its slatted seat and back; (5) a rectangular wooden flower planter box overflowing with colourful flowers, front face toward the viewer; "
            "(6) a wooden notice board on two posts with a small symmetrical gable roof and a blank cork pinboard, facing the viewer squarely; (7) a wooden direction sign on one post with two blank plates, facing the viewer squarely. " + FRONT + BEAST + S + A),
 }
+P["GROUND"] = ("Game ground material sample sheet, viewed STRAIGHT DOWN from above (flat orthogonal top-down view, no perspective, no horizon), four equal rectangular swatches filling the whole picture edge to edge in a 2 by 2 grid with no gaps, no borders and no objects: "
+               "top-left: fresh grass ground in the fresh yellow-green and deep teal-green of the leaves of the creature in the reference, individual blades and soft clover patches, tiny scattered pale flowers; "
+               "top-right: a plaza paving of large irregular cream-and-warm-grey flagstones with narrow dark joints and a little moss; "
+               "bottom-left: a packed-earth path in warm brown with small pebbles and fine soil grain; "
+               "bottom-right: shallow clear river water in teal-blue with gentle ripples, light caustics and a few pebbles under the surface. "
+               "Every material is painted with material-specific layered texture and a gentle warm highlight on the edges of stones, pebbles and blades, soft warm light from the upper left, cool fill in the hollows, calm and low contrast so that characters stay readable on top, no cast shadows of large objects. " + BEAST + S
+               + "Not oversaturated, not olive or yellow-green dominant, no neon, no noisy mottling, no smooth plastic look. No text, no people, no creatures.")
 P["RETRY_SHEET"] = P["SHEET"]; P["RETRY_HOME"] = P["HOME"]
-REFS = {"HOME": ["home_arch_ref.png", "beast_style_ref.png"], "SHEET": ["beast_style_ref.png"], "RETRY_SHEET": ["beast_style_ref.png"], "RETRY_HOME": ["home_arch_ref.png", "beast_style_ref.png"]}
+REFS = {"GROUND": ["beast_style_ref_v2.png"], "HOME": ["home_arch_ref.png", "beast_style_ref.png"], "SHEET": ["beast_style_ref.png"], "RETRY_SHEET": ["beast_style_ref.png"], "RETRY_HOME": ["home_arch_ref.png", "beast_style_ref.png"]}
 led = json.load(open("ledger.json")) if os.path.exists("ledger.json") else {"cap": CAP, "jobs": []}
 spent = sum(j.get("credits_debited", 0) for j in led["jobs"])
 for k in sys.argv[1:]:
     if spent + 1 > CAP: print("CAP REACHED"); break
-    cmd = ["curl", "-s", "-m", "120", "https://api.gamelabstudio.co/v1/generate/image", "--form-string", f"prompt={P[k]}"] + sum([["-F", f"images=@{r}"] for r in REFS[k]], []) + ["-F", "width=1536", "-F", "height=1152", "-F", "2d=true", "-F", "transparent_bg=true", "-F", "chroma_key_hex=#FF00FF"]
+    cmd = ["curl", "-s", "-m", "120", "https://api.gamelabstudio.co/v1/generate/image", "--form-string", f"prompt={P[k]}"] + sum([["-F", f"images=@{r}"] for r in REFS[k]], []) + ["-F", "width=1536", "-F", "height=1152", "-F", "2d=true"] + ([] if k == "GROUND" else ["-F", "transparent_bg=true", "-F", "chroma_key_hex=#FF00FF"])
     r = subprocess.run(cmd, capture_output=True, text=True)
     try: d = json.loads(r.stdout)
     except Exception: print(k, "BAD", r.stdout[:300]); break

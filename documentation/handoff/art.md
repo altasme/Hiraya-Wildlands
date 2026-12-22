@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0155 — 2026-12-22 — Beast-referenced ground and full composition test (3 of 3 credits; D-ART-088)
+- Third generation of the direction-test budget: a 4-material ground sheet (grass, paving, earth, water) with a repaired Beast reference composite (`images=`). Zero-credit: seamless/readability grade of the ground, colour grade of the earlier sprites toward Beast statistics, full composition at gameplay scale with placeholder Tamer and pasted approved Beasts, greyscale check, ground families vs Beast crops. Report `documentation/art/DIRECTION_TEST_GROUND_AND_COMPOSITION_REPORT_v1.md`; images `documentation/art/overworld/direction_test_beast_match/dt2_*`; scripts `source/direction_test_beast_match/`. Budget spent 3 of 3; credits remaining about 125.
+- Findings: much better coherence with the Beasts; tile seams on paving/grass/water (cross-fade method), ground too busy for readability, colour still above Beast saturation, rim light weak, home 7.2 tiles wide.
+- Not done: P1b/c/d, bridges/stairs/water banks, Godot render, DES/ENG. Awaiting director review; no further generation authorised.
+
 ### H-ART-0154 — 2026-12-22 — Revised direction test: all front-facing, Beast-matched (2 of 3 credits; D-ART-087)
 - Director rejected P1a as style lock; required front-facing for all tested assets and matching the approved Beast artwork. Reviewed the 8 integrated approved battlers, built the Beast-vs-environment comparison and metrics, applied the front-facing rule per asset, ran 2 generations using the project `images=` reference mechanism (home with architecture + Beast refs; 7-object front-facing sheet with Beast ref). Report `documentation/art/DIRECTION_TEST_BEAST_MATCH_REPORT_v1.md`; images `documentation/art/overworld/direction_test_beast_match/`; sources `documentation/art/source/direction_test_beast_match/`. Spec v2.2 appended; P1 plan put on hold. Credits remaining about 126.
 - Findings: big gain in finish and orientation; colour too warm/saturated (65% vs Beasts 52%), rim light weaker, home 7.2 tiles wide (target 6), reference composite was accidentally cropped. Corrected my earlier claim that no reference mechanism existed.

@@ -1,0 +1,36 @@
+{
+ "ground": {
+  "grass": {
+   "luma": 47.2,
+   "sat": 65.9,
+   "seam_raw": 6.323,
+   "luma_after": 45.5,
+   "sat_after": 56.8,
+   "seam_after": 1.299
+  },
+  "paving": {
+   "luma": 63.4,
+   "sat": 35.3,
+   "seam_raw": 7.846,
+   "luma_after": 63.2,
+   "sat_after": 32.7,
+   "seam_after": 1.491
+  },
+  "earth": {
+   "luma": 43.8,
+   "sat": 68.4,
+   "seam_raw": 4.479,
+   "luma_after": 43.4,
+   "sat_after": 59.4,
+   "seam_after": 1.13
+  },
+  "water": {
+   "luma": 53.5,
+   "sat": 58.0,
+   "seam_raw": 11.617,
+   "luma_after": 52.2,
+   "sat_after": 42.1,
+   "seam_after": 1.201
+  }
+ }
+}
