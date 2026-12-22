@@ -1,0 +1,19 @@
+{
+ "forest_walkable_share_rule_ge_0.70": 0.738,
+ "river_walkable_share_rule_ge_0.60": 0.612,
+ "cave_floor_share_of_rect": 0.604,
+ "forest_all_walkable_tiles_connected_to_west_road": true,
+ "forest_unreached_tiles": 0,
+ "west_road_unblocked": true,
+ "river_walkable_tiles_connected_west_bank_bridge_east_bank": true,
+ "river_unreached_tiles": 0,
+ "eel_pool_86_40_reachable_on_foot": true,
+ "east_bank_unreachable_without_bridge": true,
+ "cave_floor_connected_gate_to_deep_chamber": true,
+ "glimmer_hollow_48_3_reachable_from_gate": true,
+ "sealed_pocket_tiles_filled_as_rock": 8,
+ "tile_counts": {
+  "forest_blocked": 315,
+  "river_water": 289
+ }
+}
