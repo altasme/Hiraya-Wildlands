@@ -1,0 +1,464 @@
+{
+ "evidence_class": "PROTOTYPE in headless Chromium, nominal viewport 1640x720 @1.5, canvas 2460x1080 game px; no device, no ENG build, no combat rules",
+ "run": "2026-12-22",
+ "summary": {
+  "total": 42,
+  "pass": 42,
+  "fail": 0
+ },
+ "results": [
+  {
+   "id": "DES-6/H3b",
+   "rule": "guided hint shown with first card highlighted, hint does not cover the card or any protected area",
+   "pass": true,
+   "detail": {
+    "hint": {
+     "x": 40.00000190734863,
+     "y": 726,
+     "w": 760.0000762939453,
+     "h": 118.00003051757812
+    },
+    "card0": {
+     "x": 40.00000190734863,
+     "y": 872.0000610351562,
+     "w": 340.00000762939453,
+     "h": 199.99996948242188
+    }
+   }
+  },
+  {
+   "id": "DES-4",
+   "rule": "resting card parts (element, name, cost, value, target glyph, cooldown, state, info glyph) never overlap",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "DES-4",
+   "rule": "resting cards do not overlap each other (no overlap used in this layout)",
+   "pass": true,
+   "detail": [
+    {
+     "x": 40.00000190734863,
+     "y": 872.0000610351562,
+     "w": 340.00000762939453,
+     "h": 199.99996948242188
+    },
+    {
+     "x": 400.0000305175781,
+     "y": 872.0000610351562,
+     "w": 339.99998474121094,
+     "h": 199.99996948242188
+    },
+    {
+     "x": 760.0000305175781,
+     "y": 872.0000610351562,
+     "w": 340.0000305175781,
+     "h": 199.99996948242188
+    },
+    {
+     "x": 1120.0000305175781,
+     "y": 872.0000610351562,
+     "w": 340.0000305175781,
+     "h": 199.99996948242188
+    }
+   ]
+  },
+  {
+   "id": "DES-6",
+   "rule": "resting cards carry no Beast art and no text target label",
+   "pass": true,
+   "detail": [
+    "Horn Ram 2 14 i",
+    "Ground Stomp 3 10 CD 1 Need 3 AP i",
+    "Pollen Mend 2 15% i",
+    "Shock Coil 3 8 CD 2 Need 3 AP i"
+   ]
+  },
+  {
+   "id": "DES-5/D-DES-039",
+   "rule": "target glyph only on non-default targets (Ground Stomp, Pollen Mend); cooldown badge only on the five-cooldown cards present here (Ground Stomp, Shock Coil)",
+   "pass": true,
+   "detail": {
+    "tg": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "cd": [
+     false,
+     true,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "id": "DES-6",
+   "rule": "all 25 real card names (longest 12 characters) fit the name box at 29 px bold",
+   "pass": true,
+   "detail": {
+    "box": 246,
+    "widest": [
+     {
+      "n": "Ground Stomp",
+      "w": 236,
+      "box": 246
+     },
+     {
+      "n": "Sprout Guard",
+      "w": 220,
+      "box": 246
+     },
+     {
+      "n": "Murk Charge",
+      "w": 209,
+      "box": 246
+     }
+    ]
+   }
+  },
+  {
+   "id": "DES-4/48dp",
+   "rule": "the 117 x 117 info hit area covers none of element, name, cost, value or state text (it does overlap the passive target glyph / cooldown badge area on the right of row 2: recorded, open for DES/ENG)",
+   "pass": true,
+   "detail": {
+    "stolen": [],
+    "overlapsPassive": [
+     [
+      0,
+      []
+     ],
+     [
+      1,
+      [
+       ".tg",
+       ".cd"
+      ]
+     ],
+     [
+      2,
+      [
+       ".tg"
+      ]
+     ],
+     [
+      3,
+      [
+       ".cd"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DES-6",
+   "rule": "no resting-card text is clipped (name, state text)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "48dp",
+   "rule": "every interactive area at rest is at least 117 x 117 canvas px (48 dp nominal)",
+   "pass": true,
+   "detail": {
+    "count": 19,
+    "small": []
+   }
+  },
+  {
+   "id": "DES-1",
+   "rule": "long-press on card 1 inspects (expanded view opens, nothing selected)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 1 is 340 x 420, above the card row, covers no plate (HP bar, row label, status chip, default marker), action bar or AP",
+   "pass": true,
+   "detail": {
+    "rect": {
+     "x": 40.00000190734863,
+     "y": 440.00001525878906,
+     "w": 340.00000762939453,
+     "h": 420.0000457763672
+    },
+    "hits": []
+   }
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 1: no text overlaps another element and nothing is clipped",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  {
+   "id": "DES-5",
+   "rule": "expanded view card 1 shows a text target line and Beast art",
+   "pass": true,
+   "detail": "Horn Ram | 14 |  power | 2 | Foe, front first | Terra horn charge"
+  },
+  {
+   "id": "DES-2",
+   "rule": "tap outside dismisses the expanded view (card 1)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "long-press on card 2 inspects (expanded view opens, nothing selected)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 2 is 340 x 420, above the card row, covers no plate (HP bar, row label, status chip, default marker), action bar or AP",
+   "pass": true,
+   "detail": {
+    "rect": {
+     "x": 400.0000305175781,
+     "y": 440.00001525878906,
+     "w": 339.99998474121094,
+     "h": 420.0000457763672
+    },
+    "hits": []
+   }
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 2: no text overlaps another element and nothing is clipped",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  {
+   "id": "DES-5",
+   "rule": "expanded view card 2 shows a text target line and Beast art",
+   "pass": true,
+   "detail": "Ground Stomp | 10 |  power | 3 | All foes | Hits every foe | Cooldown: 1 turn"
+  },
+  {
+   "id": "DES-2",
+   "rule": "tap outside dismisses the expanded view (card 2)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "long-press on card 3 inspects (expanded view opens, nothing selected)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 3 is 340 x 420, above the card row, covers no plate (HP bar, row label, status chip, default marker), action bar or AP",
+   "pass": true,
+   "detail": {
+    "rect": {
+     "x": 760.0000305175781,
+     "y": 440.00001525878906,
+     "w": 340.0000305175781,
+     "h": 420.0000457763672
+    },
+    "hits": []
+   }
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 3: no text overlaps another element and nothing is clipped",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  {
+   "id": "DES-5",
+   "rule": "expanded view card 3 shows a text target line and Beast art",
+   "pass": true,
+   "detail": "Pollen Mend | 15% |  heal | 2 | Ally | Heal 15% max HP"
+  },
+  {
+   "id": "DES-2",
+   "rule": "tap outside dismisses the expanded view (card 3)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "long-press on card 4 inspects (expanded view opens, nothing selected)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 4 is 340 x 420, above the card row, covers no plate (HP bar, row label, status chip, default marker), action bar or AP",
+   "pass": true,
+   "detail": {
+    "rect": {
+     "x": 1120.0000305175781,
+     "y": 440.00001525878906,
+     "w": 340.0000305175781,
+     "h": 420.0000457763672
+    },
+    "hits": []
+   }
+  },
+  {
+   "id": "DES-2",
+   "rule": "expanded view card 4: no text overlaps another element and nothing is clipped",
+   "pass": true,
+   "detail": {
+    "overlaps": [],
+    "clipped": []
+   }
+  },
+  {
+   "id": "DES-5",
+   "rule": "expanded view card 4 shows a text target line and Beast art",
+   "pass": true,
+   "detail": "Shock Coil | 8 |  power | 3 | Foe, front first | Applies Stun | Cooldown: 2 turns"
+  },
+  {
+   "id": "DES-2",
+   "rule": "tap outside dismisses the expanded view (card 4)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "the on-screen info control opens the same inspection (Pollen Mend) without a long-press",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "tap on Horn Ram selects it and asks one confirmation (default target card)",
+   "pass": true,
+   "detail": "Horn Ram · 2 AP\nTap to confirm\nFoe, front first\n×"
+  },
+  {
+   "id": "DES-3",
+   "rule": "selection collapses to a compact chip, no expanded card, chip covers no plate or action bar",
+   "pass": true,
+   "detail": {
+    "chip": {
+     "x": 60,
+     "y": 740.0000152587891,
+     "w": 460.0000305175781,
+     "h": 123.99998474121094
+    }
+   }
+  },
+  {
+   "id": "DES-3/48dp",
+   "rule": "legal target (front foe) highlighted with at least a 117 px tap area",
+   "pass": true,
+   "detail": [
+    {
+     "id": "tap_f_front",
+     "x": 1350,
+     "y": 336,
+     "w": 260.00006103515625,
+     "h": 348
+    }
+   ]
+  },
+  {
+   "id": "DES-3",
+   "rule": "chip text is not clipped and does not run under the cancel control",
+   "pass": true,
+   "detail": {
+    "clipped": false,
+    "textRight": 409.0000247955322,
+    "xLeft": 461.00001525878906
+   }
+  },
+  {
+   "id": "48dp",
+   "rule": "chip and its cancel control are at least 117 px",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-1",
+   "rule": "confirmation tap uses the card (display only: AP 2 to 0, no rules run)",
+   "pass": true,
+   "detail": "Horn Ram → front foe (display only; no rules run in this proof)"
+  },
+  {
+   "id": "DES-3",
+   "rule": "Ground Stomp (all foes) highlights all three foes",
+   "pass": true,
+   "detail": [
+    "tap_f_front",
+    "tap_f_mid",
+    "tap_f_back"
+   ]
+  },
+  {
+   "id": "DES-1/DES-3",
+   "rule": "Pollen Mend starts target choice: three allies highlighted, each at least 117 px, chip covers no protected area",
+   "pass": true,
+   "detail": [
+    {
+     "id": "tap_a_back",
+     "x": 290.00001525878906,
+     "y": 336,
+     "w": 260.00001525878906,
+     "h": 264
+    },
+    {
+     "id": "tap_a_mid",
+     "x": 570,
+     "y": 336,
+     "w": 260.00006103515625,
+     "h": 300
+    },
+    {
+     "id": "tap_a_front",
+     "x": 820.0000305175781,
+     "y": 336,
+     "w": 319.9999694824219,
+     "h": 348
+    }
+   ]
+  },
+  {
+   "id": "DES-1",
+   "rule": "tapping an ally completes the choice",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "id": "DES-6",
+   "rule": "not enough AP: card is dimmed, says \"Need 3 AP\" in text and cannot be selected",
+   "pass": true,
+   "detail": {
+    "sel": false,
+    "st": "Need 3 AP",
+    "off": true
+   }
+  },
+  {
+   "id": "DES-6",
+   "rule": "on cooldown: text \"Cooldown: 2\", cannot be selected",
+   "pass": true,
+   "detail": {
+    "sel": false,
+    "st": "Cooldown: 2"
+   }
+  },
+  {
+   "id": "DES-6/H3b",
+   "rule": "guided hint and highlight disappear once the first card is selected (proof assumption, DES to confirm)",
+   "pass": true,
+   "detail": null
+  }
+ ]
+}

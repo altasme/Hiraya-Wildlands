@@ -1,0 +1,338 @@
+{
+ "method": "64 px = longest side of the cropped battler downscaled to 64 px (image-analysis proxy, not a device size; DES R-ART-027 answer 4). Overlap is information only (no pass/fail, DES).",
+ "values": {
+  "Sprigdeer": {
+   "mean": 103.72326010072746,
+   "std": 39.24611071712753,
+   "p10": 56.51892,
+   "p90": 164.52476
+  },
+  "Mudhorn": {
+   "mean": 91.17702133741706,
+   "std": 37.31427310594742,
+   "p10": 48.56276,
+   "p90": 145.3286
+  },
+  "Hoodfang": {
+   "mean": 67.66977263910158,
+   "std": 40.839540342040635,
+   "p10": 26.7922,
+   "p90": 133.56400000000002
+  },
+  "Sailback": {
+   "mean": 109.2722852394917,
+   "std": 43.7580646782556,
+   "p10": 51.27652,
+   "p90": 162.88256
+  },
+  "Sparkeel": {
+   "mean": 107.65755075939248,
+   "std": 58.9800238388589,
+   "p10": 50.24059999999999,
+   "p90": 205.71699999999996
+  },
+  "Scalewall": {
+   "mean": 104.64157464008859,
+   "std": 44.871953931319275,
+   "p10": 48.9838,
+   "p90": 172.0684
+  },
+  "Glimmerbat": {
+   "mean": 91.07709708737863,
+   "std": 36.921528724743006,
+   "p10": 51.93196,
+   "p90": 136.40832
+  },
+  "Stinkbloom": {
+   "mean": 120.83610165912518,
+   "std": 43.30348094836362,
+   "p10": 71.5336,
+   "p90": 180.0792
+  },
+  "Scalewall v2 ref": {
+   "mean": 84.02022712041885,
+   "std": 52.28849236775859,
+   "p10": 21.410519999999998,
+   "p90": 157.66162
+  }
+ },
+ "material": {
+  "Sprigdeer": {
+   "edge_density": 0.377,
+   "straight_edge_share": 0.367,
+   "laplacian_var": 1300.6,
+   "mean_grad": 76.2
+  },
+  "Mudhorn": {
+   "edge_density": 0.331,
+   "straight_edge_share": 0.347,
+   "laplacian_var": 1001.8,
+   "mean_grad": 66.3
+  },
+  "Hoodfang": {
+   "edge_density": 0.292,
+   "straight_edge_share": 0.352,
+   "laplacian_var": 1142.4,
+   "mean_grad": 65.7
+  },
+  "Sailback": {
+   "edge_density": 0.462,
+   "straight_edge_share": 0.356,
+   "laplacian_var": 1807.5,
+   "mean_grad": 92.7
+  },
+  "Sparkeel": {
+   "edge_density": 0.305,
+   "straight_edge_share": 0.353,
+   "laplacian_var": 661.1,
+   "mean_grad": 77.1
+  },
+  "Scalewall": {
+   "edge_density": 0.38,
+   "straight_edge_share": 0.346,
+   "laplacian_var": 1310.1,
+   "mean_grad": 77.3
+  },
+  "Glimmerbat": {
+   "edge_density": 0.195,
+   "straight_edge_share": 0.343,
+   "laplacian_var": 688.9,
+   "mean_grad": 48.9
+  },
+  "Stinkbloom": {
+   "edge_density": 0.341,
+   "straight_edge_share": 0.358,
+   "laplacian_var": 1005.6,
+   "mean_grad": 70.5
+  },
+  "Scalewall v2 ref": {
+   "edge_density": 0.46,
+   "straight_edge_share": 0.373,
+   "laplacian_var": 3117.2,
+   "mean_grad": 110.7
+  }
+ },
+ "pairs": {
+  "Sprigdeer-Mudhorn": {
+   "iou_64px": 0.407,
+   "value_pattern_diff": 42.4,
+   "mean_value_diff": 12.5,
+   "edge_density_diff": 0.046,
+   "straight_edge_diff": 0.02
+  },
+  "Sprigdeer-Hoodfang": {
+   "iou_64px": 0.306,
+   "value_pattern_diff": 54.2,
+   "mean_value_diff": 36.1,
+   "edge_density_diff": 0.085,
+   "straight_edge_diff": 0.015
+  },
+  "Sprigdeer-Sailback": {
+   "iou_64px": 0.307,
+   "value_pattern_diff": 41.2,
+   "mean_value_diff": 5.5,
+   "edge_density_diff": 0.085,
+   "straight_edge_diff": 0.011
+  },
+  "Sprigdeer-Sparkeel": {
+   "iou_64px": 0.264,
+   "value_pattern_diff": 50.5,
+   "mean_value_diff": 3.9,
+   "edge_density_diff": 0.072,
+   "straight_edge_diff": 0.014
+  },
+  "Sprigdeer-Scalewall": {
+   "iou_64px": 0.418,
+   "value_pattern_diff": 41.0,
+   "mean_value_diff": 0.9,
+   "edge_density_diff": 0.003,
+   "straight_edge_diff": 0.021
+  },
+  "Sprigdeer-Glimmerbat": {
+   "iou_64px": 0.508,
+   "value_pattern_diff": 41.8,
+   "mean_value_diff": 12.6,
+   "edge_density_diff": 0.182,
+   "straight_edge_diff": 0.024
+  },
+  "Sprigdeer-Stinkbloom": {
+   "iou_64px": 0.297,
+   "value_pattern_diff": 40.2,
+   "mean_value_diff": 17.1,
+   "edge_density_diff": 0.036,
+   "straight_edge_diff": 0.009
+  },
+  "Mudhorn-Hoodfang": {
+   "iou_64px": 0.386,
+   "value_pattern_diff": 54.9,
+   "mean_value_diff": 23.5,
+   "edge_density_diff": 0.039,
+   "straight_edge_diff": 0.005
+  },
+  "Mudhorn-Sailback": {
+   "iou_64px": 0.422,
+   "value_pattern_diff": 46.8,
+   "mean_value_diff": 18.1,
+   "edge_density_diff": 0.131,
+   "straight_edge_diff": 0.009
+  },
+  "Mudhorn-Sparkeel": {
+   "iou_64px": 0.305,
+   "value_pattern_diff": 48.5,
+   "mean_value_diff": 16.5,
+   "edge_density_diff": 0.026,
+   "straight_edge_diff": 0.006
+  },
+  "Mudhorn-Scalewall": {
+   "iou_64px": 0.599,
+   "value_pattern_diff": 45.6,
+   "mean_value_diff": 13.5,
+   "edge_density_diff": 0.049,
+   "straight_edge_diff": 0.001
+  },
+  "Mudhorn-Glimmerbat": {
+   "iou_64px": 0.48,
+   "value_pattern_diff": 45.5,
+   "mean_value_diff": 0.1,
+   "edge_density_diff": 0.136,
+   "straight_edge_diff": 0.004
+  },
+  "Mudhorn-Stinkbloom": {
+   "iou_64px": 0.341,
+   "value_pattern_diff": 45.5,
+   "mean_value_diff": 29.7,
+   "edge_density_diff": 0.01,
+   "straight_edge_diff": 0.011
+  },
+  "Hoodfang-Sailback": {
+   "iou_64px": 0.2,
+   "value_pattern_diff": 59.9,
+   "mean_value_diff": 41.6,
+   "edge_density_diff": 0.17,
+   "straight_edge_diff": 0.004
+  },
+  "Hoodfang-Sparkeel": {
+   "iou_64px": 0.301,
+   "value_pattern_diff": 62.3,
+   "mean_value_diff": 40.0,
+   "edge_density_diff": 0.013,
+   "straight_edge_diff": 0.001
+  },
+  "Hoodfang-Scalewall": {
+   "iou_64px": 0.278,
+   "value_pattern_diff": 59.3,
+   "mean_value_diff": 37.0,
+   "edge_density_diff": 0.088,
+   "straight_edge_diff": 0.006
+  },
+  "Hoodfang-Glimmerbat": {
+   "iou_64px": 0.22,
+   "value_pattern_diff": 57.0,
+   "mean_value_diff": 23.4,
+   "edge_density_diff": 0.097,
+   "straight_edge_diff": 0.009
+  },
+  "Hoodfang-Stinkbloom": {
+   "iou_64px": 0.468,
+   "value_pattern_diff": 61.3,
+   "mean_value_diff": 53.2,
+   "edge_density_diff": 0.049,
+   "straight_edge_diff": 0.006
+  },
+  "Sailback-Sparkeel": {
+   "iou_64px": 0.16,
+   "value_pattern_diff": 50.7,
+   "mean_value_diff": 1.6,
+   "edge_density_diff": 0.157,
+   "straight_edge_diff": 0.003
+  },
+  "Sailback-Scalewall": {
+   "iou_64px": 0.472,
+   "value_pattern_diff": 45.8,
+   "mean_value_diff": 4.6,
+   "edge_density_diff": 0.082,
+   "straight_edge_diff": 0.01
+  },
+  "Sailback-Glimmerbat": {
+   "iou_64px": 0.463,
+   "value_pattern_diff": 45.7,
+   "mean_value_diff": 18.2,
+   "edge_density_diff": 0.267,
+   "straight_edge_diff": 0.013
+  },
+  "Sailback-Stinkbloom": {
+   "iou_64px": 0.291,
+   "value_pattern_diff": 41.0,
+   "mean_value_diff": 11.6,
+   "edge_density_diff": 0.121,
+   "straight_edge_diff": 0.002
+  },
+  "Sparkeel-Scalewall": {
+   "iou_64px": 0.26,
+   "value_pattern_diff": 51.5,
+   "mean_value_diff": 3.0,
+   "edge_density_diff": 0.075,
+   "straight_edge_diff": 0.007
+  },
+  "Sparkeel-Glimmerbat": {
+   "iou_64px": 0.254,
+   "value_pattern_diff": 52.0,
+   "mean_value_diff": 16.6,
+   "edge_density_diff": 0.11,
+   "straight_edge_diff": 0.01
+  },
+  "Sparkeel-Stinkbloom": {
+   "iou_64px": 0.313,
+   "value_pattern_diff": 49.6,
+   "mean_value_diff": 13.2,
+   "edge_density_diff": 0.036,
+   "straight_edge_diff": 0.005
+  },
+  "Scalewall-Glimmerbat": {
+   "iou_64px": 0.516,
+   "value_pattern_diff": 45.6,
+   "mean_value_diff": 13.6,
+   "edge_density_diff": 0.185,
+   "straight_edge_diff": 0.003
+  },
+  "Scalewall-Stinkbloom": {
+   "iou_64px": 0.341,
+   "value_pattern_diff": 43.4,
+   "mean_value_diff": 16.2,
+   "edge_density_diff": 0.039,
+   "straight_edge_diff": 0.012
+  },
+  "Glimmerbat-Stinkbloom": {
+   "iou_64px": 0.338,
+   "value_pattern_diff": 43.0,
+   "mean_value_diff": 29.8,
+   "edge_density_diff": 0.146,
+   "straight_edge_diff": 0.015
+  },
+  "Mudhorn-Scalewall v2 ref": {
+   "iou_64px": 0.61,
+   "value_pattern_diff": 52.3,
+   "mean_value_diff": 7.2,
+   "edge_density_diff": 0.129,
+   "straight_edge_diff": 0.026
+  }
+ },
+ "mudhorn_scalewall_rank": {
+  "by_overlap_most_similar_first_of_28": 1,
+  "by_value_pattern_most_similar_first_of_28": 11,
+  "most_similar_by_overlap_top5": [
+   "Mudhorn-Scalewall",
+   "Scalewall-Glimmerbat",
+   "Sprigdeer-Glimmerbat",
+   "Mudhorn-Glimmerbat",
+   "Sailback-Scalewall"
+  ],
+  "most_similar_by_value_pattern_top5": [
+   "Sprigdeer-Stinkbloom",
+   "Sprigdeer-Scalewall",
+   "Sailback-Stinkbloom",
+   "Sprigdeer-Sailback",
+   "Sprigdeer-Glimmerbat"
+  ]
+ }
+}

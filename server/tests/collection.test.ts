@@ -109,6 +109,25 @@ describeDb("capture, taming and the initial Beast (ENG-015)", () => {
     expect(await db().client.query("SELECT count(*) AS n FROM beasts WHERE account_id = $1 AND state = 'tamed'", [u.accountId]).then((r) => r.rows[0].n)).toBe("2");
   });
 
+  it("GET /beasts carries the presentation data and the readiness state the Collection screen shows (all from data and the Beast row)", async () => {
+    const u = (await call("POST", "/auth/register", { body: { email: `v${randomUUID()}@example.com`, password: "password123" } })).json;
+    const ins = (species: string, state: string, level: number, hp: number) => db().client.query(
+      "INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, $2, $3, $4, $5, 6, 'starter') RETURNING id", [u.accountId, species, state, level, hp]).then((r) => r.rows[0].id as string);
+    expect((await call("GET", "/beasts", { token: u.accessToken })).json.beasts).toEqual([]);
+    const ok = await ins("beast_ph_01", "tamed", 4, 1);
+    const fainted = await ins("beast_ph_02", "tamed", 2, 0);
+    const resting = await ins("beast_ph_03", "tamed", 2, 1);
+    const wild = await ins("beast_ph_04", "captured", 3, 5);
+    await db().client.query("INSERT INTO recoveries (account_id, beast_id, hp_before, target_hp, finish_at) VALUES ($1, $2, 1, 30, now() + interval '1 hour')", [u.accountId, resting]);
+    const list = (await call("GET", "/beasts", { token: u.accessToken })).json.beasts as Record<string, unknown>[];
+    const by = (id: string) => list.find((b) => b["id"] === id)!;
+    const sp = COMBAT.species["beast_ph_01"]!;
+    expect(by(ok)).toMatchObject({ name: sp.name, element: sp.element, rarity: sp.rarity, level: 4, atk: statsAt(sp, 4).atk, def: statsAt(sp, 4).def, spd: statsAt(sp, 4).spd, apMax: sp.max_ap, maxHp: statsAt(sp, 4).hp, recovering: false, ready: true });
+    expect(by(fainted)).toMatchObject({ hp: 0, recovering: false, ready: false });
+    expect(by(resting)).toMatchObject({ recovering: true, ready: false });
+    expect(by(wild)).toMatchObject({ state: "captured", ready: false, tamingPriceCentavos: expect.any(Number) });
+  });
+
   it("another Tamer's Beasts are never listed or tameable", async () => {
     const a = (await call("POST", "/auth/register", { body: { email: `a${randomUUID()}@example.com`, password: "password123" } })).json;
     const b = (await call("POST", "/auth/register", { body: { email: `b${randomUUID()}@example.com`, password: "password123" } })).json;

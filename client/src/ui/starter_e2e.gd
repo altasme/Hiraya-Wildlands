@@ -134,3 +134,23 @@ func _pending_resume() -> void:
 func _returning() -> void:
 	_check("an account that already owns a Beast skips the starter pick", boot._current is WorldScene)
 	_check("it still owns exactly its Beasts", (await _owned()).size() == 1)
+	# Collection list and Beast details against the real server (director-approved journey step 1)
+	var world := boot._current as WorldScene
+	world.open_collection()
+	var scr: CollectionScreen = world._collection
+	var t := 0.0
+	while scr != null and scr.stage == CollectionScreen.Stage.LOADING and t < 10.0:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	_check("the Collection screen lists the one owned Beast", scr != null and scr.stage == CollectionScreen.Stage.LIST and scr.beasts.size() == 1)
+	var b: Dictionary = scr.beasts[0]
+	scr.select(str(b.id))
+	await _settle()
+	var species: String = (scr.find_child("Identity", true, false) as Label).text
+	_check("details show server data: name, element, rarity, level (%s)" % species, str(b.name) != "" and species.contains("Level %d" % int(b.level)) and not species.contains("Unknown"))
+	var want := "Healthy" if int(b.hp) == int(b.maxHp) else "Damaged"      # the seeded Beast has hp %d of max %d: the screen must say what the server's numbers say
+	_check("status matches the server numbers (hp %d / %d -> %s) and readiness is the server's" % [int(b.hp), int(b.maxHp), want],
+		(scr.find_child("Status", true, false) as Label).text == want and (scr.find_child("Ready", true, false) as Label).text == ("Ready for battle" if bool(b.ready) else "Not ready for battle") and bool(b.ready))
+	scr.closed.emit()
+	await _settle()
+	_check("closing returns to the world", world._collection == null)

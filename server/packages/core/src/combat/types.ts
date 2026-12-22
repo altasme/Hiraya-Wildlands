@@ -10,7 +10,7 @@ export interface CardDef {
 export type StatusKind = "dot" | "skip_turn" | "damage_taken" | "damage_dealt" | "speed";
 export interface StatusDef { id: string; kind: StatusKind; percent?: number; duration_turns: number; tick_order?: number }
 export interface SpeciesDef {
-  id: string; element: string; rarity: string;
+  id: string; name?: string; element: string; rarity: string;
   base: { hp: number; atk: number; def: number; spd: number };
   growth_tenths: { hp: number; atk: number; def: number; spd: number };
   max_ap: number; exp_yield: number; capture: { base_percent: number };
