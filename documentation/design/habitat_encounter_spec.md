@@ -57,14 +57,14 @@ Discovery locations (Eel Pool, Glimmer Hollow) and NPC challenges are authored, 
 ## 8. Known gaps and questions (reported, not decided)
 | # | Item | Owner |
 |---|---|---|
-| E-1 | **AWAITING DIRECTOR DECISION. Bridge tiles:** the bridge (x 66–72, y 44–46) lies inside the river rectangle, so today it is encounter-eligible. The DES proposal (OPEN-2) was that bridge tiles are not eligible. Not changed; ENG or the director decide, and the zone rectangles can exclude it without code | ENG / director |
-| E-2 | Pity is account-wide, not per habitat (§3) | director if it matters |
+| E-1 | **DIRECTOR-APPROVED 2026-12-22 (D-DES-068): exclude bridge tiles from the river zone.** Data change made by DES (D-DES-069); ENG verification R-ENG-029 (§11). Bridge tiles: the bridge (x 66–72, y 44–46) lies inside the river rectangle, so today it is encounter-eligible. The DES proposal (OPEN-2) was that bridge tiles are not eligible. Not changed; ENG or the director decide, and the zone rectangles can exclude it without code | ENG / director |
+| E-2 | **DIRECTOR-APPROVED 2026-12-22 (D-DES-068): Option A, pity stays one account-wide counter** (§3); no change | closed |
 | E-3 | **CORRECTED 2026-12-22 (D-DES-067)**; was: `formation_setup.md` §9.1 said the stored roll includes "the 15 % two-Beast roll"; VS-1 is single-Beast. Wording only; the field is always 1 | DES (stale text) |
 | E-4 | ENG code comments call the 10-minute expiry "PROPOSED needs approval"; §9 is approved (D-DES-038). Comment only | ENG |
 | E-5 | Cue name `cue_<habitat_id>`: art for the three cues is ART's (no new request here) | ART |
 
 ## 9. Layers recorded elsewhere and not reopened
-The **guided first fight** and the **early level band** (first six wild encounters at levels 2–3) change only the species or level of the rolled encounter; they are recorded as approved for the VS-1 build (D-DES-041/046), with KI-DES-051 still open. This document does not alter, confirm or withdraw them.
+The **guided first fight** and the **early level band** (first six wild encounters at levels 2–3) change only the species or level of the rolled encounter; they are **director-approved for the VS-1 build (D-DES-070, 2026-12-22; history D-DES-041, D-DES-046, KI-DES-051)**, on simulation evidence only. This document does not alter them.
 
 ## 10. Acceptance (testable; seeded RNG scripted by the test)
 | ID | Test | Expected |
@@ -87,10 +87,11 @@ Evidence status: ENG reports tests for most of these; DES did not re-run them. N
 ## 11. Follow-up 2026-12-22 (D-DES-067): open items, no behaviour change
 This section records analysis and recommendations only. **Nothing in it is approved; no GDD text, data or runtime behaviour changes.** DES requirements are stated as such; engineering facts are marked ENG.
 
-### E-1 Bridge tiles: AWAITING DIRECTOR DECISION
-Proposed direction (not approved): bridge tiles x 66–72, y 44–46 are not part of the river habitat zone, so crossing the bridge rolls no encounter. Effect if approved: ENG excludes the bridge rectangle from the `hab_river_lake` zone data (ENG-owned data change, no code change); the bridge steps count toward the quiet period like other non-zone steps (ENG, current behaviour for non-zone tiles); the Angler fight on the bridge is unaffected. Until the director confirms, today's behaviour stands (the bridge is eligible). Test HE-1 is worded for the excluded case and passes in practice only after the decision; until then treat HE-1's bridge part as pending.
+### E-1 Bridge tiles: DIRECTOR-APPROVED (D-DES-068), HE-1 bridge part pending ENG verification
+Director-approved direction (bridges are safe traversal routes): bridge tiles x 66–72, y 44–46 are not part of the river habitat zone, so crossing the bridge rolls no encounter. Effect if approved: ENG excludes the bridge rectangle from the `hab_river_lake` zone data (data change, no code change); the bridge steps count toward the quiet period like other non-zone steps (ENG, current behaviour for non-zone tiles); the Angler fight on the bridge is unaffected. Until ENG changes and verifies the data, today's behaviour stands (the bridge is still eligible) and **HE-1's bridge part stays pending**.
+**Implemented by DES (D-DES-069, department-owned data; no ENG code or schema touched):** in `data/regions/region_ph_01.json` the river zone `{ "habitat": "hab_river_lake", "rects": [[60, 24, 28, 36]] }` now reads `"rects": [[60, 24, 28, 20], [60, 44, 6, 3], [73, 44, 15, 3], [60, 47, 28, 13]]`: the old rectangle minus the bridge rectangle [66, 44, 7, 3] (x 66–72, y 44–46); 1008 − 21 = 987 tiles, no overlap. **Verified by DES:** (1) `validate:data` 65 files, 0 errors; (2) running ENG's unchanged `habitatAt` over the region: 987 river tiles, 21 bridge tiles, 0 of them in any habitat; (65,45), (73,45), (69,43), (69,47) still river; forest, cave and hub unchanged; (3) core tests `encounter.test.ts` and `npc.test.ts` pass (26). **Not run by DES:** the database-backed server suite and a live walk across the bridge. **HE-1's bridge part therefore stays pending** until ENG runs the full suite and a live step test (informational request R-ENG-029: run it and report; no code change expected). The Angler at (70,45) is on a bridge tile, so a bridge step no longer rolls a wild check; NPC sight is unaffected.
 
-### E-2 Pity counter: per-habitat or account-wide (OPEN; recommendation only)
+### E-2 Pity counter: DIRECTOR-APPROVED Option A, account-wide (D-DES-068); analysis kept for the record
 DES simulation (seeded, 400 000 steps, rules of §3 without the quiet period): average pity at a random step is 3.0, i.e. an average chance of 19 % on a step; mean 5.2 steps between encounters (about 9.2 with the 4-step quiet period, as already documented); at a random step pity is 3 or more 49 % of the time and 6 or more 18 % of the time. Chance to meet something within the first 10 steps in a zone: 93.5 % starting from pity 0, 98.3 % from pity 3, 99.6 % from pity 6.
 | | A. Account-wide (today) | B. Per-habitat counter, kept when leaving | C. Per-habitat, resets on leaving |
 |---|---|---|---|
@@ -100,7 +101,7 @@ DES simulation (seeded, 400 000 steps, rules of §3 without the quiet period): a
 | Extra server state | none (one value) | one value per habitat per account | none beyond today's, plus a reset on zone exit |
 | Exploit risk | none found | none found | zone-hopping to reset a streak is possible but only lowers encounter odds for the player |
 | Test and data cost | none (built, tested) | schema change (ENG) and tests | small code change (ENG) and tests |
-**DES recommendation: A, keep account-wide.** The difference is at most about one step of waiting, nothing in the GDD requires per-habitat pity, and A needs no change. If the director prefers a fresh start per zone, C is the simpler of the other two. The GDD says only "per failed check, resets on encounter" and is not changed. **Decision needed: confirm A (recommended) or choose B or C.**
+**DES recommendation: A, keep account-wide.** The difference is at most about one step of waiting, nothing in the GDD requires per-habitat pity, and A needs no change. If the director prefers a fresh start per zone, C is the simpler of the other two. The GDD says only "per failed check, resets on encounter" and is not changed. **Director decision 2026-12-22: Option A approved (account-wide counter retained).**
 
 ### E-3 Stale wording: DONE (docs only)
 `ux/formation_setup.md` §9 item 1 and the U2 wild preview field no longer mention a 15 % two-Beast roll (always 1 in VS-1). Note appended to the file. Lifecycle, expiry values, seed rule and U2 fields are unchanged.
@@ -121,4 +122,4 @@ Decisions still needed from the director (nothing resolved or withdrawn here):
 Reason for the recommendation: without 1–3 the Sprigdeer starter loses almost all of its first ten fights (simulation: 9.8 losses against about 3–4 with them). If the director declines any of 1–3, the exact reversal values are in `browser_first_rulings.md` §2 and ENG switches the layer off by data. Until the director answers, the current build and data stand unchanged.
 
 ## 12. Remaining director decisions from this specification
-E-1 (confirm excluding bridge tiles), E-2 (A recommended), KI-DES-051 items 1–5.
+E-1, E-2 (D-DES-068) and KI-DES-051 DD-2a to DD-2e (D-DES-070) are decided. Open: ENG verification of the bridge change (HE-1 bridge part).

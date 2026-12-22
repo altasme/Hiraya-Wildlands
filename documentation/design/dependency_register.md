@@ -3,7 +3,7 @@
 Purpose: one place where a blocker is named, owned and dated. **Each department adds and updates only its own rows** (in its own handoff or by a DES-neutral "From X" line); DES never edits ENG or ART files. Format: ID · what is blocked · what is needed · owner of the answer · who is waiting · state. Rule: when a row needs the director, only the affected work stops; unrelated approved work continues.
 | ID | Blocked work | Needed | Answer owner | Waiting | State (2026-12-22) |
 |---|---|---|---|---|---|
-| DEP-01 | all starter data | DD-2a…c record: approved (D-DES-041/046) or not | director | DES, ENG | open (KI-DES-051) |
+| DEP-01 | all starter data | DD-2a…e | director | DES, ENG | **closed 2026-12-22: all five approved (D-DES-070)** |
 | DEP-02 | ART/ENG placement and paths | approve the tile-level layout (PS-3) | director | ART, ENG | **conditionally approved 2026-12-22; ENG confirmation DEP-21** |
 | DEP-03 | ART NPC production plan | N-A (layered) or N-B (flattened) NPC sprites, credits | director | ART | open |
 | DEP-04 | starter kit active; capture for a new account | go-ahead for `data/economy/starter_kit.json`; trigger amendment | director | ENG | open (R-ENG-019) |

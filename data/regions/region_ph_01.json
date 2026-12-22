@@ -6,7 +6,7 @@
   "spawn": [48, 51],
   "habitat_zones": [
     { "habitat": "hab_dense_forest", "rects": [[10, 24, 30, 40]] },
-    { "habitat": "hab_river_lake", "rects": [[60, 24, 28, 36]] },
+    { "habitat": "hab_river_lake", "rects": [[60, 24, 28, 20], [60, 44, 6, 3], [73, 44, 15, 3], [60, 47, 28, 13]] },
     { "habitat": "hab_cave", "rects": [[33, 0, 30, 24]] }
   ],
   "blocked": [
