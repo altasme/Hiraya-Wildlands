@@ -208,3 +208,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-066] RESOLVED 2026-12-22 (D-ENG-073) — the `battle_fx_regression` timing failure was a frame-time spike at the start of the measurement, not a regression; the test now lets frames settle first (no assertion loosened).
 - [KI-ENG-067] OPEN 2026-12-22 — full-window overworld draws more tiles per frame; frame rate on weak devices is unmeasured. The browser journey's capture step is a chance roll (3 starter capsules) and can fail a few percent of runs.
 - [KI-ENG-068] OPEN 2026-12-22 — the Healing Potion from the starter kit cannot be used in the client; DES must say where it applies.
+- [KI-ENG-069] OPEN 2026-12-22 — web first-load size is about 33.2 MB gzip (wasm 9.5 + pck 23.7) against the 30 MB budget (BR-31) before any town art; brotli and real-network load not measured. See `documentation/ENG_TOWN_ENVIRONMENT_INTEGRATION_READINESS_v1.md` section 6.
