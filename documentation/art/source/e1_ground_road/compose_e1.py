@@ -81,9 +81,10 @@ def poisson(rng, n, minsp, allow, dens=None, same=None, nvar=1, tries=20000):
         if same and any(p[2] == v and (p[0]-x)**2+(p[1]-y)**2 < same**2 for p in pts): continue
         pts.append((x, y, v))
     return pts
-def scatter_all(out, M, earth_w, forest_w, seed=3):
+def scatter_all(out, M, earth_w, forest_w, seed=3, block=None):
     rng = random.Random(seed); H, W = M.shape; cv = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
     dist_road = edt(M < 0.5); free = ((M < 0.5) & (earth_w < 0.15) & (forest_w < 0.15) & (dist_road > 36)).astype(float)
+    if block is not None: free = free*(1-block)
     dens = np.clip(0.25+0.9*sstep(noise(W, H, 130, seed+30), 0.2, 1.2), 0, 1)            # flowers/clover only in patches
     fl = poisson(rng, 9, 5.0*T*0.5, free, dens, same=6*T, nvar=5); cl = poisson(rng, 5, 2.6*T*0.5, free, dens, same=6*T, nvar=4)
     placed = {"flowers": [], "clover": [], "weeds": []}
