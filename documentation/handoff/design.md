@@ -216,6 +216,10 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0070 — 2026-12-22 — R-ENG-015 composition study kept paused (D-DES-059)
+- Changed: D-DES-059 only; nothing deleted; study files stay on the branch
+- NOT done (by direction): v3 comparison, before/after images for new compositions; revisit after prototype integration or on an ENG-named blocker
+
 ### H-DES-0069 — 2026-12-22 — Director approved NPC briefs and region art for concept design (D-DES-058)
 - Changed: status lines of both world briefs, D-DES-058, KI-DES-050 update, From-DES lines (art.md, engineering.md)
 - NOT done: no credits, no production; OPEN-2, OPEN-3, OPEN-4 open; ART asset list, concepts, production sequence and credit estimate pending; DES to review ART's concepts against the briefs when submitted
