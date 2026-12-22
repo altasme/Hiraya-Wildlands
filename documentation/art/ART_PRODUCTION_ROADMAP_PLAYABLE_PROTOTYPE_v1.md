@@ -2,6 +2,8 @@
 
 Director direction 2026-12-22: stop holding for concept approvals; produce. The eight selected concepts are the approved visual direction (D-ART-058). Redmi 14C validation (ENG), the B-3 reader test and DES content run **in parallel and do not gate production**. Credits: 32 of 185 Beast-redesign credits spent, **153 left, none committed, none requested by this report**. Approved originals untouched. No VFX expansion. Status words stay separate: *produced* (candidate) / *imported* / *integrated* / *visually reviewed* / *device-verified*.
 
+> **Update (H-ART-0106):** B3 is re-scoped by `environment_proof_scope_v2.md`: Tier 0 forest backdrop stand-in done at 0 credits; Tier 1 = 8 generated images (7 forest-chunk pieces + final forest battle backdrop), quote 8 / expected 10 / max 13 credits, **held by the director pending scope confirmation from DES/ENG**. ENG test package: `ENG_INTEGRATION_PACKAGE_BEASTS_v1.md` (R-ART-031).
+
 ## 0. Done this step (Batch 1, 0 credits)
 Eight Beasts as production candidates: battler + portrait + card each (24 files) in `production_pilot/batch1/`, preview sheet and README with dimensions, import spec, naming, checklist, limitations. Status: **produced only**. Checks pass (one piece, no islands, padding, class height, no magenta key leak). This covers Priority 1 as candidates. Scalewall's pilot battler stays the reference; its portrait/card are in Batch 1.
 

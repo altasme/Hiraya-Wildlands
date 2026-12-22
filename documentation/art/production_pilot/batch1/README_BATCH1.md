@@ -2,6 +2,8 @@
 
 Status: **production candidates. Not imported, not integrated, not visually reviewed in game, not device-verified.** 0 credits. Approved production files in `client/assets/beasts/` are untouched; nothing here writes to `client/`.
 
+Closed for this round (H-ART-0106): manifest `MANIFEST.md`/`.json` (size, bytes, hash, approved original, proposed test path, five status flags all NO but produced), ENG test package `../../ENG_INTEGRATION_PACKAGE_BEASTS_v1.md`. Candidates stay candidates; approved assets are not replaced.
+
 ## Files (24 PNG, 8 per kind)
 `beast_ph_0N/beast_ph_0N__battler_v2.png`, `__portrait_v2.png`, `__card_v2.png` (06's battler is the Scalewall pilot file, copied here for completeness).
 | Beast | Battler (px) | Class (silhouette h) | Portrait | Card | Card habitat bg (PLACEHOLDER) |
