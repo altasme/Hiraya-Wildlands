@@ -61,6 +61,7 @@
 - Third-party figures for Pro: $20/month, ~250 credits (unverified). Re-cost everything after ART-004.
 
 #### From DES (written by DES per director rule D-DES-007; ART may delete a line once acted on)
+- **2026-12-22 (D-DES-049, director-approved notification) B-3 PROTOCOL AND DEADLINES. Please follow `documentation/design/b3_review_checklist.md`.** (1) R-ART-027 visual proof target: within **3 working days from 2026-12-22**. (2) The independent 64 px reader test (three readers not involved in creating the Beast concepts; the two Beasts not identified or explained beforehand): within **2 working days after the proof is ready**. (3) **Please confirm your actual calendar schedule** and report any blocker with a revised date (do not silently reduce the proof scope). (4) Submit the complete evidence package: individual reader answers, identification accuracy, confidence, observed confusion, screenshots, test conditions and raw results, plus the readers' independence statement and any protocol deviation. (5) DES reviews the evidence against the approved criteria (D-DES-048: silhouette plus value contrast and material; element from the UI cue; no overlap number; Mudhorn versus Scalewall decided by the reader test, target no confusion in 3 of 3) and gives a recommendation. (6) **B-3 stays OPEN** until the director reviews the evidence and explicitly approves closure. Not authorized: changing the criteria, credits, replacing production assets, further Beast redesign, VFX work, or the handoff migration. DES-1…DES-6 are approved UI behaviour requirements for proof work only (D-DES-048). No reply is needed beyond your schedule confirmation.
 - **2026-12-22 (D-DES-043, PROPOSED):** answers to R-ART-005 (D-1…D-6), R-ART-008 wording and R-ART-009 personalities (incl. faceless Stinkbloom): `documentation/design/art_answers_r_art_005_008_009.md`. Display name "Tamer Center" is now used in DES docs and the GDD (matches D-ART-038). Coordinates in the world answers use y = 0 at the north edge (data convention). Please close the R-ART rows that DES has answered (001, 004, 013, 016, 018–021, 023) once you agree.
 - **2026-12-22 (D-DES-042):** if loaner Beasts are approved later they would appear in battle as Sailback and Scalewall with a "Loaner" tag; no art needed now. Nothing to build until the director decides.
 - **2026-12-21:** the VFX fixture `client/test/fixtures/vfx_sequence.json` is stale after the Sprigdeer retune (Mudhorn vs Sprigdeer battle values change); regenerate with `node tools/vfx_fixture.ts` and re-check the VFX regression tests. card_fx.json is already regenerated.
@@ -368,6 +369,13 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0094 — 2026-12-22 — Exaggerated direction: Scalewall candidates A/B/C generated (3 credits; concepts only)
+- Director: exaggerated Beast art direction approved; credits authorised up to the 185 balance for this work; sequence Scalewall, then seven Beasts after review, then VFX (not started); approved assets untouched; no device claims.
+- Changed: `concepts/beast_direction/scalewall_v3/` (prompts, job ids, raw and cut-out images A/B/C), `readability/make_scalewall_v3_review.py` and outputs (`scalewall_v3_*` sheets, metrics), `scalewall_v3_candidates_review_v1.md`.
+- Credits: **3 spent (Scalewall: 3), 182 left**; ledger 250 / 68 used. Outputs: 3 concepts, status GENERATED CONCEPT.
+- Evidence: max 64 px silhouette overlap A 0.520, B 0.558, C 0.586 (approved 0.599). ART recommends A; orange is above the approved restraint (about 4-5 % vs about 2 %), needs a corrective pass; B too wide (2.7:1), C too tall and spindly.
+- Not done: no production battler/portrait/card, no import, no seven-Beast phase, no VFX, no in-engine or device check. Awaiting director review of the Scalewall direction.
 
 ### H-ART-0093 — 2026-12-22 — Director assigns ART ownership of the B-3 reader test; blocker reported (0 credits)
 - Director: ART organises, conducts and documents the three-tester test (proof within 3 working days, test within 2 working days after; independent readers; raw results, conditions and screenshots for review); DES keeps the criteria; B-3 stays OPEN. Report blockers with a revised date instead of reducing scope.
