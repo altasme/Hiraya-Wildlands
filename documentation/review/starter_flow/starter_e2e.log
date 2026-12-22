@@ -1,0 +1,41 @@
+E2E PASS: login
+E2E PASS: tamer created through the API
+E2E PASS: profile says ready
+E2E PASS: a new Tamer with no Beast lands on the starter pick (not the world)
+E2E PASS: three starters listed from the server
+E2E PASS: server price is 30000 centavos on every starter
+E2E PASS: confirm line shows the server price
+E2E PASS: payments flag off: 'Purchases are not available yet.'
+E2E PASS: no Beast was created
+E2E PASS: Continue without a Beast is offered
+E2E PASS: the player enters the world only through that explicit choice
+E2E RESULT scenario=payments_off failures=0
+E2E PASS: login
+E2E PASS: tamer created through the API
+E2E PASS: profile says ready
+E2E PASS: starter pick shown
+E2E info: stage=3 error='' purchase_id='2a7f3d89-d29a-4500-83cb-0f6721fba484'
+E2E PASS: purchase created and PENDING: waiting, not tamed
+E2E PASS: still no Beast while pending
+E2E PASS: polling a pending purchase does not advance
+E2E PASS: the player is still on the starter screen, not the world
+E2E PASS: after the server fulfils it the screen says tamed
+E2E PASS: exactly one tamed L1 Beast of the chosen species
+E2E PASS: a retry with the same key returns the same purchase (no second charge)
+E2E PASS: a second starter is refused (one per account)
+E2E PASS: only now does the player enter the world
+E2E PASS: still exactly one Beast after entering
+E2E RESULT scenario=payments_on failures=0
+E2E PASS: login
+E2E PASS: tamer created through the API
+E2E PASS: profile says ready
+E2E PASS: pending purchase created
+E2E PASS: after a restart a Tamer with only a pending purchase returns to the starter pick
+E2E PASS: paying again resumes the same purchase
+E2E PASS: and it is still pending: no Beast yet
+E2E RESULT scenario=pending_resume failures=0
+E2E PASS: login
+E2E PASS: profile says ready
+E2E PASS: an account that already owns a Beast skips the starter pick
+E2E PASS: it still owns exactly its Beasts
+E2E RESULT scenario=returning failures=0

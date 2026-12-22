@@ -80,7 +80,7 @@ func test_paying_sends_the_item_and_target_but_never_a_price() -> void:
 	await scr.pay()
 	var body: Dictionary = JSON.parse_string(calls[1].body)
 	assert_str(calls[1].url).is_equal("http://test/api/purchases")
-	assert_dict(body).is_equal({"skuId": "sku_starter_beast", "targetId": "beast_ph_03", "idemKey": "starter:beast_ph_03"})
+	assert_dict(body).is_equal({"skuId": "sku_starter_beast", "targetId": "beast_ph_03", "idemKey": StarterScreen.idem_key("beast_ph_03")})
 	assert_int(scr.stage).is_equal(StarterScreen.Stage.WAITING)
 	assert_str(_label(scr, "Waiting")).is_equal("Waiting for payment")
 
@@ -130,3 +130,10 @@ func test_unmapped_server_codes_never_show_raw_and_the_empty_list_has_its_approv
 	assert_str(StarterScreen._text_for("rate_limited")).is_equal(FormationScreen.FALLBACK_TEXT)
 	assert_str(StarterScreen._text_for("not_configured")).is_equal("Starter Beasts are not available yet.")
 	assert_str(StarterScreen._text_for("starter_already_purchased")).is_equal("You already have a payment in progress for this Beast.")
+
+func test_the_idempotency_key_is_a_stable_uuid_per_species() -> void:
+	var uuid := RegEx.create_from_string("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+	var k := StarterScreen.idem_key("beast_ph_01")
+	assert_bool(uuid.search(k) != null).is_true()                                   # the server rejects anything else (invalid_idem_key)
+	assert_str(StarterScreen.idem_key("beast_ph_01")).is_equal(k)                  # same species, same key: a restart resumes the purchase
+	assert_str(StarterScreen.idem_key("beast_ph_02")).is_not_equal(k)

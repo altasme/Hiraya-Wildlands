@@ -1,6 +1,6 @@
 # KI-DES-044: final recommendation (concise)
 
-Owner: DES. Date: 2026-12-22. Status: **PROPOSED. L4 loaners are a proposal, not an approved mechanic.** Nothing is implemented, no progression data or ownership/taming rule is changed, and ENG/ART are not asked to build or draw anything. Evidence: `tamer_gate_comparison.md`, `tamer_gate_reassessment.md` (engine simulation, AI players, **no human play**; "best / mean" = best formation / average over all formations; under about 5 points is noise).
+Owner: DES. Date: 2026-12-22. Status: **PROPOSED; director decision HOLD (2026-12-22, D-DES-044). L4, L2 and L5 are proposals, not approved mechanics; no loaner mechanic is to be implemented and no progression data created.** Nothing is implemented, no progression data or ownership/taming rule is changed, and ENG/ART are not asked to build or draw anything. Evidence: `tamer_gate_comparison.md`, `tamer_gate_reassessment.md` (engine simulation, AI players, **no human play**; "best / mean" = best formation / average over all formations; under about 5 points is noise).
 
 ## Recommendation
 **L4:** in Tamer and challenger battles only, empty player slots up to 3 are filled with loaners at (highest battle-ready owned Beast level − 2); species PH_Sailback then PH_Scalewall (never the player's own species); default cards; no EXP, no ownership; the Tamer's roster is unchanged; owned Beasts are never replaced.
