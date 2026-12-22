@@ -1,0 +1,130 @@
+{
+ "results": {
+  "1": {
+   "name": "Sprigdeer",
+   "element": "Flora",
+   "dominant_hue": 25,
+   "element_hue": 100,
+   "hue_diff": 74,
+   "mean_dE_to_accent": 50.3,
+   "share_near_accent_hue": 0.31,
+   "px_at_64": 1649,
+   "fill": 0.4,
+   "thin_detail_loss": 0.038,
+   "components": 1
+  },
+  "2": {
+   "name": "Mudhorn",
+   "element": "Terra",
+   "dominant_hue": 15,
+   "element_hue": 29,
+   "hue_diff": 14,
+   "mean_dE_to_accent": 11.7,
+   "share_near_accent_hue": 0.99,
+   "px_at_64": 1877,
+   "fill": 0.46,
+   "thin_detail_loss": 0.007,
+   "components": 1
+  },
+  "3": {
+   "name": "Hoodfang",
+   "element": "Venom",
+   "dominant_hue": 285,
+   "element_hue": 88,
+   "hue_diff": 162,
+   "mean_dE_to_accent": 83.6,
+   "share_near_accent_hue": 0.1,
+   "px_at_64": 1833,
+   "fill": 0.45,
+   "thin_detail_loss": 0.001,
+   "components": 1
+  },
+  "4": {
+   "name": "Sailback",
+   "element": "Aqua",
+   "dominant_hue": 35,
+   "element_hue": 189,
+   "hue_diff": 154,
+   "mean_dE_to_accent": 44.2,
+   "share_near_accent_hue": 0.29,
+   "px_at_64": 986,
+   "fill": 0.24,
+   "thin_detail_loss": 0.024,
+   "components": 1
+  },
+  "5": {
+   "name": "Sparkeel",
+   "element": "Volt",
+   "dominant_hue": 225,
+   "element_hue": 209,
+   "hue_diff": 15,
+   "mean_dE_to_accent": 42.5,
+   "share_near_accent_hue": 0.64,
+   "px_at_64": 1158,
+   "fill": 0.28,
+   "thin_detail_loss": 0.009,
+   "components": 1
+  },
+  "6": {
+   "name": "Scalewall",
+   "element": "Mecha",
+   "dominant_hue": 25,
+   "element_hue": 211,
+   "hue_diff": 173,
+   "mean_dE_to_accent": 33.1,
+   "share_near_accent_hue": 0.02,
+   "px_at_64": 1735,
+   "fill": 0.42,
+   "thin_detail_loss": 0.001,
+   "components": 1
+  },
+  "7": {
+   "name": "Glimmerbat",
+   "element": "Arcane",
+   "dominant_hue": 255,
+   "element_hue": 253,
+   "hue_diff": 2,
+   "mean_dE_to_accent": 46.7,
+   "share_near_accent_hue": 0.82,
+   "px_at_64": 1295,
+   "fill": 0.32,
+   "thin_detail_loss": 0.016,
+   "components": 1
+  },
+  "8": {
+   "name": "Stinkbloom",
+   "element": "Flora",
+   "dominant_hue": 15,
+   "element_hue": 100,
+   "hue_diff": 84,
+   "mean_dE_to_accent": 72.6,
+   "share_near_accent_hue": 0.18,
+   "px_at_64": 1226,
+   "fill": 0.3,
+   "thin_detail_loss": 0.011,
+   "components": 1
+  }
+ },
+ "silhouette_iou_top5": [
+  [
+   "2-6",
+   0.6
+  ],
+  [
+   "1-7",
+   0.52
+  ],
+  [
+   "6-7",
+   0.52
+  ],
+  [
+   "2-7",
+   0.48
+  ],
+  [
+   "3-8",
+   0.47
+  ]
+ ]
+}

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Owner | ART (values) · ENG confirms engine-facing items marked **[ENG]** (R-ART-002) |
-| Status | **PROPOSED v0.1**. Answers R-ENG-001. Becomes v1.0 when ENG confirms the [ENG] items |
+| Status | **PROPOSED v0.1**. Answers R-ENG-001. Becomes v1.0 when ENG confirms the [ENG] items. **Updated H-ART-0085:** Beast presentation is **static battlers** (D-ART-015, director-confirmed); the rig/parts/6-clip contract in §3 is **superseded** for VS-1 and kept only as the record of the rig experiments |
 | Consumers | ENG-011 battle scene, ENG-012 `tools/validate_assets` and import presets, ART production, GameLabStudio prompt packs |
 | Source | ART brief §5; GDD §14; decisions D-17, D-18, D-19; `production_plan.md` |
 
@@ -36,8 +36,9 @@ client/assets/
   _placeholder/                         stand-ins (ART-003), same names and sizes as finals
   _licenses.md                          one row per asset: source, tool, plan, date, license
   beasts/<beast_id>/
-    <beast_id>__rig.tscn                cutout rig + AnimationPlayer
-    <beast_id>__parts.png               part atlas (≤ 2048²)
+    <beast_id>__battler.png             VS-1 battler (static, RGBA); see §3.0
+    <beast_id>__rig.tscn                SUPERSEDED (D-ART-015): optional, experiments live in _pipeline/
+    <beast_id>__parts.png               SUPERSEDED (D-ART-015): optional
     <beast_id>__portrait.png            512×512
     <beast_id>__card.png                512×720
   tamer/<layer>/<layer_id>__<dir>.png   body | hair | outfit | accessory
@@ -50,6 +51,25 @@ client/assets/
 ```
 
 ## 3. Beasts
+> **Superseded for VS-1 by §3.0 (static battlers, D-ART-015).** The rig, parts and clip contract below is the earlier plan.
+
+## 3.0 Static battler contract (VS-1; D-ART-015; added H-ART-0085, PROPOSED until ENG confirms the [ENG] items)
+This section is the current Beast contract. Sections 3.1-3.2 and the clip table below describe the earlier **rig** plan; they are **superseded** (not deleted, as the record) and are not required for VS-1.
+| Item | Rule | Source |
+|---|---|---|
+| File | `client/assets/beasts/<beast_id>/<beast_id>__battler.png`, RGBA 8-bit, straight alpha, transparent background | built by `_pipeline/make_static_beast_assets.py` from the approved master |
+| Facing | right; ENG mirrors enemies (`scale.x = -1`) | §3 table |
+| Size class (body height in the file at 1080p) | S 360 px (01, 04) · M 420 px (02, 03, 05, 06) · L 480 px (07, 08) | `vs1_roster.md`, `battler_anchor_spec.md` |
+| Padding | 8 px transparent on every side of the cropped art | validator `pad` rule |
+| File sizes (px, after the enhancement pass) | 01 369x376 · 02 582x436 · 03 321x436 · 04 718x376 · 05 509x436 · 06 668x436 · 07 693x496 · 08 337x496 | measured from the PNGs (H-ART-0085) |
+| Anchors | ground-contact point and body centre per Beast as fractions of the image | `battler_anchor_spec.md` (Glimmerbat values are visual estimates) |
+| Shadow | not painted; ENG draws a shared ground shadow (`stage__shadow`, not yet produced) | §3 table |
+| Portrait / card | `__portrait.png` 512x512 (4 px transparent edge) and `__card.png` 512x720, no baked text, safe area as in §4 | §4 |
+| Optional | `beast_ph_08__mask_core.png`, `__mask_petals.png` (Stinkbloom shader masks) | `static_battler_and_vfx_plan.md` |
+| Animation | none authored: idle bob, hit flash and faint (foe fades, player Beast sinks) are code-driven by ENG | `combat_vfx_spec.md`, D-DES-036 |
+| Not required | `__rig.tscn`, `__parts.png`, the 6 clips | D-ART-015; ENG's `BEAST_FILES` still lists them (R-ART-011) |
+Definition of done for a Beast (static): battler, portrait and card exist and pass `validate:assets` with 0 errors; the Beast reads at 64 px (silhouette and element colour; `readability/beast_readability_check_v1.md`); imported in Godot; shown in the battle scene; reviewed in the build; verified on the Redmi 14C. Each level is reported separately (`handoff/art/status.md` draft).
+
 | Item | Spec | Status |
 |---|---|---|
 | View | Side view, **facing right**. ENG mirrors enemies (`scale.x = -1`) | PROPOSED (D-17) |
