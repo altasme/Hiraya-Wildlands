@@ -1,0 +1,40 @@
+# B-3 review checklist: what DES checks in ART's proof and reader-test evidence
+
+Owner: DES. Date: 2026-12-22. Basis: director approval of the R-ART-027 criteria (D-DES-048) and the director's assignment of the reader test to ART (D-DES-049). **B-3 stays OPEN until the evidence is submitted and the director has reviewed it; DES reviews and reports, and does not close B-3.** No credits, production asset replacement or additional Beast redesign are authorized.
+
+## Ownership and targets (director, 2026-12-22)
+| Step | Owner | Target |
+|---|---|---|
+| R-ART-027 visual proof | ART | within 3 working days of 2026-12-22 (ART confirms the calendar date) |
+| Three independent readers recruited (not involved in creating the Beast concepts) | ART | before the test |
+| 64 px readability test | ART | within 2 working days after the proof is ready |
+| Review of evidence against the approved requirements | DES | after submission |
+| Decision to close B-3 or require refinement | director | after DES's review |
+If ART meets a dependency or cannot meet a date, it reports the exact blocker and a revised date; the proof scope is not reduced silently.
+
+## Approved criteria DES applies (D-DES-048; unchanged)
+1. Every Beast is distinguishable from every other Beast at 64 px by silhouette **plus** value (greyscale) contrast and material.
+2. Element is read from the UI element cue, not from body hue; no recolour is required.
+3. No silhouette-overlap number is a pass/fail criterion; overlap values are reported for every pair as information.
+4. Mudhorn versus Scalewall is decided by the human reader test: 64 px images of all eight Beasts in random order on a neutral backdrop; readers name the species; **target: no confusion between the pair in 3 of 3 readers** (DES proposal approved as the proof requirement; unvalidated).
+5. 64 px is an image-analysis proxy for silhouette height, stricter than the in-game floor; it is not a device measurement.
+
+## Test conduct DES expects to see (director)
+- Readers are independent and recruited by ART; they did not take part in creating the Beast concepts.
+- The two Beasts are **not identified or explained** to the readers before testing.
+- Each reader answers on their own; the order of images is random and recorded.
+
+## Evidence ART submits (director)
+| # | Item | DES check |
+|--:|---|---|
+| 1 | the R-ART-027 visual proof (all 8 Beasts at 64 px; colour and greyscale views; per-pair overlap as information) | covers all 28 pairs? greyscale view present? |
+| 2 | screenshots and test conditions (image size, backdrop, viewing size and distance, device or monitor, lighting, date) | enough to repeat the test |
+| 3 | raw results per reader: answers per image, identification accuracy, confidence, observed confusion | all three readers, nothing summarised away |
+| 4 | the readers' independence statement | none involved in the concepts |
+| 5 | any deviation from the protocol | stated, not hidden |
+
+## DES review output (to the director)
+For each pair, especially Mudhorn versus Scalewall: pass/fail per approved criteria with the evidence cited; any confusion observed; what the evidence does **not** show (three readers is a small sample; the monitor is not the Redmi 14C; colour-vision simulation covers only what ART ran); recommendation (close / refine), clearly labelled as a recommendation. DES does not change the criteria after seeing the results, and does not edit ART files.
+
+## What does not change
+Combat rules, D-DES-041, the N1 fixture hold (D-DES-046), approved assets (`beast_ph_06__*` and all others), the Scalewall v2 reference status (D-ART-045, KI-ART-012).
