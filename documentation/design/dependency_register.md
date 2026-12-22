@@ -4,7 +4,7 @@ Purpose: one place where a blocker is named, owned and dated. **Each department 
 | ID | Blocked work | Needed | Answer owner | Waiting | State (2026-12-22) |
 |---|---|---|---|---|---|
 | DEP-01 | all starter data | DD-2a…c record: approved (D-DES-041/046) or not | director | DES, ENG | open (KI-DES-051) |
-| DEP-02 | ART/ENG placement and paths | approve the tile-level layout (PS-3, D-DES-063) | director | ART, ENG | open |
+| DEP-02 | ART/ENG placement and paths | approve the tile-level layout (PS-3) | director | ART, ENG | **conditionally approved 2026-12-22; ENG confirmation DEP-21** |
 | DEP-03 | ART NPC production plan | N-A (layered) or N-B (flattened) NPC sprites, credits | director | ART | open |
 | DEP-04 | starter kit active; capture for a new account | go-ahead for `data/economy/starter_kit.json`; trigger amendment | director | ENG | open (R-ENG-019) |
 | DEP-05 | ENG reason texts | approve or edit PROPOSED texts (decision_report §5) | director | ENG | open (R-ENG-016) |
@@ -19,5 +19,8 @@ Purpose: one place where a blocker is named, owned and dated. **Each department 
 | DEP-14 | BC economy, NPC and POI BC rewards, capsule price | approve complete figures | director | ENG | HOLD (DD-1) |
 | DEP-15 | B-3 reader test | readers, observer, schedule | director | ART | deferred (D-ART-056) |
 | DEP-16 | final acceptance | integrated build; Windows run; Redmi 14C run; human playtest | ENG, director | all | not started |
-| DEP-17 | Warden fight for a new player | whether a 3-Beast taming route is acceptable for the gate (see report §3) | director | DES | open |
+| DEP-17 | Warden fight for a new player | answered as a proposal: sandbox route (see DEP-19) | director | DES | proposal made 2026-12-22 |
 | DEP-18 | KI-DES-048 closing | DES confirms `data/onboarding/onboarding_vs1.json` equals spec §3 | DES | ENG | **closed by DES 2026-12-22: identical** |
+| DEP-19 | sandbox taming route for the Warden gate | director authorisation (conflicts with X-3), then ENG build | director | ENG, DES | open (`browser_first_rulings.md` §3) |
+| DEP-20 | browser build budget, hosting, iOS scope, tap-to-walk, single-thread export | BQ-1…BQ-5 | ENG, director | DES, ART | open |
+| DEP-21 | ENG confirmation of the PS-3 layout (collision, OPEN-2, load size) | confirmation list `browser_first_rulings.md` §1 | ENG | DES, ART | open |

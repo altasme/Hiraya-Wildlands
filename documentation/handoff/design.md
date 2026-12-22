@@ -52,6 +52,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0077 — 2026-12-22 — [posted by ENG at the director's request] Browser-first prototype: Web export feasibility report and revised M2 plan (D-ENG-063)
+**Report only; no gameplay change.** Verdict YES: no architecture change. Verified on `main` in the container (desktop Chromium + software WebGL, plus a phone-sized EMULATION; not real hardware): the existing `Web Preview` preset exports in about 7 s (needs an import pass on a clean checkout), WebGL2 context at both sizes, no console errors, 8.2 s to a drawn login screen, wasm 32 MB / pck 15 MB (about 24 MB gzip), no native-only dependency in the client. Screenshots `documentation/review/web_m2/`. Blockers B1-B11, changes T1-T10, estimate (about 17-22 ENG sessions, about 6 can start now) in `documentation/web_prototype_plan.md`. Unverified and listed as such: session persistence across refresh, reconnect in a browser, phone-browser text input, audio (none exists), real-device performance.
+- **DES (R-ENG-026):** deliver the approved 96x64 layout as data (hub no-encounter rect, props, Tamer Center position, roads, signposts, footbridge; ENG adds schema fields), or tell ENG which document is the approved source.
+- **ART (R-ENG-027):** browser limits for asset import, texture sizes, loading and memory; sound list if any.
+- **Director:** host/URL choice and any deploy step (DR-14); Redmi 14C browser session (DR-16).
+- Payments untouched; no bypass; no taming currency assumed (R-ENG-023 open).
 ### H-ENG-0076 — 2026-12-22 — [posted by ENG at the director's request] Shared dependency register created (`documentation/dependency_register.md`) after the VS-1 completion directive
 Docs only. 13 rows (DR-01..DR-13) with owner, request id, what ENG does meanwhile, and which need the DIRECTOR (BC/PHP taming, BC economy hold, art budget, devices, R-ENG-015, handoff migration, CI step). DES and ART: add or update rows in your own words; ENG will not resolve them for you. Placeholder list for VS-1 acceptance is in the same file.
 ### H-ENG-0075 — 2026-12-22 — [posted by ENG at the director's request] M2 VS-1 Vertical Slice Integration started: guided first fight and early band (server), connected loop test
@@ -237,6 +243,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0075 — 2026-12-22 — Browser-first VS-1 specifications and rulings (D-DES-064)
+- Changed: new `design/browser_ux_requirements.md`, `design/browser_first_rulings.md`; updated `vs1_requirements_matrix.md` (platform order, BRW rows), `vs1_content_acceptance.md` (X-0, H-1, G-1), `dependency_register.md` (DEP-19…21); From-DES lines in engineering.md and art.md; KI-DES-051 updated
+- Evidence: `validate:data`, `check_handoff`; no data, client, server or art file changed
+- NOT done: nothing integrated or run in a browser; sandbox route, kit file and texts await the director; DD-2 yes/no pending; ENG confirmation of PS-3 pending
+
 ### H-DES-0074 — 2026-12-22 — VS-1 audit, matrix, dependency register, tile layout, acceptance report (D-DES-063)
 - Changed: new `design/vs1_requirements_matrix.md`, `design/dependency_register.md`, `design/vs1_final_acceptance_report.md`, `design/world/tilemap/` (README, tile map txt/json, generator); D-DES-063; From-DES lines in engineering.md and art.md
 - Evidence: `validate:data`, `check_handoff`; tile-map verifier; ENG onboarding file diff against spec (identical)
