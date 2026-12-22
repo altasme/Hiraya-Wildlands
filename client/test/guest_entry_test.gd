@@ -4,8 +4,8 @@ class FakeApi:
 	extends RefCounted
 	var calls: Array = []
 	var fail_register := false
-	func register(email: String, password: String) -> Dictionary:
-		calls.append(["register", email, password])
+	func register(email: String, password: String, guest := false) -> Dictionary:
+		calls.append(["register", email, password, guest])
 		return {"ok": not fail_register, "data": {}}
 	func create_tamer(n: String, appearance: Dictionary) -> Dictionary:
 		calls.append(["tamer", n, appearance])
@@ -23,6 +23,7 @@ func test_creates_account_tamer_and_free_starter_through_normal_endpoints() -> v
 	assert_array(api.calls.map(func(c): return c[0])).is_equal(["register", "tamer", "starter"])
 	assert_str(api.calls[0][1]).ends_with("@guest.hiraya.test")
 	assert_int(str(api.calls[0][2]).length()).is_equal(32)
+	assert_bool(api.calls[0][3]).is_true()          # declares itself a guest, so the server accepts the reserved domain
 	assert_str(api.calls[1][1]).starts_with("Demo")
 	assert_str(api.calls[2][1]).is_equal("beast_ph_01")
 

@@ -1,7 +1,7 @@
 // Local / staging web preview server (ENG). Serves the Godot Web export from build/web and, optionally, puts the game server behind
 // the same origin: /api/* -> API upstream (prefix stripped, as Caddy does), /ws* -> realtime upstream (WebSocket upgrade piped).
 // Usage: node tools/web_preview/serve.ts [--port 8080] [--dir build/web] [--api http://127.0.0.1:3000] [--ws http://127.0.0.1:3001]
-// Client-supplied address headers (cf-connecting-ip, x-forwarded-*, x-real-ip, forwarded) are dropped and x-forwarded-for is set to the real socket address, so the API's per-address
+// Client-supplied address headers (cf-connecting-ip, x-forwarded-*, x-real-ip, forwarded) are dropped and cf-connecting-ip is set to the real socket address, so the API's per-address
 // rate limits (TRUST_PROXY=1) cannot be dodged by a visitor who reaches this server directly. Only behind the staging relay agent, which sets x-forwarded-for from Cloudflare,
 // start with TRUST_FORWARDED=1 and --host 127.0.0.1.
 // No game logic here; this is a dev tool only. It sets no cross-origin isolation headers because the export is single-threaded.
@@ -23,7 +23,7 @@ function upstreamHeaders(req: IncomingMessage): Record<string, string | string[]
   if (trustForwarded) return req.headers;
   const h = { ...req.headers };
   for (const k of ADDRESS_HEADERS) delete h[k];
-  h["x-forwarded-for"] = req.socket.remoteAddress ?? "unknown";
+  h["cf-connecting-ip"] = req.socket.remoteAddress ?? "unknown";      // the one header the API believes (TRUST_PROXY=1)
   return h;
 }
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm", ".pck": "application/octet-stream", ".png": "image/png", ".json": "application/json" };

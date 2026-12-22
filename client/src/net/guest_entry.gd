@@ -28,7 +28,7 @@ static func _token(n: int) -> String:
 ## Creates the guest account, its Tamer and its free starter through `api` (an ApiClient; untyped so tests can pass a stub). Returns "ready" or "login" when anything is refused.
 static func enter(api) -> String:
 	var email := "guest-%s@%s" % [_token(16), EMAIL_DOMAIN]
-	var reg: Dictionary = await api.register(email, _token(32))
+	var reg: Dictionary = await api.register(email, _token(32), true)
 	if not reg.ok:
 		return "login"
 	for _attempt in 5:

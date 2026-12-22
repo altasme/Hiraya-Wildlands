@@ -2,7 +2,7 @@
 // JSON in, JSON out; errors are {"error":{"code","message","field?"}}. No game rules here.
 import type { IncomingMessage, RequestListener, ServerResponse } from "node:http";
 import type pg from "pg";
-import { AccountsService, AuthError, RateLimiter, ValidationError, type AuthContext } from "../../../packages/accounts/src/index.ts";
+import { AccountsService, AuthError, RateLimiter, ValidationError, addressBucket, clientAddress, type AuthContext } from "../../../packages/accounts/src/index.ts";
 import { CollectionError, FormationError, HarvestError, RecoveryError, type CollectionService, type FormationService, type HarvestService, type RecoveryService } from "../../../packages/collection/src/index.ts";
 import { walletView } from "../../../packages/ledger/src/index.ts";
 import { PurchaseError, type PaymentsService, type SandboxProvider } from "../../../packages/payments/src/index.ts";
@@ -23,6 +23,8 @@ export interface AppOptions {
   sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
   trustProxy?: boolean;
+  /** Registration allowances per hour (D-ENG-067): per address bucket (IPv6 counted by /64) and for the whole server. */
+  registerLimits?: { perAddress?: number; global?: number };
   now?: () => number;
 }
 
@@ -33,7 +35,8 @@ export function createApp(opts: AppOptions): RequestListener {
   const now = opts.now ?? Date.now;
   const hour = 3600_000;
   const limits = {
-    register: new RateLimiter(20, hour, now),       // per client address
+    register: new RateLimiter(opts.registerLimits?.perAddress ?? 20, hour, now),       // per client address bucket
+    registerAll: new RateLimiter(opts.registerLimits?.global ?? 200, hour, now),       // the whole server: a flood from many addresses cannot fill the database (PROPOSED number)
     loginIp: new RateLimiter(60, 15 * 60_000, now), // per client address
     loginEmail: new RateLimiter(10, 15 * 60_000, now), // per email: slows password guessing across addresses
     refresh: new RateLimiter(60, 15 * 60_000, now),
@@ -56,7 +59,7 @@ export function createApp(opts: AppOptions): RequestListener {
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const url = new URL(req.url ?? "/", "http://x");
     const route = `${req.method} ${url.pathname}`;
-    const ip = clientIp(req, opts.trustProxy ?? false);
+    const ip = clientAddress(req.headers, req.socket.remoteAddress, opts.trustProxy ?? false);
 
     switch (route) {
       case "GET /health": {
@@ -68,9 +71,10 @@ export function createApp(opts: AppOptions): RequestListener {
         }
       }
       case "POST /auth/register": {
-        limit(limits.register, ip);
+        limit(limits.register, addressBucket(ip));
+        limit(limits.registerAll, "all");
         const b = await body(req);
-        return send(res, 201, await accounts.register(b["email"], b["password"]));
+        return send(res, 201, await accounts.register(b["email"], b["password"], b["guest"] === true));
       }
       case "POST /auth/login": {
         limit(limits.loginIp, ip);
@@ -243,16 +247,6 @@ class HttpError extends Error {
 
 function limit(l: RateLimiter, key: string): void {
   if (!l.allow(key)) throw new HttpError(429, "rate_limited", "too many attempts, try again later");
-}
-
-function clientIp(req: IncomingMessage, trustProxy: boolean): string {
-  if (trustProxy) {
-    const cf = req.headers["cf-connecting-ip"];
-    if (typeof cf === "string" && cf) return cf;
-    const xff = req.headers["x-forwarded-for"];
-    if (typeof xff === "string" && xff) return xff.split(",")[0]!.trim();
-  }
-  return req.socket.remoteAddress ?? "unknown";
 }
 
 async function readRaw(req: IncomingMessage): Promise<Buffer> {

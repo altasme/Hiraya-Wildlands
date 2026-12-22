@@ -6,7 +6,7 @@ import { DUMMY_HASH_PROMISE, hashPassword, verifyPassword } from "./passwords.ts
 import {
   ACCESS_TTL_SECONDS, REFRESH_TTL_SECONDS, hashRefreshToken, newRefreshToken, signAccessToken, verifyAccessToken,
 } from "./tokens.ts";
-import { checkAppearance, checkPassword, checkTamerName, normalizeEmail, type Appearance, type NameRules } from "./validation.ts";
+import { checkAppearance, checkGuestEmail, checkPassword, checkTamerName, normalizeEmail, type Appearance, type NameRules } from "./validation.ts";
 
 export class AuthError extends Error {
   readonly code: string;
@@ -45,8 +45,9 @@ export class AccountsService {
     this.now = cfg.now ?? (() => new Date());
   }
 
-  async register(emailRaw: unknown, passwordRaw: unknown): Promise<TokenPair & { accountId: string }> {
+  async register(emailRaw: unknown, passwordRaw: unknown, guest = false): Promise<TokenPair & { accountId: string }> {
     const email = normalizeEmail(emailRaw);
+    checkGuestEmail(email, guest);
     const password = checkPassword(passwordRaw, email);
     const hash = await hashPassword(password);
     const client = await this.pool.connect();
@@ -54,7 +55,7 @@ export class AccountsService {
       await client.query("BEGIN");
       let id: string;
       try {
-        id = (await client.query<{ id: string }>("INSERT INTO accounts (email, password_hash) VALUES ($1, $2) RETURNING id", [email, hash])).rows[0]!.id;
+        id = (await client.query<{ id: string }>("INSERT INTO accounts (email, password_hash, is_guest) VALUES ($1, $2, $3) RETURNING id", [email, hash, guest])).rows[0]!.id;
       } catch (err) {
         if ((err as { code?: string }).code === "23505") throw new AuthError("email_taken", 409, "that email is already registered");
         throw err;
