@@ -204,6 +204,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0064 — 2026-12-22 — R-ENG-015: director did not approve L-1/L-3(a); revised overlap-free proposal v2 (D-DES-052)
+- Task: revise with six acceptance requirements; coordinate with ENG and ART; revised before/after models at both resolutions with worst-case Beasts
+- Changed: new `documentation/design/battlefield_pitch_proposal_v2.md`; `battlefield_pitch/` (pitch_v2.py, verify_render_v2.py, results v2/v2b, mockups_v2, mockups_v2b, .gitignore); v1 proposal marked superseded; `vs1_content_acceptance.md` row L-1, `decision_register.md`; decisions D-DES-052; two "From DES" lines (engineering.md, art.md) under D-DES-007
+- Evidence (independent mask test, all 512 combinations): 1920×1080 512/512 clean with stage scale k 0.70–1.0; phone 505/512 (rows .64/.58/.52; 7 duplicate-heavy parties unfit) or 512/512 (rows .56/.54/.52); the current rows give only 412/512 (phone) and 150/512 (desktop) at k=1. Costs: Front Beasts shown smaller (phone 20–30 %, desktop up to 30 %)
+- NOT done: any client change, real screenshots, device runs, ENG feasibility reply, ART visual review, decisions M-1…M-5; R-ENG-015 open
 ### H-DES-0063 — 2026-12-22 — R-ENG-015 Option 1 recorded; DES layout proposal with model evidence (D-DES-051)
 - Task: director "proceed with Option 1, subject to DES confirming the layout"; DES provides spacing, clearance rules, class confirmation, evidence, test matrix
 - Changed: new `documentation/design/battlefield_pitch_proposal.md`; `documentation/design/battlefield_pitch/` (pitch_model.py, pitch_requirements.py, render_mockups.py, pitch_results_v1.txt, mockups/ six JPEGs); `vs1_content_acceptance.md` (row L-1), `decision_register.md`, `battlefield_scale.md` (S2 pointer); decisions D-DES-051; one "From DES" line in `handoff/engineering.md` (D-DES-007)
