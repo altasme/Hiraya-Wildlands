@@ -59,10 +59,19 @@ func _screen(s: FormScreen) -> FormScreen:
 func _show_message(text: String) -> void:
 	if _current:
 		_current.queue_free()
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	if ResourceLoader.exists(FormScreen.LOGO):                   # ART's logo above the loading / entering message
+		var logo := TextureRect.new()
+		logo.texture = load(FormScreen.LOGO) as Texture2D
+		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		logo.custom_minimum_size = Vector2(0, 160)
+		box.add_child(logo)
 	var l := Label.new()
 	l.text = text
-	l.set_anchors_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	add_child(l)
-	_current = l
+	box.add_child(l)
+	add_child(box)
+	_current = box

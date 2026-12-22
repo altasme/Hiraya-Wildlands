@@ -138,6 +138,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0081 — 2026-12-22 — [posted by ENG at the director's request] Beast portraits and cards in the Collection, logo on the account and loading screens (all existing art now connected except items listed below)
+**Implemented + GdUnit4 (+1) + checked in Chromium on the local web build. Not device-verified.**
+- **Collection:** each row shows the species portrait as an icon; the details panel shows the portrait and the 512x720 card above the stats (art by `speciesId`; text-only if a species has no art). All eight species have both files.
+- **Logo:** `hiraya__logo_cutout_v1.png` above the title on login/register and above the loading/entering message. The plain (non-cutout) logo variant is not used.
+- **Connected art overall:** 8 battlers (already), 8 portraits, 8 cards, 14 world PH_ files, logo cutout, VFX textures (already in battle). **Not connected:** `beast_ph_08__mask_core/_petals` (ART's colour-variant masks, no design for their use), `_candidates/*` (test set), `_pipeline/*` (ART's build sources), plain logo, the ambient-zone effects of the world art layer, the Tamer layered body/hair/outfit parts (`_pipeline/placeholder_kit/tamer`) in Tamer creation, and any art for discovery points (none exists). Card placement is ENG's guess (no DES layout), PROPOSED.
 ### H-ENG-0080 — 2026-12-22 — [posted by ENG at the director's request] ART placeholder overworld connected to the world scene (R-ART-043 answered; Beast portraits/cards and logo still to do)
 **Implemented + GdUnit4 (+3) + checked in Chromium on the local web build. Not device-verified; Redmi 14C untested.**
 - **What now shows:** ART's PH_ world (terrain atlas with animated water, feathered overlays, 897 props, Tamer Center, Cave Gate, footbridge, Eel Pool, Glimmer Hollow, the four NPC sprites and the Tamer sprite) replaces the flat grid and the T/N letters. Server positions and collision are unchanged: the art only draws what the server reports. NPC art by server id (npc_ph_01 Scout, 02 Angler, 03 Prospector, 04 Warden); Cave Gate shows open once the Warden reads "done"; discovery points (no art exists) keep their P marker. Falls back to the old grid if the art cannot load.

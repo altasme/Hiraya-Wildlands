@@ -59,3 +59,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Browser journey (guest, world, encounter, battle, capture, Collection) | VS-1 browser prototype | **TESTED locally in Chromium against real services; NOT hosted; NOT device-verified (D-ENG-064)** |\n
 | Hosted staging URL (relay + R2) | VS-1 browser prototype | **TESTED on the hosted URL in Chromium; staging only; offline when the ENG container stops; NOT device-verified (D-ENG-065)** |
 | World art (PH_ overworld) in the world scene | VS-1 browser prototype | **IMPLEMENTED, checked in Chromium (local web build); ambient effects not done; NOT device-verified (D-ENG-066)** |\n
+| Beast portrait/card in Collection, logo on account screens | VS-1 browser prototype | **IMPLEMENTED, checked in Chromium (local); card placement PROPOSED; NOT device-verified (D-ENG-066)** |\n

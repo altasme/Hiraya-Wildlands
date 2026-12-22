@@ -128,3 +128,10 @@ func test_the_starter_is_marked_as_never_harvestable_and_other_beasts_are_not() 
 	scr.select("b")
 	await _settle()
 	assert_object(scr.find_child("StarterLock", true, false)).is_null()
+
+func test_species_art_exists_for_all_eight_and_is_null_for_unknown() -> void:
+	for i in range(1, 9):
+		var id := "beast_ph_0%d" % i
+		assert_object(CollectionScreen.species_art(id)).is_not_null()
+		assert_object(CollectionScreen.species_art(id, true)).is_not_null()
+	assert_object(CollectionScreen.species_art("beast_nope")).is_null()
