@@ -296,6 +296,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0079 — 2026-12-22 — E-1/E-2 recorded; KI-DES-051 decision pack (D-DES-068)
+- Changed: `data/regions/region_ph_01.json` (E-1: river zone minus bridge, DES-owned data under D-DES-069), `design/habitat_encounter_spec.md` (E-1, E-2 approved, verification), new `design/ki_des_051_decision_pack.md`; D-DES-068/069; R-ENG-029 verification request in engineering.md; KI-DES-051 note
+- Evidence: `validate:data` 65 files 0 errors; `habitatAt` check (987 river tiles, 0 bridge tiles in a habitat); core tests 26 pass; pack numbers from earlier DES simulations, no human playtest
+- NOT done: DD-2a…e await the director (not changed); DB-backed suite and live bridge step not run (HE-1 bridge part pending, ENG verifies); no ENG code or schema touched
+
 ### H-DES-0078 — 2026-12-22 — Habitat encounter follow-up: E-1…E-4, KI-DES-051 (D-DES-067)
 - Changed: `design/habitat_encounter_spec.md` (§8 labels, new §11–12), `design/ux/formation_setup.md` (two wording corrections plus note); D-DES-067; R-ENG-028 request and From-DES line in engineering.md; KI-DES-051 update
 - Evidence: docs only; DES seeded pity simulation (inline, results in §11); `validate:data`, `check_handoff`
