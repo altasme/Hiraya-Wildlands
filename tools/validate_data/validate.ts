@@ -81,6 +81,7 @@ const FILE_RULES: Record<string, Rule> = {
   "economy/taming.json": { schema: "economy.schema.json#/$defs/taming", ca: checkTaming },
   "economy/harvest.json": { schema: "economy.schema.json#/$defs/harvest", ca: checkHarvest },
   "economy/recovery.json": { schema: "economy.schema.json#/$defs/recovery" },
+  "economy/starter_kit.json": { schema: "economy.schema.json#/$defs/starter_kit" },
   "economy/withdrawal.json": { schema: "economy.schema.json#/$defs/withdrawal", ca: checkWithdrawal },
   "economy/conversion.json": { schema: "economy.schema.json#/$defs/conversion", warn: conversionNotice },
   "economy/referral.json": { schema: "economy.schema.json#/$defs/referral", ca: checkReferral, warn: referralNotice },

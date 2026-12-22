@@ -4,7 +4,7 @@ import pg from "pg";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
 import { CollectionService, FormationService, HarvestService, RecoveryService } from "../../../packages/collection/src/index.ts";
-import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadWorldData } from "../../../packages/data/src/index.ts";
+import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadStarterKit, loadWorldData } from "../../../packages/data/src/index.ts";
 import { PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
 
@@ -44,13 +44,15 @@ const accounts = new AccountsService(pool, {
 const providerName = process.env["PAYMENT_PROVIDER"] ?? "sandbox";
 const combat = loadCombatData(dataDir);
 const skus = loadSkuCatalog(dataDir);
+const starterKit = loadStarterKit(dataDir);   // null until DES supplies data/economy/starter_kit.json: then a starter grants the Beast only
+if (!starterKit) console.warn("api: no data/economy/starter_kit.json: a fulfilled starter purchase will not grant the starter kit");
 let payments: PaymentsService | undefined;
 let sandbox: SandboxProvider | undefined;
 if (providerName === "sandbox") {
   sandbox = new SandboxProvider(need("SANDBOX_WEBHOOK_SECRET"));
   payments = new PaymentsService({
     pool, providers: { sandbox }, activeProvider: "sandbox",
-    skus,
+    skus, starterKit,
     game: createGameCatalog(combat),   // real species data: starter picks and taming prices (ENG-015)
   });
 } else {
