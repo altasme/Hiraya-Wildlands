@@ -24,3 +24,6 @@ Purpose: one place where a blocker is named, owned and dated. **Each department 
 | DEP-19 | sandbox taming route for the Warden gate | director authorisation (conflicts with X-3), then ENG build | director | ENG, DES | open (`browser_first_rulings.md` §3) |
 | DEP-20 | browser build budget, hosting, iOS scope, tap-to-walk, single-thread export | BQ-1…BQ-5 | ENG, director | DES, ART | open |
 | DEP-21 | ENG confirmation of the PS-3 layout (collision, OPEN-2, load size) | confirmation list `browser_first_rulings.md` §1 | ENG | DES, ART | open |
+| DEP-22 | richer town design | ART visual proposal with footprint sheets (`art_first_town_assessment.md` §2) | ART | DES | not received |
+| DEP-23 | town scope | director answers Q1–Q6 of the assessment (content count, free block, Tamer Center position, ambient NPCs, services, region size) | director | ART, DES | open |
+| DEP-24 | server collision for water, obstacles and Tamer Center | DES writes `blocked` rects into region data after approval; ENG verifies | DES, ENG | ENG | not started (needs director approval of the layout) |
