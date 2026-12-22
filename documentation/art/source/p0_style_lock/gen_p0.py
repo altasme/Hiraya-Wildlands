@@ -23,7 +23,12 @@ P = {
 P["P0_HOME_R1"] = ("RETRY emphasis: the building is seen straight from the front, NOT from a corner and NOT rotated: its front wall faces the camera squarely, the left and right walls are not visible (or only a thin sliver of the side), "
                    "all horizontal wall and roof edges are parallel to the image's bottom edge, the flat roof top is seen from above as a flat rectangle, like a front-facing building in a classic side-on village game view tilted slightly down; this is NOT isometric and NOT a diagonal corner view. "
                    + P["P0_HOME"])
-SIZE = {"P0_HOME_R1": (1536, 1152), "P0_HOME": (1536, 1152), "P0_VEG": (1536, 1024), "P0_PROPS": (1536, 1024)}
+P["P0_HOME_R2"] = ("CAMERA CONVENTION (strict): the building is front-facing. The viewer sees the FRONT FACADE straight on: entrance, windows and balcony all face the viewer squarely, and NO side walls are visible at all. "
+                   "Above the facade the FLAT ROOF is seen from above at a steep angle as a clearly visible roof surface band across the top, about one quarter of the whole building height, with a low parapet rim along the front edge, a few solar panels and a rooftop unit lying on that surface. "
+                   "Horizontal edges are parallel to the image bottom, not diagonal. Not isometric, not a corner view. Rendering: matte hand-painted gouache-and-watercolour look with visible soft brush strokes and subtle paper-like texture, soft painted shading, "
+                   "NO glossy reflections, NO specular highlights, NO shiny glass, NO 3D render look, windows painted as simple soft warm glow with muted blue-grey frames. "
+                   + P["P0_HOME"])
+SIZE = {"P0_HOME_R2": (1536, 1152), "P0_HOME_R1": (1536, 1152), "P0_HOME": (1536, 1152), "P0_VEG": (1536, 1024), "P0_PROPS": (1536, 1024)}
 led = json.load(open("ledger.json")) if os.path.exists("ledger.json") else {"cap": CAP, "jobs": []}
 spent = sum(j.get("credits_debited", 0) for j in led["jobs"])
 for k in sys.argv[1:]:

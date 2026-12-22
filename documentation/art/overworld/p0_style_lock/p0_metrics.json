@@ -1,6 +1,10 @@
 {
  "cut_sizes_px": {
   "home": [
+   897,
+   877
+  ],
+  "home_r1_previous": [
    892,
    909
   ],
@@ -45,20 +49,25 @@
    698
   ],
   "home_alt": [
-   892,
-   909
+   897,
+   877
   ]
  },
  "logical_sizes_at_gameplay_scale": {
+  "home_r1_previous": {
+   "logical_w_px": 485,
+   "logical_h_px": 494,
+   "scale_vs_cut": 0.544
+  },
   "home": {
-   "logical_w_px": 382,
-   "logical_h_px": 389,
-   "scale_vs_cut": 0.428
+   "logical_w_px": 505,
+   "logical_h_px": 494,
+   "scale_vs_cut": 0.563
   },
   "home_alt": {
-   "logical_w_px": 488,
-   "logical_h_px": 497,
-   "scale_vs_cut": 0.547
+   "logical_w_px": 398,
+   "logical_h_px": 389,
+   "scale_vs_cut": 0.443
   },
   "tree": {
    "logical_w_px": 318,

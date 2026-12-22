@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0149 — 2026-12-22 — P0 building retry R2 under the clarified camera (credit 5 of 5; D-ART-082)
+- Generated `P0_HOME_R2` (front-facing, visible roof surface, matte painted). Regenerated gameplay-scale and line-up images with the existing tree and props; report Addendum A in `documentation/art/P0_STYLE_LOCK_REPORT_v1.md`. P0 cap reached (5/5); credits remaining about 131.
+- Findings: R2 clearly better than R1 on camera and gloss; still smooth-digital; believable door scale makes the home about 7.9x7.7 tiles (conflicts with the 5x3 ask, needs larger doors in prompts); tree/props need a scale pass. Not approved as style lock.
+- Not done: P1/P2/P3, import, integration, DES/ENG asks. Awaiting director review.
+
 ### H-ART-0148 — 2026-12-22 — P0 style lock executed (4 credits of cap 5; D-ART-081)
 - Director approved P0 only and corrected the camera (three-quarter top-down). Generated 3 samples plus 1 retry (the first home came back isometric and was rejected). Cut and composited at gameplay scale with placeholder Tamer reference. Report: `documentation/art/P0_STYLE_LOCK_REPORT_v1.md`; images `documentation/art/overworld/p0_style_lock/`; sources/scripts `documentation/art/source/p0_style_lock/`.
 - Findings: family coheres in light/palette; home is near front-on while props/tree are about 45 degrees; finish is glossy-digital; door looks short vs Tamer at the reference ratio; Tamer placeholder is a different style. Credits remaining about 132.
