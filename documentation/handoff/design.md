@@ -52,6 +52,9 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0068 — 2026-12-22 — [posted by ENG at the director's request] Five third-party Godot skills added for agents (director approved)
+- Copied unchanged into `.claude/skills/` from `EL4CTEO/godot-skills` (MIT, licence file included, source commit in `README_SOURCE.md`): `godot-testing-debug`, `godot-export-platforms`, `godot-ui`, `godot-performance`, `godot-gdscript`. Their Python/GDScript scripts were read first: they only call the local Godot binary, serve a local web page on 127.0.0.1 and delete their own temp file; no downloads.
+- They are agent guidance, not game code: no client, server, data or asset file changed and nothing was run. The GDD, decisions and CLAUDE.md still override them. Not evaluated in use yet; the other two skill repos were not added.
 ### H-ENG-0067 — 2026-12-22 — [posted by ENG at the director's request] R-ENG-016 applied: 24 DES-approved reason texts (director APPROVED; D-ENG-055)
 - **Approved and applied (verbatim from `reason_codes_r_eng_016.md`, D-DES-045):** 22 mapped codes (`blocked`, `occupied`, `out_of_bounds`, `gated`, `locked`, `done`, `in_battle`, `too_far`, `no_tamer`, `no_beasts`, `npc_unavailable`, `poi_unavailable`, `unknown_npc`, `unknown_poi`, `unknown_region`, `battle_in_progress`, `battle_not_started`, `battle_over`, `not_your_turn`, `invalid_battle`, `not_supported`, `unknown_position`), plus `cooldown` ("… in {t}." with the time, "… again later." without) and the nameless `beast_not_ready` line (#25): 24 texts. The 11 earlier codes and `network` are unchanged.
 - **`not_adjacent` (#4) HELD and unchanged:** not in the text table, log-only (`[reason] …`), neutral fallback "That did not work. Try again." Unknown codes also still fall back and are logged.
@@ -183,6 +186,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0062 — 2026-12-22 — External design reference material added (reference only)
+- Task: director "only take what you can use for DES" from four public game-design skill repositories
+- Changed: new `documentation/design/reference/external_skills/` (README, setcodes `game-designer` SKILL + 2 references, bindaksu `combat-designer` SKILL + genre-variants, MIT licences kept). Not installed as skills; no rule, value or decision changed
+- Not taken: the other two repositories (Game Forge conflicts with GDD v2 working agreement; awesome-gamedev is engine/ENG material, `card-game` skill may help ENG), and all monetization/LiveOps/real-time/engine content
+- Not done: line-by-line audit of the copied files
 ### H-DES-0061 — 2026-12-22 — B-3 protocol Option (a) recorded; DES mapping rule fixed; ART informed (D-DES-050)
 - Task: record the director's decision; define how DES maps free-text descriptions before any session; tell ART what to change in its pack
 - Changed: `documentation/design/b3_review_checklist.md` (protocol clarification and blind mapping rule), `vs1_content_acceptance.md` (change log); `documentation/handoff/art.md` (one "From DES" entry relaying the decision under D-DES-007; no other ART file); decisions D-DES-050; branch-only drafts
