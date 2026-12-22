@@ -28,12 +28,39 @@ Two director clarifications override every earlier line of this file that confli
 ### A.3 Conflicts and risks the director must see (nothing here is silently resolved)
 | # | Item | Why it matters |
 |--:|---|---|
-| X-1 | **GDD §4.6 and the approved ₱300 initial-Beast price are CLIENT-APPROVED.** A free starter changes a CA item. This is recorded as a DIRECTOR DECISION for the prototype; DES does not edit the CA value or the validator guard. | CLAUDE.md: CA items change only with client approval. Please confirm the client agrees, or mark the free starter as a prototype-only setting |
-| X-2 | GDD §12 says the initial Beast purchase qualifies for HIRAYA NETWORK commissions. A free grant creates **no commission**. | Referral income from every new account's first purchase disappears; the first commissionable purchase becomes the first taming |
-| X-3 | **Taming needs payment.** Taming is a PHP purchase and `payments_enabled` is off. With payments off the player can capture but never tame, so a party of three tamed Beasts is impossible. | Capability 4 needs the **sandbox payment provider enabled** in the test build (simulated money, banner shown). This is a feature-flag decision for the director (the client controls payment flags) |
-| X-4 | "Challenging NPC Tamers that **require** a three-Beast party": no rule requires three today (cap 3, no minimum). | PS-5: keep it advice (an info line and the Warden hint) or add a hard minimum of three tamed Beasts to challenge. DES does not invent the gate. Default used: advice only |
+| X-1 | **ANSWERED (D-DES-056): prototype-only free starter; the CA ₱300 price and documents are preserved.** (original text: GDD §4.6 and the approved ₱300 initial-Beast price are CLIENT-APPROVED.) A free starter changes a CA item. This is recorded as a DIRECTOR DECISION for the prototype; DES does not edit the CA value or the validator guard. | CLAUDE.md: CA items change only with client approval. Please confirm the client agrees, or mark the free starter as a prototype-only setting |
+| X-2 | **ANSWERED (D-DES-056): no commission from the free grant.** (GDD §12 says the initial Beast purchase qualifies for HIRAYA NETWORK commissions.) | Referral income from every new account's first purchase disappears; the first commissionable purchase becomes the first taming |
+| X-3 | **NOT AUTHORIZED; test-only approach in A2.1.** **Taming needs payment.** Taming is a PHP purchase and `payments_enabled` is off. With payments off the player can capture but never tame, so a party of three tamed Beasts is impossible. | Capability 4 needs the **sandbox payment provider enabled** in the test build (simulated money, banner shown). This is a feature-flag decision for the director (the client controls payment flags) |
+| X-4 | **ANSWERED (D-DES-056): no hard minimum; three is the recommended size.** | closed |
 | X-5 | What may happen to the starter other than harvest (release is TBD, Q-B2)? | Not specified. Default: the starter cannot be released in VS-1 (no release exists in VS-1). Confirm when Q-B2 is answered |
 | X-6 | Free starter plus 3 capsules and a potion from the kit | The kit stays as approved; its trigger changes (A.1 item 4) |
+
+## A2. DIRECTOR DECISIONS FOLLOWING D-DES-055 (D-DES-056; these override the conflicting lines above)
+| ID | Decision (DIRECTOR) | What it means here |
+|---|---|---|
+| **X-1** | **APPROVED for the playable prototype only:** one free starter (Sprigdeer, Mudhorn or Hoodfang). **Prototype-only configuration.** The client-approved ₱300 commercial starter price and its commercial documentation are **preserved**; the pricing model and the validator are **not** changed | Supersedes the wording in section A that reads as a replacement of the price. The ₱300 SKU (`sku_starter_beast`), `data/economy`, `ca_values.ts`, GDD §4.6 and the UX purchase documents stay exactly as they are and dormant. The free grant is a **separate server-side prototype switch** (suggested: a feature flag, for example `starter_free_grant`, controlled by the director, off in a commercial build). ENG names it. Switch ON: the free grant flow of A.1. Switch OFF: the existing ₱300 purchase flow, untouched |
+| **X-2** | **APPROVED:** the free starter grant generates **no** referral commission | The grant is not a purchase and not a qualifying transaction: no `purchases` row, no commission event, no referral ledger entry. Commission rules for qualifying transactions are unchanged. Test: after a free grant, referral tables are untouched |
+| **X-3** | **NOT AUTHORIZED YET.** Do **not** enable sandbox payments, shared payment settings or production payments. DES and ENG first clarify the taming cost (BC or PHP) and the exact transaction flow, and provide a **test-only** way to demonstrate taming without real money or enabling payment processing. No new economy rules, no free rewards | See A2.1 |
+| **X-4 / PS-5** | **APPROVED:** **no hard minimum of three tamed Beasts** to start an NPC Tamer challenge. Players may challenge with their battle-ready Beasts, subject to existing formation validation. Three remains the **recommended** party size | See A2.2. The "require" in the earlier clarification is read as "recommend" |
+Harvest restriction scope: `acquisition = starter_grant` only, as in section A. A starter obtained through the commercial purchase flow keeps the existing rules (GDD, unchanged); whether a purchased starter should also be non-harvestable is **OPEN (OPEN-3)** for the client and is not decided here.
+### A2.1 Taming cost and transaction flow (X-3): facts from GDD, data and code reading
+| Question | Answer (read from `GDD §4.5`, `data/economy/taming.json`, `ux/taming_purchase.md`, `server/packages/payments`; ENG to confirm) |
+|---|---|
+| Paid in BC or PHP? | **PHP** (CLIENT-APPROVED: Common ₱300, Rare ₱600, Epic ₱1,500 in this build's table; centavos in `taming.json`). BC is not involved and no BC ledger entry exists for taming |
+| Flow | (1) a `captured` Beast cannot battle (CA); (2) the client asks to tame, sending only the Beast and an idempotency key; (3) the server checks the `payments_enabled` flag, prices from rarity, inserts a `purchases` row (status `created`), opens a provider checkout; (4) the provider confirms through a signed webhook; (5) the server marks the purchase paid and sets the Beast `tamed` in one transaction; (6) the client polls and shows the result. With `payments_enabled` off, step 3 refuses with `payments_disabled` |
+| Consequence | With payments off, a captured Beast can never be tamed through the normal flow, so a player cannot reach a 3-Beast party. This is a prototype blocker for the **recommended** party size, no longer for challenging (X-4) |
+**Test-only approaches (PROPOSED by DES; nothing enabled, ENG decides and confirms feasibility):**
+| ID | Approach | Rules it must keep |
+|---|---|---|
+| T-1 | **Automated tests** exercise the real taming service against a test database with a fake in-memory payment provider; the flag is set on only inside the test, never in a shared or production setting | existing test practice; no player-facing change |
+| T-2 | **Demo fixture accounts:** a test-only command (refuses to run unless the environment is test, not reachable through any API, not part of the build a tester receives) creates accounts that already own N battle-ready Beasts so capability 4 can be demonstrated with a full party | writes `acquisition = test_fixture` (never `starter_grant`), **no** purchase, **no** BC, BE, PHP or referral ledger entry, **no** items or rewards beyond the Beasts listed; clearly named as test data; DES does not specify any player-visible equivalent |
+| T-3 | A director-controlled test-build waiver of the taming price | **Not proposed** by DES: it would be a new economy rule and a free reward, both forbidden here |
+DES recommends T-1 for correctness and T-2 for demonstrations. **OPEN-4:** ENG to confirm the exact flow above, the guard for T-2, and that no shared payment setting changes.
+### A2.2 NPC challenges with fewer than three Beasts (X-4)
+1. A challenge may start with any party that passes the existing formation validation (at least one active, battle-ready Beast; reason `no_active_beast` otherwise). No new minimum and no new reason code.
+2. **Fairness and consistency:** NPC rosters, levels and AI do **not** scale, change or help with party size (no loaners, no scaled Tamers; both were rejected, `tamer_gate_comparison.md`). Honest consequence from the simulations (KI-DES-044): at parity level a 1–2 Beast party loses nearly always against the Scout, Angler and Warden and a 3-Beast party wins about 47–83 %. DES keeps this: defeat costs nothing (return to the Tamer Center, nothing lost) and a retry is immediate. DES does not claim the fights are balanced for one Beast.
+3. **Advice text (PROPOSED, replaces H9 wording for the prototype):** "A Tamer brings up to 3 Beasts. Bringing 3 of your own is recommended; you can try with fewer. You cannot capture and you cannot flee. Losing costs nothing; try again."
+4. Acceptance: a one-Beast account can start and finish (win or lose) a Scout fight; a lost fight changes nothing but the attempt; no validation code refuses a 1- or 2-Beast party.
 
 ## 0. Findings the director must see first
 | # | Finding | Effect |
@@ -197,7 +224,7 @@ Everything above "yes" is a specification or a simulation. **No human play-test 
 |---|---|---|
 | PS-1 | ~~Three or four starters~~ **ANSWERED: three (D-DES-054)** | done |
 | PS-2 | ~~How a new player reaches three Beasts~~ **ANSWERED: acquire and tame two more, no loaners (D-DES-055)** | done |
-| PS-5 | Is a minimum of three tamed Beasts a hard gate for Tamer challenges, or advice only | advice only (no new rule invented) |
-| X-1 / X-3 | Client confirmation of the free starter (CA ₱300); enable sandbox payments in the test build so taming works | confirm both |
+| PS-5 | ~~hard gate or advice~~ **ANSWERED: advice only (D-DES-056)** | done |
+| X-1 / X-3 | ~~free starter~~ **APPROVED prototype-only**; ~~sandbox payments~~ **NOT AUTHORIZED**; test-only approach T-1/T-2 (A2.1) | ENG confirms OPEN-4 |
 | PS-3 | Adopt section 2 (hub rect, Tamer Center position, roads, signposts) as the VS-1 region layout | adopt |
 | PS-4 | Confirm that BC rewards stay out of the prototype | confirm |
