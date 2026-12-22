@@ -170,4 +170,5 @@ Close by appending `- [KI-…] closed — <how>`.
 
 - [KI-ENG-052] update 2026-12-22: live-server test of the starter flow PASSED after fixing a real idempotency-key bug (H-ENG-0062); ₱ glyph added to the font (H-ENG-0061, browser render still unchecked). Capture remains BLOCKED for a new account (starter kit grant unapproved, R-ENG-018).
 - [KI-ART-012] MAJOR [ART/DES/director] OPEN 2026-12-22 — Scalewall v2 reference (D-ART-045) keeps the approved dome-and-loop silhouette, so its overlap with approved Mudhorn is unchanged (0.610 / 0.620 / 0.624 against 0.599 / 0.617 / 0.632). Options and costs: `art/scalewall_v2_reference.md` §4 (leave and rely on colour and material 0; generation refinement 4 / 7 / 12 credits, unauthorised; manual paint-over 0 credits, needs approval; Mudhorn is not to change). Needs the director's choice and DES's answer to R-ART-027.
+- [KI-ART-012] update 2026-12-22 — director HOLD (D-ART-046): no option chosen, no credits, no paint-over; waiting for DES's answer to R-ART-027 (64 px gameplay criteria). Stays open.
 
