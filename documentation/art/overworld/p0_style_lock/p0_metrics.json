@@ -1,0 +1,127 @@
+{
+ "cut_sizes_px": {
+  "home": [
+   897,
+   877
+  ],
+  "home_r1_previous": [
+   892,
+   909
+  ],
+  "home_rejected_isometric": [
+   883,
+   971
+  ],
+  "tree": [
+   706,
+   896
+  ],
+  "shrub_blossom": [
+   348,
+   353
+  ],
+  "bush_berry": [
+   356,
+   313
+  ],
+  "grass_clump": [
+   336,
+   327
+  ],
+  "wildflowers": [
+   367,
+   339
+  ],
+  "lamp_post": [
+   320,
+   886
+  ],
+  "bench": [
+   513,
+   473
+  ],
+  "planter_box": [
+   543,
+   483
+  ],
+  "notice_board": [
+   422,
+   698
+  ],
+  "home_alt": [
+   897,
+   877
+  ]
+ },
+ "logical_sizes_at_gameplay_scale": {
+  "home_r1_previous": {
+   "logical_w_px": 485,
+   "logical_h_px": 494,
+   "scale_vs_cut": 0.544
+  },
+  "home": {
+   "logical_w_px": 505,
+   "logical_h_px": 494,
+   "scale_vs_cut": 0.563
+  },
+  "home_alt": {
+   "logical_w_px": 398,
+   "logical_h_px": 389,
+   "scale_vs_cut": 0.443
+  },
+  "tree": {
+   "logical_w_px": 318,
+   "logical_h_px": 403,
+   "scale_vs_cut": 0.45
+  },
+  "lamp_post": {
+   "logical_w_px": 88,
+   "logical_h_px": 245,
+   "scale_vs_cut": 0.276
+  },
+  "bench": {
+   "logical_w_px": 122,
+   "logical_h_px": 113,
+   "scale_vs_cut": 0.239
+  },
+  "planter_box": {
+   "logical_w_px": 101,
+   "logical_h_px": 90,
+   "scale_vs_cut": 0.186
+  },
+  "notice_board": {
+   "logical_w_px": 83,
+   "logical_h_px": 137,
+   "scale_vs_cut": 0.196
+  },
+  "shrub_blossom": {
+   "logical_w_px": 70,
+   "logical_h_px": 71,
+   "scale_vs_cut": 0.201
+  },
+  "bush_berry": {
+   "logical_w_px": 76,
+   "logical_h_px": 67,
+   "scale_vs_cut": 0.213
+  },
+  "grass_clump": {
+   "logical_w_px": 56,
+   "logical_h_px": 54,
+   "scale_vs_cut": 0.167
+  },
+  "wildflowers": {
+   "logical_w_px": 66,
+   "logical_h_px": 61,
+   "scale_vs_cut": 0.18
+  }
+ },
+ "tamer_frame_logical": [
+  96,
+  144
+ ],
+ "view_logical": [
+  1088,
+  576
+ ],
+ "draw_scale": 1.7647
+}

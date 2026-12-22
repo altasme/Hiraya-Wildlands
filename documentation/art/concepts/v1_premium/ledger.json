@@ -1,0 +1,94 @@
+{
+ "jobs": [
+  {
+   "key": "TC_A",
+   "job_id": "fec9c94c-16fa-48da-a12d-776162deca23",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_TC_A_fec9c9.png"
+  },
+  {
+   "key": "TC_B",
+   "job_id": "4f2103f9-420a-451c-9b94-011ff23f3e6b",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_TC_B_4f2103.png"
+  },
+  {
+   "key": "TC_C",
+   "job_id": "20278429-6b3b-4ee7-8267-29bd429a994f",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_TC_C_202784.png"
+  },
+  {
+   "key": "HUB",
+   "job_id": "cebf435a-134f-4e73-8c65-360be11628b6",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_HUB_cebf43.png"
+  },
+  {
+   "key": "FOREST",
+   "job_id": "e0653594-b3fa-44a5-bcd0-28aa04c8a090",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_FOREST_e06535.png"
+  },
+  {
+   "key": "RIVER",
+   "job_id": "8b8faddf-bb0a-4573-910f-e242a2c457c0",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_RIVER_8b8fad.png"
+  },
+  {
+   "key": "CAVE",
+   "job_id": "bcec7cd4-57ad-44ca-85ec-e0fafe992a40",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_CAVE_bcec7c.png"
+  },
+  {
+   "key": "GATE",
+   "job_id": "a8d1ed7f-2fe9-43d9-9709-fd7197152a35",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_GATE_a8d1ed.png"
+  },
+  {
+   "key": "HUB2",
+   "job_id": "9f971964-8a11-445d-b433-cd192fb666ec",
+   "w": 1536,
+   "h": 1024,
+   "status": "completed",
+   "credits_debited": 1,
+   "error": null,
+   "file": "raw_HUB2_9f9719.png"
+  }
+ ]
+}

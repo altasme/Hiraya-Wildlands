@@ -1,0 +1,37 @@
+{
+ "views_tested": 112,
+ "views_not_pixel_identical": 0,
+ "views_spanning_multiple_chunks": 112,
+ "max_chunks_touching_one_view": 6,
+ "walk_policies": [
+  {
+   "cache_cap_chunks": 6,
+   "prefetch_ring": 0,
+   "chunk_loads_over_24_steps": 10,
+   "peak_resident": 6,
+   "mb_loaded_rgb8": 26.7
+  },
+  {
+   "cache_cap_chunks": 6,
+   "prefetch_ring": 1,
+   "chunk_loads_over_24_steps": 236,
+   "peak_resident": 6,
+   "mb_loaded_rgb8": 640.3
+  },
+  {
+   "cache_cap_chunks": 8,
+   "prefetch_ring": 1,
+   "chunk_loads_over_24_steps": 85,
+   "peak_resident": 8,
+   "mb_loaded_rgb8": 224.4
+  },
+  {
+   "cache_cap_chunks": 10,
+   "prefetch_ring": 1,
+   "chunk_loads_over_24_steps": 10,
+   "peak_resident": 10,
+   "mb_loaded_rgb8": 26.7
+  }
+ ],
+ "full_slice_resident_rgb8_mb": 35.5
+}

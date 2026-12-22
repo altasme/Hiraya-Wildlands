@@ -21,7 +21,8 @@ export function startHealthServer(name: string, port: number, databaseUrl: strin
     }
     reply(res, 404, { error: "not_found" });
   });
-  server.listen(port, "0.0.0.0", () => console.log(`${name}: listening on :${port}`));
+  server.listen(port, process.env["BIND_HOST"] ?? "0.0.0.0", () =>   // BIND_HOST=127.0.0.1 for the local playtest package (D-ENG-071); default unchanged: containers need 0.0.0.0
+     console.log(`${name}: listening on :${port}`));
   // Stop accepting requests, then wait for the pool to finish closing its connections.
   const stop = async (): Promise<void> => {
     await new Promise<void>((resolve) => server.close(() => resolve()));

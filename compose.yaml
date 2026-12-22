@@ -1,5 +1,6 @@
 # Hiraya Wildlands server stack (ENG-004b). Secrets come from an uncommitted .env (see .env.example).
-# NOT yet started anywhere: the build container had no Docker daemon. Validated with `docker compose config` only.
+# First started and verified 2026-12-22 (D-ENG-069): see documentation/runbooks/staging_host.md. One compose project = one environment: staging and production are
+# separate hosts (or at least separate project names, volumes and .env files), never one shared database.
 name: hiraya
 
 services:
@@ -19,6 +20,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+    # No published port: only the other services on the compose network can reach the database.
 
   migrate:
     build: .
@@ -42,6 +44,12 @@ services:
       PAYMENT_PROVIDER: sandbox
       SANDBOX_WEBHOOK_SECRET: ${SANDBOX_WEBHOOK_SECRET:?set SANDBOX_WEBHOOK_SECRET in .env (16+ characters)}
       SANDBOX_PAYMENTS: ${SANDBOX_PAYMENTS:-0}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 15s
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -54,6 +62,12 @@ services:
       PORT: "3001"
       ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?set ACCESS_TOKEN_SECRET in .env (32+ characters)}
       DATABASE_URL: postgres://hiraya_app:${HIRAYA_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-hiraya}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 15s
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -68,10 +82,18 @@ services:
       - "443:443"
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${WEB_DIR:-./build/web}:/srv/web:ro      # the Godot Web export (deploy/stage_web.sh puts it here); swapped without restarting anything
       - caddy_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 4s
+      retries: 4
     depends_on:
-      - api
-      - realtime
+      api:
+        condition: service_healthy
+      realtime:
+        condition: service_healthy
 
 volumes:
   pgdata:

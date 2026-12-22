@@ -46,7 +46,7 @@ func test_the_battlefield_pitch_is_not_narrower_than_before_and_rows_keep_their_
 	var col: Dictionary = BattleScreen.LAYOUT.col
 	assert_bool(col.front < col.mid and col.mid < col.back).is_true()
 	assert_bool(col.mid - col.front >= 0.115 and col.back - col.mid >= 0.11).is_true()     # old pitch was 0.12 / 0.11; the stage edge bounds the rest
-	assert_bool(col.back <= 0.37).is_true()                                                # the widest Beast (Sailback, foot at 0.68) must stay on screen
+	assert_bool(col.back <= 0.42).is_true()                                                # was 0.37 (D-ENG-072 moved the group outwards): the widest Beast (Sailback, foot at 0.68) must still stay on screen; checked by arithmetic for the Back row, not yet by a 3-Beast screenshot
 	assert_float(BattleScreen.ROW_SCALE.front).is_equal(0.8)
 	assert_float(BattleScreen.ROW_SCALE.mid).is_equal(0.64)
 	assert_float(BattleScreen.ROW_SCALE.back).is_equal(0.52)                               # sizes unchanged

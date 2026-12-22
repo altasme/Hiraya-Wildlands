@@ -11,6 +11,8 @@ signal exited                                    # the player left (for tests an
 const VIEW_W := 17
 const VIEW_H := 9
 const TILE := 56                                  # fallback; the real tile size follows the viewport height (see _build)
+const STEP_GAP_MS := 260                          # >= 1000 / region movement.max_steps_per_second (4) with a little margin, so a held key is never refused as too_fast
+const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
 var api: Node                                    # ApiClient
@@ -29,6 +31,9 @@ var _pad: Control
 var _battle: BattleScreen
 var _collection: CollectionScreen                # the Collection list and Beast details, opened from the "Collection" button
 var _stepping := false                           # one step request at a time
+var _order: Array[String] = []                   # direction keys in the order they were pressed (last = wins), so a held key repeats steps (D-ENG-072)
+var _pad_dir := ""                               # the on-screen pad button currently held
+var _last_send_ms := -100000                     # when the last step request left; the next waits for STEP_GAP_MS (the server allows 4 steps a second)
 var _ready_once := false
 var _bg: ColorRect
 var _root: Control
@@ -137,7 +142,8 @@ func _build() -> void:
 		b.text = d.capitalize()
 		b.custom_minimum_size = Vector2(ui.tap_px() * 2.5, ui.button_h())
 		b.add_theme_font_size_override("font_size", ui.text_px())
-		b.pressed.connect(step.bind(d))
+		b.button_down.connect(func() -> void: _pad_dir = d)      # holding a pad button walks, like holding the key
+		b.button_up.connect(func() -> void: if _pad_dir == d: _pad_dir = "")
 		_pad.add_child(b)
 	_resume = Button.new()
 	_resume.name = "ResumeEncounter"
@@ -161,13 +167,43 @@ func _build() -> void:
 # ---- input ------------------------------------------------------------------------------------------------------------------------
 
 func _unhandled_key_input(e: InputEvent) -> void:
-	if not (e is InputEventKey and e.pressed and not e.echo):
+	if not (e is InputEventKey) or (e as InputEventKey).echo:
 		return
-	match (e as InputEventKey).keycode:
-		KEY_UP, KEY_W: step("up")
-		KEY_DOWN, KEY_S: step("down")
-		KEY_LEFT, KEY_A: step("left")
-		KEY_RIGHT, KEY_D: step("right")
+	var d: String = KEYS.get((e as InputEventKey).keycode, "")
+	if d == "":
+		return
+	_order.erase(d)
+	if e.pressed:
+		_order.append(d)
+		_walk_tick()                             # the first step leaves at once (when the gap allows), so a tap still moves one tile
+
+## The direction being held now, or "": the pad button, else the most recently pressed key that is still down (a key released while the window
+## had no focus must not walk forever).
+func held_dir() -> String:
+	if _pad_dir != "":
+		return _pad_dir
+	for i in range(_order.size() - 1, -1, -1):
+		var d := _order[i]
+		for k in KEYS:
+			if KEYS[k] == d and Input.is_key_pressed(k):
+				return d
+	return ""
+
+func _process(_dt: float) -> void:
+	_walk_tick()
+	if art != null and art.ok and art.animating() and _map != null and _map.is_visible_in_tree():
+		_map.queue_redraw()                      # the Tamer is sliding or a key is held: one redraw a frame until it stops (never from inside the draw call)
+
+## Walks while a direction is held: one request per STEP_GAP_MS, the next only after the server answered the last one (nothing is predicted).
+func _walk_tick() -> void:
+	var d := held_dir()
+	if art != null and art.ok:
+		art.set_input(d, Time.get_ticks_msec())
+	if d == "" or _stepping or _locked():
+		return
+	if Time.get_ticks_msec() - _last_send_ms < STEP_GAP_MS:
+		return
+	step(d)
 
 func _locked() -> bool:
 	return _battle != null or _collection != null or (flow != null and flow.screen != null)
@@ -191,6 +227,7 @@ func step(dir: String) -> void:
 	if _stepping or _locked():
 		return
 	_stepping = true
+	_last_send_ms = Time.get_ticks_msec()
 	var to: Vector2i = pos + DIRS[dir]
 	rt.move_step(to.x, to.y, "step")
 
@@ -310,8 +347,6 @@ func _draw_map() -> void:
 	var npcs: Array = snapshot.get("npcs", [])
 	if art != null and art.ok:
 		art.draw(_map, pos, Vector2i(VIEW_W, VIEW_H), float(tile), Time.get_ticks_msec() - _t0, npcs, WorldArt.gate_open(npcs))
-		if art.animating():
-			_map.queue_redraw.call_deferred()          # the Tamer is sliding one tile: redraw every frame until it stops
 	else:
 		for gy in VIEW_H:
 			for gx in VIEW_W:

@@ -67,7 +67,7 @@ const server = createServer(createApp({
   ...(process.env["SANDBOX_PAYMENTS"] === "1" && sandbox ? { sandbox } : {}),   // dev-only "pay" button
 }));
 const port = Number(process.env["PORT"] ?? 3000);
-server.listen(port, "0.0.0.0", () => console.log(`api: listening on :${port} (blocked names: ${blockedTerms.length})`));
+server.listen(port, process.env["BIND_HOST"] ?? "0.0.0.0", () => console.log(`api: listening on :${port} (blocked names: ${blockedTerms.length})`));
 const stop = () => server.close(() => void pool.end().then(() => process.exit(0)));
 process.on("SIGTERM", stop);
 process.on("SIGINT", stop);

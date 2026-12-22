@@ -364,7 +364,10 @@ func test_the_default_target_is_highlighted_and_moves_when_the_front_row_empties
 func test_the_environment_is_a_replaceable_asset_with_a_working_fallback() -> void:
 	var s := await _ready_screen(0.0, 0)
 	var env := s.find_child("Environment", true, false) as TextureRect
-	assert_bool(env.visible).is_false()                   # no environment file yet: the plain colour fallback
+	assert_bool(env.visible).is_true()                    # ART's Tier 0 forest backdrop is loaded from ENVIRONMENT_PATH (D-ENG-072)
+	assert_object(env.texture).is_not_null()
+	s.set_environment(null)
+	assert_bool(env.visible).is_false()                   # and without any texture the plain colour fallback still works
 	assert_that((s.find_child("Background", true, false) as ColorRect).color).is_equal(BattleScreen.FALLBACK_BG)
 	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
 	s.set_environment(ImageTexture.create_from_image(img))

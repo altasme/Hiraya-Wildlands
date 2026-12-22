@@ -1,0 +1,81 @@
+{
+ "beast_mean": {
+  "texture_midfreq_std": 11.19,
+  "mean_saturation_pct": 52.1,
+  "luma_p5": 40.75,
+  "luma_p95": 183.43,
+  "edge_darker_than_body": -15.93
+ },
+ "previous_environment_mean": {
+  "texture_midfreq_std": 10.36,
+  "mean_saturation_pct": 44.42,
+  "luma_p5": 49.11,
+  "luma_p95": 187.01,
+  "edge_darker_than_body": -3.9
+ },
+ "new_direction_test": {
+  "tree": {
+   "texture_midfreq_std": 9.88,
+   "mean_saturation_pct": 69.8,
+   "luma_p5": 30.3,
+   "luma_p95": 148.0,
+   "edge_vs_body": -14.8
+  },
+  "shrub": {
+   "texture_midfreq_std": 10.2,
+   "mean_saturation_pct": 63.9,
+   "luma_p5": 31.3,
+   "luma_p95": 198.3,
+   "edge_vs_body": -11.5
+  },
+  "lamp": {
+   "texture_midfreq_std": 12.27,
+   "mean_saturation_pct": 54.9,
+   "luma_p5": 36.0,
+   "luma_p95": 187.7,
+   "edge_vs_body": 4.4
+  },
+  "bench": {
+   "texture_midfreq_std": 10.09,
+   "mean_saturation_pct": 64.9,
+   "luma_p5": 40.7,
+   "luma_p95": 159.3,
+   "edge_vs_body": 1.5
+  },
+  "planter": {
+   "texture_midfreq_std": 10.65,
+   "mean_saturation_pct": 73.8,
+   "luma_p5": 37.0,
+   "luma_p95": 154.7,
+   "edge_vs_body": -6.3
+  },
+  "board": {
+   "texture_midfreq_std": 8.97,
+   "mean_saturation_pct": 68.4,
+   "luma_p5": 34.7,
+   "luma_p95": 151.0,
+   "edge_vs_body": -10.0
+  },
+  "sign": {
+   "texture_midfreq_std": 9.0,
+   "mean_saturation_pct": 71.4,
+   "luma_p5": 48.7,
+   "luma_p95": 138.7,
+   "edge_vs_body": -3.1
+  },
+  "home": {
+   "texture_midfreq_std": 14.49,
+   "mean_saturation_pct": 51.5,
+   "luma_p5": 39.7,
+   "luma_p95": 214.0,
+   "edge_vs_body": -12.0
+  }
+ },
+ "new_mean": {
+  "texture_midfreq_std": 10.69,
+  "mean_saturation_pct": 64.83,
+  "luma_p5": 37.3,
+  "luma_p95": 168.96,
+  "edge_vs_body": -6.47
+ }
+}

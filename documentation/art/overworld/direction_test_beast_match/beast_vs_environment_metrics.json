@@ -1,0 +1,132 @@
+{
+ "beasts": {
+  "beast_ph_01": {
+   "texture_midfreq_std": 8.74,
+   "mean_saturation_pct": 66.9,
+   "luma_p5": 44.7,
+   "luma_p95": 148.7,
+   "edge_darker_than_body": -9.1
+  },
+  "beast_ph_02": {
+   "texture_midfreq_std": 10.16,
+   "mean_saturation_pct": 67.9,
+   "luma_p5": 41.0,
+   "luma_p95": 164.3,
+   "edge_darker_than_body": -24.3
+  },
+  "beast_ph_03": {
+   "texture_midfreq_std": 9.04,
+   "mean_saturation_pct": 38.5,
+   "luma_p5": 26.3,
+   "luma_p95": 152.7,
+   "edge_darker_than_body": -17.2
+  },
+  "beast_ph_04": {
+   "texture_midfreq_std": 14.27,
+   "mean_saturation_pct": 54.0,
+   "luma_p5": 29.0,
+   "luma_p95": 186.3,
+   "edge_darker_than_body": -11.0
+  },
+  "beast_ph_05": {
+   "texture_midfreq_std": 14.82,
+   "mean_saturation_pct": 27.4,
+   "luma_p5": 50.0,
+   "luma_p95": 240.3,
+   "edge_darker_than_body": -22.1
+  },
+  "beast_ph_06": {
+   "texture_midfreq_std": 12.51,
+   "mean_saturation_pct": 42.0,
+   "luma_p5": 34.0,
+   "luma_p95": 184.7,
+   "edge_darker_than_body": -11.3
+  },
+  "beast_ph_07": {
+   "texture_midfreq_std": 10.27,
+   "mean_saturation_pct": 43.0,
+   "luma_p5": 50.0,
+   "luma_p95": 181.7,
+   "edge_darker_than_body": -18.4
+  },
+  "beast_ph_08": {
+   "texture_midfreq_std": 9.7,
+   "mean_saturation_pct": 77.1,
+   "luma_p5": 51.0,
+   "luma_p95": 208.7,
+   "edge_darker_than_body": -14.0
+  }
+ },
+ "environment": {
+  "home R2": {
+   "texture_midfreq_std": 11.02,
+   "mean_saturation_pct": 28.0,
+   "luma_p5": 64.0,
+   "luma_p95": 200.0,
+   "edge_darker_than_body": -1.1
+  },
+  "home P1a V1": {
+   "texture_midfreq_std": 12.85,
+   "mean_saturation_pct": 39.8,
+   "luma_p5": 52.3,
+   "luma_p95": 221.7,
+   "edge_darker_than_body": 5.4
+  },
+  "home P1a V2": {
+   "texture_midfreq_std": 13.54,
+   "mean_saturation_pct": 43.4,
+   "luma_p5": 37.3,
+   "luma_p95": 210.7,
+   "edge_darker_than_body": -25.1
+  },
+  "tree": {
+   "texture_midfreq_std": 7.94,
+   "mean_saturation_pct": 62.2,
+   "luma_p5": 43.3,
+   "luma_p95": 159.7,
+   "edge_darker_than_body": -0.3
+  },
+  "lamp post": {
+   "texture_midfreq_std": 10.44,
+   "mean_saturation_pct": 36.1,
+   "luma_p5": 49.0,
+   "luma_p95": 191.0,
+   "edge_darker_than_body": 0.7
+  },
+  "bench": {
+   "texture_midfreq_std": 8.78,
+   "mean_saturation_pct": 48.8,
+   "luma_p5": 45.3,
+   "luma_p95": 161.7,
+   "edge_darker_than_body": 3.6
+  },
+  "planter": {
+   "texture_midfreq_std": 10.42,
+   "mean_saturation_pct": 53.9,
+   "luma_p5": 51.0,
+   "luma_p95": 172.0,
+   "edge_darker_than_body": -7.1
+  },
+  "notice board": {
+   "texture_midfreq_std": 7.86,
+   "mean_saturation_pct": 43.2,
+   "luma_p5": 50.7,
+   "luma_p95": 179.3,
+   "edge_darker_than_body": -7.3
+  }
+ },
+ "beast_mean": {
+  "texture_midfreq_std": 11.19,
+  "mean_saturation_pct": 52.1,
+  "luma_p5": 40.75,
+  "luma_p95": 183.43,
+  "edge_darker_than_body": -15.93
+ },
+ "env_mean": {
+  "texture_midfreq_std": 10.36,
+  "mean_saturation_pct": 44.42,
+  "luma_p5": 49.11,
+  "luma_p95": 187.01,
+  "edge_darker_than_body": -3.9
+ }
+}

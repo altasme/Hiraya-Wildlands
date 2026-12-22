@@ -1,0 +1,127 @@
+{
+ "tile_wrap_seam_ratio_hv": {
+  "GRASS_A": [
+   1.12,
+   0.87
+  ],
+  "GRASS_B": [
+   0.91,
+   1.04
+  ],
+  "FOREST": [
+   1.19,
+   0.93
+  ],
+  "EARTH": [
+   1.0,
+   0.97
+  ],
+  "PAVER_A": [
+   2.73,
+   1.27
+  ]
+ },
+ "periodicity_32x20_tiles": {
+  "grass_single_tile_repeat": [
+   0.781,
+   [
+    896,
+    0
+   ]
+  ],
+  "grass_A_B_blended_field": [
+   0.262,
+   [
+    0,
+    704
+   ]
+  ],
+  "paver_single_tile_repeat_(running bond is periodic by nature; period 6.0 x 4.5 tiles)": [
+   0.885,
+   [
+    768,
+    0
+   ]
+  ]
+ },
+ "road_module_border_discontinuity_ratio": {
+  "borders": 98,
+  "mean": 0.56,
+  "max": 3.14
+ },
+ "greyscale_readability": {
+  "Tamer on pavers": {
+   "silhouette_edge_contrast_luma": 60.4,
+   "ground_local_detail_in_ring": 9.62,
+   "ratio": 6.3
+  },
+  "Beast 2": {
+   "silhouette_edge_contrast_luma": 17.1,
+   "ground_local_detail_in_ring": 11.42,
+   "ratio": 1.5
+  },
+  "Beast 1": {
+   "silhouette_edge_contrast_luma": 19.4,
+   "ground_local_detail_in_ring": 11.22,
+   "ratio": 1.7
+  },
+  "Beast 3": {
+   "silhouette_edge_contrast_luma": 4.6,
+   "ground_local_detail_in_ring": 12.91,
+   "ratio": 0.4
+  },
+  "Beast 4": {
+   "silhouette_edge_contrast_luma": 6.5,
+   "ground_local_detail_in_ring": 11.02,
+   "ratio": 0.6
+  }
+ },
+ "beast_mean_8_battlers": {
+  "sat": 52.1,
+  "luma": 39.4,
+  "p5": 15.4,
+  "p95": 76.5,
+  "warm_highlight_R_minus_B": 84.7,
+  "detail": 19.0
+ },
+ "ground_stats_at_gameplay_scale": {
+  "grass": {
+   "sat": 43.0,
+   "luma": 47.3,
+   "p5": 34.5,
+   "p95": 68.4,
+   "warm_highlight_R_minus_B": 66.4,
+   "detail": 11.63
+  },
+  "road_pavers": {
+   "sat": 37.6,
+   "luma": 66.3,
+   "p5": 48.0,
+   "p95": 76.4,
+   "warm_highlight_R_minus_B": 74.1,
+   "detail": 11.29
+  },
+  "earth": {
+   "sat": 45.1,
+   "luma": 45.7,
+   "p5": 37.0,
+   "p95": 54.8,
+   "warm_highlight_R_minus_B": 78.2,
+   "detail": 9.19
+  },
+  "forest": {
+   "sat": 45.7,
+   "luma": 37.0,
+   "p5": 26.8,
+   "p95": 52.0,
+   "warm_highlight_R_minus_B": 88.5,
+   "detail": 12.06
+  }
+ },
+ "ground_detail_vs_beast_detail_ratio": {
+  "grass": 0.61,
+  "road_pavers": 0.59,
+  "earth": 0.48,
+  "forest": 0.63
+ }
+}
