@@ -1,0 +1,1072 @@
+[
+{
+"path": "client/assets/_candidates/beast_ph_01/beast_ph_01__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 317,
+"h": 376,
+"mode": "RGBA",
+"bytes": 132283,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_01/beast_ph_01__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 548261,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_01/beast_ph_01__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 321518,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_02/beast_ph_02__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 539,
+"h": 436,
+"mode": "RGBA",
+"bytes": 354123,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_02/beast_ph_02__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 583676,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_02/beast_ph_02__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 403046,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_03/beast_ph_03__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 323,
+"h": 436,
+"mode": "RGBA",
+"bytes": 208085,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_03/beast_ph_03__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 574507,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_03/beast_ph_03__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 277559,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_04/beast_ph_04__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 533,
+"h": 376,
+"mode": "RGBA",
+"bytes": 228790,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_04/beast_ph_04__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 525636,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_04/beast_ph_04__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 255369,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_05/beast_ph_05__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 566,
+"h": 436,
+"mode": "RGBA",
+"bytes": 210563,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_05/beast_ph_05__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 512490,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_05/beast_ph_05__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 263091,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_06/beast_ph_06__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 602,
+"h": 436,
+"mode": "RGBA",
+"bytes": 410606,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_06/beast_ph_06__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 315221,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_06/beast_ph_06__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 339998,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_07/beast_ph_07__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 672,
+"h": 496,
+"mode": "RGBA",
+"bytes": 325804,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_07/beast_ph_07__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 230370,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_07/beast_ph_07__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 255109,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_08/beast_ph_08__battler_v2.png",
+"group": "candidate (not in game)",
+"w": 365,
+"h": 496,
+"mode": "RGBA",
+"bytes": 223727,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_08/beast_ph_08__card_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 547431,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_candidates/beast_ph_08/beast_ph_08__portrait_v2.png",
+"group": "candidate (not in game)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 287614,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_01/beast_ph_01__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 15799,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_01/beast_ph_01__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 152,
+"mode": "RGBA",
+"bytes": 11656,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_01/beast_ph_01__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12617,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_02/beast_ph_02__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 16250,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_02/beast_ph_02__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 274,
+"mode": "RGBA",
+"bytes": 16063,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_02/beast_ph_02__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 13063,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_03/beast_ph_03__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 16311,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_03/beast_ph_03__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 118,
+"mode": "RGBA",
+"bytes": 11879,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_03/beast_ph_03__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 13132,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_04/beast_ph_04__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 15259,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_04/beast_ph_04__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 226,
+"mode": "RGBA",
+"bytes": 13447,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_04/beast_ph_04__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12692,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_05/beast_ph_05__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 15022,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_05/beast_ph_05__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 191,
+"mode": "RGBA",
+"bytes": 16910,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_05/beast_ph_05__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12396,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_06/beast_ph_06__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 15900,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_06/beast_ph_06__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 334,
+"mode": "RGBA",
+"bytes": 19784,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_06/beast_ph_06__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 13055,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_07/beast_ph_07__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 15540,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_07/beast_ph_07__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 207,
+"mode": "RGBA",
+"bytes": 21024,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_07/beast_ph_07__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12724,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_08/beast_ph_08__card.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 16557,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_08/beast_ph_08__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 265,
+"mode": "RGBA",
+"bytes": 21019,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/beasts/beast_ph_08/beast_ph_08__portrait.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 13373,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/body/body_ph_a__down.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 448,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/body/body_ph_a__left.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 453,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/body/body_ph_a__right.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 451,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/body/body_ph_a__up.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 448,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/hair/hair_ph_a__down.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 246,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/hair/hair_ph_a__left.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 246,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/hair/hair_ph_a__right.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 246,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/hair/hair_ph_a__up.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 321,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/outfit/outfit_ph_a__down.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 622,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/outfit/outfit_ph_a__left.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 349,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/outfit/outfit_ph_a__right.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 640,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/tamer/outfit/outfit_ph_a__up.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 56,
+"h": 112,
+"mode": "RGBA",
+"bytes": 477,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_cave/hab_cave__ground_a.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12347,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_cave/hab_cave__ground_b.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12312,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_forest/hab_forest__ground_a.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12434,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_forest/hab_forest__ground_b.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 12398,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_river/hab_river__ground_a.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 11746,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/placeholder_kit/world/hab_river/hab_river__ground_b.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 11918,
+"import_file": true,
+"licence_row": false
+},
+{
+"path": "client/assets/_pipeline/rig_experiments/beast_ph_01/beast_ph_01__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 174,
+"mode": "RGBA",
+"bytes": 125787,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/_pipeline/rig_experiments/beast_ph_02/beast_ph_02__parts.png",
+"group": "pipeline/placeholder (not shipped)",
+"w": 1024,
+"h": 514,
+"mode": "RGBA",
+"bytes": 306658,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_01/beast_ph_01__battler.png",
+"group": "beasts",
+"w": 369,
+"h": 376,
+"mode": "RGBA",
+"bytes": 156158,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_01/beast_ph_01__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 772049,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_01/beast_ph_01__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 347086,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_02/beast_ph_02__battler.png",
+"group": "beasts",
+"w": 582,
+"h": 436,
+"mode": "RGBA",
+"bytes": 347563,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_02/beast_ph_02__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 770244,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_02/beast_ph_02__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 378752,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_03/beast_ph_03__battler.png",
+"group": "beasts",
+"w": 321,
+"h": 436,
+"mode": "RGBA",
+"bytes": 199618,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_03/beast_ph_03__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 777350,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_03/beast_ph_03__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 384059,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_04/beast_ph_04__battler.png",
+"group": "beasts",
+"w": 718,
+"h": 376,
+"mode": "RGBA",
+"bytes": 312126,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_04/beast_ph_04__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 779334,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_04/beast_ph_04__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 248295,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_05/beast_ph_05__battler.png",
+"group": "beasts",
+"w": 509,
+"h": 436,
+"mode": "RGBA",
+"bytes": 181048,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_05/beast_ph_05__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 769838,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_05/beast_ph_05__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 214728,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_06/beast_ph_06__battler.png",
+"group": "beasts",
+"w": 668,
+"h": 436,
+"mode": "RGBA",
+"bytes": 445293,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_06/beast_ph_06__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 783736,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_06/beast_ph_06__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 368689,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_07/beast_ph_07__battler.png",
+"group": "beasts",
+"w": 693,
+"h": 496,
+"mode": "RGBA",
+"bytes": 341296,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_07/beast_ph_07__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 760709,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_07/beast_ph_07__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 346770,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_08/beast_ph_08__battler.png",
+"group": "beasts",
+"w": 337,
+"h": 496,
+"mode": "RGBA",
+"bytes": 183680,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_08/beast_ph_08__card.png",
+"group": "beasts",
+"w": 512,
+"h": 720,
+"mode": "RGBA",
+"bytes": 770868,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_08/beast_ph_08__mask_core.png",
+"group": "beasts",
+"w": 337,
+"h": 496,
+"mode": "RGBA",
+"bytes": 4730,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_08/beast_ph_08__mask_petals.png",
+"group": "beasts",
+"w": 337,
+"h": 496,
+"mode": "RGBA",
+"bytes": 15305,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/beasts/beast_ph_08/beast_ph_08__portrait.png",
+"group": "beasts",
+"w": 512,
+"h": 512,
+"mode": "RGBA",
+"bytes": 309742,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/brand/hiraya__logo_cutout_v1.png",
+"group": "brand",
+"w": 1774,
+"h": 887,
+"mode": "RGBA",
+"bytes": 1568651,
+"import_file": false,
+"licence_row": true
+},
+{
+"path": "client/assets/brand/hiraya__logo_v1.png",
+"group": "brand",
+"w": 1774,
+"h": 887,
+"mode": "RGBA",
+"bytes": 1785191,
+"import_file": false,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_burst.png",
+"group": "vfx",
+"w": 256,
+"h": 256,
+"mode": "RGBA",
+"bytes": 17771,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_dust.png",
+"group": "vfx",
+"w": 192,
+"h": 192,
+"mode": "RGBA",
+"bytes": 15874,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_glow.png",
+"group": "vfx",
+"w": 256,
+"h": 256,
+"mode": "RGBA",
+"bytes": 11301,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_leaf.png",
+"group": "vfx",
+"w": 96,
+"h": 48,
+"mode": "RGBA",
+"bytes": 1154,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_ring.png",
+"group": "vfx",
+"w": 256,
+"h": 256,
+"mode": "RGBA",
+"bytes": 12535,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_ringground.png",
+"group": "vfx",
+"w": 256,
+"h": 256,
+"mode": "RGBA",
+"bytes": 28971,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_shield.png",
+"group": "vfx",
+"w": 192,
+"h": 224,
+"mode": "RGBA",
+"bytes": 8266,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_slash.png",
+"group": "vfx",
+"w": 256,
+"h": 128,
+"mode": "RGBA",
+"bytes": 3273,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_spark.png",
+"group": "vfx",
+"w": 256,
+"h": 256,
+"mode": "RGBA",
+"bytes": 4154,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_speck.png",
+"group": "vfx",
+"w": 64,
+"h": 64,
+"mode": "RGBA",
+"bytes": 1350,
+"import_file": true,
+"licence_row": true
+},
+{
+"path": "client/assets/vfx/textures/vfx_streak.png",
+"group": "vfx",
+"w": 256,
+"h": 64,
+"mode": "RGBA",
+"bytes": 1901,
+"import_file": true,
+"licence_row": true
+}
+]
