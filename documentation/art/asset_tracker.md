@@ -16,6 +16,7 @@ Credits are GameLabStudio credits (artwork 0.5 low / 1 standard). ₱ is the amo
 | Paint-over / manual artist | not budgeted | ₱0 | — | — | needs director approval |
 
 ## 2. Per-asset tracker
+> **Reconciliation note (H-ART-0085):** rows below were written for the rig pipeline and are kept as history. Beasts are **static battlers** (D-ART-015): the rig, parts and 6-clip columns no longer apply; the "awaiting director review (H-ART-0029)" state of `beast_ph_01` is superseded (the Beast art was approved and enhanced, D-ART-028..031); per-row credit figures are estimates and do **not** reconcile with the ledger (65 of 250 used, 185 left). The six-level status (specified, created, imported, integrated, reviewed, device-verified) is in `calibration_round2_reconciliation.md` §2 and the draft `handoff/art/status.md`.
 | Asset ID | Asset | Task | Status | Est. ops | Credits | ₱ | Op hrs | ART hrs | Manual work | License recorded |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---|
 | style_refs | Style reference set (palettes, light, Beast/env/UI samples) | ART-001 | SR-01…07 run (7 credits, results in `prompts/style_refs_results.md`); SR-08…20 not run | 20 | 0 | 0 | 0 | 0 | — | no |
