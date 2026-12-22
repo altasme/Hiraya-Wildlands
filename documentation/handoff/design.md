@@ -174,6 +174,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0058 — 2026-12-22 — B-3 reader-test ownership (ART) and DES review checklist (D-DES-049)
+- Task: record the director's assignment; define DES's review so the criteria stay fixed
+- Changed: new `documentation/design/b3_review_checklist.md`; `vs1_content_acceptance.md` (B-3 owner/status, change log); `art_requests_r_art_027_029_des_1_6.md` (pointer); decisions D-DES-049; branch-only drafts `handoff/des/des_to_art.md`
+- Verified: `validate:data` and `check_handoff` run before push. NOT done: ART's proof, the reader test and any DES review (nothing submitted yet); B-3 stays OPEN
+- Dependencies: ART (3 working days for the proof, then 2 for the test; ART confirms calendar dates), three independent readers, director review
 ### H-DES-0057 — 2026-12-22 — Director approval of R-ART-027 and DES-1…DES-6 recorded as proof requirements (D-DES-048)
 - Task: record the approvals; separate approved proof requirements from completed acceptance gates; keep B-3 OPEN; no ART/ENG file edits
 - Changed: decisions D-DES-048; `vs1_content_acceptance.md` (B-3 status text, new row K-6, change-log row); `art_requests_r_art_027_029_des_1_6.md` (status wording); `decision_register.md`
