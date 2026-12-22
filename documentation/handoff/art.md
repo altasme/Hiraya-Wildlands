@@ -144,6 +144,10 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0145 — 2026-12-22 — Full-map painted overworld proposal (docs only, 0 credits; Pass 2 of the tile correction cancelled by director)
+- Created `documentation/art/FULL_MAP_PAINTED_PROPOSAL_v1.md`: master-painting-sliced-into-chunks concept, layer split (what is baked vs sprite), collision/walkability preservation via a DES-derived paint guide, 128 px/tile recommendation with memory arithmetic, Godot reader plan (ENG, not requested), cost and risk, current-vs-painted comparison table, gated path. Figures in `documentation/art/overworld/full_map_proposal/` (baseline render, paint guide, chunk plan). Derived render files restored from git; nothing in `client/` changed.
+- Not done: any painted proof (needs generation), ENG request, Gate 0 scripts. Unknown: API inpaint/reference support, device texture limits ([VERIFY]).
+
 ### H-ART-0144 — 2026-12-22 — Visual correction proposal after director rejected Stage A look (0 credits, no generation)
 - Director feedback: mismatched assets, Tamer vs painted world, Tamer Center pasted-on, hub empty/paving-dominated, weak hierarchy, generic identity, judge at gameplay scale. Accepted. Created `documentation/art/VISUAL_CORRECTION_PROPOSAL_v1.md` (asset dispositions retain/revise/reduce/replace, one-language rules, Tamer Center and hub fixes, what needs new art) and 4 before/after renders in `documentation/art/overworld/correction_demo/` (real WorldArt, 17x9 view, 1:1).
 - Pipeline: `CORRECTION_DEMO=1` flag in `make_placeholder_world.py` (default off). Demo derived files restored from git; `client/assets/world` and `client/data` unchanged. ENG sync still on hold. Not done: any pass 2, new art, 2340x1080/device capture.
