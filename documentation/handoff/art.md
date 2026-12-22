@@ -116,6 +116,9 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0068 — 2026-12-22 — [posted by ENG at the director's request] Five third-party Godot skills added for agents (director approved)
+- Copied unchanged into `.claude/skills/` from `EL4CTEO/godot-skills` (MIT, licence file included, source commit in `README_SOURCE.md`): `godot-testing-debug`, `godot-export-platforms`, `godot-ui`, `godot-performance`, `godot-gdscript`. Their Python/GDScript scripts were read first: they only call the local Godot binary, serve a local web page on 127.0.0.1 and delete their own temp file; no downloads.
+- They are agent guidance, not game code: no client, server, data or asset file changed and nothing was run. The GDD, decisions and CLAUDE.md still override them. Not evaluated in use yet; the other two skill repos were not added.
 ### H-ENG-0067 — 2026-12-22 — [posted by ENG at the director's request] R-ENG-016 applied: 24 DES-approved reason texts (director APPROVED; D-ENG-055)
 - **Approved and applied (verbatim from `reason_codes_r_eng_016.md`, D-DES-045):** 22 mapped codes (`blocked`, `occupied`, `out_of_bounds`, `gated`, `locked`, `done`, `in_battle`, `too_far`, `no_tamer`, `no_beasts`, `npc_unavailable`, `poi_unavailable`, `unknown_npc`, `unknown_poi`, `unknown_region`, `battle_in_progress`, `battle_not_started`, `battle_over`, `not_your_turn`, `invalid_battle`, `not_supported`, `unknown_position`), plus `cooldown` ("… in {t}." with the time, "… again later." without) and the nameless `beast_not_ready` line (#25): 24 texts. The 11 earlier codes and `network` are unchanged.
 - **`not_adjacent` (#4) HELD and unchanged:** not in the text table, log-only (`[reason] …`), neutral fallback "That did not work. Try again." Unknown codes also still fall back and are logged.
@@ -370,6 +373,21 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0097 — 2026-12-22 — Scalewall final concept presentation (Candidate A + Face 2), 0 credits
+- Director: Face 2 selected; no further face generation; prepare final presentation (full-size with correct scaling, 64 px vs all eight, cut-out and edge inspection on game backgrounds, useful views, credit and status report); direction approved, not a production asset; review before the seven Beasts.
+- Changed (new files only): `concepts/beast_direction/scalewall_v3/final/` (full-res concept, M420 and L480 contract-size previews), `readability/make_scalewall_final_presentation.py` and outputs (`scalewall_final_*`), `scalewall_final_concept_presentation_v1.md`.
+- Credits: 0 this step; Scalewall total 5; **180 left**; ledger 250 / 70 used.
+- Evidence: body mass 0.955 x Mudhorn at M420 (size class counts full silhouette height; keep M recommended, DES owns it); 64 px overlap 0.515; 0 magenta edge pixels, 1 component; faint pale edge under toes on checker to re-check at production.
+- Not done: no front/rear views (generation needed; not authorised; not required for static battlers), no production files, no import or integration, no in-build or device check, reader test (B-3) blocked on testers, seven Beasts and VFX not started. Request for DES (to go on ART's own row only): add the Candidate A + Face 2 note to the Scalewall brief once the director approves the final concept.
+- Status: concept; asset levels Specified and Created only.
+
+### H-ART-0096 — 2026-12-22 — Scalewall Candidate A face refinement submitted (2 credits; concept only)
+- Director: up to 4 credits for the face; keep body, tail, stacks and silhouette, steel dominant, restrained burnt orange; reapply colour and edge treatment; submit full-size and 64 px comparisons vs Mudhorn and the other seven; no replacement, import, integration or seven-Beast work until review; B-3 open.
+- Credits: **2 spent (face 1, face 2), Scalewall total 5, 180 left**; ledger 250 / 70 used. Stopped at 2; 2 under the limit.
+- Changed (new files only): `concepts/beast_direction/scalewall_v3/` (`gen_scalewall_v3_face.py`, jobs, `rawface_1/2.png`, `refined_A_face1/2.png`, `refine_face.py`), `readability/make_scalewall_v3_face_review.py` and outputs (`scalewall_v3_face*`), `scalewall_v3_face_review_v1.md`.
+- Evidence: max 64 px silhouette overlap face 1 0.523, face 2 0.515 (approved 0.599, A before face 0.520); bright orange 0.2 to 0.3 %. ART recommends face 2 (PROPOSED).
+- Not done: no production battler/portrait/card, no import or integration, no in-engine or device check, reader test (B-3) still blocked on testers, seven Beasts and VFX not started.
 
 ### H-ART-0095 — 2026-12-22 — Scalewall Candidate A selected as direction; procedural refinement (orange, cut-out) done; face pass awaiting credit report (0 credits)
 - Director: Candidate A (Siege Engine) selected as the design direction, NOT an accepted production asset; refine orange, face, keep anatomy and silhouette, production-quality cut-out, final full-size and 64 px comparison against Mudhorn and the other seven; report credit expenditure before any further generation; originals unchanged; no VFX; B-3 open.
