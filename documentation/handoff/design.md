@@ -147,6 +147,7 @@
 - Task: director asked for the complete pack contents before deciding each item
 - Changed: documentation/design/director_review_pack_dr3_dr6.md (adds meanings and where shown for the 25 codes, setup/rule/validation for N1–N9, element/size/role and distinctions for the personalities, exact roster and brief before/after, owner split)
 - Verified: a script compared the pack with its sources: 25 reason-code messages, 9 scenarios, 8 personalities, 8 brief role lines, and the GDD, `vs1_art_counts.md` before-texts all match the files word for word; DES edits to apply: none yet
+- Defect found and fixed in the same task: my first expanded version overwrote DR-3 row 4 (`not_adjacent`) with an unrelated DR-6 line (a text-replace matched the wrong row). Re-verified by script: all 25 codes with their message, meaning and location equal `reason_codes_r_eng_016.md`; N1–N9 equal `vfx_fixture_scenarios.md`; N3 no longer names an undefined text group
 - Not done: no DR-3…DR-6 change applied or marked approved; migration unmerged; DD-1, DD-3…6, DR-8 on hold
 ### H-DES-0052 — 2026-12-22 — Director decisions D-DES-044 recorded; review pack DR-3…DR-6; starter-grant contract sent to ENG
 - Task: director "initial approval round": DR-1 approved, DR-7 Option A, starter grant approved (scope only), DR-8 HOLD, DD-1/DD-3…6 hold, DR-10 not merged, DR-3…DR-6 pending (submit exact text); update the register; send the contract to ENG for acknowledgment
