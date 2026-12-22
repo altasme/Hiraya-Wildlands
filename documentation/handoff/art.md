@@ -360,6 +360,13 @@
 - Next: ENG-009
 
 
+### H-ART-0093 — 2026-12-22 — Director assigns ART ownership of the B-3 reader test; blocker reported (0 credits)
+- Director: ART organises, conducts and documents the three-tester test (proof within 3 working days, test within 2 working days after; independent readers; raw results, conditions and screenshots for review); DES keeps the criteria; B-3 stays OPEN. Report blockers with a revised date instead of reducing scope.
+- Changed: `readability/r027_reader_test/` README (ownership and conflict note), `answer_sheet.csv` (added confidence and observer-note columns), new `session_record_template.md`. Proof itself was delivered in H-ART-0091 (inside the 3-day target).
+- **BLOCKER 1:** ART is an AI session and cannot recruit or sit with people. Three independent human testers and an observer must be supplied by the director's side; ART will prepare the sessions, supply the sheets and score and document the results. Revised date: the 2-working-day window starts the day testers are named. No result is claimed.
+- **BLOCKER 2 (conflict for director/DES):** "do not identify the two Beasts before testing" vs the naming step needed to answer "name the species". Options in the README. Not resolved by ART.
+- Not done: the test. B-3 OPEN. No credits, asset replacement or Beast redesign.
+
 ### H-ART-0092 — 2026-12-22 — DES-1..DES-6 card and dock interaction PROTOTYPE (browser; 0 credits; not integrated, not device-verified)
 - Director: implement the approved selection, inspection, expansion, collapse, protected-information, resting-card and guided-hint behaviour in a proof; keep 48 dp (117 canvas px); no combat rules; separate mockup / prototype / integrated / device evidence.
 - Changed (one file group, `art/ui/card_dock_proof_v1/`): `index.html` (prototype), `run_proof.cjs` (test run), `proof_results.json`, `card_names.json`, 9 screenshots, `README.md`. Option A sheet, the four reference cards and approved assets untouched.

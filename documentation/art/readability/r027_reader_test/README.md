@@ -1,5 +1,10 @@
 # R-ART-027 reader test pack (PREPARED, NOT CONDUCTED)
 
+**Ownership (director decision, 2026-12-22):** ART owns organising, conducting and documenting this test. Target: proof ready within 3 working days, test within 2 working days after. Testers must be independent (not involved in creating the Beast concepts). Record individual answers, accuracy, confidence and observed confusion (`answer_sheet.csv` columns and `session_record_template.md`).
+
+**OPEN CONFLICT (not resolved by ART):** the director says not to identify or explain the two Beasts before testing, yet "name the species" needs the testers to learn names. The familiarisation step below names all eight. Options for director/DES: (a) familiarise with the six other Beasts only, so Mudhorn and Scalewall are never named or shown before the test and testers answer free-text descriptions that DES maps to the species; (b) keep the full familiarisation sheet and record it as a deviation. ART will not run the test until this is decided.
+
+
 **Status: no tester has taken this test. No result exists. B-3 stays OPEN.** Source rule: DES answer to R-ART-027 (`documentation/design/art_requests_r_art_027_029_des_1_6.md`, director-approved): 3 testers, 64 px images of all 8 Beasts in random order on a neutral backdrop, each names the species; target: no confusion between Mudhorn and Scalewall in 3 of 3 testers. The pass rule is a DES proposal, unvalidated.
 ART cannot supply human testers. Nominate three people who have not seen the Beast art before (or note who has).
 ## Protocol (ART proposal; DES to confirm the familiarisation step)
