@@ -40,7 +40,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 |---|---|---|---|---|---|
 | B-1 | Each Beast can be met: wild (habitat) or POI | pools in `data/habitats`, `data/pois` | DES| D | **PASS** (01,02,03,08 forest; 04,05 river; 02,06,07 cave; 05, 07 also POI) |
 | B-2 | Each Beast has a battler, portrait and card image that pass `validate:assets` | `npm run validate:assets` | ART| P (r) | OPEN (ART reports all 8 built; not re-run) |
-| B-3 | Each Beast is distinguishable from every other at 64 px by silhouette plus value (greyscale) contrast and material (DES ruling 2026-12-22, PROPOSED, R-ART-027; no overlap number; a 3-tester reader test decides pairs above the approved Mudhorn/Scalewall overlap); element is read from the UI element cue, not body hue | ART review | ART| P (r) | OPEN |
+| B-3 | Each Beast is distinguishable from every other at 64 px by silhouette plus value (greyscale) contrast and material (DES ruling, **APPROVED by the director 2026-12-22 as the proof requirement**, R-ART-027, D-DES-048; no overlap number; a 3-tester reader test decides pairs above the approved Mudhorn/Scalewall overlap); element is read from the UI element cue, not body hue | ART review | ART| P (r) | **OPEN** (not accepted): needs ART's proof AND the three-tester Mudhorn-vs-Scalewall reader test completed and reviewed |
 | B-4 | Capture works on every species (chance 5–95 %, one roll) | server tests T-CAP-1…5 + one run per species | ENG| I (r) | OPEN |
 | B-5 | Taming creates a battle-ready Beast; price by rarity; sandbox only | payment tests + manual | ENG| I (r) | OPEN |
 | B-6 | Starters L1 can win early fights (S1) | engine measurement after the parity pass | DES| D | **PARTLY MET (simulation only)**: S-1/S-2 applied in `data/` (D-DES-041); engine shows a certain guided first win and 3–4 losses in the first ten for all starters (`starter_parity.md` §10). **Open:** ENG builds the guided fight and early band (`guided_first_battle_spec.md`); human playtest decides |
@@ -53,6 +53,7 @@ Severity of a failed MUST: S0 build unusable · S1 loop cannot finish · S2 wron
 | K-3 | Every card plays its clip/VFX; unknown effects never crash | `vfx_followthrough.md` T1–T8 | ENG/ART| I (partial) | PARTIAL (desktop approved conditionally; Android BLOCKED) |
 | K-4 | Combat rule vectors N1–N15 and D1–D7 pass | `combat_rules.md` §23/§25 | ENG| I (r) | OPEN (report states done; not re-run) |
 | K-5 | Capsule is "activated, not thrown" everywhere (strings, VFX) | grep + video | ENG| I (r) | OPEN (KI-DES-027 fixed in D-ENG-035; confirm) |
+| K-6 | Card dock interaction follows DES-1…DES-6 (tap selects, long-press inspects, expanded card never covers HP bar, row label, status chip, default-target marker or action bar, collapses during target choice, no covering of card information, 48 dp tap areas, no text target row on resting cards, resting content list; `art_requests_r_art_027_029_des_1_6.md`) | proof by ART, then device check | ART (proof), ENG (build) | D | **OPEN**: DES-1…6 are APPROVED UI behaviour requirements **for proof work only** (D-DES-048); no proof, build or device check exists; no combat rule is changed |
 
 ## D. World, habitats, NPCs, discovery, Tamer Center
 | ID | MUST | Check | Owner | Stage reached | Status |
@@ -121,3 +122,4 @@ The package is **ready for the dry run** when every MUST row is PASS or N/A and 
 |---|---|
 | 2026-12-21 | Created (D-DES-039); C-1…C-3, C-6, B-1, A-9, L-2/3 checked by DES |
 | 2026-12-22 | Added the "Stage reached" column and legend (defined / produced / integrated / playtest-ready, DR-1), rows G-1…G-3, T-3, T-4, S-4, R-1, R-2; "Trainer Center" renamed "Tamer Center" (director) |
+| 2026-12-22 | B-3 approved as the proof requirement but kept OPEN (needs ART's proof and the three-tester reader test); row K-6 added for DES-1…DES-6 (approved requirements for proof, gate OPEN); D-DES-048 |

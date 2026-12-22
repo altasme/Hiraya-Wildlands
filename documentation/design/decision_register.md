@@ -11,6 +11,8 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 | DR-8 | KI-DES-044 loaners | **HOLD** | nothing implemented; comparison and recommendation preserved | director |
 | DD-1, DD-3…DD-6 | BC economy and content decisions | **HOLD** | none | director |
 | DR-10 | Handoff migration | approved in principle; **not merged** | ENG updates and verifies `tools/check_handoff` for the new folders first | ENG, then director |
+| R-ART-027, DES-1…6 | B-3 criteria and card-dock interaction | **APPROVED as proof requirements (D-DES-048); NOT completed gates**; B-3 stays OPEN; no combat rule change | ART builds the proof; three-tester Mudhorn-vs-Scalewall reader test; ENG-1…5 and device measurements | ART, ENG, director |
+| D-DES-041 / N1 | guided first fight vs fixture scenario | D-DES-041 **approved for VS-1, preserved**; N1 pending only as a living-fixture scenario (D-DES-046) | independent review of N1 setup/assertions/recordings | director |
 | DR-3 | reason-code wording | **PARTIALLY APPROVED** (#1–3, #5–25, fallback, acceptance criteria); **#4 `not_adjacent` HELD**; Filipino TBD | ENG confirms whether `not_adjacent` is player-visible; then DES proposes non-blaming wording | ENG, DES |
 | DR-4 | living VFX scenarios | **PARTIALLY APPROVED** (N2–N9); **N1 HELD as a living-fixture scenario only** (setup, assertions, recordings and validation reviewed independently); **D-DES-041 guided first fight remains APPROVED for the VS-1 build, not withdrawn, scope not expanded** (D-DES-046) | frozen fixture unchanged | director |
 | DR-5 | **DECIDED/partly decided, see section 0** | | | |

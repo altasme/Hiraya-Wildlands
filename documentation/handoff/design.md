@@ -160,6 +160,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0057 — 2026-12-22 — Director approval of R-ART-027 and DES-1…DES-6 recorded as proof requirements (D-DES-048)
+- Task: record the approvals; separate approved proof requirements from completed acceptance gates; keep B-3 OPEN; no ART/ENG file edits
+- Changed: decisions D-DES-048; `vs1_content_acceptance.md` (B-3 status text, new row K-6, change-log row); `art_requests_r_art_027_029_des_1_6.md` (status wording); `decision_register.md`
+- Verified: `validate:data` 63 files, 0 errors, 5 intended warnings; `check_handoff` ok; no ART-owned, ENG or data file touched. NOT done: ART's proof, the three-tester reader test, any device check, ENG-1…5
+- Dependencies: ART (proof), ENG (ENG-1…5, Redmi 14C measurements), three testers for the reader test, director review of the test result
 ### H-DES-0056 — 2026-12-22 — Answers to R-ART-027, R-ART-028, R-ART-029 and DES-1…DES-6 (D-DES-047)
 - Task: director follow-up: explicit responses with decision, evidence, affected files, uncertainty
 - Changed: new `documentation/design/art_requests_r_art_027_029_des_1_6.md`; `beast_briefs/beast_ph_06.md` (D-ART-043 wording, colour rule, D-ART-045 reference note); `vs1_content_acceptance.md` B-3; decisions D-DES-047
