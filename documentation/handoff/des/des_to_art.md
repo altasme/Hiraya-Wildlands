@@ -23,8 +23,8 @@ Sender: DES. Updated 2026-12-22 at main 91eaa98. Receiver: ART acknowledges each
 | D2A-12 | **Decided (D-DES-043):** display name "Tamer Center" (matches D-ART-038); v1 name "Trainer Center" stays recorded; identifiers stay; client confirmation pending (KI-ART-005) | `calibration_round2_des.md` §9 | director: done |
 | D2A-13 | If loaners are approved (not approved today): a "Loaner" tag in the pre-battle and battle UI, Sailback/Scalewall as loaners | `design/tamer_gate_comparison.md` | DR-8 |
 
-## B2. Answered 2026-12-22 (D-DES-047): see `design/art_requests_r_art_027_029_des_1_6.md`
-R-ART-028 and R-ART-029 applied to `beast_ph_06.md`; R-ART-027 (B-3 criteria) and DES-1…DES-6 (card interaction) are DES rulings, **PROPOSED until the director confirms**; ART builds no proof from them before that.
+## B2. Answered 2026-12-22 (D-DES-047, approved D-DES-048): see `design/art_requests_r_art_027_029_des_1_6.md`
+R-ART-028 and R-ART-029 applied to `beast_ph_06.md`. **R-ART-027 (B-3 criteria) and DES-1…DES-6 (card interaction) are APPROVED as proof requirements** (not completed gates; no combat-rule change). ART may build the proof; **B-3 stays OPEN** until the proof exists and the three-tester Mudhorn-versus-Scalewall reader test is completed and reviewed. No credits, redesign or VFX expansion authorized.
 
 ## C. Unresolved / needs from ART
 | ID | Item |
