@@ -1,0 +1,63 @@
+PASS spawn (48,51) on 'S'  
+PASS Tamer Center entrance (46,50) on 'e'  
+PASS Scout (28,51) walkable and reachable (gate open)  26 steps
+PASS Prospector (52,30) walkable and reachable (gate open)  55 steps
+PASS Warden (47,26) walkable and reachable (gate open)  54 steps
+PASS Eel Pool (86,40) walkable and reachable (gate open)  57 steps
+PASS Angler (proposed) walkable and reachable (gate open)  24 steps
+PASS Glimmer Hollow (48,3) reachable open  78 steps
+PASS Glimmer Hollow unreachable with gate closed  
+PASS East bank (Eel Pool) not reachable if the bridge were removed  checked below
+PASS bridge is the only crossing: Eel Pool unreachable without bridge tiles  
+PASS bridge tiles  15 tiles x62-66 y54-56
+FAIL every walkable tile reachable from spawn (ambient NPC tiles blocked, gate open)  346 unreachable; x10-64
+PASS path spawn -> Tamer Center entrance: 3 steps (PROPOSED limit 6; current layout 3)  
+FAIL path spawn -> Cave Gate approach (47,25): 55 steps (PROPOSED limit 40; current layout 27)  OVER PROPOSED LIMIT
+PASS path spawn -> Scout: 26 steps (PROPOSED limit 30; current layout 20)  
+PASS path spawn -> bridge west end (61,55): 17 steps (PROPOSED limit 35; current layout 23)  
+PASS path spawn -> bridge east end (68,55): 24 steps (PROPOSED limit 47; current layout -)  
+PASS no tile belongs to two zones  []
+PASS hab_dense_forest walkable >= 70%  440/614 = 71.7%
+PASS hab_river_lake walkable >= 60%  442/709 = 62.3%
+INFO encounter-eligible walkable tiles (current layout: forest 853, river 603, cave 429)  {'hab_dense_forest': 440, 'hab_river_lake': 442, 'hab_cave': 429}
+PASS hub rectangle x40-55 y46-58 lies inside the no-encounter town frame  
+PASS spawn and Tamer Center entrance inside the town frame  
+PASS no bridge tile in a habitat zone  
+PASS Cave Gate and cave unchanged: cave zone only [33,0,30,24]  
+INFO road tiles inside habitat zones (still roll encounters)  80
+INFO walkable '.' tiles in no zone and outside the town frame (safe, no encounters)  270 e.g. x73-87 y60-68
+INFO nearest encounter tile of hab_dense_forest from spawn (current layout forest about 9)  32
+INFO nearest encounter tile of hab_river_lake from spawn (current layout forest about 9)  29
+INFO nearest encounter tile of hab_cave from spawn (current layout forest about 9)  57
+PASS DES exact rectangle cover equals blocked tiles  153 rects, 4508 tiles
+PASS BLD-01 Tamer Center: footprint [39, 42, 13, 8] blocked 104/104 (ART count 92, tile map may block the painted rectangle), door (46, 50) in-footprint opening=False; interaction tile (46, 50) walkable=True reachable=True (3 steps); sort origin (45.5,50.0)  
+PASS BLD-02 House A: footprint [28, 45, 4, 4] blocked 16/16 (ART count 15, tile map may block the painted rectangle), door (30, 49) in-footprint opening=False; interaction tile (30, 49) walkable=True reachable=True (32 steps); sort origin (30.1,49.5)  
+PASS BLD-03 House B: footprint [21, 47, 3, 5] blocked 13/15 (ART count 15, tile map may block the painted rectangle), door (22, 51) in-footprint opening=True; interaction tile (22, 51) walkable=True reachable=True (32 steps); sort origin (22.6,51.8)  
+PASS BLD-04 House C: footprint [31, 50, 5, 4] blocked 20/20 (ART count 17, tile map may block the painted rectangle), door (33, 54) in-footprint opening=False; interaction tile (33, 54) walkable=True reachable=True (18 steps); sort origin (34.0,54.0)  
+PASS BLD-05 Market shop: footprint [19, 52, 9, 6] blocked 51/54 (ART count 42, tile map may block the painted rectangle), door (23, 57) in-footprint opening=True; interaction tile (23, 57) walkable=True reachable=True (39 steps); sort origin (23.6,57.8)  
+FAIL BLD-06 Cafe: footprint [29, 55, 5, 5] blocked 23/25 (ART count 23, tile map may block the painted rectangle), door (32, 59) in-footprint opening=True; interaction tile (32, 59) walkable=True reachable=False (None steps); sort origin (31.5,60.0)  
+PASS BLD-07 Blue-awning stall: footprint [36, 57, 4, 1] blocked 4/4 (ART count 4, tile map may block the painted rectangle), door (38, 60) in-footprint opening=False; interaction tile (38, 60) walkable=True reachable=True (19 steps); sort origin (38.0,60.3)  
+PASS BLD-08 Notice kiosk: walkable structure (no blocked footprint); interaction tile (42, 60) walkable=True reachable=True (15 steps); sort origin (42.8,60.0)  
+PASS BLD-09 House D: footprint [55, 43, 5, 5] blocked 25/25 (ART count 21, tile map may block the painted rectangle), door (57, 48) in-footprint opening=False; interaction tile (57, 48) walkable=True reachable=True (12 steps); sort origin (57.8,48.5)  
+PASS BLD-10 House E: footprint [55, 50, 4, 4] blocked 16/16 (ART count 14, tile map may block the painted rectangle), door (55, 54) in-footprint opening=False; interaction tile (55, 54) walkable=True reachable=True (12 steps); sort origin (57.0,54.0)  
+PASS BLD-11 House F: footprint [53, 56, 6, 4] blocked 24/24 (ART count 23, tile map may block the painted rectangle), door (56, 60) in-footprint opening=False; interaction tile (56, 60) walkable=True reachable=True (23 steps); sort origin (56.3,60.5)  
+PASS BLD-12 Waterside hut (upper): footprint [68, 49, 3, 3] blocked 9/9 (ART count 8, tile map may block the painted rectangle), door (69, 52) in-footprint opening=False; interaction tile (69, 52) walkable=True reachable=True (28 steps); sort origin (69.8,52.5)  
+PASS BLD-13 Waterside hut (lower, by the dock): footprint [68, 60, 3, 3] blocked 8/9 (ART count 9, tile map may block the painted rectangle), door (69, 62) in-footprint opening=True; interaction tile (69, 62) walkable=True reachable=True (38 steps); sort origin (69.6,62.8)  
+PASS BLD-14 Wooden dock: walkable structure (no blocked footprint); interaction tile (67, 63) walkable=True reachable=True (35 steps); sort origin (66.2,64.5)  
+PASS BLD-15 Arched footbridge: walkable structure (no blocked footprint); interaction tile (61, 55) walkable=True reachable=True (17 steps); sort origin (64.7,56.8)  
+PASS NPC-01 tile (43, 51) on free ground ('.')  
+PASS NPC-02 tile (50, 54) on free ground ('.')  
+INFO NPC-03 tile (45, 56) already blocked ('T'): no extra collision (art-layer only)  
+PASS NPC-04 tile (55, 41) on free ground ('.')  
+FAIL NPC-05 tile (64, 54) on free ground ('B')  
+PASS NPC-06 tile (32, 60) on free ground ('.')  
+INFO NPC-07 tile (38, 59) already blocked ('T'): no extra collision (art-layer only)  
+PASS NPC-08 tile (37, 60) on free ground ('.')  
+PASS NPC-09 tile (64, 63) on free ground ('.')  
+FAIL no ambient NPC tile on a bridge deck  
+INFO Scout facing up: walkable tiles that trigger a sight challenge  0 []
+INFO Scout facing down: walkable tiles that trigger a sight challenge  7 [(28, 52), (28, 53), (28, 54), (28, 55), (28, 56), (29, 53), (29, 54)]
+INFO Scout facing left: walkable tiles that trigger a sight challenge  9 [(23, 51), (24, 49), (24, 50), (24, 51), (25, 50), (25, 51), (26, 50), (26, 51)]
+INFO Scout facing right: walkable tiles that trigger a sight challenge  0 []
+FAIL Scout (data facing 'right') can challenge on sight in this layout  if 0: the Scout never challenges on sight; facing needs a DES data decision
+RESULT 6 FAIL; DES cover 153 rects
