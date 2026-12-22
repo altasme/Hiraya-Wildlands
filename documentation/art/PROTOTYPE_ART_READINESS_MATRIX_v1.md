@@ -2,6 +2,8 @@
 
 Director direction 2026-12-22: a connected prototype with (1) pick 1 of 4 starter Beasts, (2) roam the first area, (3) wild habitat encounters and battles, (4) NPC Tamer battles. Sources reviewed: approved Beast files and manifest, Batch 1 candidates and manifest, ENG `vs1_playable_roadmap.md` and H-ENG-0069/0070, DES `vs1_region.md`, `vs1_art_counts.md`, `vs1_roster.md`, `vs1_first_session.md`, `data/` (habitats, NPCs, POIs, SKUs). **No credits spent or requested; no approved asset touched; no redesign, VFX or unrelated production.** Status words are kept apart: approved / produced (candidate or stand-in) / imported / integrated / visually reviewed / device-verified.
 
+> **RESOLVED (director, H-ART-0111): keep three starters. The fourth-starter analysis below is moot and kept as a record.**
+
 ## 0. Finding that needs a decision first: the data has THREE starters, the direction says FOUR
 DES roster, first-session flow, SKU comment and ENG's pick screen all say **pick 1 of 3** (Sprigdeer, Mudhorn, Hoodfang; D-23 / Q-B1, all forest Common). I found no decision for a fourth starter. ART will not invent one. The three are the approved Beasts 01, 02, 03 and need no new art. If a fourth is wanted, DES must name it (and re-run the starter parity, `starter_parity.md`). Art facts for that choice (64 px silhouette overlap with the trio, concept set; no thresholds adopted):
 | 4th candidate | Element, rarity, habitat | Max overlap with the three | Note |
