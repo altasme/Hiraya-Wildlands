@@ -1,0 +1,990 @@
+{
+ "scale_px_per_tile": 30.0,
+ "anchor_px": [
+  895.0,
+  395.0
+ ],
+ "anchor_tile": [
+  46.5,
+  50.0
+ ],
+ "objects": [
+  {
+   "id": "R01",
+   "name": "Tamer Center (main block and wings)",
+   "group": "landmark",
+   "cls": "3 service (DES fixed)",
+   "painted_tiles": [
+    38.7,
+    41.2,
+    52.3,
+    50.3
+   ],
+   "painted_size": [
+    13.7,
+    9.2
+   ],
+   "foot_est": [
+    38.7,
+    49.0,
+    52.3,
+    50.0
+   ],
+   "status": "ANCHOR",
+   "under": {
+    "free no-encounter ground": 9,
+    "Tamer Center footprint": 4,
+    "forest habitat": 2
+   },
+   "painted_over_road_tiles": 19,
+   "note": "dominant upper-centre landmark; the only service building"
+  },
+  {
+   "id": "R02",
+   "name": "Plaza medallion",
+   "group": "landmark",
+   "cls": "0 decorative inlay",
+   "painted_tiles": [
+    42.9,
+    52.0,
+    48.3,
+    54.5
+   ],
+   "painted_size": [
+    5.3,
+    2.5
+   ],
+   "foot_est": [
+    42.9,
+    53.5,
+    48.3,
+    54.5
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 14
+   },
+   "painted_over_road_tiles": 0,
+   "note": "circular medallion directly in front of the Tamer Center; reference draws it a tilted ellipse 5.3 tiles wide"
+  },
+  {
+   "id": "R03",
+   "name": "South entrance arch with banners",
+   "group": "landmark",
+   "cls": "0 decorative landmark",
+   "painted_tiles": [
+    42.5,
+    61.5,
+    49.7,
+    65.8
+   ],
+   "painted_size": [
+    7.2,
+    4.3
+   ],
+   "foot_est": [
+    42.5,
+    64.8,
+    49.7,
+    65.8
+   ],
+   "status": "OUTSIDE",
+   "under": {
+    " ": 16
+   },
+   "painted_over_road_tiles": 0,
+   "note": "prominent southern town entrance, path continues south"
+  },
+  {
+   "id": "R04",
+   "name": "Crystal monument in fenced circle",
+   "group": "landmark",
+   "cls": "0 decorative landmark",
+   "painted_tiles": [
+    19.7,
+    37.2,
+    28.3,
+    43.2
+   ],
+   "painted_size": [
+    8.7,
+    6.0
+   ],
+   "foot_est": [
+    19.7,
+    40.8,
+    28.3,
+    41.8
+   ],
+   "status": "HABITAT",
+   "under": {
+    "forest habitat (tree block)": 16,
+    "forest habitat": 4
+   },
+   "painted_over_road_tiles": 0,
+   "note": "upper-left; no function; wording avoids religious reading (PH_ name)"
+  },
+  {
+   "id": "R05",
+   "name": "Cave entrance",
+   "group": "landmark",
+   "cls": "0 decorative (DES has the real Cave Gate elsewhere)",
+   "painted_tiles": [
+    65.5,
+    37.5,
+    68.8,
+    40.8
+   ],
+   "painted_size": [
+    3.3,
+    3.3
+   ],
+   "foot_est": [
+    65.5,
+    39.8,
+    68.8,
+    40.8
+   ],
+   "status": "HABITAT",
+   "under": {
+    "river habitat (bank)": 4,
+    "river water": 4
+   },
+   "painted_over_road_tiles": 0,
+   "note": "upper-right rock arch with emblem"
+  },
+  {
+   "id": "R06",
+   "name": "Waterfall upper",
+   "group": "water",
+   "cls": "river art",
+   "painted_tiles": [
+    66.7,
+    43.2,
+    70.0,
+    46.8
+   ],
+   "painted_size": [
+    3.3,
+    3.7
+   ],
+   "foot_est": [
+    66.7,
+    45.8,
+    70.0,
+    46.8
+   ],
+   "status": "ZONE",
+   "under": {
+    "DES bridge": 8
+   },
+   "painted_over_road_tiles": 0,
+   "note": "river feature"
+  },
+  {
+   "id": "R07",
+   "name": "Waterfall lower",
+   "group": "water",
+   "cls": "river art",
+   "painted_tiles": [
+    63.2,
+    48.3,
+    66.7,
+    51.7
+   ],
+   "painted_size": [
+    3.5,
+    3.3
+   ],
+   "foot_est": [
+    63.2,
+    50.7,
+    66.7,
+    51.7
+   ],
+   "status": "ZONE",
+   "under": {
+    "river habitat (bank)": 2,
+    "river water": 6
+   },
+   "painted_over_road_tiles": 1,
+   "note": "river feature"
+  },
+  {
+   "id": "R08",
+   "name": "Footbridge",
+   "group": "water",
+   "cls": "DES bridge (B)",
+   "painted_tiles": [
+    61.3,
+    53.5,
+    68.0,
+    56.8
+   ],
+   "painted_size": [
+    6.7,
+    3.3
+   ],
+   "foot_est": [
+    61.3,
+    55.8,
+    68.0,
+    56.8
+   ],
+   "status": "ZONE",
+   "under": {
+    "river habitat (bank)": 4,
+    "river water": 10
+   },
+   "painted_over_road_tiles": 0,
+   "note": "arched wooden bridge, walkers"
+  },
+  {
+   "id": "R09",
+   "name": "Waterside hut upper (blue roof)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    68.2,
+    49.0,
+    71.5,
+    52.5
+   ],
+   "painted_size": [
+    3.3,
+    3.5
+   ],
+   "foot_est": [
+    68.2,
+    50.5,
+    71.5,
+    52.5
+   ],
+   "status": "HABITAT",
+   "under": {
+    "river habitat (bank)": 3,
+    "river water": 9
+   },
+   "painted_over_road_tiles": 0,
+   "note": "beside waterfall"
+  },
+  {
+   "id": "R10",
+   "name": "Waterside hut lower (blue roof) and dock",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    63.3,
+    59.7,
+    71.3,
+    64.5
+   ],
+   "painted_size": [
+    8.0,
+    4.8
+   ],
+   "foot_est": [
+    63.3,
+    60.8,
+    71.3,
+    62.8
+   ],
+   "status": "HABITAT",
+   "under": {
+    "free no-encounter ground": 8,
+    "river water": 19
+   },
+   "painted_over_road_tiles": 0,
+   "note": "dock with fisher, barrel"
+  },
+  {
+   "id": "R11",
+   "name": "Upper-left house A (balcony)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    27.7,
+    44.3,
+    32.5,
+    49.5
+   ],
+   "painted_size": [
+    4.8,
+    5.2
+   ],
+   "foot_est": [
+    27.7,
+    47.5,
+    32.5,
+    49.5
+   ],
+   "status": "HARD",
+   "under": {
+    "DES road": 2,
+    "forest habitat": 16
+   },
+   "painted_over_road_tiles": 2,
+   "note": "left cluster"
+  },
+  {
+   "id": "R12",
+   "name": "Left house B (tall narrow)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    20.7,
+    46.8,
+    24.5,
+    51.8
+   ],
+   "painted_size": [
+    3.8,
+    5.0
+   ],
+   "foot_est": [
+    20.7,
+    49.8,
+    24.5,
+    51.8
+   ],
+   "status": "HARD",
+   "under": {
+    "DES road": 8,
+    "forest habitat": 7
+   },
+   "painted_over_road_tiles": 20,
+   "note": "left cluster"
+  },
+  {
+   "id": "R13",
+   "name": "Left house C (flat roof, door right)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    31.5,
+    49.5,
+    36.5,
+    54.0
+   ],
+   "painted_size": [
+    5.0,
+    4.5
+   ],
+   "foot_est": [
+    31.5,
+    52.0,
+    36.5,
+    54.0
+   ],
+   "status": "HARD",
+   "under": {
+    "DES road": 10,
+    "forest habitat": 2
+   },
+   "painted_over_road_tiles": 21,
+   "note": "left cluster"
+  },
+  {
+   "id": "R14",
+   "name": "Left market with awning and produce",
+   "group": "building",
+   "cls": "0 decorative (looks like a shop, no service)",
+   "painted_tiles": [
+    19.3,
+    52.0,
+    27.8,
+    57.8
+   ],
+   "painted_size": [
+    8.5,
+    5.8
+   ],
+   "foot_est": [
+    19.3,
+    55.8,
+    27.8,
+    57.8
+   ],
+   "status": "HABITAT",
+   "under": {
+    "forest habitat (tree block)": 6,
+    "forest habitat": 21
+   },
+   "painted_over_road_tiles": 1,
+   "note": "left cluster, hex emblem"
+  },
+  {
+   "id": "R15",
+   "name": "Cafe with terrace and tables",
+   "group": "building",
+   "cls": "0 decorative (set dressing)",
+   "painted_tiles": [
+    25.7,
+    54.7,
+    33.8,
+    61.3
+   ],
+   "painted_size": [
+    8.2,
+    6.7
+   ],
+   "foot_est": [
+    25.7,
+    58.2,
+    33.8,
+    60.2
+   ],
+   "status": "HABITAT",
+   "under": {
+    "forest habitat (tree block)": 4,
+    "forest habitat": 23
+   },
+   "painted_over_road_tiles": 0,
+   "note": "left cluster, tables and umbrellas"
+  },
+  {
+   "id": "R16",
+   "name": "Blue-awning market stall",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    35.9,
+    56.8,
+    40.2,
+    60.3
+   ],
+   "painted_size": [
+    4.2,
+    3.5
+   ],
+   "foot_est": [
+    35.9,
+    58.3,
+    40.2,
+    60.3
+   ],
+   "status": "HABITAT",
+   "under": {
+    "free no-encounter ground": 3,
+    "forest habitat (tree block)": 8,
+    "forest habitat": 7
+   },
+   "painted_over_road_tiles": 0,
+   "note": "small market stall beside the plaza"
+  },
+  {
+   "id": "R17",
+   "name": "Notice-board kiosk",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    41.3,
+    57.2,
+    44.3,
+    60.0
+   ],
+   "painted_size": [
+    3.0,
+    2.8
+   ],
+   "foot_est": [
+    41.3,
+    58.0,
+    44.3,
+    60.0
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 8
+   },
+   "painted_over_road_tiles": 0,
+   "note": "amenity, text unapproved"
+  },
+  {
+   "id": "R18",
+   "name": "Right house upper (balcony)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    55.0,
+    43.0,
+    60.5,
+    48.5
+   ],
+   "painted_size": [
+    5.5,
+    5.5
+   ],
+   "foot_est": [
+    55.0,
+    46.5,
+    60.5,
+    48.5
+   ],
+   "status": "HARD",
+   "under": {
+    "free no-encounter ground": 6,
+    "DES road": 12
+   },
+   "painted_over_road_tiles": 12,
+   "note": "right cluster"
+  },
+  {
+   "id": "R19",
+   "name": "Right house middle",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    54.7,
+    49.5,
+    59.3,
+    54.0
+   ],
+   "painted_size": [
+    4.7,
+    4.5
+   ],
+   "foot_est": [
+    54.7,
+    52.0,
+    59.3,
+    54.0
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 12
+   },
+   "painted_over_road_tiles": 15,
+   "note": "right cluster"
+  },
+  {
+   "id": "R20",
+   "name": "Right house lower (with bicycle)",
+   "group": "building",
+   "cls": "0 decorative",
+   "painted_tiles": [
+    53.3,
+    55.5,
+    59.3,
+    61.0
+   ],
+   "painted_size": [
+    6.0,
+    5.5
+   ],
+   "foot_est": [
+    53.3,
+    58.5,
+    59.3,
+    60.5
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 21
+   },
+   "painted_over_road_tiles": 0,
+   "note": "right cluster"
+  },
+  {
+   "id": "R21",
+   "name": "Lamp NW of plaza",
+   "group": "prop",
+   "cls": "0 decorative lamp with banner",
+   "painted_tiles": [
+    38.3,
+    47.8,
+    39.7,
+    52.6
+   ],
+   "painted_size": [
+    1.3,
+    4.7
+   ],
+   "foot_est": [
+    38.3,
+    51.6,
+    39.7,
+    52.6
+   ],
+   "status": "HARD",
+   "under": {
+    "DES road": 1
+   },
+   "painted_over_road_tiles": 3,
+   "note": "six lamps frame the plaza"
+  },
+  {
+   "id": "R22",
+   "name": "Lamp NE of plaza",
+   "group": "prop",
+   "cls": "0 decorative lamp",
+   "painted_tiles": [
+    51.3,
+    47.8,
+    53.3,
+    52.7
+   ],
+   "painted_size": [
+    2.0,
+    4.8
+   ],
+   "foot_est": [
+    51.3,
+    51.7,
+    53.3,
+    52.7
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 6
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R23",
+   "name": "Lamp W of medallion",
+   "group": "prop",
+   "cls": "0 decorative lamp",
+   "painted_tiles": [
+    40.0,
+    53.0,
+    41.5,
+    58.2
+   ],
+   "painted_size": [
+    1.5,
+    5.2
+   ],
+   "foot_est": [
+    40.0,
+    57.2,
+    41.5,
+    58.2
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 4
+   },
+   "painted_over_road_tiles": 2,
+   "note": ""
+  },
+  {
+   "id": "R24",
+   "name": "Lamp E of medallion",
+   "group": "prop",
+   "cls": "0 decorative lamp",
+   "painted_tiles": [
+    51.0,
+    53.2,
+    52.7,
+    58.0
+   ],
+   "painted_size": [
+    1.7,
+    4.8
+   ],
+   "foot_est": [
+    51.0,
+    57.0,
+    52.7,
+    58.0
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 2
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R25",
+   "name": "Lamp SW",
+   "group": "prop",
+   "cls": "0 decorative lamp",
+   "painted_tiles": [
+    41.0,
+    59.7,
+    42.5,
+    64.0
+   ],
+   "painted_size": [
+    1.5,
+    4.3
+   ],
+   "foot_est": [
+    41.0,
+    63.0,
+    42.5,
+    64.0
+   ],
+   "status": "OUTSIDE",
+   "under": {
+    "cliff/rock wall": 2
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R26",
+   "name": "Lamp SE",
+   "group": "prop",
+   "cls": "0 decorative lamp",
+   "painted_tiles": [
+    49.7,
+    59.7,
+    51.7,
+    63.9
+   ],
+   "painted_size": [
+    2.0,
+    4.2
+   ],
+   "foot_est": [
+    49.7,
+    62.9,
+    51.7,
+    63.9
+   ],
+   "status": "OUTSIDE",
+   "under": {
+    "cliff/rock wall": 3,
+    "free no-encounter ground": 3
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R27",
+   "name": "Bench in planted island",
+   "group": "prop",
+   "cls": "0 decorative bench",
+   "painted_tiles": [
+    47.5,
+    56.5,
+    51.5,
+    59.7
+   ],
+   "painted_size": [
+    4.0,
+    3.2
+   ],
+   "foot_est": [
+    47.5,
+    58.2,
+    51.5,
+    59.2
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 10
+   },
+   "painted_over_road_tiles": 0,
+   "note": "east of the medallion"
+  },
+  {
+   "id": "R28",
+   "name": "Bench north (on the north path)",
+   "group": "prop",
+   "cls": "0 decorative bench",
+   "painted_tiles": [
+    42.9,
+    38.9,
+    45.5,
+    40.4
+   ],
+   "painted_size": [
+    2.6,
+    1.5
+   ],
+   "foot_est": [
+    42.9,
+    39.3,
+    45.5,
+    40.3
+   ],
+   "status": "FITS",
+   "under": {
+    "free no-encounter ground": 8
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R29",
+   "name": "Stairs and terrace walls, left side (4 flights)",
+   "group": "terrain",
+   "cls": "elevation (DES has none)",
+   "painted_tiles": [
+    18.7,
+    42.5,
+    35.3,
+    52.8
+   ],
+   "painted_size": [
+    16.7,
+    10.3
+   ],
+   "foot_est": [
+    18.7,
+    51.8,
+    35.3,
+    52.8
+   ],
+   "status": "ZONE",
+   "under": {
+    "DES road": 20,
+    "forest habitat (tree block)": 6,
+    "forest habitat": 9,
+    "DES Scout": 1
+   },
+   "painted_over_road_tiles": 63,
+   "note": "decorative or ramp; N12 forbids stairs-only routes"
+  },
+  {
+   "id": "R30",
+   "name": "Stairs and terrace walls, south-west and south-east (3 flights)",
+   "group": "terrain",
+   "cls": "elevation (DES has none)",
+   "painted_tiles": [
+    22.7,
+    59.8,
+    35.3,
+    65.2
+   ],
+   "painted_size": [
+    12.7,
+    5.3
+   ],
+   "foot_est": [
+    22.7,
+    64.2,
+    35.3,
+    65.2
+   ],
+   "status": "ZONE",
+   "under": {
+    " ": 28
+   },
+   "painted_over_road_tiles": 0,
+   "note": ""
+  },
+  {
+   "id": "R31",
+   "name": "Dirt path loop behind the Tamer Center",
+   "group": "path",
+   "cls": "path",
+   "painted_tiles": [
+    29.3,
+    40.0,
+    55.0,
+    43.0
+   ],
+   "painted_size": [
+    25.7,
+    3.0
+   ],
+   "foot_est": [
+    29.3,
+    42.0,
+    55.0,
+    43.0
+   ],
+   "status": "ZONE",
+   "under": {
+    "free no-encounter ground": 12,
+    "DES road": 3,
+    "forest habitat (tree block)": 3,
+    "forest habitat": 8
+   },
+   "painted_over_road_tiles": 9,
+   "note": "north loop between shrine, TC and cave"
+  },
+  {
+   "id": "R32",
+   "name": "River channel (right edge)",
+   "group": "water",
+   "cls": "river",
+   "painted_tiles": [
+    58.3,
+    48.5,
+    72.4,
+    68.2
+   ],
+   "painted_size": [
+    14.1,
+    19.7
+   ],
+   "foot_est": [
+    58.3,
+    67.2,
+    72.4,
+    68.2
+   ],
+   "status": "ZONE",
+   "under": {
+    " ": 30
+   },
+   "painted_over_road_tiles": 12,
+   "note": "vertical river with bend, lily pads, rocks"
+  }
+ ],
+ "npcs": [
+  {
+   "label": "greeter at TC door",
+   "tile": [
+    43.7,
+    51.0
+   ]
+  },
+  {
+   "label": "plaza walker",
+   "tile": [
+    50.3,
+    54.2
+   ]
+  },
+  {
+   "label": "hero (player-like) at plaza centre",
+   "tile": [
+    45.7,
+    57.2
+   ]
+  },
+  {
+   "label": "north path walker",
+   "tile": [
+    55.6,
+    41.3
+   ]
+  },
+  {
+   "label": "bridge walker",
+   "tile": [
+    64.2,
+    54.3
+   ]
+  },
+  {
+   "label": "cafe guest",
+   "tile": [
+    32.0,
+    60.8
+   ]
+  },
+  {
+   "label": "stall keeper",
+   "tile": [
+    38.0,
+    59.1
+   ]
+  },
+  {
+   "label": "fisher on dock",
+   "tile": [
+    64.7,
+    63.2
+   ]
+  }
+ ]
+}

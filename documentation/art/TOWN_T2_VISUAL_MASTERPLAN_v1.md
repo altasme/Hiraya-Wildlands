@@ -1,5 +1,8 @@
 # HIRAYA town T2 visual masterplan v1 and footprint sheets (ART, 2026-12-22, H-ART-0161 and H-ART-0162, D-ART-094)
 
+> **ON HOLD, SUPERSEDED (H-ART-0163, 2026-12-22): do not submit to DES.** The director ruled that the reference image is the actual town blueprint, not a density hint, and that this rev 2 plan (my own building grid) is not ready for DES. The revised translation is `REFERENCE_BLUEPRINT_TRANSLATION_v1.md`. R-ART-058 is withdrawn. The tooling, validators, footprint format and size model in this file remain reusable.
+
+
 **Status: PROPOSAL for DES adaptation review and director approval. 0 credits spent, nothing generated.** Visual masterplan only, not production art, not imported, not integrated, not run in Godot. Envelope: D-DES-072 (T2, x40-59, y33-63; fixed anchors frozen; decorative buildings uncapped but costed; NPC and signpost placeholders allowed; no new services). Built on the **real DES tile map** (read only); no DES, data, ENG or GDD file was changed. Revision 2 (H-ART-0162) adds: one whole-town image, the DES verifier run, the DES intake crosswalk, per-asset file sizes and load grouping, and the cave corridor check.
 Files: `documentation/art/masterplan/` (`town_t2.py` layout and validators, `town_t2_export.py`, `town_t2_des_map.py`, `town_t2_doc.py`; outputs in `v2/`: `town_t2_masterplan.json`, `town_t2_footprint_sheet.json`, `town_t2_footprint_rows.csv` (DES minimal row format), `town_t2_tiles.csv`, `town_t2_mask.txt`, `town_t2_asset_sizes.json`, `region_ph_01_tilemap_t2_proposed.txt` (DES legend)), images in `documentation/art/overworld/masterplan_v2/`.
 
