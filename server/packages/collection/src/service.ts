@@ -3,7 +3,7 @@
 import type pg from "pg";
 import type { BattleEnded } from "../../battle/src/index.ts";
 import { beastAfterBattle, checkEquip, statsAt, unlockedCards, type CombatData } from "../../core/src/index.ts";
-import type { SkuCatalog } from "../../data/src/index.ts";
+import { grantStarterKit, type SkuCatalog, type StarterKit } from "../../data/src/index.ts";
 
 export class CollectionError extends Error {
   readonly code: string;
@@ -41,8 +41,8 @@ export interface StarterView { speciesId: string; rarity: string; element: strin
 interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[]; recovering?: boolean }
 
 export class CollectionService {
-  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog };
-  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog }) { this.d = d; }
+  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null };
+  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null }) { this.d = d; }
 
   /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast, healed to full (director, D-ENG-030). */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
@@ -130,8 +130,8 @@ export class CollectionService {
    * battle-ready (level 1, full HP). Server-authoritative and idempotent: one starter per account (the same species again returns the existing Beast with
    * `granted: false`; another species is refused with `starter_already_chosen`; a starter purchase that is live or fulfilled also counts). It is marked
    * `obtained_via = 'starter'`, which makes it PERMANENTLY unharvestable (HarvestService and a database trigger, migration 0017); Beasts acquired later
-   * (capture + taming) are not marked and keep the normal harvest rules. No payment, ledger entry or loaner is involved; the starter kit stays bound to the
-   * (dormant) purchase fulfilment, D-DES-044.
+   * (capture + taming) are not marked and keep the normal harvest rules. No payment, ledger entry or loaner is involved. The starter kit (D-DES-044, data/economy/
+   * starter_kit.json) is granted in the same transaction, once per account (D-ENG-068).
    */
   async claimStarter(accountId: string, speciesId: unknown): Promise<{ beast: BeastView; granted: boolean }> {
     const c = await this.d.pool.connect();
@@ -154,6 +154,7 @@ export class CollectionService {
           `INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, $2, 'tamed', 1, $3, $4, 'starter') RETURNING id`,
           [accountId, ok.speciesId, statsAt(sp, 1).hp, sp.max_ap]);
         beastId = ins.rows[0]!.id;
+        await grantStarterKit(c, accountId, this.d.starterKit, { beastId });   // same transaction as the Beast: both or neither (D-ENG-068)
         granted = true;
       }
       await c.query("COMMIT");

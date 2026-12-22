@@ -21,3 +21,27 @@ export function loadStarterKit(dataDir: string): StarterKit | null {
   }
   return { grantId: j.grant_id, items: j.items.map((i) => ({ itemId: i.item_id, qty: i.qty })) };
 }
+
+/** The part of a pg client the grant needs (a transaction's client, so the grant commits with whatever caused it). */
+export interface Queryable { query(text: string, values?: unknown[]): Promise<{ rowCount: number | null }> }
+
+/**
+ * D-DES-044 / starter_kit_spec C3-C6, shared by the two ways a starter arrives (fulfilled purchase, free claim). Call it INSIDE the caller's transaction.
+ * Inventory is changed only for a row this statement newly inserted, and by adding the quantity, so a replay, a second device or a retry adds nothing and
+ * never replaces an existing stack. No ledger entry: items are not money.
+ */
+export async function grantStarterKit(c: Queryable, accountId: string, kit: StarterKit | null | undefined, source: { purchaseId: string } | { beastId: string }): Promise<void> {
+  if (!kit) return;
+  const purchaseId = "purchaseId" in source ? source.purchaseId : null;
+  const beastId = "beastId" in source ? source.beastId : null;
+  for (const it of kit.items) {
+    const ins = await c.query(
+      `INSERT INTO item_grants (account_id, grant_id, item_id, qty, source_purchase_id, source_beast_id) VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (account_id, grant_id, item_id) DO NOTHING`, [accountId, kit.grantId, it.itemId, it.qty, purchaseId, beastId]);
+    if (ins.rowCount === 1) {
+      await c.query(
+        `INSERT INTO inventory (account_id, item_id, qty) VALUES ($1, $2, $3)
+         ON CONFLICT (account_id, item_id) DO UPDATE SET qty = inventory.qty + EXCLUDED.qty`, [accountId, it.itemId, it.qty]);
+    }
+  }
+}

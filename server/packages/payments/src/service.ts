@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type pg from "pg";
 import { runLedgerAction } from "../../ledger/src/index.ts";
 import type { SkuCatalog, Sku } from "../../data/src/skus.ts";
-import type { StarterKit } from "../../data/src/starter_kit.ts";
+import { grantStarterKit, type StarterKit } from "../../data/src/starter_kit.ts";
 import type { GameCatalog, PaymentProvider, WebhookEvent } from "./types.ts";
 
 export class PurchaseError extends Error {
@@ -287,18 +287,7 @@ export class PaymentsService {
    * quantity, so a replay, a second callback or a reconciliation retry adds nothing and never replaces an existing stack. No ledger entry.
    */
   private async grantStarterKit(c: pg.PoolClient, p: Row): Promise<void> {
-    const kit = this.d.starterKit;
-    if (!kit) return;
-    for (const it of kit.items) {
-      const ins = await c.query(
-        `INSERT INTO item_grants (account_id, grant_id, item_id, qty, source_purchase_id) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (account_id, grant_id, item_id) DO NOTHING`, [p.account_id, kit.grantId, it.itemId, it.qty, p.id]);
-      if (ins.rowCount === 1) {
-        await c.query(
-          `INSERT INTO inventory (account_id, item_id, qty) VALUES ($1, $2, $3)
-           ON CONFLICT (account_id, item_id) DO UPDATE SET qty = inventory.qty + EXCLUDED.qty`, [p.account_id, it.itemId, it.qty]);
-      }
-    }
+    await grantStarterKit(c, p.account_id, this.d.starterKit, { purchaseId: p.id });
   }
 
   // ---- reconciliation job (arch §9 step 6) --------------------------------------------------------------------
