@@ -40,7 +40,7 @@
 | R-ART-025 | ENG | **OPEN (H-ART-0075):** card scene structure and atlas budget; presentation `clip` field | **Supplement H-ART-0078:** director prefers evaluating the compact resting hand (expand on select); see `playtest_beast_and_card_audit.md` §2.3 for the open questions; bulk production held. **H-ART-0079:** no ENG answer yet (ENG-1..5).
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-027 | DES | **OPEN (H-ART-0085):** B-3 asks that each Beast "reads by element colour". ART found 3 of 8 Beasts match their element by body colour, 2 partly, 3 not (approved identities, no recolour proposed; `readability/beast_readability_check_v1.md`). Is the criterion met by the UI element cue (medallion, frame, plate) or must the Beast art carry the element hue? |
-| R-ART-028 | DES + director | **OPEN (H-ART-0086):** the Beast direction study asks Scalewall to be a robot or steampunk machine with **orange** Mecha accents. DES brief `beast_ph_06.md` says "brushed steel grey, bronze rivets, no bright glow" and "must not resemble a robot or golem with a glowing visor"; the Mecha element colour is grey. Rule on (1) the brief, (2) whether orange is the Mecha element colour or a Scalewall-only accent (orange is also Stinkbloom's flower, next to Terra brown). ART edits neither. |
+| R-ART-028 | DES + director | **RULED (director, 2026-12-22, D-ART-043): APPROVED WITH CONDITIONS.** Orange allowed as Scalewall's mechanical accent only; grey and steel stay dominant, brass and dark steel allowed; orange is reserved for selected components, energy details and restrained illumination; Mecha element colour in UI and icons unchanged. **DES action:** revise the Scalewall restriction in its own brief (`beast_ph_06.md`) to: "Scalewall must not resemble a generic humanoid robot or rely on a single glowing visor as its defining identity. Its mechanical identity must come from its constructed anatomy, articulated joints, mechanical plating and recognizable defensive Beast silhouette." and coordinate with ART. Scalewall-only controlled redesign approved for **investigation**, no credits (`scalewall_redesign_proof_requirements.md`). |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
@@ -310,6 +310,13 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0087 — 2026-12-22 — R-ART-028 ruled; Scalewall vs Mudhorn baseline; redesign proof requirements (0 credits)
+- Director ruling recorded (D-ART-043): Scalewall orange accent approved with conditions; DES to revise its brief wording; Scalewall-only redesign investigation approved, no credits; Mudhorn keeps horns and organic rocky anatomy; Hoodfang, Glimmerbat and Stinkbloom proposals NOT applied (pending); Sparkeel lightning not adopted (eel anatomy, shared combat effects); individual full-size images needed before any controlled-comparison claim; `asset_spec.md` changes remain separately pending.
+- Changed: new `readability/make_scalewall_mudhorn_comparison.py` (takes an individual candidate image), `scalewall_mudhorn_comparison_v1.png/.json`, new `scalewall_redesign_proof_requirements.md`; R-ART-028 row; D-ART-043. Approved assets untouched.
+- Evidence: approved Mudhorn vs approved Scalewall on the individual battlers: overlap **0.60** (64 px), **0.62** (true scale, ground-aligned) and **0.63** (best shift). No candidate exists, so the proposed-Scalewall column is empty and no controlled comparison is claimed.
+- Credits: redesign stages 1 and 2 minimum 4, expected 7, maximum 12, not authorised; with P0 expected 200 (gap 15), maximum 258 (gap 73).
+- Blockers: the director supplies the individual study images (stage 0, 0 credits) or approves credits; DES edits its brief; ENG Beast imports and ring `.import`; R-ART-027.
 
 ### H-ART-0086 — 2026-12-22 — Beast direction study comparison; revised credit estimate (0 credits)
 - Director: compare the approved Beasts with the exaggerated direction (all eight, 64 px colour, silhouette, greyscale, element colour); Scalewall must be mechanical; study only, replace nothing; revised credit estimate (exact proof set, expected, maximum, what can be validated first, funding gap); keep drafts and dock on hold.
