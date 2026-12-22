@@ -24,7 +24,7 @@ const FIGHT = [404, 668];            // "Fight" on the formation screen (y 656-6
 const LEAF_DART = [248, 650];        // the starter's first card in the battle bar
 const CAPSULE = [584, 650];          // "Use Capsule (n)"
 const CONTINUE = [80, 610];          // "Continue" on the battle result
-const COLLECTION = [1125, 130];      // "Collection" in the world's right-hand column
+const COLLECTION = [1152, 29];       // "Collection", top right of the full-window world (PT-04)
 const results = [];
 const step = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  - " + detail : ""}`); return ok; };
 

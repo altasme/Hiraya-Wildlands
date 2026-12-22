@@ -515,7 +515,7 @@ func _fill(rig: Panel, uid: String, row: String) -> void:
 		spr.modulate = Color(0.45, 0.45, 0.5) if u.fainted else Color.WHITE
 	else:
 		(rig.find_child("Body", true, false) as ColorRect).color = ELEMENT_COLORS.get(u.element, DEFAULT_COLOR).darkened(0.35 if u.fainted else 0.0)
-	(rig.find_child("NameLabel", true, false) as Label).text = "%s · PH %s L%d%s" % [row.capitalize(), u.species.trim_prefix("beast_ph_"), u.level, "  (turn)" if uid == model.current else ""]
+	(rig.find_child("NameLabel", true, false) as Label).text = "%s · %s L%d%s" % [row.capitalize(), DisplayNames.of(str(u.species)), u.level, "  (turn)" if uid == model.current else ""]
 	var mark := rig.find_child("TargetMark", true, false) as Label
 	mark.modulate.a = 1.0 if uid == default_target() else 0.0
 	mark.add_theme_font_size_override("font_size", ui.small_px())
@@ -649,7 +649,7 @@ func _build_inspect_panel() -> void:
 			row = r.capitalize()
 	var title := Label.new()
 	title.name = "InspectTitle"
-	title.text = "%s PH %s · L%d · %s" % ["Your" if u.side == "player" else "Foe", u.species.trim_prefix("beast_ph_"), u.level, row if row != "" else ("Fainted" if u.fainted else "Reserve")]
+	title.text = "%s %s · L%d · %s" % ["Your" if u.side == "player" else "Foe", DisplayNames.of(str(u.species)), u.level, row if row != "" else ("Fainted" if u.fainted else "Reserve")]
 	title.add_theme_font_size_override("font_size", ui.text_px() + 4)
 	v.add_child(title)
 	var vitals := Label.new()
@@ -705,7 +705,7 @@ func _refresh_order() -> void:
 		var u: Dictionary = model.units[uid]
 		var l := Label.new()
 		l.name = "Order_%s" % uid
-		l.text = "%sPH %s %s" % ["▶ " if uid == model.current else "", u.species.trim_prefix("beast_ph_"), "(you)" if u.side == "player" else "(foe)"]
+		l.text = "%s%s %s" % ["▶ " if uid == model.current else "", DisplayNames.of(str(u.species)), "(you)" if u.side == "player" else "(foe)"]
 		l.add_theme_font_size_override("font_size", ui.small_px())
 		_order.add_child(l)
 
@@ -730,7 +730,7 @@ func _refresh_party() -> void:
 		p.name = "Party_%s" % uid
 		var l := Label.new()
 		var tag := "Fainted" if u.fainted else ("On stage" if on_stage.has(uid) else "Reserve")
-		l.text = "PH %s L%d  HP %d/%d  %s" % [u.species.trim_prefix("beast_ph_"), u.level, u.hp, u.max_hp, tag]
+		l.text = "%s L%d  HP %d/%d  %s" % [DisplayNames.of(str(u.species)), u.level, u.hp, u.max_hp, tag]
 		l.add_theme_font_size_override("font_size", ui.small_px())
 		p.add_child(l)
 		p.modulate = Color(1, 1, 1, 0.45) if u.fainted else Color.WHITE

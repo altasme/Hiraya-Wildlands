@@ -53,6 +53,8 @@ func test_effect_durations_follow_the_spec_and_scale_with_speed() -> void:
 	var s := await _ready_screen(1.0, 0)
 	s.fx.speed = 0.25
 	var ev: Array = b.steps[0].events
+	for _i in 8:
+		await get_tree().process_frame            # let the frame-time spike of building the screen pass: a tween that starts on a 500 ms frame jumps to its end and measures about 0 (D-ENG-073, KI-ENG-066)
 	var t0 := Time.get_ticks_msec()
 	await s.fx.play(ev, 0)                      # card_used: Basic Attack
 	var attack_ms := Time.get_ticks_msec() - t0

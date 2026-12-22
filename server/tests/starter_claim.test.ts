@@ -55,6 +55,7 @@ describeDb("free starter, never harvestable (director 2026-12-22)", () => {
     const again = await call("POST", "/starters/claim", u.accessToken, { speciesId: "beast_ph_02" });          // a retry or a second device
     expect(again.status).toBe(200);
     expect(again.json.granted).toBe(false);
+    expect(again.json.kit).toEqual([]);                                        // nothing granted by the repeat: the client shows no kit message
     expect(again.json.beast.id).toBe(first.json.beast.id);
     const other = await call("POST", "/starters/claim", u.accessToken, { speciesId: "beast_ph_03" });
     expect(other.status).toBe(409);

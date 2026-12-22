@@ -63,7 +63,7 @@ func _payments_off() -> void:
 	s.pick("beast_ph_01")
 	s._on_primary()
 	await _settle()
-	_check("confirm line is the free choice (the paid path is dormant)", (s.find_child("Question", true, false) as Label).text == "Choose Beast Ph 01 as your first Beast?")
+	_check("confirm line is the free choice (the paid path is dormant)", (s.find_child("Question", true, false) as Label).text == "Choose Sprigdeer as your first Beast?")
 	await s.pay()
 	await _settle()
 	_check("payments flag off: 'Purchases are not available yet.'", s.error_text() == "Purchases are not available yet.")

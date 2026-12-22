@@ -239,3 +239,13 @@ func test_a_tap_moves_one_tile() -> void:
 	rt.move_ok.emit(11, 30)
 	await get_tree().create_timer(0.4).timeout
 	assert_int(_steps(rt).size()).is_equal(1)
+
+func test_the_notice_is_shown_over_the_world_and_closes_with_ok() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	w.show_notice("Your starter Beast is ready. Starter kit: 3 Essence Capsules and 1 Healing Potion.")
+	await _settle()
+	assert_str((w.find_child("NoticeText", true, false) as Label).text).contains("3 Essence Capsules")
+	(w.find_child("NoticeOk", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_object(w.find_child("Notice", true, false)).is_null()

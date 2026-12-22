@@ -65,7 +65,7 @@ static func ready_text(b: Dictionary) -> String:
 
 static func display_name(b: Dictionary) -> String:
 	var nick = b.get("nickname", null)
-	return str(nick) if nick != null and str(nick) != "" else str(b.get("name", b.get("speciesId", "")))
+	return str(nick) if nick != null and str(nick) != "" else DisplayNames.of(str(b.get("speciesId", ""))) if b.has("speciesId") else DisplayNames.clean(str(b.get("name", "")))
 
 static func exp_text(b: Dictionary) -> String:
 	var nxt = b.get("expToNext", null)

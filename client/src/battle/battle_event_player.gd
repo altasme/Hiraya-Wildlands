@@ -55,7 +55,7 @@ func name_of(uid: String) -> String:
 	var u: Variant = units.get(uid)
 	if u == null:
 		return uid
-	return "%s (%s)" % [u.species, "yours" if u.side == "player" else "foe"]
+	return "%s (%s)" % [DisplayNames.of(str(u.species)), "yours" if u.side == "player" else "foe"]
 
 ## Moves the display model forward by one event.
 func apply_event(e: Dictionary) -> void:
@@ -136,10 +136,7 @@ func describe(e: Dictionary) -> Dictionary:
 	return {"text": t, "hold": hold}
 
 static func _pretty(id: String) -> String:
-	for prefix in ["status_", "card_"]:
-		if id.begins_with(prefix):
-			id = id.substr(prefix.length())
-	return id.replace("_", " ").capitalize()
+	return DisplayNames.of(id)                       # the data's player-facing name (D-ENG-073); ids are never shown
 
 static func _end_text(r: Dictionary) -> String:
 	match r.outcome:
