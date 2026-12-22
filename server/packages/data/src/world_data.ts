@@ -1,8 +1,8 @@
 // Loads the overworld content (regions and habitats, DES files in /data) into the plain WorldData the core encounter rules use (ENG-013a).
 // core does no IO, so this loader lives here. It checks references and fails loudly (validate:data checks the same files in CI).
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { HabitatDef, NpcDef, PoiDef, RegionDef, WorldData } from "../../core/src/index.ts";
+import type { HabitatDef, NpcDef, OnboardingDef, PoiDef, RegionDef, WorldData } from "../../core/src/index.ts";
 
 function readAll<T extends { id: string }>(dir: string): Record<string, T> {
   const out: Record<string, T> = {};
@@ -34,6 +34,13 @@ export function loadWorldData(dataDir: string): WorldData {
   }
   for (const h of Object.values(habitats)) {
     for (const s of h.species) if (!speciesRarity[s.beast]) throw new Error(`${h.id}: unknown beast ${s.beast}`);
+  }
+  const file = join(dataDir, "onboarding", "onboarding_vs1.json");
+  if (existsSync(file)) {
+    const onboarding = JSON.parse(readFileSync(file, "utf8")) as OnboardingDef;
+    if (!habitats[onboarding.guided_fight.habitat]) throw new Error(`onboarding_vs1: unknown habitat ${onboarding.guided_fight.habitat}`);
+    for (const [s, w] of Object.entries(onboarding.guided_fight.by_starter)) if (!speciesRarity[s] || !speciesRarity[w]) throw new Error(`onboarding_vs1: unknown beast in ${s} -> ${w}`);
+    return { regions, npcs, pois, habitats, speciesRarity, onboarding };
   }
   return { regions, npcs, pois, habitats, speciesRarity };
 }

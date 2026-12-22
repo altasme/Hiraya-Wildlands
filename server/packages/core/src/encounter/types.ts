@@ -50,6 +50,14 @@ export interface WorldData {
   habitats: Record<string, HabitatDef>;
   /** species id -> rarity (from the Beast files) */
   speciesRarity: Record<string, string>;
+  /** guided first fight and early level band (data/onboarding/onboarding_vs1.json); absent: every encounter rolls normally */
+  onboarding?: OnboardingDef;
+}
+
+export interface OnboardingDef {
+  id: string;
+  guided_fight: { habitat: string; level: number; max_attempts: number; by_starter: Record<string, string> };
+  early_band: { encounters: number; level_min: number; level_max: number };
 }
 
 /** Persisted per Tamer (table tamer_world, ENG-013b). */

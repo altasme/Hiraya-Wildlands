@@ -81,6 +81,7 @@ const FILE_RULES: Record<string, Rule> = {
   "economy/taming.json": { schema: "economy.schema.json#/$defs/taming", ca: checkTaming },
   "economy/harvest.json": { schema: "economy.schema.json#/$defs/harvest", ca: checkHarvest },
   "economy/recovery.json": { schema: "economy.schema.json#/$defs/recovery" },
+  "onboarding/onboarding_vs1.json": { schema: "onboarding.schema.json" },
   "economy/starter_kit.json": { schema: "economy.schema.json#/$defs/starter_kit" },
   "economy/withdrawal.json": { schema: "economy.schema.json#/$defs/withdrawal", ca: checkWithdrawal },
   "economy/conversion.json": { schema: "economy.schema.json#/$defs/conversion", warn: conversionNotice },
@@ -341,6 +342,25 @@ function crossCheck(loaded: Loaded[], report: Report): void {
   const regions = new Map(of("region").map((l) => [String(l.doc["id"]), l]));
   for (const l of of("npc")) npcChecks(l, regions, beasts, levelCap, err, warn);
   for (const l of of("poi")) poiChecks(l, regions, beasts, err);
+  const onboarding = loaded.find((l) => l.rel === "onboarding/onboarding_vs1.json");
+  if (onboarding) {
+    const g = onboarding.doc["guided_fight"] as { habitat: string; level: number; by_starter: Record<string, string> };
+    const hab = habitats.get(g.habitat);
+    if (!hab && habitats.size > 0) err(onboarding, "/guided_fight/habitat", `habitat "${g.habitat}" does not exist`);
+    const range = hab?.doc["level_range"] as [number, number] | undefined;
+    if (range && (g.level < range[0] || g.level > range[1])) warn(onboarding, "/guided_fight/level", `level ${g.level} is outside ${g.habitat}'s level_range ${range[0]}-${range[1]}`);
+    for (const [starter, wild] of Object.entries(g.by_starter)) {
+      const sb = beasts.get(starter), wb = beasts.get(wild);
+      if (beasts.size > 0 && !sb) err(onboarding, `/guided_fight/by_starter/${starter}`, `beast "${starter}" does not exist`);
+      else if (sb && sb.doc["starter"] !== true) err(onboarding, `/guided_fight/by_starter/${starter}`, `${starter} is not a starter`);
+      if (beasts.size > 0 && !wb) err(onboarding, `/guided_fight/by_starter/${starter}`, `beast "${wild}" does not exist`);
+      else if (wb && hab && !(hab.doc["species"] as Array<{ beast: string }>).some((x) => x.beast === wild)) warn(onboarding, `/guided_fight/by_starter/${starter}`, `${wild} is not a species of ${g.habitat}`);
+    }
+    const starters = [...beasts.values()].filter((b) => b.doc["starter"] === true).map((b) => String(b.doc["id"]));
+    for (const st of starters) if (!(st in g.by_starter)) err(onboarding, "/guided_fight/by_starter", `starter ${st} has no guided encounter`);
+    const band = onboarding.doc["early_band"] as { level_min: number; level_max: number };
+    if (band.level_min > band.level_max) err(onboarding, "/early_band", "level_min is above level_max");
+  }
   // A gate whose flag nothing can ever set is a closed door for good.
   const settable = new Set(of("npc").map((l) => (l.doc["on_defeat"] as { set_flag?: string } | undefined)?.set_flag).filter((f): f is string => typeof f === "string"));
   for (const l of of("region")) {
