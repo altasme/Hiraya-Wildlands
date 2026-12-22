@@ -20,7 +20,7 @@ const OUT = outIdx > 0 ? process.argv[outIdx + 1] : "documentation/review/web_e2
 mkdirSync(OUT, { recursive: true });
 
 // 1280x720 layout (read off the screens; a layout change must update these):
-const FIGHT = [404, 655];            // "Fight" on the formation screen
+const FIGHT = [404, 668];            // "Fight" on the formation screen (y 656-679 is inside the button on both the wild layout, 631-679, and the NPC layout, 656-704)
 const LEAF_DART = [248, 650];        // the starter's first card in the battle bar
 const CAPSULE = [584, 650];          // "Use Capsule (n)"
 const CONTINUE = [80, 610];          // "Continue" on the battle result
@@ -64,12 +64,13 @@ try {
 
   // 3. movement: the server confirms steps (a position that changes)
   const before = mark();
-  for (let i = 0; i < 4; i++) { await page.keyboard.press("ArrowLeft"); await wait(320); }
-  const moved = frames.slice(before).filter((m) => typeof m.x === "number" && m.type !== "world_state");
-  step("movement: server accepted steps with a changing position", moved.length >= 2 && new Set(moved.map((m) => m.x)).size >= 2, `${moved.length} replies, x ${moved.map((m) => m.x).join(",")}`);
+  for (let i = 0; i < 4; i++) { await page.keyboard.press("ArrowDown"); await wait(320); }
+  const moved = frames.slice(before).filter((m) => typeof m.y === "number" && m.type !== "world_state");
+  step("movement: server accepted steps with a changing position", moved.length >= 2 && new Set(moved.map((m) => m.y)).size >= 2, `${moved.length} replies, y ${moved.map((m) => m.y).join(",")}`);
 
   // 4. walk into the forest until the server starts a wild encounter
-  // the hub is east of the forest (x 10..39): walk west into it, then sweep left/right (and a little up/down) inside it
+  // the hub is east of the forest (x 10..39). The first NPC Tamer stands on row 51 and challenges anyone who walks along it (a different, harder screen),
+  // so the movement step above already went south; walk west on row 55, then sweep left/right (and a little up/down) inside the forest
   for (let i = 0; i < 9; i++) { await page.keyboard.press("ArrowLeft"); await wait(300); }
   let n = 0;
   const sweep = ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"];
@@ -78,7 +79,7 @@ try {
     await page.keyboard.press(sweep[leg]); await wait(300); n++;
   }
   const enc = frames.find((m) => m.type === "encounter_start");
-  step("encounter: walking in the forest triggered a wild encounter", !!enc, enc ? `after ${n} steps, ${enc.wild?.beast} in ${enc.habitat}` : `no encounter in ${n} steps`);
+  step("encounter: walking in the forest triggered a WILD encounter", !!enc && !!enc.wild, enc ? `after ${n} steps, ${enc.wild?.beast} in ${enc.habitat}` : `no encounter in ${n} steps`);
   await wait(2500); await shot("02_confirmation");
 
   // 5. confirmation, then the battle
@@ -96,7 +97,8 @@ try {
   let tries = 0;
   while (tries < 6 && !ended()) { await page.mouse.click(...CAPSULE); await wait(3500); tries++; }
   await shot("05_result");
-  const capEv = frames.filter((m) => m.type === "battle_events").map((m) => JSON.stringify(m.events)).find((s) => /capture/i.test(s));
+  const capEvs = frames.filter((m) => m.type === "battle_events").map((m) => JSON.stringify(m.events)).filter((s) => /capture/i.test(s));
+  const capEv = capEvs.find((s) => /"success":true/.test(s)) ?? capEvs[0];      // a capsule can fail; the journey passes when one attempt succeeds
   step("battle completes", ended() || hasCapture(), `${tries} capsule attempt(s)`);
   step("capture: the server recorded a captured Beast", !!capEv && /"success":true/.test(capEv), capEv ? capEv.slice(0, 120) : "no capture event");
 
