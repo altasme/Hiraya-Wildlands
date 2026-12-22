@@ -324,6 +324,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0084 — 2026-12-22 — Collision cover applied on the DES branch, held from main (D-DES-074)
+- Changed: `data/regions/region_ph_01.json` on branch only (commit 1971041); D-DES-074; dependency DEP-25; R-ENG-030 From-DES line
+- Evidence: `validate:data` 65 files 0 errors; rules-level 1 866 step checks 0 failures; DB-backed WorldService scratch test 8/8; full server suite 481 pass before, **455 pass / 26 FAIL after** (all `blocked`, tests walk y=30 across tree clusters)
+- NOT done: not on main; failing tests not accepted; ENG test-lane fix pending; live gateway-level (websocket) step test of water/footprint not run separately; town collision cover untouched
+
 ### H-DES-0083 — 2026-12-22 — Town adaptation review prepared (D-DES-073)
 - Changed: new `design/world/town_adaptation_review_protocol.md`, `design/world/tilemap/verify_layout.py`, `design/world/tilemap/collision_cover_draft_v1.json` (unapplied); D-DES-073; dependency register DEP-25
 - Evidence: `verify_layout.py` on the current approved tile map, 22 checks pass; `validate:data` unchanged
