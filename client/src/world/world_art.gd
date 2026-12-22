@@ -10,6 +10,7 @@ const DIR := "res://assets/world/placeholder/"
 const T := 64.0                                   # tile_px in the art layer file
 const GROUND_COLUMNS := 8
 const OVERLAY_COLUMNS := 16
+const FEET := Vector2(48.0, 122.0)                # characters: the feet anchor sits at the tile centre (art layer conventions)
 const MARGIN := 448.0                             # largest sprite (the Tamer Center), so a landmark whose top-left is off screen still shows
 const WATER_FPS := 5.0
 ## The server's NPC ids and the art layer's character files (the art layer ids are ART's own).
@@ -27,6 +28,8 @@ var _overlays: Dictionary = {}
 var _props: Array = []
 var _frames: Dictionary = {}
 var _landmarks: Array = []
+var _pitch := 68.0                                 # atlas cell pitch and margin (a 2 px extruded gutter around every tile), read from the art layer file
+var _margin := 2.0
 var _tex: Dictionary = {}                          # file name -> Texture2D
 
 static func load_default() -> WorldArt:
@@ -46,6 +49,10 @@ func _load() -> bool:
 	_props = d.props
 	_frames = d.props_atlas.frames
 	_landmarks = d.landmarks
+	_pitch = float(d.ground_atlas.cell_pitch_px)
+	_margin = float(d.ground_atlas.margin_px)
+	if float(d.overlay_atlas.cell_pitch_px) != _pitch or float(d.overlay_atlas.margin_px) != _margin:
+		return false
 	size_tiles = Vector2i(int(d.size_tiles[0]), int(d.size_tiles[1]))
 	for file in [d.ground_atlas.file, d.overlay_atlas.file, d.props_atlas.file, PLAYER_FILE] + NPC_FILES.values() + _landmarks.map(func(l: Dictionary) -> String: return l.file):
 		if not _tex.has(file):
@@ -65,6 +72,10 @@ static func gate_open(npcs: Array) -> bool:
 ## Does the NPC have art here? The scene draws a plain marker for the ones that do not.
 static func has_npc_art(id: String) -> bool:
 	return NPC_FILES.has(id)
+
+## Source rectangle of atlas cell `i`: tile origin = col * pitch + margin (the gutter around it is extruded, so linear filtering never mixes in a neighbour).
+func _cell(i: int, columns: int) -> Rect2:
+	return Rect2((i % columns) * _pitch + _margin, (i / columns) * _pitch + _margin, T, T)
 
 func ground_index(x: int, y: int) -> int:
 	if y < 0 or y >= _ground.size() or x < 0 or x >= (_ground[y] as Array).size():
@@ -90,10 +101,10 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 				continue
 			if idx < 4:
 				idx = (idx + frame) & 3             # water_0..3 are one seamless loop
-			var dest := Rect2(gx * tile, gy * tile, tile + 0.6, tile + 0.6)
-			canvas.draw_texture_rect_region(ground_tex, dest, Rect2((idx % GROUND_COLUMNS) * T + 0.5, (idx / GROUND_COLUMNS) * T + 0.5, T - 1.0, T - 1.0))
+			var dest := Rect2(gx * tile, gy * tile, tile + 0.6, tile + 0.6)           # slight overlap so scaling never leaves a hairline between tiles
+			canvas.draw_texture_rect_region(ground_tex, dest, _cell(idx, GROUND_COLUMNS))
 			for oid in _overlays.get("%d,%d" % [cx, cy], []):
-				canvas.draw_texture_rect_region(overlay_tex, dest, Rect2((int(oid) % OVERLAY_COLUMNS) * T + 0.5, (int(oid) / OVERLAY_COLUMNS) * T + 0.5, T - 1.0, T - 1.0))
+				canvas.draw_texture_rect_region(overlay_tex, dest, _cell(int(oid), OVERLAY_COLUMNS))
 	var view_rect := Rect2(origin_px - Vector2(MARGIN, MARGIN), view_px + Vector2(MARGIN, MARGIN) * 2.0)
 	var props_tex: Texture2D = _tex["world_ph__props_atlas.png"]
 	var sorted: Array = []                           # [sort_y, kind, payload...]
@@ -129,8 +140,8 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 				canvas.draw_texture_rect(_tex[l.file], Rect2((Vector2(float(l.x), float(l.y)) - origin_px) * s, Vector2(float(l.w), float(l.h)) * s), false)
 			_:
 				var t: Texture2D = _tex[e[2][0]]
-				var feet := (Vector2(e[2][1]) + Vector2(0.5, 0.5)) * T - origin_px       # NPC frame 96x128, feet at the tile centre
-				canvas.draw_texture_rect(t, Rect2((feet - Vector2(48.0, 128.0)) * s, Vector2(96.0, 128.0) * s), false)
+				var feet := (Vector2(e[2][1]) + Vector2(0.5, 0.5)) * T - origin_px       # NPC frame 96x128
+				canvas.draw_texture_rect(t, Rect2((feet - FEET) * s, Vector2(96.0, 128.0) * s), false)
 
 func _draw_prop(canvas: CanvasItem, tex: Texture2D, p: Dictionary, origin_px: Vector2, s: float) -> void:
 	var fr: Variant = _frames.get(str(p.id))

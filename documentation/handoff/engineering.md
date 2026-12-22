@@ -145,6 +145,8 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0082 — 2026-12-22 — World art follows ART's gutter atlases (H-ART-0125); fix for tile-row streaks
+ART pushed new atlases (2 px extruded gutter, pitch 68) while ENG drew the old layout, which showed streaked tile rows. ENG now reads `cell_pitch_px`/`margin_px` from the art layer file (copied again to `client/data`), uses the feet anchor (48,122), and draws the map with plain linear filtering (no mipmap mixing). Checked in Chromium (local build, hub area clean) and redeployed to the staging URL. Lesson for the dependency register: ART atlas layout changes need a matching ENG change, so ENG now reads layout from the JSON, not constants. Not device-verified.
 ### H-ENG-0081 — 2026-12-22 — Beast portraits and cards in the Collection, logo on the account and loading screens (all existing art now connected except items listed below)
 **Implemented + GdUnit4 (+1) + checked in Chromium on the local web build. Not device-verified.**
 - **Collection:** each row shows the species portrait as an icon; the details panel shows the portrait and the 512x720 card above the stats (art by `speciesId`; text-only if a species has no art). All eight species have both files.
