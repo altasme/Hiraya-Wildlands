@@ -146,6 +146,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0148 — 2026-12-22 — P0 style lock executed (4 credits of cap 5; D-ART-081)
+- Director approved P0 only and corrected the camera (three-quarter top-down). Generated 3 samples plus 1 retry (the first home came back isometric and was rejected). Cut and composited at gameplay scale with placeholder Tamer reference. Report: `documentation/art/P0_STYLE_LOCK_REPORT_v1.md`; images `documentation/art/overworld/p0_style_lock/`; sources/scripts `documentation/art/source/p0_style_lock/`.
+- Findings: family coheres in light/palette; home is near front-on while props/tree are about 45 degrees; finish is glossy-digital; door looks short vs Tamer at the reference ratio; Tamer placeholder is a different style. Credits remaining about 132.
+- Not done: P1/P2/P3 (not authorised), import, integration, JSON, DES/ENG requests (R-ART-050/051 stay as asks, no footprint approved). Awaiting director review.
+
 ### H-ART-0147 — 2026-12-22 — Modern painted town proof: production breakdown (docs only, 0 credits; D-ART-080)
 - Director adopted a new reference image and the modern painted, modular direction. Saved the reference under `documentation/art/reference/` (reference only). Created `documentation/art/MODERN_PAINTED_TOWN_PROOF_BREAKDOWN_v1.md`: reference measurements, asset inventory, style spec, AI-assisted workflow (no edit API, so sheets + deterministic ART processing), dimensions and formats, Godot requirements, estimates (27 base / 44 expected / 65 high credits, cap 70, phased gates), proof scope and acceptance, risks; figure `documentation/art/overworld/town_proof_breakdown/scale_and_footprint_reference.png`.
 - Flags: reference reads pixel-influenced (assumed layout/scale only, painted rendering); reference scale conflicts with DES 4x3 Tamer Center footprint (8x4 ask); style guide v2 and D-ART-077 superseded for building style. Requests R-ART-050 (DES), R-ART-051 (ENG, confirmation only).

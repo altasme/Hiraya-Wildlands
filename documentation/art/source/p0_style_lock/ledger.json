@@ -1,0 +1,49 @@
+{
+ "cap": 5,
+ "jobs": [
+  {
+   "key": "P0_HOME",
+   "job_id": "8e8322b3-9a87-4d54-a86b-2b31aa893467",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Smooth, rich, premium hand-painted 2D game art: soft painterly shading with a gentle visible brush texture, clean confident shapes, saturated cheerful colours, polished professional finish, a warm welcoming adventure-world mood. Not pixel art, not isometric, not a 3D render, not photorealistic, no hard black outlines. Camera: three-quarter top-down game view, elevated about 50 degrees looking down. The ground is seen from above, roofs and tops are clearly visible and the front faces of objects are also visible; no vanishing points or perspective convergence, vertical edges stay vertical, one consistent angle for every item, as in classic top-down village role-playing games. Light: soft warm sunlight from the upper left, gentle soft shadows falling to the lower right, bright cheerful midday. Palette: fresh grass green, warm sandy path tones, soft white and light grey walls with warm timber accents, calm dark slate roofs, warm gold window light, small teal accents, small colourful flower accents. Scale reference: a person would be about 1 unit wide and 2 units tall. Subject: one modern-day two-storey box-style family home, original contemporary design: cubic white and light-grey rendered walls with a warm timber cladding panel, a flat roof with a dark slate surface and a few solar panels, a small glass-railed balcony on the upper floor, large windows with warm gold light, a front door about 1 unit wide and 2.2 units tall with a small canopy, planter boxes with colourful flowers and green shrubs along the base, a low landscaped garden strip. The home is about 5 units wide and 6 units tall including the roof. One building only. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta margins, no ground plane, no scenery, each item complete and not cropped, a small soft contact shadow under each item. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game, anime or franchise.",
+   "error": null,
+   "file": "raw_P0_HOME_8e8322.png"
+  },
+  {
+   "key": "P0_VEG",
+   "job_id": "8fefdf74-b5d8-4d01-8ee1-a401838858d8",
+   "w": 1536,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Smooth, rich, premium hand-painted 2D game art: soft painterly shading with a gentle visible brush texture, clean confident shapes, saturated cheerful colours, polished professional finish, a warm welcoming adventure-world mood. Not pixel art, not isometric, not a 3D render, not photorealistic, no hard black outlines. Camera: three-quarter top-down game view, elevated about 50 degrees looking down. The ground is seen from above, roofs and tops are clearly visible and the front faces of objects are also visible; no vanishing points or perspective convergence, vertical edges stay vertical, one consistent angle for every item, as in classic top-down village role-playing games. Light: soft warm sunlight from the upper left, gentle soft shadows falling to the lower right, bright cheerful midday. Palette: fresh grass green, warm sandy path tones, soft white and light grey walls with warm timber accents, calm dark slate roofs, warm gold window light, small teal accents, small colourful flower accents. Scale reference: a person would be about 1 unit wide and 2 units tall. Subject: a vegetation sample sheet of five separate items: one large cheerful broad-leaf tree about 3 units wide and 4.5 units tall with a sturdy trunk and rich layered leaves in several greens, one round flowering shrub with pink and white blossoms, one low green bush with red berries, one clump of tall fresh grass, one clump of colourful wildflowers. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta margins, no ground plane, no scenery, each item complete and not cropped, a small soft contact shadow under each item. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game, anime or franchise.",
+   "error": null,
+   "file": "raw_P0_VEG_8fefdf.png"
+  },
+  {
+   "key": "P0_PROPS",
+   "job_id": "30f86aac-5129-4bf2-8e7e-41f42fab8a4f",
+   "w": 1536,
+   "h": 1024,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Smooth, rich, premium hand-painted 2D game art: soft painterly shading with a gentle visible brush texture, clean confident shapes, saturated cheerful colours, polished professional finish, a warm welcoming adventure-world mood. Not pixel art, not isometric, not a 3D render, not photorealistic, no hard black outlines. Camera: three-quarter top-down game view, elevated about 50 degrees looking down. The ground is seen from above, roofs and tops are clearly visible and the front faces of objects are also visible; no vanishing points or perspective convergence, vertical edges stay vertical, one consistent angle for every item, as in classic top-down village role-playing games. Light: soft warm sunlight from the upper left, gentle soft shadows falling to the lower right, bright cheerful midday. Palette: fresh grass green, warm sandy path tones, soft white and light grey walls with warm timber accents, calm dark slate roofs, warm gold window light, small teal accents, small colourful flower accents. Scale reference: a person would be about 1 unit wide and 2 units tall. Subject: a street-prop sample sheet of four separate items: one modern lamp post about 2.4 units tall with a warm glowing lantern and a hanging teal fabric banner with a simple white leaf shape, one wooden park bench about 1.5 units wide, one rectangular planter box overflowing with colourful flowers, one wooden notice board on two posts with a blank pinboard (no writing). Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta margins, no ground plane, no scenery, each item complete and not cropped, a small soft contact shadow under each item. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game, anime or franchise.",
+   "error": null,
+   "file": "raw_P0_PROPS_30f86a.png"
+  },
+  {
+   "key": "P0_HOME_R1",
+   "job_id": "03c5a064-4e69-407e-aba3-d07946ddf57f",
+   "w": 1536,
+   "h": 1152,
+   "credits_debited": 1,
+   "status": "completed",
+   "prompt": "Smooth, rich, premium hand-painted 2D game art: soft painterly shading with a gentle visible brush texture, clean confident shapes, saturated cheerful colours, polished professional finish, a warm welcoming adventure-world mood. Not pixel art, not isometric, not a 3D render, not photorealistic, no hard black outlines. Camera: three-quarter top-down game view, elevated about 50 degrees looking down. The ground is seen from above, roofs and tops are clearly visible and the front faces of objects are also visible; no vanishing points or perspective convergence, vertical edges stay vertical, one consistent angle for every item, as in classic top-down village role-playing games. Light: soft warm sunlight from the upper left, gentle soft shadows falling to the lower right, bright cheerful midday. Palette: fresh grass green, warm sandy path tones, soft white and light grey walls with warm timber accents, calm dark slate roofs, warm gold window light, small teal accents, small colourful flower accents. Scale reference: a person would be about 1 unit wide and 2 units tall. RETRY emphasis: the building is seen straight from the front, NOT from a corner and NOT rotated: its front wall faces the camera squarely, the left and right walls are not visible (or only a thin sliver of the side), all horizontal wall and roof edges are parallel to the image's bottom edge, the flat roof top is seen from above as a flat rectangle, like a front-facing building in a classic side-on village game view tilted slightly down; this is NOT isometric and NOT a diagonal corner view. Subject: one modern-day two-storey box-style family home, original contemporary design: cubic white and light-grey rendered walls with a warm timber cladding panel, a flat roof with a dark slate surface and a few solar panels, a small glass-railed balcony on the upper floor, large windows with warm gold light, a front door about 1 unit wide and 2.2 units tall with a small canopy, planter boxes with colourful flowers and green shrubs along the base, a low landscaped garden strip. The home is about 5 units wide and 6 units tall including the roof. One building only. Isolated on a plain flat pure magenta (#FF00FF) background with wide empty magenta margins, no ground plane, no scenery, each item complete and not cropped, a small soft contact shadow under each item. No text or letters, no people, no creatures, no crosses or religious symbols. Original design, not resembling any existing game, anime or franchise.",
+   "error": null,
+   "file": "raw_P0_HOME_R1_03c5a0.png"
+  }
+ ]
+}
