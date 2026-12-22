@@ -41,6 +41,7 @@
 | R-ART-026 | Director | **OPEN (H-ART-0075):** credit decisions: 8-credit backdrop request after scale is reconciled, proof set (about 6-10), top-up or scope cut if P0 runs at the high end |
 | R-ART-027 | DES | **OPEN (H-ART-0085):** B-3 asks that each Beast "reads by element colour". ART found 3 of 8 Beasts match their element by body colour, 2 partly, 3 not (approved identities, no recolour proposed; `readability/beast_readability_check_v1.md`). Is the criterion met by the UI element cue (medallion, frame, plate) or must the Beast art carry the element hue? |
 | R-ART-028 | DES + director | **RULED (director, 2026-12-22, D-ART-043): APPROVED WITH CONDITIONS.** Orange allowed as Scalewall's mechanical accent only; grey and steel stay dominant, brass and dark steel allowed; orange is reserved for selected components, energy details and restrained illumination; Mecha element colour in UI and icons unchanged. **DES action:** revise the Scalewall restriction in its own brief (`beast_ph_06.md`) to: "Scalewall must not resemble a generic humanoid robot or rely on a single glowing visor as its defining identity. Its mechanical identity must come from its constructed anatomy, articulated joints, mechanical plating and recognizable defensive Beast silhouette." and coordinate with ART. Scalewall-only controlled redesign approved for **investigation**, no credits (`scalewall_redesign_proof_requirements.md`). |
+| R-ART-029 | DES | **OPEN (H-ART-0089):** the director accepted the Scalewall v2 candidate as a visual and construction **reference only** (D-ART-045). Besides the D-ART-043 wording in `beast_ph_06.md`, please note in the brief that its inspiration (pangolin, riveted plates) and body plan ("domed back") are superseded by `documentation/art/scalewall_v2_reference.md`, and keep the personality line. The silhouette-separation issue (KI-ART-012) and R-ART-027 (does colour and material satisfy B-3?) need your view. ART edits none of your files. |
 | R-ART-007 | DIR | Review `art012_review.md`: approve documents, ART-013 plan, order, reference-access option, SR-01…07 go-ahead | ART-013 | open |
 
 ## 3. Notes for other departments
@@ -327,6 +328,14 @@
 - Not done: AI (ENG-009), battle rooms (ENG-010), Godot battle screen, player-choice replacement
 - Next: ENG-009
 
+
+### H-ART-0089 — 2026-12-22 — Scalewall v2 accepted as reference only (D-ART-045); silhouette issue kept open (0 credits)
+- Director: Option A, accept the candidate as the visual and construction reference (mechanical anatomy, materials, colour, construction language); not a final production asset; silhouette not approved as final; Mudhorn separation stays open; originals unchanged; no credits; no work on the other seven Beasts or VFX until separately authorised.
+- Changed: new `art/scalewall_v2_reference.md` (approved scope, colour direction, open issue and options with costs); `asset_tracker.md` row pointer; R-ART-029; D-ART-045; KI-ART-012. No file in `client/assets` touched.
+- Evidence: unchanged measurements (candidate vs Mudhorn 0.610 / 0.620 / 0.624 against approved 0.599 / 0.617 / 0.632).
+- Status: Scalewall v2 reference approved; v2 production files not produced, not imported, not integrated, not device-verified; credits 0 spent, 185 left.
+- Remaining: silhouette options 1 to 5 await the director; DES brief edits (R-ART-028, 029); ENG Beast imports and ring `.import`; R-ART-027.
+- Next: wait for the next phase authorisation.
 
 ### H-ART-0088 — 2026-12-22 — Phase 1: Scalewall v2 candidate, comparison evidence, cost (0 credits)
 - Director: Phase 1 only (Scalewall), then wait; phases 2 and 3 not started; v2 files, never overwrite; the earlier 4/7/12 estimate and the 0.45 line are not automatically approved; no credits.
