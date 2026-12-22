@@ -146,6 +146,10 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0152 — 2026-12-22 — P1 production plan (PROPOSED), painted-finish zero-credit test (D-ART-085)
+- Wrote `documentation/art/P1_PRODUCTION_PLAN_v1.md`: refinements mapped, proportion table, inventory, dependencies, 13/19/29 generations (cap 29 credits, P1a finish gate first), acceptance criteria. Zero-credit painterly post-process test (`finish_test.py`, `finish_test_before_after.png`) judged NOT good enough (mottled noise), so finish must come from prompts; validated only by P1a. Corrected my earlier claim that the notice board was compliant (it is turned about 30 degrees).
+- Not done: any generation/spend (P0 5 of 5; about 131 credits left), P1 production, DES/ENG changes. Awaiting director authorisation and decision D1.
+
 ### H-ART-0151 — 2026-12-22 — Orientation by function; composition test C (D-ART-084)
 - Director: street furniture (lamps, benches, planters, boards, signs) front-facing like buildings; nature, bridges, stairs three-quarter; ground details ground-plane. Spec revision v2.1 appended to `ASSET_DIRECTION_SPEC_v2.md`; composition tests C and C2 (`direction_test_C*.png`); tests A/B marked superseded. 0 credits (P0 stays 5 of 5).
 - Findings: bench and wooden planter (generated three-quarter) are now non-compliant and would need front-facing regeneration (about 2 credits, not requested); lamp and notice board comply; standing flower/grass clumps should be ground decals.
