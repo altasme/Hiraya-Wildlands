@@ -158,6 +158,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0167 — 2026-12-22 — Standing authority to revise the package as DES/ENG findings arrive (0 credits; D-ART-100)
+- Director: begin the production-package revision as soon as the first DES or ENG findings arrive, without another instruction; work incrementally; keep the reference as the target; record every change (original and revised coordinates, reason, department, approval status); keep confirmed findings apart from proposals; escalate before accepting any removal, substantial relocation or redesign of a major landmark; share revisions with DES and ENG early; keep the playable demo the priority. No generation or credits.
+- Checked origin/main: **no DES or ENG finding on R-ART-060/061 yet.** Nothing revised. Register upgraded (`ADAPTATION_REGISTER.md`, csv): columns now original and revised coordinates, reason, responsible department, finding type, approval status, major-landmark flag; rules written into the register header.
+- Next on arrival of a finding: update the register row, revise registry/manifest/docs/specs, bump the package to v2.1, notify the department. Will not poll or wait idle; findings are picked up at the next session start or when a department posts.
+- Not done: any revision; any finding received.
+
 ### H-ART-0166 — 2026-12-22 — Package v2 approved as the baseline; adaptation hand-off opened (0 credits; D-ART-099)
 - Director: Town Design Package v2 is the approved visual and composition baseline; keep layout, building arrangement, landmarks, storytelling, density and spatial relationships; DES and ENG adapt map dimensions, boundaries, fixed locations, collision, navigation, loading and performance; ART preserves the design, keeps the Beast-matched painted identity, coordinates, revises on findings, keeps registry and inventory consistent, and prepares the final production package once feasibility is confirmed. **No generation and no credits; Phase A and later phases are authorised separately after the adaptation review.**
 - Opened `documentation/art/town/ADAPTATION_REGISTER.md` (+ `data/adaptation_register.csv`): 18 rows AD-01..AD-18 covering every item that may move, resize or change (map size, Tamer Center footprint, habitats, bridge and river, west road, gate pacing 53 vs 40, collision cover, NPC tiles, cave, elevation, fences, overhead pass, texel density and streaming, manifest format, scale reading, estimates, repairs).
