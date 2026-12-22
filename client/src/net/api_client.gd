@@ -33,8 +33,12 @@ func clear_tokens() -> void:
 
 # --- endpoints -------------------------------------------------------------
 
-func register(email: String, password: String) -> Dictionary:
-	var r := await _call("POST", "/auth/register", {"email": email, "password": password}, false)
+## `guest` only labels a throwaway browser-prototype account (the server then requires the reserved guest email domain); it grants nothing.
+func register(email: String, password: String, guest := false) -> Dictionary:
+	var body := {"email": email, "password": password}
+	if guest:
+		body["guest"] = true
+	var r := await _call("POST", "/auth/register", body, false)
 	if r.ok:
 		set_tokens(r.data)
 	return r

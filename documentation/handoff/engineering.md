@@ -145,6 +145,14 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0085 — 2026-12-22 — Server items decided by the director and done (KI-ENG-060): address trust, signup cap, guest domain, guest cleanup
+**Implemented + vitest (+9 cases, 476 -> 479 server tests incl. DB) + live on staging. Director's four answers: socket address (recommended), cap + IPv6 /64, reserve guest domain, delete after 14 days.**
+- **Address trust:** the API believes only `CF-Connecting-IP` (when `TRUST_PROXY=1`), otherwise the connection address; `X-Forwarded-For` is never read (`accounts/client_address.ts`). Caddy now sets `CF-Connecting-IP` from `{client_ip}`; `serve.ts` sets it from the socket unless `TRUST_FORWARDED=1`. Consequence to know: on a host with no proxy that sets it, all visitors would share one address bucket.
+- **Signup cap:** per-address allowance now counts IPv6 by /64 and IPv4-mapped as IPv4; a global 200/hour cap (PROPOSED number) is added; both configurable in `createApp({registerLimits})`.
+- **Guest domain:** migration 0019 adds `accounts.is_guest`; `POST /auth/register` takes `guest: true`; `@guest.hiraya.test` is refused for normal signups (`email_reserved`) and a guest must use it. The flag grants nothing. Client sends it (`ApiClient.register(..., guest)`). Staging migrated (22 existing guests flagged).
+- **Cleanup:** `server/db/prune_guests.ts` (dry run by default, `--apply`, `--days 14`) deletes stale guest accounts child-first inside savepoints; the append-only protections decide what may go and nothing is bypassed. Run on a copy of staging data: would delete 15 of 22 and kept 7 that had finished a battle (append-only settlements). NOT scheduled: needs the staging host's cron/scheduler.
+- **Hosted URL re-tested** after redeploy (client build + relay + API + migration): guest entry 201/201/201, latest account `is_guest = true`; normal signup with the guest domain refused.
+- **NOT done:** scheduling the prune; staging guests who battled stay forever (append-only by design) unless the staging database is rebuilt; a real login-user cleanup policy; permanent host.
 ### H-ENG-0084 — 2026-12-22 — Relay and preview server hardened, build versioning, smoke script (from the subagent reviews; director: "do those three")
 **Implemented + vitest (+2) + checked on the hosted URL. Not a security audit; server rules untouched.**
 - **Method:** three read-only subagents used role files of the MIT-licensed Claude-Code-Game-Studios repo (security-engineer, qa-lead, devops-engineer) as prompts; their findings were checked by ENG before use (one DevOps claim, "no registration limit", was wrong: it is 20 per hour per address).
