@@ -5938,25 +5938,25 @@
    "category": "NPC",
    "name": "bridge walker",
    "ref_px_box": [
-    1407,
-    470,
-    1443,
-    525
+    1297,
+    490,
+    1333,
+    545
    ],
    "tile_box": [
-    63.57,
-    52.5,
-    64.77,
-    54.33
+    59.9,
+    53.17,
+    61.1,
+    55.0
    ],
    "sort_origin_tile": [
-    64.17,
-    54.33
+    60.5,
+    55.0
    ],
-   "sort_y_px128": 6954,
+   "sort_y_px128": 7040,
    "function": "none (ambient placeholder; role TBD by DES)",
    "blocked_tile": [
-    64,
+    60,
     54
    ]
   },
@@ -5965,25 +5965,25 @@
    "category": "NPC",
    "name": "cafe guest",
    "ref_px_box": [
-    442,
-    660,
-    478,
-    715
+    487,
+    670,
+    523,
+    725
    ],
    "tile_box": [
-    31.4,
-    58.83,
-    32.6,
-    60.67
+    32.9,
+    59.17,
+    34.1,
+    61.0
    ],
    "sort_origin_tile": [
-    32.0,
-    60.67
+    33.5,
+    61.0
    ],
-   "sort_y_px128": 7766,
+   "sort_y_px128": 7808,
    "function": "none (ambient placeholder; role TBD by DES)",
    "blocked_tile": [
-    32,
+    33,
     60
    ]
   },
@@ -6046,26 +6046,26 @@
    "category": "NPC",
    "name": "fisher on dock",
    "ref_px_box": [
-    1422,
-    735,
-    1458,
-    790
+    1387,
+    730,
+    1423,
+    785
    ],
    "tile_box": [
-    64.07,
-    61.33,
-    65.27,
-    63.17
+    62.9,
+    61.17,
+    64.1,
+    63.0
    ],
    "sort_origin_tile": [
-    64.67,
-    63.17
+    63.5,
+    63.0
    ],
-   "sort_y_px128": 8086,
+   "sort_y_px128": 8064,
    "function": "none (ambient placeholder; role TBD by DES)",
    "blocked_tile": [
-    64,
-    63
+    63,
+    62
    ]
   }
  ],
@@ -6557,7 +6557,7 @@
    "sort_y_px128": 8278
   }
  ],
- "collision_cover_rects": 160,
+ "collision_cover_rects": 161,
  "repairs": [
   [
    "door gap",

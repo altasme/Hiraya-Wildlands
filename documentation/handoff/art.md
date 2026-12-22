@@ -159,6 +159,13 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0169 — 2026-12-22 — DES adaptation findings incorporated: package v2.1 (0 credits; D-ART-102)
+- DES posted `documentation/design/world/town_v2/TOWN_V2_ADAPTATION_PACKAGE.md` (D-DES-075, H-DES-0085; nothing applied by DES). Verdict: ART's composition can be kept entirely with one repair (west forest cut off) and three NPC moves. **Confirmed DES findings:** D1 west lane (17..22, 46); D2-D4 NPC-06 to (33,60), NPC-05 to (60,54), NPC-09 to (63,62); D6 DES exact cover 153 rectangles; cave stays sealed; elevation not a rule.
+- ART actions: all accepted and applied in package v2.1 (ART map now equals DES's revised map except the three NPC tiles that DES keeps as an overlay and tile (64,62), explained in the register); ART's 160-rectangle cover retired; adaptation register rows AD-01..AD-12 updated with revised coordinates, finding type (CONFIRMED-DES versus DES PROPOSAL), approval status.
+- **Kept separate (not treated as approved):** DES's proposals, i.e. gate-approach limit 56 (option A), east-lane option B (a gap in WAL-11 and FEN-05, ART art change), region 96 x 70 (DQ-1), habitat re-cut (DQ-2), west lane (DQ-4), Scout facing (S1). These are the director's decisions. **ART view:** A keeps the composition unchanged; B alters one wall and one fence, not a landmark; no major landmark is removed, relocated or redesigned, so nothing here needs escalation as a landmark compromise.
+- DES also reports no objection to streaming. ENG has not yet replied to R-ART-061.
+- Not done: ENG findings; director decisions DQ-1..4 and S1; painted lane or stair landing at (17..22,46) (asset scope for a later phase); no generation.
+
 ### H-ART-0168 — 2026-12-22 — Phase A produced: Tamer Center hero asset (4 of 8 credits; D-ART-101)
 - Director authorised production: package v2 is the baseline; Phase A approved with **hard cap 8 credits** (Tamer Center hero only); later phases need scope and cap submitted first; parallel with DES and ENG; deliver game-ready, integrable assets incrementally.
 - **Credits spent: 4 (cap 8; 4 unspent, not carried to other phases).** Job ids in `documentation/art/source/town_phase_a/ledger.json`: TC_A, TC_B (two candidates), EMB (emblem, banner, sign, lantern sheet), TC_C (selected: proportions fixed to the reference). Every job used the approved Beast composite as the style image; the town reference was NOT sent. Credits now about 41 spent, **about 112 remaining** (my ledger).
