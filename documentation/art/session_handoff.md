@@ -1,5 +1,7 @@
 # ART Session Handoff — catch-up file (updated 2026-12-21, end of session 1)
 
+> **OUTDATED (marked H-ART-0085).** Written at the end of session 1: sections about the rig pipeline, the API key problem (KI-ART-008, resolved: the proxy injects the key) and the early backlog no longer describe the project. Current state: `documentation/handoff/art.md` §1 and the log; the proposed replacement is the draft `documentation/handoff/art/status.md`. Kept as history; not edited further.
+
 Read this first, then follow `CLAUDE.md` §7. Everything here is also in the repo; this file only points to it
 and says what to do next. **Never print, store or commit the GameLabStudio API key.**
 

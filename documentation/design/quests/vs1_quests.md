@@ -39,10 +39,10 @@ BC amounts are TBD (bc_rewards_analysis §6): quests are sized in **R** (the uni
 Main chain total = 47 R plus items (about 1.5 h of on-level battle income); side quests = 29 R plus items. Quests are a small, one-time boost, not an income stream. The repeatable gives 1 R per completion, once per 24 h.
 
 ## 4. Main chain "PH_First Season" (6 quests, linear)
-Region `region_ph_01`; the player starts with a tamed starter (creation flow). Giver: to keep the 4-NPC art count, the guide is the **Trainer Center keeper**, a non-battling placeholder NPC that reuses a Tamer body (no extra art, counted as a regular NPC sprite, TBD with ART).
+Region `region_ph_01`; the player starts with a tamed starter (creation flow). Giver: to keep the 4-NPC art count, the guide is the **Tamer Center keeper**, a non-battling placeholder NPC that reuses a Tamer body (no extra art, counted as a regular NPC sprite, TBD with ART).
 | ID | Name | Giver | Steps (all server-checked) | Reward | Unlocks |
 |---|---|---|---|---|---|
-| `quest_ph_m01` | First Steps | Trainer Center keeper | 1) talk to the keeper. 2) win the guided first battle (forest edge). 3) return | S + 3 capsules | M02 |
+| `quest_ph_m01` | First Steps | Tamer Center keeper | 1) talk to the keeper. 2) win the guided first battle (forest edge). 3) return | S + 3 capsules | M02 |
 | `quest_ph_m02` | First Catch | keeper | 1) win 3 wild battles in the dense forest. 2) capture any 1 wild Beast. (taming is **not** required, QR1) | M + 1 Healing Potion | M03; side quests S01, S02 |
 | `quest_ph_m03` | The Forest Road | keeper | 1) defeat PH_Trail Scout (`npc_ph_01`) | M | M04 |
 | `quest_ph_m04` | Across the Water | keeper | 1) cross the footbridge into the river area (`reach_area` river). 2) discover PH_Eel Pool (`poi_ph_01`). | M | M05; side S03, S04 |

@@ -33,7 +33,7 @@ Reserve positions need no board cells: reserves stay in the party panel as today
 
 ## 3. Q2: party capacity and the cost of raising it
 - Nine active needs a party of at least nine to avoid every fight being all-in with no reserve; a party of 9 + reserves would be 12. Player Beasts are acquired by PHP taming (CA, ₱300 initial; rarity price tiers in data). **More required Beasts = more spending or grinding.**
-- PROPOSED risks to flag, not decided: pay-to-win perception (a larger roster is stronger on a bigger board), BE/harvest pacing (Beast-only progression: EXP is shared by survivors, rule A, so more participants dilute per-Beast EXP and slow levels), and Trainer Center recovery load (P: 2 min per fainted Beast). All three need an economy/progression re-run before any increase.
+- PROPOSED risks to flag, not decided: pay-to-win perception (a larger roster is stronger on a bigger board), BE/harvest pacing (Beast-only progression: EXP is shared by survivors, rule A, so more participants dilute per-Beast EXP and slow levels), and Tamer Center recovery load (P: 2 min per fainted Beast). All three need an economy/progression re-run before any increase.
 - A party cap is also a **server-side data limit** (`party_size`) and a UI list length. Raising it costs little in code; the cost is design and economy.
 - Recommendation: keep party **6** through VS-1 and Stage 1. Consider 9 only at Stage 2.
 

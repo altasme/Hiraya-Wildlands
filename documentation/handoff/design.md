@@ -126,6 +126,11 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0050 — 2026-12-22 — Calibration round 2 follow-through: R-ENG-016/017, R-ART-005/008/009, Tamer Center, region axis, KI-DES-044 reassessment, acceptance stages (D-DES-043)
+- Task: director post-calibration actions 1–7 (all PROPOSED; no data or rule change except the display name)
+- Changed: documentation/design/calibration_round2_des.md, reason_codes_r_eng_016.md, vfx_fixture_scenarios.md, art_answers_r_art_005_008_009.md, tamer_gate_reassessment.md (new); vs1_content_acceptance.md (Stage reached column, readiness legend, rows G-1…G-3, T-3, T-4, S-4, R-1, R-2); "Trainer Center" → "Tamer Center" in 19 DES-owned files incl. GDD display text and `data/habitats/hab_dense_forest.json` description; `vs1_region.md` y-axis clarified; decisions D-DES-043
+- Verified: `npm run validate:data` 63 files, 0 errors, 5 intended warnings; reason-code meanings read from server source; spawn [48,51] and all NPC/POI/zone coordinates in `data/` agree with a y = 0 north axis (design sketch "48, 12" counted from the south edge). NOT verified: running server, Godot, device, human play
+- Not done: briefs not edited (await DR-5/DR-6); blocked-name list (no source); ENG strings and ART files still say "Trainer Center" where they do; ENG has not yet confirmed the y-axis reading; handoff migration (`handoff/des/*`) kept as proposals, not merged
 ### H-DES-0049 — 2026-12-22 — Tamer-gate comparative study (scaled vs loaner vs hybrid) and CI confirmation (D-DES-042)
 - Task: director "KI-DES-044: compare scaled Tamers, loaners (alternative levels/compositions) and hybrids; no implementation until approved". One study group (1 document + script + outputs) plus records; `data/` not changed
 - Changed: documentation/design/tamer_gate_comparison.md (new), tamer_gate_access.md (superseded note), balance/npc/gate_compare.ts, balance/out/final_gate_compare_*.md; decisions D-DES-042, known_issues KI-DES-044 update and KI-DES-049

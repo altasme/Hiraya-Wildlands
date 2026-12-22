@@ -24,8 +24,8 @@ Date: 2026-12-21. Owner: DES session (branch `claude/stoic-bohr-s18sby`, merged 
 | DES-007 | species stats, EXP curve, `exp_yield`, prototype balance sim | `progression.md`, `balance/`, `data/beasts/`, `data/combat/` |
 | Validation review (director directive) | six-item validation: EXP, EXP distribution, rarity, stalemates, level-gap farming, challengers; decision summary; economy impact; duration analysis | `progression_balance_review.md`, `progression_decision_summary.md`, `economy_progression_impact.md`, `combat_duration_analysis.md` |
 | DES-008 phase 1 | BC reward structure (proportional to enemy level, gap damping, one-time rewards); approved | `bc_rewards_analysis.md` |
-| DES-009 | region `region_ph_01`, 3 habitat data files, 2 discovery POIs, Trainer Center, 3 regular NPC Tamers and the regional challenger as full battle configurations; re-checked on the real engine | `world/vs1_region.md`, `data/habitats/`, `balance/npc/` |
-| DES-010 | UX flows: Tamer creation and starter pick, capture, taming purchase, harvest, Trainer Center, Wallet | `ux/` |
+| DES-009 | region `region_ph_01`, 3 habitat data files, 2 discovery POIs, Tamer Center, 3 regular NPC Tamers and the regional challenger as full battle configurations; re-checked on the real engine | `world/vs1_region.md`, `data/habitats/`, `balance/npc/` |
+| DES-010 | UX flows: Tamer creation and starter pick, capture, taming purchase, harvest, Tamer Center, Wallet | `ux/` |
 | DES-012 | UX flows: purchase history, withdrawal (closed and open modes), referral dashboard | `ux/` |
 | DES-011 | 6 main + 6 side + 1 repeatable quest; **design only, quest system deferred** | `quests/vs1_quests.md` |
 | DES-013 | playtest plan, survey, desk test and report | `playtest/` |

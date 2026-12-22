@@ -12,7 +12,7 @@ Goal (from the director): remove risk-free low-level farming **without penalisin
 | Amounts, prices, sinks "balanced during development" | CA (so every number below is mine to propose) |
 | Healing Potion 500 BC | CA price; heals 30 % of max HP is P (D-DES-010) |
 | Essence Capsule: BC consumable, price in data | CA system, **price TBD (P)** |
-| Beasts do not regenerate; Trainer Center recovery takes time and costs nothing (30 s per damaged Beast, 2 min per fainted, P) | CA principle, times P |
+| Beasts do not regenerate; Tamer Center recovery takes time and costs nothing (30 s per damaged Beast, 2 min per fainted, P) | CA principle, times P |
 | BC and BE are separate ledgers, no automatic conversion | CA |
 
 ## 2. Inputs measured (SIM, team 02/03/01, wild forest enemies, n = 300 per row)
@@ -25,7 +25,7 @@ Goal (from the director): remove risk-free low-level farming **without penalisin
 | 20 | 10 | 3 % | 0.29 | 2.5 |
 | 20 | 15 | 1 % | 0.05 | 1.7 |
 | 30 | 0 | 7 % | 0.71 | 6.0 |
-(A potion heals 30 % of **one** Beast's HP; buying one per battle would cost 500 BC per battle, so players will wait at the Trainer Center instead. The Trainer Center is the main recovery loop; potions are the convenience.)
+(A potion heals 30 % of **one** Beast's HP; buying one per battle would cost 500 BC per battle, so players will wait at the Tamer Center instead. The Tamer Center is the main recovery loop; potions are the convenience.)
 
 **Capsules per capture** (P chance formula): Common 2.2 at full HP, 1.5 at 50 % HP; Rare 3.3 / 2.2; Epic 6.7 / 4.5 (B2 table).
 
@@ -85,7 +85,7 @@ Proposed ratios to calibrate in DES-013: capsule price ≈ **2 R** (a Common cap
 | 1 | Flat BC makes low-level farming 20 % better per hour than on-level and nearly free of damage | SIM |
 | 2 | BC proportional to enemy level removes the incentive; damping with a 25 % floor and exemptions removes the rest | P, **DECISION** |
 | 3 | One-time first-defeat / first-capture / discovery rewards protect exploration and collection | P |
-| 4 | Potions are a convenience sink; Trainer Center time is the main recovery loop | SIM (attrition 1–11 % per battle) |
+| 4 | Potions are a convenience sink; Tamer Center time is the main recovery loop | SIM (attrition 1–11 % per battle) |
 | 5 | BC amounts, capsule price and `bc_yield` are TBD; start from R ≈ 50 BC and the ratios above and calibrate with play-tests | TBD |
 | 6 | Anti-bot/fatigue limits | **DECISION**, later |
 

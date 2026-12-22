@@ -19,7 +19,7 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | 5 | Land in the hub: H1 | §3 |
 | 6 | Walk to the forest; the first encounter is the **guided fight** (fixed L2 wild Beast the starter beats, `starter_parity.md` §6; PROPOSED): H2–H5 | habitat data, DD-2b |
 | 7 | First capture: H5, H6; then tame (optional, sandbox) | CR-16, `ux/capture.md` |
-| 8 | Faint or low HP: H7; Trainer Center: H8 | `ux/` |
+| 8 | Faint or low HP: H7; Tamer Center: H8 | `ux/` |
 | 9 | Optional Tamers: Scout (forest), Angler (river), Prospector (cave road) | `world/vs1_region.md` |
 | 10 | Level up, new card: H11. Warden at about L7: H10; defeat opens the Cave Gate | D-DES-024 |
 | 11 | Cave, Glimmer Hollow, Eel Pool: discovery text (§4) | POIs |
@@ -36,8 +36,8 @@ All strings are English placeholders with stable keys (`ux.*`, `world.*`); Filip
 | H4 | first hit with an element advantage or resistance | "Elements matter. A matching advantage hits harder, a resistance hits softer. Details are on each card." |
 | H5 | wild Beast first drops under half HP, and the player owns a capsule | "A weakened Beast is easier to capture. Use an Essence Capsule on your turn." |
 | H6 | first successful capture | "Captured! To fight with this Beast it must be tamed. Taming is optional and has a price shown before you confirm. This build uses simulated payments." |
-| H7 | first Beast faints | "Fainted Beasts rest at the Trainer Center. It is free and takes a little time." |
-| H8 | first visit to the Trainer Center | "Rest your Beasts here. You can also buy Essence Capsules and Healing Potions with BC." |
+| H7 | first Beast faints | "Fainted Beasts rest at the Tamer Center. It is free and takes a little time." |
+| H8 | first visit to the Tamer Center | "Rest your Beasts here. You can also buy Essence Capsules and Healing Potions with BC." |
 | H9 | first Tamer battle opens | "Tamer battles: a Tamer brings up to 3 Beasts, so bring 3 of your own. You cannot capture and you cannot flee. Losing costs nothing; try again." |
 | H10 | opening the Warden's challenge | "This challenger guards the cave gate. Beasts around Level 7 do best." (recommended-level hint, never a block; provisional, subject to the final balance sweep, D-DES-041) |
 | H11 | first level-up that unlocks a card | "New card unlocked! Cards come with levels." |
@@ -47,7 +47,7 @@ Defend and Guard icon words, status badges and the Switch action reuse the appro
 ## 4. World text
 **Habitat entry banners** (shown once per visit to a zone, 2 s): "PH_Dense Forest", "PH_River and Lake", "PH_Cave".
 **Cave Gate (closed, on interact):** "The gate is shut. The Warden decides who goes through." **Open:** "The gate stands open."
-**Trainer Center keeper line (menu header):** "Welcome to the Trainer Center. Your Beasts can rest here." (a menu title, not a character)
+**Tamer Center keeper line (menu header):** "Welcome to the Tamer Center. Your Beasts can rest here." (a menu title, not a character)
 **Discovery locations**
 | POI | On arrival (before the fight) | After it |
 |---|---|---|
