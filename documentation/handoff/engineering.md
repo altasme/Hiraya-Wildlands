@@ -146,7 +146,7 @@
 
 ## 4. Log
 ### H-ENG-0085 — 2026-12-22 — Server items decided by the director and done (KI-ENG-060): address trust, signup cap, guest domain, guest cleanup
-**Implemented + vitest (+9 cases, 476 -> 479 server tests incl. DB) + live on staging. Director's four answers: socket address (recommended), cap + IPv6 /64, reserve guest domain, delete after 14 days.**
+**Implemented + vitest (+7 cases, 470 -> 477 server tests incl. DB) + live on staging. Director's four answers: socket address (recommended), cap + IPv6 /64, reserve guest domain, delete after 14 days.**
 - **Address trust:** the API believes only `CF-Connecting-IP` (when `TRUST_PROXY=1`), otherwise the connection address; `X-Forwarded-For` is never read (`accounts/client_address.ts`). Caddy now sets `CF-Connecting-IP` from `{client_ip}`; `serve.ts` sets it from the socket unless `TRUST_FORWARDED=1`. Consequence to know: on a host with no proxy that sets it, all visitors would share one address bucket.
 - **Signup cap:** per-address allowance now counts IPv6 by /64 and IPv4-mapped as IPv4; a global 200/hour cap (PROPOSED number) is added; both configurable in `createApp({registerLimits})`.
 - **Guest domain:** migration 0019 adds `accounts.is_guest`; `POST /auth/register` takes `guest: true`; `@guest.hiraya.test` is refused for normal signups (`email_reserved`) and a guest must use it. The flag grants nothing. Client sends it (`ApiClient.register(..., guest)`). Staging migrated (22 existing guests flagged).
