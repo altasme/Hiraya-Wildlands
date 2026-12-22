@@ -491,6 +491,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Next: ENG-009
 
 
+### H-ART-0132 — 2026-12-22 — Chunky Tamer proportion test connected to the game (director: "connect this to the game") (0 credits)
+- PROPOSED placeholder test (head x1.45, shorter torso and legs) built on the v2 walk: `make_tamer_walk_v3_chunky.py`, sheet and previews in `documentation/art/tamer/`, notes `CHUNKY_PROPORTION_TEST_v1.md`. It replaces `client/assets/world/placeholder/world_ph__tamer_sheet.png` (same layout, same speed rule, no code change; `_licenses.md` updated). Revert: copy `tamer_motion_study_sheet_v2.png` over it.
+- ENG note: after replacing a world PNG, re-import (`godot --headless --import`) before judging in a probe; a stale cache showed the old sheet.
+- Limits: side view reads as deep knees; placeholder mannequin; no browser/device/112 px readability test. Needs the director's choice of proportions. Credits 0 spent, 153 left. Drafts uncommitted.
+
 ### H-ART-0131 — 2026-12-22 — Director reference (3/4 top-down walk/run tutorial): learnings applied (0 credits)
 - Studied the director's reference image as a principles source only (not committed, not pixel art, nothing copied): `documentation/art/tamer/REFERENCE_LEARNINGS_3Q_TOPDOWN_WALK_v1.md`.
 - Applied: end-on arm swing in the down/up views (hand moves down/up, forearm shortens, opposite the same-side leg); foot drift still 0.0 px in four views; new sheet in `client/assets/world/placeholder/world_ph__tamer_sheet.png`, layout and speed rule unchanged.

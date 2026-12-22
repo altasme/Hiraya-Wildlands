@@ -1,0 +1,71 @@
+{
+ "frame": [
+  96,
+  144
+ ],
+ "pivot_px": [
+  48,
+  128
+ ],
+ "layout": "rows = down, up, left, right; columns = idle x6 then walk x8",
+ "idle": {
+  "frames": 6,
+  "fps_proposed": 6,
+  "loop": true
+ },
+ "walk": {
+  "frames": 8,
+  "fps_rule": "fps = 8 * body_speed_px_per_s / ground_px_per_cycle",
+  "ground_px_per_cycle": {
+   "down": 32.0,
+   "up": 32.0,
+   "left": 64.0,
+   "right": 64.0
+  },
+  "contact_frames": [
+   0,
+   4
+  ],
+  "passing_frames": [
+   2,
+   6
+  ],
+  "loop": true
+ },
+ "right_is": "horizontal mirror of left (no asymmetric accessory in this study)",
+ "foot_slide_metric": {
+  "down": {
+   "ground_px_per_cycle": 32.0,
+   "stance_foot_drift_px_per_leg": [
+    0.0,
+    0.0
+   ],
+   "worst_px_over_stance": 0.0
+  },
+  "up": {
+   "ground_px_per_cycle": 32.0,
+   "stance_foot_drift_px_per_leg": [
+    0.0,
+    0.0
+   ],
+   "worst_px_over_stance": 0.0
+  },
+  "left": {
+   "ground_px_per_cycle": 64.0,
+   "stance_foot_drift_px_per_leg": [
+    0.0,
+    0.0
+   ],
+   "worst_px_over_stance": 0.0
+  },
+  "right": {
+   "ground_px_per_cycle": 64.0,
+   "stance_foot_drift_px_per_leg": [
+    0.0,
+    0.0
+   ],
+   "worst_px_over_stance": 0.0
+  }
+ },
+ "note": "0-credit MOTION STUDY on the placeholder mannequin. Ponytail and backpack are motion-study accessories to prove secondary motion, NOT design decisions."
+}
