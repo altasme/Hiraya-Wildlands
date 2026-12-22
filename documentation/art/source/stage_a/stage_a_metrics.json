@@ -1,0 +1,110 @@
+{
+ "ground_hub": {
+  "luma": 85.8,
+  "seam_ratio_raw": 2.1,
+  "luma_after": 68.9,
+  "target_luma": 68.0,
+  "seam_ratio_after": 0.961,
+  "period_px": 256
+ },
+ "ground_road": {
+  "luma": 70.3,
+  "seam_ratio_raw": 1.23,
+  "luma_after": 64.0,
+  "target_luma": 64.0,
+  "seam_ratio_after": 1.128,
+  "period_px": 512
+ },
+ "ground_forest": {
+  "luma": 65.8,
+  "seam_ratio_raw": 1.361,
+  "luma_after": 55.0,
+  "target_luma": 55.0,
+  "seam_ratio_after": 0.967,
+  "period_px": 512
+ },
+ "sprite_tree_round": {
+  "size": [
+   372,
+   489
+  ]
+ },
+ "sprite_tree_slender": {
+  "size": [
+   215,
+   582
+  ]
+ },
+ "sprite_tree_blossom": {
+  "size": [
+   354,
+   499
+  ]
+ },
+ "sprite_tree_hero": {
+  "size": [
+   494,
+   663
+  ]
+ },
+ "sprite_rock_large": {
+  "size": [
+   416,
+   395
+  ]
+ },
+ "sprite_rock_medium": {
+  "size": [
+   381,
+   366
+  ]
+ },
+ "sprite_rock_pebbles": {
+  "size": [
+   282,
+   287
+  ]
+ },
+ "sprite_bush_plain": {
+  "size": [
+   382,
+   370
+  ]
+ },
+ "sprite_bush_berry": {
+  "size": [
+   380,
+   307
+  ]
+ },
+ "sprite_lantern_post": {
+  "size": [
+   333,
+   793
+  ]
+ },
+ "sprite_planter": {
+  "size": [
+   447,
+   543
+  ]
+ },
+ "sprite_signpost": {
+  "size": [
+   390,
+   694
+  ]
+ },
+ "landmark_tamer_center_plain": {
+  "size": [
+   1139,
+   1105
+  ]
+ },
+ "landmark_tamer_center_warm": {
+  "size": [
+   1138,
+   1114
+  ]
+ }
+}
