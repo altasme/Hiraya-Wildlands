@@ -1,0 +1,21 @@
+# v3 composition search at CURRENT sizes (rows .80/.64/.52, k = 1); gaps: silhouettes 24, art-to-label/marker 12, edge 12 px
+
+## 1920x1080 (16:9): half-width 960
+C1 cascade: clean at k=1 248/512 (distinct-species 158/336); not fitting e.g. [('01/02/04', 20), ('01/04/04', 108), ('01/04/06', 60), ('01/04/07', 4), ('01/05/04', 50), ('01/05/06', 2)]
+C2 pyramid: clean at k=1 424/512 (distinct-species 281/336); not fitting e.g. [('01/04/06', 23), ('01/04/07', 51), ('01/06/04', 6), ('01/06/07', 18), ('01/07/04', 29), ('01/07/07', 7)]
+
+## 1640x720 (phone 2460): half-width 1230
+C1 cascade: clean at k=1 437/512 (distinct-species 299/336); not fitting e.g. [('01/04/04', 39), ('01/06/04', 29), ('02/02/04', 12), ('02/04/02', 4), ('02/04/04', 122), ('02/04/06', 80)]
+C2 pyramid: clean at k=1 509/512 (distinct-species 335/336); not fitting e.g. [('04/07/04', 14), ('07/06/04', 20), ('07/06/07', 17)]
+
+## 2340 (19.5:9): half-width 1170
+C1 cascade: clean at k=1 382/512 (distinct-species 263/336); not fitting e.g. [('01/02/04', 6), ('01/04/04', 99), ('01/04/06', 55), ('01/04/07', 5), ('01/05/04', 2), ('01/06/04', 89)]
+C2 pyramid: clean at k=1 485/512 (distinct-species 321/336); not fitting e.g. [('02/07/04', 4), ('04/07/04', 74), ('04/07/06', 34), ('04/07/07', 51), ('04/08/04', 20), ('06/07/04', 36)]
+
+## 2580x1080 (21:9): half-width 1290
+C1 cascade: clean at k=1 500/512 (distinct-species 334/336); not fitting e.g. [('04/06/04', 41), ('04/07/04', 2), ('05/04/04', 2), ('06/04/04', 47), ('06/06/04', 44), ('06/06/06', 13)]
+C2 pyramid: clean at k=1 512/512 (distinct-species 336/336); not fitting e.g. []
+
+## 3840x1080 (32:9): half-width 1920
+C1 cascade: clean at k=1 512/512 (distinct-species 336/336); not fitting e.g. []
+C2 pyramid: clean at k=1 512/512 (distinct-species 336/336); not fitting e.g. []
