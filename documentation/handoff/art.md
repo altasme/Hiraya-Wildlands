@@ -144,6 +144,9 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0143 — 2026-12-22 — Audit of gamedev-skills/awesome-gamedev-agent-skills (docs only, 0 credits)
+- Read-only static review at commit 2edd54a; nothing installed or copied. Result: no malicious patterns found; low-to-medium value (only `create-game-assets` provenance checklist is useful to ART). Recommendation: do not install or change CLAUDE.md. Details: `documentation/art/THIRD_PARTY_SKILLS_AUDIT_gamedev_skills_v1.md`. Not done: line-by-line read of all 82 skills.
+
 ### H-ART-0142 — 2026-12-22 — Stage A executed and stopped: painted hub + forest edge + Tamer Center (8 images, 8 credits)
 - **Credits:** 8 images, 8 credits (expected 12, cap 15), 0 retries, yield 8/8. Remaining about 136 of 153 (V1 used 9). No Stage B, no further generation.
 - **Generated (all usable game parts, no scenic backdrops):** G1 hub paving, G2 road, G3 forest floor (1024 px, cut to seamless 512 families); G6/G7 Tamer Center A plain and warm; G9 trees, G10 rocks and bushes, G11 hub props (magenta chroma sheets, keyed by us). Raw files and job ids: `documentation/art/source/stage_a/`.
