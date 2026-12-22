@@ -11,7 +11,7 @@ F = ImageFont.load_default(); BG = "#F5F3EA"
 NAMES = {1: "Sprigdeer", 2: "Mudhorn", 3: "Hoodfang", 4: "Sailback", 5: "Sparkeel", 6: "Scalewall", 7: "Glimmerbat", 8: "Stinkbloom"}
 ELEM = {1: "Flora", 2: "Terra", 3: "Venom", 4: "Aqua", 5: "Volt", 6: "Mecha", 7: "Arcane", 8: "Flora"}
 CLS = {1: 360, 4: 360, 2: 420, 3: 420, 5: 420, 6: 420, 7: 480, 8: 480}
-PICK = {1: "a", 2: "a", 3: "expr", 4: "b", 5: "expr", 7: "expr", 8: "a"}   # DIRECTOR SELECTIONS (concept direction, not production approval)
+PICK = {1: "a", 2: "a", 3: "expr", 4: "expr", 5: "expr", 7: "expr", 8: "a"}   # DIRECTOR SELECTIONS (concept direction, not production approval); 04 restored to Variant A as reviewed (a + expression pass), H-ART-0100
 def crop(im): return im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
 def appr(i): return crop(Image.open(f"{ROOT}/client/assets/beasts/beast_ph_0{i}/beast_ph_0{i}__battler.png").convert("RGBA"))
 def var(i, v): return crop(Image.open(f"{P2}/beast_ph_0{i}/cut_{v}.png").convert("RGBA"))

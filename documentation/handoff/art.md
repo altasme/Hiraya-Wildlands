@@ -374,6 +374,13 @@
 - Next: ENG-009
 
 
+### H-ART-0100 — 2026-12-22 — Sailback restored to Variant A (0 credits)
+- Director: switch Sailback back to Variant A (prominent sail is core identity); keep the 64 px overlap as a known consideration; include Sailback in the independent readability review; no credits or new variants; other seven selections unchanged; concept-direction only.
+- Changed: `readability/make_phase2_review.py` (04 pick), regenerated `phase2_*` sheets, metrics and small-size sheet, `phase2/selected/` (04 = A + expression pass, B moved to `selected/superseded/`), `phase2_concept_selection_v1.md`, reader-test README note. Decision D-ART-055.
+- Evidence: Sailback A overlaps Scalewall 0.558 (B 0.472), Mudhorn 0.479, Glimmerbat 0.423; selected set worst pairs now Sailback-Scalewall 0.558, Mudhorn-Scalewall 0.524, Hoodfang-Stinkbloom 0.517.
+- Credits: 0; spent 32 of 185; **153 left**. Status unchanged: all eight concept-generated and direction-selected; production-ready, imported, integrated, device-verified: none.
+- Not done: reader test (testers needed; B-3 open); production files; import; VFX; DES body-height ruling.
+
 ### H-ART-0099 — 2026-12-22 — Phase 2 concept selections applied; revised eight-Beast comparison (0 credits)
 - Director: selections 01 A (no expression pass), 02 A calm bison, 03 expression, 04 B, 05 expression, 06 Candidate A + Face 2 at M, 07 expression, 08 A faceless; fix Sprigdeer halo; recheck Sailback B at 64 px; keep silhouette-height sizing; B-3 open; no credits, import or VFX; drafts uncommitted.
 - Changed: `readability/make_phase2_review.py` (selections), regenerated `phase2_*` sheets and metrics, new `phase2_selected_silhouettes_small_sizes_v1.png`, `concepts/beast_direction/phase2/selected/` (eight selected concept files), `phase2_concept_selection_v1.md`; submission note marked superseded in part.
