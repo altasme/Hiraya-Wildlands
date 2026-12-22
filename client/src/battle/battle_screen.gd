@@ -15,8 +15,10 @@ const ELEMENT_COLORS := {
 const DEFAULT_COLOR := Color("8a8a8a")
 ## Species whose approved battler art is shown. The director limited the first validation to these two (D-ENG-034): ART has delivered
 ## all eight, but the others stay boxes until the review gates close. Adding a species here is the only change needed.
-const BATTLER_SPECIES := ["beast_ph_01", "beast_ph_02"]
+const BATTLER_SPECIES := ["beast_ph_01", "beast_ph_02", "beast_ph_03", "beast_ph_04", "beast_ph_05", "beast_ph_06", "beast_ph_07", "beast_ph_08"]   # all eight approved battlers (director, 2026-12-22)
 const BATTLER_PATH := "res://assets/beasts/%s/%s__battler.png"
+## Review only: Batch 1 candidates (ART H-ART-0105), NOT approved. `art_variant = "candidate"` draws them instead of the approved files; the game never sets it.
+const CANDIDATE_BATTLER_PATH := "res://assets/_candidates/%s/%s__battler_v2.png"
 ## Battler size on screen per row (the art is delivered at 1080p size-class height: S 360, M 420). Depth, not game rules.
 const ROW_SCALE := {"front": 0.8, "mid": 0.64, "back": 0.52}
 ## Battlefield geometry, kept apart from the art and the HUD so each can be changed alone (ART is redesigning the battle background).
@@ -65,6 +67,7 @@ var layout: Dictionary = LAYOUT.duplicate(true)
 ## Sizes for a phone (UiScale): icons >= 24 dp, text >= 12 sp, tap targets >= 48 dp. Set again by tests to emulate a density.
 var ui := UiScale.new()
 var _root: VBoxContainer
+var art_variant := "approved"       # "candidate" only for the side-by-side review tool (tools/art_review.sh)
 var _art_k := 1.0                   # shrinks all rows together when the screen is short (phones); the 0.8 / 0.64 / 0.52 ratios stay
 var _inspect_panel: PanelContainer
 var _inspected := ""                # uid shown in the inspection panel, or ""
@@ -477,7 +480,7 @@ func _battler(species: String) -> Texture2D:
 	if not BATTLER_SPECIES.has(species):
 		return null
 	if not _textures.has(species):
-		var path := BATTLER_PATH % [species, species]
+		var path := (CANDIDATE_BATTLER_PATH if art_variant == "candidate" else BATTLER_PATH) % [species, species]
 		_textures[species] = load(path) if ResourceLoader.exists(path) else null
 	return _textures[species]
 
