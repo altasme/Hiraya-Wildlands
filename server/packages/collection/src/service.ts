@@ -26,7 +26,8 @@ export interface BeastView {
   /** only for captured Beasts: what taming costs, from data/economy/taming.json (centavos) */
   tamingPriceCentavos: number | null;
 }
-export interface StarterView { speciesId: string; rarity: string; element: string; maxHp: number; apMax: number }
+/** `priceCentavos` is the server's price for the initial Beast (data/skus, CLIENT-APPROVED ₱300); null if not configured. The client never sends or invents a price. */
+export interface StarterView { speciesId: string; rarity: string; element: string; maxHp: number; apMax: number; priceCentavos: number | null }
 
 interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[] }
 
@@ -113,6 +114,6 @@ export class CollectionService {
   /** The species a new Tamer may buy as the initial Beast (D-23, PROPOSED: pick 1 of 3). */
   starters(): StarterView[] {
     return Object.values(this.d.combat.species).filter((s) => s.starter === true).sort((a, b) => a.id.localeCompare(b.id))
-      .map((s) => ({ speciesId: s.id, rarity: s.rarity, element: s.element, maxHp: statsAt(s, 1).hp, apMax: s.max_ap }));
+      .map((s) => ({ speciesId: s.id, rarity: s.rarity, element: s.element, maxHp: statsAt(s, 1).hp, apMax: s.max_ap, priceCentavos: this.d.skus.sku("sku_starter_beast")?.fixedCentavos ?? null }));
   }
 }
