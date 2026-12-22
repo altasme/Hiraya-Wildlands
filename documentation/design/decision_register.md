@@ -12,7 +12,7 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 | DD-1, DD-3…DD-6 | BC economy and content decisions | **HOLD** | none | director |
 | DR-10 | Handoff migration | approved in principle; **not merged** | ENG updates and verifies `tools/check_handoff` for the new folders first | ENG, then director |
 | DR-3 | reason-code wording | **PARTIALLY APPROVED** (#1–3, #5–25, fallback, acceptance criteria); **#4 `not_adjacent` HELD**; Filipino TBD | ENG confirms whether `not_adjacent` is player-visible; then DES proposes non-blaming wording | ENG, DES |
-| DR-4 | living VFX scenarios | **PARTIALLY APPROVED** (N2–N9); **N1 HELD** (guided first-fight flow needs a separate director decision) | frozen fixture unchanged | director |
+| DR-4 | living VFX scenarios | **PARTIALLY APPROVED** (N2–N9); **N1 HELD as a living-fixture scenario only** (setup, assertions, recordings and validation reviewed independently); **D-DES-041 guided first fight remains APPROVED for the VS-1 build, not withdrawn, scope not expanded** (D-DES-046) | frozen fixture unchanged | director |
 | DR-5 | **DECIDED/partly decided, see section 0** | | | |
 | DR-6 | static-battler documentation | **APPROVED items 1, 3–9** (applied); item 2 (Appendix B `battler`) outside approval | schema agreement with ENG | ENG |
 

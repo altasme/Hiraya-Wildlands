@@ -160,6 +160,15 @@
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0056 — 2026-12-22 — Answers to R-ART-027, R-ART-028, R-ART-029 and DES-1…DES-6 (D-DES-047)
+- Task: director follow-up: explicit responses with decision, evidence, affected files, uncertainty
+- Changed: new `documentation/design/art_requests_r_art_027_029_des_1_6.md`; `beast_briefs/beast_ph_06.md` (D-ART-043 wording, colour rule, D-ART-045 reference note); `vs1_content_acceptance.md` B-3; decisions D-DES-047
+- Verified: texts read against ART's rows and evidence files (`beast_readability_check_v1.md`, `scalewall_v2_reference.md`, `card_dock_layout_proposal.md`); `validate:data` unchanged. NOT verified: any device size, human reader test, interaction on a device
+- Not done / blockers: R-ART-027 and DES-1…6 rulings need the director's confirmation before ART builds a proof; ENG-1…5 and Redmi 14C measurements (ENG); KI-ART-012 silhouette option (director)
+### H-DES-0055 — 2026-12-22 — Correction: D-DES-041 stays approved; N1 pending only as a fixture scenario (D-DES-046)
+- Task: director clarification. H-DES-0054 (below) records my earlier reading ("treat the guided fight as not an ENG requirement"); that reading was wrong and is superseded by D-DES-046. Historical entry left unedited
+- Changed: `guided_fight_build_requirements.md`, `vfx_fixture_scenarios.md`, `director_review_pack_dr3_dr6.md`, `vs1_content_acceptance.md` (R-2), `decision_register.md`, handoff drafts (`des_to_eng.md`, `status.md`, branch only); decisions D-DES-046
+- Verified: texts re-read; no data, schema or rule changed. NOT done: N1 fixture review (independent director review pending)
 ### H-DES-0054 — 2026-12-22 — Decisions D-DES-045 recorded; approved DR-5 and DR-6 changes applied
 - Task: director decisions on DR-3…DR-6; apply only approved DES-owned changes; keep held items pending
 - Changed: GDD §14.3 and change-log row v2.1.9; `world/vs1_art_counts.md` (lines 15, 35); `vs1_roster.md` (note, header, 8 rows: "Preferred row" column removed); `beast_briefs/beast_ph_01…08.md` (role line, heading, new personality line, "Must not resemble" sentence); status lines in `reason_codes_r_eng_016.md`, `vfx_fixture_scenarios.md`, `art_answers_r_art_005_008_009.md`, `vs1_content_acceptance.md` (R-1, R-2), `decision_register.md`, `director_review_pack_dr3_dr6.md`; decisions D-DES-045
