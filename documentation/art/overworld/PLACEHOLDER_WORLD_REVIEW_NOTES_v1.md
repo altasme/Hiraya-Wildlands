@@ -5,7 +5,7 @@ Method (director asked to try Claude-Code-Game-Studios, MIT licence, https://git
 ## A. Technical-artist audit (Godot Web)
 | Finding | ART action |
 |---|---|
-| HIGH: atlas cells had no gutter, linear filter plus fractional scale or sub-pixel scroll bleeds neighbours (terrain edge difference mean 18/255, max 58/255) | **Done:** terrain and overlay atlases repacked with a 2 px extruded gutter (cell pitch 68, margin 2); atlas sizes now 544 x 272 and 1088 x 748; the JSON carries `cell_pitch_px`, `margin_px`, `tile_origin`. Props atlas keeps its 2 px gap. |
+| HIGH: atlas cells had no gutter, linear filter plus fractional scale or sub-pixel scroll bleeds neighbours (terrain edge difference mean 18/255, max 58/255) | **Generator supports a 2 px extruded gutter (`ATLAS_GUTTER_PX=2`, JSON carries `cell_pitch_px`, `margin_px`, `tile_origin`) but it is OFF by default**: ENG's reader (`world_art.gd`) already assumes pitch 64 with a 0.5 px inset, and the first gutter push (c1efcf2) briefly misaligned the atlas cells in ENG's build; reverted in H-ART-0126. ENG adopts the gutter by reading the JSON fields, then ART flips the default. |
 | HIGH: keep Lossless, no VRAM compression for the overlay atlas (alpha feathering); world PNGs have no `.import` yet | Passed to ENG in R-ART-043 (ENG owns import settings). |
 | MEDIUM: snap the camera to integer pixels; mipmaps off at scale 1.0 | In the JSON `conventions.camera`; ENG decides. |
 | MEDIUM: one TileMapLayer for ground (6,144 cells, 32 tiles), up to 3 overlay layers (max stack 3), batch the 520 decals, y-sort only the 377 sorted props plus landmarks and NPCs, water as an animated tile | Passed to ENG in R-ART-043 (data supports it). |
