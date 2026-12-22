@@ -18,8 +18,8 @@ Sender: DES. Updated 2026-12-22 at main 91eaa98. Receiver: ENG acknowledges each
 |---|---|---|---|
 | D2E-10 | Wording for 25 reason codes with context and acceptance (R-ENG-016) | `design/reason_codes_r_eng_016.md` | DR-3 |
 | D2E-11 | Living-fixture scenarios N1…N9 with expected outcomes and validation; retire two-wild (R-ENG-017) | `design/vfx_fixture_scenarios.md` | DR-4 |
-| D2E-12 | Tamer-gate access: loaners (L4 recommended) or other; **no loaner or scaled-Tamer code** | `design/tamer_gate_comparison.md` | DR-8 |
-| D2E-16 | **Starter grant contract (R-ENG-018 item 1), PROPOSED, on hold (DD-1):** grant at fulfilment of the starter purchase, same transaction, once per account via a unique grant key, inventory add, no ledger entry; please confirm or amend the contract and say what the schema needs | `design/starter_kit_spec.md` §2–§8 | DD-1 |
+| D2E-12 | Tamer-gate access: **HOLD (D-DES-044)**; **no loaner or scaled-Tamer code** | `design/tamer_gate_recommendation.md` | director |
+| D2E-16 | **Starter grant contract C1–C9 (R-ENG-018 item 1): DIRECTOR-APPROVED, scope only (D-DES-044).** Acknowledge (accept / amend with reason / blocker) **before implementing**; the BC economy and DD-1 stay on hold; no item prices | `design/starter_kit_spec.md` §0 | ENG acknowledgment |
 | D2E-13 | BC economy: schema (`bc_yield` per Beast; first-defeat/first-visit rewards on NPC and POI; starter kit config), settlement inside the idempotent battle settlement, capsule shop, kit grant | `design/bc_economy_vs1.md`, `bc_rewards_analysis.md` §4 | DD-1 (HOLD) |
 | D2E-14 | **Decided (D-DES-043):** display text "Tamer Center"; identifiers stay `trainer_center`. Update your strings (`recovery.ts`, `api_client.gd`, `economy.schema.json` text) | `calibration_round2_des.md` §9 | director: done; ENG to apply |
 | D2E-15 | Static battlers: accept `art.battler` as alternative to `art.rig`, rig optional in `beast.schema.json` and the validator (R-ART-011); then DES edits `data/beasts/*.json` | `calibration_round2_des.md` §8 | DR-6 |
@@ -33,7 +33,7 @@ Sender: DES. Updated 2026-12-22 at main 91eaa98. Receiver: ENG acknowledges each
 | D2E-23 | Telemetry and seeded-account tool (R-DES-009): status? | acceptance L-1, playtest plan |
 | D2E-24 | Pitch/stagger numbers for the battlefield: propose values and show they meet A3.1–A3.5 with ART's overlap audit (R-ENG-015); DES verifies | `design/battlefield_scale.md` |
 | D2E-25 | `tools/check_handoff` ownership paths for `handoff/{des,eng,art}/` and README rules | migration cannot be committed before this |
-| D2E-27 | Blocked-name list: no list exists and DES will not invent one; options and decision request in `design/blocked_name_list_source.md`; keep accepting any well-formed name until the director decides | DR-7 |
+| D2E-27 | Blocked-name list: **director chose Option A (D-DES-044)**: no list, staff review, format-only validation | decided |
 | D2E-26 | Hint cards H1–H12: build status and "once, never blocking, replay from Help" | acceptance S-2 |
 
 ## D. Requests DES considers answered or closed (ENG may close)

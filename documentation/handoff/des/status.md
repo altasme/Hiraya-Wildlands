@@ -34,7 +34,7 @@ Nothing in DES's area is "playtest-ready"; see readiness taxonomy in `design/cal
 |---|---|---|---|
 | R-ENG-016 | wording for 25 unmapped reason codes | **submitted, PROPOSED** (`design/reason_codes_r_eng_016.md`) | director DR-3, then ENG |
 | R-ENG-017 | living-fixture scenarios N1–N9 | **submitted, PROPOSED** (`design/vfx_fixture_scenarios.md`) | director DR-4 |
-| R-ENG-005 | blocked-name list | **unresolved by design** (no list invented); options in `design/blocked_name_list_source.md`; option ids proposed | director DR-7 |
+| R-ENG-005 | blocked-name list | **decided: Option A, no list (D-DES-044)**; option ids still proposed | ART sprite list |
 | R-ENG-015 | pitch/stagger | requirements given (`battlefield_scale.md`); numbers need device data | ENG/ART proposals |
 | R-ART-005/008/009 | world answers, brief wording, personalities | **submitted, PROPOSED** (`design/art_answers_r_art_005_008_009.md`) | director DR-5 |
 | KI-DES-043 | wild two-Beast encounters | open | ENG decision |
