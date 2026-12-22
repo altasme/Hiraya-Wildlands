@@ -1,0 +1,81 @@
+{
+ "map": "documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt (DES, PS-3 conditionally director-approved)",
+ "tiles": 6144,
+ "ground_tiles_by_class": {
+  "rock": 2695,
+  "cave": 429,
+  "forest": 1068,
+  "road": 274,
+  "riverground": 597,
+  "water": 333,
+  "hub": 728,
+  "bridge": 20
+ },
+ "rock_mass_tiles_within_3_of_play_area": 739,
+ "class_boundary_edges": {
+  "cave|rock": 106,
+  "forest|rock": 104,
+  "cave|road": 6,
+  "riverground|rock": 58,
+  "rock|water": 14,
+  "hub|rock": 58,
+  "road|rock": 2,
+  "hub|road": 91,
+  "riverground|water": 104,
+  "forest|hub": 36,
+  "hub|riverground": 51,
+  "riverground|road": 52,
+  "forest|road": 76,
+  "bridge|water": 14,
+  "road|water": 6,
+  "bridge|road": 5,
+  "bridge|riverground": 5,
+  "hub|water": 8
+ },
+ "tree_boulder_clusters": {
+  "forest": {
+   "count": 26,
+   "tiles": 312,
+   "sizes_tiles": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    6,
+    8,
+    8,
+    9,
+    10,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    14,
+    15,
+    16,
+    16,
+    17,
+    21,
+    84
+   ]
+  },
+  "river": {
+   "count": 6,
+   "tiles": 70,
+   "sizes_tiles": [
+    4,
+    6,
+    6,
+    6,
+    24,
+    24
+   ]
+  }
+ }
+}
