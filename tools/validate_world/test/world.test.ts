@@ -38,10 +38,17 @@ describe("the approved layout v2 (positive)", () => {
     expect(p.buildings).toEqual([{ id: "tamer_center", footprint: [44, 42, 3, 8], door_tile: [45, 50], interaction_tile: [45, 50] }]);
     expect(p.gates).toEqual([{ id: "gate_ph_cave", rect: [45, 24, 6, 1], requires_flag: "flag_ph_warden_defeated" }]);
   });
-  it("reproduces the measured mandatory-path lengths (4, 55, 26, 18, 22)", () => {
+  it("R-NPC: gameplay NPC tiles are obstacles in distances(); the approach tile beside the Warden is 53 steps away, the tile behind it 57", () => {
     const p = parseWorldPackage(fresh().pkg);
     const d = distances(p, p.spawn, true);
-    expect(p.navigation.map((n) => d.get(`${n.to[0]},${n.to[1]}`))).toEqual([4, 55, 26, 18, 22]);
+    for (const n of p.npcs) expect(d.has(`${n.tile[0]},${n.tile[1]}`), n.id).toBe(false);
+    expect(d.get("47,27")).toBe(53);
+    expect(d.get("47,25")).toBe(57);
+  });
+  it("reproduces the measured mandatory-path lengths (4, 57, 25, 18, 22; NPC tiles are obstacles, R-NPC)", () => {
+    const p = parseWorldPackage(fresh().pkg);
+    const d = distances(p, p.spawn, true);
+    expect(p.navigation.map((n) => d.get(`${n.to[0]},${n.to[1]}`))).toEqual([4, 57, 25, 18, 22]);
   });
 });
 
@@ -62,7 +69,7 @@ describe("deliberately broken fixtures fail for the right reason", () => {
   it("a wall opened beside the Cave Gate: the Hollow is reachable while the gate is closed", () => { const i = fresh(); for (const x of [44, 51]) for (let y = 21; y <= 24; y++) setLetter(i, x, y, "c"); expect(rules(i)).toContain("gate_leak"); });
   it("a gate whose flag differs from the region: gate mismatch", () => { const i = fresh(); pk(i).gates[0].requires_flag = "flag_other"; expect(rules(i)).toContain("gate_mismatch"); });
   it("a mandatory path longer than DES's limit: nav limit", () => { const i = fresh(); pk(i).navigation[0].max_steps = 2; expect(rules(i)).toContain("nav_limit"); });
-  it("a stale recorded step count: nav baseline", () => { const i = fresh(); pk(i).navigation[2].steps_today = 25; expect(rules(i)).toEqual(["nav_baseline"]); });
+  it("a stale recorded step count: nav baseline", () => { const i = fresh(); pk(i).navigation[2].steps_today = 26; expect(rules(i)).toEqual(["nav_baseline"]); });
   it("a walkable pocket sealed from the rest: disconnected", () => { const i = fresh(); for (const [x, y] of [[20, 45], [21, 45], [22, 45], [20, 47], [21, 47], [22, 47], [20, 46], [22, 46]] as const) setLetter(i, x, y, "T"); expect(rules(i)).toEqual(expect.arrayContaining(["disconnected"])); });
   it("a different art layer size: art size", () => { const i = withArt(fresh()); i.art!.size_tiles = [97, 70]; expect(rules(i)).toContain("art_size"); });
   it("an art layer tile size mismatch: art size", () => { const i = withArt(fresh()); i.art!.tile_px = 32; expect(rules(i)).toContain("art_size"); });

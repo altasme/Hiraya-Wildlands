@@ -98,11 +98,14 @@ export function validateWorld(inp: WorldInputs): Report {
 
   // reachability with the gate open and closed
   const open = distances(pkg, pkg.spawn, true), closed = distances(pkg, pkg.spawn, false);
+  const npcIds = new Set(pkg.npcs.map((n) => `npc ${n.id}`));
   const targets: [string, Tile, string | undefined][] = [...pkg.npcs.map((n): [string, Tile, undefined] => [`npc ${n.id}`, n.tile, undefined]), ...pkg.pois.map((p): [string, Tile, string | undefined] => [`poi ${p.id}`, p.tile, p.requires_flag]), ...pkg.buildings.map((b): [string, Tile, undefined] => [`building ${b.id} interaction`, b.interaction_tile, undefined])];
-  check("unreachable", targets.filter(([, t]) => !open.has(cellKey(t[0], t[1]))).map(([n, t]) => `${n} at ${t} cannot be reached from spawn with the gate open`), `${targets.length} targets reachable with the gate open`);
+  // an NPC tile is an obstacle (R-NPC): the NPC counts as reachable when a tile within reach (Chebyshev 1, REACH_TILES) beside it is
+  const reachable = (n: string, t: Tile): boolean => open.has(cellKey(t[0], t[1])) || (npcIds.has(n) && [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => (dx || dy) && open.has(cellKey(t[0] + dx, t[1] + dy)))));
+  check("unreachable", targets.filter(([n, t]) => !reachable(n, t)).map(([n, t]) => `${n} at ${t} cannot be reached from spawn with the gate open`), `${targets.length} targets reachable with the gate open`);
   check("gate_leak", targets.filter(([, t, flag]) => flag !== undefined && closed.has(cellKey(t[0], t[1]))).map(([n, t]) => `${n} at ${t} needs a flag but is reachable with the gate closed`), "flag-gated targets unreachable while the gate is closed");
   const walk = [...open.keys()].length;
-  let totalWalk = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isWalkable(pkg, x, y, true)) totalWalk++;
+  let totalWalk = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isWalkable(pkg, x, y, true) && !pkg.npcs.some((n) => n.tile[0] === x && n.tile[1] === y)) totalWalk++;   // an NPC tile is an obstacle (R-NPC)
   check("disconnected", totalWalk === walk ? [] : [`${totalWalk - walk} walkable tile(s) are not connected to the spawn with the gate open`], `all ${totalWalk} walkable tiles connected`);
 
   // DES navigation limits (PROPOSED in documentation/design/world/town_adaptation_review_protocol.md section 3)

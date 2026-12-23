@@ -122,10 +122,12 @@ export function deriveCover(pkg: WorldPackage): Rect[] {
   return merged;
 }
 
-/** Number of 4-directional steps from `from` to every reachable tile (breadth first). */
+/** Number of 4-directional steps from `from` to every reachable tile (breadth first). Gameplay NPC tiles are obstacles (DES ruling R-NPC, D-DES-100: the server refuses a step onto an NPC with `occupied`), so a route to an NPC ends on an approach tile beside it. */
 export function distances(pkg: WorldPackage, from: Tile, gateOpen: boolean): Map<string, number> {
   const d = new Map<string, number>();
   if (!isWalkable(pkg, from[0], from[1], gateOpen)) return d;
+  const npc = new Set(pkg.npcs.map((n) => cellKey(n.tile[0], n.tile[1])));
+  if (npc.has(cellKey(from[0], from[1]))) return d;
   d.set(cellKey(from[0], from[1]), 0);
   const q: Tile[] = [from];
   for (let i = 0; i < q.length; i++) {
@@ -133,7 +135,7 @@ export function distances(pkg: WorldPackage, from: Tile, gateOpen: boolean): Map
     const base = d.get(cellKey(x, y))!;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
       const nx = x + dx, ny = y + dy, k = cellKey(nx, ny);
-      if (!d.has(k) && isWalkable(pkg, nx, ny, gateOpen)) { d.set(k, base + 1); q.push([nx, ny]); }
+      if (!d.has(k) && !npc.has(k) && isWalkable(pkg, nx, ny, gateOpen)) { d.set(k, base + 1); q.push([nx, ny]); }
     }
   }
   return d;

@@ -182,8 +182,8 @@
     47,
     25
    ],
-   "steps_today": 55,
-   "max_steps": 56
+   "steps_today": 57,
+   "max_steps": 58
   },
   {
    "id": "spawn_to_scout",
@@ -193,9 +193,9 @@
    ],
    "to": [
     28,
-    51
+    52
    ],
-   "steps_today": 26,
+   "steps_today": 25,
    "max_steps": 30
   },
   {
