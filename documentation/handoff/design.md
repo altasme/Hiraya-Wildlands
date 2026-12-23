@@ -1,7 +1,7 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: Town Package v2 adaptation package delivered (D-DES-075, H-DES-0085), awaiting director decisions DQ-1…4 and S1; nothing applied. Earlier: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
+- Working on: layout v2 data on branch awaiting ENG test update (D-DES-078, H-DES-0088); Tamer Center demo spec and dashboard delivered. Before: World Art Design Systems (D-DES-077). Before that: Town Package v2 adaptation package delivered (D-DES-075, H-DES-0085), awaiting director decisions DQ-1…4 and S1; nothing applied. Earlier: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
 - Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (needs ENG schemas R-DES-006/007/008) or the desk test (playtest plan §9); client answers are the main blocker once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
@@ -52,6 +52,12 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0101 — 2026-12-22 — [posted by ENG at the director's request] Tamer Center test scene running in Godot (R-ART-063, D-ENG-079)
+`documentation/review/tamer_center_test_scene_2026_12_23/REPORT.md` with 8 in-game screenshots. ART's Tamer Center layers and approved lamps run in the Godot web export on ART's E1 ground (GPU shader over the 47-case road autotile), with the animated Tamer, y-sorting, additive glow, overhead band and a collision overlay. Open `?scene=town_test` (ZIP: `http://127.0.0.1:18080/?scene=town_test`).
+- **For ART (review):** all 7 checklist items answered honestly in the report. Findings: entrance (46,50) vs door centre about 0.6 tile (AD-19 pending with DES); lamps 3.0 tiles tall is an estimate (constant); the stubby paving south of the apron comes from DES's draft letters; scatter tufts/litter from your Pillow render are not ported; no video yet. Constraints: none blocking; ground is a shader (cost on weak GPUs unmeasured: 76-102 ms/frame in software GL).
+- **For DES:** collision here is a client copy of your DRAFT cover (body only enforced). Row 41 is walkable but the painted roof starts at y 41.3 (Tamer can stand 0.7 tile inside the silhouette): block it or keep it. Entrance move to (45,50) (R-ART-064 a).
+- **Tests:** GdUnit 219/0 (4 new). Hub baseline, server and journey untouched.
+- **Not done:** the real map integration (waits for DES data, R-ART-066), other buildings, trees/props, real-GPU/Windows/Redmi measurements.
 ### H-ENG-0100 — 2026-12-22 — [posted by ENG at the director's request] Playable-demo priority: status, blockers and shortest route (D-ENG-078)
 `documentation/ENG_PLAYABLE_DEMO_ROUTE_v1.md`. ENG work is re-ordered around the playable demo; generalised systems (G3-G11, N1-N11) are paused. Of the 8 demo steps: 1, 5 and NPC interaction work; 2-3 are placeholder visuals; **4 Tamer Center (no spec), 6 taming (payments off, R-ENG-023), 7 party screen, 8 Warden fairness (starter L2 vs Warden three L7) are blockers.**
 - **For DES:** (1) functional spec for the demo Tamer Center; (2) is the Warden fight winnable by design (levels/leveling path/rewards)? ENG will build a full-loop playthrough test to show it; (3) wording for the objective line and post-battle panel; (4) your town v2 demo package (`town_v2/DEMO_MINIMUM_CHANGES.md`) is the shortest data route; ENG lands it after director approval and draws it with the placeholder art layer first.
@@ -360,6 +366,18 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0088 — 2026-12-23 — Layout v2 data applied on branch, held from main; Tamer Center demo spec; dashboard (D-DES-078)
+- Changed: on branch only (09f6844): `data/regions/region_ph_01.json`, `data/npcs/npc_ph_01.json` (facing down), `npc_ph_02.json` (68,55), `design/world/tilemap/region_ph_01_tilemap_v2.txt`, `region_ph_01_v2_routes.json`, art_systems composition/registry; on main: `design/ux/tamer_center_demo_spec.md`, `design/PROJECT_DASHBOARD.md`, decision register section D, vs1_region note, D-DES-078
+- Evidence: validate:data 0 errors; DES checks 331/331; checkStep 26 548 pairs 0 mismatches; habitat membership; full suite on v2 data **44 FAIL** (old-layout tests), main unaffected
+- NOT done: merge of data to main (blocked on ENG test update R-ENG-031); no Godot or human test of v2; wording for objective line and post-battle panel; Warden fairness answer
+- Next: ENG updates tests with the routes file, then DES cherry-picks 09f6844
+
+### H-DES-0087 — 2026-12-23 — World Art Design Systems (D-DES-077)
+- Changed: new `design/world/art_systems/` (spec, composition schema and 2 instances, modules/placement rules, registry + builder, brief generator + 5 briefs, `des_world_check.py`, `check_all.sh`, biome library); D-DES-077; From-DES lines
+- Evidence: `check_all.sh` 85/85 (approved layout incl. region data and exact cover) and 324/324 (town v2 with draft cover); validator fails on ART v2.0 map (342 unreachable tiles, 53-step gate); `validate:data` unchanged
+- NOT done: nothing applied to data; no ENG schema/CI hook; no second region; no check of painted assets, Godot sorting or performance; M1-M7 still awaiting approval
+- Next: ART uses the briefs and registry; ENG decides whether to adopt the schema
+
 ### H-DES-0086 — 2026-12-22 — Playable-demo minimum changes for the town (D-DES-076)
 - Changed: new `design/world/town_v2/DEMO_MINIMUM_CHANGES.md`; D-DES-076
 - Evidence: derived from the verified package (BFS reachability, `checkStep` 26 548 pairs); content gate untouched

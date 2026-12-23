@@ -21,6 +21,8 @@ HOW TO PLAY (what the prototype currently offers)
  - "Fight" starts the battle. Choose Basic Attack, a card such as Leaf Dart, Defend, Use Capsule (capture) or Flee.
  - Weaken the wild Beast, then "Use Capsule" to try to capture it. "Continue" returns you to the map.
  - "Collection" shows your Beasts. A captured Beast cannot battle yet (taming is not available in this build).
+ - TAMER CENTER REVIEW SCENE (for the art review, not the game): open http://127.0.0.1:18080/?scene=town_test . Arrows or W/A/S/D walk,
+   C shows the collision, O toggles the roof layer, H hides the text. It needs no account.
  - Refresh the browser page (F5) any time: you come back to the same place, even in the middle of a battle.
 
 YOUR PROGRESS

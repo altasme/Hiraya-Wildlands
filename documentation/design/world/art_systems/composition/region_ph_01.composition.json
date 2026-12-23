@@ -1,0 +1,389 @@
+{
+ "schema": "des_map_composition_v1",
+ "region_id": "region_ph_01",
+ "layout": "v1_approved",
+ "status": "APPROVED layout (96x64 data on main); composition fields PROPOSED",
+ "map": {
+  "file": "../../tilemap/region_ph_01_tilemap_v1.txt",
+  "size": [
+   96,
+   64
+  ],
+  "blocked_letters": "#T~C",
+  "gate_rect": [
+   45,
+   24,
+   6,
+   1
+  ]
+ },
+ "anchors": [
+  {
+   "id": "spawn",
+   "tile": [
+    48,
+    51
+   ],
+   "kind": "spawn"
+  },
+  {
+   "id": "tc_entrance",
+   "tile": [
+    46,
+    50
+   ],
+   "kind": "service"
+  },
+  {
+   "id": "npc_ph_01",
+   "tile": [
+    28,
+    51
+   ],
+   "kind": "npc"
+  },
+  {
+   "id": "npc_ph_02",
+   "tile": [
+    70,
+    45
+   ],
+   "kind": "npc"
+  },
+  {
+   "id": "npc_ph_03",
+   "tile": [
+    52,
+    30
+   ],
+   "kind": "npc"
+  },
+  {
+   "id": "npc_ph_04",
+   "tile": [
+    47,
+    26
+   ],
+   "kind": "npc"
+  },
+  {
+   "id": "poi_ph_01",
+   "tile": [
+    86,
+    40
+   ],
+   "kind": "poi"
+  },
+  {
+   "id": "poi_ph_02",
+   "tile": [
+    48,
+    3
+   ],
+   "kind": "poi",
+   "gated": true
+  }
+ ],
+ "focal_points": [
+  {
+   "id": "fp_tamer_center",
+   "name": "Tamer Center entrance",
+   "tile": [
+    46,
+    50
+   ],
+   "role": "primary",
+   "clear_radius": 3
+  },
+  {
+   "id": "fp_cave_gate",
+   "name": "Cave Gate",
+   "tile": [
+    47,
+    25
+   ],
+   "role": "secondary",
+   "clear_radius": 2
+  },
+  {
+   "id": "fp_bridge",
+   "name": "Footbridge",
+   "tile": [
+    69,
+    45
+   ],
+   "role": "secondary",
+   "clear_radius": 2
+  },
+  {
+   "id": "fp_glimmer_hollow",
+   "name": "Glimmer Hollow",
+   "tile": [
+    48,
+    3
+   ],
+   "role": "secondary",
+   "clear_radius": 2
+  },
+  {
+   "id": "fp_eel_pool",
+   "name": "Eel Pool",
+   "tile": [
+    86,
+    40
+   ],
+   "role": "secondary",
+   "clear_radius": 2
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "lm_tamer_center",
+   "name": "Tamer Center",
+   "tile_box": [
+    44,
+    47,
+    48,
+    50
+   ]
+  },
+  {
+   "id": "lm_cave_gate",
+   "name": "Cave Gate",
+   "tile_box": [
+    45,
+    24,
+    51,
+    25
+   ]
+  },
+  {
+   "id": "lm_bridge",
+   "name": "Footbridge",
+   "tile_box": [
+    66,
+    44,
+    73,
+    47
+   ]
+  }
+ ],
+ "traversal_paths": [
+  {
+   "id": "tp_spawn_tamer_center",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    46,
+    50
+   ],
+   "class": "main",
+   "max_steps": 6,
+   "limit_status": "PROPOSED (D-DES-073)"
+  },
+  {
+   "id": "tp_spawn_cave_gate",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    47,
+    25
+   ],
+   "class": "main",
+   "max_steps": 40,
+   "limit_status": "PROPOSED (D-DES-073)"
+  },
+  {
+   "id": "tp_spawn_scout",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    28,
+    51
+   ],
+   "class": "main",
+   "max_steps": 30,
+   "limit_status": "PROPOSED (D-DES-073)"
+  },
+  {
+   "id": "tp_spawn_bridge_w",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    65,
+    45
+   ],
+   "class": "main",
+   "max_steps": 35,
+   "limit_status": "PROPOSED (D-DES-073)"
+  },
+  {
+   "id": "tp_spawn_bridge_e",
+   "from": [
+    48,
+    51
+   ],
+   "to": [
+    73,
+    45
+   ],
+   "class": "main",
+   "max_steps": 47,
+   "limit_status": "PROPOSED (D-DES-073)"
+  }
+ ],
+ "density_zones": [
+  {
+   "id": "dz_hub",
+   "name": "Hub (open, no encounters)",
+   "rects": [
+    [
+     40,
+     46,
+     16,
+     13
+    ]
+   ],
+   "density": "open"
+  },
+  {
+   "id": "dz_forest",
+   "name": "Forest",
+   "rects": [
+    [
+     10,
+     24,
+     30,
+     40
+    ]
+   ],
+   "density": "dense",
+   "walkable_min_pct": 70
+  },
+  {
+   "id": "dz_river",
+   "name": "River and lake",
+   "rects": [
+    [
+     60,
+     24,
+     28,
+     20
+    ],
+    [
+     60,
+     44,
+     6,
+     3
+    ],
+    [
+     73,
+     44,
+     15,
+     3
+    ],
+    [
+     60,
+     47,
+     28,
+     13
+    ]
+   ],
+   "density": "medium",
+   "walkable_min_pct": 60
+  },
+  {
+   "id": "dz_cave",
+   "name": "Cave",
+   "rects": [
+    [
+     33,
+     0,
+     30,
+     24
+    ]
+   ],
+   "density": "medium"
+  }
+ ],
+ "encounter_spaces": [
+  {
+   "id": "es_forest",
+   "habitat": "hab_dense_forest",
+   "biome": "bio_forest",
+   "rects": [
+    [
+     10,
+     24,
+     30,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "es_river",
+   "habitat": "hab_river_lake",
+   "biome": "bio_river_lake",
+   "rects": [
+    [
+     60,
+     24,
+     28,
+     20
+    ],
+    [
+     60,
+     44,
+     6,
+     3
+    ],
+    [
+     73,
+     44,
+     15,
+     3
+    ],
+    [
+     60,
+     47,
+     28,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "es_cave",
+   "habitat": "hab_cave",
+   "biome": "bio_cave",
+   "rects": [
+    [
+     33,
+     0,
+     30,
+     24
+    ]
+   ]
+  }
+ ],
+ "safe_spaces": [
+  {
+   "id": "ss_hub",
+   "rects": [
+    [
+     40,
+     46,
+     16,
+     13
+    ]
+   ]
+  }
+ ]
+}

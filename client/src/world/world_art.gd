@@ -131,6 +131,17 @@ func _update_tamer(center: Vector2i, now: float) -> void:
 	if not _moving:
 		_fp = Vector2(center)
 
+## For other scenes that show the animated Tamer (the town test scene, D-ENG-079): advance the slide to `center` and draw it. Same code as the world view.
+func tamer_update(center: Vector2i, now_ms: float) -> void:
+	_update_tamer(center, now_ms)
+
+## The Tamer's float tile position (it slides between tiles).
+func tamer_pos() -> Vector2:
+	return _fp
+
+func tamer_draw(canvas: CanvasItem, origin_px: Vector2, s: float, now_ms: float) -> void:
+	_draw_tamer(canvas, origin_px, s, now_ms)
+
 ## Source rectangle of atlas cell `i`: tile origin = col * pitch + margin (the gutter around it is extruded, so linear filtering never mixes in a neighbour).
 func _cell(i: int, columns: int) -> Rect2:
 	return Rect2((i % columns) * _pitch + _margin, (i / columns) * _pitch + _margin, T, T)
