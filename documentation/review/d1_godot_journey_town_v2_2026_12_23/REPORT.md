@@ -2,9 +2,12 @@
 
 **NOT ACCEPTED. For DES and ART review.** Scripted player (the real Godot client against the real local server, Linux, software GL, 1920x1080); not a human playthrough; no Windows or Android.
 
+## Counts (not a completion rate)
+7 kept runs: **4 completed with 0 FAIL** (v2_j01, v2h_j01, v2g_j02, v2i_j03), **1 completed with 4 driver-artefact FAILs** (v2_j02b), **2 did not complete** (v2_j02 blocked at step 4, v2g_j03 blocked at step 9). Plus two start-up aborts (harness race) and two Center-close artefact runs whose logs are kept only in ENG scratch. Four clean runs out of seven is not a completion rate for players. Every success and failure log in `runs/` is kept.
+
 ## What this proves
 `origin/main` at `f0dff69` already carries ART's painted Town v2 in the production `WorldScene` (ART commit `d5d369b`, `TownArt`). ENG ran the same D1 driver against that build:
-- **All three starters completed the nine steps with 0 FAIL checks in the Town v2 world**: starter 01 `v2_j01` and `v2h_j01`, starter 02 `v2g_j02`, starter 03 `v2i_j03`. Walking, collision, the Tamer Center door interaction, the Scout's sight, the Warden interaction, the Cave Gate and Glimmer Hollow all worked on the painted world (the driver walks tile by tile through `WorldScene.step` and presses the Interact buttons; it did not stall on any painted prop).
+- **Each starter has at least one run that completed the nine steps with 0 FAIL checks in the Town v2 world (not every run did, see Counts above)**: starter 01 `v2_j01` and `v2h_j01`, starter 02 `v2g_j02`, starter 03 `v2i_j03`. Walking, collision, the Tamer Center door interaction, the Scout's sight, the Warden interaction, the Cave Gate and Glimmer Hollow all worked on the painted world (the driver walks tile by tile through `WorldScene.step` and presses the Interact buttons; it did not stall on any painted prop).
 - Time-lapses and screenshots (`runs/<run>/`) show the painted plaza, Tamer Center facade, lamps, paving and trees under the real battle/result/Collection/Tamer Center screens.
 
 ## Runs that did not complete (kept, not hidden)
