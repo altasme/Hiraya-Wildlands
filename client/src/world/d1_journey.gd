@@ -227,8 +227,19 @@ func _route(to: Vector2i, avoid_sight := true) -> Array:
 		cur = prev[cur]
 	return path
 
-## One real step through WorldScene.step. Returns "moved" | "encounter" | "stalled".
+## One real step through WorldScene.step, retried up to three times when the client ignored it (a screen still closing, a request in flight): a player presses the key again.
+## Returns "moved" | "encounter" | "stalled".
 func _step_to(t: Vector2i) -> String:
+	var r := await _step_once(t)
+	for attempt in 3:
+		if r != "stalled":
+			break
+		_event("step_retry", {"to": str(t), "at": str(world.pos), "locked": world._locked(), "stepping": world._stepping})
+		await _pause(1.0)
+		r = await _step_once(t)
+	return r
+
+func _step_once(t: Vector2i) -> String:
 	var dir: String = DIR_NAMES.get(t - world.pos, "")
 	if dir == "":
 		return "stalled"
