@@ -45,7 +45,7 @@ Results are reported by level: document, automated, Godot, human. Human results 
 Level of proof for every row must be **Godot (observed running)**; a data file or a server test is not enough. Record: seen (yes/no), works (yes/no), failure notes, screenshot or recording path, build id and commit.
 | # | Item | What to observe | Seen | Works | Notes / evidence |
 |--:|---|---|---|---|---|
-| D1 | 8 Beasts | each of `beast_ph_01…08` appears in a battle or the Collection with the right name, element and portrait; species-habitat match (forest 01, 02, 03, 08; river 04, 05; cave 02, 06, 07) | | | |
+| D1 | 8 Beasts | each of `beast_ph_01…08` appears in a battle or the Collection with the right name, element and portrait; species-habitat match (forest 01, 02, 03, 08; river 04, 05; cave 02, 06, 07). Pre-build note (DES, `npm run validate:assets` on main): all 8 Beasts have no rig scene or parts sheet (warnings only); record which visual stand-in the build shows (portrait, placeholder or rig) | | | |
 | D2 | 24 combat cards (+ Basic Attack) | each card can be equipped and used once; cost, power and effect text match `data/cards`; unlock levels respected | | | |
 | D3 | 4 NPC Tamers | Scout (28,51) sight challenge; Angler (68,55); Prospector (52,30); Warden (47,26): each starts the right battle, team and levels, win flag, rematch rule | | | |
 | D4 | 2 discovery locations | Eel Pool (86,40) reached and triggers; Glimmer Hollow (48,3) gated until the Warden is beaten, then reachable | | | |
