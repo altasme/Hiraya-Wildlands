@@ -52,6 +52,15 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0112 — 2026-12-23 — [posted by ENG at the director's request] HANDOFF: D1 Godot journey driver (in progress) and DEPENDENCY REQUEST to DES for the wild round cap (D-ENG-090)
+- **Deliverable / owner / receiver:** D1 Godot journey driver and runner. From ENG to DES (acceptance preparation) and the director. Status: IMPLEMENTED, smoke-tested, full runs IN PROGRESS. Not tested as complete, not integrated into a ZIP, NOT accepted.
+- **Completed:** a scripted player that uses the real Godot client (Boot, StarterScreen, WorldScene, pre-battle confirmation, BattleScreen handlers, ResultPanel, Collection, Tamer Center, objective line) against a real local server with the demo switch on. Negative-case mode (Warden with a seeded team). Time-lapse recording of the viewport plus screenshots, JSONL event log, server-state dump. Smoke run of the L10 negative: defeat, post-battle panel matched the server-derived lines; the first 3 journey steps pass on a real run.
+- **Paths:** `client/src/world/d1_journey.gd`, `client/scenes/d1_journey.tscn`, `tools/d1_godot_journey.sh` (runner: `journey <starter> | negative <l10|l4|l5> <perm> | switch`), `tools/d1_seed_negative.ts`. Branch `claude/vibrant-allen-93uzbr`; commit in the next merge to main.
+- **Validation so far:** compile check; one negative smoke run; journeys for starters 01, 02, 03 running now (real-time recovery timers make each run 30-60 min). Results and recordings will be handed off when each run ends.
+- **Known limits:** the driver calls the screens' own handlers (not raw mouse events); it saves formation orders and equips cards through the client API (no such screens yet); capsule counts come from the battle snapshot and the runner's database dump; Linux, software GL only; not a human playthrough.
+- **DES next:** nothing to wait for; start the acceptance sheet from the log format (`<label>.jsonl`, `server_state.txt`) when the runs land.
+- **DEPENDENCY REQUEST to DES (R-ENG-033, blocks only the cap, not other work):** please confirm in `documentation/design/combat/wild_round_cap_spec.md` (a) a draw on a POI wild fight counts like flee (the POI is not used up); (b) the 30-round hint is client-only text; (c) `battle_settlements.outcome` gets a new migration allowing `draw` (ENG will add it). Until DES confirms, ENG will not implement the cap (director). ENG continues the journey runs, the ZIP and live Town v2 in parallel.
+- **Standing practice (director directive, parallel departments):** ENG leaves a handoff in this format as each deliverable completes, and reports missing inputs as precise dependency requests.
 ### H-ENG-0111 — 2026-12-23 — [posted by ENG at the director's request] R-ART-073 zero-credit corrections C1, C2, C4 in the Tamer Center TEST scene; D-DES-087 order of work (D-ENG-089)
 - **C1 kerb tufts:** both edge overlays are now drawn at opacity 0.85 with a slight green tint (`EDGE_MODULATE` = 0.92, 1.0, 0.90, 0.85). The source PNGs are untouched and no replacement was generated. `--edge-raw` draws them unmodified for comparison.
 - **C2 lamp shadows:** `LAMP_SHADOW_OFFSET` (-4,-4) -> (-50,-26) decal px: the shadow now starts at the lamp base instead of floating below and to the right. The lamp and shadow images are unchanged.
@@ -424,6 +433,20 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0099 — 2026-12-23 — HANDOFF to ENG: acceptance materials ready; client suite independently reproduced (D-DES-089)
+- **Deliverable:** DES acceptance materials for the Godot build. **From** DES **to** ENG (and director). **Branch** `claude/stoic-bohr-s18sby`; main copy cherry-picked.
+- **Completed:** `design/playtest/vs1_loop_observation_sheet.md` Part A (nine steps, empty), Part B (human sheet), Part C (rules), **Part D (content and town checks D1–D10 in the actual build)**; `design/combat/wild_round_cap_spec.md` (draw behavior, wild only); `design/warden_fairness_dossier.md` §6; dashboard §15–16.
+- **Validation performed:** `validate:data` 65/66 files 0 errors; DES world checks 331/331; server suite 519 passed on main 3f20d92; ENG D1 tests reproduced (14 pass); **client suite on main: 245 cases, 0 failures** (Godot 4.8 headless, DES run).
+- **Limitations:** none of this is a Godot journey, human playtest or Android run; DES has not rerun the 18-run matrix; Warden investigation open until ENG's trace and 25 % capture run arrive.
+- **ENG next:** deliver the Godot journey and ZIP with the trace and the capture run; note which Part D rows you expect to pass; implement the wild cap (R-ENG-033). DES reviews on delivery.
+- NOT done: Part A and D are empty; D1 acceptance OPEN.
+
+### H-DES-0098 — 2026-12-23 — Completion update; demo kit handled by ENG; review of the 18-run D1 matrix (D-DES-088)
+- Changed: starter_kit_spec §9 and the decision register (ENG's demo-only kit file), DES branch copy of `starter_kit.json` restored to v1, dashboard §15, D-DES-088
+- Evidence: document level plus reading ENG's evidence (dce5ec6); DES simulation of the step-9 team (53 % / 100 % in two orders) disagrees with the bot (0/6): player policy
+- NOT done: DES rerun of the 18-run matrix; Godot journey review; human playtest; Android; D1 acceptance OPEN
+- Next: ENG delivers Godot journey and ZIP; ENG R-ENG-033 cap, R-ENG-035 trace and sensitivity run; DES reviews
+
 ### H-DES-0097 — 2026-12-23 — Director decisions F1–F4 recorded (D-DES-087)
 - Changed: `data/economy/starter_kit.json` (v2, 5 capsules; DES branch only, held), `starter_kit_spec.md` §9, `combat/wild_round_cap_spec.md` (new), `combat_rules.md` CR-18 row, dossier and observation sheet negative cases, `ui.hint.h10` (APPROVED), decision register, dashboard §14, D-DES-087
 - Evidence: document level; validate:data 0 errors on the branch; nothing implemented or run in the engine
