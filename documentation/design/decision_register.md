@@ -7,6 +7,7 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 |---|---|---|---|---|
 | DR-1 | Readiness stages | **APPROVED** (four stages, kept distinct) | in use in `vs1_content_acceptance.md` | all |
 | DR-7 | Blocked-name source | **APPROVED Option A** (staff review, no list) | ENG keeps format-only validation; playtest plan lists name review as a staff task | ENG/staff |
+| R-ENG-023 | Demo taming path | **APPROVED Option B** (D-DES-080, director 2026-12-23): Conditions: off by default; server-side enforcement only, no client bypass; VS-1 demo environment only; an eligible captured Beast becomes tamed without a purchase; no BC/BE deduction, payment, ledger entry, commission or reward; impossible to activate in production; does not approve or change the permanent taming economy. | ENG implements (R-ENG-023); permanent taming economy still undecided | ENG |
 | Starter grant | 3 capsules + 1 potion, one-time, atomic, unique key, append-only record | **APPROVED, scope only** (not the wider BC economy, prices or DD-1) | **ENG must acknowledge contract C1–C9** (`starter_kit_spec.md` §0) before implementing | ENG |
 | DR-8 | KI-DES-044 loaners | **HOLD** | nothing implemented; comparison and recommendation preserved | director |
 | DD-1, DD-3…DD-6 | BC economy and content decisions | **HOLD** | none | director |
@@ -67,6 +68,7 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 | Gate-approach limit 56 and the other path limits | **DES (PROPOSED limits)**, accepted by ART | D-DES-073/075 | recorded, not a director rule |
 | Town Package v2 as visual and composition baseline | **Director** | 2026-12-22 | in force |
 | Tamer Center demo function spec | **DES (PROPOSED)** | `ux/tamer_center_demo_spec.md` | sent to ENG |
-| Demo taming path (R-ENG-023), taming sandbox | **Director** | ENG option B proposed | **awaiting director** |
+| Demo taming path (R-ENG-023) | **Director** | **APPROVED Option B 2026-12-23 (D-DES-080)**: demo-only server-controlled taming switch. Conditions: off by default; server-side enforcement only, no client bypass; VS-1 demo environment only; an eligible captured Beast becomes tamed without a purchase; no BC/BE deduction, payment, ledger entry, commission or reward; impossible to activate in production; does not approve or change the permanent taming economy. | ENG implements; DES none |
+| Taming sandbox payments | **Director** | not authorised | HOLD |
 | Rejected or superseded | v1 96x64 layout (superseded by v2, kept as archive); T3 town proposal (superseded by Package v2); the three-quarter lamp (rejected by the director, D-ART-105) | | |
 Rule kept: no department's recommendation counts as director approval unless the director delegated that specific decision or ordered it.

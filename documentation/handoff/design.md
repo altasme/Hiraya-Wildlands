@@ -366,6 +366,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0090 — 2026-12-23 — R-ENG-023 approved (Option B); Warden acceptance spec made authoritative (D-DES-080)
+- Changed: decision register, dashboard §4/§8, dossier §6/§8, D-DES-080, From-DES line to ENG
+- NOT done: ENG build of the switch, D1 full-loop proof, R-ENG-031; Warden fairness OPEN; no human playtest
+- Next: ENG reports; DES cherry-picks 09f6844 once the suite is green and reviews D1 results against §6
+
 ### H-DES-0089 — 2026-12-23 — Warden dossier, wording, distances walked through the world service (D-DES-079)
 - Changed: new `design/warden_fairness_dossier.md`, `design/world/v2_distances_and_play_tests.md`, `world/tilemap/gen_routes.py`, `route_walk_check.test.ts.txt`, regenerated `region_ph_01_v2_routes.json`; `text/prototype_strings_v1.json` (+90 strings, signposts filled); tamer_center_demo_spec §8; dashboard; D-DES-079
 - Evidence: simulation (real engine) Warden table reproduced; server-play walks 13/13 pass (scratch, DB-backed): forest 32 steps, river 30, Scout challenge fires, gate `gated`, no encounter in town; validate:data unchanged
