@@ -1,0 +1,39 @@
+HIRAYA WILDLANDS - D1 DEMO BUILD (local prototype for the director's review)
+=============================================================================
+This is the D1 DEMO build of the local playtest prototype. It is NOT a production deployment and NOT an accepted build:
+ - everything runs on your own PC (nothing is uploaded; it listens only on 127.0.0.1),
+ - no real accounts, payments, purchases or blockchain features (all switched off),
+ - the art is placeholder, there is no sound, and many screens are unfinished,
+ - this build turns on a DEMO-ONLY taming switch and a five-capsule demo starter kit. Both are controlled by the server, both only exist in this demo build,
+   and the server refuses to start with the switch on in a production setting. Demo taming costs nothing and gives no reward.
+See BUILD_INFO.txt for the exact version and the state of the demo switch.
+ENG has tested this package's contents on Linux only. It has NOT been tested on Windows by ENG (see WINDOWS_FIRST_RUN_CHECKLIST.txt) and NOT on Android or the Redmi 14C.
+
+QUICK START
+ 1. Right-click the ZIP -> Properties -> tick "Unblock" if shown -> OK.  2. Extract All... to a short folder such as C:\Hiraya (not inside the ZIP, not in "Program Files").
+ 3. Double-click START_GAME.bat (normal double-click, NOT "Run as administrator").  4. First run creates the local database (about 1 minute).
+ 5. Your browser opens http://127.0.0.1:18080/ and you enter as a guest automatically with your free starter (Sprigdeer) and the demo kit: 5 Essence Capsules and 1 Healing Potion.
+ 6. Keep the black window open while you play. To quit: Ctrl+C in that window, close it, or double-click STOP_GAME.bat.
+
+THE D1 JOURNEY (what to try; the line at the top of the screen tells you the next goal)
+ 1. You start with a free starter, the capsules and the potion.   2. Walk west into the forest (arrow keys or W/A/S/D). The first wild fight is guided.
+ 3. Win the early fights.   4. Weaken wild Beasts of other species and use "Use Capsule" to capture two more.
+ 5. Open "Collection", pick a captured Beast and press "Tame (demo)", then "Add to party".   6. Level the party to about Level 7 by fighting in the forest.
+ 7. Walk to the Tamer Center door (the building south of the start) and press "Interact: Tamer Center": recover Beasts (free, takes time) or use the Healing Potion.
+ 8. Walk the west road: the Trail Scout challenges you. Then walk north to the Gate Warden on the cave road and press the Interact button next to him.
+ 9. Beating the Warden opens the Cave Gate. Walk north through the cave to Glimmer Hollow and use its Interact button.
+After every battle a result panel shows what happened (EXP, level-ups, captures) and the next goal; press Continue.
+If your party loses to the Warden, recover at the Tamer Center and try again with a different front/mid/back order.
+
+YOUR PROGRESS
+ - Saved in the "userdata" folder next to START_GAME.bat and kept between launches. To start over: run STOP_GAME.bat, then delete "userdata".
+ - Use the same browser each time (your guest login is remembered by the browser). Limit: 20 new guests per hour on one PC.
+
+TROUBLESHOOTING
+ - "Port ... is already used": edit the numbers in userdata\config.json (game stopped).  - "VCRUNTIME140.dll" error: install the Microsoft Visual C++ Redistributable 2015-2022 (x64).
+ - "administrative permissions": start it with a normal double-click.  - Blank page: wait 30 seconds, press F5, use current Chrome, Edge or Firefox.
+ - Something broke: STOP_GAME.bat then START_GAME.bat; if it still fails send the files in userdata\logs\ (no passwords inside).
+
+NOT IN THIS BUILD: online play, email sign-up (guest entry only), payments, sound, final art, the painted Town v2 in the live world (it exists only in the review scene
+http://127.0.0.1:18080/?scene=town_test), the wild-battle round cap.
+Included third-party software: Node.js (MIT licence) and PostgreSQL (PostgreSQL licence); see LICENSES.txt.

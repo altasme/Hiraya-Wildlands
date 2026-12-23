@@ -51,7 +51,7 @@ cp -R "$web" "$pkg/web"
 # --- player-facing files (CRLF so Notepad and cmd are happy) ---
 for f in START_GAME.bat STOP_GAME.bat START_HERE.txt WINDOWS_FIRST_RUN_CHECKLIST.txt LICENSES.txt; do cp "$here/$f" "$pkg/$f"; done
 demo_line="Demo switch:  OFF (standard playtest package)"
-if [ "${HIRAYA_DEMO_BUILD:-}" = 1 ]; then echo "D1 demo build: demo taming switch ON, five-capsule demo starter kit" > "$pkg/DEMO_BUILD"; demo_line="Demo switch:  ON (D1 DEMO BUILD: demo taming, five-capsule demo kit; server-controlled, refused in production)"; fi
+if [ "${HIRAYA_DEMO_BUILD:-}" = 1 ]; then cp "$here/START_HERE_DEMO.txt" "$pkg/START_HERE.txt"; echo "D1 demo build: demo taming switch ON, five-capsule demo starter kit" > "$pkg/DEMO_BUILD"; demo_line="Demo switch:  ON (D1 DEMO BUILD: demo taming, five-capsule demo kit; server-controlled, refused in production)"; fi
 cat > "$pkg/BUILD_INFO.txt" <<EOF
 Hiraya Wildlands - local playtest prototype
 Build:        ${name}
