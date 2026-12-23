@@ -29,9 +29,9 @@ Reviewer: ART (World Art Director). Evidence: ENG's running Godot web export (co
 
 ## 4. Tamer walking animation review (existing placeholder sheet `world_ph__tamer_sheet.png`: 14 columns x 4 rows of 96x144; idle cols 0-5, walk cols 6-13)
 Measured on the sheet (frames in `integration/tamer_walk_sheet_frames_6_to_13.png`) and seen in the capture (`tamer_walk_ingame_up_capture_frames.png`). The capture itself is software GL at about 12 fps, so cadence cannot be judged from it.
-1. **Side views (rows left, right): the 8-frame walk is 4 frames played twice.** Columns 10-13 are pixel-identical in size and foot position to 6-9. A walk needs the opposite leg phase in the second half; here the same leg leads every time. FAIL.
+1. **Side views (rows left, right): the 8-frame walk reads as 4 frames played twice.** Columns 10-13 have exactly the same silhouette as 6-9 (0 differing alpha pixels; colour differs by about 0.3 to 2.4 grey levels). The generator swaps near and far limbs in the second half, but both legs share one colour, so the two halves look the same. (CORRECTION: an earlier line said pixel-identical; silhouette-identical is what was measured.) FAIL as seen by the player.
 2. **No foot lift in side views.** Frame bottom is 133 px in all 8 walk frames: feet never leave the ground line, legs just cross. FAIL.
-3. **Side-view anatomy is inconsistent with front/back.** Thigh-to-foot span is roughly half of the front view and knees are bent in every frame, so the figure reads as crouching or sitting while walking. Arms are hidden or crossed over the torso, so there is no opposite-arm swing. FAIL.
+3. **Side-view posture.** Hip height 44 px on a 48 px leg plus a 30 degree arm swing with up to 34 degrees of elbow bend: knees stay bent and the arms cross the torso, so the figure reads as crouching and the arm swing is mechanical. (CORRECTION: leg proportions in the generator are the same in all views; the earlier note about half-length side legs was wrong.) FAIL.
 4. **Front and back views (rows down, up):** legs alternate by length (foot bottoms 133-142 px) and mirror in the second half, which is the correct idea; arm swing is only a few pixels and nearly in phase with the legs. Weak, not wrong. Foot bottoms go 14 px below the 128 px pivot line on the extended frame (feet sink below the contact line). PARTIAL.
 5. **Cadence:** 8 frames at 14 fps = 0.571 s per cycle; one step per tile every 260 ms gives 2.2 tiles per cycle, about 1.1 tile per step against a 1.9-tile-tall figure: a long stride, reads as skating at speed. The walk clock is time-based, not tied to the step events. PARTIAL.
 6. **Transitions:** idle to walk and walk to idle are hard cuts (walk clock reset to 0, no start or stop pose; 180 ms linger hides the server gap only). PARTIAL.
@@ -46,3 +46,7 @@ Measured on the sheet (frames in `integration/tamer_walk_sheet_frames_6_to_13.pn
 4. Walk animation (above).
 5. Performance on real devices unmeasured.
 6. Sign wording is a PH_ placeholder.
+
+
+## 6. Rebuild delivered (H-ART-0180, director-approved, 0 credits)
+See `tamer/walk_v4/`: relaxed arms (about 13 degrees from the shoulder, 13 to 22 degrees of elbow bend, hands at hip level, far arm darker), far leg and far arm shaded darker so the half cycles read as opposite phases, foot lift 8 px (front and back 4.4 px), straighter stance (hip 45.5 on a 48 px leg), contact poses on walk frames 0 and 4, plus a stop pose (column 14) and a start pose (column 15). Preview GIFs of all four directions at game speed and half speed, idle to walk to stop transitions, and a review sheet are in that folder. Staged as `client/assets/world/placeholder/world_ph__tamer_sheet_v2.png` (not wired). Godot capture pending ENG (R-ART-069).
