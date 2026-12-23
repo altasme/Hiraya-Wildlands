@@ -336,6 +336,7 @@ Tamers or in PvP.
 | Victory | all enemy Beasts fainted, or a capture succeeded | rewards below |
 | Defeat | all of the player's party Beasts fainted (active and reserve) | CR-19 |
 | Fled | successful Flee | no rewards |
+| Draw (wild only, **director-approved D-DES-087; NOT implemented**) | round 40 finished with no winner | no rewards; details in `combat/wild_round_cap_spec.md` |
 Checked after every damage event and at turn end. The first condition met ends the battle at once.
 
 **EXP (GDD §6.2):**

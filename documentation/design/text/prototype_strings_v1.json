@@ -3,7 +3,8 @@
  "locale": "en",
  "status_values": {
   "PROPOSED": "DES text, not yet approved; the director may edit any line",
-  "DERIVED": "copied from a data file or a CLIENT-APPROVED name; change it at the source"
+  "DERIVED": "copied from a data file or a CLIENT-APPROVED name; change it at the source",
+  "APPROVED": "director-approved wording (the record is named in `source`)"
  },
  "owner": "DES",
  "decision": "D-DES-060",
@@ -564,11 +565,11 @@
   },
   {
    "key": "ui.hint.h10",
-   "text": "This challenger guards the cave gate. Beasts around Level 7 do best.",
+   "text": "Beasts around Level 7 do best. Mix different Beast types and try another order if you lose.",
    "surface": "hint card (max 2 lines, shown once, dismissible, never blocks input)",
    "trigger": "opening the Warden's challenge",
-   "status": "PROPOSED",
-   "source": "`vs1_first_session.md` §3 H10"
+   "status": "APPROVED",
+   "source": "`vs1_first_session.md` §3 H10; wording approved by the director 2026-12-23 (D-DES-087)"
   },
   {
    "key": "ui.objective.start",
