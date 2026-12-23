@@ -438,6 +438,7 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - **Validation:** `validate:data` 0 errors; strings parameter check passes; no engine code touched.
 - **Limits:** spec only; implementation, migration and tests (T-CAP40-1…9) are ENG's; PROPOSED texts.
 - **ENG next:** implement the wild-only cap; DES reviews the evidence when it lands.
+- Update D-DES-092: `tools/des_check/des_check.sh` and `content_gate.py` added (run `tools/des_check/des_check.sh --server --client`); all PASS on main; reusable by ENG and ART; no new handoff file.
 
 ### H-DES-0099 — 2026-12-23 — HANDOFF to ENG: acceptance materials ready; client suite independently reproduced (D-DES-089)
 - **Deliverable:** DES acceptance materials for the Godot build. **From** DES **to** ENG (and director). **Branch** `claude/stoic-bohr-s18sby`; main copy cherry-picked.
