@@ -26,8 +26,9 @@ const START := Vector2i(46, 53)
 const STEP_MS := 260.0
 const ENTRANCE := Vector2i(45, 50)                 # DES entrance (layout v2, D-DES-078): the painted door centre is at about x 45.5
 const SIGN_OFFSET := Vector2(443, 541)             # base px of the sign's top-left (ART, H-ART-0178); drawn right after the base
-const LAMP_SHADOW_OFFSET := Vector2(-4, -4)        # lamp contact shadow: decal px from the lamp's base centre (ART)
+const LAMP_SHADOW_OFFSET := Vector2(-50, -26)      # lamp contact shadow: decal px from the lamp's base centre; R-ART-073 C2 moved it up and left from (-4, -4) so it touches the base
 const EDGE_WEST := "res://assets/world/town/town_ground__edge_scatter_west.png"   # ART R-ART-072: baked paving-edge kerb tufts and grass scatter, 1408x1792, scale 1
+const EDGE_MODULATE := Color(0.92, 1.0, 0.9, 0.85)  # R-ART-073 C1: the overlays are drawn at 0.85 opacity with a slight green tint (less purple-brown); the source PNGs are untouched
 const EDGE_EAST := "res://assets/world/town/town_ground__edge_scatter_east.png"
 const EDGE_WEST_TILE := Vector2(26, 34)
 const EDGE_EAST_TILE := Vector2(48, 34)
@@ -38,6 +39,7 @@ var art: WorldArt
 var rows: PackedStringArray = []
 var body: Dictionary = {}                          # "x,y" -> true: tiles of the building body (letter C) that the layout-v2 cover blocks
 var trees: Dictionary = {}                         # "x,y" -> true: other cover tiles (trees, rocks, water): NOT enforced here, shown by the overlay
+var _edge_raw := false                             # review only: --edge-raw draws the overlays unmodified, for the before/after comparison
 var cell := START
 var _next_step_ms := 0.0
 var _anim := ""                                    # review script (animation correction, H-ENG-0104): "" = play by hand, "inplace" | "dirs" | "idle"
@@ -123,6 +125,7 @@ func _ready() -> void:
 	_tex["sign"] = load(DIR + "town_tamer_center__sign.png") as Texture2D
 	_tex["edge_west"] = load(EDGE_WEST) as Texture2D
 	_tex["edge_east"] = load(EDGE_EAST) as Texture2D
+	_edge_raw = OS.get_cmdline_user_args().has("--edge-raw")
 	_view_17x9 = OS.get_cmdline_user_args().has("--view17x9")            # review: start in ART's 17 x 9 tile view
 	_make_ground()
 	var sequence := ["edge", "decals", "glow", "sorted", "over", "debug"]
@@ -324,7 +327,7 @@ func _paint_edge(c: CanvasItem) -> void:
 		var tile0: Vector2 = EDGE_WEST_TILE if n == "edge_west" else EDGE_EAST_TILE
 		var r := Rect2(_to_screen(tile0 * T), Vector2(t.get_size()) * k)
 		if r.intersects(Rect2(Vector2.ZERO, size)):
-			c.draw_texture_rect(t, r, false)
+			c.draw_texture_rect(t, r, false, EDGE_MODULATE if not _edge_raw else Color.WHITE)
 
 func _paint_decals(c: CanvasItem) -> void:
 	var k := _tile / T
