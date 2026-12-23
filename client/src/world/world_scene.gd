@@ -386,12 +386,17 @@ func _on_battle_started(_id: String, _events: Array, _view: Dictionary) -> void:
 	_battle.start(rt)
 	_snapshot_beasts()
 	_battle.finished.connect(func(r: Dictionary) -> void:
+		var foe := ""                                                  # the wild Beast's name, for the draw line, read before the screen is freed
+		for u: Dictionary in _battle.model.units.values():
+			if str(u.side) == "enemy":
+				foe = DisplayNames.of(str(u.species))
+				break
 		_battle.queue_free()
 		_battle = null
 		_root.visible = true
 		rt.world_resume("world")
 		_set_status("Battle over.")
-		_show_result(r))
+		_show_result(r, foe))
 	_refresh()
 
 ## Remembers the Beasts as they were when the battle began (for the level-up and new-card lines of the result panel).
@@ -401,13 +406,13 @@ func _snapshot_beasts() -> void:
 		_before_beasts = r.data.get("beasts", [])
 
 ## The post-battle panel: the result lines from the server's result and the before/after difference, then the next objective. Continue closes it.
-func _show_result(result: Dictionary) -> void:
+func _show_result(result: Dictionary, foe_name := "") -> void:
 	var after: Array = []
 	var r: Dictionary = await api.beasts()
 	if r.ok:
 		after = r.data.get("beasts", [])
 	_result = ResultPanel.new()
-	_result.lines = ResultPanel.build(result, _last_kind, _last_npc, _before_beasts, after)
+	_result.lines = ResultPanel.build(result, _last_kind, _last_npc, _before_beasts, after, foe_name)
 	_result.next_line = Objective.text(after, snapshot.get("npcs", []), snapshot.get("pois", [])) if r.ok else ""
 	add_child(_result)
 	await _result.continued

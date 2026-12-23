@@ -7,6 +7,7 @@ signal continued
 
 const T_CONTINUE := "Continue"
 const T_FLED := "You got away safely. No EXP earned."
+const T_DRAW := "The fight was a stalemate. %s slipped away."          # DES ui.result.draw (PROPOSED, D-DES-091): a wild fight that reached the round cap; no EXP, no reward
 const T_LOSS := "All your Beasts have fainted."
 const T_LOSS_HINT := "Visit the Tamer Center to recover them. It is free."          # ENG placeholder: DES's "You return to the Tamer Center" is not built yet (KI-ENG-082)
 const T_GATE := "The Cave Gate is open."
@@ -23,7 +24,7 @@ static func _by_id(list: Array) -> Dictionary:
 	return out
 
 ## The lines for one finished battle. `kind` = the battle kind ("wild", "npc", "poi"); `npc_id` = the NPC, if any; `before` and `after` = GET /beasts lists.
-static func build(result: Dictionary, kind: String, npc_id: String, before: Array, after: Array) -> Array[String]:
+static func build(result: Dictionary, kind: String, npc_id: String, before: Array, after: Array, foe_name := "") -> Array[String]:
 	var out: Array[String] = []
 	var outcome := str(result.get("outcome", ""))
 	var names := _by_id(after)
@@ -51,6 +52,8 @@ static func build(result: Dictionary, kind: String, npc_id: String, before: Arra
 			out.append("%s must be tamed before it can join a battle." % cname)
 		"fled":
 			out.append(T_FLED)
+		"draw":
+			out.append(T_DRAW % (foe_name if foe_name != "" else "The wild Beast"))
 		"defeat":
 			if kind == "npc":
 				out.append("%s wins this time. Train and try again." % npc_name)

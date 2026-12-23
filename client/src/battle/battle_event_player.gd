@@ -143,6 +143,7 @@ static func _end_text(r: Dictionary) -> String:
 		"victory": return "Victory!"
 		"defeat": return "Defeat..."
 		"fled": return "You fled."
+		"draw": return "Stalemate."
 		"captured": return "Captured!"
 	return "Battle over"
 

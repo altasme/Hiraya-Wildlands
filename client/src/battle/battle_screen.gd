@@ -63,6 +63,7 @@ var _status: Label
 var _actions: HFlowContainer
 var _overlay: PanelContainer
 var _log_lines: Array[String] = []
+var _round30_hint_shown := false                # DES ui.hint.round30 (PROPOSED, D-DES-091): said once in a wild battle (the one with a Flee action) that drags on
 var _pending_pick: Dictionary = {}  # an action waiting for the player's target choice
 var _bg: ColorRect
 var _environment: TextureRect
@@ -774,7 +775,11 @@ func _add_action_button(action: Dictionary) -> void:
 		"switch": _button("Switch...", _choose.bind(action))
 		"reposition": pass                      # VS-1: positions are locked once combat begins (D-DES-035); the server no longer offers it
 		"capsule": _button("Use Capsule (%d)" % model.capsules, _choose.bind(action))
-		"flee": _button("Flee", _choose.bind(action))
+		"flee":
+			_button("Flee", _choose.bind(action))
+			if model.round_no >= 30 and not _round30_hint_shown:
+				_round30_hint_shown = true
+				_add_log("This fight is dragging on. You can flee, or switch your Beasts.")
 
 ## The player pressed an action. If it needs a choice (target, reserve, row), show the choices; otherwise send it.
 func _choose(action: Dictionary) -> void:

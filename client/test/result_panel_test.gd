@@ -45,3 +45,8 @@ func test_the_panel_shows_its_lines_and_the_next_objective_and_continue_closes_i
 	p.continued.connect(func() -> void: got.append(1))
 	(p.find_child("Continue", true, false) as Button).pressed.emit()
 	assert_array(got).has_size(1)
+
+func test_a_wild_draw_says_stalemate_and_shows_no_exp_or_reward() -> void:
+	var lines := ResultPanel.build({"outcome": "draw", "rewards": null, "captured": null}, "wild", "", [], [], "Stinkbloom")
+	assert_array(lines).contains(["The fight was a stalemate. Stinkbloom slipped away."])
+	assert_bool(" ".join(lines).contains("EXP")).is_false()
