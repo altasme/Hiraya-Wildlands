@@ -3,7 +3,7 @@
 # Usage: tools/des_check/des_check.sh [--client] [--server]
 #   default : data validation, world validation, asset validation, DES world checks (331 + 70), content gate        (seconds, no services)
 #   --client: also the Godot client suite (GdUnit4, headless; needs `tools/setup_godot.sh` once)                       (about 5 min)
-#   --walk  : also the DES world acceptance walks (tools/des_check/world_walk.test.ts; needs TEST_DATABASE_URL), about 15 s
+#   --walk  : also the DES world acceptance walks (world_walk.test.ts, encounter_rates.test.ts; needs TEST_DATABASE_URL), about 20 s
 #   --server: also the full server suite (needs Postgres: TEST_DATABASE_URL, REQUIRE_DB=1 is set here)                (about 20 s)
 # Proof level of a pass: automated (data, client unit/scene tests, server tests). It is not a Godot journey, human play or Android.
 set -uo pipefail
@@ -17,7 +17,7 @@ if [[ -f documentation/design/world/art_systems/check_all.sh ]]; then run "DES w
 run "VS-1 content gate (data)" python3 -B -I tools/des_check/content_gate.py "$ROOT"
 if [[ $WALK -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
-  run "DES world walks (server)" env REQUIRE_DB=1 npx vitest run tools/des_check/world_walk.test.ts
+  run "DES walks + encounters (server)" env REQUIRE_DB=1 npx vitest run tools/des_check/world_walk.test.ts tools/des_check/encounter_rates.test.ts
 fi
 if [[ $SERVER -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
@@ -28,5 +28,6 @@ if [[ $CLIENT -eq 1 ]]; then
   (cd client && "$G" --headless --import >/dev/null 2>&1)
   run "client suite (GdUnit4)" bash -c "cd client && GODOT_BIN='$G' ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -a 'Overall Summary' | tail -1 | tee /dev/stderr | grep -aq ' 0 errors | 0 failures'"
 fi
+python3 -B -I tools/des_check/acceptance_matrix.py --data "$([[ $fail -eq 0 ]] && echo ok || echo fail)" --walk "$([[ $WALK -eq 1 ]] && echo ok || echo skip)" --client "$([[ $CLIENT -eq 1 ]] && echo ok || echo skip)" --server "$([[ $SERVER -eq 1 ]] && echo ok || echo skip)"
 [[ $fail -eq 0 ]] && echo "des_check: ALL PASS (automated level only)" || echo "des_check: FAILURES"
 exit $fail

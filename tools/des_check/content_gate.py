@@ -2,9 +2,10 @@
 """DES content gate (D-DES-092): verifies the VS-1 content package in data/ against the approved gate and internal consistency.
 Stdlib only, read-only. Usage: python3 -B -I tools/des_check/content_gate.py [repo_root]   Exit 1 on any FAIL.
 Level of proof: DATA ONLY (defined). It does not show the content works in the running game."""
-import json, os, sys
+import hashlib, json, os, sys
 from collections import deque
-root = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+args = [a for a in sys.argv[1:] if not a.startswith("--")]; UPDATE = "--update-snapshot" in sys.argv
+root = args[0] if args else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 D = lambda *p: os.path.join(root, "data", *p)
 def load(d): return {json.load(open(os.path.join(D(d), f)))["id"]: json.load(open(os.path.join(D(d), f))) for f in sorted(os.listdir(D(d))) if f.endswith(".json")}
 beasts, cards, npcs, pois, habs, regions = (load(x) for x in ("beasts", "cards", "npcs", "pois", "habitats", "regions"))
@@ -81,6 +82,24 @@ for hab in habs:
 # Tamer Center: entrance walkable, footprint blocked (layout v2: footprint x39-51,y42-49, entrance 45,50)
 chk((45, 50) in seen and (45, 50) not in zone, "Tamer Center entrance (45,50) reachable, outside habitats")
 chk(all((x, y) in blocked for x in range(40, 51) for y in range(43, 49)), "Tamer Center footprint core is blocked")
+# progression and encounter configuration (data level; the rules themselves are ENG code, tested by the server suite)
+ob = json.load(open(D("onboarding", "onboarding_vs1.json"))); P = json.load(open(D("combat", "params.json")))
+gf, eb = ob["guided_fight"], ob["early_band"]
+forest = habs.get(gf["habitat"]); chk(forest is not None, "guided fight habitat exists")
+for st, foe in gf["by_starter"].items():
+    chk(st in beasts and foe in beasts and st != foe, f"guided fight: starter {st} faces a different Beast {foe}")
+    chk(foe in [s["beast"] for s in forest["species"]], f"guided foe {foe} lives in {gf['habitat']}")
+chk(set(gf["by_starter"]) == {b for b in beasts if beasts[b]["starter"]}, "guided fight defined for exactly the 3 starters")
+chk(eb["level_min"] <= eb["level_max"] <= 3 and eb["encounters"] == 6, "early band: first 6 wild encounters at L2-3 (approved DD-2)")
+expn = lambda lv: P["exp_to_next"]["base"] + P["exp_to_next"]["per_level_squared"] * lv * lv
+cum = lambda lv: sum(expn(l) for l in range(1, lv))
+chk(cum(7) == 666 and cum(8) == 980, f"EXP table: cumulative to L7 = 666 and L8 = 980 (found {cum(7)}, {cum(8)})")
+chk(P["card_slots"] == 4 and P["active_slots"] == 3 and P["level_cap"] >= 12, "party and card slot parameters present (3 active, 4 card slots)")
+for h in habs.values():
+    lo, hi = h["level_range"]; chk(1 <= lo <= hi <= P["level_cap"], f"{h['id']} level range within the cap")
+    chk(sum(h["rarity_weights"].values()) > 0 and h["base_chance_percent"] > 0, f"{h['id']} has positive encounter chance and rarity weights")
+chk(max(h["level_range"][1] for h in habs.values() if h["id"] == "hab_dense_forest") <= 7, "forest wild Beasts stay at or below the Warden level 7 (approved DD-2)")
+chk(all(p["outcome"]["level"] <= P["level_cap"] for p in pois.values()), "discovery location levels within the cap")
 # starter kits (approved separation)
 kit = json.load(open(D("economy", "starter_kit.json"))); q_ = {i["item_id"]: i["qty"] for i in kit["items"]}
 chk(q_ == {"item_essence_capsule": 3, "item_healing_potion": 1} and kit["grant_id"] == "starter_kit_v1", "production starter kit unchanged: 3 capsules + 1 potion, starter_kit_v1")
@@ -89,4 +108,24 @@ if os.path.exists(dk):
     k2 = json.load(open(dk)); q2 = {i["item_id"]: i["qty"] for i in k2["items"]}
     chk(q2 == {"item_essence_capsule": 5, "item_healing_potion": 1} and k2["grant_id"] != kit["grant_id"], "demo starter kit separate: 5 capsules + 1 potion, own grant id")
 else: print("  note: no data/economy/starter_kit_demo.json on this branch (demo kit lives on main)")
+# approved-values lock: gameplay values may change only by a deliberate, recorded act (no silent drift)
+def canon(o):
+    if isinstance(o, dict): return {k: canon(v) for k, v in sorted(o.items()) if k not in ("comment", "description", "art")}
+    if isinstance(o, list): return [canon(v) for v in o]
+    return o
+snap = {}
+for sub in ("beasts", "cards", "npcs", "pois", "habitats", "combat", "economy", "items", "elements", "statuses"):
+    d = D(sub)
+    if not os.path.isdir(d): continue
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"): snap[f"{sub}/{f}"] = hashlib.sha256(json.dumps(canon(json.load(open(os.path.join(d, f)))), sort_keys=True).encode()).hexdigest()[:16]
+snapfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "approved_values.json")
+if UPDATE:
+    json.dump({"comment": "Hash of each gameplay data file (comments, descriptions and art ids ignored). Update ONLY with an approved change: python3 -B -I tools/des_check/content_gate.py --update-snapshot, and record the decision (D-DES-nnn).", "files": snap}, open(snapfile, "w"), indent=1); print("snapshot updated:", len(snap), "files")
+else:
+    ref = json.load(open(snapfile))["files"]
+    changed = sorted(k for k in snap if k in ref and snap[k] != ref[k]); added = sorted(set(snap) - set(ref)); gone = sorted(set(ref) - set(snap))
+    chk(not changed, f"approved gameplay values unchanged since the snapshot (changed: {changed})")
+    chk(not gone, f"no approved data file removed (removed: {gone})")
+    if added: print("  note: files not in the snapshot yet (new content, update the snapshot when approved):", added)
 print(f"content_gate: {n} checks, {len(fails)} failed (DATA level only)"); sys.exit(1 if fails else 0)

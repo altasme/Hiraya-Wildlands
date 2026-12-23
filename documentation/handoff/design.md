@@ -433,6 +433,15 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0103 — 2026-12-23 — HANDOFF: progression checks, encounter regression, D1–D10 matrix, Warden probe (D-DES-095)
+- **Implemented (main, `tools/des_check/`):** `content_gate.py` (120 checks incl. progression config), `encounter_rates.test.ts`, `acceptance_matrix.py`, `warden_probe.ts`, `des_check.sh --walk` now runs walks and encounters and prints the D1–D10 matrix.
+- **Tested:** `des_check.sh --walk`: validators, 331 + 70 world checks, 120 content checks, 24 server checks (20 walks, 4 encounter) all PASS; typecheck clean. Matrix prints Godot as 'not evidenced' for every row.
+- **Untested:** Godot, human, Android; the Warden result is simulation, not the bot.
+- **Needed:** ENG: command trace for starter 03 seed 4000 (team 03/08/01, attempt 08/03/01 lost in 13 commands) and the 25 % capture run; review that the new test files may stay in the full suite.
+
+### H-DES-0102 — 2026-12-23 — Approved-values lock in the content gate (D-DES-094)
+- **Implemented:** `tools/des_check/content_gate.py` (101 checks) and `tools/des_check/approved_values.json` (61 file hashes, baseline main 4599532). **Tested:** gate passes on main; tamper copy with Pollen Mend 20 % fails exactly that check. **Untested:** nothing about the running game. **Action for others:** ENG or ART changing any `data/` gameplay file will see `des_check.sh` fail until DES records the approved change and refreshes the snapshot; ask DES. Level: automated, data.
+
 ### H-DES-0101 — 2026-12-23 — HANDOFF: DES fixtures and world acceptance walks (D-DES-093)
 - **Deliverable:** reusable gameplay fixtures and repeatable world checks. **From** DES **to** ENG (review) and ART (Town v2 layout checks). Commit: main (see log); branch copy not needed.
 - **Implemented:** `tools/des_check/fixtures.ts`, `tools/des_check/world_walk.test.ts`, `des_check.sh --walk`; `documentation/design/world/tilemap/{gen_routes.py,region_ph_01_v2_routes.json}`, `documentation/design/world/v2_distances_and_play_tests.md`.
