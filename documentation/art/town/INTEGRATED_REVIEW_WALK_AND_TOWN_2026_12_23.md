@@ -29,3 +29,16 @@ BLOCKER for ART-01: the live playable world still draws the ENG placeholder town
 
 ## C. Not reviewed / not done
 West lane and forest transition on the real map (see `overworld/WEST_LANE_FOREST_TRANSITION_SPEC_v1.md`); human playtest; any building other than the Tamer Center (no approved art exists, see the standard doc).
+
+## D. Edge and scatter correction: concrete parameters (ART, director-authorised 2026-12-23; ENG implements, `town_test.gd` `_scatter_decals`, no new asset)
+Measured against ENG's current code: kerb tufts are drawn at 0.26 tile wide on 34 percent of grass tiles that touch paving, flowers and clover 2.5 percent each and tufts 10 percent of tiles at least 3 tiles from paving. At the 17 x 9 view those decals are about 17 px logical, too small to hide the tile-stepped edge, so the edge still reads as a cut-out.
+| Parameter | Now | ART target |
+|---|---|---|
+| kerbtuft width | 0.26 tile fixed | 0.45 to 0.65 tile, random per decal, random horizontal flip |
+| kerbtuft chance on grass tiles edge-adjacent (4-neighbour) | 0.34 | 0.70, plus 0.30 on diagonal-only neighbours |
+| kerbtuft placement | random inside tile | centre pulled toward the paving edge (offset 0.15 to 0.45 tile toward paving) so tufts overlap the stepped edge |
+| second ring | none | tuft class (0.30 tile) at 0.18 on grass tiles 2 tiles from paving |
+| open-grass flowers / clover / tuft | 0.025 / 0.025 / 0.10 | 0.04 / 0.04 / 0.14 (still at least 3 tiles from paving) |
+| clustering | uniform | 40 percent of flower and clover rolls spawn 2 to 3 neighbours within 0.6 tile (loose patch) |
+| hard limits | | never on paving or `C` tiles, never on the Tamer apron, never within 1 tile of a collision-blocking prop where it would hide a collision edge, no decal taller than 0.7 tile so navigation stays readable |
+Acceptance: ART re-reviews the next final-map render at 17 x 9 view; edge reads as organic, grass not noisy, door, steps and lamps still the focus. If the density is too busy ART lowers it with one new number, no new asset.

@@ -1,4 +1,4 @@
-# West lane to forest transition: visual specification v1 (PROPOSED by ART, ordinary visual correction, zero credits)
+# West lane to forest transition: visual specification v1 FINAL (director authorised ART to finalise on 2026-12-23; ordinary visual correction, zero credits)
 
 Scope: art only. Uses the approved road tiles in `client/assets/world/town/ground/` (`town_ground__paver_a`, `road_kerb`, `road_mask`, `grass_a`, `grass_b`) and the 46 approved decals. No new asset, no gameplay data change.
 
@@ -19,4 +19,10 @@ Scope: art only. Uses the approved road tiles in `client/assets/world/town/groun
 - Navigation readability: road paving stays lighter than the forest floor by at least 25 percent value so the lane is visible at 17 x 9 view size.
 
 ## Acceptance (ART will check in Godot)
-Lane readable at first sight from the plaza; no hard cut between paving and forest floor; no tree on road tiles; encounter zone boundary (DES data) unchanged. Status: SPEC ONLY, not implemented, not reviewed in Godot. Implementation request: R-ART-071 (ENG).
+Lane readable at first sight from the plaza; no hard cut between paving and forest floor; no tree on road tiles; encounter zone boundary (DES data) unchanged. Status: SPEC FINAL, not implemented, not reviewed in Godot. Implementation waits for the live-world town integration and must not delay D1. Implementation request: R-ART-071 (ENG).
+
+## Finalisation notes (2026-12-23)
+- Assets are exactly the existing approved ones: ground tiles `town_ground__paver_a|road_kerb|road_mask|grass_a|grass_b`, decals `kerbtuft`, `leaf`, `twig`, `moss`, `stone`, and `town_lamp__on|shadow`. No new asset, no new building, no Phase B asset.
+- Decal densities for the forest floor (ENG, seeded): leaf 0.16, twig 0.08, moss 0.10, stone 0.03 per tile in the 3 tile band west of the road end; 0.22 / 0.10 / 0.14 / 0.04 beyond it; width 0.35 to 0.6 tile; none within 1 tile of the lane centreline.
+- Placeholder forest trees stay (not authorised to replace). If a tree overlaps the 1 tile clear margin, ENG moves the tree sprite, not the collision (collision and encounter data belong to DES).
+- Gameplay check: this spec changes no tile letter, no collision rectangle and no encounter boundary (verified against `region_ph_01_tilemap_v2.txt` rows 43 to 47). DES consulted only if ENG proposes a change.

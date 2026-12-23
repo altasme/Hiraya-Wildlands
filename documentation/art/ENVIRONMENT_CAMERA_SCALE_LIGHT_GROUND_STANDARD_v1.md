@@ -1,4 +1,4 @@
-# One-page standard: camera, scale, lighting, ground (Town, Dense Forest, River, Glimmer Hollow) v1 (PROPOSED by ART)
+# One-page standard: camera, scale, lighting, ground (Town, Dense Forest, River, Glimmer Hollow) v1 (PROPOSED production reference, director-authorised for continued development)
 
 Applies to every environment asset and every Godot environment scene. Companion to `ENVIRONMENT_COMPOSITION_AND_PLACEMENT_STANDARD_v1.md` and `town/BUILDING_INTEGRATION_STANDARD_v1.md`.
 
@@ -15,3 +15,8 @@ Applies to every environment asset and every Godot environment scene. Companion 
 | Review gate | A scene passes only when seen running in Godot at 17 x 9 view. Composites and sheets are not proof. |
 
 Status per environment (separate): Town painted and integrated in the test scene only; Dense Forest, River, Glimmer Hollow placeholder only. Painted habitat assets need Phase B (NOT authorised).
+
+## Change control and open items
+- Status: PROPOSED production reference. Not final until all four environments have been reviewed running in Godot. Any value marked ESTIMATE (door 1.5 tiles, storey 2.5 tiles, crown 3 to 5 tiles) is to be confirmed against the Tamer in the live scene.
+- Open: Dense Forest, River and Glimmer Hollow palettes are from the style guide only; no painted habitat sample exists (Phase B NOT authorised). Day-night, weather and seasonal variation are out of VS-1.
+- Changes: ART edits this file with a log entry; DES is consulted for anything touching walkability or encounter zones; ENG for anything touching rendering cost.
