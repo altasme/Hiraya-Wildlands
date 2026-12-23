@@ -1,13 +1,13 @@
 {
  "schema": "des_map_composition_v1",
  "region_id": "region_ph_01",
- "layout": "v1_approved",
- "status": "APPROVED layout (96x64 data on main); composition fields PROPOSED",
+ "layout": "v2",
+ "status": "Layout approved by ART under delegated authority and ordered by the director (D-DES-078); data applied on the DES branch, pending test gate",
  "map": {
-  "file": "../../tilemap/region_ph_01_tilemap_v1.txt",
+  "file": "../../tilemap/region_ph_01_tilemap_v2.txt",
   "size": [
    96,
-   64
+   70
   ],
   "blocked_letters": "#T~C",
   "gate_rect": [
@@ -29,7 +29,7 @@
   {
    "id": "tc_entrance",
    "tile": [
-    46,
+    45,
     50
    ],
    "kind": "service"
@@ -45,8 +45,8 @@
   {
    "id": "npc_ph_02",
    "tile": [
-    70,
-    45
+    68,
+    55
    ],
    "kind": "npc"
   },
@@ -89,7 +89,7 @@
    "id": "fp_tamer_center",
    "name": "Tamer Center entrance",
    "tile": [
-    46,
+    45,
     50
    ],
    "role": "primary",
@@ -109,8 +109,8 @@
    "id": "fp_bridge",
    "name": "Footbridge",
    "tile": [
-    69,
-    45
+    64,
+    55
    ],
    "role": "secondary",
    "clear_radius": 2
@@ -141,11 +141,45 @@
    "id": "lm_tamer_center",
    "name": "Tamer Center",
    "tile_box": [
-    44,
-    47,
-    48,
+    39,
+    42,
+    52,
     50
-   ]
+   ],
+   "registry_ref": "BLD-01"
+  },
+  {
+   "id": "lm_monument",
+   "name": "Crystal monument",
+   "tile_box": [
+    21.8,
+    37.3,
+    26.3,
+    41.8
+   ],
+   "registry_ref": "LMK-01"
+  },
+  {
+   "id": "lm_south_arch",
+   "name": "South arch",
+   "tile_box": [
+    42.5,
+    61.5,
+    49.7,
+    65.8
+   ],
+   "registry_ref": "LMK-02"
+  },
+  {
+   "id": "lm_footbridge",
+   "name": "Footbridge",
+   "tile_box": [
+    61.3,
+    53.5,
+    68,
+    56.8
+   ],
+   "registry_ref": "BLD-15"
   },
   {
    "id": "lm_cave_gate",
@@ -155,16 +189,6 @@
     24,
     51,
     25
-   ]
-  },
-  {
-   "id": "lm_bridge",
-   "name": "Footbridge",
-   "tile_box": [
-    66,
-    44,
-    73,
-    47
    ]
   }
  ],
@@ -176,12 +200,12 @@
     51
    ],
    "to": [
-    46,
+    45,
     50
    ],
    "class": "main",
    "max_steps": 6,
-   "limit_status": "PROPOSED (D-DES-073)"
+   "limit_status": "PROPOSED"
   },
   {
    "id": "tp_spawn_cave_gate",
@@ -194,8 +218,8 @@
     25
    ],
    "class": "main",
-   "max_steps": 40,
-   "limit_status": "PROPOSED (D-DES-073)"
+   "max_steps": 56,
+   "limit_status": "PROPOSED (raised from 40, D-DES-075)"
   },
   {
    "id": "tp_spawn_scout",
@@ -209,7 +233,7 @@
    ],
    "class": "main",
    "max_steps": 30,
-   "limit_status": "PROPOSED (D-DES-073)"
+   "limit_status": "PROPOSED"
   },
   {
    "id": "tp_spawn_bridge_w",
@@ -218,12 +242,12 @@
     51
    ],
    "to": [
-    65,
-    45
+    61,
+    55
    ],
    "class": "main",
    "max_steps": 35,
-   "limit_status": "PROPOSED (D-DES-073)"
+   "limit_status": "PROPOSED"
   },
   {
    "id": "tp_spawn_bridge_e",
@@ -232,24 +256,24 @@
     51
    ],
    "to": [
-    73,
-    45
+    68,
+    55
    ],
    "class": "main",
    "max_steps": 47,
-   "limit_status": "PROPOSED (D-DES-073)"
+   "limit_status": "PROPOSED"
   }
  ],
  "density_zones": [
   {
-   "id": "dz_hub",
-   "name": "Hub (open, no encounters)",
+   "id": "dz_town",
+   "name": "Town frame (no encounters)",
    "rects": [
     [
-     40,
-     46,
-     16,
-     13
+     17,
+     37,
+     56,
+     32
     ]
    ],
    "density": "open"
@@ -262,7 +286,13 @@
      10,
      24,
      30,
-     40
+     13
+    ],
+    [
+     10,
+     37,
+     7,
+     32
     ]
    ],
    "density": "dense",
@@ -276,13 +306,13 @@
      60,
      24,
      28,
-     20
+     13
     ],
     [
-     60,
-     44,
-     6,
-     3
+     73,
+     37,
+     15,
+     7
     ],
     [
      73,
@@ -291,9 +321,9 @@
      3
     ],
     [
-     60,
+     73,
      47,
-     28,
+     15,
      13
     ]
    ],
@@ -324,7 +354,13 @@
      10,
      24,
      30,
-     40
+     13
+    ],
+    [
+     10,
+     37,
+     7,
+     32
     ]
    ]
   },
@@ -337,13 +373,13 @@
      60,
      24,
      28,
-     20
+     13
     ],
     [
-     60,
-     44,
-     6,
-     3
+     73,
+     37,
+     15,
+     7
     ],
     [
      73,
@@ -352,9 +388,9 @@
      3
     ],
     [
-     60,
+     73,
      47,
-     28,
+     15,
      13
     ]
    ]
@@ -375,15 +411,37 @@
  ],
  "safe_spaces": [
   {
-   "id": "ss_hub",
+   "id": "ss_town",
    "rects": [
     [
-     40,
-     46,
-     16,
-     13
+     17,
+     37,
+     56,
+     32
     ]
    ]
   }
- ]
+ ],
+ "registry_overrides": {
+  "BLD-01": {
+   "door": {
+    "id": "BLD-01",
+    "name": "Tamer Center",
+    "door_px": [
+     895,
+     395
+    ],
+    "door_tile": [
+     45,
+     50
+    ],
+    "interact_tile": [
+     45,
+     50
+    ],
+    "reachable": true,
+    "steps_from_spawn": 3
+   }
+  }
+ }
 }
