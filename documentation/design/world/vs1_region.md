@@ -1,5 +1,8 @@
 # VS-1 region: layout, habitats, discovery points, Tamer Center, NPC Tamers and the regional challenger (DES-009)
 
+> **2026-12-23 (D-DES-078):** the layout and distances in this document describe the 96x64 placeholder layout. The current layout is v2 (96x70): `tilemap/region_ph_01_tilemap_v2.txt` (data on the DES branch until ENG tests are updated). Forest is now 32 steps and river 29 steps from spawn; the Tamer Center entrance is (45,50); the bridge is at x62-66, y54-56; the Angler stands at (68,55). Habitats, species, levels and encounter rules are unchanged.
+
+
 Owner: DES. Date: 2026-12-21. Status: **PROPOSED** unless a line says CLIENT-APPROVED (CA). Names are placeholders (`PH_`).
 Written data: `data/habitats/*.json` (3 files, validated). Region, POI, NPC and challenger **data files wait for ENG's schemas** (R-DES-006); the tables below are written in the shape those files will take.
 Evidence: DES prototype sim (`balance/review_runs.py npc`, `balance/npc/*.py`, outputs `balance/out/npc_*.md`); not `tools/balance_sim`.

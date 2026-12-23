@@ -1,0 +1,45 @@
+# HIRAYA WILDLANDS: consolidated project dashboard (DES coordination)
+
+Owner: DES. Updated 2026-12-23 (D-DES-078, H-DES-0088). Sources: the three handoff files, `decisions.md`, `decision_register.md`, `dependency_register.md`, `ENG_PLAYABLE_DEMO_ROUTE_v1.md`, test runs listed below. **Status words:** approved · in progress · implemented (written, not proven) · tested (named test passed) · blocked. A document or a commit is never "complete" by itself.
+
+## 1. VS-1 content gate (mandatory) and how far each item is proven
+| Gate item | Document-level | Automated test | Godot / browser integration | Human playtest |
+|---|---|---|---|---|
+| 1 playable region | layout v2 specified (`tilemap/region_ph_01_tilemap_v2.txt`) | **tested on the DES branch only**: `validate:data` 0 errors; DES checks 331/331; rules-level `checkStep` 26 548 tile pairs 0 mismatches; habitat membership (town and bridge 0 encounter tiles). **Main still runs the 96x64 layout** (suite green there). ENG suite on the v2 data: **44 failures** (old-layout test lanes, Scout facing, validate_world hub sample) | hub placeholder build works on 96x64 (ENG ZIP journey 13/13); v2 not landed | none |
+| 3 habitats | 3 habitat files, zones re-cut | forest 440, river 442, cave 429 reachable encounter tiles (DES check) | forest encounter in browser journey; river and cave by route only | none |
+| 8 Beasts | 8 files, validate:data pass | combat tests (ENG), DES prototype sim (supporting evidence only) | battlers shown in Godot (ART/ENG); taming blocked (below) | none |
+| 24 combat cards (+ Basic Attack) | 25 files, every card used once | validate:data; K-1 card-UI check open | battle UI works; per-card UI review K-1 OPEN | none |
+Overall: **not demo-ready.** No integrated v2 build, no device validation, no human playtest. Balance is not validated by simulation alone.
+
+## 2. Work by department
+| Dept | Completed (evidence) | In progress | Pending | Blocked |
+|---|---|---|---|---|
+| DES | tested: 331-check validator, rules-level collision proof; implemented: layout v2 data on branch, Tamer Center demo spec, art systems (spec, registry, briefs), routes file | merge of v2 data into main (needs ENG test update) | wording for objective line and post-battle panel (ENG ask 3); Warden fairness answer (ENG ask 2); update docs that still quote 96x64 distances | none by itself |
+| ENG | tested: world package G1/G2 on the hub, journey 13/13 on 96x64, 483-test suite on main | demo route D1-D6 | D3 Tamer Center interaction (spec now delivered), D4 land v2 data (see below), D5 journey to gate and Hollow | taming path (director), Warden fairness proof (DES+ENG), Tamer relocation rule KI-ENG-072 |
+| ART | approved baseline Town Package v2; Tamer Center layers and lamps staged | Tamer Center Godot scene with ENG; paints the west lane | Phase B on hold, no credits | credits for further phases (director) |
+
+## 3. Integration of layout v2 (the item that blocks the demo town)
+| Step | Owner | State |
+|---|---|---|
+| Data applied (size, habitat rects, 155-rect cover, Angler (68,55), Scout facing down, tile map with entrance (45,50)) | DES | **implemented, tested (DES level), on branch `claude/stoic-bohr-s18sby` commit 09f6844, not on main** |
+| Update ENG tests that walk the old lanes, Scout facing assertions, validate_world hub package (96x64 sample) and rerun the full suite | ENG | **pending request R-ENG-031** (routes in `tilemap/region_ph_01_v2_routes.json`) |
+| Persisted player positions on tiles that are now blocked (KI-ENG-072 relocation rule) | ENG | pending |
+| Merge to main | DES after the suite is green | **blocked** on the line above |
+| Paint west lane, Tamer door at (45,50) in the manifest | ART | pending |
+Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation 6, world 5, npc 4+2, validate_world 4, encounter_flow_ws 2, encounter 1, vs1_loop 1. Causes: 24 refused steps at lane tile (24,46), Scout facing, size and habitat assertions.
+
+## 4. Outstanding approvals (director)
+1. Demo taming path (R-ENG-023; ENG recommends option B, demo-only switch, no ledger or commission). 2. Sandbox payments: not authorised. 3. DD-1 BC economy and DD-3…DD-6: HOLD. 4. DR-8 loaners: HOLD. 5. ART phase credits: none authorised. 6. Handoff migration: not approved. Nothing in this list is assumed approved.
+
+## 5. Risks and inconsistencies found
+| # | Finding | Action |
+|---|---|---|
+| 1 | Forest is 32 steps and river 29 steps from spawn (documents still say 8 and 12 tiles) | requirement change R1, docs to update; first-session pacing to be checked in a human playtest |
+| 2 | Warden fight: fresh starter L2 vs Warden three L7 with no proven leveling path in the build | ENG full-loop test; DES owns fix (levels, stats, rewards) if it fails |
+| 3 | ENG documents refer to entrance (46,50) | updated to (45,50) in `tamer_center_demo_spec.md`; ENG to follow |
+| 4 | `design/world/vs1_region.md` and tilemap v1 describe 96x64 | superseded notes added; v1 kept as archive |
+| 5 | Ambient NPC tiles are blocked on the server cover (9 tiles) while ART's registry says art-layer only | DES decision: blocked, as ART's design lists |
+| 6 | Browser first-load budget headroom about 6 MB; whole-town art 44 MB | ART/ENG streaming plan (not DES) |
+
+## 6. Test log (this session, 2026-12-23)
+`npm run validate:data` 65 files 0 errors 5 warnings (before and after the data change). `check_all.sh` 331/331 and 70/70. `checkStep` over 26 548 neighbour pairs, 0 mismatches. Full vitest with Postgres 16 on v2 data: failures as in section 3; on main (96x64) last known 483 pass. Human playtest: none. Device validation: none.
