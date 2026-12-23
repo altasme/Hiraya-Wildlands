@@ -818,3 +818,5 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 
 
 - **H-ENG-0101 addendum (2026-12-23):** runnable ZIP `HirayaWildlands_Playtest_c514ef5.zip` SHA-256 `648fff9bb654d9bfd3158278f7078176b0d464f973deb615ff0d5aa3d9fd87d3`; Tamer Center scene verified from the extracted ZIP (screenshots in `documentation/review/tamer_center_test_scene_2026_12_23/`), journey 13/13 on rerun (one 12/13 flake, KI-ENG-076), held movement 11/11. Linux only.
+
+- **H-ENG-0101 addendum 2 (2026-12-23):** 17x9 view (key V) and walking capture added; ZIP `HirayaWildlands_Playtest_1ad0f5f.zip` SHA-256 `40b6857267183e5dc17d3caac289106a28b4afcf1251a3ff6daef2fca94573e0` (journey 13/13, held 11/11, Linux only). Evidence in `documentation/review/tamer_center_test_scene_2026_12_23/walk/`. Still missing: DES Tamer Center functional spec; DES entrance move to (45,50).
