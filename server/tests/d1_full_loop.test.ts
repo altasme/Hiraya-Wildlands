@@ -11,6 +11,7 @@
 import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -30,6 +31,11 @@ const COMBAT = loadCombatData(DATA_DIR);
 const WORLD = loadWorldData(DATA_DIR);
 const REGION = WORLD.regions["region_ph_01"]!;
 const EVIDENCE_DIR = process.env["D1_EVIDENCE_DIR"];
+// R-ENG-035 (DES H-DES-0098/0103): D1_TRACE=<file> appends one JSON line per bot command (card, target, AP, HP); D1_CAPTURE_PCT=<n> sets the HP percent at or below which the bot throws a capsule (default 40);
+// D1_ONLY="beast_ph_03,demo5,0" runs one matrix entry. None of them changes the bot's behaviour when unset.
+const TRACE_FILE = process.env["D1_TRACE"];
+const CAPTURE_PCT = Number(process.env["D1_CAPTURE_PCT"] ?? "40");
+const ONLY = process.env["D1_ONLY"];
 
 // --- the time model (PROPOSED; every number is recorded in the evidence) ---------------------------------------------------------------------------------
 const STEP_S = 0.26;              // one tile at the client's held-key cadence
@@ -48,6 +54,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
   let battles: BattleService, world: WorldService, recovery: RecoveryService;
   let clock = Date.parse("2026-12-23T08:00:00Z");
   let seed = 4000;
+  let traceTag = "";
 
   type Evidence = { header: Record<string, unknown>; steps: Record<string, unknown>[]; encounters: Record<string, unknown>[]; negatives: Record<string, unknown>[]; totals: Record<string, number> };
   const fresh = (): Evidence => ({ header: {}, steps: [], encounters: [], negatives: [], totals: { steps: 0, commands: 0, battles: 0, wild_encounters: 0, recovery_seconds: 0, recoveries: 0, capsules_thrown: 0 } });
@@ -133,13 +140,20 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
       const mine = Math.max(...Object.values(view.state.units).filter((x) => x.side === "player").map((x) => x.level));
       const stalled = opts.fleeIfOver !== undefined && commands >= 60;           // a wild Beast that out-heals the damage (observed: beast_ph_08): a player gives up and leaves
       if (opts.fleeIfOver !== undefined && wild && (stalled || wild.level >= mine + opts.fleeIfOver) && view.legal.some((l) => l.type === "flee")) cmd = { type: "flee", uid: cur, seq: view.seq };   // a player does not fight a Beast far above the team
-      else if (opts.capture && canCapsule && wild && wild.hp * 100 <= wild.maxHp * 40) { cmd = { type: "capsule", uid: cur, seq: view.seq, target: wild.uid }; capsules++; }
-      else if (opts.capture && canCapsule && wild && wild.hp * 100 > wild.maxHp * 55) cmd = pick(view, view.seq);                    // strong hits first ...
-      else if (opts.capture && canCapsule && wild && wild.hp * 100 > wild.maxHp * 40) cmd = pickCareful(view, view.seq, wild.maxHp);   // ... then gentle ones, so the capsule works and the Beast is not knocked out
+      else if (opts.capture && canCapsule && wild && wild.hp * 100 <= wild.maxHp * CAPTURE_PCT) { cmd = { type: "capsule", uid: cur, seq: view.seq, target: wild.uid }; capsules++; }
+      else if (opts.capture && canCapsule && wild && wild.hp * 100 > wild.maxHp * Math.max(55, CAPTURE_PCT + 15)) cmd = pick(view, view.seq);                    // strong hits first ...
+      else if (opts.capture && canCapsule && wild && wild.hp * 100 > wild.maxHp * CAPTURE_PCT) cmd = pickCareful(view, view.seq, wild.maxHp);   // ... then gentle ones, so the capsule works and the Beast is not knocked out
       else cmd = pick(view, view.seq);
+      if (TRACE_FILE) {
+        const u = (id: string) => { const x = view.state.units[id]; return x ? { uid: id, species: x.speciesId, level: x.level, hp: x.hp, maxHp: x.maxHp, ap: x.ap, side: x.side } : null; };
+        const t = (cmd as { target?: string }).target;
+        appendFileSync(TRACE_FILE, JSON.stringify({ tag: traceTag, n: commands + 1, round: view.state.round, actor: u(cur), command: cmd.type, cardId: (cmd as { cardId?: string }).cardId ?? null, target: t ? u(t) : null,
+          legal: view.legal.map((l) => l.type === "card" ? `card:${l.cardId}` : l.type), foes: Object.values(view.state.units).filter((x) => x.side === "enemy").map((x) => u(x.uid)) }) + "\n");
+      }
       view = (await battles.command(account, view.id, cmd)).view;
       commands++;
     }
+    if (TRACE_FILE) appendFileSync(TRACE_FILE, JSON.stringify({ tag: traceTag, end: view.result!.outcome, commands, round: view.state.round, units: Object.values(view.state.units).map((x) => `${x.side[0]}:${x.speciesId.slice(-2)}:L${x.level}:${x.hp}/${x.maxHp}`) }) + "\n");
     expect(view.result, `the battle must end: ${JSON.stringify(Object.values(view.state.units).map((u) => `${u.side[0]}:${u.speciesId.slice(-2)}:L${u.level}:${u.hp}/${u.maxHp}`))} legal ${JSON.stringify(view.legal.map((l) => l.type))} opts ${JSON.stringify(opts)}`).not.toBeNull();
     evidence.totals["commands"]! += commands; evidence.totals["battles"]!++; evidence.totals["capsules_thrown"]! += capsules;
     return { view, commands, capsules };
@@ -361,7 +375,9 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
       await equipAll(token, await list(token));
       clock += 3000;
       const w = await world.interactNpc(account, "npc_ph_04");
+      traceTag = `${evidence.header["starter"]}/${evidence.header["kit"]}/seed${evidence.header["seed_start"]} warden attempt ${attempt + 1} formation ${o.map((b) => b.speciesId.slice(-2) + ":L" + b.level).join("/")}`;
       const res = await play(account, w.battle.view);
+      traceTag = "";
       attempts.push({ attempt: attempt + 1, formation: o.map((b) => `${b.speciesId}`), outcome: res.view.result!.outcome, commands: res.commands });
       won = res.view.result!.outcome === "victory";
       if (!won) await visitCenter(token, account).then(async () => { for (const p of await route(account, { x: 48, y: 27 })) await stepTo(account, p.x, p.y); });
@@ -385,7 +401,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
   };
   const EXPECTED_BLOCKS = [/^no Essence Capsule left/, /^the Warden won all/];      // documented findings; anything else is a test failure
   const MATRIX = ["beast_ph_01", "beast_ph_02", "beast_ph_03"].flatMap((st) => (["demo5", "shipped3"] as const).flatMap((kit) => [0, 1, 2].map((i) => [st, kit, i] as const)));
-  it.each(MATRIX)("D1: the nine steps, starter %s, kit %s, seed set %i (a blocked journey is recorded as a finding)", async (starterSpecies, kit, seedIdx) => {
+  it.each(ONLY ? MATRIX.filter(([st, k, i]) => ONLY === `${st},${k},${i}`) : MATRIX)("D1: the nine steps, starter %s, kit %s, seed set %i (a blocked journey is recorded as a finding)", async (starterSpecies, kit, seedIdx) => {
     try { await playRun(starterSpecies, kit, seedIdx); }
     catch (e) {
       if (!(e instanceof Blocked) || !EXPECTED_BLOCKS.some((re) => re.test(e.reason))) throw e;

@@ -1,0 +1,151 @@
+{
+ "in_game_minutes_model": {
+  "step_s": 0.26,
+  "command_s": 4,
+  "battle_frame_s": 6,
+  "note": "PROPOSED model, not a measurement"
+ },
+ "runs": [
+  {
+   "header": {
+    "starter": "beast_ph_01",
+    "kit": "demo5",
+    "seed_start": 104000,
+    "commit": "unrecorded",
+    "node": "v26.15.1",
+    "data": "data/ (region_ph_01 layout v2, npc_ph_01..04, 8 Beasts, 24 cards)",
+    "seed_base": 4000,
+    "demo_taming_switch": "on (test server HIRAYA_ENV=test semantics; second server with the switch off)",
+    "model": "in-game minutes are a PROPOSED model, see header of the test",
+    "blocked": {
+     "step": 4,
+     "reason": "no Essence Capsule left after 1 of 2 captures (no capsule source exists in the server data; a thrown capsule is consumed whether or not it holds)"
+    },
+    "totals_at_end": {
+     "steps": 404,
+     "commands": 29,
+     "battles": 6,
+     "wild_encounters": 6,
+     "recovery_seconds": 540,
+     "recoveries": 6,
+     "capsules_thrown": 5,
+     "in_game_minutes_model": 13.3
+    }
+   },
+   "steps": [
+    {
+     "n": 1,
+     "name": "free starter received",
+     "starter": "beast_ph_01",
+     "kit": {
+      "item_essence_capsule": 5,
+      "item_healing_potion": 1
+     },
+     "encounters": 0,
+     "minutes": 0,
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "name": "guided first encounter completed",
+     "wild": {
+      "level": 2,
+      "species": "beast_ph_02",
+      "outcome": "victory"
+     },
+     "outcome": "victory",
+     "encounters": 1,
+     "minutes": 1.2,
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "result": "BLOCKED",
+     "reason": "no Essence Capsule left after 1 of 2 captures (no capsule source exists in the server data; a thrown capsule is consumed whether or not it holds)",
+     "encounters": 6,
+     "minutes": 13.3
+    }
+   ],
+   "encounters": [
+    {
+     "n": 1,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": true,
+     "minutes_so_far": 0.5
+    },
+    {
+     "n": 2,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 3,
+     "outcome": "defeat",
+     "commands": 6,
+     "capsules": 1,
+     "guided": false,
+     "minutes_so_far": 1.8
+    },
+    {
+     "n": 3,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 2,
+     "outcome": "defeat",
+     "commands": 6,
+     "capsules": 2,
+     "guided": false,
+     "minutes_so_far": 4.6
+    },
+    {
+     "n": 4,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 3,
+     "outcome": "defeat",
+     "commands": 6,
+     "capsules": 1,
+     "guided": false,
+     "minutes_so_far": 7.3
+    },
+    {
+     "n": 5,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 2,
+     "outcome": "defeat",
+     "commands": 2,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 9.8
+    },
+    {
+     "n": 6,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 3,
+     "outcome": "captured",
+     "commands": 5,
+     "capsules": 1,
+     "guided": false,
+     "minutes_so_far": 12.5
+    }
+   ],
+   "negatives": [],
+   "totals": {
+    "steps": 404,
+    "commands": 29,
+    "battles": 6,
+    "wild_encounters": 6,
+    "recovery_seconds": 540,
+    "recoveries": 6,
+    "capsules_thrown": 5
+   },
+   "total_in_game_minutes": 13.3
+  }
+ ],
+ "negatives": []
+}

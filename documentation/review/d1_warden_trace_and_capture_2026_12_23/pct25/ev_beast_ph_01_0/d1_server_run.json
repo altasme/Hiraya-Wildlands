@@ -1,0 +1,563 @@
+{
+ "in_game_minutes_model": {
+  "step_s": 0.26,
+  "command_s": 4,
+  "battle_frame_s": 6,
+  "note": "PROPOSED model, not a measurement"
+ },
+ "runs": [
+  {
+   "header": {
+    "starter": "beast_ph_01",
+    "kit": "demo5",
+    "seed_start": 4000,
+    "commit": "unrecorded",
+    "node": "v26.15.1",
+    "data": "data/ (region_ph_01 layout v2, npc_ph_01..04, 8 Beasts, 24 cards)",
+    "seed_base": 4000,
+    "demo_taming_switch": "on (test server HIRAYA_ENV=test semantics; second server with the switch off)",
+    "model": "in-game minutes are a PROPOSED model, see header of the test",
+    "totals_at_end": {
+     "steps": 1773,
+     "commands": 265,
+     "battles": 36,
+     "wild_encounters": 34,
+     "recovery_seconds": 810,
+     "recoveries": 21,
+     "capsules_thrown": 3,
+     "in_game_minutes_model": 42.4
+    }
+   },
+   "steps": [
+    {
+     "n": 1,
+     "name": "free starter received",
+     "starter": "beast_ph_01",
+     "kit": {
+      "item_essence_capsule": 5,
+      "item_healing_potion": 1
+     },
+     "encounters": 0,
+     "minutes": 0,
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "name": "guided first encounter completed",
+     "wild": {
+      "level": 2,
+      "species": "beast_ph_02",
+      "outcome": "victory"
+     },
+     "outcome": "victory",
+     "encounters": 1,
+     "minutes": 1.2,
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "name": "first six resolved wild encounters in the early band (L2-3)",
+     "levels": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "encounters": 6,
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "name": "starter developed; two more Beasts captured",
+     "starter_level": 5,
+     "captured": [
+      {
+       "species": "beast_ph_02",
+       "level": 2
+      },
+      {
+       "species": "beast_ph_08",
+       "level": 2
+      }
+     ],
+     "capsules_left": "2",
+     "encounters": 6,
+     "minutes": 8.5
+    },
+    {
+     "n": 5,
+     "name": "all three tamed through the demo switch and levelled by field use",
+     "tamed": [
+      {
+       "species": "beast_ph_01",
+       "via": "starter"
+      },
+      {
+       "species": "beast_ph_02",
+       "via": "capture_demo"
+      },
+      {
+       "species": "beast_ph_08",
+       "via": "capture_demo"
+      }
+     ],
+     "encounters_in_step": 22,
+     "encounters": 28,
+     "minutes": 29,
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "name": "team reaches level 7 or above",
+     "levels": [
+      7,
+      7,
+      7
+     ],
+     "encounters": 28,
+     "minutes": 29,
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "name": "team recovers at the Tamer Center",
+     "note": "one Beast was set to 1 HP by the test to give the Center work; every other recovery in the run came from real battle damage",
+     "waited_s": 570,
+     "minutes": 29.5,
+     "result": "pass"
+    },
+    {
+     "n": "8a",
+     "name": "Scout fought",
+     "outcome": "victory",
+     "commands": 14,
+     "minutes": 30.6
+    },
+    {
+     "n": 8,
+     "name": "Scout defeated; Warden challenged",
+     "result": "pass"
+    },
+    {
+     "n": 9,
+     "name": "Warden defeated within 3 attempts, gate opened, Glimmer Hollow reached",
+     "attempts": [
+      {
+       "attempt": 1,
+       "formation": [
+        "beast_ph_08",
+        "beast_ph_02",
+        "beast_ph_01"
+       ],
+       "outcome": "victory",
+       "commands": 22
+      }
+     ],
+     "minutes": 33,
+     "encounters": 28,
+     "attempts_used": 1,
+     "within_three": true,
+     "result": "pass",
+     "hollow": {
+      "poi": "poi_ph_02",
+      "position": {
+       "regionId": "region_ph_01",
+       "x": 48,
+       "y": 4
+      }
+     }
+    }
+   ],
+   "encounters": [
+    {
+     "n": 1,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": true,
+     "minutes_so_far": 0.5
+    },
+    {
+     "n": 2,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 2,
+     "outcome": "captured",
+     "commands": 6,
+     "capsules": 2,
+     "guided": false,
+     "minutes_so_far": 1.8
+    },
+    {
+     "n": 3,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 2,
+     "outcome": "captured",
+     "commands": 6,
+     "capsules": 1,
+     "guided": false,
+     "minutes_so_far": 3.1
+    },
+    {
+     "n": 4,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 3,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 4.2
+    },
+    {
+     "n": 5,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 3,
+     "outcome": "defeat",
+     "commands": 2,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 5.2
+    },
+    {
+     "n": 6,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 3,
+     "outcome": "victory",
+     "commands": 3,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 7.8
+    },
+    {
+     "n": 7,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 7,
+     "outcome": "fled",
+     "commands": 1,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 8.8
+    },
+    {
+     "n": 8,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 3,
+     "outcome": "victory",
+     "commands": 6,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 9.3
+    },
+    {
+     "n": 9,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 7,
+     "outcome": "fled",
+     "commands": 3,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 10.4
+    },
+    {
+     "n": 10,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 5,
+     "outcome": "victory",
+     "commands": 19,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 12.5
+    },
+    {
+     "n": 11,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 7,
+     "outcome": "fled",
+     "commands": 1,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 12.8
+    },
+    {
+     "n": 12,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 4,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 14
+    },
+    {
+     "n": 13,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 7,
+     "outcome": "fled",
+     "commands": 1,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 14.9
+    },
+    {
+     "n": 14,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 5,
+     "outcome": "victory",
+     "commands": 16,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 16.1
+    },
+    {
+     "n": 15,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 16.5
+    },
+    {
+     "n": 16,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 3,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 17.1
+    },
+    {
+     "n": 17,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 3,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 18.3
+    },
+    {
+     "n": 18,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 18.8
+    },
+    {
+     "n": 19,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 6,
+     "outcome": "victory",
+     "commands": 22,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 20.4
+    },
+    {
+     "n": 20,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 20.9
+    },
+    {
+     "n": 21,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 6,
+     "outcome": "victory",
+     "commands": 19,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 23.1
+    },
+    {
+     "n": 22,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 5,
+     "outcome": "victory",
+     "commands": 3,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 23.4
+    },
+    {
+     "n": 23,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 5,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 23.8
+    },
+    {
+     "n": 24,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_08",
+     "level": 7,
+     "outcome": "victory",
+     "commands": 16,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 25.8
+    },
+    {
+     "n": 25,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 7,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 26.3
+    },
+    {
+     "n": 26,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_02",
+     "level": 4,
+     "outcome": "victory",
+     "commands": 6,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 27.6
+    },
+    {
+     "n": 27,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_03",
+     "level": 2,
+     "outcome": "victory",
+     "commands": 3,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 27.9
+    },
+    {
+     "n": 28,
+     "habitat": "hab_dense_forest",
+     "species": "beast_ph_01",
+     "level": 5,
+     "outcome": "victory",
+     "commands": 4,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 28.4
+    },
+    {
+     "n": 29,
+     "habitat": "hab_cave",
+     "species": "beast_ph_06",
+     "level": 8,
+     "outcome": "victory",
+     "commands": 12,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 36.3
+    },
+    {
+     "n": 30,
+     "habitat": "hab_cave",
+     "species": "beast_ph_02",
+     "level": 10,
+     "outcome": "fled",
+     "commands": 1,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 37.5
+    },
+    {
+     "n": 31,
+     "habitat": "hab_cave",
+     "species": "beast_ph_02",
+     "level": 6,
+     "outcome": "victory",
+     "commands": 9,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 38.3
+    },
+    {
+     "n": 32,
+     "habitat": "hab_cave",
+     "species": "beast_ph_02",
+     "level": 8,
+     "outcome": "victory",
+     "commands": 10,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 39.1
+    },
+    {
+     "n": 33,
+     "habitat": "hab_cave",
+     "species": "beast_ph_07",
+     "level": 9,
+     "outcome": "victory",
+     "commands": 5,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 40.6
+    },
+    {
+     "n": 34,
+     "habitat": "hab_cave",
+     "species": "beast_ph_02",
+     "level": 9,
+     "outcome": "victory",
+     "commands": 10,
+     "capsules": 0,
+     "guided": false,
+     "minutes_so_far": 42.4
+    }
+   ],
+   "negatives": [],
+   "totals": {
+    "steps": 1773,
+    "commands": 265,
+    "battles": 36,
+    "wild_encounters": 34,
+    "recovery_seconds": 810,
+    "recoveries": 21,
+    "capsules_thrown": 3
+   },
+   "total_in_game_minutes": 42.4
+  }
+ ],
+ "negatives": []
+}
