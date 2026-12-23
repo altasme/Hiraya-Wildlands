@@ -31,9 +31,12 @@ const EDGE_EAST := "res://assets/world/town/town_ground__edge_scatter_east.png"
 const EDGE_WEST_TILE := Vector2(26, 34)
 const EDGE_EAST_TILE := Vector2(48, 34)
 const APRON := Rect2i(37, 48, 17, 8)
-const PAVED := ".=eSsB"
-const REGION := Rect2i(10, 26, 60, 36)             # tiles with the painted ground
+const PAVED := ".=eSsBWp"
+const REGION := Rect2i(10, 25, 60, 37)             # tiles with the painted ground (row 25 is the first apron row under the cave gate; paving stays opaque there)
 const LANE_BAND := Rect2i(10, 40, 14, 10)          # west lane zone (decals, crown clearing)
+const NPC_TILES := [Vector2i(28, 51), Vector2i(68, 55), Vector2i(52, 30), Vector2i(47, 26)]   # DES npc positions (data/npcs): their crowns are cleared so each stays readable
+const CLEAR_TILES := [Rect2i(45, 24, 6, 4), Rect2i(41, 48, 8, 5)]                           # cave-gate door and apron; Tamer Center entrance steps (tiles)
+const CLEAR_MIN_H := 160                                                                     # only tall crowns are cleared; bushes, rocks and low props stay
 
 var art: WorldArt
 var _getter: Callable                              # Callable() -> Dictionary {pos: Vector2i, tile: float, size: Vector2, t0: int}
@@ -41,6 +44,7 @@ var rows: PackedStringArray = []
 var _tex: Dictionary = {}
 var _frames: Dictionary = {}
 var _decals: Array = []
+var _clear: Array = []                              # Rect2 in px: where a tall crown must not cover the ground (paths, NPCs, entrances)
 var _under: Control
 var _over: Control
 var _ground0: Control
@@ -122,6 +126,7 @@ func _load() -> bool:
 	for k in _tex:
 		if _tex[k] == null:
 			return false
+	_make_clear()
 	_make_decals()
 	_build_nodes()
 	return _ground != null
@@ -218,7 +223,7 @@ func _make_decals() -> void:
 	rng.seed = 20261225
 	var kinds := {"leaf": 0.19, "twig": 0.09, "moss": 0.12, "stone": 0.035}
 	var texs: Dictionary = {}
-	for k in kinds:
+	for k in ["leaf", "twig", "moss", "stone", "tuft"]:
 		texs[k] = []
 		for i in 6:
 			var path := DECAL_DIR + "town_decal__%s_%02d.png" % [k, i]
@@ -234,6 +239,21 @@ func _make_decals() -> void:
 				var t: Texture2D = (texs[k] as Array)[rng.randi() % (texs[k] as Array).size()]
 				var w := rng.randf_range(0.35, 0.6) * T
 				_decals.append([t, (Vector2(x, y) + Vector2(rng.randf(), rng.randf())) * T, Vector2(w, w * float(t.get_height()) / float(t.get_width()))])
+	_make_plaza_decals(rng, texs)
+
+## (see _make_decals) plaza: a few fallen leaves, moss patches and grass tufts so the large paved area does not read as one surface; sparse, seeded, never on the entrance path.
+func _make_plaza_decals(rng: RandomNumberGenerator, texs: Dictionary) -> void:
+	var kinds := {"leaf": 0.03, "moss": 0.02, "tuft": 0.012, "stone": 0.008}
+	for y in range(REGION.position.y, REGION.end.y):
+		for x in range(REGION.position.x, REGION.end.x):
+			if letter(x, y) != "." or (x >= 44 and x <= 46 and y >= 49):
+				continue
+			for k in kinds:
+				if (texs[k] as Array).is_empty() or rng.randf() > float(kinds[k]):
+					continue
+				var t: Texture2D = (texs[k] as Array)[rng.randi() % (texs[k] as Array).size()]
+				var w := rng.randf_range(0.35, 0.65) * T
+				_decals.append([t, (Vector2(x, y) + Vector2(rng.randf(), rng.randf())) * T, Vector2(w, w * float(t.get_height()) / float(t.get_width()))])
 
 ## WorldArt prop hook: false hides the prop. Only props inside REGION are touched.
 func prop_visible(p: Dictionary) -> bool:
@@ -244,13 +264,23 @@ func prop_visible(p: Dictionary) -> bool:
 	if letter(tx, ty) == "C" or paved(tx, ty) or paved(int(floorf((float(p.x) - 26.0) / T)), ty) or paved(int(floorf((float(p.x) + 26.0) / T)), ty):
 		return false
 	var f: Dictionary = _frames.get(str(p.id), {})
-	if not f.is_empty() and LANE_BAND.has_point(Vector2i(tx, ty)) and int(f.h) >= 160:
+	if not f.is_empty() and int(f.h) >= CLEAR_MIN_H:
 		var crown := Rect2(float(p.x) - 0.5 * float(f.w), float(p.y) - 0.93 * float(f.h), float(f.w), 0.55 * float(f.h))
-		for y in range(LANE_BAND.position.y, LANE_BAND.end.y):
-			for x in range(LANE_BAND.position.x, LANE_BAND.end.x):
-				if letter(x, y) == "=" and float(p.y) > float(y) * T - 8.0 and crown.intersects(Rect2(float(x) * T - T, float(y) * T - T, 3.0 * T, 3.0 * T)):
-					return false
+		for r in _clear:
+			if crown.intersects(r) and float(p.y) > (r as Rect2).position.y + 8.0:
+				return false
 	return true
+
+## Rectangles (px) that tall tree crowns must not cover: every road cell (shrunk a little so a grazing crown is fine), the west lane, NPC spots, the gate door and the Tamer Center entrance.
+func _make_clear() -> void:
+	for y in range(REGION.position.y, REGION.end.y):
+		for x in range(REGION.position.x, REGION.end.x):
+			if letter(x, y) == "=" or letter(x, y) == "e":
+				_clear.append(Rect2(Vector2(x, y) * T + Vector2(10, 10), Vector2(T - 20, T - 20)))
+	for n in NPC_TILES:
+		_clear.append(Rect2((Vector2(n) + Vector2(-0.9, -1.6)) * T, Vector2(2.8, 2.4) * T))
+	for r in CLEAR_TILES:
+		_clear.append(Rect2(Vector2(r.position) * T, Vector2(r.size) * T))
 
 ## WorldArt sort hook: the painted building, sign, front fringe and lamps, y-sorted with props, NPCs and the Tamer (sort keys in world px).
 func sorted_items(origin_px: Vector2, s: float) -> Array:

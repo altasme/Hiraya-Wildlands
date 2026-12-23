@@ -15,6 +15,7 @@ var _hud: Label
 var _hud_on := true
 var _t0 := 0
 var _next_step_ms := 0.0
+var _viewport := Vector2.ZERO                       # --viewport=WxH: lay the world out in a centred W×H box (phone aspect review; the rest is black)
 var _plain := false                                # --plain: draw the unmodified placeholder world (WorldArt only), for before/after captures
 
 func _ready() -> void:
@@ -29,13 +30,22 @@ func _ready() -> void:
 			tile = clampf(float(s.substr(7)), 24.0, 224.0)
 		elif s == "--nohud":
 			_hud_on = false
+		elif s.begins_with("--viewport="):
+			var q := s.substr(11).split("x")
+			_viewport = Vector2(float(q[0]), float(q[1]))
 		elif s == "--plain":
 			_plain = true
 	art = WorldArt.load_default()
 	_t0 = Time.get_ticks_msec()
 	var root := Control.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.clip_contents = true
+	if _viewport == Vector2.ZERO:
+		root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	else:
+		var full := get_viewport_rect().size
+		root.position = ((full - _viewport) / 2.0).round()
+		root.size = _viewport
 	add_child(root)
 	_map = Control.new()
 	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

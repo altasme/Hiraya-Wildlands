@@ -29,6 +29,7 @@ void fragment() {
 	vec3 b = texture(grass_b, (wt * tex_px_per_tile + vec2(313.0, 171.0)) / vec2(textureSize(grass_b, 0))).rgb;
 	float w = smoothstep(0.38, 0.62, texture(soft_noise, wt / 28.0).r);
 	vec3 col = mix(a, b, w);
+	float paved_here = 0.0;
 	vec2 p = wt + (texture(edge_noise, wt / 5.0).rg - 0.5) * 0.2;  // organic paving edges (R-ART-072: 0.12 -> 0.2 tile, about +-13 px at 128 px per tile)
 	ivec2 c = ivec2(floor(p - origin));
 	ivec2 n = textureSize(cells, 0);
@@ -43,7 +44,13 @@ void fragment() {
 			vec3 stone = texture(paver, wt * tex_px_per_tile / vec2(textureSize(paver, 0))).rgb;
 			float worn = smoothstep(0.55, 0.78, texture(soft_noise, wt / 9.0 + vec2(0.37, 0.61)).r);   // soft mossy variation on large paved areas
 			stone = mix(stone, stone * vec3(0.93, 0.98, 0.90), worn * 0.6);
+			vec2 blk = floor(wt / 2.0);                                              // restrained plaza variation: two-tile paver batches differ by a few percent, plus slow warm/cool patches
+			float batch = fract(sin(dot(blk, vec2(127.1, 311.7))) * 43758.5453) - 0.5;
+			float patch_t = texture(soft_noise, wt / 17.0 + vec2(0.71, 0.13)).r - 0.5;
+			stone *= 1.0 + batch * 0.07 + patch_t * 0.10;
+			stone = mix(stone, stone * vec3(1.04, 1.0, 0.94), smoothstep(-0.05, 0.2, patch_t) * 0.5);
 			col = mix(col, stone, m);
+			paved_here = 1.0;
 			vec4 k = texture(kerb_atlas, uv);
 			float ka = k.a * kerb_alpha;
 			if (wt.y > lane_band.x && wt.y < lane_band.y && wt.x > lane_band.z - 1.0 && wt.x < lane_band.w + 4.0) {
@@ -61,6 +68,9 @@ void fragment() {
 	vec2 edge_d = min(nrm, region_size - nrm);                                  // tiles to the nearest region edge
 	float warp = (texture(edge_noise, wt / 6.0).r - 0.5) * 1.2;
 	float alpha = smoothstep(0.0, feather_tiles, min(edge_d.x, edge_d.y) + warp);
+	if (paved_here > 0.5 && edge_d.y == nrm.y && nrm.y < feather_tiles + 1.0) {
+		alpha = 1.0;                                                              // north edge: the cave-gate apron paving stays solid up to the gate (was fading into tan placeholder dirt)
+	}
 	float wm = texture(water_mask, (wt - origin) / region_size + (texture(edge_noise, wt / 3.0).rg - 0.5) * 0.02).r;
 	alpha *= 1.0 - smoothstep(0.25, 0.62, wm);                                       // painted grass fades out where the placeholder water begins
 	COLOR = vec4(col, alpha);
