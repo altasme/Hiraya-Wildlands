@@ -27,9 +27,10 @@ const STEP_MS := 260.0
 const ENTRANCE := Vector2i(45, 50)                 # DES entrance (layout v2, D-DES-078): the painted door centre is at about x 45.5
 const SIGN_OFFSET := Vector2(443, 541)             # base px of the sign's top-left (ART, H-ART-0178); drawn right after the base
 const LAMP_SHADOW_OFFSET := Vector2(-4, -4)        # lamp contact shadow: decal px from the lamp's base centre (ART)
-const DECAL_CLASSES := {"flower": 0.42, "clover": 0.40, "tuft": 0.30, "kerbtuft": 0.26}   # decal width in tiles (ART scatter rules, BUILDING_INTEGRATION_STANDARD_v1)
-const DECAL_COUNTS := {"flower": 5, "clover": 4, "tuft": 8, "kerbtuft": 6}
-const DECAL_SEED := 20261223
+const EDGE_WEST := "res://assets/world/town/town_ground__edge_scatter_west.png"   # ART R-ART-072: baked paving-edge kerb tufts and grass scatter, 1408x1792, scale 1
+const EDGE_EAST := "res://assets/world/town/town_ground__edge_scatter_east.png"
+const EDGE_WEST_TILE := Vector2(26, 34)
+const EDGE_EAST_TILE := Vector2(48, 34)
 const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
@@ -38,7 +39,6 @@ var rows: PackedStringArray = []
 var body: Dictionary = {}                          # "x,y" -> true: tiles of the building body (letter C) that the layout-v2 cover blocks
 var trees: Dictionary = {}                         # "x,y" -> true: other cover tiles (trees, rocks, water): NOT enforced here, shown by the overlay
 var cell := START
-var _decals: Array = []                            # [Texture2D, world px centre (Vector2), width px]: seeded ground scatter, built once
 var _next_step_ms := 0.0
 var _anim := ""                                    # review script (animation correction, H-ENG-0104): "" = play by hand, "inplace" | "dirs" | "idle"
 var _clock_ms := 0.0                               # script clock, advances by the frame delta so a fixed-fps movie capture runs at game speed
@@ -121,9 +121,11 @@ func _ready() -> void:
 	_tex["lamp"] = load(DIR + "town_lamp__on.png") as Texture2D
 	_tex["lamp_shadow"] = load(DIR + "town_lamp__shadow.png") as Texture2D
 	_tex["sign"] = load(DIR + "town_tamer_center__sign.png") as Texture2D
-	_scatter_decals()
+	_tex["edge_west"] = load(EDGE_WEST) as Texture2D
+	_tex["edge_east"] = load(EDGE_EAST) as Texture2D
+	_view_17x9 = OS.get_cmdline_user_args().has("--view17x9")            # review: start in ART's 17 x 9 tile view
 	_make_ground()
-	var sequence := ["decals", "glow", "sorted", "over", "debug"]
+	var sequence := ["edge", "decals", "glow", "sorted", "over", "debug"]
 	for layer_name in sequence:
 		var l := _Layer.new()
 		l.painter = Callable(self, "_paint_" + layer_name)
@@ -166,41 +168,6 @@ func _load_data() -> bool:
 ## Seeded ground scatter from ART's 46 decal sprites (rules: BUILDING_INTEGRATION_STANDARD_v1): flowers and clover in loose patches and tufts on open grass at least two tiles
 ## from paving; kerb tufts on the grass side of paving edges; none on paving or under the building. Forest-floor classes (leaves, twigs, moss) and stones are not used here: the
 ## scene window has no forest floor or earth path.
-func _scatter_decals() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = DECAL_SEED
-	var textures := {}
-	for cls in DECAL_CLASSES:
-		textures[cls] = []
-		for i in DECAL_COUNTS[cls]:
-			textures[cls].append(load(DIR + "decals/town_decal__%s_%02d.png" % [cls, i]) as Texture2D)
-	for ty in range(REGION.position.y, REGION.end.y):
-		for tx in range(REGION.position.x, REGION.end.x):
-			if paved(tx, ty) or letter(tx, ty) == "C":
-				continue
-			var near_paving := false
-			var dist2 := false
-			for dy in range(-2, 3):
-				for dx in range(-2, 3):
-					if paved(tx + dx, ty + dy):
-						dist2 = true
-						if absi(dx) <= 1 and absi(dy) <= 1:
-							near_paving = true
-			var roll := rng.randf()
-			var cls := ""
-			if near_paving:
-				if (paved(tx + 1, ty) or paved(tx - 1, ty) or paved(tx, ty + 1) or paved(tx, ty - 1)) and roll < 0.34:
-					cls = "kerbtuft"
-			elif not dist2:
-				if roll < 0.025: cls = "flower"
-				elif roll < 0.05: cls = "clover"
-				elif roll < 0.15: cls = "tuft"
-			if cls == "":
-				continue
-			var list: Array = textures[cls]
-			var tex: Texture2D = list[rng.randi() % list.size()]
-			_decals.append([tex, (Vector2(tx, ty) + Vector2(rng.randf_range(0.15, 0.85), rng.randf_range(0.15, 0.85))) * T, float(DECAL_CLASSES[cls]) * T])
-
 func _make_ground() -> void:
 	var idx: Variant = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH))
 	var cells := Image.create_empty(REGION.size.x, REGION.size.y, false, Image.FORMAT_RGBA8)
@@ -348,16 +315,19 @@ func _draw_layer(canvas: CanvasItem, layer: String, offset: Vector2) -> void:
 	var pos := BASE_TOPLEFT * T + offset * k
 	canvas.draw_texture_rect(t, Rect2(_to_screen(pos), Vector2(t.get_size()) * k * (_tile / T)), false)
 
-func _paint_decals(c: CanvasItem) -> void:
-	var view := Rect2(Vector2.ZERO, size).grow(80.0)
+## ART's two baked overlays (kerb tufts along every paving edge and the open-grass scatter), at tile (26,34) and (48,34) * 64 px, scale 1: above the ground, below the
+## building flank, shadow and lamp shadows (R-ART-072). They replace the earlier per-decal loops. Presentation only: no tile, collision or route is touched.
+func _paint_edge(c: CanvasItem) -> void:
 	var k := _tile / T
-	for d in _decals:
-		var tex: Texture2D = d[0]
-		var w: float = d[2]
-		var h := w * tex.get_size().y / tex.get_size().x
-		var tl := _to_screen((d[1] as Vector2) - Vector2(w, h) * 0.5)
-		if view.has_point(tl):
-			c.draw_texture_rect(tex, Rect2(tl, Vector2(w, h) * k), false)
+	for n in ["edge_west", "edge_east"]:
+		var t: Texture2D = _tex[n]
+		var tile0: Vector2 = EDGE_WEST_TILE if n == "edge_west" else EDGE_EAST_TILE
+		var r := Rect2(_to_screen(tile0 * T), Vector2(t.get_size()) * k)
+		if r.intersects(Rect2(Vector2.ZERO, size)):
+			c.draw_texture_rect(t, r, false)
+
+func _paint_decals(c: CanvasItem) -> void:
+	var k := _tile / T
 	for l in LAMPS:                                                      # lamp contact shadows, under the lamps and under the characters
 		var st: Texture2D = _tex["lamp_shadow"]
 		var sc := LAMP_TILES_TALL * T / (_tex["lamp"] as Texture2D).get_size().y

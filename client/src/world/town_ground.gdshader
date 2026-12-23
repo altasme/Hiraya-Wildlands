@@ -23,7 +23,7 @@ void fragment() {
 	vec3 b = texture(grass_b, (wt * tex_px_per_tile + vec2(313.0, 171.0)) / vec2(textureSize(grass_b, 0))).rgb;
 	float w = smoothstep(0.38, 0.62, texture(soft_noise, wt / 28.0).r);
 	vec3 col = mix(a, b, w);
-	vec2 p = wt + (texture(edge_noise, wt / 5.0).rg - 0.5) * 0.12; // organic paving edges (about +-7 px at 128 px per tile)
+	vec2 p = wt + (texture(edge_noise, wt / 5.0).rg - 0.5) * 0.2;  // organic paving edges (R-ART-072: 0.12 -> 0.2 tile, about +-13 px at 128 px per tile)
 	ivec2 c = ivec2(floor(p - origin));
 	ivec2 n = textureSize(cells, 0);
 	if (c.x >= 0 && c.y >= 0 && c.x < n.x && c.y < n.y) {
@@ -32,7 +32,8 @@ void fragment() {
 			vec2 local = fract(p);
 			vec2 px = vec2(round(e.r * 255.0), round(e.g * 255.0)) * cell_pitch + cell_margin + local * 128.0;
 			vec2 uv = px / vec2(textureSize(mask_atlas, 0));
-			float m = texture(mask_atlas, uv).r;
+			vec2 e1 = vec2(2.0) / vec2(textureSize(mask_atlas, 0));              // R-ART-072: soften the stepped edge, a 5-tap blur of the mask inside the cell (margin 2 px)
+			float m = texture(mask_atlas, uv).r * 0.4 + 0.15 * (texture(mask_atlas, uv + vec2(e1.x, 0.0)).r + texture(mask_atlas, uv - vec2(e1.x, 0.0)).r + texture(mask_atlas, uv + vec2(0.0, e1.y)).r + texture(mask_atlas, uv - vec2(0.0, e1.y)).r);
 			vec3 stone = texture(paver, wt * tex_px_per_tile / vec2(textureSize(paver, 0))).rgb;
 			col = mix(col, stone, m);
 			vec4 k = texture(kerb_atlas, uv);
