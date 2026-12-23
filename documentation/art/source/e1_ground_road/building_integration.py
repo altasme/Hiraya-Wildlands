@@ -75,3 +75,28 @@ def flank_decal(base, ppt):
     halo = np.clip(ndi.gaussian_filter(S, 0.11*ppt)*1.9-S*1.9, 0, 1); yy = np.arange(H)[:, None]/H; fade = sstep(yy, 0.42, 0.9)
     out = np.zeros((H, W+2*pad, 4)); out[..., 0], out[..., 1], out[..., 2] = 26, 30, 30; out[..., 3] = np.clip(halo*fade*0.55, 0, 0.5)*255
     return Image.fromarray(out.astype(np.uint8), "RGBA"), (-pad, 0)
+def side_fringe(base, ppt, seed=9):
+    """foreground-ish decal (drawn after the flank AO, before the base so the wall overlaps it): grass tufts and litter growing against the side walls of the outermost wings, breaking the straight cut between wall and lawn"""
+    rng = random.Random(seed); al = np.asarray(base)[..., 3] > 24; H, W = al.shape; pad = int(0.6*ppt)
+    cv = Image.new("RGBA", (W+2*pad, H), (0, 0, 0, 0))
+    for side in ("L", "R"):
+        y = int(H*0.50)
+        while y < H-int(0.45*ppt):
+            row = np.where(al[y])[0]
+            if len(row):
+                x = row.min() if side == "L" else row.max()
+                x += pad+(rng.randint(-6, 3) if side == "L" else rng.randint(-3, 6))
+                C.paste(cv, C.KT[rng.randrange(len(C.KT))], x, y+rng.randint(0, 10), ppt*(0.26+0.12*rng.random()))
+                if rng.random() < 0.3: C.paste(cv, C.DB[8+rng.randrange(6)], x+rng.randint(-14, 14), y+rng.randint(6, 18), 0.22*ppt)
+            y += rng.choice([26, 40, 64, 90])
+    return cv, (-pad, 0)
+def lamp_states(lamp):
+    """zero-credit recolour of the approved front-facing lamp: off (day), on (dusk = the approved asset unchanged), bright (night). Only the lantern glass is recoloured, silhouette untouched."""
+    a = np.asarray(lamp).astype(float); H, W = a.shape[:2]; rgb = a[..., :3]; mx = rgb.max(-1); mn = rgb.min(-1); warm = (rgb[..., 0] > rgb[..., 2]+25) & (mx > 150) & (np.arange(H)[:, None] < 0.22*H) & (a[..., 3] > 24)
+    m = ndi.gaussian_filter(warm.astype(float), 1.2)[..., None]; out = {}
+    lum = rgb.mean(-1, keepdims=True)
+    off = rgb*(1-m)+ (lum*0.55*np.array([0.95, 0.95, 0.9])+30)*m; on = rgb
+    br = np.clip(rgb*(1-m)+np.clip(rgb*1.18+np.array([14, 8, -6]), 0, 255)*m, 0, 255)
+    for n, v in (("off", off), ("on", on), ("bright", br)):
+        o = a.copy(); o[..., :3] = np.clip(v, 0, 255); out[n] = Image.fromarray(o.astype(np.uint8), "RGBA")
+    return out

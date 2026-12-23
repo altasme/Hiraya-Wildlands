@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import compose_e1 as C, e1_lib as L, building_integration as BI, town_pkg as P
 OUT = os.path.abspath("../../town/integration"); os.makedirs(OUT, exist_ok=True); PH = os.path.abspath("../../town/phase_a")
-Tl = 128; rows = P.rows
+Tl = 128; rows = P.rows; KERB = 0.45
 idx = json.load(open("cut/road/road_autotile_index.json")); am = np.asarray(Image.open("cut/road/road_mask_atlas.png"), float)/255; ao = np.asarray(Image.open("cut/road/road_kerb_overlay_atlas.png"), float)
 def ch(x, y): return rows[y][x] if 0 <= x < 96 and 0 <= y < 70 else "#"
 def paved(x, y):
@@ -23,7 +23,11 @@ def ground(wx0, wy0, GW, GH):
             if grid[y+1, x+1]:
                 e = idx["index"][str(L.case_of(grid, x+1, y+1))]; Mk[y*Tl:(y+1)*Tl, x*Tl:(x+1)*Tl] = am[e["y"]:e["y"]+Tl, e["x"]:e["x"]+Tl]; OV[y*Tl:(y+1)*Tl, x*Tl:(x+1)*Tl] = ao[e["y"]:e["y"]+Tl, e["x"]:e["x"]+Tl]
     Pv = C.tile_at(C.TILES["PAVER_A"], W_, H_, (wx0*Tl) % 768, (wy0*Tl) % 576); pn = C.noise(W_, H_, 90, 5)[..., None]; pf = C.noise(W_, H_, 15, 6)[..., None]; Pv = Pv*(1+0.035*pn+0.04*pf)
-    out0 = g*(1-Mk[..., None])+Pv*Mk[..., None]; a = OV[..., 3:4]/255; out0 = out0*(1-a)+OV[..., :3]*a
+    # organic edges: displace the paving mask with low-frequency noise, soften it, and thin the kerb overlay so lanes read as worn roads, not channels
+    nx = C.noise(W_, H_, 26, 31)*7; ny = C.noise(W_, H_, 26, 32)*7; yy, xx = np.mgrid[0:H_, 0:W_]
+    import cv2; Mk = cv2.remap(Mk.astype(np.float32), (xx+nx).astype(np.float32), (yy+ny).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); OVa = cv2.remap(OV.astype(np.float32), (xx+nx).astype(np.float32), (yy+ny).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    OVa[..., 3] *= KERB; Mk = np.clip(Mk, 0, 1)
+    out0 = g*(1-Mk[..., None])+Pv*Mk[..., None]; a = OVa[..., 3:4]/255; out0 = out0*(1-a)+OVa[..., :3]*a
     blk = np.zeros((H_, W_))
     for (x0, y0, x1, y1) in [(38.5, 41, 52.6, 50.3)]:
         blk[int((y0-wy0)*Tl):int((y1-wy0)*Tl), int((x0-wx0)*Tl):int((x1-wx0)*Tl)] = 1
@@ -35,12 +39,13 @@ base0 = Image.open(PH+"/town_tamer_center__base.png"); over0 = Image.open(PH+"/t
 W0, H0 = base0.size; DOORX = man["door_px_in_sprite"][0]
 SEGS = [("fence", 0, 140), ("planter", 140, 465), ("steps", 452, 892), ("planter", 878, 1190), ("fence", 1190, W0)]
 pools = [(DOORX, 1.7*PPT, 0.5*PPT, 0.34), (300, 1.6*PPT, 0.42*PPT, 0.20), (1080, 1.6*PPT, 0.42*PPT, 0.20)]
-base_g = BI.grade_base(base0, PPT); shd, shd_off = BI.shadow_decal(base0, PPT); glw, glw_off = BI.glow_decal(base0, PPT, DOORX, pools); frg, frg_off = BI.fringe_layer(base0, PPT, SEGS); fl, fl_off = BI.flank_decal(base0, PPT)
-for n, im in [("town_tamer_center__base_graded", base_g), ("town_tamer_center__shadow", shd), ("town_tamer_center__glow", glw), ("town_tamer_center__fringe", frg), ("town_tamer_center__flank", fl)]: im.save(f"{PH}/{n}.png")
-json.dump({"shadow_offset_px": shd_off, "glow_offset_px": glw_off, "fringe_offset_px": frg_off, "flank_offset_px": fl_off, "segments": SEGS}, open(PH+"/integration_offsets.json", "w"))
+base_g = BI.grade_base(base0, PPT); shd, shd_off = BI.shadow_decal(base0, PPT); glw, glw_off = BI.glow_decal(base0, PPT, DOORX, pools); frg, frg_off = BI.fringe_layer(base0, PPT, SEGS); fl, fl_off = BI.flank_decal(base0, PPT); sf, sf_off = BI.side_fringe(base0, PPT)
+for n, im in [("town_tamer_center__base_graded", base_g), ("town_tamer_center__shadow", shd), ("town_tamer_center__glow", glw), ("town_tamer_center__fringe", frg), ("town_tamer_center__flank", fl), ("town_tamer_center__sidefringe", sf)]: im.save(f"{PH}/{n}.png")
+json.dump({"shadow_offset_px": shd_off, "glow_offset_px": glw_off, "fringe_offset_px": frg_off, "flank_offset_px": fl_off, "sidefringe_offset_px": sf_off, "segments": SEGS}, open(PH+"/integration_offsets.json", "w"))
 # APPROVED FRONT-FACING lamp post (Beast-matched direction test, D-ART-087/088): dt_lamp_graded.png. The three-quarter p0_lamp_post.png is REJECTED, DO NOT USE.
 lamp = Image.open("../direction_test_beast_match/cut/dt_lamp_graded.png").convert("RGBA"); _a = np.asarray(lamp)[..., 3]; _ys = np.where(_a > 24)[0].max(); LAMP_AX = float(np.where(_a[_ys-6] > 24)[0].mean())/lamp.width
 tam = Image.open("../../../../client/assets/world/placeholder/world_ph__npc_player.png").convert("RGBA")
+for _n, _im in BI.lamp_states(lamp).items(): _im.save(f"{PH}/town_lamp__{_n}.png")
 def sc(im, k): return im.resize((max(1, round(im.width*k)), max(1, round(im.height*k))), Image.LANCZOS)
 def compose(wx0, wy0, GW, GH, S, integrated, title, name):
     g = ground(wx0, wy0, GW, GH).resize((round(GW*S), round(GH*S)), Image.LANCZOS); cv = g.copy(); k = S/PPT
@@ -49,7 +54,7 @@ def compose(wx0, wy0, GW, GH, S, integrated, title, name):
     def put(layer, off, dx=0.0, dy=0.0):
         im = sc(layer, k); cv.alpha_composite(im, (round(bx+off[0]*k), round(by+off[1]*k))) if True else None
     if integrated:
-        put(fl, fl_off); put(shd, shd_off); put(glw, glw_off); put(base_g, (0, 0)); put(frg, frg_off)
+        put(fl, fl_off); put(sf, sf_off); put(shd, shd_off); put(glw, glw_off); put(base_g, (0, 0)); put(frg, frg_off)
     else:
         put(base0, (0, 0))
     # props sorted with the Tamer by feet row

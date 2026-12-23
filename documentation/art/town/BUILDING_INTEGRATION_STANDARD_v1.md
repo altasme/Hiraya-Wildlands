@@ -27,11 +27,14 @@ Offsets of layers 2 to 6 relative to the base top-left are in `phase_a/integrati
 - Contact shadows of props must be padded before blur (the first test clipped to a rectangle).
 - Costs: 4 extra images per building (about 5 to 8 percent extra texture memory on the building set, ESTIMATE); ENG to measure.
 
+## Godot test scene spec for ENG (R-ART-063; ART cannot build or import in Godot here)
+Scene `town_test` on the E1 ground: 1) ground TileMap; 2) three ground decal Sprite2Ds below the Y-sort node (`__flank`, `__sidefringe`, `__shadow`) and one `__glow` with additive or screen blend; 3) Y-sort node holding `__base_graded` (sort origin = bottom centre of the base, (45.5, 50.0) tiles), `__fringe` (sort origin base + 1 px), lamps `town_lamp__on` (never mirrored) at tiles (39.0,52.6) and (52.3,52.7), the player; 4) `__over` above the Y-sort node. Draw scale 0.6395 for 64 logical px per tile. Offsets: `phase_a/integration_offsets.json`. Collision comes from the server cover, not the art.
+
 ## Evidence
 `integration/before_17x9.png` and `after_17x9.png` (gameplay view), `before_wide.png` and `after_wide.png`. Same ground, same sprite, same Tamer placeholder and lamps. Pillow composites, not Godot.
 
 ## What is not solved (honest limits)
-- Rear and wing flanks still meet the lawn with only a faint AO halo; the sprite is front-facing, so there is no painted side-wall base. A hand-painted flank would need credits (not requested).
-- The lane kerbs from the E1 autotile still frame the lawn around the Tamer Center like a maze of channels in the wide view. That is a ground-art tuning of E1 (zero credit, separate task) and a DES lane layout matter.
+- Flanks: soft shadow plus tufts and litter now grow against the side walls (`__sidefringe`), but there is no painted side-wall base; a hand-painted flank would need credits (not requested). The rear is hidden by the building itself.
+- Road kerbs (tuned, zero credit): paving edges are displaced by low-frequency noise and the kerb overlay is thinned to 45 percent, so lanes read as worn roads, not channels. This tuning lives in `town_integration_test.py` (`KERB`, edge warp) and still has to be ported to the Godot tile pipeline by ENG.
 - Shadow direction is a fixed upper-left light in a front-facing painting; no day-night variation.
 - The "TAMER CENTER" sign text is still unwritten.

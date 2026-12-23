@@ -9,7 +9,7 @@ Rule: a variant marked **DO NOT USE** must not appear in any composition, previe
 | Angled / three-quarter (curved arm, lantern turned, angled base and banner) | `source/p0_style_lock/cut/p0_lamp_post.png` | **REJECTED, DO NOT USE** (marker `p0_lamp_post__DO_NOT_USE.txt` beside it; kept only as history) |
 | Phase A cut pieces `phase_a/town_lantern__head_01|02.png`, `town_banner__01..04.png` | generated for Phase A | NOT the approved lamp. Not to be assembled into lamp posts without authorisation. |
 
-Identification note: ART identified the approved front-facing lamp as the `dt_lamp` asset used in the E1 v2 compositions. If the director meant a different file, tell ART and this table changes; nothing was regenerated.
+**Director CONFIRMED 2026-12-23:** `dt_lamp_graded.png` is the authoritative town lamp; never mirror; light states by zero-credit recolour only (`phase_a/town_lamp__off|on|bright.png`, lantern glass recoloured, silhouette unchanged); Phase A lantern and banner pieces must not be assembled into other lamp posts.
 
 ## Where it was fixed (H-ART-0172)
 - `source/e1_ground_road/town_integration_test.py` now loads `dt_lamp_graded.png`; `town/integration/*_17x9.png` and `*_wide.png` re-rendered (the earlier previews used the rejected lamp).

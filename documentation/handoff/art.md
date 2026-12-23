@@ -162,6 +162,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0173 — 2026-12-23 — Lamp confirmed; rear/side and kerb refinement; lamp light states; Godot test-scene spec (0 credits; D-ART-106)
+- Director confirmed `dt_lamp_graded.png` as the authoritative lamp (never mirrored; `p0_lamp_post` DO NOT USE; Phase A lantern/banner pieces not for other lamps). `APPROVED_AND_REJECTED_VARIANTS.md` updated, memory saved.
+- Done (zero credits): lamp light states `phase_a/town_lamp__off|on|bright.png` (recolour of the lantern glass only; bright differs mainly through the glow decal); side-wall tufts and litter `__sidefringe`; road kerbs thinned and edges made organic in the integration test; previews re-rendered; standard doc gained the Godot test-scene spec for ENG.
+- Verified: visual review of Pillow composites only. **No Godot binary in this environment, so ART cannot build or import the scene; no in-game validation yet.** ENG has not replied to R-ART-063; ENG's demo-route plan pauses G3-G11 (town layers), so the Tamer Center demo step is the lever.
+- Not done: the in-game test scene (ENG); painted side-wall base (credits); sign text; Phase B prep beyond the integration standard (no spend; approval pending).
+
 ### H-ART-0172 — 2026-12-23 — Lamp post correction: approved front-facing lamp restored, rejected variant marked DO NOT USE (0 credits; D-ART-105)
 - Director: the three-quarter lamp in the integration previews is not approved; the front-facing one is. Done: integration previews re-rendered with `dt_lamp_graded.png` (front-facing, no mirroring); new `documentation/art/APPROVED_AND_REJECTED_VARIANTS.md`; marker `p0_lamp_post__DO_NOT_USE.txt`; `ASSET_DIRECTION_SPEC_v2.md`, town inventory (05, 07, `town_v2_assets.csv` G1) updated. Phase A previews and package images had no lamp sprite.
 - Verified by viewing the re-rendered preview only. ART identified the approved file as `dt_lamp`; director to confirm. No generation. Not done: lamp placement in Godot (ENG), the 3 light states (zero-credit recolour, later).
