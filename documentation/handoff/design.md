@@ -468,6 +468,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0108 — 2026-12-23 — HANDOFF: NPC tile ruling, wild-cap answers, Godot evidence review of capsule and Warden failures (D-DES-100/101/102)
+- **Files:** `documentation/design/world/v2_distances_and_play_tests.md` (ruling R-NPC), `documentation/design/combat/wild_round_cap_spec.md` §7a, `documentation/design/playtest/d1_godot_evidence_review.md`; tools `tools/des_check/{npc_tile_rule.test.ts,wild_cap_contract.test.ts,warden_policy_probe.ts}`; `des_check.sh --walk` includes the two tests. Base main edcc114.
+- **Tested (2026-12-23):** full server suite on edcc114 plus these files: 597 passed, 1 failed, 1 skipped, 1 todo, 126 s; the one failure is the known KI-ENG-086 (`inside_hab_river_lake`, 38 vs 40), resolved by the ruling once ENG applies it; typecheck clean; NPC rule 8 of 8; Warden probe reproducible with the command in the review. Client suite 264/0 earlier today on the same base.
+- **Untested:** Godot-level NPC refusal; the cap (not implemented); human, Android.
+- **Needed from ENG:** (1) apply R-NPC in `distances()`, approach-tile targets, regenerate baselines (needs the director's choice on the 56 vs 58 limit); (2) implement the cap per spec §7a and T-CAP40; (3) per-command trace for the six Warden attempts and per-throw capture log (species, HP percent, chance, result), plus the 25 percent capture run. **From the director:** the nav limit choice; approval of the PROPOSALS in the review (none applied).
+
 ### H-DES-0107 — 2026-12-23 — HANDOFF: recovery integration handoff and Scout assessment (D-DES-099)
 - **Files:** `documentation/design/ux/recovery_integration_handoff.md`, `documentation/design/world/scout_sightcone_assessment.md`; prototype now has Party, Potion, times, potion count and Candy (`client/src/recovery/recovery_summary_screen.gd`, `recovery_mock.gd`, `client/test/recovery_summary_test.gd`).
 - **Tested:** GdUnit4 2026-12-23: recovery suite 8 of 8; full client suite 264 cases, 0 errors, 0 failures on main edcc114 plus this change. BFS and cone figures reproduced from data. **Untested:** integration, Godot view, human, Android.
