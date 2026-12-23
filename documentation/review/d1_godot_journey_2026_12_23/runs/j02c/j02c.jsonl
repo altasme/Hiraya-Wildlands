@@ -1,0 +1,138 @@
+{"event":"start","godot":"4.8-stable (official)","mode":"journey","neg":"","perm":"","starter":"beast_ph_02","t":0}
+{"check":"register","event":"pass","info":"","t":0}
+{"check":"Tamer created","event":"pass","info":"","t":0}
+{"check":"profile ready","event":"pass","info":"","t":0}
+{"check":"a new Tamer lands on the starter pick","event":"pass","info":"","t":1}
+{"check":"the free starter is granted (screen says done)","event":"pass","info":"","t":2}
+{"check":"exactly one Beast: the starter, tamed","event":"pass","info":"","t":2}
+{"event":"kit","item_beast_candy":0,"item_healing_potion":1,"t":2}
+{"check":"kit: one Healing Potion listed by the Tamer Center (capsules are checked in the server database by the runner)","event":"pass","info":"{\"event\":\"kit\",\"item_beast_candy\":0,\"item_healing_potion\":1,\"t\":2}","t":2}
+{"check":"payments flag off: no purchase happened","event":"pass","info":"","t":2}
+{"check":"the world fills the screen","event":"pass","info":"(1920.0, 1080.0) vs (1920.0, 1080.0)","t":5}
+{"check":"objective line: head to the forest","event":"pass","info":"Head to the forest north-west of town. Wild Beasts live there.","t":6}
+{"event":"step","n":1,"name":"free starter with kit","result":"pass","t":6}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":23,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":23}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"]","t":23}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":23}
+{"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 2."],"preview":"Opponent|Hoodfang|Lv 2|","t":24}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":36}
+{"event":"recovery_started","t":37}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":68}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":69}
+{"event":"step","n":2,"name":"guided first encounter","result":"pass","t":79,"wild":{"level":2,"outcome":"victory","species":"beast_ph_03"}}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":93,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":93}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":93}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":93}
+{"enemy":"beast_ph_02","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 2|","t":94}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":108}
+{"event":"recovery_started","t":110}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":231}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":231}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":249,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":249}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":249}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":249}
+{"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":250}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":262}
+{"event":"recovery_started","t":263}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":385}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":385}
+{"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":406,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":406}
+{"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"] | server-derived [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"]","t":406}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":406}
+{"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Stinkbloom!","Stinkbloom must be tamed before it can join a battle.","Mudhorn reached Level 3."],"preview":"Opponent|Stinkbloom|Lv 2|","t":407}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":419}
+{"event":"recovery_started","t":420}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":452}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":453}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":472,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":472}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":472}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":472}
+{"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Hoodfang|Lv 2|","t":473}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":485}
+{"event":"recovery_started","t":486}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":608}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":609}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":626,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":626}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":626}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":626}
+{"enemy":"beast_ph_01","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 3|","t":627}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":640}
+{"event":"recovery_started","t":641}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":762}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":764}
+{"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":779,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":779}
+{"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":779}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":779}
+{"enemy":"beast_ph_02","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Mudhorn|Lv 6|","t":779}
+{"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":788,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":788}
+{"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":788}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":788}
+{"enemy":"beast_ph_02","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Mudhorn|Lv 6|","t":788}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":800}
+{"event":"recovery_started","t":801}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":833}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":834}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":852,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":852}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 4.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 4.\"]","t":852}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":852}
+{"enemy":"beast_ph_02","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 4."],"preview":"Opponent|Mudhorn|Lv 2|","t":853}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":865}
+{"event":"recovery_started","t":866}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":897}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":898}
+{"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":921,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":921}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 80 EXP.\"] | server-derived [\"Victory! Mudhorn gained 80 EXP.\"]","t":921}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":921}
+{"enemy":"beast_ph_02","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 80 EXP."],"preview":"Opponent|Mudhorn|Lv 4|","t":921}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":933}
+{"event":"recovery_started","t":935}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":967}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":968}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":984,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":984}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":984}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":984}
+{"enemy":"beast_ph_01","enemy_level":5,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 5|","t":985}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":996}
+{"event":"recovery_started","t":998}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1120}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1120}
+{"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1140,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1140}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 60 EXP.\",\"Mudhorn reached Level 5.\",\"Mudhorn learned Mud Guard.\"] | server-derived [\"Victory! Mudhorn gained 60 EXP.\",\"Mudhorn reached Level 5.\",\"Mudhorn learned Mud Guard.\"]","t":1140}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":1140}
+{"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 60 EXP.","Mudhorn reached Level 5.","Mudhorn learned Mud Guard."],"preview":"Opponent|Mudhorn|Lv 3|","t":1140}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1154}
+{"event":"recovery_started","t":1155}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1187}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1188}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1205,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1205}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1205}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":1205}
+{"enemy":"beast_ph_01","enemy_level":5,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 5|","t":1206}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1219}
+{"event":"recovery_started","t":1220}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1341}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1343}
+{"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1357,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1357}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 120 EXP.\"] | server-derived [\"Victory! Mudhorn gained 120 EXP.\"]","t":1357}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":1357}
+{"enemy":"beast_ph_03","enemy_level":6,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 120 EXP."],"preview":"Opponent|Hoodfang|Lv 6|","t":1357}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1368}
+{"event":"recovery_started","t":1369}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1400}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1401}
+{"event":"BLOCKED","reason":"no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","step":4,"t":1401}
+{"blocked":"step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","event":"end","failures":0,"t":1401,"totals":{"battles":14,"capsules":5,"commands":65,"potions":0,"recoveries":13,"steps":831,"wild":14},"wall_seconds":1401}

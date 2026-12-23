@@ -1,0 +1,10 @@
+{"event":"start","godot":"4.8-stable (official)","mode":"negative","neg":"l5","perm":"0","starter":"","t":0}
+{"check":"login","event":"pass","info":"","t":0}
+{"check":"formation saved on the server","event":"pass","info":"","t":2}
+{"box":"(720.0, 292.0)","box_pos":"(600.0, 394.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":18,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":18}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"You defeated Gate Warden!\",\"Mudhorn gained 266 EXP.\",\"Hoodfang gained 266 EXP.\",\"The Cave Gate is open.\",\"Mudhorn reached Level 6.\",\"Hoodfang reached Level 6.\"] | server-derived [\"You defeated Gate Warden!\",\"Mudhorn gained 266 EXP.\",\"Hoodfang gained 266 EXP.\",\"The Cave Gate is open.\",\"Mudhorn reached Level 6.\",\"Hoodfang reached Level 6.\"]","t":18}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":18}
+{"enemy":"beast_ph_04","enemy_level":7,"event":"battle","kind":"npc","outcome":"victory","panel":["You defeated Gate Warden!","Mudhorn gained 266 EXP.","Hoodfang gained 266 EXP.","The Cave Gate is open.","Mudhorn reached Level 6.","Hoodfang reached Level 6."],"preview":"Gate Warden|Hoodfang|Lv 7|Scalewall|Lv 7|Sailback|Lv 7|","t":19}
+{"case":"l5","event":"negative","levels":[5,5,5],"outcome":"victory","perm":"0","t":19}
+{"blocked":"","event":"end","failures":0,"t":20,"totals":{"battles":1,"capsules":0,"commands":16,"potions":0,"recoveries":0,"steps":0,"wild":0},"wall_seconds":20}

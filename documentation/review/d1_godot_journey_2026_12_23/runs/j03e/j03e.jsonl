@@ -1,0 +1,66 @@
+{"event":"start","godot":"4.8-stable (official)","mode":"journey","neg":"","perm":"","starter":"beast_ph_03","t":0}
+{"check":"register","event":"pass","info":"","t":0}
+{"check":"Tamer created","event":"pass","info":"","t":0}
+{"check":"profile ready","event":"pass","info":"","t":0}
+{"check":"a new Tamer lands on the starter pick","event":"pass","info":"","t":1}
+{"check":"the free starter is granted (screen says done)","event":"pass","info":"","t":1}
+{"check":"exactly one Beast: the starter, tamed","event":"pass","info":"","t":1}
+{"event":"kit","item_beast_candy":0,"item_healing_potion":1,"t":1}
+{"check":"kit: one Healing Potion listed by the Tamer Center (capsules are checked in the server database by the runner)","event":"pass","info":"{\"event\":\"kit\",\"item_beast_candy\":0,\"item_healing_potion\":1,\"t\":1}","t":1}
+{"check":"payments flag off: no purchase happened","event":"pass","info":"","t":2}
+{"check":"the world fills the screen","event":"pass","info":"(1920.0, 1080.0) vs (1920.0, 1080.0)","t":4}
+{"check":"objective line: head to the forest","event":"pass","info":"Head to the forest north-west of town. Wild Beasts live there.","t":5}
+{"event":"step","n":1,"name":"free starter with kit","result":"pass","t":5}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":23,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":23}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 2.\"] | server-derived [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 2.\"]","t":23}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":23}
+{"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 40 EXP.","Hoodfang reached Level 2."],"preview":"Opponent|Sprigdeer|Lv 2|","t":24}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":35}
+{"event":"recovery_started","t":36}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":69}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":70}
+{"check":"the Tamer Center screen closes","event":"pass","info":"","t":70}
+{"event":"step","n":2,"name":"guided first encounter","result":"pass","t":70,"wild":{"level":2,"outcome":"victory","species":"beast_ph_01"}}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":88,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":88}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":88}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":88}
+{"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":89}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":100}
+{"event":"recovery_started","t":101}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":223}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":224}
+{"check":"the Tamer Center screen closes","event":"pass","info":"","t":224}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":241,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":241}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":241}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":241}
+{"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":242}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":254}
+{"event":"recovery_started","t":256}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":378}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":379}
+{"check":"the Tamer Center screen closes","event":"pass","info":"","t":379}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":395,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":395}
+{"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 3.\"] | server-derived [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 3.\"]","t":395}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":395}
+{"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 40 EXP.","Hoodfang reached Level 3."],"preview":"Opponent|Hoodfang|Lv 2|","t":395}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":407}
+{"event":"recovery_started","t":408}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":440}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":441}
+{"check":"the Tamer Center screen closes","event":"pass","info":"","t":441}
+{"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":458,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":458}
+{"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Hoodfang reached Level 4.\"] | server-derived [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Hoodfang reached Level 4.\"]","t":458}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":458}
+{"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Stinkbloom!","Stinkbloom must be tamed before it can join a battle.","Hoodfang reached Level 4."],"preview":"Opponent|Stinkbloom|Lv 2|","t":459}
+{"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":471}
+{"event":"recovery_started","t":473}
+{"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":505}
+{"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":506}
+{"check":"the Tamer Center screen closes","event":"pass","info":"","t":506}
+{"event":"BLOCKED","reason":"no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","step":4,"t":506}
+{"blocked":"step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","event":"end","failures":0,"t":506,"totals":{"battles":5,"capsules":5,"commands":19,"potions":0,"recoveries":5,"steps":325,"wild":5},"wall_seconds":506}

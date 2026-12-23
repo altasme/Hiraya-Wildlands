@@ -1,0 +1,98 @@
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+J start {"event":"start","godot":"4.8-stable (official)","mode":"journey","neg":"","perm":"","starter":"beast_ph_03","t":0}
+J pass {"check":"register","event":"pass","info":"","t":0}
+J pass {"check":"Tamer created","event":"pass","info":"","t":0}
+J pass {"check":"profile ready","event":"pass","info":"","t":0}
+J pass {"check":"a new Tamer lands on the starter pick","event":"pass","info":"","t":1}
+J pass {"check":"the free starter is granted (screen says done)","event":"pass","info":"","t":1}
+J pass {"check":"exactly one Beast: the starter, tamed","event":"pass","info":"","t":1}
+J kit {"event":"kit","item_beast_candy":0,"item_healing_potion":1,"t":1}
+J pass {"check":"kit: one Healing Potion listed by the Tamer Center (capsules are checked in the server database by the runner)","event":"pass","info":"{\"event\":\"kit\",\"item_beast_candy\":0,\"item_healing_potion\":1,\"t\":1}","t":1}
+J pass {"check":"payments flag off: no purchase happened","event":"pass","info":"","t":1}
+J pass {"check":"the world fills the screen","event":"pass","info":"(1920.0, 1080.0) vs (1920.0, 1080.0)","t":4}
+J pass {"check":"objective line: head to the forest","event":"pass","info":"Head to the forest north-west of town. Wild Beasts live there.","t":4}
+J step {"event":"step","n":1,"name":"free starter with kit","result":"pass","t":4}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":21,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":21}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 2.\"] | server-derived [\"Victory! Hoodfang gained 40 EXP.\",\"Hoodfang reached Level 2.\"]","t":21}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":21}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 40 EXP.","Hoodfang reached Level 2."],"preview":"Opponent|Sprigdeer|Lv 2|","t":22}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":34}
+J recovery_started {"event":"recovery_started","t":35}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":68}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":68}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":68}
+J step {"event":"step","n":2,"name":"guided first encounter","result":"pass","t":68,"wild":{"level":2,"outcome":"victory","species":"beast_ph_01"}}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":85,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":85}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":85}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":85}
+J battle {"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 2|","t":86}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":97}
+J recovery_started {"event":"recovery_started","t":99}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":220}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":222}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":222}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":239,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":239}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":239}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":239}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":240}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":252}
+J recovery_started {"event":"recovery_started","t":254}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":375}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":376}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":376}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":393,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":393}
+J pass {"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Sprigdeer!\",\"Sprigdeer must be tamed before it can join a battle.\",\"Hoodfang reached Level 3.\"] | server-derived [\"Captured Sprigdeer!\",\"Sprigdeer must be tamed before it can join a battle.\",\"Hoodfang reached Level 3.\"]","t":393}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":393}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Sprigdeer!","Sprigdeer must be tamed before it can join a battle.","Hoodfang reached Level 3."],"preview":"Opponent|Sprigdeer|Lv 2|","t":394}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":407}
+J recovery_started {"event":"recovery_started","t":408}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":440}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":440}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":440}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":457,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":457}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 40 EXP.\"] | server-derived [\"Victory! Hoodfang gained 40 EXP.\"]","t":457}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":457}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 40 EXP."],"preview":"Opponent|Hoodfang|Lv 2|","t":457}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":469}
+J recovery_started {"event":"recovery_started","t":470}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":503}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":503}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":503}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":519,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":519}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 60 EXP.\",\"Hoodfang reached Level 4.\"] | server-derived [\"Victory! Hoodfang gained 60 EXP.\",\"Hoodfang reached Level 4.\"]","t":519}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":519}
+J battle {"enemy":"beast_ph_01","enemy_level":3,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 60 EXP.","Hoodfang reached Level 4."],"preview":"Opponent|Sprigdeer|Lv 3|","t":519}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":531}
+J recovery_started {"event":"recovery_started","t":533}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":565}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":566}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":566}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":583,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":583}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":583}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":583}
+J battle {"enemy":"beast_ph_01","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 7|","t":583}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":597}
+J recovery_started {"event":"recovery_started","t":599}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":630}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":631}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":631}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":650,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":650}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Hoodfang gained 144 EXP.\",\"Hoodfang reached Level 5.\",\"Hoodfang learned Fang Strike.\"] | server-derived [\"Victory! Hoodfang gained 144 EXP.\",\"Hoodfang reached Level 5.\",\"Hoodfang learned Fang Strike.\"]","t":650}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":650}
+J battle {"enemy":"beast_ph_08","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Hoodfang gained 144 EXP.","Hoodfang reached Level 5.","Hoodfang learned Fang Strike."],"preview":"Opponent|Stinkbloom|Lv 4|","t":650}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":663}
+J recovery_started {"event":"recovery_started","t":665}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":697}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":697}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":697}
+J BLOCKED {"event":"BLOCKED","reason":"no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","step":4,"t":697}
+J end {"blocked":"step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","event":"end","failures":0,"t":697,"totals":{"battles":8,"capsules":5,"commands":28,"potions":0,"recoveries":8,"steps":497,"wild":8},"wall_seconds":697}
+J RESULT label=j03d failures=0 blocked='step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)'

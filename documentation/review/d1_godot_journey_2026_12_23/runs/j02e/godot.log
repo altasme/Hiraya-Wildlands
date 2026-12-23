@@ -1,0 +1,284 @@
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+J start {"event":"start","godot":"4.8-stable (official)","mode":"journey","neg":"","perm":"","starter":"beast_ph_02","t":0}
+J pass {"check":"register","event":"pass","info":"","t":0}
+J pass {"check":"Tamer created","event":"pass","info":"","t":0}
+J pass {"check":"profile ready","event":"pass","info":"","t":0}
+J pass {"check":"a new Tamer lands on the starter pick","event":"pass","info":"","t":1}
+J pass {"check":"the free starter is granted (screen says done)","event":"pass","info":"","t":1}
+J pass {"check":"exactly one Beast: the starter, tamed","event":"pass","info":"","t":1}
+J kit {"event":"kit","item_beast_candy":0,"item_healing_potion":1,"t":2}
+J pass {"check":"kit: one Healing Potion listed by the Tamer Center (capsules are checked in the server database by the runner)","event":"pass","info":"{\"event\":\"kit\",\"item_beast_candy\":0,\"item_healing_potion\":1,\"t\":2}","t":2}
+J pass {"check":"payments flag off: no purchase happened","event":"pass","info":"","t":2}
+J pass {"check":"the world fills the screen","event":"pass","info":"(1920.0, 1080.0) vs (1920.0, 1080.0)","t":4}
+J pass {"check":"objective line: head to the forest","event":"pass","info":"Head to the forest north-west of town. Wild Beasts live there.","t":5}
+J step {"event":"step","n":1,"name":"free starter with kit","result":"pass","t":5}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":20,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":20}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"]","t":20}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":20}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 2."],"preview":"Opponent|Hoodfang|Lv 2|","t":21}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":33}
+J recovery_started {"event":"recovery_started","t":34}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":65}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":67}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":67}
+J step {"event":"step","n":2,"name":"guided first encounter","result":"pass","t":76,"wild":{"level":2,"outcome":"victory","species":"beast_ph_03"}}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":86,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":86}
+J pass {"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"] | server-derived [\"Captured Stinkbloom!\",\"Stinkbloom must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"]","t":86}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":86}
+J battle {"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Stinkbloom!","Stinkbloom must be tamed before it can join a battle.","Mudhorn reached Level 3."],"preview":"Opponent|Stinkbloom|Lv 2|","t":87}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":99}
+J recovery_started {"event":"recovery_started","t":101}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":132}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":133}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":133}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":152,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":152}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 4.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 4.\"]","t":152}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":152}
+J battle {"enemy":"beast_ph_02","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 4."],"preview":"Opponent|Mudhorn|Lv 2|","t":153}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":165}
+J recovery_started {"event":"recovery_started","t":166}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":198}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":198}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":198}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":213,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":213}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 72 EXP.\"] | server-derived [\"Victory! Mudhorn gained 72 EXP.\"]","t":213}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":213}
+J battle {"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 72 EXP."],"preview":"Opponent|Stinkbloom|Lv 2|","t":213}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":224}
+J recovery_started {"event":"recovery_started","t":225}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":256}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":257}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":257}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":272,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":272}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 5.\",\"Mudhorn learned Mud Guard.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 5.\",\"Mudhorn learned Mud Guard.\"]","t":272}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":272}
+J battle {"enemy":"beast_ph_02","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 5.","Mudhorn learned Mud Guard."],"preview":"Opponent|Mudhorn|Lv 2|","t":272}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":284}
+J recovery_started {"event":"recovery_started","t":285}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":316}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":317}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":317}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":330,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":330}
+J pass {"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Hoodfang!\",\"Hoodfang must be tamed before it can join a battle.\"] | server-derived [\"Captured Hoodfang!\",\"Hoodfang must be tamed before it can join a battle.\"]","t":330}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":330}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Hoodfang!","Hoodfang must be tamed before it can join a battle."],"preview":"Opponent|Hoodfang|Lv 2|","t":330}
+J step {"event":"step","levels":[2,2,2,2,2,2],"n":3,"name":"first six resolved wild encounters","result":"pass","t":332}
+J step {"captured":["beast_ph_08","beast_ph_03"],"event":"step","n":4,"name":"two more Beasts captured","result":"pass","t":332}
+J pass {"check":"Collection screen lists every owned Beast the server lists","event":"pass","info":"","t":333}
+J pass {"check":"Tame (demo) is offered for a captured Beast","event":"pass","info":"","t":334}
+J pass {"check":"server: the Beast is tamed, obtained via capture_demo","event":"pass","info":"","t":336}
+J pass {"check":"Add to party: the screen shows the server's answer","event":"pass","info":"Already in your party.","t":337}
+J pass {"check":"Tame (demo) is offered for a captured Beast","event":"pass","info":"","t":337}
+J pass {"check":"server: the Beast is tamed, obtained via capture_demo","event":"pass","info":"","t":339}
+J pass {"check":"Add to party: the screen shows the server's answer","event":"pass","info":"Already in your party.","t":340}
+J pass {"check":"server formation holds three Beasts after Add to party","event":"pass","info":"3","t":341}
+J pass {"check":"objective line follows server state after taming","event":"pass","info":"","t":341}
+J step {"event":"step","n":5,"name":"demo taming and party","result":"pass","t":343}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":351,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":351}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"]","t":351}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":351}
+J battle {"enemy":"beast_ph_03","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP."],"preview":"Opponent|Hoodfang|Lv 4|","t":351}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":362}
+J recovery_started {"event":"recovery_started","t":362}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":393}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":394}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":394}
+J panel_geometry {"box":"(720.0, 259.0)","box_pos":"(600.0, 410.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":409,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":409}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\",\"Stinkbloom reached Level 3.\",\"Hoodfang reached Level 3.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\",\"Stinkbloom reached Level 3.\",\"Hoodfang reached Level 3.\"]","t":409}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":409}
+J battle {"enemy":"beast_ph_02","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP.","Stinkbloom reached Level 3.","Hoodfang reached Level 3."],"preview":"Opponent|Mudhorn|Lv 4|","t":409}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":422,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":422}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\"] | server-derived [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\"]","t":422}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":422}
+J battle {"enemy":"beast_ph_08","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 48 EXP.","Stinkbloom gained 48 EXP.","Hoodfang gained 48 EXP."],"preview":"Opponent|Stinkbloom|Lv 4|","t":422}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":434}
+J recovery_started {"event":"recovery_started","t":435}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":465}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":467}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":467}
+J panel_geometry {"box":"(720.0, 292.0)","box_pos":"(600.0, 394.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":483,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":483}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 36 EXP.\",\"Stinkbloom gained 36 EXP.\",\"Hoodfang gained 36 EXP.\",\"Mudhorn reached Level 6.\",\"Stinkbloom reached Level 4.\",\"Hoodfang reached Level 4.\"] | server-derived [\"Victory! Mudhorn gained 36 EXP.\",\"Stinkbloom gained 36 EXP.\",\"Hoodfang gained 36 EXP.\",\"Mudhorn reached Level 6.\",\"Stinkbloom reached Level 4.\",\"Hoodfang reached Level 4.\"]","t":483}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":483}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 36 EXP.","Stinkbloom gained 36 EXP.","Hoodfang gained 36 EXP.","Mudhorn reached Level 6.","Stinkbloom reached Level 4.","Hoodfang reached Level 4."],"preview":"Opponent|Stinkbloom|Lv 3|","t":483}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":496,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":496}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\"] | server-derived [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\"]","t":496}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":496}
+J battle {"enemy":"beast_ph_08","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 48 EXP.","Stinkbloom gained 48 EXP.","Hoodfang gained 48 EXP."],"preview":"Opponent|Stinkbloom|Lv 4|","t":496}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":507}
+J recovery_started {"event":"recovery_started","t":508}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":538}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":539}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":539}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":554,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":554}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"]","t":554}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":554}
+J battle {"enemy":"beast_ph_01","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP."],"preview":"Opponent|Sprigdeer|Lv 4|","t":554}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":563,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":563}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 13 EXP.\",\"Stinkbloom gained 13 EXP.\",\"Hoodfang gained 13 EXP.\"] | server-derived [\"Victory! Mudhorn gained 13 EXP.\",\"Stinkbloom gained 13 EXP.\",\"Hoodfang gained 13 EXP.\"]","t":563}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":563}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 13 EXP.","Stinkbloom gained 13 EXP.","Hoodfang gained 13 EXP."],"preview":"Opponent|Hoodfang|Lv 2|","t":564}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":576}
+J recovery_started {"event":"recovery_started","t":577}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":608}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":609}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":609}
+J panel_geometry {"box":"(720.0, 325.0)","box_pos":"(600.0, 377.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":622,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":622}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\",\"Stinkbloom reached Level 5.\",\"Stinkbloom learned Pollen Mend.\",\"Hoodfang reached Level 5.\",\"Hoodfang learned Fang Strike.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\",\"Stinkbloom reached Level 5.\",\"Stinkbloom learned Pollen Mend.\",\"Hoodfang reached Level 5.\",\"Hoodfang learned Fang Strike.\"]","t":622}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":622}
+J battle {"enemy":"beast_ph_01","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP.","Stinkbloom reached Level 5.","Stinkbloom learned Pollen Mend.","Hoodfang reached Level 5.","Hoodfang learned Fang Strike."],"preview":"Opponent|Sprigdeer|Lv 4|","t":622}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":629,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":629}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"]","t":629}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":629}
+J battle {"enemy":"beast_ph_02","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP."],"preview":"Opponent|Mudhorn|Lv 4|","t":630}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":639}
+J recovery_started {"event":"recovery_started","t":640}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":671}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":671}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":671}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":688,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":688}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 84 EXP.\",\"Stinkbloom gained 84 EXP.\",\"Hoodfang gained 84 EXP.\"] | server-derived [\"Victory! Mudhorn gained 84 EXP.\",\"Stinkbloom gained 84 EXP.\",\"Hoodfang gained 84 EXP.\"]","t":688}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":688}
+J battle {"enemy":"beast_ph_08","enemy_level":7,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 84 EXP.","Stinkbloom gained 84 EXP.","Hoodfang gained 84 EXP."],"preview":"Opponent|Stinkbloom|Lv 7|","t":688}
+J panel_geometry {"box":"(720.0, 292.0)","box_pos":"(600.0, 394.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":695,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":695}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 46 EXP.\",\"Stinkbloom gained 46 EXP.\",\"Hoodfang gained 46 EXP.\",\"Mudhorn reached Level 7.\",\"Stinkbloom reached Level 6.\",\"Hoodfang reached Level 6.\"] | server-derived [\"Victory! Mudhorn gained 46 EXP.\",\"Stinkbloom gained 46 EXP.\",\"Hoodfang gained 46 EXP.\",\"Mudhorn reached Level 7.\",\"Stinkbloom reached Level 6.\",\"Hoodfang reached Level 6.\"]","t":695}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":695}
+J battle {"enemy":"beast_ph_01","enemy_level":7,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 46 EXP.","Stinkbloom gained 46 EXP.","Hoodfang gained 46 EXP.","Mudhorn reached Level 7.","Stinkbloom reached Level 6.","Hoodfang reached Level 6."],"preview":"Opponent|Sprigdeer|Lv 7|","t":695}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":705}
+J recovery_started {"event":"recovery_started","t":706}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":736}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":737}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":737}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":748,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":748}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 33 EXP.\",\"Stinkbloom gained 33 EXP.\",\"Hoodfang gained 33 EXP.\"] | server-derived [\"Victory! Mudhorn gained 33 EXP.\",\"Stinkbloom gained 33 EXP.\",\"Hoodfang gained 33 EXP.\"]","t":748}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":748}
+J battle {"enemy":"beast_ph_01","enemy_level":5,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 33 EXP.","Stinkbloom gained 33 EXP.","Hoodfang gained 33 EXP."],"preview":"Opponent|Sprigdeer|Lv 5|","t":748}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":756,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":756}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"] | server-derived [\"Victory! Mudhorn gained 26 EXP.\",\"Stinkbloom gained 26 EXP.\",\"Hoodfang gained 26 EXP.\"]","t":756}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":756}
+J battle {"enemy":"beast_ph_03","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 26 EXP.","Stinkbloom gained 26 EXP.","Hoodfang gained 26 EXP."],"preview":"Opponent|Hoodfang|Lv 4|","t":757}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":767}
+J recovery_started {"event":"recovery_started","t":767}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":798}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":798}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":798}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":810,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":810}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"]","t":810}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":810}
+J battle {"enemy":"beast_ph_01","enemy_level":6,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Stinkbloom gained 40 EXP.","Hoodfang gained 40 EXP."],"preview":"Opponent|Sprigdeer|Lv 6|","t":810}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":818,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":818}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"]","t":818}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":818}
+J battle {"enemy":"beast_ph_02","enemy_level":6,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Stinkbloom gained 40 EXP.","Hoodfang gained 40 EXP."],"preview":"Opponent|Mudhorn|Lv 6|","t":818}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":828}
+J recovery_started {"event":"recovery_started","t":829}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":859}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":860}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":860}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":871,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":871}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Stinkbloom gained 40 EXP.\",\"Hoodfang gained 40 EXP.\"]","t":871}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":871}
+J battle {"enemy":"beast_ph_01","enemy_level":6,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Stinkbloom gained 40 EXP.","Hoodfang gained 40 EXP."],"preview":"Opponent|Sprigdeer|Lv 6|","t":872}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":882}
+J recovery_started {"event":"recovery_started","t":882}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":913}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":913}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":913}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":926,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":926}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 24 EXP.\",\"Stinkbloom gained 24 EXP.\",\"Hoodfang gained 24 EXP.\"] | server-derived [\"Victory! Mudhorn gained 24 EXP.\",\"Stinkbloom gained 24 EXP.\",\"Hoodfang gained 24 EXP.\"]","t":926}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":926}
+J battle {"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 24 EXP.","Stinkbloom gained 24 EXP.","Hoodfang gained 24 EXP."],"preview":"Opponent|Stinkbloom|Lv 2|","t":926}
+J panel_geometry {"box":"(720.0, 259.0)","box_pos":"(600.0, 410.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":934,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":934}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\",\"Stinkbloom reached Level 7.\",\"Hoodfang reached Level 7.\"] | server-derived [\"Victory! Mudhorn gained 48 EXP.\",\"Stinkbloom gained 48 EXP.\",\"Hoodfang gained 48 EXP.\",\"Stinkbloom reached Level 7.\",\"Hoodfang reached Level 7.\"]","t":934}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The Trail Scout watches the road on the west side of town. Show you can handle a real Tamer.","t":934}
+J battle {"enemy":"beast_ph_08","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 48 EXP.","Stinkbloom gained 48 EXP.","Hoodfang gained 48 EXP.","Stinkbloom reached Level 7.","Hoodfang reached Level 7."],"preview":"Opponent|Stinkbloom|Lv 4|","t":934}
+J step {"event":"step","levels":[7,7,7],"n":6,"name":"team level 7+","result":"pass","t":935}
+J pass {"check":"objective line: the Scout","event":"pass","info":"The Trail Scout watches the road on the west side of town. Show you can handle a real Tamer.","t":935}
+J center_visit {"damaged_before":1,"event":"center_visit","t":936}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":945}
+J pass {"check":"Healing Potion raises HP on the server (53 -> 68)","event":"pass","info":"","t":948}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":948}
+J step {"event":"step","n":7,"name":"Tamer Center recovery","potions_used":1,"result":"pass","t":948}
+J pass {"check":"the Scout's sight challenges the Tamer","event":"pass","info":"","t":953}
+J panel_geometry {"box":"(720.0, 259.0)","box_pos":"(600.0, 410.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":957,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":957}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"You defeated Trail Scout!\",\"Mudhorn gained 74 EXP.\",\"Stinkbloom gained 74 EXP.\",\"Hoodfang gained 74 EXP.\",\"Mudhorn reached Level 8.\"] | server-derived [\"You defeated Trail Scout!\",\"Mudhorn gained 74 EXP.\",\"Stinkbloom gained 74 EXP.\",\"Hoodfang gained 74 EXP.\",\"Mudhorn reached Level 8.\"]","t":957}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Challenge the Gate Warden on the cave road, north of town. Beasts around Level 7 do best.","t":957}
+J battle {"enemy":"beast_ph_02","enemy_level":4,"event":"battle","kind":"npc","outcome":"victory","panel":["You defeated Trail Scout!","Mudhorn gained 74 EXP.","Stinkbloom gained 74 EXP.","Hoodfang gained 74 EXP.","Mudhorn reached Level 8."],"preview":"Trail Scout|Stinkbloom|Lv 4|Mudhorn|Lv 4|","t":958}
+J step {"event":"step","n":8,"name":"Scout battle","outcome":"victory","result":"pass","t":958}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":964}
+J recovery_started {"event":"recovery_started","t":964}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":996}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":996}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":996}
+J pass {"check":"objective line: the Warden","event":"pass","info":"Challenge the Gate Warden on the cave road, north of town. Beasts around Level 7 do best.","t":1012}
+J pass {"check":"formation saved on the server","event":"pass","info":"","t":1013}
+J panel_geometry {"box":"(720.0, 259.0)","box_pos":"(600.0, 410.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1020,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1020}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"You defeated Gate Warden!\",\"Mudhorn gained 266 EXP.\",\"Hoodfang gained 266 EXP.\",\"The Cave Gate is open.\",\"Hoodfang reached Level 8.\"] | server-derived [\"You defeated Gate Warden!\",\"Mudhorn gained 266 EXP.\",\"Hoodfang gained 266 EXP.\",\"The Cave Gate is open.\",\"Hoodfang reached Level 8.\"]","t":1020}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":1020}
+J battle {"enemy":"beast_ph_04","enemy_level":7,"event":"battle","kind":"npc","outcome":"victory","panel":["You defeated Gate Warden!","Mudhorn gained 266 EXP.","Hoodfang gained 266 EXP.","The Cave Gate is open.","Hoodfang reached Level 8."],"preview":"Gate Warden|Hoodfang|Lv 7|Scalewall|Lv 7|Sailback|Lv 7|","t":1021}
+J pass {"check":"snapshot: Warden is done and the gate objective shows","event":"pass","info":"","t":1022}
+J pass {"check":"objective line: the gate is open","event":"pass","info":"The gate is open. Explore the cave and find Glimmer Hollow.","t":1022}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1039}
+J recovery_started {"event":"recovery_started","t":1040}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1161}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1161}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1161}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1182,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1182}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Stinkbloom gained 46 EXP.\",\"Mudhorn gained 46 EXP.\",\"Hoodfang gained 46 EXP.\"] | server-derived [\"Victory! Stinkbloom gained 46 EXP.\",\"Mudhorn gained 46 EXP.\",\"Hoodfang gained 46 EXP.\"]","t":1182}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":1182}
+J battle {"enemy":"beast_ph_02","enemy_level":7,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Stinkbloom gained 46 EXP.","Mudhorn gained 46 EXP.","Hoodfang gained 46 EXP."],"preview":"Opponent|Mudhorn|Lv 7|","t":1182}
+J panel_geometry {"box":"(720.0, 226.0)","box_pos":"(600.0, 427.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1188,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1188}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Stinkbloom gained 40 EXP.\",\"Mudhorn gained 40 EXP.\",\"Hoodfang gained 40 EXP.\",\"Mudhorn reached Level 9.\"] | server-derived [\"Victory! Stinkbloom gained 40 EXP.\",\"Mudhorn gained 40 EXP.\",\"Hoodfang gained 40 EXP.\",\"Mudhorn reached Level 9.\"]","t":1188}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":1188}
+J battle {"enemy":"beast_ph_02","enemy_level":6,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Stinkbloom gained 40 EXP.","Mudhorn gained 40 EXP.","Hoodfang gained 40 EXP.","Mudhorn reached Level 9."],"preview":"Opponent|Mudhorn|Lv 6|","t":1188}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1194,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1194}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Stinkbloom gained 46 EXP.\",\"Mudhorn gained 46 EXP.\",\"Hoodfang gained 46 EXP.\"] | server-derived [\"Victory! Stinkbloom gained 46 EXP.\",\"Mudhorn gained 46 EXP.\",\"Hoodfang gained 46 EXP.\"]","t":1194}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":1194}
+J battle {"enemy":"beast_ph_02","enemy_level":7,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Stinkbloom gained 46 EXP.","Mudhorn gained 46 EXP.","Hoodfang gained 46 EXP."],"preview":"Opponent|Mudhorn|Lv 7|","t":1194}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1212}
+J recovery_started {"event":"recovery_started","t":1213}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1244}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1244}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1244}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1265,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1265}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1265}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: The gate is open. Explore the cave and find Glimmer Hollow.","t":1265}
+J battle {"enemy":"beast_ph_06","enemy_level":11,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Scalewall|Lv 11|","t":1265}
+J pass {"check":"Glimmer Hollow is available on the server snapshot","event":"pass","info":"","t":1269}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1271,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1271}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Stinkbloom gained 270 EXP.\",\"Mudhorn gained 270 EXP.\",\"Stinkbloom reached Level 8.\"] | server-derived [\"Victory! Stinkbloom gained 270 EXP.\",\"Mudhorn gained 270 EXP.\",\"Stinkbloom reached Level 8.\"]","t":1271}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: You found Glimmer Hollow. That is the end of this region for now.","t":1271}
+J battle {"enemy":"beast_ph_07","enemy_level":9,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Stinkbloom gained 270 EXP.","Mudhorn gained 270 EXP.","Stinkbloom reached Level 8."],"preview":"Opponent|Glimmerbat|Lv 9|","t":1271}
+J step {"attempts":[{"attempt":1,"formation":["beast_ph_08","beast_ph_02","beast_ph_03"],"outcome":"victory"}],"event":"step","n":9,"name":"Warden defeated within 1 attempts, gate opened, Glimmer Hollow reached","objective":"You found Glimmer Hollow. That is the end of this region for now.","result":"pass","t":1273,"within_three":true}
+J end {"blocked":"","event":"end","failures":0,"t":1273,"totals":{"battles":31,"capsules":2,"commands":203,"potions":1,"recoveries":17,"steps":1391,"wild":29},"wall_seconds":1273}
+J RESULT label=j02e failures=0 blocked=''

@@ -1,0 +1,10 @@
+{"event":"start","godot":"4.8-stable (official)","mode":"negative","neg":"l4","perm":"0","starter":"","t":0}
+{"check":"login","event":"pass","info":"","t":0}
+{"check":"formation saved on the server","event":"pass","info":"","t":2}
+{"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":15,"viewport":"(1920.0, 1080.0)"}
+{"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":15}
+{"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"Gate Warden wins this time. Train and try again.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"Gate Warden wins this time. Train and try again.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":15}
+{"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Win battles in the forest to grow stronger.","t":15}
+{"enemy":"beast_ph_04","enemy_level":7,"event":"battle","kind":"npc","outcome":"defeat","panel":["Gate Warden wins this time. Train and try again.","Visit the Tamer Center to recover them. It is free."],"preview":"Gate Warden|Hoodfang|Lv 7|Scalewall|Lv 7|Sailback|Lv 7|","t":16}
+{"case":"l4","event":"negative","levels":[4,4,4],"outcome":"defeat","perm":"0","t":16}
+{"blocked":"","event":"end","failures":0,"t":17,"totals":{"battles":1,"capsules":0,"commands":7,"potions":0,"recoveries":0,"steps":0,"wild":0},"wall_seconds":17}

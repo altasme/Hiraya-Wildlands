@@ -1,0 +1,15 @@
+== item grants (the starter kit, one record per item) ==
+starter_kit_demo_v1|item_essence_capsule|5
+starter_kit_demo_v1|item_healing_potion|1
+== inventory at the end ==
+item_essence_capsule|0
+item_healing_potion|1
+== beasts ==
+beast_ph_01|tamed|3|starter|46
+beast_ph_02|captured|2|capture|58
+== world flags ==
+== npc state ==
+== purchases / ledger rows (must be 0 and 0: no payment, no reward) ==
+0|0
+== payments_enabled flag ==
+f

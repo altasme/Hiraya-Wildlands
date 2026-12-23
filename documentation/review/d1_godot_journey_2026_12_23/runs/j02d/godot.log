@@ -1,0 +1,453 @@
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+J start {"event":"start","godot":"4.8-stable (official)","mode":"journey","neg":"","perm":"","starter":"beast_ph_02","t":0}
+J pass {"check":"register","event":"pass","info":"","t":0}
+J pass {"check":"Tamer created","event":"pass","info":"","t":0}
+J pass {"check":"profile ready","event":"pass","info":"","t":0}
+J pass {"check":"a new Tamer lands on the starter pick","event":"pass","info":"","t":1}
+J pass {"check":"the free starter is granted (screen says done)","event":"pass","info":"","t":1}
+J pass {"check":"exactly one Beast: the starter, tamed","event":"pass","info":"","t":1}
+J kit {"event":"kit","item_beast_candy":0,"item_healing_potion":1,"t":1}
+J pass {"check":"kit: one Healing Potion listed by the Tamer Center (capsules are checked in the server database by the runner)","event":"pass","info":"{\"event\":\"kit\",\"item_beast_candy\":0,\"item_healing_potion\":1,\"t\":1}","t":1}
+J pass {"check":"payments flag off: no purchase happened","event":"pass","info":"","t":2}
+J pass {"check":"the world fills the screen","event":"pass","info":"(1920.0, 1080.0) vs (1920.0, 1080.0)","t":3}
+J pass {"check":"objective line: head to the forest","event":"pass","info":"Head to the forest north-west of town. Wild Beasts live there.","t":4}
+J step {"event":"step","n":1,"name":"free starter with kit","result":"pass","t":4}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":20,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":20}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"] | server-derived [\"Victory! Mudhorn gained 40 EXP.\",\"Mudhorn reached Level 2.\"]","t":20}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":20}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 40 EXP.","Mudhorn reached Level 2."],"preview":"Opponent|Hoodfang|Lv 2|","t":21}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":33}
+J recovery_started {"event":"recovery_started","t":34}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":65}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":67}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":67}
+J step {"event":"step","n":2,"name":"guided first encounter","result":"pass","t":77,"wild":{"level":2,"outcome":"victory","species":"beast_ph_03"}}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":89,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":89}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":89}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":89}
+J battle {"enemy":"beast_ph_08","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 2|","t":90}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":101}
+J recovery_started {"event":"recovery_started","t":103}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":224}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":225}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":225}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":243,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":243}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":243}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":243}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 2|","t":244}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":258}
+J recovery_started {"event":"recovery_started","t":259}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":381}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":381}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":381}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":398,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":398}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":398}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":398}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 2|","t":399}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":411}
+J recovery_started {"event":"recovery_started","t":413}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":535}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":536}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":536}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":555,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":555}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":555}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":555}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":556}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":569}
+J recovery_started {"event":"recovery_started","t":570}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":692}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":692}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":692}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":709,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":709}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":709}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":709}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":710}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":721}
+J recovery_started {"event":"recovery_started","t":722}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":843}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":844}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":844}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":856,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":856}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":856}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":856}
+J battle {"enemy":"beast_ph_02","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Mudhorn|Lv 6|","t":857}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":866,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":866}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":866}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":866}
+J battle {"enemy":"beast_ph_02","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 2|","t":866}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":878}
+J recovery_started {"event":"recovery_started","t":878}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1001}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1001}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1001}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1018,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1018}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1018}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1018}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 2|","t":1019}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1031}
+J recovery_started {"event":"recovery_started","t":1032}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1154}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1155}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1155}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1171,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1171}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1171}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1171}
+J battle {"enemy":"beast_ph_03","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 5|","t":1172}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1179,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1179}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1179}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1179}
+J battle {"enemy":"beast_ph_08","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Stinkbloom|Lv 6|","t":1179}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1191}
+J recovery_started {"event":"recovery_started","t":1192}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1224}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1225}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1225}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1240,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1240}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1240}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1240}
+J battle {"enemy":"beast_ph_03","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 5|","t":1240}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1252,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1252}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1252}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1252}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":1253}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1265}
+J recovery_started {"event":"recovery_started","t":1266}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1389}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1389}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1389}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1405,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1405}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1405}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1405}
+J battle {"enemy":"beast_ph_08","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Stinkbloom|Lv 6|","t":1405}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1412,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1412}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1412}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1412}
+J battle {"enemy":"beast_ph_01","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 7|","t":1412}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1423}
+J recovery_started {"event":"recovery_started","t":1425}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1456}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1456}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1456}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1470,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1470}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1470}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1470}
+J battle {"enemy":"beast_ph_02","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Mudhorn|Lv 7|","t":1470}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1482}
+J recovery_started {"event":"recovery_started","t":1482}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1514}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1515}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1515}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1534,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1534}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1534}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1534}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":1535}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1547}
+J recovery_started {"event":"recovery_started","t":1548}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1670}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1670}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1670}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1688,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1688}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1688}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1688}
+J battle {"enemy":"beast_ph_01","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 6|","t":1688}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1700}
+J recovery_started {"event":"recovery_started","t":1701}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1733}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1733}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1733}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1750,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1750}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":1750}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1750}
+J battle {"enemy":"beast_ph_03","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 6|","t":1750}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1762,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1762}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1762}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1762}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":1763}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1775}
+J recovery_started {"event":"recovery_started","t":1776}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":1899}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":1900}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":1900}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":1915,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":1915}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":1915}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":1915}
+J battle {"enemy":"beast_ph_01","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 3|","t":1916}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":1928}
+J recovery_started {"event":"recovery_started","t":1929}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2051}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2052}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2052}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2071,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2071}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":2071}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2071}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":2072}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2085}
+J recovery_started {"event":"recovery_started","t":2087}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2209}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2209}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2209}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2224,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2224}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2224}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2224}
+J battle {"enemy":"beast_ph_08","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Stinkbloom|Lv 6|","t":2225}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2231,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2231}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2231}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2231}
+J battle {"enemy":"beast_ph_08","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Stinkbloom|Lv 7|","t":2231}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2243}
+J recovery_started {"event":"recovery_started","t":2244}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2276}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2277}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2277}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2295,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2295}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":2295}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2295}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":2296}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2308}
+J recovery_started {"event":"recovery_started","t":2309}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2431}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2432}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2432}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2445,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2445}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":2445}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2445}
+J battle {"enemy":"beast_ph_01","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 3|","t":2446}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2457}
+J recovery_started {"event":"recovery_started","t":2458}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2579}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2579}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2579}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2595,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2595}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2595}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2595}
+J battle {"enemy":"beast_ph_03","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 5|","t":2595}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2601,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2601}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2601}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2601}
+J battle {"enemy":"beast_ph_08","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Stinkbloom|Lv 5|","t":2601}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2612}
+J recovery_started {"event":"recovery_started","t":2613}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2645}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2645}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2645}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2658,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2658}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2658}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2658}
+J battle {"enemy":"beast_ph_01","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 6|","t":2658}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2670}
+J recovery_started {"event":"recovery_started","t":2671}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2703}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2704}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2704}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2718,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2718}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2718}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2718}
+J battle {"enemy":"beast_ph_03","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 6|","t":2718}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2730}
+J recovery_started {"event":"recovery_started","t":2731}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2763}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2763}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2763}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2776,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2776}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":2776}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2776}
+J battle {"enemy":"beast_ph_03","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 6|","t":2776}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2782,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2782}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":2782}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2782}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Hoodfang|Lv 2|","t":2783}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2794}
+J recovery_started {"event":"recovery_started","t":2795}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":2917}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":2917}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":2917}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":2933,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":2933}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":2933}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":2933}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":2934}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":2945}
+J recovery_started {"event":"recovery_started","t":2946}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3068}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3068}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3068}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3082,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3082}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3082}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":3082}
+J battle {"enemy":"beast_ph_03","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 7|","t":3082}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3090,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3090}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3090}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":3090}
+J battle {"enemy":"beast_ph_03","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Hoodfang|Lv 7|","t":3090}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3102}
+J recovery_started {"event":"recovery_started","t":3103}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3134}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3135}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3135}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3155,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3155}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":3155}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":3155}
+J battle {"enemy":"beast_ph_02","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Mudhorn|Lv 3|","t":3155}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3169}
+J recovery_started {"event":"recovery_started","t":3170}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3292}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3292}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3292}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3307,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3307}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3307}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Weaken a wild Beast, then use an Essence Capsule to capture it.","t":3307}
+J battle {"enemy":"beast_ph_01","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 7|","t":3307}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3320}
+J recovery_started {"event":"recovery_started","t":3321}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3352}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3352}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3352}
+J panel_geometry {"box":"(720.0, 193.0)","box_pos":"(600.0, 443.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3368,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3368}
+J pass {"check":"post-battle panel shows the server result (captured)","event":"pass","info":"panel [\"Captured Hoodfang!\",\"Hoodfang must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"] | server-derived [\"Captured Hoodfang!\",\"Hoodfang must be tamed before it can join a battle.\",\"Mudhorn reached Level 3.\"]","t":3368}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3368}
+J battle {"enemy":"beast_ph_03","enemy_level":2,"event":"battle","kind":"wild","outcome":"captured","panel":["Captured Hoodfang!","Hoodfang must be tamed before it can join a battle.","Mudhorn reached Level 3."],"preview":"Opponent|Hoodfang|Lv 2|","t":3369}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3382}
+J recovery_started {"event":"recovery_started","t":3383}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3414}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3415}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3415}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3430,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3430}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":3430}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3430}
+J battle {"enemy":"beast_ph_01","enemy_level":4,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 4|","t":3431}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3442}
+J recovery_started {"event":"recovery_started","t":3443}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3565}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3565}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3565}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3578,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3578}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3578}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3578}
+J battle {"enemy":"beast_ph_02","enemy_level":7,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Mudhorn|Lv 7|","t":3578}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3585,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3585}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3585}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3585}
+J battle {"enemy":"beast_ph_01","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 5|","t":3585}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3596}
+J recovery_started {"event":"recovery_started","t":3597}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3629}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3629}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3629}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3644,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3644}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":3644}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3644}
+J battle {"enemy":"beast_ph_01","enemy_level":4,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 4|","t":3645}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3656}
+J recovery_started {"event":"recovery_started","t":3657}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3778}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3778}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3778}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3793,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3793}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":3793}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3793}
+J battle {"enemy":"beast_ph_01","enemy_level":5,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 5|","t":3793}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3800,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3800}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":3800}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3800}
+J battle {"enemy":"beast_ph_01","enemy_level":4,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 4|","t":3801}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3812}
+J recovery_started {"event":"recovery_started","t":3813}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3933}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3934}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3934}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":3949,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":3949}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 80 EXP.\",\"Mudhorn reached Level 4.\"] | server-derived [\"Victory! Mudhorn gained 80 EXP.\",\"Mudhorn reached Level 4.\"]","t":3949}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":3949}
+J battle {"enemy":"beast_ph_03","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 80 EXP.","Mudhorn reached Level 4."],"preview":"Opponent|Hoodfang|Lv 4|","t":3949}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":3961}
+J recovery_started {"event":"recovery_started","t":3962}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":3994}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":3994}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":3994}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":4007,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":4007}
+J pass {"check":"post-battle panel shows the server result (victory)","event":"pass","info":"panel [\"Victory! Mudhorn gained 80 EXP.\"] | server-derived [\"Victory! Mudhorn gained 80 EXP.\"]","t":4007}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":4007}
+J battle {"enemy":"beast_ph_03","enemy_level":4,"event":"battle","kind":"wild","outcome":"victory","panel":["Victory! Mudhorn gained 80 EXP."],"preview":"Opponent|Hoodfang|Lv 4|","t":4007}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":4018}
+J recovery_started {"event":"recovery_started","t":4019}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":4050}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":4051}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":4051}
+J panel_geometry {"box":"(720.0, 127.0)","box_pos":"(600.0, 476.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":4064,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":4064}
+J pass {"check":"post-battle panel shows the server result (fled)","event":"pass","info":"panel [\"You got away safely. No EXP earned.\"] | server-derived [\"You got away safely. No EXP earned.\"]","t":4064}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":4064}
+J battle {"enemy":"beast_ph_01","enemy_level":6,"event":"battle","kind":"wild","outcome":"fled","panel":["You got away safely. No EXP earned."],"preview":"Opponent|Sprigdeer|Lv 6|","t":4064}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":4076}
+J recovery_started {"event":"recovery_started","t":4077}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":4107}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":4108}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":4108}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":4124,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":4124}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":4124}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":4124}
+J battle {"enemy":"beast_ph_01","enemy_level":2,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Sprigdeer|Lv 2|","t":4125}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":4135}
+J recovery_started {"event":"recovery_started","t":4136}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":4258}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":4259}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":4259}
+J panel_geometry {"box":"(720.0, 160.0)","box_pos":"(600.0, 460.0)","event":"panel_geometry","panel":"(1920.0, 1080.0)","pos":"(0.0, 0.0)","t":4280,"viewport":"(1920.0, 1080.0)"}
+J pass {"check":"the post-battle panel box lies inside the screen","event":"pass","info":"","t":4280}
+J pass {"check":"post-battle panel shows the server result (defeat)","event":"pass","info":"panel [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"] | server-derived [\"All your Beasts have fainted.\",\"Visit the Tamer Center to recover them. It is free.\"]","t":4280}
+J pass {"check":"panel next-objective equals the objective rule on server state","event":"pass","info":"Next: Tame your captured Beast to bring it into your party.","t":4280}
+J battle {"enemy":"beast_ph_08","enemy_level":3,"event":"battle","kind":"wild","outcome":"defeat","panel":["All your Beasts have fainted.","Visit the Tamer Center to recover them. It is free."],"preview":"Opponent|Stinkbloom|Lv 3|","t":4281}
+J pass {"check":"Interact: Tamer Center is offered at the door","event":"pass","info":"","t":4294}
+J recovery_started {"event":"recovery_started","t":4295}
+J pass {"check":"recovery finished: all Beasts at full HP on the server","event":"pass","info":"","t":4417}
+J pass {"check":"the screen says the Beasts are healthy","event":"pass","info":"","t":4418}
+J pass {"check":"the Tamer Center screen closes","event":"pass","info":"","t":4418}
+J BLOCKED {"event":"BLOCKED","reason":"no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","step":4,"t":4418}
+J end {"blocked":"step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)","event":"end","failures":0,"t":4418,"totals":{"battles":49,"capsules":5,"commands":146,"potions":0,"recoveries":38,"steps":2529,"wild":49},"wall_seconds":4418}
+J RESULT label=j02d failures=0 blocked='step 4: no Essence Capsule left after 1 of 2 captures (a thrown capsule is consumed whether or not it holds)'

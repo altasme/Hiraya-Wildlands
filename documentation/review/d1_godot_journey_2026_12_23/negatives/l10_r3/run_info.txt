@@ -1,0 +1,1 @@
+label=l10_r3 mode=negative commit=072a327 godot=4.8.stable.official.6b1d9928d data=demo kit (5 capsules + 1 potion) because DEMO_TAMING=1 rc=0

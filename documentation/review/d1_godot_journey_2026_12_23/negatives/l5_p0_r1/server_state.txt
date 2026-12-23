@@ -1,0 +1,14 @@
+== item grants (the starter kit, one record per item) ==
+== inventory at the end ==
+== beasts ==
+beast_ph_01|tamed|5|starter|0
+beast_ph_02|tamed|6|capture_demo|8
+beast_ph_03|tamed|6|capture_demo|18
+== world flags ==
+flag_ph_warden_defeated
+== npc state ==
+npc_ph_04|1
+== purchases / ledger rows (must be 0 and 0: no payment, no reward) ==
+0|0
+== payments_enabled flag ==
+f

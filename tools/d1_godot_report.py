@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds REPORT.md from the output of tools/d1_godot_journey.sh runs.
 Usage: python3 tools/d1_godot_report.py <runs_dir> <out_md> [commit]
-<runs_dir> holds journey dirs (j01, j02, ...), neg/<label>/ dirs and switch/ with their <label>.jsonl, server_state.txt, run_info.txt."""
+<runs_dir> holds runs/<label>/, negatives/<label>/ and switch/ with their <label>.jsonl, server_state.txt, run_info.txt, switch_results.txt."""
 import glob, json, os, sys, collections
 
 runs, out = sys.argv[1], sys.argv[2]
@@ -19,10 +19,10 @@ L.append("# D1 Godot journey driver: results (real Godot client, real local serv
 L.append(f"Driver commit base: `{commit}`. Proof level: **scripted player in the real Godot client against the real server** (not the server-only bot, not a human playthrough). "
          "Linux, software GL. Server timing (movement rate, recovery timers) is real time; battle animations are shortened (speed scale 0.05).\n")
 L.append("## Nine-step journeys\n")
-L.append("| Run | Starter | Steps 1-9 | Warden attempts | Wild/NPC battles | Commands | Capsules thrown | Recoveries | Potions | Steps walked | Wall time | FAIL checks | Blocked |")
-L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+L.append("| Run | Driver commit | Starter | Steps 1-9 | Warden attempts | Wild/NPC battles | Commands | Capsules thrown | Recoveries | Potions | Steps walked | Wall time | FAIL checks | Blocked |")
+L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 details = []
-for d in sorted(glob.glob(os.path.join(runs, "j*"))):
+for d in sorted(glob.glob(os.path.join(runs, "runs", "j*"))):
     jf = first(d, "j*.jsonl")
     if not jf:
         continue
@@ -39,7 +39,9 @@ for d in sorted(glob.glob(os.path.join(runs, "j*"))):
     fails = [e for e in ev if e["event"] == "FAIL"]
     blocked = next((e for e in ev if e["event"] == "BLOCKED"), None)
     t = end.get("totals", {})
-    L.append(f"| {os.path.basename(d)} | {start['starter']} | {done} | {atts} | {t.get('battles','?')} | {t.get('commands','?')} | {t.get('capsules','?')} | {t.get('recoveries','?')} | {t.get('potions','?')} | {t.get('steps','?')} | {end.get('wall_seconds','?')} s | {len(fails)} | {blocked['reason'] if blocked else '-'} |")
+    ri = first(d, "run_info.txt")
+    cm = next((w.split("=")[1] for w in open(ri).read().split() if w.startswith("commit=")), "?") if ri else "?"
+    L.append(f"| {os.path.basename(d)} | `{cm}` | {start['starter']} | {done} | {atts} | {t.get('battles','?')} | {t.get('commands','?')} | {t.get('capsules','?')} | {t.get('recoveries','?')} | {t.get('potions','?')} | {t.get('steps','?')} | {end.get('wall_seconds','?')} s | {len(fails)} | {blocked['reason'] if blocked else '-'} |")
     passes = sum(1 for e in ev if e["event"] == "pass")
     details.append((os.path.basename(d), passes, fails, steps, jf, d))
 L.append("\n`Steps 1-9` shows the step number when that step passed and `-` when it did not run or failed. Step list: 1 free starter and kit, 2 guided first encounter, 3 first six early encounters, "
@@ -64,7 +66,7 @@ for name, passes, fails, steps, jf, d in details:
 
 L.append("## Negative cases (Godot client, Warden fight with a seeded team)\n")
 neg = collections.defaultdict(lambda: collections.Counter())
-for f in glob.glob(os.path.join(runs, "neg", "*", "*.jsonl")):
+for f in glob.glob(os.path.join(runs, "negatives", "*", "*.jsonl")):
     for e in events(f):
         if e["event"] == "negative":
             neg[(e["case"], e["perm"] if e["case"] != "l10" else "-")][e["outcome"]] += 1

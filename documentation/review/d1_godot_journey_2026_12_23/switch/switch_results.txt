@@ -1,0 +1,7 @@
+GET /beasts demoTaming flag: false
+POST /beasts/:id/demo-tame with the switch OFF: {"error":{"code":"demo_taming_disabled","message":"demo taming is not enabled on this server"}} HTTP 403
+Starter kit with the switch OFF (shipped kit): item_essence_capsule=3, item_healing_potion=1
+API start with HIRAYA_ENV=production NODE_ENV=production DEMO_TAMING=1: exit code 1 (expected 1, refuses to start)
+api: DEMO_TAMING=1 is refused when NODE_ENV=production
+API start with HIRAYA_ENV=local NODE_ENV=production DEMO_TAMING=1: exit code 1 (expected 1)
+api: DEMO_TAMING=1 is refused when NODE_ENV=production
