@@ -141,3 +141,6 @@ Director's boundaries recorded (D-DES-089): production starter kit stays 3 + 1 a
 
 ## 18. DES one-command check (2026-12-23, D-DES-092)
 `tools/des_check/des_check.sh [--server] [--client]` on main: data 66 files 0 errors; world 19 groups; assets 0 errors (8 warnings, rigs absent by design); DES world checks 331 + 70 pass; **VS-1 content gate 99/99 at data level (defined)**; server suite pass; client suite 245 cases 0 failures. Content is **defined** and automated checks pass; **integrated** and **accepted** remain unconfirmed until the Godot journey and human playtest.
+
+## 19. DES world acceptance walks (2026-12-23, D-DES-093)
+`tools/des_check/des_check.sh --walk`: 20 checks through the real WorldService on layout v2 (13 routes, Tamer Center, row 41, gate, NPC occupancy, edge and water, no town encounters) all PASS. Level: automated server. The Godot-level equivalents stay in Part D of the observation sheet and are not filled.

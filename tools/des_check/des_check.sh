@@ -3,17 +3,22 @@
 # Usage: tools/des_check/des_check.sh [--client] [--server]
 #   default : data validation, world validation, asset validation, DES world checks (331 + 70), content gate        (seconds, no services)
 #   --client: also the Godot client suite (GdUnit4, headless; needs `tools/setup_godot.sh` once)                       (about 5 min)
+#   --walk  : also the DES world acceptance walks (tools/des_check/world_walk.test.ts; needs TEST_DATABASE_URL), about 15 s
 #   --server: also the full server suite (needs Postgres: TEST_DATABASE_URL, REQUIRE_DB=1 is set here)                (about 20 s)
 # Proof level of a pass: automated (data, client unit/scene tests, server tests). It is not a Godot journey, human play or Android.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; cd "$ROOT"
-CLIENT=0; SERVER=0; for a in "$@"; do case $a in --client) CLIENT=1;; --server) SERVER=1;; *) echo "unknown option $a" >&2; exit 2;; esac; done
+CLIENT=0; SERVER=0; WALK=0; for a in "$@"; do case $a in --client) CLIENT=1;; --server) SERVER=1;; --walk) WALK=1;; *) echo "unknown option $a" >&2; exit 2;; esac; done
 fail=0; run() { local name="$1"; shift; printf '%-34s' "$name"; if out=$("$@" 2>&1); then echo "PASS  $(echo "$out" | tail -1 | cut -c1-90)"; else echo "FAIL"; echo "$out" | tail -15; fail=1; fi; }
 run "validate:data"            npm run -s validate:data
 run "validate:world"           npm run -s validate:world
 run "validate:assets"          npm run -s validate:assets
 if [[ -f documentation/design/world/art_systems/check_all.sh ]]; then run "DES world checks (v2 + v1)" bash -c "bash documentation/design/world/art_systems/check_all.sh 2>&1 | grep -a RESULT | tr '\n' ' '; bash documentation/design/world/art_systems/check_all.sh >/dev/null 2>&1"; fi
 run "VS-1 content gate (data)" python3 -B -I tools/des_check/content_gate.py "$ROOT"
+if [[ $WALK -eq 1 ]]; then
+  : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
+  run "DES world walks (server)" env REQUIRE_DB=1 npx vitest run tools/des_check/world_walk.test.ts
+fi
 if [[ $SERVER -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
   run "server suite" env REQUIRE_DB=1 npx vitest run
