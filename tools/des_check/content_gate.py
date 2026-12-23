@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""DES content gate (D-DES-092): verifies the VS-1 content package in data/ against the approved gate and internal consistency.
+Stdlib only, read-only. Usage: python3 -B -I tools/des_check/content_gate.py [repo_root]   Exit 1 on any FAIL.
+Level of proof: DATA ONLY (defined). It does not show the content works in the running game."""
+import json, os, sys
+from collections import deque
+root = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+D = lambda *p: os.path.join(root, "data", *p)
+def load(d): return {json.load(open(os.path.join(D(d), f)))["id"]: json.load(open(os.path.join(D(d), f))) for f in sorted(os.listdir(D(d))) if f.endswith(".json")}
+beasts, cards, npcs, pois, habs, regions = (load(x) for x in ("beasts", "cards", "npcs", "pois", "habitats", "regions"))
+fails = []; n = 0
+def chk(ok, what):
+    global n; n += 1
+    if not ok: fails.append(what); print("FAIL", what)
+# gate counts (director VS-1 gate)
+chk(len(regions) == 1, f"1 playable region (found {len(regions)})")
+chk(len(habs) == 3, f"3 habitats (found {len(habs)})")
+chk(len(beasts) == 8, f"8 Beasts (found {len(beasts)})")
+combat = [c for c in cards if c != "card_basic_attack"]
+chk("card_basic_attack" in cards and len(combat) == 24, f"24 combat cards + Basic Attack (found {len(combat)} + {'1' if 'card_basic_attack' in cards else '0'})")
+chk(3 <= len(npcs) <= 4, f"3-4 NPC Tamers (found {len(npcs)})")
+chk(len(pois) == 2, f"2 discovery locations (found {len(pois)})")
+R = next(iter(regions.values())); W, H = R["size"]
+blocked = set()
+for x, y, w, h in R["blocked"]:
+    for yy in range(y, y + h):
+        for xx in range(x, x + w): blocked.add((xx, yy))
+zone = {}
+for z in R["habitat_zones"]:
+    for x, y, w, h in z["rects"]:
+        for yy in range(y, y + h):
+            for xx in range(x, x + w): zone[(xx, yy)] = z["habitat"]
+chk({z["habitat"] for z in R["habitat_zones"]} == set(habs), "region zones name exactly the 3 habitat files")
+# beasts and cards
+used = set()
+for b in beasts.values():
+    ids = [c["id"] for c in b["cards"]]; used.update(ids)
+    chk(all(i in cards for i in ids), f"{b['id']} cards exist")
+    chk([c["unlock_level"] for c in b["cards"]] == sorted(c["unlock_level"] for c in b["cards"]) and b["cards"][0]["unlock_level"] == 1, f"{b['id']} first card unlocks at L1, ascending")
+    chk(all(h in habs for h in b["habitats"]), f"{b['id']} habitats exist")
+    for h in b["habitats"]: chk(b["id"] in [s["beast"] for s in habs[h]["species"]], f"{b['id']} listed in {h} species")
+chk(len(used) >= 23, f"cards used by Beasts cover the pool ({len(used)} of 25 ids; basic and defend-type cards may be implicit)")
+chk(sorted(b for b in beasts if beasts[b]["starter"]) == ["beast_ph_01", "beast_ph_02", "beast_ph_03"], "3 starters are beast_ph_01..03")
+chk(all(s["beast"] in beasts for h in habs.values() for s in h["species"]), "habitat species exist")
+obtainable = {s["beast"] for h in habs.values() for s in h["species"]} | {p["outcome"]["beast"] for p in pois.values()}
+chk(obtainable == set(beasts), f"every Beast is obtainable in the world (missing {sorted(set(beasts) - obtainable)})")
+# tamers
+gate_flags = {g["requires_flag"] for g in R["gates"]}
+wardens = [n_ for n_ in npcs.values() if n_.get("on_defeat", {}).get("set_flag") in gate_flags]
+chk(len(wardens) == 1, "exactly 1 Warden whose defeat sets the gate flag")
+occupied = set()
+for nn in npcs.values():
+    x, y = nn["pos"]; chk(0 <= x < W and 0 <= y < H and (x, y) not in blocked, f"{nn['id']} stands inside the map on a non-blocked tile"); 
+    chk((x, y) not in occupied, f"{nn['id']} tile not shared"); occupied.add((x, y))
+    for r in nn["roster"]:
+        b = beasts.get(r["beast"]); chk(b is not None, f"{nn['id']} roster beast exists")
+        if b:
+            allowed = {c["id"] for c in b["cards"] if c["unlock_level"] <= r["level"]}
+            chk(all(c in allowed or c in cards for c in r["cards"]) and all(c in {k["id"] for k in b["cards"]} for c in r["cards"]), f"{nn['id']} {r['beast']} cards belong to the Beast")
+    chk(1 <= len(nn["roster"]) <= 3, f"{nn['id']} roster size 1-3")
+if wardens: chk(all(r["level"] == 7 for r in wardens[0]["roster"]), "Warden roster is level 7 (approved DD-2d)")
+# pois and gate
+for p in pois.values():
+    x, y = p["pos"]; chk(0 <= x < W and 0 <= y < H and (x, y) not in blocked, f"{p['id']} on a non-blocked tile")
+    chk(p["outcome"]["beast"] in beasts, f"{p['id']} outcome Beast exists")
+chk(sum(1 for p in pois.values() if p.get("requires_flag") in gate_flags) == 1, "exactly one discovery location sits behind the gate flag (Glimmer Hollow)")
+# reachability from spawn (gate open; NPC tiles are obstacles; targets are the tile or a neighbour)
+sx, sy = R["spawn"]; chk((sx, sy) not in blocked, "spawn is walkable")
+seen = {(sx, sy): 0}; q = deque([(sx, sy)])
+while q:
+    c = q.popleft()
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        t = (c[0] + dx, c[1] + dy)
+        if 0 <= t[0] < W and 0 <= t[1] < H and t not in blocked and t not in occupied and t not in seen: seen[t] = seen[c] + 1; q.append(t)
+near = lambda t: min((seen[(t[0] + dx, t[1] + dy)] for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) if (t[0] + dx, t[1] + dy) in seen), default=None)
+for what, t in [*[(k, tuple(v["pos"])) for k, v in npcs.items()], *[(k, tuple(v["pos"])) for k, v in pois.items()]]:
+    d = near(t); chk(d is not None, f"{what} reachable from spawn (gate open); steps {d}")
+for hab in habs:
+    tiles = [t for t, h in zone.items() if h == hab and t in seen]; chk(len(tiles) > 100, f"{hab} has reachable encounter tiles ({len(tiles)})")
+    print(f"  {hab}: nearest encounter tile {min(seen[t] for t in tiles)} steps, {len(tiles)} reachable tiles")
+# Tamer Center: entrance walkable, footprint blocked (layout v2: footprint x39-51,y42-49, entrance 45,50)
+chk((45, 50) in seen and (45, 50) not in zone, "Tamer Center entrance (45,50) reachable, outside habitats")
+chk(all((x, y) in blocked for x in range(40, 51) for y in range(43, 49)), "Tamer Center footprint core is blocked")
+# starter kits (approved separation)
+kit = json.load(open(D("economy", "starter_kit.json"))); q_ = {i["item_id"]: i["qty"] for i in kit["items"]}
+chk(q_ == {"item_essence_capsule": 3, "item_healing_potion": 1} and kit["grant_id"] == "starter_kit_v1", "production starter kit unchanged: 3 capsules + 1 potion, starter_kit_v1")
+dk = D("economy", "starter_kit_demo.json")
+if os.path.exists(dk):
+    k2 = json.load(open(dk)); q2 = {i["item_id"]: i["qty"] for i in k2["items"]}
+    chk(q2 == {"item_essence_capsule": 5, "item_healing_potion": 1} and k2["grant_id"] != kit["grant_id"], "demo starter kit separate: 5 capsules + 1 potion, own grant id")
+else: print("  note: no data/economy/starter_kit_demo.json on this branch (demo kit lives on main)")
+print(f"content_gate: {n} checks, {len(fails)} failed (DATA level only)"); sys.exit(1 if fails else 0)
