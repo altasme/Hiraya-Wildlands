@@ -14,6 +14,12 @@ import { describeDb, useTestDb } from "./db_helper.ts";
 
 const DATA_DIR = join(import.meta.dirname, "..", "..", "data");
 
+it("the demo-only kit (director, D1 priorities 2026-12-23) is five capsules + the potion under its own grant id; the shipped kit is untouched", () => {
+  expect(loadStarterKit(DATA_DIR, "demo")).toEqual({ grantId: "starter_kit_demo_v1", items: [{ itemId: "item_essence_capsule", qty: 5 }, { itemId: "item_healing_potion", qty: 1 }] });
+  expect(loadStarterKit(DATA_DIR)!.grantId).toBe("starter_kit_v1");
+  expect(loadStarterKit(DATA_DIR, "demo")!.grantId).not.toBe(loadStarterKit(DATA_DIR)!.grantId);
+});
+
 it("the shipped data file is exactly the approved kit", () => {
   expect(loadStarterKit(DATA_DIR)).toEqual({ grantId: "starter_kit_v1", items: [{ itemId: "item_essence_capsule", qty: 3 }, { itemId: "item_healing_potion", qty: 1 }] });
 });

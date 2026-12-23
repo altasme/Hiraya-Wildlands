@@ -43,7 +43,8 @@ interface Beast { id: string; speciesId: string; state: string; level: number; e
 
 describeDb("D1: Warden progression played end to end (automated, server level)", () => {
   const db = useTestDb();
-  let pool: pg.Pool, serverOn: Server, serverOff: Server, baseOn: string, baseOff: string;
+  let pool: pg.Pool, serverOn: Server, serverOn3: Server, serverOff: Server, baseOn: string, baseOn3: string, baseOn5: string, baseOff: string;
+  let formationSvc: FormationService;
   let battles: BattleService, world: WorldService, recovery: RecoveryService;
   let clock = Date.parse("2026-12-23T08:00:00Z");
   let seed = 4000;
@@ -56,8 +57,8 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
   const minutes = () => minutesOf(evidence);
   const negativeResults: Record<string, unknown>[] = [];
 
-  async function serve(demoTaming: boolean) {
-    const collection = new CollectionService({ pool, combat: COMBAT, skus: loadSkuCatalog(DATA_DIR), starterKit: loadStarterKit(DATA_DIR), demoTaming });
+  async function serve(demoTaming: boolean, kit?: "demo") {
+    const collection = new CollectionService({ pool, combat: COMBAT, skus: loadSkuCatalog(DATA_DIR), starterKit: loadStarterKit(DATA_DIR, kit), demoTaming });
     const accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: REGION.id, x: REGION.spawn[0], y: REGION.spawn[1] } });
     const s = createServer(createApp({ pool, accounts, collection, harvest: new HarvestService({ pool, combat: COMBAT, table: loadHarvestTable(DATA_DIR) }), formation: new FormationService({ pool }), recovery }));
     await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
@@ -71,11 +72,13 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     battles = new BattleService({ pool, data: COMBAT, now: () => new Date(clock), onEnd: async (c, e) => { await world.onBattleEnd(c, e); await collection.onBattleEnd(c, e); } });
     world = new WorldService({ pool, world: WORLD, combat: COMBAT, battles, now: () => new Date(clock), newSeed: () => seed++ });
     recovery = new RecoveryService({ pool, combat: COMBAT, data: loadRecoveryData(DATA_DIR) });
-    const a = await serve(true); serverOn = a.s; baseOn = a.base;
+    formationSvc = new FormationService({ pool });
+    const a = await serve(true, "demo"); serverOn = a.s; baseOn5 = a.base; baseOn = a.base;          // demo build: switch on, five-capsule demo kit (what the API does when DEMO_TAMING=1)
+    const a3 = await serve(true); serverOn3 = a3.s; baseOn3 = a3.base;                                // switch on, the shipped three-capsule kit, for comparison
     const b = await serve(false); serverOff = b.s; baseOff = b.base;
   });
   afterAll(async () => {
-    await new Promise((r) => serverOn.close(r)); await new Promise((r) => serverOff.close(r)); await pool.end();
+    await new Promise((r) => serverOn.close(r)); await new Promise((r) => serverOn3.close(r)); await new Promise((r) => serverOff.close(r)); await pool.end();
     if (EVIDENCE_DIR) {
       mkdirSync(EVIDENCE_DIR, { recursive: true });
       writeFileSync(join(EVIDENCE_DIR, "d1_server_run.json"), JSON.stringify({ in_game_minutes_model: { step_s: STEP_S, command_s: COMMAND_S, battle_frame_s: BATTLE_FRAME_S, note: "PROPOSED model, not a measurement" }, runs: runs.map((e) => ({ ...e, total_in_game_minutes: minutesOf(e) })), negatives: negativeResults }, null, 1));
@@ -197,9 +200,11 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
 
   /** A genuine game outcome that stops the journey (recorded as a finding, not forced through): the run ends here and the report says why. */
   class Blocked extends Error { step: number | string; reason: string; constructor(step: number | string, reason: string) { super(`blocked at step ${step}: ${reason}`); this.step = step; this.reason = reason; } }
-  const playRun = async (starterSpecies: string) => {
+  const playRun = async (starterSpecies: string, kit: "demo5" | "shipped3", seedIdx: number) => {
     evidence = fresh(); runs.push(evidence);
-    evidence.header = { starter: starterSpecies, commit: process.env["D1_COMMIT"] ?? "unrecorded", node: process.version, data: "data/ (region_ph_01 layout v2, npc_ph_01..04, 8 Beasts, 24 cards)", seed_base: 4000, demo_taming_switch: "on (test server HIRAYA_ENV=test semantics; second server with the switch off)", model: "in-game minutes are a PROPOSED model, see header of the test" };
+    baseOn = kit === "demo5" ? baseOn5 : baseOn3;
+    seed = 4000 + seedIdx * 100_000;                                         // encounter-stream seeds of this run: seed, seed+1, ...
+    evidence.header = { starter: starterSpecies, kit, seed_start: seed, commit: process.env["D1_COMMIT"] ?? "unrecorded", node: process.version, data: "data/ (region_ph_01 layout v2, npc_ph_01..04, 8 Beasts, 24 cards)", seed_base: 4000, demo_taming_switch: "on (test server HIRAYA_ENV=test semantics; second server with the switch off)", model: "in-game minutes are a PROPOSED model, see header of the test" };
     // ===== step 1: new account, Tamer, free starter with its kit =====
     const reg = await call(baseOn, "POST", "/auth/register", { body: { email: `d1${randomUUID()}@example.com`, password: "password123" } });
     const token = reg.json.accessToken as string, account = reg.json.accountId as string;
@@ -207,7 +212,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     const claim = await call(baseOn, "POST", "/starters/claim", { token, body: { speciesId: starterSpecies } });
     expect(claim.status).toBe(201);
     const inv = Object.fromEntries((await q("SELECT item_id, qty FROM inventory WHERE account_id = $1", [account])).map((r) => [r.item_id as string, Number(r.qty)]));
-    expect(inv["item_essence_capsule"]).toBe(3);
+    expect(inv["item_essence_capsule"]).toBe(kit === "demo5" ? 5 : 3);
     expect(inv["item_healing_potion"]).toBe(1);
     expect((await q("SELECT enabled FROM feature_flags WHERE key = 'payments_enabled'"))[0].enabled).toBe(false);
     await equipAll(token, await list(token));
@@ -271,7 +276,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
       while (!(await target())) {
         if (++guard > MAX_FOREST_ENCOUNTERS * 40) throw new Error("hunt did not finish");
         if (captured < 2 && !(Number((await q("SELECT qty FROM inventory WHERE account_id = $1 AND item_id = 'item_essence_capsule'", [account]))[0]?.qty ?? 0) > 0))
-          throw new Blocked(4, `no Essence Capsule left after ${captured} of 2 captures (the starter kit gives 3 and no capsule source exists in the server data; a thrown capsule is consumed whether or not it holds)`);
+          throw new Blocked(4, `no Essence Capsule left after ${captured} of 2 captures (no capsule source exists in the server data; a thrown capsule is consumed whether or not it holds)`);
         if (resolved.length >= MAX_FOREST_ENCOUNTERS) throw new Error(`target not reached within ${MAX_FOREST_ENCOUNTERS} encounters`);
         const pos = await world.position(account);
         if (pos.y !== 36 || pos.x < 28 || pos.x > 36) {                       // back to the lane after a Center visit
@@ -350,7 +355,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     const attempts: Record<string, unknown>[] = [];
     let won = false;
     const orders = formationOrders((await list(token)).filter((b) => b.state === "tamed"));
-    for (let attempt = 0; attempt < 3 && !won; attempt++) {
+    for (let attempt = 0; attempt < orders.length && !won; attempt++) {         // all six formations are rotated across the retries; the DES standard is a win within three
       const o = orders[attempt]!;
       await call(baseOn, "PUT", "/formation", { token, body: { positions: { front: o[0]!.id, mid: o[1]!.id, back: o[2]!.id }, reserve: [] } });
       await equipAll(token, await list(token));
@@ -362,7 +367,8 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
       if (!won) await visitCenter(token, account).then(async () => { for (const p of await route(account, { x: 48, y: 27 })) await stepTo(account, p.x, p.y); });
     }
     evidence.steps.push({ n: 8, name: "Scout defeated; Warden challenged", result: "pass" });
-    evidence.steps.push({ n: 9, name: "Warden defeated within 3 attempts, gate opened, Glimmer Hollow reached", attempts, minutes: minutes(), encounters: resolved.length });
+    evidence.steps.push({ n: 9, name: "Warden defeated within 3 attempts, gate opened, Glimmer Hollow reached", attempts, minutes: minutes(), encounters: resolved.length, attempts_used: attempts.length, within_three: won && attempts.length <= 3 });
+    if (won && attempts.length > 3) evidence.header["over_standard"] = `Warden won only on attempt ${attempts.length} (DES standard: within three)`;
     if (!won) throw new Blocked(9, `the Warden won all ${attempts.length} attempts (team ${team.map((b) => `${b.speciesId.slice(-2)}:L${b.level}`).join(",")})`);
     expect(await world.hasFlag(account, "flag_ph_warden_defeated")).toBe(true);
     clock += 3000;
@@ -378,8 +384,9 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     evidence.header["totals_at_end"] = { ...evidence.totals, in_game_minutes_model: minutes() };
   };
   const EXPECTED_BLOCKS = [/^no Essence Capsule left/, /^the Warden won all/];      // documented findings; anything else is a test failure
-  it.each(["beast_ph_01", "beast_ph_02", "beast_ph_03"])("D1: the nine steps with starter %s (a blocked journey is recorded as a finding)", async (starterSpecies) => {
-    try { await playRun(starterSpecies); }
+  const MATRIX = ["beast_ph_01", "beast_ph_02", "beast_ph_03"].flatMap((st) => (["demo5", "shipped3"] as const).flatMap((kit) => [0, 1, 2].map((i) => [st, kit, i] as const)));
+  it.each(MATRIX)("D1: the nine steps, starter %s, kit %s, seed set %i (a blocked journey is recorded as a finding)", async (starterSpecies, kit, seedIdx) => {
+    try { await playRun(starterSpecies, kit, seedIdx); }
     catch (e) {
       if (!(e instanceof Blocked) || !EXPECTED_BLOCKS.some((re) => re.test(e.reason))) throw e;
       evidence.steps.push({ n: e.step, result: "BLOCKED", reason: e.reason, encounters: evidence.totals["wild_encounters"], minutes: minutes() });
@@ -392,28 +399,33 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     const bs = ((await call(baseOn, "GET", "/beasts", { token })).json.beasts as Beast[]).filter((b) => b.state === "tamed");
     if (bs.some((b) => b.hp < b.maxHp)) await visit(token, account);
   }
-  /** Fixed rule: toughest (HP x DEF) in front, the next in the middle, the hardest hitter at the back; attempts 2 and 3 try the other orderings in that preference. */
+  /** All six formations of a three-Beast team. The first three follow the fixed rule (toughest in front, hardest hitter at the back; then the other orderings in that preference); the rest are the remaining permutations. */
   function formationOrders(team: Beast[]): Beast[][] {
     const stat = (b: Beast) => statsAt(COMBAT.species[b.speciesId]!, b.level);
-    const perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
     const byTough = [...team].sort((a, b) => stat(b).hp * stat(b).def - stat(a).hp * stat(a).def);
     const atkFirst = [...byTough].sort((a, b) => stat(b).atk - stat(a).atk);
     const back = atkFirst[0]!, rest = byTough.filter((b) => b !== back);
     const ordered = [[rest[0]!, rest[1]!, back], [back, rest[0]!, rest[1]!], [rest[1]!, rest[0]!, back]];
-    void perms;
+    const key = (o: Beast[]) => o.map((b) => b.id).join();
+    const seen = new Set(ordered.map(key));
+    for (const perm of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) { const o = perm.map((i) => team[i]!); if (!seen.has(key(o))) { seen.add(key(o)); ordered.push(o); } }
     return ordered;
   }
 
-  it("negative cases: one Beast at L10 loses the Warden; the same three Beasts at L5 lose; switch off refuses; production configuration refuses to start", async () => {
-    const tamerWith = async (levels: number[], tag: string) => {
+
+  it("negative cases: one Beast at L10; the same three Beasts at L4 (default formation) and at L5 (all six formations) against the Warden; switch off refuses; production configuration refuses to start", async () => {
+    const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    const tamerWith = async (levels: number[], tag: string, perm?: number[]) => {
       const account = await newAccount(db().client);
       await q("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, $2, 'region_ph_01', 48, 27)", [account, `Neg${tag}${Math.floor(Math.random() * 1e5)}`]);
       const sp = ["beast_ph_01", "beast_ph_02", "beast_ph_03"];
+      const ids: string[] = [];
       for (let i = 0; i < levels.length; i++) {
         const s = COMBAT.species[sp[i]!]!;
-        await q("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via, equipped_cards) VALUES ($1, $2, 'tamed', $3, $4, $5, $6, $7)",
-          [account, sp[i], levels[i], statsAt(s, levels[i]!).hp, s.max_ap, i === 0 ? "starter" : "capture_demo", unlockedCards(s, levels[i]!).slice(0, 4)]);
+        ids.push((await q("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via, equipped_cards) VALUES ($1, $2, 'tamed', $3, $4, $5, $6, $7) RETURNING id",
+          [account, sp[i], levels[i], statsAt(s, levels[i]!).hp, s.max_ap, i === 0 ? "starter" : "capture_demo", unlockedCards(s, levels[i]!).slice(0, 4)]))[0].id as string);
       }
+      if (perm) await formationSvc.save(account, { positions: { front: ids[perm[0]!]!, mid: ids[perm[1]!]!, back: ids[perm[2]!]! }, reserve: [] } as never);
       return { account };
     };
     const fight = async (account: string) => {
@@ -434,12 +446,23 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     const aWins = aOut.filter((o) => o === "victory").length;
     results.push({ case: `one Beast at L10 vs the Warden (${TRIALS} fresh Tamers, same starter Beast)`, outcomes: aOut, wins: aWins, losses: TRIALS - aWins });
     expect(aOut[0]).toBe("defeat");
-    // b) the same team at L5
-    const outcomes: string[] = [];
-    for (let i = 0; i < TRIALS; i++) outcomes.push((await fight((await tamerWith([5, 5, 5], `b${i}`)).account)).outcome);
-    const wins = outcomes.filter((o) => o === "victory").length;
-    results.push({ case: `three Beasts at L5 vs the Warden (${TRIALS} fresh Tamers, default formation)`, outcomes, wins, losses: TRIALS - wins });
-    // Recorded, not asserted: the actual win rate is the finding (the DES simulation predicted about 5 % at L5; see the D1 report and KI-ENG-080).
+    // b1) the same three Beasts at L4, default formation
+    const l4: string[] = [];
+    for (let i = 0; i < TRIALS; i++) l4.push((await fight((await tamerWith([4, 4, 4], `d${i}`)).account)).outcome);
+    const l4w = l4.filter((o) => o === "victory").length;
+    results.push({ case: `three Beasts at L4 vs the Warden (${TRIALS} fresh Tamers, default formation)`, outcomes: l4, wins: l4w, losses: TRIALS - l4w });
+    // b2) the same team at L5, every one of the six formations (PERMS order: front/mid/back as indexes into [beast_ph_01, 02, 03])
+    const perFormation: Record<string, unknown>[] = [];
+    let l5wins = 0, l5n = 0;
+    for (const perm of PERMS) {
+      const outs: string[] = [];
+      for (let i = 0; i < 4; i++) outs.push((await fight((await tamerWith([5, 5, 5], `f${perm.join("")}${i}`, perm)).account)).outcome);
+      const w = outs.filter((o) => o === "victory").length;
+      l5wins += w; l5n += outs.length;
+      perFormation.push({ formation_front_mid_back: perm.map((k) => ["beast_ph_01", "beast_ph_02", "beast_ph_03"][k]), outcomes: outs, wins: w, losses: outs.length - w });
+    }
+    results.push({ case: "three Beasts at L5 vs the Warden, each of the six formations x 4 fresh Tamers", wins: l5wins, losses: l5n - l5wins, per_formation: perFormation });
+    // Recorded, not asserted: the actual win rates are the finding (DES simulation predicted about 5 % at L5; see the D1 report and KI-ENG-080).
     // c) switch off: refused, nothing changes
     const off = await call(baseOff, "POST", "/auth/register", { body: { email: `o${randomUUID()}@example.com`, password: "password123" } });
     const offAcct = off.json.accountId as string;
