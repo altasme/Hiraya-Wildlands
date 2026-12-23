@@ -175,6 +175,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0194 — 2026-12-23 — ART status check after the director's acknowledgment; Beast visual stand-in answer for DES (0 credits)
+- Director acknowledged H-ART-0193 (commit `00a2fc2`) as the completed ART-side deliverable; habitat coherence stays OPEN for final acceptance until ENG's four 17x9 Godot captures arrive; live Town v2 render review is a separate verdict. Checked origin/main: ENG has delivered neither yet (no habitat or live-town captures). Nothing else to do on those; no Phase B, no credits.
+- **Handoff, ART to DES (answers the pre-build note in `documentation/design/playtest/vs1_loop_observation_sheet.md` D1 row):** the visual stand-in for each of `beast_ph_01` to `beast_ph_08` is the director-approved STATIC art, not a rig: `client/assets/beasts/beast_ph_0N/beast_ph_0N__battler.png` (battle), `__card.png` and `__portrait.png` (Collection and cards), all eight approved by the director (2026-12-22, `BATTLER_SPECIES` in `client/src/battle/battle_screen.gd` lists all eight). Rigs (`rig.tscn`, `parts.png`) do not exist and are not needed for VS-1 (the 8 validator warnings are those missing rigs). Beast animation beyond static battlers and ENG's effects is not part of VS-1 and is not authorised for production.
+- Not done: ENG captures and reviews above; any Beast rig.
+
 ### H-ART-0193 — 2026-12-23 — Habitat placeholder coherence pass committed (director-approved candidate; 0 credits; D-ART-125)
 - **Deliverable:** zero-credit procedural colour pass on the PLACEHOLDER habitat art so forest, river, cave and Glimmer Hollow sit with the painted Town v2. **From ART to ENG.** Colour only; no new asset.
 - **Statuses (separate):** candidate APPROVED by the director; repository commit DONE (this entry); ENG integration PENDING; Godot visual validation PENDING; final habitat coherence acceptance PENDING.
