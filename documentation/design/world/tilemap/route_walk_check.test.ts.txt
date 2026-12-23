@@ -1,0 +1,47 @@
+// DES verification script (D-DES-079), stored as .txt so it does not run in ENG's suite. To run: copy to server/tests/zz_route_walk.test.ts, then
+//   TEST_DATABASE_URL=postgres://... REQUIRE_DB=1 npx vitest run server/tests/zz_route_walk.test.ts      (delete the copy afterwards)
+// Walks every route of region_ph_01_v2_routes.json from spawn through the real WorldService (DB-backed, real collision, NPC occupancy, sight cones, encounter rolls).
+import { readFileSync, appendFileSync } from "node:fs";
+import { join } from "node:path";
+import pg from "pg";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { BattleService } from "../packages/battle/src/index.ts";
+import { loadCombatData, loadWorldData } from "../packages/data/src/index.ts";
+import { WorldService } from "../packages/world/src/index.ts";
+import { describeDb, newAccount, useTestDb } from "./db_helper.ts";
+const DATA_DIR = join(import.meta.dirname, "..", "..", "data");
+const LOG = process.env["ROUTE_LOG"] ?? "/tmp/route_walk_log.txt";
+const routes = JSON.parse(readFileSync(join(DATA_DIR, "..", "documentation/design/world/tilemap/region_ph_01_v2_routes.json"), "utf8")).routes as Record<string, { target: number[]; steps: number; moves: string; encounter_free?: { target: number[]; steps: number; moves: string } | null }>;
+describeDb("v2 routes walked through the world service", () => {
+  const db = useTestDb();
+  let pool: pg.Pool, svc: WorldService, clock = Date.parse("2026-12-23T00:00:00Z");
+  beforeAll(() => {
+    pool = new pg.Pool({ connectionString: db().url, max: 4 }); pool.on("error", () => undefined); pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
+    const combat = loadCombatData(DATA_DIR), world = loadWorldData(DATA_DIR);
+    const battles = new BattleService({ pool, data: combat, now: () => new Date(clock), onEnd: (c, e) => svc.onBattleEnd(c, e) });
+    svc = new WorldService({ pool, world, combat, battles, now: () => new Date(clock), newSeed: () => 7 });
+  });
+  afterAll(async () => { await pool.end(); });
+  let n = 0;
+  async function tamer() {
+    const a = await newAccount(db().client);
+    await db().client.query("INSERT INTO tamers (account_id, name, region_id, pos_x, pos_y) VALUES ($1, $2, 'region_ph_01', 48, 51)", [a, `Tamer${++n}`]);
+    await db().client.query("INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_01', 'tamed', 10, 60, 6, 'starter')", [a]);
+    return a;
+  }
+  const D: Record<string, [number, number]> = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+  for (const [name, r0] of Object.entries(routes)) {
+    const r = r0.encounter_free ?? r0;   // NPC and gate targets: walk the encounter-free (road) route
+    it(`walks ${name} (${r.steps} steps)`, async () => {
+      const a = await tamer(); let x = 48, y = 51; const kinds: Record<string, number> = {}; let stop = -1, first = "";
+      for (let i = 0; i < r.moves.length; i++) {
+        clock += 300; const [dx, dy] = D[r.moves[i]!]!; const res = await svc.step(a, x + dx, y + dy);
+        kinds[res.type] = (kinds[res.type] ?? 0) + 1;
+        if (res.type !== "moved") { stop = i + 1; first = JSON.stringify(res).slice(0, 110); break; }
+        x += dx; y += dy;
+      }
+      appendFileSync(LOG, `ROUTE ${name}: target ${r.target} planned ${r.steps}; ended (${x},${y}) results ${JSON.stringify(kinds)}${first ? " first non-move " + first : ""}\n`);
+      if (stop < 0) expect([x, y]).toEqual(r.target);
+    });
+  }
+});

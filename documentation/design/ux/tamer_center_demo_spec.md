@@ -48,3 +48,13 @@ Anchor to store once ENG adds a field: `{ "id": "trainer_center_01", "region": "
 
 ## 7. Not decided here
 Capsule shop and taming flow (R-ENG-023, director), Healing Potion purchase and BC economy (DD-1 HOLD), PvP healing, interior art. Painted building art is ART's.
+
+## 8. Approved versus proposed (kept distinct)
+| Element | Status |
+|---|---|
+| Beasts do not regenerate after battle; recovery happens at a Tamer Center and takes time | **CLIENT-APPROVED** (GDD §9) |
+| Healing Potion 500 BC; Beast Candy PHP 350 (full restore) | **CLIENT-APPROVED** prices |
+| Recovery durations 30 s per damaged Beast and 2 min per fainted Beast, recovery in parallel, recovering Beasts cannot battle | **PROPOSED** (D-28), not approved; tunable server config, the UI must not hard-code them |
+| Defeat returns the Tamer to the entrance tile (45,50) | **PROPOSED** (CR-19 says "last Tamer Center visited") |
+| Entrance tile (45,50) | **director-ordered** layout change (D-DES-078) |
+| All texts in §4 | **PROPOSED** (`ui.tc.*` strings) |
