@@ -30,6 +30,11 @@ var _list: VBoxContainer
 var _resume: Button
 var _pad: Control
 var _battle: BattleScreen
+var _result: ResultPanel                         # the post-battle panel (DES ui.result.*), shown after every battle until Continue
+var _objective: Label                            # the objective line (DES ui.objective.*)
+var _before_beasts: Array = []                   # GET /beasts when the battle began, to show level-ups and new cards afterwards
+var _last_kind := ""
+var _last_npc := ""
 var _center: TamerCenterScreen                   # the Tamer Center screen, opened by the Interact button next to the entrance
 var _collection: CollectionScreen                # the Collection list and Beast details, opened from the "Collection" button
 var _stepping := false                           # one step request at a time
@@ -73,6 +78,9 @@ func _ready() -> void:
 
 ## A step that started an encounter was committed by the server first: the message carries the tile the Tamer now stands on.
 func _on_encounter_started(m: Dictionary) -> void:
+	var setup: Dictionary = (m.get("view", {}) as Dictionary).get("setup", {})
+	_last_kind = str(setup.get("kind", ""))
+	_last_npc = str(setup.get("npcId", "")) if setup.get("npcId", null) != null else ""
 	if m.has("x") and m.has("y"):
 		pos = Vector2i(int(m.x), int(m.y))
 	_stepping = false
@@ -137,10 +145,20 @@ func _build() -> void:
 	frame.add_child(_status)
 	var tag := Label.new()                         # top left: honest note that the art is placeholder
 	tag.text = "PLACEHOLDER WORLD (PH_ art)"
+	tag.name = "PlaceholderTag"
 	tag.add_theme_font_size_override("font_size", ui.small_px())
 	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	tag.add_theme_constant_override("outline_size", 5)
 	frame.add_child(tag)
+	_objective = Label.new()                       # under the tag: one line of guidance from DES's strings, chosen from server data only
+	_objective.name = "Objective"
+	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_objective.custom_minimum_size = Vector2(minf(620.0, vs.x * 0.5), 0)
+	_objective.position = Vector2(0, ui.small_px() + 12)
+	_objective.add_theme_font_size_override("font_size", ui.small_px() + 2)
+	_objective.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_objective.add_theme_constant_override("outline_size", 6)
+	frame.add_child(_objective)
 	var top_right := VBoxContainer.new()           # top right: Collection and the people / places you can interact with
 	top_right.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	top_right.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -252,7 +270,7 @@ func show_notice(text: String) -> void:
 	add_child(panel)
 
 func _locked() -> bool:
-	return _battle != null or _collection != null or _center != null or (flow != null and flow.screen != null)
+	return _battle != null or _result != null or _collection != null or _center != null or (flow != null and flow.screen != null)
 
 ## Opens the Collection list (read only). Not while a battle or a confirmation is on screen.
 func open_collection() -> void:
@@ -279,6 +297,7 @@ func _close_center() -> void:
 	if _center != null:
 		_center.queue_free()
 		_center = null
+		refresh_objective()
 
 func center_in_reach() -> bool:
 	return maxi(absi(pos.x - CENTER_TILE.x), absi(pos.y - CENTER_TILE.y)) <= CENTER_REACH
@@ -287,6 +306,7 @@ func _close_collection() -> void:
 	if _collection != null:
 		_collection.queue_free()
 		_collection = null
+		refresh_objective()
 
 ## One step to an adjacent tile. The server may refuse (blocked, too fast, in a confirmation or battle); nothing is predicted here.
 func step(dir: String) -> void:
@@ -317,6 +337,7 @@ func _on_world_state(m: Dictionary) -> void:
 	_stepping = false
 	_set_status("At (%d, %d)." % [pos.x, pos.y])
 	_refresh()
+	refresh_objective()
 
 func _on_move_ok(x: int, y: int) -> void:
 	pos = Vector2i(x, y)
@@ -359,13 +380,45 @@ func _on_battle_started(_id: String, _events: Array, _view: Dictionary) -> void:
 	_root.visible = false                        # the battle screen owns the display while a battle runs
 	add_child(_battle)
 	_battle.start(rt)
-	_battle.finished.connect(func(_r: Dictionary) -> void:
+	_snapshot_beasts()
+	_battle.finished.connect(func(r: Dictionary) -> void:
 		_battle.queue_free()
 		_battle = null
 		_root.visible = true
 		rt.world_resume("world")
-		_set_status("Battle over."))
+		_set_status("Battle over.")
+		_show_result(r))
 	_refresh()
+
+## Remembers the Beasts as they were when the battle began (for the level-up and new-card lines of the result panel).
+func _snapshot_beasts() -> void:
+	var r: Dictionary = await api.beasts()
+	if r.ok:
+		_before_beasts = r.data.get("beasts", [])
+
+## The post-battle panel: the result lines from the server's result and the before/after difference, then the next objective. Continue closes it.
+func _show_result(result: Dictionary) -> void:
+	var after: Array = []
+	var r: Dictionary = await api.beasts()
+	if r.ok:
+		after = r.data.get("beasts", [])
+	_result = ResultPanel.new()
+	_result.lines = ResultPanel.build(result, _last_kind, _last_npc, _before_beasts, after)
+	_result.next_line = Objective.text(after, snapshot.get("npcs", []), snapshot.get("pois", [])) if r.ok else ""
+	add_child(_result)
+	await _result.continued
+	_result.queue_free()
+	_result = null
+	_refresh()
+	refresh_objective()
+
+## Picks DES's objective line from the server's current Beasts and world snapshot.
+func refresh_objective() -> void:
+	if _objective == null or api == null:
+		return
+	var r: Dictionary = await api.beasts()
+	if r.ok:
+		_objective.text = Objective.text(r.data.get("beasts", []), snapshot.get("npcs", []), snapshot.get("pois", []))
 
 # ---- view -------------------------------------------------------------------------------------------------------------------------
 

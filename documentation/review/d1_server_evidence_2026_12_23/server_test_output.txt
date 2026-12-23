@@ -3,9 +3,10 @@
 
 (Use `node --trace-deprecation ...` to show where the warning was created)
 (Use `node --trace-deprecation ...` to show where the warning was created)
+(Use `node --trace-deprecation ...` to show where the warning was created)
 
- Test Files  3 passed (3)
-      Tests  14 passed (14)
-   Start at  04:32:17
-   Duration  13.03s (tests 98%, import 1%, transform 1%)
+ Test Files  4 passed (4)
+      Tests  34 passed (34)
+   Start at  06:10:19
+   Duration  80.22s (tests 99%)
 

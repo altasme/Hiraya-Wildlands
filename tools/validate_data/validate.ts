@@ -83,6 +83,7 @@ const FILE_RULES: Record<string, Rule> = {
   "economy/recovery.json": { schema: "economy.schema.json#/$defs/recovery" },
   "onboarding/onboarding_vs1.json": { schema: "onboarding.schema.json" },
   "economy/starter_kit.json": { schema: "economy.schema.json#/$defs/starter_kit" },
+  "economy/starter_kit_demo.json": { schema: "economy.schema.json#/$defs/starter_kit" },
   "economy/withdrawal.json": { schema: "economy.schema.json#/$defs/withdrawal", ca: checkWithdrawal },
   "economy/conversion.json": { schema: "economy.schema.json#/$defs/conversion", warn: conversionNotice },
   "economy/referral.json": { schema: "economy.schema.json#/$defs/referral", ca: checkReferral, warn: referralNotice },

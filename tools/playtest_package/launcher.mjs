@@ -140,7 +140,11 @@ async function start() {
   startPostgres();
   await prepareDatabase();
   const db = `postgres://hiraya_app:${cfg.appPassword}@127.0.0.1:${cfg.ports.postgres}/hiraya`;
-  const common = { DATABASE_URL: db, ACCESS_TOKEN_SECRET: cfg.tokenSecret, BIND_HOST: "127.0.0.1", PAYMENT_PROVIDER: "sandbox", SANDBOX_WEBHOOK_SECRET: cfg.sandboxSecret, NODE_ENV: "production", SANDBOX_PAYMENTS: "" };
+  // D1 DEMO build only (a DEMO_BUILD marker file stamped by build.sh when HIRAYA_DEMO_BUILD=1): the server-controlled demo taming switch (D-DES-080 option B) and the demo-only five-capsule
+  // starter kit are turned on, in a non-production environment. Without the marker the package runs exactly as before (NODE_ENV=production, switch impossible). Payments stay OFF either way.
+  const demo = existsSync(join(ROOT, "DEMO_BUILD"));
+  const common = { DATABASE_URL: db, ACCESS_TOKEN_SECRET: cfg.tokenSecret, BIND_HOST: "127.0.0.1", PAYMENT_PROVIDER: "sandbox", SANDBOX_WEBHOOK_SECRET: cfg.sandboxSecret, NODE_ENV: demo ? "demo" : "production", SANDBOX_PAYMENTS: "", ...(demo ? { HIRAYA_ENV: "demo", DEMO_TAMING: "1" } : {}) };
+  if (demo) say("DEMO BUILD: demo taming is ON (no payment, no reward) and the starter kit has 5 capsules. This switch is server-controlled and cannot be turned on in production.");
   say("Starting the game services...");
   children = [
     startChild("api", [join(APP, "server", "apps", "api", "src", "main.ts")], { ...common, PORT: String(cfg.ports.api) }, APP),

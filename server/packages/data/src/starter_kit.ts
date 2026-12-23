@@ -7,8 +7,12 @@ import { join } from "node:path";
 export interface StarterKitItem { itemId: string; qty: number }
 export interface StarterKit { grantId: string; items: StarterKitItem[] }
 
-export function loadStarterKit(dataDir: string): StarterKit | null {
-  const file = join(dataDir, "economy", "starter_kit.json");
+/**
+ * `variant "demo"` reads `starter_kit_demo.json` (director-approved five-capsule kit for the VS-1 staging/demo build only, own grant id). The API chooses it
+ * only while the demo switch is on, which is itself refused in production; the shipped default stays `starter_kit.json` (3 capsules).
+ */
+export function loadStarterKit(dataDir: string, variant?: "demo"): StarterKit | null {
+  const file = join(dataDir, "economy", variant === "demo" ? "starter_kit_demo.json" : "starter_kit.json");
   if (!existsSync(file)) return null;
   const j = JSON.parse(readFileSync(file, "utf8")) as { grant_id: string; items: { item_id: string; qty: number }[] };
   const known = new Set(readdirSync(join(dataDir, "items")).filter((f) => f.endsWith(".json")).map((f) => (JSON.parse(readFileSync(join(dataDir, "items", f), "utf8")) as { id: string }).id));

@@ -44,8 +44,11 @@ const accounts = new AccountsService(pool, {
 const providerName = process.env["PAYMENT_PROVIDER"] ?? "sandbox";
 const combat = loadCombatData(dataDir);
 const skus = loadSkuCatalog(dataDir);
-const starterKit = loadStarterKit(dataDir);   // data/economy/starter_kit.json (D-DES-044 values); null only if the file is removed: then a starter grants the Beast only
-if (!starterKit) console.warn("api: no data/economy/starter_kit.json: a fulfilled starter purchase will not grant the starter kit");
+// The demo switch is resolved here, before anything uses it: it is fail-closed in production (resolveDemoTaming throws), and the demo-only five-capsule kit follows it.
+let demoTaming = false;
+try { demoTaming = resolveDemoTaming(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+const starterKit = loadStarterKit(dataDir, demoTaming ? "demo" : undefined);   // data/economy/starter_kit.json (D-DES-044: 3 capsules) or, demo build only, starter_kit_demo.json (5)
+if (!starterKit) console.warn("api: no starter kit file: a fulfilled starter purchase will not grant the starter kit");
 let payments: PaymentsService | undefined;
 let sandbox: SandboxProvider | undefined;
 if (providerName === "sandbox") {
@@ -60,8 +63,6 @@ if (providerName === "sandbox") {
   process.exit(1);
 }
 // Demo-only taming switch (D-DES-080): off unless DEMO_TAMING=1 with HIRAYA_ENV=local|demo|test; refuses to start in any other environment (never in production).
-let demoTaming = false;
-try { demoTaming = resolveDemoTaming(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
 if (demoTaming) console.warn("api: DEMO TAMING IS ON (demo environment only; no purchase, ledger entry or reward)");
 const server = createServer(createApp({
   pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit, demoTaming }),
