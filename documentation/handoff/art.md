@@ -173,6 +173,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0188 — 2026-12-23 — Director: continue limited town work in parallel; overlays approved for ENG integration, not yet validated (0 credits; D-ART-120)
+- Director: the two overlays (H-ART-0187) are approved for ENG integration subject to validation in Godot against the actual painted ground; the Pillow mock-up is NOT validation. No more overlays or decorative assets. Continue the west lane spec, the shared standard and a record of remaining town requirements; review ENG's 17x9 render when it arrives. No Phase B, no credits, no migration, do not delay D1.
+- Checked origin/main: no ENG render or integration of the overlays yet (no reference in `client/src`).
+- Written: `documentation/art/town/REMAINING_TOWN_VISUAL_REQUIREMENTS_v1.md` (per-building and per-item status register, interim rule for placeholder buildings, live-world ART acceptance checklist, decision gate for a scoped Phase B). West lane spec stays FINAL; shared standard stays PROPOSED with change control.
+- Not done: Godot verification of overlays; ENG render; live-world town integration.
+
 ### H-ART-0187 — 2026-12-23 — Director clarification: ART leads visual implementation of Town v2; baked edge and scatter overlay delivered (0 credits; D-ART-119)
 - Director: ART may lead visual implementation, prepare and organise approved assets, apply composition corrections where the Godot workflow allows, and issue ENG specific tasks for code, scene, collision, sorting or gameplay logic; Phase B still not authorised; do not delay D1.
 - Boundary found: ART cannot run Godot and does not own `client/src` or `client/data`, so ART delivers assets and exact parameters; ENG places them. ART verifies the result from ENG's render.
