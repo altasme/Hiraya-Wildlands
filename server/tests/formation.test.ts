@@ -87,7 +87,7 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
   });
 
   it("a Beast that faints after Save is replaced from the reserve for the battle (CR-01.3) and the saved row is not changed", async () => {
-    const { a, ids } = await tamer(34, 51);
+    const { a, ids } = await tamer(28, 56);
     await formation.save(a, { positions: { front: ids[0]!, mid: ids[1]!, back: ids[2]! }, reserve: [ids[3]!, ids[4]!] });
     await db().client.query("UPDATE beasts SET hp = 0 WHERE id = $1", [ids[0]]);
     const v = await formation.get(a);
@@ -98,9 +98,9 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
 
   it("a battle uses the saved formation, positions are locked while it runs and every change is refused on the server", async () => {
     const u = await apiUser();
-    const { a, ids } = await tamer(34, 51, 6, u.accountId);
+    const { a, ids } = await tamer(28, 56, 6, u.accountId);
     await formation.save(a, { positions: { front: ids[2]!, mid: null, back: ids[0]! }, reserve: [ids[1]!] });
-    const r = await world.step(a, 33, 51);                                   // the Trail Scout challenges on sight
+    const r = await world.step(a, 28, 55);                                   // the Trail Scout challenges on sight
     expect(r.type).toBe("challenge");
     if (r.type !== "challenge") return;
     const v = r.battle.view;
@@ -127,17 +127,17 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
   });
 
   it("NPC battles take only the active positions (cap 3, no reserve); the same save feeds the wild battle with reserves", async () => {
-    const { a, ids } = await tamer(34, 51);
+    const { a, ids } = await tamer(28, 56);
     await formation.save(a, { positions: { front: ids[0]!, mid: ids[1]!, back: ids[2]! }, reserve: [ids[3]!, ids[4]!, ids[5]!] });
-    const r = await world.step(a, 33, 51);
+    const r = await world.step(a, 28, 55);
     if (r.type !== "challenge") throw new Error("expected a challenge");
     expect(Object.values(r.battle.view.state.units).filter((x) => x.side === "player").map((x) => x.uid).sort()).toEqual([ids[0]!, ids[1]!, ids[2]!].sort());
   });
 
   it("cancellation before confirmation: the battle waits in setup, cannot be played or saved over, and cancelling leaves no trace", async () => {
-    const { a, ids } = await tamer(34, 51);
+    const { a, ids } = await tamer(28, 56);
     await formation.save(a, { positions: { front: ids[0]!, mid: ids[1]!, back: ids[2]! }, reserve: [] });
-    const r = await setupWorld.step(a, 33, 51);
+    const r = await setupWorld.step(a, 28, 55);
     if (r.type !== "challenge") throw new Error("expected a challenge");
     const v = r.battle.view;
     expect(v).toMatchObject({ status: "setup", legal: [] });
@@ -159,9 +159,9 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
   });
 
   it("confirm validates and locks atomically: the per-battle formation is used, the saved default is not overwritten, and nothing changes afterwards", async () => {
-    const { a, ids } = await tamer(34, 51);
+    const { a, ids } = await tamer(28, 56);
     await formation.save(a, { positions: { front: ids[0]!, mid: ids[1]!, back: ids[2]! }, reserve: [] });
-    const r = await setupWorld.step(a, 33, 51);
+    const r = await setupWorld.step(a, 28, 55);
     if (r.type !== "challenge") throw new Error("expected a challenge");
     const id = r.battle.view.id;
     // invalid confirmations leave the battle in setup
@@ -243,13 +243,13 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
 
   it("add to party is refused while a battle is live (HTTP) and works over HTTP otherwise", async () => {
     const u = await apiUser();
-    const { a, ids } = await tamer(34, 51, 4, u.accountId);
+    const { a, ids } = await tamer(28, 56, 4, u.accountId);
     await formation.save(a, { positions: { front: ids[0]! }, reserve: [] });
     const post = (beastId: string) => fetch(`${base}/formation/add`, { method: "POST", headers: { authorization: `Bearer ${u.accessToken}`, "content-type": "application/json" }, body: JSON.stringify({ beastId }) });
     const ok = await post(ids[1]!);
     expect(ok.status).toBe(200);
     expect(await ok.json()).toMatchObject({ added: true, formation: { positions: { front: ids[0], mid: ids[1], back: null } } });
-    const r = await world.step(a, 33, 51);
+    const r = await world.step(a, 28, 55);
     expect(r.type).toBe("challenge");
     const locked = await post(ids[2]!);
     expect(locked.status).toBe(409);
@@ -258,14 +258,14 @@ describeDb("formation: save, validate, copy into battle, lock (D-DES-035)", () =
   });
 
   it("X-4 (director): an NPC Tamer can be challenged with fewer than three Beasts (one battle-ready is enough); formation rules still apply", async () => {
-    const { a, ids } = await tamer(34, 51, 1);
-    const r = await world.step(a, 33, 51);                                   // the Trail Scout challenges on sight
+    const { a, ids } = await tamer(28, 56, 1);
+    const r = await world.step(a, 28, 55);                                   // the Trail Scout challenges on sight
     expect(r.type).toBe("challenge");
     if (r.type !== "challenge") return;
     expect(Object.values(r.battle.view.state.units).filter((x) => x.side === "player").map((x) => x.uid)).toEqual([ids[0]]);
-    const two = await tamer(34, 51, 2);
+    const two = await tamer(28, 56, 2);
     await db().client.query("UPDATE beasts SET hp = 0 WHERE id = $1", [two.ids[1]]);       // a fainted Beast is not battle-ready: still one is enough
-    const r2 = await world.step(two.a, 33, 51);
+    const r2 = await world.step(two.a, 28, 55);
     expect(r2.type).toBe("challenge");
   });
 

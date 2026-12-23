@@ -103,7 +103,9 @@ def build():
     for ty in range(44, 69):
         if rows[ty][73] == "~": rows[ty][73] = "r"
     for tx in range(17, 23): rows[46][tx] = "="      # v2.1: west lane (DES D1), 6 tiles, ART paints a lane or stair landing here
-    rows[51][48] = "S"; rows[50][46] = "e"; rows[51][28] = "s"
+    for (nx, ny) in [(55, 41), (43, 51), (50, 54), (37, 60), (60, 54), (33, 60), (63, 62)]:
+        if rows[ny][nx] == ".": rows[ny][nx] = "T"      # v2.2: ambient NPC tiles blocked in the tile letters, same convention as DES canonical map (D-DES-078)
+    rows[51][48] = "S"; rows[50][46] = "."; rows[50][45] = "e"; rows[51][28] = "s"   # v2.2: entrance moved to (45,50), DES layout v2 09f6844 (AD-19)
 build()
 BLOCK = set("#T~C")
 def door_forecourts():

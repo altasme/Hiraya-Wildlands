@@ -60,14 +60,14 @@ describeDb("NPC Tamers and discovery points (ENG-014b)", () => {
     expect(s.serverTimeMs).toBe(clock);
     expect(s.npcs.map((x) => x.id)).toEqual(["npc_ph_01", "npc_ph_02", "npc_ph_03", "npc_ph_04"]);
     expect(s.npcs.every((x) => x.available)).toBe(true);
-    expect(s.npcs[0]).toMatchObject({ x: 28, y: 51, facing: "right" });
+    expect(s.npcs[0]).toMatchObject({ x: 28, y: 51, facing: "down" });
     expect(s.pois.find((x) => x.id === "poi_ph_01")).toMatchObject({ available: true });
     expect(s.pois.find((x) => x.id === "poi_ph_02")).toMatchObject({ available: false, reason: "locked" });
   });
 
   it("the Trail Scout challenges a Tamer who walks into its sight; the battle is an NPC battle with the Scout's team", async () => {
-    const a = await tamer(34, 51);
-    const r = await walk(a, 33, 51);
+    const a = await tamer(28, 56);             // the Scout (28, 51) faces down (v2 layout, D-DES-078): the lane south of it is its sight
+    const r = await walk(a, 28, 55);
     expect(r.type).toBe("challenge");
     if (r.type !== "challenge") return;
     expect(r.npcId).toBe("npc_ph_01");
@@ -78,20 +78,20 @@ describeDb("NPC Tamers and discovery points (ENG-014b)", () => {
     expect(units.filter((u) => u.side === "player")).toHaveLength(3);
     expect(v.legal.some((l) => l.type === "flee")).toBe(false);          // no flee
     expect(v.legal.some((l) => l.type === "capsule")).toBe(false);       // no capture
-    expect(await code(walk(a, 32, 51))).toBe("in_battle");
+    expect(await code(walk(a, 28, 54))).toBe("in_battle");
     expect((await q("SELECT context FROM battles WHERE id = $1", [v.id]))[0].context).toEqual({ npc: "npc_ph_01" });
   });
 
   it("sees only ahead, within 5 tiles, past no wall, and only a Tamer with a healthy Beast", async () => {
-    const far = await tamer(35, 51);
-    expect((await walk(far, 34, 51)).type).toBe("moved");              // 6 tiles away
-    const behind = await tamer(27, 52);
-    expect((await walk(behind, 27, 51)).type).toBe("moved");           // behind the Scout
-    const none = await tamer(34, 51, { beasts: 0 });
-    expect((await walk(none, 33, 51)).type).toBe("moved");
-    const noOne = await tamer(34, 51);
+    const far = await tamer(30, 53);
+    expect((await walk(far, 30, 52)).type).toBe("moved");              // two columns off the line of sight, outside the cone
+    const behind = await tamer(27, 50);
+    expect((await walk(behind, 27, 51)).type).toBe("moved");           // beside the Scout, not ahead of it
+    const none = await tamer(28, 56, { beasts: 0 });
+    expect((await walk(none, 28, 55)).type).toBe("moved");
+    const noOne = await tamer(28, 56);
     await q("UPDATE beasts SET hp = 0 WHERE account_id = $1", [noOne]);
-    expect((await walk(noOne, 33, 51)).type).toBe("moved");
+    expect((await walk(noOne, 28, 55)).type).toBe("moved");
   });
 
   it("an NPC's tile cannot be walked onto", async () => {
@@ -100,14 +100,14 @@ describeDb("NPC Tamers and discovery points (ENG-014b)", () => {
   });
 
   it("winning sets the rematch time: no sight, no interaction for 24 hours, then again", async () => {
-    const a = await tamer(34, 51);
-    const r = await walk(a, 33, 51);
+    const a = await tamer(28, 56);
+    const r = await walk(a, 28, 55);
     if (r.type !== "challenge") throw new Error("expected a challenge");
     const done = await win(a, r.battle.view.id);
     expect(done.result?.outcome).toBe("victory");
     expect((await q("SELECT defeats FROM npc_state WHERE account_id = $1 AND npc_id = 'npc_ph_01'", [a]))[0].defeats).toBe(1);
     clock += 3000;                                                     // past the 2 s immunity
-    expect((await walk(a, 32, 51)).type).toBe("moved");                // in sight, but defeated
+    expect((await walk(a, 28, 54)).type).toBe("moved");                // in sight, but defeated
     expect((await svc.snapshot(a)).npcs[0]).toMatchObject({ available: false, reason: "cooldown" });
     await walk(a, 29, 51).catch(() => undefined);
     await q("UPDATE tamers SET pos_x = 29, pos_y = 51 WHERE account_id = $1", [a]);

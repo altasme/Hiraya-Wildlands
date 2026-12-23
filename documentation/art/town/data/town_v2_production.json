@@ -835,12 +835,12 @@
  },
  "pacing": [
   {
-   "route": "spawn -> Tamer Center entrance (46,50)",
+   "route": "spawn -> Tamer Center entrance (45,50)",
    "tile": [
-    46,
+    45,
     50
    ],
-   "steps": 3,
+   "steps": 4,
    "des_limit": 6,
    "ok": true
   },
@@ -850,7 +850,7 @@
     47,
     25
    ],
-   "steps": 53,
+   "steps": 55,
    "des_limit": 40,
    "ok": false
   },

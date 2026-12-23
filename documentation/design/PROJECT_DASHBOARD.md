@@ -35,6 +35,7 @@ Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation
 | # | Finding | Action |
 |---|---|---|
 | 1 | Forest is 32 steps and river 30 steps from spawn (earlier documents said 8 and 12 tiles) | **documented and walked through the real world service** (`world/v2_distances_and_play_tests.md`); human pacing still to be checked |
+| 1 | Forest is 32 steps and river 30 steps from spawn (earlier documents said 8 and 12 tiles) | **documented and walked through the real world service** (`world/v2_distances_and_play_tests.md` (on the DES branch; lands on main with the v2 data)); human pacing still to be checked |
 | 2 | Warden fight: fair in simulation (L7 team: 50 % mean, a winning formation for every tested team) but needs three battle-ready Beasts and a taming path; **not demonstrated in the build** | `warden_fairness_dossier.md`; ENG full-loop test D1 with the acceptance test in dossier §6; DES owns the fix if it fails |
 | 3 | ENG documents refer to entrance (46,50) | updated to (45,50) in `tamer_center_demo_spec.md`; ENG to follow |
 | 4 | `design/world/vs1_region.md` and tilemap v1 describe 96x64 | superseded notes added; v1 kept as archive |

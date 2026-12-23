@@ -38,6 +38,8 @@ try {
   step("world loads", await until(() => frames.some((m) => m.type === "world_state"), 90000));
   await wait(2500);
   const strips = {};
+  // Layout v2 (D-DES-078): the spawn has no free 9-tile lines, so the holds run a 5 x 5 square of open tiles: first tap to its corner (46,50), then each hold is 1.3 s (5 steps) down, right, up, left.
+  for (const k of ["ArrowUp", "ArrowLeft", "ArrowLeft"]) { await page.keyboard.press(k); await wait(330); }
 
   for (const dir of ["down", "right", "up", "left"]) {
     const m0 = sent.length;
@@ -46,7 +48,7 @@ try {
     const shots = [];
     const t0 = Date.now();
     const NSHOTS = Number(process.env.SHOTS ?? 4);
-    if (NSHOTS === 0) await wait(1500);
+    if (NSHOTS === 0) await wait(1300);
     for (let i = 0; i < NSHOTS; i++) { const ts = Date.now(); shots.push(await page.screenshot({ clip: CROP, timeout: 90000 })); console.log(`    screenshot ${dir} ${i}: ${Date.now() - ts} ms`); }
     const heldMs = Date.now() - t0;
     await page.keyboard.up(KEY[dir]);

@@ -56,12 +56,12 @@ describeDb("overworld service (ENG-013b)", () => {
     }
     return a;
   }
-  /** Walks east/west in the forest (y = 46) until an encounter happens; the clock moves 300 ms per step so the rate limit never bites. */
+  /** Walks east/west in the forest (y = 46,) until an encounter happens; the clock moves 300 ms per step so the rate limit never bites. */
   async function walkUntilEncounter(a: string, max = 400) {
     let x = (await svc.position(a)).x, dir = 1, steps = 0;
     for (; steps < max; steps++) {
       clock += 300;
-      if (x + dir > 38 || x + dir < 11) dir = -dir;
+      if (x + dir > 16 || x + dir < 11) dir = -dir;
       const r = await svc.step(a, x + dir, 46);
       if (r.type === "encounter") return { r, steps: steps + 1 };
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
@@ -87,8 +87,8 @@ describeDb("overworld service (ENG-013b)", () => {
   });
 
   it("keeps walls shut and the Cave Gate closed until the Warden flag is set", async () => {
-    const a = await tamer(36, 25);
-    expect(await svc.step(a, 36, 24)).toMatchObject({ type: "rejected", reason: "blocked" });
+    const a = await tamer(44, 25);
+    expect(await svc.step(a, 44, 24)).toMatchObject({ type: "rejected", reason: "blocked" });
     const b = await tamer(48, 25);
     expect(await svc.step(b, 48, 24)).toMatchObject({ type: "rejected", reason: "gated" });
     expect(await svc.hasFlag(b, "flag_ph_warden_defeated")).toBe(false);
@@ -116,6 +116,21 @@ describeDb("overworld service (ENG-013b)", () => {
     const b = await tamer(11, 46, { beasts: 0 });
     for (let i = 0; i < 40; i++) { clock += 300; expect((await svc.step(b, 12 + (i % 2) * -1 + 0, 46)).type).not.toBe("encounter"); }
     expect((await q("SELECT pity FROM tamer_world WHERE account_id = $1", [b]))[0].pity).toBe(0);
+  });
+
+  it("KI-ENG-072: a Tamer saved on a tile the layout now blocks is moved to the nearest standable tile (persisted), and a step from there works", async () => {
+    const a = await tamer(46, 46);                                    // inside the Tamer Center body of layout v2
+    const blocked = (x: number, y: number) => WORLD.regions["region_ph_01"]!.blocked.some((r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]);
+    expect(blocked(46, 46)).toBe(true);
+    const p = await svc.position(a);
+    expect(blocked(p.x, p.y)).toBe(false);
+    expect(Math.abs(p.x - 46) + Math.abs(p.y - 46)).toBeLessThanOrEqual(5);
+    expect((await q("SELECT pos_x, pos_y FROM tamers WHERE account_id = $1", [a]))[0]).toEqual({ pos_x: p.x, pos_y: p.y });
+    const inGate = await tamer(47, 24);                               // on the closed Cave Gate
+    const g = await svc.position(inGate);
+    expect(g.y).toBeGreaterThan(24);
+    const ok = await tamer(48, 51);
+    expect(await svc.position(ok)).toMatchObject({ x: 48, y: 51 });   // a standable position is never touched
   });
 
   it("starts a wild battle from the habitat pool and then locks movement", async () => {
@@ -233,7 +248,7 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     let x = 12, dir = 1, got: Msg | null = null;
     for (let i = 0; i < 400 && !got; i++) {
       clock += 300;
-      if (x + dir > 38 || x + dir < 11) dir = -dir;
+      if (x + dir > 16 || x + dir < 11) dir = -dir;
       send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 46 });
       const m = await next();
       if (m["type"] === "move_ok") x += dir; else if (m["type"] === "encounter_start") got = m; else throw new Error(JSON.stringify(m));
@@ -266,3 +281,4 @@ describeDb("overworld over the gateway (ENG-013b)", () => {
     expect(w["pois"].find((p: Msg) => p["id"] === "poi_ph_01")).toMatchObject({ x: 86, y: 40 });
   });
 });
+

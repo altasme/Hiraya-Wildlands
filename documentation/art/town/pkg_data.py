@@ -32,7 +32,7 @@ def cover():
 COV = cover(); json.dump(COV, open(D+"collision_cover_town_v2_proposed.json", "w"))
 # --- pacing
 dist = P.DIST
-PAC = [("spawn -> Tamer Center entrance (46,50)", (46, 50), 6), ("spawn -> Cave Gate approach (47,25)", (47, 25), 40), ("spawn -> Scout (28,51)", (28, 51), 30), ("spawn -> bridge west end (61,55)", (61, 55), 35), ("spawn -> bridge east end (68,55)", (68, 55), 47), ("spawn -> east-bank POI (86,40)", (86, 40), None), ("spawn -> south arch passage (46,63)", (46, 63), None), ("spawn -> far south path end (46,68)", (46, 68), None)]
+PAC = [("spawn -> Tamer Center entrance (45,50)", (45, 50), 6), ("spawn -> Cave Gate approach (47,25)", (47, 25), 40), ("spawn -> Scout (28,51)", (28, 51), 30), ("spawn -> bridge west end (61,55)", (61, 55), 35), ("spawn -> bridge east end (68,55)", (68, 55), 47), ("spawn -> east-bank POI (86,40)", (86, 40), None), ("spawn -> south arch passage (46,63)", (46, 63), None), ("spawn -> far south path end (46,68)", (46, 68), None)]
 PACING = [dict(route=n, tile=list(t), steps=dist.get(t), des_limit=l, ok=(None if l is None else (dist.get(t) is not None and dist[t] <= l))) for n, t, l in PAC]
 # --- manifest
 doors = {d["id"]: d for d in M["doors"]}

@@ -1,11 +1,11 @@
 # ENG: draws ART's placeholder (PH_) overworld (R-ART-043, D-ART-074) in the world scene: ground tiles (water animated), feathered overlays, flat decals, then y-sorted props, landmarks and
 # characters, in the draw order the art layer file gives. Presentation only: the server still owns positions, collision, encounters and flags; this class never decides anything.
-# Data: res://data/world_ph__art_layer_v1.json is a copy of documentation/art/overworld/placeholder_world/world_ph__art_layer_v1.json (the validator allows no .json under
+# Data: res://data/world_ph__art_layer_v2.json is a copy of documentation/art/overworld/placeholder_world_v2/world_ph__art_layer_v2.json (the validator allows no .json under
 # client/assets, and the export needs it under an include filter). Placeholders are replaced later keeping ids, sizes and anchors, so nothing here names a placeholder look.
 class_name WorldArt
 extends RefCounted
 
-const DATA_PATH := "res://data/world_ph__art_layer_v1.json"
+const DATA_PATH := "res://data/world_ph__art_layer_v2.json"
 const DIR := "res://assets/world/placeholder/"
 const T := 64.0                                   # tile_px in the art layer file
 const GROUND_COLUMNS := 8

@@ -26,7 +26,7 @@ func test_autotile_case_matches_the_47_case_index() -> void:
 
 func test_building_body_blocks_and_the_entrance_and_apron_are_walkable() -> void:
 	var t := _scene()
-	assert_bool(t.walkable(Vector2i(46, 50))).is_true()              # the DES entrance tile
+	assert_bool(t.walkable(Vector2i(45, 50))).is_true()              # the DES entrance tile (layout v2)
 	assert_bool(t.walkable(Vector2i(46, 53))).is_true()              # the apron
 	assert_bool(t.walkable(Vector2i(46, 40))).is_true()              # the north loop behind the building
 	for p in [Vector2i(46, 48), Vector2i(40, 43), Vector2i(50, 47)]:

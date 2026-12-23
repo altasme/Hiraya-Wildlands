@@ -53,7 +53,7 @@ The reference is a 55.7 x 31.4 tile overview. Every part of it is kept at its me
 | 5 | Bridge x66-72, y44-46; npc_ph_02 (70,45) | bridge x62-66, y54-56; npc_ph_02 to about (68,55); new east link x73-75 | bridge ends 17 and 24 steps from spawn |
 | 6 | West road diagonal (13,43)-hub | west entry y44-46 and the terrace paths of the left cluster | 02 map |
 | 7 | N spine x47-49 from y25 to the Tamer Center | spine ends at the north loop y40; the loop and lanes run around the Tamer Center | pacing below |
-| 8 | Gate-approach pacing limit <= 40 steps | faithful layout gives 53 steps: raise the limit (about 55) or add an east lane (ART will not add one on its own) | pacing table |
+| 8 | Gate-approach pacing limit <= 40 steps | faithful layout gives 55 steps: raise the limit (about 55) or add an east lane (ART will not add one on its own) | pacing table |
 | 9 | Server `blocked`: 2 cave rectangles on main; DES cover of 99 rectangles | new cover of 161 rectangles for the whole 96 x 70 map (`data/collision_cover_town_v2_proposed.json`), derived from footprints | 06 |
 | 10 | Ambient NPCs not on the map | 9 placeholder characters: their tiles are blocked | 06 |
 | 11 | Cave: the Cave Gate at (45-50, 24) | reference cave entrance at about tiles (65.5-68.8, 37.5-40.8) is drawn as a sealed rock arch; option for DES: make it the real gate (not proposed) | 01 |
