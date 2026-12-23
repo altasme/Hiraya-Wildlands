@@ -489,6 +489,12 @@ func _visit_center(use_potion := false) -> void:
 				potion_beast = str(row.name).trim_prefix("Row_")
 				await _shot("center_with_potion")
 				var hp_before := int((await _beasts()).filter(func(x: Dictionary) -> bool: return str(x.id) == potion_beast)[0].hp)
+				# the screen redraws every second, so the button seen before the awaits above may be gone: find it again, as the player's finger would
+				var prow := world._center.find_child("Row_%s" % potion_beast, true, false) if world._center != null else null
+				pbtn = prow.find_child("Potion", true, false) as Button if prow != null else null
+				if pbtn == null:
+					_check("Potion button still offered after the redraw", false)
+					break
 				pbtn.pressed.emit()
 				await _pause(1.0)
 				var hp_after := int((await _beasts()).filter(func(x: Dictionary) -> bool: return str(x.id) == potion_beast)[0].hp)
@@ -501,6 +507,10 @@ func _visit_center(use_potion := false) -> void:
 	var needed := all_btn != null and not all_btn.disabled
 	if needed:
 		await _shot("center_before_recover")
+		all_btn = world._center.find_child("RecoverAll", true, false) as Button if world._center != null else null      # redrawn during the screenshot wait: take the current button
+		if all_btn == null or all_btn.disabled:
+			_check("Recover all still offered after the redraw", false)
+			return
 		all_btn.pressed.emit()
 		counters.recoveries += 1
 		_event("recovery_started", {})
