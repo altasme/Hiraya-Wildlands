@@ -29,7 +29,7 @@ Overall: **not demo-ready.** No integrated v2 build, no device validation, no hu
 Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation 6, world 5, npc 4+2, validate_world 4, encounter_flow_ws 2, encounter 1, vs1_loop 1. Causes: 24 refused steps at lane tile (24,46), Scout facing, size and habitat assertions.
 
 ## 4. Outstanding approvals (director)
-1. Demo taming path (R-ENG-023; ENG recommends option B, demo-only switch, no ledger or commission). 2. Sandbox payments: not authorised. 3. DD-1 BC economy and DD-3…DD-6: HOLD. 4. DR-8 loaners: HOLD. 5. ART phase credits: none authorised. 6. Handoff migration: not approved. Nothing in this list is assumed approved.
+1. ~~Demo taming path~~ **APPROVED Option B 2026-12-23 (D-DES-080)**, with conditions (off by default, server-side only, VS-1 demo environment only, no BC/BE/payment/ledger/commission/reward, impossible in production; permanent taming economy not decided). 2. Sandbox payments: not authorised. 3. DD-1 BC economy and DD-3…DD-6: HOLD. 4. DR-8 loaners: HOLD. 5. ART phase credits: none authorised. 6. Handoff migration: not approved. Nothing in this list is assumed approved.
 
 ## 5. Risks and inconsistencies found
 | # | Finding | Action |
@@ -46,3 +46,6 @@ Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation
 
 ## 7. Update 2026-12-23 (D-DES-079)
 Objective line, post-battle panel, Tamer Center and signpost wording written (PROPOSED, never approved by the director). Recovery times are marked PROPOSED beside the CLIENT-APPROVED items in `ux/tamer_center_demo_spec.md` §8. ENG has the new routes (`region_ph_01_v2_routes.json`, encounter-free variants). Merge of the v2 data waits for ENG's test update (R-ENG-031); nothing else changed.
+
+## 8. Update 2026-12-23 (D-DES-080)
+R-ENG-023 approved (Option B). The Warden fairness item stays **OPEN**: `warden_fairness_dossier.md` §6 is the authoritative acceptance specification, not evidence. Required: ENG full-loop proof D1 (nine steps, encounters and in-game minutes recorded) plus the negative cases; then human playtest, Android validation and first-session pacing, all still open. The Warden L7 data is not to change without director approval; no economy change to force a pass. ENG also owns R-ENG-031 (44 failing tests).
