@@ -9,7 +9,7 @@ MOD = {"BLD":"mod_building","LMK":"mod_landmark","WAL":"mod_wall","FEN":"mod_fen
 KIND = {"BLD":"building","NPC":"ambient_npc","WTR":"water","PTH":"ground","PAV":"ground","TRE":"vegetation","SHR":"vegetation","FLW":"vegetation"}
 E = []
 mp = os.path.join(root, "documentation/art/town/data/town_manifest_v2.json"); M = json.load(open(mp))
-LAY = "town_v2_proposed"
+LAY = "v2"
 for sec in ("buildings","props","vegetation","ambient_npcs","water","ground_zones"):
     for e in M[sec]:
         c = e["category"]; r = {"id": e["id"], "kind": KIND.get(c, "prop"), "name": e["name"], "layout": LAY, "region": "region_ph_01", "module": MOD[c], "owner": "ART", "status": "PROPOSED",

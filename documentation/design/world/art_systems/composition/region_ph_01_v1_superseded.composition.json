@@ -1,13 +1,13 @@
 {
  "schema": "des_map_composition_v1",
  "region_id": "region_ph_01",
- "layout": "town_v2_proposed",
- "status": "PROPOSED (Town Package v2, DES revised map; nothing applied to data)",
+ "layout": "v1_approved_superseded",
+ "status": "APPROVED layout (96x64 data on main); composition fields PROPOSED",
  "map": {
-  "file": "../../town_v2/region_ph_01_tilemap_town_v2_des_revised.txt",
+  "file": "../../tilemap/region_ph_01_tilemap_v1.txt",
   "size": [
    96,
-   70
+   64
   ],
   "blocked_letters": "#T~C",
   "gate_rect": [
@@ -45,8 +45,8 @@
   {
    "id": "npc_ph_02",
    "tile": [
-    68,
-    55
+    70,
+    45
    ],
    "kind": "npc"
   },
@@ -109,8 +109,8 @@
    "id": "fp_bridge",
    "name": "Footbridge",
    "tile": [
-    64,
-    55
+    69,
+    45
    ],
    "role": "secondary",
    "clear_radius": 2
@@ -141,45 +141,11 @@
    "id": "lm_tamer_center",
    "name": "Tamer Center",
    "tile_box": [
-    39,
-    42,
-    52,
+    44,
+    47,
+    48,
     50
-   ],
-   "registry_ref": "BLD-01"
-  },
-  {
-   "id": "lm_monument",
-   "name": "Crystal monument",
-   "tile_box": [
-    21.8,
-    37.3,
-    26.3,
-    41.8
-   ],
-   "registry_ref": "LMK-01"
-  },
-  {
-   "id": "lm_south_arch",
-   "name": "South arch",
-   "tile_box": [
-    42.5,
-    61.5,
-    49.7,
-    65.8
-   ],
-   "registry_ref": "LMK-02"
-  },
-  {
-   "id": "lm_footbridge",
-   "name": "Footbridge",
-   "tile_box": [
-    61.3,
-    53.5,
-    68,
-    56.8
-   ],
-   "registry_ref": "BLD-15"
+   ]
   },
   {
    "id": "lm_cave_gate",
@@ -189,6 +155,16 @@
     24,
     51,
     25
+   ]
+  },
+  {
+   "id": "lm_bridge",
+   "name": "Footbridge",
+   "tile_box": [
+    66,
+    44,
+    73,
+    47
    ]
   }
  ],
@@ -205,7 +181,7 @@
    ],
    "class": "main",
    "max_steps": 6,
-   "limit_status": "PROPOSED"
+   "limit_status": "PROPOSED (D-DES-073)"
   },
   {
    "id": "tp_spawn_cave_gate",
@@ -218,8 +194,8 @@
     25
    ],
    "class": "main",
-   "max_steps": 56,
-   "limit_status": "PROPOSED (raised from 40, D-DES-075)"
+   "max_steps": 40,
+   "limit_status": "PROPOSED (D-DES-073)"
   },
   {
    "id": "tp_spawn_scout",
@@ -233,7 +209,7 @@
    ],
    "class": "main",
    "max_steps": 30,
-   "limit_status": "PROPOSED"
+   "limit_status": "PROPOSED (D-DES-073)"
   },
   {
    "id": "tp_spawn_bridge_w",
@@ -242,12 +218,12 @@
     51
    ],
    "to": [
-    61,
-    55
+    65,
+    45
    ],
    "class": "main",
    "max_steps": 35,
-   "limit_status": "PROPOSED"
+   "limit_status": "PROPOSED (D-DES-073)"
   },
   {
    "id": "tp_spawn_bridge_e",
@@ -256,24 +232,24 @@
     51
    ],
    "to": [
-    68,
-    55
+    73,
+    45
    ],
    "class": "main",
    "max_steps": 47,
-   "limit_status": "PROPOSED"
+   "limit_status": "PROPOSED (D-DES-073)"
   }
  ],
  "density_zones": [
   {
-   "id": "dz_town",
-   "name": "Town frame (no encounters)",
+   "id": "dz_hub",
+   "name": "Hub (open, no encounters)",
    "rects": [
     [
-     17,
-     37,
-     56,
-     32
+     40,
+     46,
+     16,
+     13
     ]
    ],
    "density": "open"
@@ -286,13 +262,7 @@
      10,
      24,
      30,
-     13
-    ],
-    [
-     10,
-     37,
-     7,
-     32
+     40
     ]
    ],
    "density": "dense",
@@ -306,13 +276,13 @@
      60,
      24,
      28,
-     13
+     20
     ],
     [
-     73,
-     37,
-     15,
-     7
+     60,
+     44,
+     6,
+     3
     ],
     [
      73,
@@ -321,9 +291,9 @@
      3
     ],
     [
-     73,
+     60,
      47,
-     15,
+     28,
      13
     ]
    ],
@@ -354,13 +324,7 @@
      10,
      24,
      30,
-     13
-    ],
-    [
-     10,
-     37,
-     7,
-     32
+     40
     ]
    ]
   },
@@ -373,13 +337,13 @@
      60,
      24,
      28,
-     13
+     20
     ],
     [
-     73,
-     37,
-     15,
-     7
+     60,
+     44,
+     6,
+     3
     ],
     [
      73,
@@ -388,9 +352,9 @@
      3
     ],
     [
-     73,
+     60,
      47,
-     15,
+     28,
      13
     ]
    ]
@@ -411,35 +375,15 @@
  ],
  "safe_spaces": [
   {
-   "id": "ss_town",
+   "id": "ss_hub",
    "rects": [
     [
-     17,
-     37,
-     56,
-     32
+     40,
+     46,
+     16,
+     13
     ]
    ]
   }
- ],
- "registry_overrides": {
-  "NPC-05": {
-   "tile": [
-    60,
-    54
-   ]
-  },
-  "NPC-06": {
-   "tile": [
-    33,
-    60
-   ]
-  },
-  "NPC-09": {
-   "tile": [
-    63,
-    62
-   ]
-  }
- }
+ ]
 }

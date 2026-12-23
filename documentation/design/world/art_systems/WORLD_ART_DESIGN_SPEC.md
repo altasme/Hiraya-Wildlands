@@ -9,11 +9,11 @@ Purpose: remove repeated design decisions and ART production friction. DES suppl
 | WAD | Deliverable | File | State |
 |---|---|---|---|
 | 1 | This specification | `WORLD_ART_DESIGN_SPEC.md` | written |
-| 2 | Map composition schema + instances for the VS-1 region (approved layout; proposed town v2) | `composition/map_composition.schema.json`, `composition/region_ph_01*.composition.json` | working, validated |
+| 2 | Map composition schema + instances for the VS-1 region (current layout v2, superseded v1) | `composition/map_composition.schema.json`, `composition/region_ph_01.composition.json`, `..._v1_superseded...` | working, validated |
 | 3 | Reusable modules (20) and placement rules (12) | `modules/world_modules.json` | working, referenced by the validator |
 | 4 | Standard ART production brief generator + 5 generated briefs | `make_art_brief.py`, `briefs/` | working |
 | 5 | Central world asset registry (215 entries: 204 ART elements, NPCs, POIs, gate, region, 3 habitat zones) | `registry/build_registry.py` → `world_asset_registry.json` | generated, validated |
-| 6 | Automated validation (DES layer) | `des_world_check.py`, `check_all.sh` | 85 checks (approved layout), 324 checks (town v2) |
+| 6 | Automated validation (DES layer) | `des_world_check.py`, `check_all.sh` | 331 checks (layout v2 against `data/`), 70 (superseded v1) |
 | 7 | Biome library (hub, forest, river and lake, cave) | `biomes/biome_library.json` | VS-1 only |
 
 Run everything: `bash documentation/design/world/art_systems/check_all.sh` (stdlib Python, read-only). It complements, and does not replace, ENG's `tools/validate_world` (package and data consistency) and ART's placement validator (R1–R9).
@@ -43,7 +43,7 @@ Each biome carries hooks taken from the approved journey (hub first stop; forest
 
 ## 3. Findings from first use (evidence)
 - Approved 96×64 layout: **85/85 checks pass**, including cover equals blocked tiles exactly and all anchors matching `data/`.
-- Town v2.1 (ART, DES revised map): **324/324 pass** (the 6 D-DES-075 defects were already incorporated by ART).
+- Layout v2 (D-DES-078, data applied on the DES branch): **331/331 pass** against `data/`; the superseded v1 composition still passes 70/70 at map level.
 - The validator **fails** on ART's v2.0 map: it reports the 342 unreachable west-forest tiles (N2) and the 53-step gate approach against the 40-step limit (P1). So it catches the defects found by hand.
 - The Cave Gate step limit (56) is the PROPOSED value of D-DES-075; it is not approved.
 
