@@ -175,6 +175,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0196 — 2026-12-23 — T2 workspace, T3 capture utility and T4 check delivered (director-approved; 0 credits; D-ART-127)
+- **T3** `tools/art_capture.sh`: modes `check` (headless import, removes generated `.import`, runs `validate_assets`; run before every ART asset commit = T4), `shot`, `video` (real Godot Movie Maker under xvfb, software GL, 1920x1080). Exit codes documented in the header. Proven: `check` OK (148 files, 0 errors); `shot` produced a frame. Bug found and fixed while testing: the validator counts generated `.import` files as errors, so `check` cleans them first. ENG to review toolchain compatibility (director condition); it reuses `.tools` Godot and the same cleanup as `tools/art_review.sh`.
+- **T2** `client/src/art_test/` (ART-owned): first scene `atlas_swatch.tscn/.gd` draws the 8 placeholder ground classes x 4 variants next to the town grass in the real engine. Run: `tools/art_capture.sh shot res://src/art_test/atlas_swatch.tscn OUT.png`. Evidence frame: `documentation/art/godot_capability/atlas_swatch_after_2026_12_23.png` (graded atlas, committed `00a2fc2`).
+- **Finding from the real render (for the habitat acceptance):** `riverground` is still much lighter and yellower than `forest` and the town grass; the forest class is closer. Correction candidate (ART-owned PNG colour only; needs director word because the pass was approved as shown): lower riverground L and chroma. NOT changed.
+- Statuses: implemented and tested by ART; ENG toolchain review PENDING; no production scene, script or data touched. T1 (server-free world view) remains open; under the new cross-functional directive ART may build it inside `client/src/art_test/` reusing ENG's data layer, and will tell ENG first.
+
 ### H-ART-0195 — 2026-12-23 — Godot capability proven; capability and dependency report (0 credits; D-ART-126)
 - Director directive: ART and DES work independently in Godot. ART installed the pinned Godot 4.8 (`tools/setup_godot.sh`), imported the project and recorded the REAL town test scene with Movie Maker (genuine engine frames, software GL). Report: `documentation/art/godot_capability/ART_GODOT_CAPABILITY_AND_DEPENDENCY_REPORT_v1.md`; sample frame beside it.
 - Dependencies for ENG (exact): live-world habitat captures need a server-free `world_view` route (T1); live Town v2 (KI-ENG-077); draw-scale. Proposed: ART test-scene folder (T2), capture wrapper (T3). All PROPOSED; ENG owns the code.
