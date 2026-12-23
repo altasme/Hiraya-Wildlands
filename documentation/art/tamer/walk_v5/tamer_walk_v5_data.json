@@ -1,0 +1,56 @@
+{
+ "frame": [
+  96,
+  144
+ ],
+ "pivot_px": [
+  48,
+  128
+ ],
+ "layout": "rows = down, up, left, right; columns = idle x6, walk x8 (frames 0 and 4 are contact poses), stop pose, start pose",
+ "walk_phase_rule": {
+  "phase_per_px": {
+   "down": 0.025,
+   "up": 0.025,
+   "left": 0.015625,
+   "right": 0.015625
+  },
+  "stop_on_contact_frames": [
+   0,
+   4
+  ],
+  "stop_pose_column": 14,
+  "start_pose_column": 15
+ },
+ "foot_slide_metric": {
+  "down": {
+   "ground_px_per_cycle": 40.0,
+   "stance_foot_drift_px": [
+    1.36,
+    1.36
+   ]
+  },
+  "up": {
+   "ground_px_per_cycle": 40.0,
+   "stance_foot_drift_px": [
+    0.55,
+    0.55
+   ]
+  },
+  "left": {
+   "ground_px_per_cycle": 64.0,
+   "stance_foot_drift_px": [
+    0.0,
+    0.0
+   ]
+  },
+  "right": {
+   "ground_px_per_cycle": 64.0,
+   "stance_foot_drift_px": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "right_is": "horizontal mirror of left"
+}
