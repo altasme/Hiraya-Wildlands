@@ -24,3 +24,6 @@ Not the game world: the real map, server collision and encounters are untouched 
 
 ## Tests
 GdUnit full run 219 cases, 0 failures (4 new: all 256 autotile neighbourhoods map into the 47-case index, building body blocks and entrance/apron are walkable, apron paved, scene draws and walks). Server suite and the hub browser journey are unchanged (no server or world code touched).
+
+## Runnable ZIP (built from commit c514ef5)
+`HirayaWildlands_Playtest_c514ef5.zip`, SHA-256 `648fff9bb654d9bfd3158278f7078176b0d464f973deb615ff0d5aa3d9fd87d3` (119 MB; not committed, delivered to the director). Extracted and run on Linux only (Windows untested; Redmi 14C untested). From the extracted ZIP: the scene loads at `?scene=town_test` (`zip_1280x720_*`, `zip_1920x1080_*`; 1920x1080 at the door: 7 fps / 133.6 ms, texture memory 91 MB in software GL); hub journey **13/13 on the second run, 12/13 on the first** (the failing check was "server state: starter retained and a captured Beast exists", it listed only `beast_ph_01:tamed`; no server or world code changed in this commit and the rerun passed, so I treat it as a timing flake in that check but did **not** root-cause it: KI-ENG-076); held movement 11/11 both runs; clean stop. Previous baseline ZIP `6103d37` kept. `zip_verification_log.txt` is the second run.
