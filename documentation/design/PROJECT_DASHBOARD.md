@@ -96,3 +96,12 @@ Three separate states per item (D-DES-085): **defined** = present in data; **int
 | Discovery locations (2) | yes | not demonstrated in a build | no |
 | Tamer Center | exterior, entrance, spec | scene ENG-reported; screen functions not built | no |
 Content is present at document and data level. This is not playtest readiness: the gate needs the D1 build, Godot evidence and human validation.
+
+## 13. D1 server-level evidence review (2026-12-23, D-DES-086) — `playtest/d1_server_evidence_review.md`
+| Level | State |
+|---|---|
+| Document | review written; dossier negative case corrected (L5 to L4) |
+| Automated (server) | ENG evidence 00ae2b9 **reproduced by DES** on main 056537f: 14 tests pass, JSON identical (34/13/29 encounters; 42.2/25.8/56.8 modeled minutes) |
+| Godot | **not reviewed**; client suite and Godot journey not independently run |
+| Human | none; Android none |
+Findings: F1 capsule loop defect (needs director: starter kit 3 to 5, or demo grant, or quest M01); F2 explained (default L5 ordering wins about 50 %, DES expectation was wrong, no change); F3 composition and formation not duplicates (hint text and ENG test change); F4 Pollen Mend vs starter 02 and no wild round cap (needs director). **D1 acceptance: OPEN, no verdict. Warden fairness: OPEN.** Minutes are modeled, not measured; the 60-minute target is at risk.
