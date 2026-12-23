@@ -40,6 +40,15 @@ var trees: Dictionary = {}                         # "x,y" -> true: other cover 
 var cell := START
 var _decals: Array = []                            # [Texture2D, world px centre (Vector2), width px]: seeded ground scatter, built once
 var _next_step_ms := 0.0
+var _anim := ""                                    # review script (animation correction, H-ENG-0104): "" = play by hand, "inplace" | "dirs" | "idle"
+var _clock_ms := 0.0                               # script clock, advances by the frame delta so a fixed-fps movie capture runs at game speed
+var _script: Array = []                            # [dir, count]: hold `dir` for `count` steps; dir "" = stand for `count` ms
+var _script_i := 0
+var _script_left := 0.0
+var _script_dir := ""
+var _preview_phase := 0.0
+var _script_cell := Vector2i(-1, -1)
+var _script_started := false
 var _tex: Dictionary = {}
 var _layers: Dictionary = {}
 var _hud: Label
@@ -56,6 +65,18 @@ static func requested() -> bool:
 	if OS.has_feature("web"):
 		return str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('scene') || ''")) == "town_test"
 	return OS.get_cmdline_user_args().has("--town-test")
+
+## Review script requested (web: &anim=inplace|dirs|idle; desktop: --anim=<name>), or "".
+static func anim_requested() -> String:
+	if OS.has_feature("web"):
+		return str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('anim') || ''"))
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--anim="):
+			return str(a).substr(7)
+	return ""
+
+func _now_ms() -> float:
+	return _clock_ms if _anim != "" else float(Time.get_ticks_msec())
 
 ## The 47-case road autotile number of a cell: 8-neighbour bitmask, a diagonal counts only when both its cardinal neighbours are set (ART's e1_lib.canon).
 static func autotile_case(paved: Callable, x: int, y: int) -> int:
@@ -91,6 +112,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	clip_contents = true
 	art = WorldArt.load_default()
+	_anim = anim_requested()
 	if not _load_data():
 		push_error("town test: data missing")
 		return
@@ -230,6 +252,47 @@ func _two_channel(n: FastNoiseLite) -> Image:
 			out.set_pixel(x, y, Color(a.get_pixel(x, y).r, b.get_pixel(x, y).r, 0.0, 1.0))
 	return out
 
+## Scripted review input. "dirs": every supported direction, turning while held and stopping between legs; "idle": idle, walk, stop, idle; "inplace": the walk cycle in place, close up,
+## one direction at a time at the live step cadence (one tile per STEP_MS) then the idle pose.
+func _run_script(dt: float) -> void:
+	if _anim == "inplace":
+		_preview_phase += dt
+		var seg := 3.0                                   # seconds per direction: 2 s walking, 1 s idle
+		var i := int(_preview_phase / seg) % 4
+		var within := fmod(_preview_phase, seg)
+		art.tamer_preview(["down", "left", "up", "right"][i], within < 2.0, dt)
+		return
+	if _script.is_empty():
+		_script = [["", 1200], ["right", 4], ["", 1500], ["down", 3], ["", 1500]] if _anim == "idle" else [
+			["", 600], ["right", 5], ["", 500], ["down", 2], ["", 500], ["left", 8], ["", 500], ["up", 4], ["", 500], ["right", 6], ["", 500], ["down", 3], ["", 800],
+			["up", 3], ["left", 2], ["down", 1], ["right", 2], ["up", 1], ["", 1000]]          # last legs: direction changes while a key is held down
+		_script_left = -1.0
+	if _script_i >= _script.size():
+		_script_dir = ""
+		return
+	var leg: Array = _script[_script_i]
+	if str(leg[0]) == "":
+		_script_dir = ""
+		if _script_left < 0.0:
+			_script_left = float(leg[1])
+		_script_left -= dt * 1000.0
+		if _script_left <= 0.0:
+			_script_i += 1
+			_script_left = -1.0
+	else:
+		_script_dir = str(leg[0])
+		if _script_left < 0.0:
+			_script_left = float(leg[1])
+		if cell != _script_cell:
+			_script_cell = cell
+			if _script_started:
+				_script_left -= 1.0
+		_script_started = true
+		if _script_left <= 0.0:
+			_script_i += 1
+			_script_left = -1.0
+			_script_started = false
+
 func _unhandled_key_input(e: InputEvent) -> void:
 	var k := e as InputEventKey
 	if k == null or not k.pressed or k.echo:
@@ -241,13 +304,18 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_V: _view_17x9 = not _view_17x9                     # ART's review view: 17 x 9 tiles visible
 
 func _held() -> String:
+	if _anim != "":
+		return _script_dir
 	for key in KEYS:
 		if Input.is_key_pressed(key):
 			return KEYS[key]
 	return ""
 
 func _process(dt: float) -> void:
-	var now := float(Time.get_ticks_msec())
+	if _anim != "":
+		_clock_ms += dt * 1000.0
+		_run_script(dt)
+	var now := _now_ms()
 	_frame_ms = lerpf(_frame_ms, dt * 1000.0, 0.1)
 	var dir := _held()
 	art.set_input(dir, int(now))
@@ -257,7 +325,7 @@ func _process(dt: float) -> void:
 			cell = to
 			_next_step_ms = now + STEP_MS
 	art.tamer_update(cell, now)
-	_tile = clampf(floorf(minf(size.x / 17.0, size.y / 9.0)), 24.0, 160.0) if _view_17x9 else clampf(roundf(size.y / 11.25), 40.0, 160.0)
+	_tile = 224.0 if _anim == "inplace" else clampf(floorf(minf(size.x / 17.0, size.y / 9.0)), 24.0, 160.0) if _view_17x9 else clampf(roundf(size.y / 11.25), 40.0, 160.0)
 	var s := _tile / T
 	var fp := art.tamer_pos()
 	_origin = (fp + Vector2(0.5, 0.5)) * T - size * 0.5 / s
@@ -268,7 +336,7 @@ func _process(dt: float) -> void:
 		if l is _Layer:
 			l.queue_redraw()
 	_hud.visible = _hud_on
-	_hud.text = "TAMER CENTER TEST SCENE (review, not the game)   tile %d,%d   %d fps  %.1f ms  tex %.0f MB  draws %d\n%s" % [cell.x, cell.y, Engine.get_frames_per_second(), _frame_ms, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), "Arrows/WASD walk   C collision   O overhead layer   V 17x9 view   H hide this text"]
+	_hud.text = "TAMER CENTER TEST SCENE (review, not the game)   tile %d,%d   %d fps  %.1f ms  tex %.0f MB  draws %d\n%s" % [cell.x, cell.y, Engine.get_frames_per_second(), _frame_ms, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), ("pose: " + art.tamer_pose() + ("   [review script: %s]" % _anim if _anim != "" else "")) if _anim != "" else "Arrows/WASD walk   C collision   O overhead layer   V 17x9 view   H hide this text"]
 
 func _to_screen(world_px: Vector2) -> Vector2:
 	return (world_px - _origin) * (_tile / T)
@@ -311,7 +379,7 @@ func _paint_sorted(c: CanvasItem) -> void:
 			"base": _draw_layer(c, "base_graded", OFFSETS.base)
 			"sign": _draw_layer(c, "sign", SIGN_OFFSET)
 			"fringe": _draw_layer(c, "fringe", OFFSETS.fringe)
-			"tamer": art.tamer_draw(c, _origin, _tile / T, float(Time.get_ticks_msec()))
+			"tamer": art.tamer_draw(c, _origin, _tile / T, _now_ms())
 			"lamp":
 				var t: Texture2D = _tex["lamp"]
 				var sc := LAMP_TILES_TALL * T / t.get_size().y
