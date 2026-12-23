@@ -234,7 +234,7 @@ func _step_to(t: Vector2i) -> String:
 	for attempt in 3:
 		if r != "stalled":
 			break
-		_event("step_retry", {"to": str(t), "at": str(world.pos), "locked": world._locked(), "stepping": world._stepping})
+		_event("step_retry", {"to": str(t), "at": str(world.pos), "locked": world._locked(), "stepping": world._stepping, "battle": world._battle != null, "result": world._result != null, "collection": world._collection != null, "center": world._center != null, "flow_screen": world.flow != null and world.flow.screen != null})
 		await _pause(1.0)
 		r = await _step_once(t)
 	return r
@@ -515,9 +515,15 @@ func _visit_center(use_potion := false) -> void:
 		if world._center != null and world._center.find_child("AllHealthy", true, false) == null:
 			await _wait(func() -> bool: return world._center == null or world._center.find_child("AllHealthy", true, false) != null, 20.0)
 		_check("the screen says the Beasts are healthy", world._center == null or world._center.find_child("AllHealthy", true, false) != null)
-	if world._center != null:
-		(world._center.find_child("Close", true, false) as Button).pressed.emit()
-	await _wait(func() -> bool: return world._center == null, 3.0)
+	# Close like a player: press it again if the screen was rebuilding (after a potion the rows are redrawn) and the first press hit a button that was going away.
+	for _try in 5:
+		if world._center == null:
+			break
+		var close_btn := world._center.find_child("Close", true, false) as Button
+		if close_btn != null and not close_btn.is_queued_for_deletion():
+			close_btn.pressed.emit()
+		await _wait(func() -> bool: return world._center == null, 2.0)
+	_check("the Tamer Center screen closes", world._center == null)
 
 ## Polls an async predicate every second until it is true or the time is up.
 func _wait_async(cond: Callable, seconds: float) -> bool:
