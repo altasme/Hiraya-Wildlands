@@ -170,6 +170,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0183 — 2026-12-23 — HOLD on animation production; ART review protocol for ENG's Godot walk evidence (0 credits)
+- Director: v5 artwork stays accepted; no further animation production, no credits. ART's job is now to review ENG's Godot integration of `world_ph__tamer_sheet_v3.png` when evidence lands (checked origin/main at this entry: no ENG integration or capture yet; no reference to the v3 sheet in `client/src`).
+- Review checklist (each item scored PASS / FAIL, tagged ARTWORK or PLAYBACK/INTEGRATION defect): (1) all four directions at normal speed; (2) front/back knee articulation and alternating legs; (3) side-view foot planting and arm swing; (4) direction changes without an unnatural animation restart (phase should carry over or restart on a contact pose, no pop); (5) idle to walk to stop to idle, stop on a contact frame, stop and start poses shown; (6) continuous movement looks natural (cadence against speed, no skating, no bounce pops, no timing hitch at tile boundaries).
+- Rules: playback defects go to ENG on R-ART-069 with the frame or timestamp; accepted artwork is reopened only with a demonstrated issue in the running game. Walking-animation issue remains OPEN until the integrated result passes ART visual review.
+- Not done: the review itself (no evidence yet).
+
 ### H-ART-0182 — 2026-12-23 — Tamer walk v5 front/back frame review ACCEPTED by the director; released to ENG (0 credits; D-ART-115)
 - DIRECTOR-APPROVED: v5 front/back frames. Side-view v4 frames stay unchanged (verified byte-identical in H-ART-0181). No further generation or credits authorised.
 - Preserved (do not edit; change only by a new versioned file): `client/assets/world/placeholder/world_ph__tamer_sheet_v3.png` (SHA-256 `d46508d8cd0563ee24ae7e4161bbe76b9185c39b5ec986d48761d7158ad984dd`), `documentation/art/tamer/walk_v5/tamer_sheet_v5_knees.png` (identical bytes), generator `make_tamer_walk_v5_knees.py`, v4 sheet and generator.
