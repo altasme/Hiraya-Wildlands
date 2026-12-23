@@ -13,7 +13,7 @@ Images: `images/p6_navigation_overlay.png` (walkable, blocked, doors, interactio
 
 ## 2. Validation by ART (a geometry check, not DES validation)
 
-- Walkable tiles in the frame: 592; unreachable from spawn: **0**.
+- Walkable tiles in the frame: 588; unreachable from spawn: **0**.
 - Doors reachable: **15 of 15** (interaction tiles below).
 - Repairs applied beyond the reference-read floor (20): door gap ('BLD-02', 30, 49, 2); door gap ('BLD-03', 22, 51, 2); door gap ('BLD-04', 33, 54, 1); door gap ('BLD-05', 23, 57, 1); door gap ('BLD-06', 32, 59, 1); door gap ('BLD-09', 57, 48, 2); door gap ('BLD-11', 56, 60, 2); door gap ('BLD-13', 69, 62, 1); sealed (2, 18, 54); sealed (4, 18, 60); sealed (4, 20, 40); linked (2, 22, 51, 1); linked (2, 30, 49, 1); sealed (3, 50, 65); linked (10, 55, 65, 1); linked (2, 56, 60, 2); linked (2, 57, 48, 2); sealed (1, 60, 62); linked (14, 63, 62, 1); sealed (3, 71, 60)
 - Collision cover: 161 rectangles for the whole map.
@@ -22,8 +22,8 @@ Images: `images/p6_navigation_overlay.png` (walkable, blocked, doors, interactio
 
 | Route (from spawn (48,51)) | Tile | Steps | DES limit | Result |
 |---|---|---|---|---|
-| spawn -> Tamer Center entrance (46,50) | (46, 50) | 3 | 6 | pass |
-| spawn -> Cave Gate approach (47,25) | (47, 25) | 53 | 40 | **fails** |
+| spawn -> Tamer Center entrance (45,50) | (45, 50) | 4 | 6 | pass |
+| spawn -> Cave Gate approach (47,25) | (47, 25) | 55 | 40 | **fails** |
 | spawn -> Scout (28,51) | (28, 51) | 26 | 30 | pass |
 | spawn -> bridge west end (61,55) | (61, 55) | 17 | 35 | pass |
 | spawn -> bridge east end (68,55) | (68, 55) | 24 | 47 | pass |
@@ -75,4 +75,4 @@ Draw order by sorting origin y ascending, ties by x (placement standard R1-R9). 
 
 ## 7. Camera visibility (17 x 9 tiles, centred on every walkable tile)
 
-592 windows: sorted objects in view min 6, mean 21.5, p95 34, **max 39** (trees, props, buildings, NPCs; ground cells excluded). Plus 17 x 9 ground cells with up to 3 overlays each.
+588 windows: sorted objects in view min 6, mean 21.5, p95 34, **max 39** (trees, props, buildings, NPCs; ground cells excluded). Plus 17 x 9 ground cells with up to 3 overlays each.

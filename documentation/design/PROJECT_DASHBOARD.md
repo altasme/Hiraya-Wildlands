@@ -1,6 +1,6 @@
 # HIRAYA WILDLANDS: consolidated project dashboard (DES coordination)
 
-Owner: DES. Updated 2026-12-23 (D-DES-078, H-DES-0088). Sources: the three handoff files, `decisions.md`, `decision_register.md`, `dependency_register.md`, `ENG_PLAYABLE_DEMO_ROUTE_v1.md`, test runs listed below. **Status words:** approved · in progress · implemented (written, not proven) · tested (named test passed) · blocked. A document or a commit is never "complete" by itself.
+Owner: DES. Updated 2026-12-23 (D-DES-079, H-DES-0089). Sources: the three handoff files, `decisions.md`, `decision_register.md`, `dependency_register.md`, `ENG_PLAYABLE_DEMO_ROUTE_v1.md`, test runs listed below. **Status words:** approved · in progress · implemented (written, not proven) · tested (named test passed) · blocked. A document or a commit is never "complete" by itself.
 
 ## 1. VS-1 content gate (mandatory) and how far each item is proven
 | Gate item | Document-level | Automated test | Godot / browser integration | Human playtest |
@@ -14,7 +14,7 @@ Overall: **not demo-ready.** No integrated v2 build, no device validation, no hu
 ## 2. Work by department
 | Dept | Completed (evidence) | In progress | Pending | Blocked |
 |---|---|---|---|---|
-| DES | tested: 331-check validator, rules-level collision proof; implemented: layout v2 data on branch, Tamer Center demo spec, art systems (spec, registry, briefs), routes file | merge of v2 data into main (needs ENG test update) | wording for objective line and post-battle panel (ENG ask 3); Warden fairness answer (ENG ask 2); update docs that still quote 96x64 distances | none by itself |
+| DES | tested: 331-check validator, rules-level collision proof; implemented: layout v2 data on branch, Tamer Center demo spec, art systems (spec, registry, briefs), routes file | merge of v2 data into main (needs ENG test update) | wording for objective line and post-battle panel (done: `text/prototype_strings_v1.json` ui.objective.*, ui.result.*, ui.tc.*, 100 strings, PROPOSED); Warden fairness dossier (done, simulation level); update docs that still quote 96x64 distances | none by itself |
 | ENG | tested: world package G1/G2 on the hub, journey 13/13 on 96x64, 483-test suite on main | demo route D1-D6 | D3 Tamer Center interaction (spec now delivered), D4 land v2 data (see below), D5 journey to gate and Hollow | taming path (director), Warden fairness proof (DES+ENG), Tamer relocation rule KI-ENG-072 |
 | ART | approved baseline Town Package v2; Tamer Center layers and lamps staged | Tamer Center Godot scene with ENG; paints the west lane | Phase B on hold, no credits | credits for further phases (director) |
 
@@ -29,13 +29,13 @@ Overall: **not demo-ready.** No integrated v2 build, no device validation, no hu
 Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation 6, world 5, npc 4+2, validate_world 4, encounter_flow_ws 2, encounter 1, vs1_loop 1. Causes: 24 refused steps at lane tile (24,46), Scout facing, size and habitat assertions.
 
 ## 4. Outstanding approvals (director)
-1. Demo taming path (R-ENG-023; ENG recommends option B, demo-only switch, no ledger or commission). 2. Sandbox payments: not authorised. 3. DD-1 BC economy and DD-3…DD-6: HOLD. 4. DR-8 loaners: HOLD. 5. ART phase credits: none authorised. 6. Handoff migration: not approved. Nothing in this list is assumed approved.
+1. ~~Demo taming path~~ **APPROVED Option B 2026-12-23 (D-DES-080)**, with conditions (off by default, server-side only, VS-1 demo environment only, no BC/BE/payment/ledger/commission/reward, impossible in production; permanent taming economy not decided). 2. Sandbox payments: not authorised. 3. DD-1 BC economy and DD-3…DD-6: HOLD. 4. DR-8 loaners: HOLD. 5. ART phase credits: none authorised. 6. Handoff migration: not approved. Nothing in this list is assumed approved.
 
 ## 5. Risks and inconsistencies found
 | # | Finding | Action |
 |---|---|---|
-| 1 | Forest is 32 steps and river 29 steps from spawn (documents still say 8 and 12 tiles) | requirement change R1, docs to update; first-session pacing to be checked in a human playtest |
-| 2 | Warden fight: fresh starter L2 vs Warden three L7 with no proven leveling path in the build | ENG full-loop test; DES owns fix (levels, stats, rewards) if it fails |
+| 1 | Forest is 32 steps and river 30 steps from spawn (earlier documents said 8 and 12 tiles) | **documented and walked through the real world service** (`world/v2_distances_and_play_tests.md` (on the DES branch; lands on main with the v2 data)); human pacing still to be checked |
+| 2 | Warden fight: fair in simulation (L7 team: 50 % mean, a winning formation for every tested team) but needs three battle-ready Beasts and a taming path; **not demonstrated in the build** | `warden_fairness_dossier.md`; ENG full-loop test D1 with the acceptance test in dossier §6; DES owns the fix if it fails |
 | 3 | ENG documents refer to entrance (46,50) | updated to (45,50) in `tamer_center_demo_spec.md`; ENG to follow |
 | 4 | `design/world/vs1_region.md` and tilemap v1 describe 96x64 | superseded notes added; v1 kept as archive |
 | 5 | Ambient NPC tiles are blocked on the server cover (9 tiles) while ART's registry says art-layer only | DES decision: blocked, as ART's design lists |
@@ -43,3 +43,9 @@ Failing groups on the v2 data: encounter_persistence 12, onboarding 7, formation
 
 ## 6. Test log (this session, 2026-12-23)
 `npm run validate:data` 65 files 0 errors 5 warnings (before and after the data change). `check_all.sh` 331/331 and 70/70. `checkStep` over 26 548 neighbour pairs, 0 mismatches. Full vitest with Postgres 16 on v2 data: failures as in section 3; on main (96x64) last known 483 pass. Human playtest: none. Device validation: none.
+
+## 7. Update 2026-12-23 (D-DES-079)
+Objective line, post-battle panel, Tamer Center and signpost wording written (PROPOSED, never approved by the director). Recovery times are marked PROPOSED beside the CLIENT-APPROVED items in `ux/tamer_center_demo_spec.md` §8. ENG has the new routes (`region_ph_01_v2_routes.json`, encounter-free variants). Merge of the v2 data waits for ENG's test update (R-ENG-031); nothing else changed.
+
+## 8. Update 2026-12-23 (D-DES-080)
+R-ENG-023 approved (Option B). The Warden fairness item stays **OPEN**: `warden_fairness_dossier.md` §6 is the authoritative acceptance specification, not evidence. Required: ENG full-loop proof D1 (nine steps, encounters and in-game minutes recorded) plus the negative cases; then human playtest, Android validation and first-session pacing, all still open. The Warden L7 data is not to change without director approval; no economy change to force a pass. ENG also owns R-ENG-031 (44 failing tests).

@@ -135,9 +135,13 @@
    50.0
   ],
   "des_entrance_tile": [
-   46,
+   45,
    50
   ],
-  "note": "door centre sits ~1.0 tile west of the DES entrance tile (46,50): see register AD-19"
+  "note": "entrance moved to (45,50) by DES layout v2 (commit 09f6844, AD-19 option A); the door centre (tile x 45.4 to 45.5) now sits in the entrance tile",
+  "entrance_tile": [
+   45,
+   50
+  ]
  }
 }
