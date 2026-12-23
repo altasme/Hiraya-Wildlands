@@ -16,13 +16,17 @@ export const SPAWN: [number, number] = [48, 51];
 const DIR: Record<string, [number, number]> = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
 export class World {
   clock = Date.parse("2026-12-23T00:00:00Z");
-  svc: WorldService; pool: pg.Pool; n = 0; client: pg.Client;
+  svc: WorldService; pool: pg.Pool; n = 0; client: pg.Client; seedNo: number;
   constructor(url: string, client: pg.Client, seed = 7) {
-    this.client = client;
+    this.client = client; this.seedNo = seed;
     this.pool = new pg.Pool({ connectionString: url, max: 4 }); this.pool.on("error", () => undefined); this.pool.on("connect", (c) => void c.query("SET ROLE hiraya_app"));
     const combat = loadCombatData(DATA_DIR), world = loadWorldData(DATA_DIR);
     const battles = new BattleService({ pool: this.pool, data: combat, now: () => new Date(this.clock), onEnd: (c, e) => this.svc.onBattleEnd(c, e) });
-    this.svc = new WorldService({ pool: this.pool, world, combat, battles, now: () => new Date(this.clock), newSeed: () => seed });
+    this.svc = new WorldService({ pool: this.pool, world, combat, battles, now: () => new Date(this.clock), newSeed: () => this.seedNo });
+  }
+  /** Next encounter seed: call before creating a Tamer to vary the encounter stream (default is one fixed seed per World). */
+  reseed(n: number) {
+    this.seedNo = n;
   }
   async close() { await this.pool.end(); }
   /** A fresh Tamer at (x,y) with the given Beasts [species, level] already tamed (default: one L10 beast_ph_01 so encounters can start). */

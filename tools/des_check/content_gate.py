@@ -82,6 +82,24 @@ for hab in habs:
 # Tamer Center: entrance walkable, footprint blocked (layout v2: footprint x39-51,y42-49, entrance 45,50)
 chk((45, 50) in seen and (45, 50) not in zone, "Tamer Center entrance (45,50) reachable, outside habitats")
 chk(all((x, y) in blocked for x in range(40, 51) for y in range(43, 49)), "Tamer Center footprint core is blocked")
+# progression and encounter configuration (data level; the rules themselves are ENG code, tested by the server suite)
+ob = json.load(open(D("onboarding", "onboarding_vs1.json"))); P = json.load(open(D("combat", "params.json")))
+gf, eb = ob["guided_fight"], ob["early_band"]
+forest = habs.get(gf["habitat"]); chk(forest is not None, "guided fight habitat exists")
+for st, foe in gf["by_starter"].items():
+    chk(st in beasts and foe in beasts and st != foe, f"guided fight: starter {st} faces a different Beast {foe}")
+    chk(foe in [s["beast"] for s in forest["species"]], f"guided foe {foe} lives in {gf['habitat']}")
+chk(set(gf["by_starter"]) == {b for b in beasts if beasts[b]["starter"]}, "guided fight defined for exactly the 3 starters")
+chk(eb["level_min"] <= eb["level_max"] <= 3 and eb["encounters"] == 6, "early band: first 6 wild encounters at L2-3 (approved DD-2)")
+expn = lambda lv: P["exp_to_next"]["base"] + P["exp_to_next"]["per_level_squared"] * lv * lv
+cum = lambda lv: sum(expn(l) for l in range(1, lv))
+chk(cum(7) == 666 and cum(8) == 980, f"EXP table: cumulative to L7 = 666 and L8 = 980 (found {cum(7)}, {cum(8)})")
+chk(P["card_slots"] == 4 and P["active_slots"] == 3 and P["level_cap"] >= 12, "party and card slot parameters present (3 active, 4 card slots)")
+for h in habs.values():
+    lo, hi = h["level_range"]; chk(1 <= lo <= hi <= P["level_cap"], f"{h['id']} level range within the cap")
+    chk(sum(h["rarity_weights"].values()) > 0 and h["base_chance_percent"] > 0, f"{h['id']} has positive encounter chance and rarity weights")
+chk(max(h["level_range"][1] for h in habs.values() if h["id"] == "hab_dense_forest") <= 7, "forest wild Beasts stay at or below the Warden level 7 (approved DD-2)")
+chk(all(p["outcome"]["level"] <= P["level_cap"] for p in pois.values()), "discovery location levels within the cap")
 # starter kits (approved separation)
 kit = json.load(open(D("economy", "starter_kit.json"))); q_ = {i["item_id"]: i["qty"] for i in kit["items"]}
 chk(q_ == {"item_essence_capsule": 3, "item_healing_potion": 1} and kit["grant_id"] == "starter_kit_v1", "production starter kit unchanged: 3 capsules + 1 potion, starter_kit_v1")

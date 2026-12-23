@@ -144,3 +144,6 @@ Director's boundaries recorded (D-DES-089): production starter kit stays 3 + 1 a
 
 ## 19. DES world acceptance walks (2026-12-23, D-DES-093)
 `tools/des_check/des_check.sh --walk`: 20 checks through the real WorldService on layout v2 (13 routes, Tamer Center, row 41, gate, NPC occupancy, edge and water, no town encounters) all PASS. Level: automated server. The Godot-level equivalents stay in Part D of the observation sheet and are not filled.
+
+## 20. DES automation status (2026-12-23, D-DES-095)
+`tools/des_check/des_check.sh --walk`: validators, DES world checks (331 + 70), content gate 120 checks (data), world walks 20 and encounter regression 4 (server). Acceptance matrix: Godot column **not evidenced for all of D1–D10**. Warden: simulation shows the blocked team winning 100 % in one formation under every engine profile; the bot failure is most likely play, pending ENG's trace. No value changed; lock active.
