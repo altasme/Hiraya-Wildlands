@@ -87,3 +87,19 @@ func test_touch_targets_meet_the_minimum() -> void:
 	var s := await _screen(RecoveryMock.scenario("mixed"))
 	for b in s.find_children("*", "Button", true, false):
 		assert_float((b as Button).custom_minimum_size.y).is_greater_equal(UiScale.MIN_BUTTON_H)
+
+func test_party_and_potion_actions_of_the_production_screen_are_kept() -> void:
+	var m := RecoveryMock.scenario("mixed")
+	var s := await _screen(m)
+	var asked: Array = []
+	s.party_requested.connect(func() -> void: asked.append(1))
+	(s.find_child("Party", true, false) as Button).pressed.emit()
+	assert_array(asked).is_equal([1])
+	assert_int(s.find_children("Potion", "Button", true, false).size()).is_equal(2)      # the two damaged Beasts, not the fainted or healthy ones
+	(s.find_children("Potion", "Button", true, false)[0] as Button).pressed.emit()
+	await _settle()
+	assert_str((s.find_child("Toast", true, false) as Label).text).is_equal("Healing Potion used: HP 31 to 52.")
+	assert_int(m.potions).is_equal(0)
+	assert_int(s.find_children("Potion", "Button", true, false).size()).is_equal(0)       # none left
+	assert_str((s.find_child("Times", true, false) as Label).text).contains("00:30").contains("02:00")
+	assert_str((s.find_child("Candy", true, false) as Label).text).is_equal("Beast Candy: purchases are not available yet.")

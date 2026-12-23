@@ -76,6 +76,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-23 (D-DES-099, H-DES-0107) Recovery integration handoff in `documentation/design/ux/recovery_integration_handoff.md`: prototype now keeps your Party and Potion actions; options A (reuse `RecoverySummary.build`) or B (reuse the screen); no server change. Please pick one. Scout assessment: no change proposed.**
 - **2026-12-23 (D-DES-098, H-DES-0106) `tools/des_check/scout_sight.test.ts`: independent oracle for `inSight` (16 tests, all pass, also in `npx vitest run`). Info only; tell DES if the sight rule changes.**
 - **2026-12-23 (D-DES-097, H-DES-0105) Standalone Tamer Center recovery summary prototype in `client/src/recovery/` (mock service; `source` accepts ApiClient). Not wired; your `tamer_center_screen.gd` untouched. Please decide adopt-layout vs keep yours. Missing decisions listed in D-DES-097. Client suite 261/0.**
 - **2026-12-23 (D-DES-096, H-DES-0104) DES added `client/src/ui/hint_card.gd` (approved Warden hint, shown once, dismissible, non-blocking) with 4 tests; not wired. Please wire it at the Warden confirmation view and decide where `seen` persists. Client suite 249/0 failures.**

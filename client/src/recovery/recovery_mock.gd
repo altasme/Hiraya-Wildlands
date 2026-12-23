@@ -41,6 +41,24 @@ func _view() -> Dictionary:
 		out.append(c)
 	return {"beasts": out, "items": [{"itemId": "item_healing_potion", "name": "Healing Potion", "qty": potions}], "bc": 0, "times": times.duplicate()}
 
+## Mirrors POST /items/use for the Healing Potion. FIXTURE: heals heal_percent of max HP (ENG's test fixture value 50), consumes one potion; real values are the server's.
+var heal_percent := 50
+func use_item(beast_id: String, item_id: String) -> Dictionary:
+	calls.append("POST /items/use %s %s" % [beast_id, item_id])
+	if offline:
+		return {"ok": false, "code": "network"}
+	if in_battle:
+		return {"ok": false, "code": "in_battle"}
+	for b in beasts:
+		if b.beastId == beast_id and item_id == "item_healing_potion" and potions > 0 and b.state == "damaged":
+			var before: int = b.hp
+			b.hp = mini(int(b.maxHp), before + int(b.maxHp) * heal_percent / 100)
+			if b.hp >= b.maxHp:
+				b.state = "healthy"
+			potions -= 1
+			return {"ok": true, "data": {"used": {"hpBefore": before, "hpAfter": b.hp}}}
+	return {"ok": false, "code": "invalid"}
+
 func advance(seconds: int) -> void:
 	for b in beasts:
 		if b.state == "recovering":

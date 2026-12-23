@@ -6,6 +6,9 @@ class_name RecoverySummaryScreen
 extends Control
 
 signal closed
+signal party_requested          # the production Party screen is ENG's; the prototype only raises the request (parity with TamerCenterScreen)
+
+const POTION_ID := "item_healing_potion"
 
 var source: Object
 var center: Dictionary = {}
@@ -81,6 +84,21 @@ func recover(ids: Array, all := false) -> void:
 		toast = "Finish your battle first." if code == "in_battle" else ("Can't reach the game. Recovery keeps running." if code == "network" else "Something went wrong. Try again.")
 	await reload()
 
+func use_potion(beast_id: String) -> void:
+	var r: Dictionary = await source.use_item(beast_id, POTION_ID)
+	if r.ok:
+		var u: Dictionary = r.data.get("used", {})
+		toast = "Healing Potion used: HP %d to %d." % [int(u.get("hpBefore", 0)), int(u.get("hpAfter", 0))]
+	else:
+		toast = "Finish your battle first." if str(r.get("code", "")) == "in_battle" else "Something went wrong. Try again."
+	await reload()
+
+func _potions() -> int:
+	for i: Dictionary in center.get("items", []):
+		if str(i.get("itemId", "")) == POTION_ID:
+			return int(i.get("qty", 0))
+	return 0
+
 func _label(text: String, size: int, parent: Node, node_name: String) -> Label:
 	var l := Label.new()
 	l.name = node_name
@@ -118,6 +136,7 @@ func _render() -> void:
 	var head := HBoxContainer.new()
 	_root.add_child(head)
 	_label("Tamer Center", ui.text_px() + 8, head, "Title").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button("Party", head, "Party", func() -> void: party_requested.emit())
 	_button("Close (Esc)", head, "Close", func() -> void: closed.emit())
 	if center.is_empty():
 		_label(toast if toast != "" else "Loading...", ui.text_px(), _root, "Loading")
@@ -145,6 +164,11 @@ func _render() -> void:
 		RecoverySummary.A_LEAVE: primary = _button("Back to the world", side, "Primary", func() -> void: closed.emit())
 	if toast != "":
 		_label(toast, ui.text_px(), side, "Toast")
+	var times: Dictionary = center.get("times", {})
+	if times.has("damagedSeconds"):          # read from the server, never hard-coded here
+		_label("Recovery takes %s for a damaged Beast and %s for a fainted one." % [RecoverySummary.clock(int(times.damagedSeconds)), RecoverySummary.clock(int(times.faintedSeconds))], ui.small_px(), side, "Times")
+	_label("Healing Potions: %d" % _potions(), ui.small_px(), side, "Potions")
+	_label("Beast Candy: purchases are not available yet.", ui.small_px(), side, "Candy")
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -178,5 +202,8 @@ func _render() -> void:
 		if str(b.get("state", "")) in ["damaged", "fainted"]:
 			var rb := _button("Recover", row, "Recover", recover.bind([str(b.get("beastId", ""))]))
 			rb.custom_minimum_size.x = ui.tap_px() * 1.8
+			if _potions() > 0 and str(b.get("state", "")) == "damaged":
+				var pb := _button("Potion", row, "Potion", use_potion.bind(str(b.get("beastId", ""))))
+				pb.custom_minimum_size.x = ui.tap_px() * 1.8
 	if primary != null and not primary.disabled:
 		primary.grab_focus()

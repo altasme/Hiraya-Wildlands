@@ -457,6 +457,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0107 — 2026-12-23 — HANDOFF: recovery integration handoff and Scout assessment (D-DES-099)
+- **Files:** `documentation/design/ux/recovery_integration_handoff.md`, `documentation/design/world/scout_sightcone_assessment.md`; prototype now has Party, Potion, times, potion count and Candy (`client/src/recovery/recovery_summary_screen.gd`, `recovery_mock.gd`, `client/test/recovery_summary_test.gd`).
+- **Tested:** GdUnit4 2026-12-23: recovery suite 8 of 8; full client suite 264 cases, 0 errors, 0 failures on main edcc114 plus this change. BFS and cone figures reproduced from data. **Untested:** integration, Godot view, human, Android.
+- **Needed:** ENG: choose adoption option A or B. Director: approve banner text/placement, answer Scout 'optional' wording and rematch rule.
+
 ### H-DES-0106 — 2026-12-23 — HANDOFF: Scout sight-cone fixture (D-DES-098)
 - **Files:** `tools/des_check/scout_sight.test.ts`; `des_check.sh --walk` and the D3 matrix row now include it. **Tested:** 16 of 16 pass (no database needed), typecheck clean. **Finding:** real Scout cone 10 of 17 tiles seen (cover hides 7); recorded as a design question, not changed. **Untested:** the Godot cone, human feel, patrolling NPCs (none in VS-1), the cone tile preview in the client (not built). **Needed:** none from ENG; if `inSight` changes, tell DES.
 
