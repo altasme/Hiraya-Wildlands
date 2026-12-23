@@ -17,6 +17,7 @@
     "defend_percent",
     "flee_percent",
     "wild_two_chance_percent",
+    "wild_round_cap",
     "capture_min",
     "capture_max",
     "collection_cap",
@@ -72,6 +73,9 @@
     },
     "wild_two_chance_percent": {
       "$ref": "common.schema.json#/$defs/percent"
+    },
+    "wild_round_cap": {
+      "$ref": "common.schema.json#/$defs/positive_int"
     },
     "capture_min": {
       "$ref": "common.schema.json#/$defs/percent"

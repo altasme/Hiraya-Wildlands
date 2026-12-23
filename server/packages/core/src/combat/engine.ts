@@ -336,7 +336,11 @@ function finishTurn(s: BattleState, a: Unit, data: CombatData, ev: BattleEvent[]
 
 function advance(s: BattleState, data: CombatData, rng: Rng, ev: BattleEvent[]): void {
   for (let guard = 0; guard < 10_000 && !s.result && s.current === null; guard++) {
-    if (s.orderIndex >= s.order.length) { startRound(s, data, rng, ev); continue; }
+    if (s.orderIndex >= s.order.length) {
+      // D-DES-087 F4 / R-ENG-033: a WILD battle that has finished round `wild_round_cap` without a winner ends in a draw. Warden, NPC, POI-guard and PvP battles have no cap.
+      if (s.kind === "wild" && s.round >= data.params.wild_round_cap) { end(s, data, ev, "draw", null); break; }
+      startRound(s, data, rng, ev); continue;
+    }
     const u = s.units[s.order[s.orderIndex++]!]!;
     if (u.fainted || !rowOf(s, u)) continue;           // fainted, or switched out: loses the turn (CR-03.4)
     s.current = u.uid;
@@ -385,7 +389,7 @@ function checkEnd(s: BattleState, data: CombatData, ev: BattleEvent[]): void {
   else if (!alive("player")) end(s, data, ev, "defeat", null);
 }
 
-function end(s: BattleState, data: CombatData, ev: BattleEvent[], outcome: "victory" | "defeat" | "fled" | "captured", capturedUid: string | null): void {
+function end(s: BattleState, data: CombatData, ev: BattleEvent[], outcome: "victory" | "defeat" | "fled" | "captured" | "draw", capturedUid: string | null): void {
   let rewards = null;
   let captured = null;
   if ((outcome === "victory" || outcome === "captured") && s.kind !== "pvp") {   // CR-18 X9: no EXP in PvP

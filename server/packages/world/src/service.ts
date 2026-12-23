@@ -134,7 +134,7 @@ export class WorldService {
          ON CONFLICT (account_id, npc_id) DO UPDATE SET defeats = npc_state.defeats + 1, last_defeated_at = $3`, [e.accountId, ctx.npc, e.at]);
       const flag = this.d.world.npcs[ctx.npc]?.on_defeat?.set_flag;
       if (flag) await c.query("INSERT INTO world_flags (account_id, key) VALUES ($1, $2) ON CONFLICT DO NOTHING", [e.accountId, flag]);
-    } else if (e.result.outcome !== "fled") {   // a POI is used up unless the Tamer ran away from it
+    } else if (e.result.outcome !== "fled" && e.result.outcome !== "draw") {   // a POI is used up unless the Tamer ran away from it or the wild fight was a stalemate draw (D-DES-091 a)
       await c.query(
         `INSERT INTO poi_state (account_id, poi_id, uses, last_used_at) VALUES ($1, $2, 1, $3)
          ON CONFLICT (account_id, poi_id) DO UPDATE SET uses = poi_state.uses + 1, last_used_at = $3`, [e.accountId, ctx.poi, e.at]);

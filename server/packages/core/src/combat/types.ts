@@ -22,7 +22,10 @@ export interface SpeciesDef {
 export interface CombatParams {
   party_size: number; active_slots: number; starting_ap: number; ap_regen: number; max_ap: number;
   switch_ap_cost: number; reposition_ap_cost: number; variance_min: number; variance_max: number;
-  defend_percent: number; flee_percent: number; capture_min: number; capture_max: number; collection_cap: number;
+  defend_percent: number; flee_percent: number;
+  /** WILD battles end in a draw when this many rounds have finished without a winner (director F4, D-DES-087; 40). Not applied to NPC, Warden, POI-guard or PvP battles. */
+  wild_round_cap: number;
+  capture_min: number; capture_max: number; collection_cap: number;
   /** CLIENT-APPROVED tiers [10, 30] (GDD §6.3) */
   harvest_levels: number[];
   exp_divisor: number; exp_to_next: { base: number; per_level_squared: number }; level_cap: number; card_slots: number;
@@ -71,7 +74,7 @@ export interface Unit {
 export type Rows = Record<RowName, string | null>;
 
 export interface BattleResult {
-  outcome: "victory" | "defeat" | "fled" | "captured";
+  outcome: "victory" | "defeat" | "fled" | "captured" | "draw";
   /** victory or capture only (CR-18): exp each surviving participant receives */
   rewards: { totalExp: number; expEach: number; recipients: string[] } | null;
   captured: { uid: string; speciesId: string; level: number; hp: number } | null;

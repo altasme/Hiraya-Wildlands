@@ -12,6 +12,7 @@
   "defend_percent": 50,
   "flee_percent": 75,
   "wild_two_chance_percent": 15,
+  "wild_round_cap": 40,
   "capture_min": 5,
   "capture_max": 95,
   "collection_cap": 100,
