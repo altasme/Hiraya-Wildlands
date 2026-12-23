@@ -380,6 +380,14 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0099 — 2026-12-23 — HANDOFF to ENG: acceptance materials ready; client suite independently reproduced (D-DES-089)
+- **Deliverable:** DES acceptance materials for the Godot build. **From** DES **to** ENG (and director). **Branch** `claude/stoic-bohr-s18sby`; main copy cherry-picked.
+- **Completed:** `design/playtest/vs1_loop_observation_sheet.md` Part A (nine steps, empty), Part B (human sheet), Part C (rules), **Part D (content and town checks D1–D10 in the actual build)**; `design/combat/wild_round_cap_spec.md` (draw behavior, wild only); `design/warden_fairness_dossier.md` §6; dashboard §15–16.
+- **Validation performed:** `validate:data` 65/66 files 0 errors; DES world checks 331/331; server suite 519 passed on main 3f20d92; ENG D1 tests reproduced (14 pass); **client suite on main: 245 cases, 0 failures** (Godot 4.8 headless, DES run).
+- **Limitations:** none of this is a Godot journey, human playtest or Android run; DES has not rerun the 18-run matrix; Warden investigation open until ENG's trace and 25 % capture run arrive.
+- **ENG next:** deliver the Godot journey and ZIP with the trace and the capture run; note which Part D rows you expect to pass; implement the wild cap (R-ENG-033). DES reviews on delivery.
+- NOT done: Part A and D are empty; D1 acceptance OPEN.
+
 ### H-DES-0098 — 2026-12-23 — Completion update; demo kit handled by ENG; review of the 18-run D1 matrix (D-DES-088)
 - Changed: starter_kit_spec §9 and the decision register (ENG's demo-only kit file), DES branch copy of `starter_kit.json` restored to v1, dashboard §15, D-DES-088
 - Evidence: document level plus reading ENG's evidence (dce5ec6); DES simulation of the step-9 team (53 % / 100 % in two orders) disagrees with the bot (0/6): player policy
