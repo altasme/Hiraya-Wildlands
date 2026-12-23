@@ -64,3 +64,15 @@ Director directive: prove the loop. DES: D1 review table and human observation s
 | Godot integration (Tamer Center scene, walk) | ENG evidence exists in `review/`; not reviewed by DES in the engine | open |
 | Human playtest, Android validation, first-session pacing | none | **open** |
 Cleanup: `documentation/handoff/des/` removed from main in 3f20d92 on the director's order (repository cleanup only; the handoff migration is NOT approved; branch copies preserved).
+
+## 11. Proof levels, kept separate (2026-12-23, D-DES-083)
+| Item | Document | Automated (server/data) | Godot (engine) | Human |
+|---|---|---|---|---|
+| Layout v2 world data | done | **verified** (519 tests, 331 checks; not proof of a playable build) | Tamer Center scene ENG-reported, DES not reviewed | none |
+| Demo taming switch (R-ENG-023) | approved, D-DES-080 | **not built** | not built | none |
+| D1 nine-step loop and 4 negative cases | spec: dossier §6 | **not delivered** | not delivered | none |
+| Warden fairness | dossier | simulation only | none | none: **OPEN** |
+| Forest 32 / river 30 steps | done | scripted walks passed (scratch) | none | none |
+| Client suite | n/a | ENG-reported only; not independently run | n/a | none |
+| Android | n/a | none | none | **OUTSTANDING** |
+DES acceptance review (Part A of `playtest/vs1_loop_observation_sheet.md`) stays empty until ENG supplies evidence per step. Pacing and bottleneck review will compare ENG's encounters and minutes with the PROPOSED targets (Warden attempt about 60 min; flags in Part A).

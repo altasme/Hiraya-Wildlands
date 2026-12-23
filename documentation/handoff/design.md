@@ -389,6 +389,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0093 — 2026-12-23 — Proof-level table; D1 evidence request to ENG (D-DES-083)
+- Changed: dashboard §11, D-DES-083, From-DES to ENG
+- Evidence: document level only; origin/main checked: no demo-taming code or D1 report yet (ENG latest is animation, 5e903d4)
+- NOT done: D1 review (no evidence), client suite and Godot journey independently verified, human playtest, Android
+- Next: ENG supplies D1 evidence; DES writes the D1 acceptance review
+
 ### H-DES-0092 — 2026-12-23 — handoff/des cleanup on main; independent suite rerun (D-DES-082)
 - Changed: main 3f20d92 (3 draft files removed, one dedicated commit); dashboard §10; D-DES-082
 - Evidence: server suite on main 50 files / 519 passed / 1 todo / 0 failed; validate:data 0 errors; DES checks 331 and 70 pass; main has 0 files under handoff/des
