@@ -11,6 +11,8 @@ signal exited                                    # the player left (for tests an
 const TILES_ACROSS_HEIGHT := 11.25                # tile = window height / 11.25: 64 px (scale 1.0 of the art) at 720 p. The camera, tile scale and Tamer proportions stay the same at every height
 const TILE := 64                                  # fallback; the real tile size follows the viewport height (see _build)
 const STEP_GAP_MS := 260                          # >= 1000 / region movement.max_steps_per_second (4) with a little margin, so a held key is never refused as too_fast
+const CENTER_TILE := Vector2i(45, 50)             # the Tamer Center entrance (DES D-DES-078); the button shows within REACH_TILES of it (server REACH_TILES = 1)
+const CENTER_REACH := 1
 const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
@@ -28,6 +30,7 @@ var _list: VBoxContainer
 var _resume: Button
 var _pad: Control
 var _battle: BattleScreen
+var _center: TamerCenterScreen                   # the Tamer Center screen, opened by the Interact button next to the entrance
 var _collection: CollectionScreen                # the Collection list and Beast details, opened from the "Collection" button
 var _stepping := false                           # one step request at a time
 var _order: Array[String] = []                   # direction keys in the order they were pressed (last = wins), so a held key repeats steps (D-ENG-072)
@@ -249,7 +252,7 @@ func show_notice(text: String) -> void:
 	add_child(panel)
 
 func _locked() -> bool:
-	return _battle != null or _collection != null or (flow != null and flow.screen != null)
+	return _battle != null or _collection != null or _center != null or (flow != null and flow.screen != null)
 
 ## Opens the Collection list (read only). Not while a battle or a confirmation is on screen.
 func open_collection() -> void:
@@ -259,6 +262,26 @@ func open_collection() -> void:
 	_collection.api = api
 	_collection.closed.connect(_close_collection)
 	add_child(_collection)
+
+## The Tamer Center screen (recover, potions, party). Not while a battle, a confirmation or another screen is on.
+func open_center() -> void:
+	if _locked():
+		return
+	_center = TamerCenterScreen.new()
+	_center.api = api
+	_center.closed.connect(_close_center)
+	_center.party_requested.connect(func() -> void:
+		_close_center()
+		open_collection())
+	add_child(_center)
+
+func _close_center() -> void:
+	if _center != null:
+		_center.queue_free()
+		_center = null
+
+func center_in_reach() -> bool:
+	return maxi(absi(pos.x - CENTER_TILE.x), absi(pos.y - CENTER_TILE.y)) <= CENTER_REACH
 
 func _close_collection() -> void:
 	if _collection != null:
@@ -358,6 +381,8 @@ func _refresh() -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
+	if center_in_reach():
+		_add_interact("Tamer Center", true, open_center, "Center")
 	for n in snapshot.get("npcs", []):
 		if _near(n):
 			_add_interact("NPC %s" % BattleEventPlayer._pretty(str(n.id)), bool(n.available), interact_npc.bind(str(n.id)), "Npc_" + str(n.id), _npc_why(n))

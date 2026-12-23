@@ -89,7 +89,7 @@ func test_selecting_a_beast_shows_its_details_and_no_action_buttons() -> void:
 	assert_str((scr.find_child("Price", true, false) as Label).text).is_equal("Taming price: ₱300")
 	var details := scr.find_child("Details", true, false)
 	for c in details.get_children():
-		assert_bool(c is Button).is_false()           # taming, party, recovery and harvest are other screens and are not offered here
+		assert_bool(c is Button).is_false()           # a captured Beast offers no action here unless the server's demo switch is on (tests below)
 
 func test_offline_shows_the_error_with_retry_and_retry_recovers() -> void:
 	var scr := CollectionScreen.new()
@@ -184,3 +184,23 @@ func test_a_refused_demo_tame_says_so_and_changes_nothing() -> void:
 	assert_str((scr.find_child("Notice", true, false) as Label).text).is_equal("Demo taming is not available.")
 	assert_str((scr.find_child("Status", true, false) as Label).text).is_equal("Captured – can't battle yet")
 	assert_object(scr.find_child("DemoTame", true, false)).is_null()
+
+func test_a_tamed_beast_can_be_added_to_the_party_and_the_server_answer_decides_the_line() -> void:
+	var scr := await _screen([_beast("a"), _beast("b", {"state": "captured", "ready": false, "obtainedVia": "capture"})])
+	scr.select("b")
+	await _settle()
+	assert_object(scr.find_child("AddToParty", true, false)).is_null()        # only a tamed Beast can join
+	scr.select("a")
+	await _settle()
+	replies.append({"status": 200, "text": JSON.stringify({"added": true, "formation": {}})})
+	(scr.find_child("AddToParty", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_str((scr.find_child("Notice", true, false) as Label).text).is_equal("Added to your party.")
+	replies.append({"status": 200, "text": JSON.stringify({"added": false, "formation": {}})})
+	(scr.find_child("AddToParty", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_str((scr.find_child("Notice", true, false) as Label).text).is_equal("Already in your party.")
+	replies.append({"status": 409, "text": JSON.stringify({"error": {"code": "party_too_large", "message": "full"}})})
+	(scr.find_child("AddToParty", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_str((scr.find_child("Notice", true, false) as Label).text).is_equal("Your party is full.")

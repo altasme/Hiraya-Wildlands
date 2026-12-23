@@ -18,6 +18,10 @@ const T_STARTER_LOCK := "Starter Beast: it can never be harvested."   # ENG plac
 const T_DEMO_TAME := "Tame (demo)"                              # ENG placeholder; only offered while the server's demo switch is on
 const T_DEMO_NOTE := "Demo only: no payment, no reward."        # ENG placeholder
 const T_DEMO_REFUSED := "Demo taming is not available."         # ENG placeholder
+const T_ADD_PARTY := "Add to party"                              # ENG placeholder (DES party wording pending)
+const T_PARTY_ADDED := "Added to your party."                    # ENG placeholder
+const T_PARTY_ALREADY := "Already in your party."                # ENG placeholder
+const T_PARTY_REFUSED := {"party_too_large": "Your party is full.", "beast_not_ready": "This Beast cannot join the party yet.", "formation_locked": "Finish your battle first."}   # ENG placeholders
 const T_RETRY := "Try again"
 const T_BACK := "Back"                                           # ENG placeholder
 const T_SELECT := "Choose a Beast to see its details."           # ENG placeholder
@@ -124,6 +128,15 @@ func _find(id: String) -> Dictionary:
 		if str(b.id) == id:
 			return b
 	return {}
+
+## Adds a tamed Beast to the party through the server (first free position, else reserve); the answer decides the line shown.
+func add_to_party(id: String) -> void:
+	var r: Dictionary = await api.add_to_party(id)
+	if r.ok:
+		notice = T_PARTY_ADDED if bool(r.data.get("added", false)) else T_PARTY_ALREADY
+	else:
+		notice = str(T_PARTY_REFUSED.get(str(r.get("code", "")), T_ERROR))
+	_render()
 
 ## Demo taming: asks the server; the screen then reloads the server's view (it never edits a Beast itself).
 func demo_tame(id: String) -> void:
@@ -246,6 +259,14 @@ func _build_list() -> void:
 	_label("Cards: %d equipped, %d unlocked" % [(b.equippedCards as Array).size(), (b.unlockedCards as Array).size()], ui.text_px(), detail, "Cards")
 	if str(b.get("obtainedVia", "")) == "starter":
 		_label(T_STARTER_LOCK, ui.text_px(), detail, "StarterLock")
+	if str(b.get("state", "")) == "tamed":
+		var add := Button.new()
+		add.name = "AddToParty"
+		add.text = T_ADD_PARTY
+		add.custom_minimum_size = Vector2(0, ui.tap_px())
+		add.add_theme_font_size_override("font_size", ui.text_px())
+		add.pressed.connect(func() -> void: add_to_party(str(b.id)))
+		detail.add_child(add)
 	if demo_taming and str(b.get("state", "")) == "captured":
 		var tame := Button.new()
 		tame.name = "DemoTame"
