@@ -50,3 +50,6 @@ Objective line, post-battle panel, Tamer Center and signpost wording written (PR
 
 ## 8. Update 2026-12-23 (D-DES-080)
 R-ENG-023 approved (Option B). The Warden fairness item stays **OPEN**: `warden_fairness_dossier.md` §6 is the authoritative acceptance specification, not evidence. Required: ENG full-loop proof D1 (nine steps, encounters and in-game minutes recorded) plus the negative cases; then human playtest, Android validation and first-session pacing, all still open. The Warden L7 data is not to change without director approval; no economy change to force a pass. ENG also owns R-ENG-031 (44 failing tests).
+
+## 9. Update 2026-12-23 (D-DES-081)
+Director directive: prove the loop. DES: D1 review table and human observation sheet ready (`playtest/vs1_loop_observation_sheet.md`); row 41 stays walkable. Layout v2 is on main (ENG); DES re-verification of the full suite is still pending. Proof levels: document yes; automated D1 not delivered; Godot walk not reviewed by DES; human none.
