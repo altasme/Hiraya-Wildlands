@@ -12,7 +12,7 @@ fail=0; run() { local name="$1"; shift; printf '%-34s' "$name"; if out=$("$@" 2>
 run "validate:data"            npm run -s validate:data
 run "validate:world"           npm run -s validate:world
 run "validate:assets"          npm run -s validate:assets
-if [[ -f documentation/design/world/art_systems/check_all.sh ]]; then run "DES world checks" bash documentation/design/world/art_systems/check_all.sh; fi
+if [[ -f documentation/design/world/art_systems/check_all.sh ]]; then run "DES world checks (v2 + v1)" bash -c "bash documentation/design/world/art_systems/check_all.sh 2>&1 | grep -a RESULT | tr '\n' ' '; bash documentation/design/world/art_systems/check_all.sh >/dev/null 2>&1"; fi
 run "VS-1 content gate (data)" python3 -B -I tools/des_check/content_gate.py "$ROOT"
 if [[ $SERVER -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"

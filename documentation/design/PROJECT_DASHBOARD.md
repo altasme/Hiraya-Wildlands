@@ -138,3 +138,6 @@ Director's boundaries recorded (D-DES-089): production starter kit stays 3 + 1 a
 
 ## 17. Godot e2e run by DES (2026-12-23, D-DES-090)
 `tools/world_e2e.sh` on main (real server + real WorldScene, xvfb, software GL): wild 1 failure, npc 2, poi 0. Cause: fixtures from the old layout, not the game (see `DES_CAPABILITY_DEPENDENCY_REPORT.md` §2); with a tested four-line fixture change all three pass. Level: Godot, scripted, software GL. Not the D1 journey, not human, not Android. ENG to apply the fixture change.
+
+## 18. DES one-command check (2026-12-23, D-DES-092)
+`tools/des_check/des_check.sh [--server] [--client]` on main: data 66 files 0 errors; world 19 groups; assets 0 errors (8 warnings, rigs absent by design); DES world checks 331 + 70 pass; **VS-1 content gate 99/99 at data level (defined)**; server suite pass; client suite 245 cases 0 failures. Content is **defined** and automated checks pass; **integrated** and **accepted** remain unconfirmed until the Godot journey and human playtest.
