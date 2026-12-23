@@ -395,6 +395,18 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0095 — 2026-12-23 — Content gate: defined / integrated / accepted (D-DES-085)
+- Changed: dashboard §12, D-DES-085
+- Evidence: document and data level; origin/main checked, no D1 evidence
+- NOT done: D1 verdict, Godot verification, human playtest, Android
+- Next: ENG D1 evidence, then the independent D1 acceptance verdict
+
+### H-DES-0094 — 2026-12-23 — Directive acknowledged; VS-1 content gate counted against data (D-DES-084)
+- Changed: dashboard §12, D-DES-084
+- Evidence: data level only (file counts and region zones)
+- NOT done: D1 review (awaiting ENG evidence), Godot verification, human playtest, Android
+- Next: ENG D1 evidence, then the independent D1 acceptance review
+
 ### H-DES-0093 — 2026-12-23 — Proof-level table; D1 evidence request to ENG (D-DES-083)
 - Changed: dashboard §11, D-DES-083, From-DES to ENG
 - Evidence: document level only; origin/main checked: no demo-taming code or D1 report yet (ENG latest is animation, 5e903d4)
