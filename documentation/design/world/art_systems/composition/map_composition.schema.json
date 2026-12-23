@@ -1,0 +1,232 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "des_map_composition_v1",
+ "title": "DES map composition (WAD-2). PROPOSED. Enforced structurally and semantically by des_world_check.py.",
+ "type": "object",
+ "required": [
+  "schema",
+  "region_id",
+  "layout",
+  "map",
+  "anchors",
+  "focal_points",
+  "landmarks",
+  "traversal_paths",
+  "density_zones",
+  "encounter_spaces",
+  "safe_spaces"
+ ],
+ "properties": {
+  "schema": {
+   "const": "des_map_composition_v1"
+  },
+  "region_id": {
+   "type": "string"
+  },
+  "layout": {
+   "type": "string",
+   "description": "v1_approved | town_v2_proposed | ..."
+  },
+  "status": {
+   "type": "string"
+  },
+  "map": {
+   "type": "object",
+   "required": [
+    "file",
+    "size",
+    "blocked_letters"
+   ],
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "ASCII tile map, y=0 north"
+    },
+    "size": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "blocked_letters": {
+     "type": "string"
+    },
+    "gate_rect": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 4,
+     "maxItems": 4
+    }
+   }
+  },
+  "anchors": {
+   "type": "array",
+   "description": "fixed gameplay tiles (spawn, services, NPCs, POIs)",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "tile",
+     "kind"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "tile": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "kind": {
+      "enum": [
+       "spawn",
+       "service",
+       "npc",
+       "poi"
+      ]
+     },
+     "gated": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "focal_points": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "tile",
+     "role"
+    ],
+    "properties": {
+     "role": {
+      "enum": [
+       "primary",
+       "secondary"
+      ]
+     },
+     "clear_radius": {
+      "type": "number"
+     },
+     "registry_ref": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "landmarks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "tile_box"
+    ],
+    "properties": {
+     "tile_box": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+     },
+     "registry_ref": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "traversal_paths": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "from",
+     "to",
+     "class",
+     "max_steps"
+    ],
+    "properties": {
+     "class": {
+      "enum": [
+       "main",
+       "secondary"
+      ]
+     },
+     "max_steps": {
+      "type": "integer"
+     },
+     "limit_status": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "density_zones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "rects",
+     "density"
+    ],
+    "properties": {
+     "density": {
+      "enum": [
+       "open",
+       "medium",
+       "dense"
+      ]
+     },
+     "walkable_min_pct": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "encounter_spaces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "habitat",
+     "rects"
+    ],
+    "properties": {
+     "habitat": {
+      "type": "string"
+     },
+     "biome": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "safe_spaces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "rects"
+    ]
+   }
+  },
+  "registry_overrides": {
+   "type": "object",
+   "description": "proposed tile or box changes to registry entries, used while a layout is not yet applied"
+  }
+ }
+}

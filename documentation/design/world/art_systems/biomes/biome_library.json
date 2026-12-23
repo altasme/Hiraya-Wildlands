@@ -1,0 +1,163 @@
+{
+ "schema": "des_biome_library_v1",
+ "status": "PROPOSED (WAD-7). VS-1 biomes only; no other region. DES states gameplay and spatial needs; ART owns colour, light, texture and style.",
+ "scope": "region_ph_01",
+ "biomes": [
+  {
+   "id": "bio_hub",
+   "name": "Hub / town",
+   "habitat": "none (no encounters)",
+   "encounter_space": "none (safe space)",
+   "ground_letter": ".",
+   "walkable_min_pct": null,
+   "density": "open",
+   "allowed_modules": [
+    "mod_building",
+    "mod_landmark",
+    "mod_wall",
+    "mod_fence",
+    "mod_planter_hedge",
+    "mod_bench",
+    "mod_lamp",
+    "mod_banner",
+    "mod_emblem",
+    "mod_stairs",
+    "mod_tree",
+    "mod_shrub",
+    "mod_flower_patch",
+    "mod_path",
+    "mod_paving",
+    "mod_ambient_npc",
+    "mod_table_set",
+    "mod_rock",
+    "mod_planted_island"
+   ],
+   "required_features": [
+    "Tamer Center with entrance and spawn 3 steps apart",
+    "road lanes to forest, river, cave gate",
+    "bridge approach"
+   ],
+   "readability_requirements": [
+    "every door approach and every road lane stays walkable and reachable",
+    "the Tamer Center entrance reads as the primary destination from spawn"
+   ],
+   "storytelling_hooks": [
+    "first stop of the journey: recover, then leave",
+    "the cave road shows the next goal (the gate) from the hub"
+   ],
+   "visual_owner": "ART",
+   "visual_refs": [
+    "documentation/art/PAINTED_WORLD_STYLE_GUIDE_v2.md section 3 (colour), 6 (habitat identities), 8 (lighting)"
+   ],
+   "hue_family_ref": "warm neutral stone and packed earth (ART guide section 3)"
+  },
+  {
+   "id": "bio_forest",
+   "name": "Dense forest",
+   "habitat": "hab_dense_forest",
+   "encounter_space": "es_forest",
+   "ground_letter": "f",
+   "walkable_min_pct": 70,
+   "density": "dense",
+   "allowed_modules": [
+    "mod_tree",
+    "mod_shrub",
+    "mod_flower_patch",
+    "mod_rock",
+    "mod_fence",
+    "mod_path"
+   ],
+   "required_features": [
+    "a west road that joins the hub (reachable from spawn)",
+    "first-encounter space close to the hub",
+    "Scout on the forest road"
+   ],
+   "readability_requirements": [
+    "blocked tree and boulder clusters never seal a pocket (walkable tiles all reachable)",
+    "road tiles stay distinguishable from blocked ground"
+   ],
+   "storytelling_hooks": [
+    "starter habitat: gentle, close to the Tamer Center",
+    "three starter species and the Flora healer live here"
+   ],
+   "visual_owner": "ART",
+   "visual_refs": [
+    "documentation/art/PAINTED_WORLD_STYLE_GUIDE_v2.md section 3 (colour), 6 (habitat identities), 8 (lighting)"
+   ],
+   "hue_family_ref": "forest green (ART guide section 3)",
+   "data": "data/habitats/hab_dense_forest.json"
+  },
+  {
+   "id": "bio_river_lake",
+   "name": "River and lake",
+   "habitat": "hab_river_lake",
+   "encounter_space": "es_river",
+   "ground_letter": "r",
+   "walkable_min_pct": 60,
+   "density": "medium",
+   "allowed_modules": [
+    "mod_tree",
+    "mod_shrub",
+    "mod_flower_patch",
+    "mod_rock",
+    "mod_water_feature",
+    "mod_fence",
+    "mod_path",
+    "mod_stairs"
+   ],
+   "required_features": [
+    "one bridge as the only crossing",
+    "Angler near the bridge",
+    "Eel Pool point of interest on the east bank"
+   ],
+   "readability_requirements": [
+    "the bridge deck is walkable and outside every encounter space",
+    "water edge is readable as blocked at gameplay scale"
+   ],
+   "storytelling_hooks": [
+    "second habitat: crossing the water is the step beyond the hub",
+    "Aqua and Volt Beasts"
+   ],
+   "visual_owner": "ART",
+   "visual_refs": [
+    "documentation/art/PAINTED_WORLD_STYLE_GUIDE_v2.md section 3 (colour), 6 (habitat identities), 8 (lighting)"
+   ],
+   "hue_family_ref": "river teal-blue with yellow-green banks (ART guide section 3)",
+   "data": "data/habitats/hab_river_lake.json"
+  },
+  {
+   "id": "bio_cave",
+   "name": "Cave",
+   "habitat": "hab_cave",
+   "encounter_space": "es_cave",
+   "ground_letter": "c",
+   "walkable_min_pct": null,
+   "density": "medium",
+   "allowed_modules": [
+    "mod_rock",
+    "mod_water_feature",
+    "mod_path",
+    "mod_flower_patch"
+   ],
+   "required_features": [
+    "Cave Gate at the south mouth, closed until flag_ph_warden_defeated",
+    "Prospector and Warden on the cave road",
+    "Glimmer Hollow point of interest, unreachable while the gate is closed"
+   ],
+   "readability_requirements": [
+    "the gate reads as closed and as the goal from the cave road",
+    "light guides the player north (ART owns the look)"
+   ],
+   "storytelling_hooks": [
+    "third habitat, earned by beating the Warden",
+    "Terra, Mecha and Arcane Beasts; Glimmer Hollow is the reward space"
+   ],
+   "visual_owner": "ART",
+   "visual_refs": [
+    "documentation/art/PAINTED_WORLD_STYLE_GUIDE_v2.md section 3 (colour), 6 (habitat identities), 8 (lighting)"
+   ],
+   "hue_family_ref": "cave violet-grey with warm lights (ART guide section 3)",
+   "data": "data/habitats/hab_cave.json"
+  }
+ ]
+}

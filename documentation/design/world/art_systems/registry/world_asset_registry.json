@@ -1,0 +1,6482 @@
+{
+ "schema": "des_world_asset_registry_v1",
+ "generated_by": "registry/build_registry.py",
+ "counts": {
+  "building": 15,
+  "prop": 108,
+  "vegetation": 50,
+  "ambient_npc": 9,
+  "water": 6,
+  "ground": 16,
+  "gameplay_npc": 4,
+  "gameplay_poi": 2,
+  "region": 1,
+  "gate": 1,
+  "habitat_zone": 3
+ },
+ "entries": [
+  {
+   "id": "BLD-01",
+   "kind": "building",
+   "name": "Tamer Center (tower, west wing, east wing, porch)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    38.67,
+    41.17,
+    52.33,
+    50.33
+   ],
+   "sort_origin": [
+    45.5,
+    50.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-01",
+   "footprint": [
+    39,
+    42,
+    13,
+    8
+   ],
+   "door": {
+    "id": "BLD-01",
+    "name": "Tamer Center",
+    "door_px": [
+     895,
+     395
+    ],
+    "door_tile": [
+     46,
+     50
+    ],
+    "interact_tile": [
+     46,
+     50
+    ],
+    "reachable": true,
+    "steps_from_spawn": 3
+   },
+   "role": "Tamer Center: main service building; entrance is the DES entrance tile (46,50)."
+  },
+  {
+   "id": "BLD-02",
+   "kind": "building",
+   "name": "House A, two storeys with balcony and left annex",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    27.67,
+    44.33,
+    32.5,
+    49.5
+   ],
+   "sort_origin": [
+    30.09,
+    49.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-02",
+   "footprint": [
+    28,
+    45,
+    4,
+    4
+   ],
+   "door": {
+    "id": "BLD-02",
+    "name": "House A",
+    "door_px": [
+     422,
+     383
+    ],
+    "door_tile": [
+     30,
+     49
+    ],
+    "interact_tile": [
+     30,
+     49
+    ],
+    "reachable": true,
+    "steps_from_spawn": 32
+   },
+   "role": "Residence (ambient, no function yet)."
+  },
+  {
+   "id": "BLD-03",
+   "kind": "building",
+   "name": "House B, tall narrow with small balcony",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    20.67,
+    46.83,
+    24.5,
+    51.83
+   ],
+   "sort_origin": [
+    22.59,
+    51.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-03",
+   "footprint": [
+    21,
+    47,
+    3,
+    5
+   ],
+   "door": {
+    "id": "BLD-03",
+    "name": "House B",
+    "door_px": [
+     160,
+     440
+    ],
+    "door_tile": [
+     22,
+     51
+    ],
+    "interact_tile": [
+     22,
+     51
+    ],
+    "reachable": true,
+    "steps_from_spawn": 32
+   },
+   "role": "Residence (ambient)."
+  },
+  {
+   "id": "BLD-04",
+   "kind": "building",
+   "name": "House C, flat roof, door at right",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    31.5,
+    49.5,
+    36.5,
+    54.0
+   ],
+   "sort_origin": [
+    34.0,
+    54.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-04",
+   "footprint": [
+    31,
+    50,
+    5,
+    4
+   ],
+   "door": {
+    "id": "BLD-04",
+    "name": "House C",
+    "door_px": [
+     490,
+     515
+    ],
+    "door_tile": [
+     33,
+     54
+    ],
+    "interact_tile": [
+     33,
+     54
+    ],
+    "reachable": true,
+    "steps_from_spawn": 18
+   },
+   "role": "Residence (ambient)."
+  },
+  {
+   "id": "BLD-05",
+   "kind": "building",
+   "name": "Market shop with striped awning, hex emblem and produce stand",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.33,
+    52.0,
+    27.83,
+    57.83
+   ],
+   "sort_origin": [
+    23.58,
+    57.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-05",
+   "footprint": [
+    19,
+    52,
+    9,
+    6
+   ],
+   "door": {
+    "id": "BLD-05",
+    "name": "Market shop",
+    "door_px": [
+     205,
+     605
+    ],
+    "door_tile": [
+     23,
+     57
+    ],
+    "interact_tile": [
+     23,
+     57
+    ],
+    "reachable": true,
+    "steps_from_spawn": 39
+   },
+   "role": "Market shop (ambient; shop function TBD by DES)."
+  },
+  {
+   "id": "BLD-06",
+   "kind": "building",
+   "name": "Cafe with cup sign, wood awning and terrace",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    29.17,
+    54.67,
+    33.83,
+    60.0
+   ],
+   "sort_origin": [
+    31.5,
+    60.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-06",
+   "footprint": [
+    29,
+    55,
+    5,
+    5
+   ],
+   "door": {
+    "id": "BLD-06",
+    "name": "Cafe",
+    "door_px": [
+     468,
+     690
+    ],
+    "door_tile": [
+     32,
+     59
+    ],
+    "interact_tile": [
+     32,
+     59
+    ],
+    "reachable": true,
+    "steps_from_spawn": 28
+   },
+   "role": "Cafe (ambient; terrace seating)."
+  },
+  {
+   "id": "BLD-07",
+   "kind": "building",
+   "name": "Blue-awning market stall with vendor counter",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.93,
+    56.83,
+    40.17,
+    60.33
+   ],
+   "sort_origin": [
+    38.05,
+    60.33
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-07",
+   "footprint": [
+    36,
+    57,
+    4,
+    1
+   ],
+   "door": {
+    "id": "BLD-07",
+    "name": "Blue-awning stall",
+    "door_px": [
+     640,
+     705
+    ],
+    "door_tile": [
+     38,
+     60
+    ],
+    "interact_tile": [
+     38,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 19
+   },
+   "role": "Market stall with vendor (ambient)."
+  },
+  {
+   "id": "BLD-08",
+   "kind": "building",
+   "name": "Notice-board kiosk (wood gabled roof)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    41.33,
+    57.17,
+    44.33,
+    60.0
+   ],
+   "sort_origin": [
+    42.83,
+    60.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-08",
+   "door": {
+    "id": "BLD-08",
+    "name": "Notice kiosk",
+    "door_px": [
+     785,
+     695
+    ],
+    "door_tile": [
+     42,
+     60
+    ],
+    "interact_tile": [
+     42,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 15
+   },
+   "role": "Notice board kiosk (ambient; could host quest board TBD by DES)."
+  },
+  {
+   "id": "BLD-09",
+   "kind": "building",
+   "name": "House D, two storeys with balcony (right upper)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    43.0,
+    60.5,
+    48.5
+   ],
+   "sort_origin": [
+    57.75,
+    48.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-09",
+   "footprint": [
+    55,
+    43,
+    5,
+    5
+   ],
+   "door": {
+    "id": "BLD-09",
+    "name": "House D",
+    "door_px": [
+     1235,
+     345
+    ],
+    "door_tile": [
+     57,
+     48
+    ],
+    "interact_tile": [
+     57,
+     48
+    ],
+    "reachable": true,
+    "steps_from_spawn": 12
+   },
+   "role": "Residence (ambient)."
+  },
+  {
+   "id": "BLD-10",
+   "kind": "building",
+   "name": "House E, flat roof, door at left (right middle)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    54.67,
+    49.5,
+    59.33,
+    54.0
+   ],
+   "sort_origin": [
+    57.0,
+    54.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-10",
+   "footprint": [
+    55,
+    50,
+    4,
+    4
+   ],
+   "door": {
+    "id": "BLD-10",
+    "name": "House E",
+    "door_px": [
+     1175,
+     515
+    ],
+    "door_tile": [
+     55,
+     54
+    ],
+    "interact_tile": [
+     55,
+     54
+    ],
+    "reachable": true,
+    "steps_from_spawn": 12
+   },
+   "role": "Residence (ambient)."
+  },
+  {
+   "id": "BLD-11",
+   "kind": "building",
+   "name": "House F, two storeys wood base with balcony (right lower)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.33,
+    55.5,
+    59.33,
+    61.0
+   ],
+   "sort_origin": [
+    56.33,
+    60.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-11",
+   "footprint": [
+    53,
+    56,
+    6,
+    4
+   ],
+   "door": {
+    "id": "BLD-11",
+    "name": "House F",
+    "door_px": [
+     1207,
+     720
+    ],
+    "door_tile": [
+     56,
+     60
+    ],
+    "interact_tile": [
+     56,
+     60
+    ],
+    "reachable": true,
+    "steps_from_spawn": 23
+   },
+   "role": "Residence with bicycle (ambient)."
+  },
+  {
+   "id": "BLD-12",
+   "kind": "building",
+   "name": "Waterside hut upper, blue roof",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    68.17,
+    49.0,
+    71.5,
+    52.5
+   ],
+   "sort_origin": [
+    69.84,
+    52.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-12",
+   "footprint": [
+    68,
+    49,
+    3,
+    3
+   ],
+   "door": {
+    "id": "BLD-12",
+    "name": "Waterside hut (upper)",
+    "door_px": [
+     1592,
+     468
+    ],
+    "door_tile": [
+     69,
+     52
+    ],
+    "interact_tile": [
+     69,
+     52
+    ],
+    "reachable": true,
+    "steps_from_spawn": 28
+   },
+   "role": "Waterside hut (ambient)."
+  },
+  {
+   "id": "BLD-13",
+   "kind": "building",
+   "name": "Waterside hut lower, blue roof, with door and windows",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    68.0,
+    59.67,
+    71.17,
+    62.83
+   ],
+   "sort_origin": [
+    69.59,
+    62.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-13",
+   "footprint": [
+    68,
+    60,
+    3,
+    3
+   ],
+   "door": {
+    "id": "BLD-13",
+    "name": "Waterside hut (lower, by the dock)",
+    "door_px": [
+     1590,
+     780
+    ],
+    "door_tile": [
+     69,
+     62
+    ],
+    "interact_tile": [
+     69,
+     62
+    ],
+    "reachable": true,
+    "steps_from_spawn": 38
+   },
+   "role": "Waterside hut by the dock (ambient)."
+  },
+  {
+   "id": "BLD-14",
+   "kind": "building",
+   "name": "Wooden dock with posts",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    63.33,
+    62.33,
+    69.17,
+    64.5
+   ],
+   "sort_origin": [
+    66.25,
+    64.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-14",
+   "door": {
+    "id": "BLD-14",
+    "name": "Wooden dock",
+    "door_px": [
+     1520,
+     790
+    ],
+    "door_tile": [
+     67,
+     63
+    ],
+    "interact_tile": [
+     67,
+     63
+    ],
+    "reachable": true,
+    "steps_from_spawn": 35
+   },
+   "role": "Dock with fisher NPC (ambient)."
+  },
+  {
+   "id": "BLD-15",
+   "kind": "building",
+   "name": "Arched wooden footbridge with railings",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_building",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.33,
+    53.5,
+    68.0,
+    56.83
+   ],
+   "sort_origin": [
+    64.66,
+    56.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BLD-15",
+   "door": {
+    "id": "BLD-15",
+    "name": "Arched footbridge",
+    "door_px": [
+     1340,
+     550
+    ],
+    "door_tile": [
+     61,
+     55
+    ],
+    "interact_tile": [
+     61,
+     55
+    ],
+    "reachable": true,
+    "steps_from_spawn": 17
+   },
+   "role": "Footbridge: the east road crosses the river."
+  },
+  {
+   "id": "LMK-01",
+   "kind": "prop",
+   "name": "Crystal monument, circular stone base and basin",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_landmark",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    21.83,
+    37.33,
+    26.33,
+    41.83
+   ],
+   "sort_origin": [
+    24.08,
+    41.77
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMK-01",
+   "blocked_tiles": [
+    [
+     23,
+     39
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     23,
+     40
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     22,
+     41
+    ],
+    [
+     23,
+     41
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     25,
+     41
+    ],
+    [
+     23,
+     42
+    ],
+    [
+     24,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "LMK-02",
+   "kind": "prop",
+   "name": "South entrance arch with two banner pillars",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_landmark",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.5,
+    61.5,
+    49.67,
+    65.83
+   ],
+   "sort_origin": [
+    46.09,
+    65.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMK-02",
+   "blocked_tiles": [
+    [
+     49,
+     64
+    ],
+    [
+     49,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "LMK-03",
+   "kind": "prop",
+   "name": "Cave entrance in a rock face with emblem",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_landmark",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    65.33,
+    37.17,
+    69.67,
+    41.0
+   ],
+   "sort_origin": [
+    67.5,
+    40.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMK-03",
+   "blocked_tiles": [
+    [
+     65,
+     37
+    ],
+    [
+     66,
+     37
+    ],
+    [
+     67,
+     37
+    ],
+    [
+     68,
+     37
+    ],
+    [
+     69,
+     37
+    ],
+    [
+     65,
+     38
+    ],
+    [
+     66,
+     38
+    ],
+    [
+     67,
+     38
+    ],
+    [
+     68,
+     38
+    ],
+    [
+     69,
+     38
+    ],
+    [
+     65,
+     39
+    ],
+    [
+     66,
+     39
+    ],
+    [
+     67,
+     39
+    ],
+    [
+     68,
+     39
+    ],
+    [
+     69,
+     39
+    ],
+    [
+     65,
+     40
+    ],
+    [
+     66,
+     40
+    ],
+    [
+     67,
+     40
+    ],
+    [
+     68,
+     40
+    ],
+    [
+     69,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "LMK-04",
+   "kind": "prop",
+   "name": "Plaza medallion (ellipse inlay)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_landmark",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.93,
+    52.0,
+    48.27,
+    54.5
+   ],
+   "sort_origin": [
+    45.6,
+    54.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMK-04"
+  },
+  {
+   "id": "STR-01",
+   "kind": "prop",
+   "name": "Stair flight 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    31.67,
+    36.83,
+    33.83,
+    40.67
+   ],
+   "sort_origin": [
+    32.75,
+    40.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-01"
+  },
+  {
+   "id": "STR-02",
+   "kind": "prop",
+   "name": "Stair flight 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    22.83,
+    43.0,
+    24.83,
+    46.5
+   ],
+   "sort_origin": [
+    23.83,
+    46.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-02"
+  },
+  {
+   "id": "STR-03",
+   "kind": "prop",
+   "name": "Stair flight 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    32.67,
+    43.0,
+    34.67,
+    46.0
+   ],
+   "sort_origin": [
+    33.67,
+    46.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-03"
+  },
+  {
+   "id": "STR-04",
+   "kind": "prop",
+   "name": "Stair flight 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    23.0,
+    60.17,
+    25.0,
+    63.33
+   ],
+   "sort_origin": [
+    24.0,
+    63.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-04"
+  },
+  {
+   "id": "STR-05",
+   "kind": "prop",
+   "name": "Stair flight 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    32.33,
+    62.67,
+    34.33,
+    65.17
+   ],
+   "sort_origin": [
+    33.33,
+    65.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-05"
+  },
+  {
+   "id": "STR-06",
+   "kind": "prop",
+   "name": "Stair flight 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.83,
+    62.67,
+    54.83,
+    64.67
+   ],
+   "sort_origin": [
+    53.83,
+    64.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-06"
+  },
+  {
+   "id": "STR-07",
+   "kind": "prop",
+   "name": "Stair flight 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    26.67,
+    50.67,
+    28.33,
+    52.5
+   ],
+   "sort_origin": [
+    27.5,
+    52.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-07"
+  },
+  {
+   "id": "STR-08",
+   "kind": "prop",
+   "name": "Stair flight 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_stairs",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.83,
+    43.0,
+    62.83,
+    44.0
+   ],
+   "sort_origin": [
+    62.33,
+    44.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#STR-08"
+  },
+  {
+   "id": "WAL-01",
+   "kind": "prop",
+   "name": "Stone retaining wall 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.33,
+    42.83,
+    22.83,
+    45.67
+   ],
+   "sort_origin": [
+    21.08,
+    45.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-01",
+   "blocked_tiles": [
+    [
+     20,
+     43
+    ],
+    [
+     21,
+     43
+    ],
+    [
+     22,
+     43
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     21,
+     44
+    ],
+    [
+     22,
+     44
+    ],
+    [
+     19,
+     45
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     21,
+     45
+    ],
+    [
+     22,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "WAL-02",
+   "kind": "prop",
+   "name": "Stone retaining wall 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.0,
+    42.83,
+    28.67,
+    45.83
+   ],
+   "sort_origin": [
+    26.84,
+    45.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-02",
+   "blocked_tiles": [
+    [
+     28,
+     45
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     26,
+     43
+    ],
+    [
+     27,
+     43
+    ],
+    [
+     28,
+     43
+    ],
+    [
+     25,
+     44
+    ],
+    [
+     26,
+     44
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     28,
+     44
+    ],
+    [
+     25,
+     45
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     27,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "WAL-03",
+   "kind": "prop",
+   "name": "Stone retaining wall 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.83,
+    42.33,
+    31.83,
+    44.0
+   ],
+   "sort_origin": [
+    30.33,
+    44.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-03",
+   "blocked_tiles": [
+    [
+     29,
+     42
+    ],
+    [
+     30,
+     42
+    ],
+    [
+     31,
+     42
+    ],
+    [
+     29,
+     43
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     31,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "WAL-04",
+   "kind": "prop",
+   "name": "Stone retaining wall 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.17,
+    50.83,
+    31.5,
+    52.0
+   ],
+   "sort_origin": [
+    29.84,
+    52.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-04",
+   "blocked_tiles": [
+    [
+     28,
+     51
+    ],
+    [
+     29,
+     51
+    ],
+    [
+     30,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "WAL-05",
+   "kind": "prop",
+   "name": "Stone retaining wall 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.83,
+    60.17,
+    23.0,
+    62.83
+   ],
+   "sort_origin": [
+    21.41,
+    62.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-05",
+   "blocked_tiles": [
+    [
+     20,
+     60
+    ],
+    [
+     21,
+     60
+    ],
+    [
+     22,
+     60
+    ],
+    [
+     20,
+     61
+    ],
+    [
+     21,
+     61
+    ],
+    [
+     22,
+     61
+    ],
+    [
+     20,
+     62
+    ],
+    [
+     21,
+     62
+    ],
+    [
+     22,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "WAL-06",
+   "kind": "prop",
+   "name": "Stone retaining wall 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.0,
+    61.67,
+    32.33,
+    65.5
+   ],
+   "sort_origin": [
+    28.66,
+    65.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-06",
+   "blocked_tiles": [
+    [
+     25,
+     63
+    ],
+    [
+     26,
+     63
+    ],
+    [
+     27,
+     63
+    ],
+    [
+     28,
+     63
+    ],
+    [
+     29,
+     63
+    ],
+    [
+     30,
+     63
+    ],
+    [
+     31,
+     63
+    ],
+    [
+     25,
+     64
+    ],
+    [
+     26,
+     64
+    ],
+    [
+     27,
+     64
+    ],
+    [
+     28,
+     64
+    ],
+    [
+     29,
+     64
+    ],
+    [
+     30,
+     64
+    ],
+    [
+     31,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-07",
+   "kind": "prop",
+   "name": "Stone retaining wall 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    34.33,
+    63.17,
+    41.5,
+    64.83
+   ],
+   "sort_origin": [
+    37.91,
+    64.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-07",
+   "blocked_tiles": [
+    [
+     34,
+     63
+    ],
+    [
+     34,
+     64
+    ],
+    [
+     35,
+     64
+    ],
+    [
+     36,
+     64
+    ],
+    [
+     37,
+     64
+    ],
+    [
+     38,
+     64
+    ],
+    [
+     39,
+     64
+    ],
+    [
+     40,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-08",
+   "kind": "prop",
+   "name": "Stone retaining wall 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    46.67,
+    63.5,
+    53.33,
+    65.17
+   ],
+   "sort_origin": [
+    50.0,
+    65.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-08",
+   "blocked_tiles": [
+    [
+     47,
+     63
+    ],
+    [
+     48,
+     63
+    ],
+    [
+     51,
+     63
+    ],
+    [
+     52,
+     63
+    ],
+    [
+     47,
+     64
+    ],
+    [
+     48,
+     64
+    ],
+    [
+     50,
+     64
+    ],
+    [
+     51,
+     64
+    ],
+    [
+     52,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-09",
+   "kind": "prop",
+   "name": "Stone retaining wall 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    61.67,
+    60.0,
+    63.5
+   ],
+   "sort_origin": [
+    57.5,
+    63.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-09"
+  },
+  {
+   "id": "WAL-10",
+   "kind": "prop",
+   "name": "Stone retaining wall 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.67,
+    63.33,
+    60.0,
+    65.17
+   ],
+   "sort_origin": [
+    56.84,
+    65.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-10",
+   "blocked_tiles": [
+    [
+     55,
+     63
+    ],
+    [
+     56,
+     63
+    ],
+    [
+     57,
+     63
+    ],
+    [
+     55,
+     64
+    ],
+    [
+     56,
+     64
+    ],
+    [
+     57,
+     64
+    ],
+    [
+     58,
+     64
+    ],
+    [
+     59,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "WAL-11",
+   "kind": "prop",
+   "name": "Stone retaining wall 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_wall",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.33,
+    42.67,
+    58.67,
+    44.0
+   ],
+   "sort_origin": [
+    56.0,
+    44.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WAL-11",
+   "blocked_tiles": [
+    [
+     55,
+     43
+    ],
+    [
+     58,
+     43
+    ],
+    [
+     53,
+     43
+    ],
+    [
+     54,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "FEN-01",
+   "kind": "prop",
+   "name": "Wooden fence 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.83,
+    40.17,
+    22.83,
+    43.17
+   ],
+   "sort_origin": [
+    21.33,
+    43.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-01",
+   "blocked_tiles": [
+    [
+     20,
+     42
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     22,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "FEN-02",
+   "kind": "prop",
+   "name": "Wooden fence 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.17,
+    40.17,
+    28.33,
+    43.17
+   ],
+   "sort_origin": [
+    26.75,
+    43.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-02",
+   "blocked_tiles": [
+    [
+     25,
+     42
+    ],
+    [
+     26,
+     42
+    ],
+    [
+     27,
+     42
+    ]
+   ]
+  },
+  {
+   "id": "FEN-03",
+   "kind": "prop",
+   "name": "Wooden fence 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    34.83,
+    45.67,
+    37.0,
+    48.0
+   ],
+   "sort_origin": [
+    35.91,
+    48.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-03",
+   "blocked_tiles": [
+    [
+     35,
+     47
+    ],
+    [
+     36,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "FEN-04",
+   "kind": "prop",
+   "name": "Wooden fence 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.5,
+    50.0,
+    31.5,
+    50.83
+   ],
+   "sort_origin": [
+    30.0,
+    50.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-04",
+   "blocked_tiles": [
+    [
+     28,
+     50
+    ],
+    [
+     29,
+     50
+    ],
+    [
+     30,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "FEN-05",
+   "kind": "prop",
+   "name": "Wooden fence 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.83,
+    45.33,
+    54.33,
+    46.33
+   ],
+   "sort_origin": [
+    53.58,
+    46.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-05",
+   "blocked_tiles": [
+    [
+     53,
+     45
+    ]
+   ]
+  },
+  {
+   "id": "FEN-06",
+   "kind": "prop",
+   "name": "Wooden fence 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    18.33,
+    57.17,
+    22.5,
+    59.83
+   ],
+   "sort_origin": [
+    20.41,
+    59.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-06",
+   "blocked_tiles": [
+    [
+     18,
+     59
+    ],
+    [
+     19,
+     59
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     21,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "FEN-07",
+   "kind": "prop",
+   "name": "Wooden fence 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.5,
+    60.17,
+    32.0,
+    63.17
+   ],
+   "sort_origin": [
+    28.75,
+    63.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-07",
+   "blocked_tiles": [
+    [
+     25,
+     62
+    ],
+    [
+     26,
+     62
+    ],
+    [
+     27,
+     62
+    ],
+    [
+     28,
+     62
+    ],
+    [
+     29,
+     62
+    ],
+    [
+     30,
+     62
+    ],
+    [
+     31,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-08",
+   "kind": "prop",
+   "name": "Wooden fence 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    34.67,
+    62.33,
+    40.83,
+    64.0
+   ],
+   "sort_origin": [
+    37.75,
+    64.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-08",
+   "blocked_tiles": [
+    [
+     35,
+     63
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     37,
+     63
+    ],
+    [
+     38,
+     63
+    ],
+    [
+     39,
+     63
+    ],
+    [
+     40,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "FEN-09",
+   "kind": "prop",
+   "name": "Wooden fence 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    49.5,
+    62.5,
+    52.67,
+    63.5
+   ],
+   "sort_origin": [
+    51.09,
+    63.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-09",
+   "blocked_tiles": [
+    [
+     49,
+     62
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     51,
+     62
+    ],
+    [
+     52,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-10",
+   "kind": "prop",
+   "name": "Wooden fence 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    61.5,
+    60.0,
+    63.17
+   ],
+   "sort_origin": [
+    57.5,
+    63.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-10",
+   "blocked_tiles": [
+    [
+     59,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "FEN-11",
+   "kind": "prop",
+   "name": "Wooden fence 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    70.33,
+    52.83,
+    72.4,
+    53.83
+   ],
+   "sort_origin": [
+    71.37,
+    53.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-11",
+   "blocked_tiles": [
+    [
+     70,
+     53
+    ],
+    [
+     71,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "FEN-12",
+   "kind": "prop",
+   "name": "Wooden fence 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.83,
+    59.83,
+    71.67,
+    64.5
+   ],
+   "sort_origin": [
+    70.75,
+    64.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-12",
+   "blocked_tiles": [
+    [
+     70,
+     63
+    ],
+    [
+     71,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "FEN-13",
+   "kind": "prop",
+   "name": "Wooden fence 13",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    59.67,
+    58.17,
+    60.5,
+    60.33
+   ],
+   "sort_origin": [
+    60.09,
+    60.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-13"
+  },
+  {
+   "id": "FEN-14",
+   "kind": "prop",
+   "name": "Wooden fence 14",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_fence",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.67,
+    50.83,
+    53.5,
+    52.67
+   ],
+   "sort_origin": [
+    53.09,
+    52.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FEN-14"
+  },
+  {
+   "id": "LMP-01",
+   "kind": "prop",
+   "name": "Lamp post 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    38.33,
+    47.83,
+    39.67,
+    52.57
+   ],
+   "sort_origin": [
+    39.0,
+    52.57
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-01",
+   "blocked_tiles": [
+    [
+     38,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "LMP-02",
+   "kind": "prop",
+   "name": "Lamp post 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    51.33,
+    47.83,
+    53.33,
+    52.67
+   ],
+   "sort_origin": [
+    52.33,
+    52.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-02",
+   "blocked_tiles": [
+    [
+     52,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "LMP-03",
+   "kind": "prop",
+   "name": "Lamp post 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    40.0,
+    53.0,
+    41.5,
+    58.17
+   ],
+   "sort_origin": [
+    40.75,
+    58.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-03",
+   "blocked_tiles": [
+    [
+     40,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "LMP-04",
+   "kind": "prop",
+   "name": "Lamp post 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    51.0,
+    53.17,
+    52.67,
+    58.0
+   ],
+   "sort_origin": [
+    51.84,
+    58.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-04",
+   "blocked_tiles": [
+    [
+     51,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "LMP-05",
+   "kind": "prop",
+   "name": "Lamp post 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    41.0,
+    59.67,
+    42.5,
+    64.0
+   ],
+   "sort_origin": [
+    41.75,
+    64.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-05",
+   "blocked_tiles": [
+    [
+     41,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "LMP-06",
+   "kind": "prop",
+   "name": "Lamp post 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_lamp",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    49.67,
+    59.67,
+    51.67,
+    63.9
+   ],
+   "sort_origin": [
+    50.67,
+    63.9
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#LMP-06",
+   "blocked_tiles": [
+    [
+     50,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "BAN-01",
+   "kind": "prop",
+   "name": "Banner 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    37.67,
+    48.83,
+    38.83,
+    51.17
+   ],
+   "sort_origin": [
+    38.25,
+    51.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-01"
+  },
+  {
+   "id": "BAN-02",
+   "kind": "prop",
+   "name": "Banner 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.33,
+    48.67,
+    53.33,
+    51.0
+   ],
+   "sort_origin": [
+    52.83,
+    51.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-02"
+  },
+  {
+   "id": "BAN-03",
+   "kind": "prop",
+   "name": "Banner 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    39.67,
+    54.17,
+    40.83,
+    56.5
+   ],
+   "sort_origin": [
+    40.25,
+    56.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-03"
+  },
+  {
+   "id": "BAN-04",
+   "kind": "prop",
+   "name": "Banner 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    51.67,
+    54.17,
+    52.83,
+    56.5
+   ],
+   "sort_origin": [
+    52.25,
+    56.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-04"
+  },
+  {
+   "id": "BAN-05",
+   "kind": "prop",
+   "name": "Banner 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    40.67,
+    60.17,
+    41.83,
+    62.17
+   ],
+   "sort_origin": [
+    41.25,
+    62.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-05"
+  },
+  {
+   "id": "BAN-06",
+   "kind": "prop",
+   "name": "Banner 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    49.5,
+    60.17,
+    50.67,
+    62.17
+   ],
+   "sort_origin": [
+    50.09,
+    62.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-06"
+  },
+  {
+   "id": "BAN-07",
+   "kind": "prop",
+   "name": "Banner 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    20.67,
+    38.5,
+    21.83,
+    40.83
+   ],
+   "sort_origin": [
+    21.25,
+    40.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-07"
+  },
+  {
+   "id": "BAN-08",
+   "kind": "prop",
+   "name": "Banner 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    26.5,
+    38.67,
+    27.83,
+    41.0
+   ],
+   "sort_origin": [
+    27.16,
+    41.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-08"
+  },
+  {
+   "id": "BAN-09",
+   "kind": "prop",
+   "name": "Banner 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.5,
+    63.5,
+    43.5,
+    65.33
+   ],
+   "sort_origin": [
+    43.0,
+    65.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-09"
+  },
+  {
+   "id": "BAN-10",
+   "kind": "prop",
+   "name": "Banner 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_banner",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    48.67,
+    63.33,
+    49.67,
+    65.33
+   ],
+   "sort_origin": [
+    49.17,
+    65.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BAN-10"
+  },
+  {
+   "id": "BEN-01",
+   "kind": "prop",
+   "name": "Bench in plaza island",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_bench",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    47.5,
+    56.5,
+    51.5,
+    59.23
+   ],
+   "sort_origin": [
+    49.5,
+    59.23
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BEN-01",
+   "blocked_tiles": [
+    [
+     47,
+     58
+    ],
+    [
+     48,
+     58
+    ],
+    [
+     49,
+     58
+    ],
+    [
+     50,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "BEN-02",
+   "kind": "prop",
+   "name": "Bench on the north path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_bench",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.93,
+    38.9,
+    45.5,
+    40.43
+   ],
+   "sort_origin": [
+    44.22,
+    40.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#BEN-02",
+   "blocked_tiles": [
+    [
+     43,
+     39
+    ],
+    [
+     44,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "PLT-01",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    43.33,
+    48.33,
+    44.5,
+    49.67
+   ],
+   "sort_origin": [
+    43.91,
+    49.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-01",
+   "blocked_tiles": [
+    [
+     43,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-02",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    46.83,
+    48.33,
+    48.0,
+    49.67
+   ],
+   "sort_origin": [
+    47.41,
+    49.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-02",
+   "blocked_tiles": [
+    [
+     47,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-03",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    39.83,
+    48.17,
+    43.33,
+    49.83
+   ],
+   "sort_origin": [
+    41.58,
+    49.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-03",
+   "blocked_tiles": [
+    [
+     40,
+     49
+    ],
+    [
+     41,
+     49
+    ],
+    [
+     42,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-04",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    48.33,
+    48.17,
+    51.5,
+    50.0
+   ],
+   "sort_origin": [
+    49.91,
+    50.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-04",
+   "blocked_tiles": [
+    [
+     48,
+     49
+    ],
+    [
+     49,
+     49
+    ],
+    [
+     50,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "PLT-05",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.67,
+    56.67,
+    22.33,
+    58.0
+   ],
+   "sort_origin": [
+    21.0,
+    58.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-05",
+   "blocked_tiles": [
+    [
+     20,
+     57
+    ],
+    [
+     21,
+     57
+    ]
+   ]
+  },
+  {
+   "id": "PLT-06",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.67,
+    49.67,
+    31.5,
+    50.5
+   ],
+   "sort_origin": [
+    30.09,
+    50.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-06"
+  },
+  {
+   "id": "PLT-07",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    31.5,
+    53.0,
+    34.33,
+    54.17
+   ],
+   "sort_origin": [
+    32.91,
+    54.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-07",
+   "blocked_tiles": [
+    [
+     31,
+     53
+    ],
+    [
+     32,
+     53
+    ],
+    [
+     33,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "PLT-08",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    48.0,
+    60.33,
+    48.83
+   ],
+   "sort_origin": [
+    57.66,
+    48.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-08",
+   "blocked_tiles": [
+    [
+     55,
+     48
+    ],
+    [
+     56,
+     48
+    ],
+    [
+     57,
+     48
+    ],
+    [
+     58,
+     48
+    ],
+    [
+     59,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "PLT-09",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    56.67,
+    53.17,
+    59.33,
+    54.17
+   ],
+   "sort_origin": [
+    58.0,
+    54.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-09",
+   "blocked_tiles": [
+    [
+     57,
+     53
+    ],
+    [
+     58,
+     53
+    ]
+   ]
+  },
+  {
+   "id": "PLT-10",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.83,
+    61.5,
+    56.67,
+    62.67
+   ],
+   "sort_origin": [
+    55.25,
+    62.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-10",
+   "blocked_tiles": [
+    [
+     55,
+     62
+    ],
+    [
+     56,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "PLT-11",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.5,
+    63.0,
+    43.67,
+    63.67
+   ],
+   "sort_origin": [
+    43.09,
+    63.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-11",
+   "blocked_tiles": [
+    [
+     42,
+     63
+    ],
+    [
+     43,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "PLT-12",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    48.67,
+    62.83,
+    49.83,
+    63.67
+   ],
+   "sort_origin": [
+    49.25,
+    63.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-12",
+   "blocked_tiles": [
+    [
+     49,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "PLT-13",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 13",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    29.83,
+    58.83,
+    30.83,
+    59.83
+   ],
+   "sort_origin": [
+    30.33,
+    59.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-13"
+  },
+  {
+   "id": "PLT-14",
+   "kind": "prop",
+   "name": "Planter, bed or hedge 14",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planter_hedge",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.5,
+    60.17,
+    56.33,
+    61.5
+   ],
+   "sort_origin": [
+    54.91,
+    61.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PLT-14",
+   "blocked_tiles": [
+    [
+     53,
+     60
+    ],
+    [
+     54,
+     60
+    ],
+    [
+     55,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "ISL-01",
+   "kind": "prop",
+   "name": "Planted plaza island 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planted_island",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    41.17,
+    57.33,
+    44.83,
+    60.5
+   ],
+   "sort_origin": [
+    43.0,
+    60.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ISL-01",
+   "blocked_tiles": [
+    [
+     41,
+     58
+    ],
+    [
+     42,
+     58
+    ],
+    [
+     43,
+     58
+    ],
+    [
+     41,
+     59
+    ],
+    [
+     42,
+     59
+    ],
+    [
+     43,
+     59
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     42,
+     57
+    ],
+    [
+     44,
+     58
+    ],
+    [
+     44,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "ISL-02",
+   "kind": "prop",
+   "name": "Planted plaza island 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planted_island",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    47.5,
+    56.33,
+    51.67,
+    59.83
+   ],
+   "sort_origin": [
+    49.59,
+    59.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ISL-02",
+   "blocked_tiles": [
+    [
+     47,
+     56
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     49,
+     56
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     51,
+     56
+    ],
+    [
+     47,
+     57
+    ],
+    [
+     48,
+     57
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     51,
+     58
+    ],
+    [
+     47,
+     59
+    ],
+    [
+     48,
+     59
+    ],
+    [
+     49,
+     59
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     51,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "ISL-03",
+   "kind": "prop",
+   "name": "Planted plaza island 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planted_island",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.17,
+    55.33,
+    36.83,
+    57.33
+   ],
+   "sort_origin": [
+    36.0,
+    57.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ISL-03",
+   "blocked_tiles": [
+    [
+     35,
+     55
+    ],
+    [
+     36,
+     55
+    ],
+    [
+     35,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "ISL-04",
+   "kind": "prop",
+   "name": "Planted plaza island 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_planted_island",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    41.83,
+    55.67,
+    44.5,
+    57.5
+   ],
+   "sort_origin": [
+    43.16,
+    57.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ISL-04",
+   "blocked_tiles": [
+    [
+     42,
+     56
+    ],
+    [
+     43,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "ROK-01",
+   "kind": "prop",
+   "name": "Rock or boulder 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    18.17,
+    43.33,
+    20.33,
+    45.17
+   ],
+   "sort_origin": [
+    19.25,
+    45.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-01",
+   "blocked_tiles": [
+    [
+     19,
+     43
+    ],
+    [
+     19,
+     44
+    ],
+    [
+     18,
+     43
+    ],
+    [
+     18,
+     44
+    ]
+   ]
+  },
+  {
+   "id": "ROK-02",
+   "kind": "prop",
+   "name": "Rock or boulder 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    56.0,
+    42.67,
+    58.33,
+    43.67
+   ],
+   "sort_origin": [
+    57.16,
+    43.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-02",
+   "blocked_tiles": [
+    [
+     56,
+     43
+    ],
+    [
+     57,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "ROK-03",
+   "kind": "prop",
+   "name": "Rock or boulder 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.83,
+    39.83,
+    59.5,
+    41.0
+   ],
+   "sort_origin": [
+    58.66,
+    41.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-03",
+   "blocked_tiles": [
+    [
+     58,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "ROK-04",
+   "kind": "prop",
+   "name": "Rock or boulder 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    63.17,
+    46.33,
+    65.0,
+    48.0
+   ],
+   "sort_origin": [
+    64.09,
+    48.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-04",
+   "blocked_tiles": [
+    [
+     63,
+     46
+    ],
+    [
+     64,
+     46
+    ],
+    [
+     63,
+     47
+    ],
+    [
+     64,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-05",
+   "kind": "prop",
+   "name": "Rock or boulder 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.0,
+    46.83,
+    63.33,
+    48.33
+   ],
+   "sort_origin": [
+    62.16,
+    48.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-05",
+   "blocked_tiles": [
+    [
+     61,
+     47
+    ],
+    [
+     62,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-06",
+   "kind": "prop",
+   "name": "Rock or boulder 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    59.83,
+    46.67,
+    61.33,
+    48.0
+   ],
+   "sort_origin": [
+    60.58,
+    48.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-06",
+   "blocked_tiles": [
+    [
+     60,
+     47
+    ]
+   ]
+  },
+  {
+   "id": "ROK-07",
+   "kind": "prop",
+   "name": "Rock or boulder 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.0,
+    44.5,
+    67.67,
+    46.83
+   ],
+   "sort_origin": [
+    66.84,
+    46.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-07",
+   "blocked_tiles": [
+    [
+     66,
+     44
+    ],
+    [
+     67,
+     44
+    ],
+    [
+     66,
+     45
+    ],
+    [
+     67,
+     45
+    ],
+    [
+     66,
+     46
+    ],
+    [
+     67,
+     46
+    ]
+   ]
+  },
+  {
+   "id": "ROK-08",
+   "kind": "prop",
+   "name": "Rock or boulder 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.0,
+    48.5,
+    62.0,
+    50.17
+   ],
+   "sort_origin": [
+    61.5,
+    50.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-08",
+   "blocked_tiles": [
+    [
+     61,
+     48
+    ],
+    [
+     61,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "ROK-09",
+   "kind": "prop",
+   "name": "Rock or boulder 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.0,
+    57.4,
+    62.83,
+    59.33
+   ],
+   "sort_origin": [
+    61.91,
+    59.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-09",
+   "blocked_tiles": [
+    [
+     61,
+     57
+    ],
+    [
+     62,
+     57
+    ],
+    [
+     61,
+     58
+    ],
+    [
+     62,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "ROK-10",
+   "kind": "prop",
+   "name": "Rock or boulder 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.33,
+    58.0,
+    67.83,
+    59.17
+   ],
+   "sort_origin": [
+    67.08,
+    59.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-10",
+   "blocked_tiles": [
+    [
+     66,
+     58
+    ],
+    [
+     67,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "ROK-11",
+   "kind": "prop",
+   "name": "Rock or boulder 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    60.33,
+    59.83,
+    61.67,
+    61.5
+   ],
+   "sort_origin": [
+    61.0,
+    61.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-11",
+   "blocked_tiles": [
+    [
+     60,
+     60
+    ],
+    [
+     61,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "ROK-12",
+   "kind": "prop",
+   "name": "Rock or boulder 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.33,
+    61.17,
+    67.67,
+    62.5
+   ],
+   "sort_origin": [
+    67.0,
+    62.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-12",
+   "blocked_tiles": [
+    [
+     66,
+     61
+    ]
+   ]
+  },
+  {
+   "id": "ROK-13",
+   "kind": "prop",
+   "name": "Rock or boulder 13",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    58.33,
+    62.5,
+    60.0,
+    64.17
+   ],
+   "sort_origin": [
+    59.16,
+    64.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-13",
+   "blocked_tiles": [
+    [
+     58,
+     63
+    ],
+    [
+     59,
+     63
+    ]
+   ]
+  },
+  {
+   "id": "ROK-14",
+   "kind": "prop",
+   "name": "Rock or boulder 14",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    59.67,
+    63.83,
+    61.67,
+    65.5
+   ],
+   "sort_origin": [
+    60.67,
+    65.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-14",
+   "blocked_tiles": [
+    [
+     60,
+     64
+    ],
+    [
+     61,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "ROK-15",
+   "kind": "prop",
+   "name": "Rock or boulder 15",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    60.67,
+    65.83,
+    62.33,
+    67.83
+   ],
+   "sort_origin": [
+    61.5,
+    67.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-15",
+   "blocked_tiles": [
+    [
+     61,
+     66
+    ],
+    [
+     61,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "ROK-16",
+   "kind": "prop",
+   "name": "Rock or boulder 16",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    64.83,
+    66.83,
+    67.0,
+    68.2
+   ],
+   "sort_origin": [
+    65.91,
+    68.2
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-16",
+   "blocked_tiles": [
+    [
+     65,
+     67
+    ],
+    [
+     66,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "ROK-17",
+   "kind": "prop",
+   "name": "Rock or boulder 17",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    67.0,
+    64.17,
+    68.67,
+    65.83
+   ],
+   "sort_origin": [
+    67.84,
+    65.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-17",
+   "blocked_tiles": [
+    [
+     67,
+     64
+    ],
+    [
+     68,
+     64
+    ],
+    [
+     67,
+     65
+    ],
+    [
+     68,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "ROK-18",
+   "kind": "prop",
+   "name": "Rock or boulder 18",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    65.83,
+    65.0,
+    67.33,
+    66.17
+   ],
+   "sort_origin": [
+    66.58,
+    66.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-18",
+   "blocked_tiles": [
+    [
+     66,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "ROK-19",
+   "kind": "prop",
+   "name": "Rock or boulder 19",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    70.0,
+    50.5,
+    71.33,
+    51.5
+   ],
+   "sort_origin": [
+    70.66,
+    51.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-19",
+   "blocked_tiles": [
+    [
+     70,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "ROK-20",
+   "kind": "prop",
+   "name": "Rock or boulder 20",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_rock",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.83,
+    60.67,
+    59.67,
+    61.5
+   ],
+   "sort_origin": [
+    58.75,
+    61.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#ROK-20"
+  },
+  {
+   "id": "PRP-01",
+   "kind": "prop",
+   "name": "cafe table A with umbrella and 2 chairs",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    26.17,
+    57.17,
+    28.67,
+    59.83
+   ],
+   "sort_origin": [
+    27.42,
+    59.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-01",
+   "blocked_tiles": [
+    [
+     26,
+     57
+    ],
+    [
+     27,
+     57
+    ],
+    [
+     28,
+     57
+    ],
+    [
+     26,
+     58
+    ],
+    [
+     27,
+     58
+    ],
+    [
+     28,
+     58
+    ],
+    [
+     26,
+     59
+    ],
+    [
+     27,
+     59
+    ],
+    [
+     28,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "PRP-02",
+   "kind": "prop",
+   "name": "cafe table B with 2 chairs and drink",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.83,
+    59.17,
+    31.5,
+    61.33
+   ],
+   "sort_origin": [
+    30.16,
+    61.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-02",
+   "blocked_tiles": [
+    [
+     29,
+     59
+    ],
+    [
+     30,
+     59
+    ],
+    [
+     29,
+     60
+    ],
+    [
+     30,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-03",
+   "kind": "prop",
+   "name": "cafe table C with umbrella and 2 chairs",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    33.67,
+    58.5,
+    36.33,
+    61.33
+   ],
+   "sort_origin": [
+    35.0,
+    61.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-03",
+   "blocked_tiles": [
+    [
+     34,
+     58
+    ],
+    [
+     35,
+     58
+    ],
+    [
+     34,
+     59
+    ],
+    [
+     35,
+     59
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     35,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-04",
+   "kind": "prop",
+   "name": "market produce crate stand",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.17,
+    55.0,
+    27.67,
+    56.67
+   ],
+   "sort_origin": [
+    26.42,
+    56.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-04",
+   "blocked_tiles": [
+    [
+     25,
+     55
+    ],
+    [
+     26,
+     55
+    ],
+    [
+     27,
+     55
+    ],
+    [
+     25,
+     56
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     27,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "PRP-05",
+   "kind": "prop",
+   "name": "stall produce counter",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    36.33,
+    58.17,
+    40.0,
+    60.33
+   ],
+   "sort_origin": [
+    38.16,
+    60.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-05",
+   "blocked_tiles": [
+    [
+     36,
+     58
+    ],
+    [
+     37,
+     58
+    ],
+    [
+     38,
+     58
+    ],
+    [
+     39,
+     58
+    ],
+    [
+     36,
+     59
+    ],
+    [
+     37,
+     59
+    ],
+    [
+     38,
+     59
+    ],
+    [
+     39,
+     59
+    ]
+   ]
+  },
+  {
+   "id": "PRP-06",
+   "kind": "prop",
+   "name": "barrel by the hut",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.67,
+    61.5,
+    67.83,
+    62.83
+   ],
+   "sort_origin": [
+    67.25,
+    62.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-06",
+   "blocked_tiles": [
+    [
+     67,
+     61
+    ],
+    [
+     67,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "PRP-07",
+   "kind": "prop",
+   "name": "bicycle against house F",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.5,
+    59.83,
+    59.33,
+    61.17
+   ],
+   "sort_origin": [
+    58.41,
+    61.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-07",
+   "blocked_tiles": [
+    [
+     57,
+     60
+    ],
+    [
+     58,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "PRP-08",
+   "kind": "prop",
+   "name": "monument torch left",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    21.0,
+    38.17,
+    21.67,
+    38.83
+   ],
+   "sort_origin": [
+    21.34,
+    38.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-08"
+  },
+  {
+   "id": "PRP-09",
+   "kind": "prop",
+   "name": "monument torch right",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_table_set",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    26.83,
+    38.33,
+    27.5,
+    39.0
+   ],
+   "sort_origin": [
+    27.16,
+    39.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PRP-09"
+  },
+  {
+   "id": "EMB-01",
+   "kind": "prop",
+   "name": "Tamer Center hex emblem",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    45.5,
+    42.67,
+    47.83,
+    45.0
+   ],
+   "sort_origin": [
+    46.66,
+    45.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-01"
+  },
+  {
+   "id": "EMB-02",
+   "kind": "prop",
+   "name": "TAMER CENTER sign board",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    42.33,
+    46.23,
+    48.67,
+    47.57
+   ],
+   "sort_origin": [
+    45.5,
+    47.57
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-02"
+  },
+  {
+   "id": "EMB-03",
+   "kind": "prop",
+   "name": "market hex emblem",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    22.17,
+    52.67,
+    24.5,
+    54.67
+   ],
+   "sort_origin": [
+    23.34,
+    54.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-03"
+  },
+  {
+   "id": "EMB-04",
+   "kind": "prop",
+   "name": "cafe cup sign",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    31.17,
+    55.17,
+    33.17,
+    56.67
+   ],
+   "sort_origin": [
+    32.17,
+    56.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-04"
+  },
+  {
+   "id": "EMB-05",
+   "kind": "prop",
+   "name": "arch hex emblem",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    45.0,
+    62.0,
+    47.0,
+    63.67
+   ],
+   "sort_origin": [
+    46.0,
+    63.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-05"
+  },
+  {
+   "id": "EMB-06",
+   "kind": "prop",
+   "name": "cave emblem",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_emblem",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.5,
+    37.33,
+    68.17,
+    38.67
+   ],
+   "sort_origin": [
+    67.34,
+    38.67
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#EMB-06"
+  },
+  {
+   "id": "TRE-01",
+   "kind": "vegetation",
+   "name": "Tree crown 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    19.33,
+    36.83,
+    23.33,
+    39.83
+   ],
+   "sort_origin": [
+    21.33,
+    39.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-01"
+  },
+  {
+   "id": "TRE-02",
+   "kind": "vegetation",
+   "name": "Tree crown 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    27.67,
+    36.83,
+    31.33,
+    39.83
+   ],
+   "sort_origin": [
+    29.5,
+    39.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-02"
+  },
+  {
+   "id": "TRE-03",
+   "kind": "vegetation",
+   "name": "Tree crown 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.17,
+    36.83,
+    42.67,
+    39.83
+   ],
+   "sort_origin": [
+    38.92,
+    39.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-03"
+  },
+  {
+   "id": "TRE-04",
+   "kind": "vegetation",
+   "name": "Tree crown 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    46.67,
+    36.83,
+    51.67,
+    40.5
+   ],
+   "sort_origin": [
+    49.17,
+    40.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-04"
+  },
+  {
+   "id": "TRE-05",
+   "kind": "vegetation",
+   "name": "Tree crown 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    51.67,
+    36.83,
+    55.33,
+    38.83
+   ],
+   "sort_origin": [
+    53.5,
+    38.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-05"
+  },
+  {
+   "id": "TRE-06",
+   "kind": "vegetation",
+   "name": "Tree crown 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    56.67,
+    36.83,
+    62.67,
+    40.67
+   ],
+   "sort_origin": [
+    59.67,
+    40.67
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-06"
+  },
+  {
+   "id": "TRE-07",
+   "kind": "vegetation",
+   "name": "Tree crown 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.33,
+    36.83,
+    65.33,
+    40.83
+   ],
+   "sort_origin": [
+    63.33,
+    40.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-07"
+  },
+  {
+   "id": "TRE-08",
+   "kind": "vegetation",
+   "name": "Tree crown 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.67,
+    36.83,
+    72.4,
+    38.83
+   ],
+   "sort_origin": [
+    71.03,
+    38.83
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-08"
+  },
+  {
+   "id": "TRE-09",
+   "kind": "vegetation",
+   "name": "Tree crown 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    68.67,
+    42.17,
+    72.4,
+    46.5
+   ],
+   "sort_origin": [
+    70.53,
+    46.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-09"
+  },
+  {
+   "id": "TRE-10",
+   "kind": "vegetation",
+   "name": "Tree crown 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.33,
+    42.5,
+    65.67,
+    46.5
+   ],
+   "sort_origin": [
+    63.5,
+    46.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-10"
+  },
+  {
+   "id": "TRE-11",
+   "kind": "vegetation",
+   "name": "Tree crown 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.17,
+    54.83,
+    72.4,
+    58.17
+   ],
+   "sort_origin": [
+    70.78,
+    58.17
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-11"
+  },
+  {
+   "id": "TRE-12",
+   "kind": "vegetation",
+   "name": "Tree crown 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    68.67,
+    62.83,
+    72.4,
+    68.2
+   ],
+   "sort_origin": [
+    70.53,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-12"
+  },
+  {
+   "id": "TRE-13",
+   "kind": "vegetation",
+   "name": "Tree crown 13",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.0,
+    41.5,
+    40.0,
+    45.5
+   ],
+   "sort_origin": [
+    37.5,
+    45.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-13"
+  },
+  {
+   "id": "TRE-14",
+   "kind": "vegetation",
+   "name": "Tree crown 14",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    50.0,
+    40.5,
+    54.83,
+    43.67
+   ],
+   "sort_origin": [
+    52.41,
+    43.67
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-14"
+  },
+  {
+   "id": "TRE-15",
+   "kind": "vegetation",
+   "name": "Tree crown 15",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    16.67,
+    40.17,
+    20.33,
+    45.5
+   ],
+   "sort_origin": [
+    18.5,
+    45.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-15"
+  },
+  {
+   "id": "TRE-16",
+   "kind": "vegetation",
+   "name": "Tree crown 16",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    16.67,
+    47.83,
+    22.0,
+    53.5
+   ],
+   "sort_origin": [
+    19.34,
+    53.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-16"
+  },
+  {
+   "id": "TRE-17",
+   "kind": "vegetation",
+   "name": "Tree crown 17",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    16.67,
+    63.17,
+    22.5,
+    68.2
+   ],
+   "sort_origin": [
+    19.59,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-17"
+  },
+  {
+   "id": "TRE-18",
+   "kind": "vegetation",
+   "name": "Tree crown 18",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    16.67,
+    53.5,
+    19.67,
+    57.5
+   ],
+   "sort_origin": [
+    18.17,
+    57.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-18"
+  },
+  {
+   "id": "TRE-19",
+   "kind": "vegetation",
+   "name": "Tree crown 19",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    23.0,
+    64.17,
+    26.67,
+    68.2
+   ],
+   "sort_origin": [
+    24.84,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-19"
+  },
+  {
+   "id": "TRE-20",
+   "kind": "vegetation",
+   "name": "Tree crown 20",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    27.0,
+    65.5,
+    30.67,
+    68.2
+   ],
+   "sort_origin": [
+    28.84,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-20"
+  },
+  {
+   "id": "TRE-21",
+   "kind": "vegetation",
+   "name": "Tree crown 21",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    37.17,
+    63.17,
+    41.67,
+    67.5
+   ],
+   "sort_origin": [
+    39.42,
+    67.5
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-21"
+  },
+  {
+   "id": "TRE-22",
+   "kind": "vegetation",
+   "name": "Tree crown 22",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    47.67,
+    65.5,
+    53.33,
+    68.2
+   ],
+   "sort_origin": [
+    50.5,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-22"
+  },
+  {
+   "id": "TRE-23",
+   "kind": "vegetation",
+   "name": "Tree crown 23",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    65.5,
+    57.67,
+    68.2
+   ],
+   "sort_origin": [
+    56.34,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-23"
+  },
+  {
+   "id": "TRE-24",
+   "kind": "vegetation",
+   "name": "Tree crown 24",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.67,
+    63.5,
+    61.0,
+    68.2
+   ],
+   "sort_origin": [
+    59.34,
+    68.2
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-24"
+  },
+  {
+   "id": "TRE-25",
+   "kind": "vegetation",
+   "name": "Tree crown 25",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.67,
+    54.0,
+    27.17,
+    56.0
+   ],
+   "sort_origin": [
+    26.42,
+    56.0
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-25"
+  },
+  {
+   "id": "TRE-26",
+   "kind": "vegetation",
+   "name": "Tree crown 26",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_tree",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.5,
+    38.83,
+    72.4,
+    42.17
+   ],
+   "sort_origin": [
+    70.95,
+    42.17
+   ],
+   "layer": "object+overhead",
+   "source": "documentation/art/town/data/town_manifest_v2.json#TRE-26"
+  },
+  {
+   "id": "SHR-01",
+   "kind": "vegetation",
+   "name": "Shrub mass 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    40.33,
+    41.0,
+    43.67,
+    43.0
+   ],
+   "sort_origin": [
+    42.0,
+    43.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-01"
+  },
+  {
+   "id": "SHR-02",
+   "kind": "vegetation",
+   "name": "Shrub mass 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    23.67,
+    44.67,
+    26.67,
+    46.83
+   ],
+   "sort_origin": [
+    25.17,
+    46.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-02"
+  },
+  {
+   "id": "SHR-03",
+   "kind": "vegetation",
+   "name": "Shrub mass 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    32.67,
+    47.17,
+    35.33,
+    50.17
+   ],
+   "sort_origin": [
+    34.0,
+    50.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-03"
+  },
+  {
+   "id": "SHR-04",
+   "kind": "vegetation",
+   "name": "Shrub mass 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    25.67,
+    46.17,
+    27.67,
+    47.83
+   ],
+   "sort_origin": [
+    26.67,
+    47.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-04"
+  },
+  {
+   "id": "SHR-05",
+   "kind": "vegetation",
+   "name": "Shrub mass 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.17,
+    47.83,
+    37.33,
+    49.5
+   ],
+   "sort_origin": [
+    36.25,
+    49.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-05"
+  },
+  {
+   "id": "SHR-06",
+   "kind": "vegetation",
+   "name": "Shrub mass 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    35.67,
+    55.5,
+    38.0,
+    57.17
+   ],
+   "sort_origin": [
+    36.84,
+    57.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-06"
+  },
+  {
+   "id": "SHR-07",
+   "kind": "vegetation",
+   "name": "Shrub mass 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.33,
+    54.17,
+    53.67,
+    55.5
+   ],
+   "sort_origin": [
+    53.0,
+    55.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-07"
+  },
+  {
+   "id": "SHR-08",
+   "kind": "vegetation",
+   "name": "Shrub mass 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.33,
+    56.5,
+    53.67,
+    58.17
+   ],
+   "sort_origin": [
+    53.0,
+    58.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-08"
+  },
+  {
+   "id": "SHR-09",
+   "kind": "vegetation",
+   "name": "Shrub mass 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.0,
+    60.17,
+    58.67,
+    61.17
+   ],
+   "sort_origin": [
+    57.84,
+    61.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-09"
+  },
+  {
+   "id": "SHR-10",
+   "kind": "vegetation",
+   "name": "Shrub mass 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    18.33,
+    54.83,
+    20.33,
+    56.83
+   ],
+   "sort_origin": [
+    19.33,
+    56.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-10"
+  },
+  {
+   "id": "SHR-11",
+   "kind": "vegetation",
+   "name": "Shrub mass 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    56.67,
+    61.67,
+    58.67,
+    63.5
+   ],
+   "sort_origin": [
+    57.67,
+    63.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-11"
+  },
+  {
+   "id": "SHR-12",
+   "kind": "vegetation",
+   "name": "Shrub mass 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_shrub",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    43.33,
+    57.17,
+    45.33,
+    58.17
+   ],
+   "sort_origin": [
+    44.33,
+    58.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#SHR-12"
+  },
+  {
+   "id": "FLW-01",
+   "kind": "vegetation",
+   "name": "Flower patch 1",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    57.0,
+    40.17,
+    58.67,
+    41.5
+   ],
+   "sort_origin": [
+    57.84,
+    41.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-01"
+  },
+  {
+   "id": "FLW-02",
+   "kind": "vegetation",
+   "name": "Flower patch 2",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.0,
+    44.33,
+    53.17,
+    45.5
+   ],
+   "sort_origin": [
+    52.59,
+    45.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-02"
+  },
+  {
+   "id": "FLW-03",
+   "kind": "vegetation",
+   "name": "Flower patch 3",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    17.83,
+    45.0,
+    19.83,
+    46.5
+   ],
+   "sort_origin": [
+    18.83,
+    46.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-03"
+  },
+  {
+   "id": "FLW-04",
+   "kind": "vegetation",
+   "name": "Flower patch 4",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    34.83,
+    40.0,
+    36.67,
+    41.5
+   ],
+   "sort_origin": [
+    35.75,
+    41.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-04"
+  },
+  {
+   "id": "FLW-05",
+   "kind": "vegetation",
+   "name": "Flower patch 5",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    48.0,
+    40.83,
+    49.83,
+    42.5
+   ],
+   "sort_origin": [
+    48.91,
+    42.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-05"
+  },
+  {
+   "id": "FLW-06",
+   "kind": "vegetation",
+   "name": "Flower patch 6",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    45.33,
+    40.83,
+    47.17,
+    42.17
+   ],
+   "sort_origin": [
+    46.25,
+    42.17
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-06"
+  },
+  {
+   "id": "FLW-07",
+   "kind": "vegetation",
+   "name": "Flower patch 7",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    33.33,
+    63.33,
+    35.33,
+    64.83
+   ],
+   "sort_origin": [
+    34.33,
+    64.83
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-07"
+  },
+  {
+   "id": "FLW-08",
+   "kind": "vegetation",
+   "name": "Flower patch 8",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    41.0,
+    66.5,
+    43.0,
+    68.0
+   ],
+   "sort_origin": [
+    42.0,
+    68.0
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-08"
+  },
+  {
+   "id": "FLW-09",
+   "kind": "vegetation",
+   "name": "Flower patch 9",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    63.17,
+    43.17,
+    64.33,
+    44.0
+   ],
+   "sort_origin": [
+    63.75,
+    44.0
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-09"
+  },
+  {
+   "id": "FLW-10",
+   "kind": "vegetation",
+   "name": "Flower patch 10",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.67,
+    58.17,
+    71.0,
+    59.5
+   ],
+   "sort_origin": [
+    70.34,
+    59.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-10"
+  },
+  {
+   "id": "FLW-11",
+   "kind": "vegetation",
+   "name": "Flower patch 11",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    53.33,
+    60.17,
+    54.33,
+    61.5
+   ],
+   "sort_origin": [
+    53.83,
+    61.5
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-11"
+  },
+  {
+   "id": "FLW-12",
+   "kind": "vegetation",
+   "name": "Flower patch 12",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_flower_patch",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    69.67,
+    53.33,
+    71.33,
+    54.17
+   ],
+   "sort_origin": [
+    70.5,
+    54.17
+   ],
+   "layer": "ground-decal",
+   "source": "documentation/art/town/data/town_manifest_v2.json#FLW-12"
+  },
+  {
+   "id": "NPC-01",
+   "kind": "ambient_npc",
+   "name": "greeter at Tamer Center door",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    43.07,
+    49.33,
+    44.27,
+    51.17
+   ],
+   "sort_origin": [
+    43.67,
+    51.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-01",
+   "tile": [
+    43,
+    51
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-02",
+   "kind": "ambient_npc",
+   "name": "plaza walker",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    49.73,
+    52.33,
+    50.93,
+    54.17
+   ],
+   "sort_origin": [
+    50.33,
+    54.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-02",
+   "tile": [
+    50,
+    54
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-03",
+   "kind": "ambient_npc",
+   "name": "hero in plaza centre",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    45.07,
+    55.0,
+    46.27,
+    56.83
+   ],
+   "sort_origin": [
+    45.67,
+    56.83
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-03",
+   "tile": [
+    45,
+    56
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-04",
+   "kind": "ambient_npc",
+   "name": "north path walker",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    39.5,
+    56.2,
+    41.33
+   ],
+   "sort_origin": [
+    55.6,
+    41.33
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-04",
+   "tile": [
+    55,
+    41
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-05",
+   "kind": "ambient_npc",
+   "name": "bridge walker",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    59.9,
+    53.17,
+    61.1,
+    55.0
+   ],
+   "sort_origin": [
+    60.5,
+    55.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-05",
+   "tile": [
+    60,
+    54
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-06",
+   "kind": "ambient_npc",
+   "name": "cafe guest",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    32.9,
+    59.17,
+    34.1,
+    61.0
+   ],
+   "sort_origin": [
+    33.5,
+    61.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-06",
+   "tile": [
+    33,
+    60
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-07",
+   "kind": "ambient_npc",
+   "name": "stall vendor",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    37.4,
+    57.33,
+    38.6,
+    59.17
+   ],
+   "sort_origin": [
+    38.0,
+    59.17
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-07",
+   "tile": [
+    38,
+    59
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-08",
+   "kind": "ambient_npc",
+   "name": "stall customer",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    36.47,
+    58.67,
+    37.67,
+    60.5
+   ],
+   "sort_origin": [
+    37.07,
+    60.5
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-08",
+   "tile": [
+    37,
+    60
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "NPC-09",
+   "kind": "ambient_npc",
+   "name": "fisher on dock",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_ambient_npc",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    62.9,
+    61.17,
+    64.1,
+    63.0
+   ],
+   "sort_origin": [
+    63.5,
+    63.0
+   ],
+   "layer": "object",
+   "source": "documentation/art/town/data/town_manifest_v2.json#NPC-09",
+   "tile": [
+    63,
+    62
+   ],
+   "function": "none (ambient placeholder; role TBD by DES)"
+  },
+  {
+   "id": "WTR-01",
+   "kind": "water",
+   "name": "Waterfall upper",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.67,
+    43.0,
+    70.0,
+    47.17
+   ],
+   "sort_origin": [
+    68.34,
+    47.0
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-01"
+  },
+  {
+   "id": "WTR-02",
+   "kind": "water",
+   "name": "Waterfall lower with splash pool",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    63.0,
+    48.33,
+    66.67,
+    51.83
+   ],
+   "sort_origin": [
+    64.84,
+    51.67
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-02"
+  },
+  {
+   "id": "WTR-03",
+   "kind": "water",
+   "name": "River channel, full course (see water mask)",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    58.33,
+    48.5,
+    72.4,
+    68.2
+   ],
+   "sort_origin": [
+    65.37,
+    68.2
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-03"
+  },
+  {
+   "id": "WTR-04",
+   "kind": "water",
+   "name": "Lily pad A",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    64.17,
+    59.0,
+    65.5,
+    59.83
+   ],
+   "sort_origin": [
+    64.84,
+    59.83
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-04"
+  },
+  {
+   "id": "WTR-05",
+   "kind": "water",
+   "name": "Lily pad B",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    60.17,
+    65.67,
+    61.67,
+    66.5
+   ],
+   "sort_origin": [
+    60.92,
+    66.5
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-05"
+  },
+  {
+   "id": "WTR-06",
+   "kind": "water",
+   "name": "Lily pad C",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_water_feature",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.5,
+    66.67,
+    62.83,
+    67.33
+   ],
+   "sort_origin": [
+    62.16,
+    67.33
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#WTR-06"
+  },
+  {
+   "id": "PTH-01",
+   "kind": "ground",
+   "name": "north loop path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    29.33,
+    40.0,
+    55.0,
+    43.0
+   ],
+   "sort_origin": [
+    42.16,
+    43.0
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-01"
+  },
+  {
+   "id": "PTH-02",
+   "kind": "ground",
+   "name": "path from monument",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    24.67,
+    40.17,
+    30.67,
+    43.17
+   ],
+   "sort_origin": [
+    27.67,
+    43.17
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-02"
+  },
+  {
+   "id": "PTH-03",
+   "kind": "ground",
+   "name": "path under stairs 0",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    31.67,
+    40.17,
+    34.33,
+    43.17
+   ],
+   "sort_origin": [
+    33.0,
+    43.17
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-03"
+  },
+  {
+   "id": "PTH-04",
+   "kind": "ground",
+   "name": "cave approach path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    61.0,
+    40.83,
+    69.33,
+    43.5
+   ],
+   "sort_origin": [
+    65.16,
+    43.5
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-04"
+  },
+  {
+   "id": "PTH-05",
+   "kind": "ground",
+   "name": "south-west path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    23.33,
+    63.5,
+    28.0,
+    68.2
+   ],
+   "sort_origin": [
+    25.66,
+    68.2
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-05"
+  },
+  {
+   "id": "PTH-06",
+   "kind": "ground",
+   "name": "south-centre path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    44.0,
+    65.5,
+    48.67,
+    68.2
+   ],
+   "sort_origin": [
+    46.34,
+    68.2
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-06"
+  },
+  {
+   "id": "PTH-07",
+   "kind": "ground",
+   "name": "east-of-bridge path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    67.33,
+    52.5,
+    72.4,
+    56.0
+   ],
+   "sort_origin": [
+    69.87,
+    56.0
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-07"
+  },
+  {
+   "id": "PTH-08",
+   "kind": "ground",
+   "name": "bottom-right path",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_path",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    55.0,
+    65.5,
+    59.67,
+    68.2
+   ],
+   "sort_origin": [
+    57.34,
+    68.2
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PTH-08"
+  },
+  {
+   "id": "PAV-01",
+   "kind": "ground",
+   "name": "main plaza cobble",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    28.0,
+    50.0,
+    54.33,
+    64.5
+   ],
+   "sort_origin": [
+    41.16,
+    64.5
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-01"
+  },
+  {
+   "id": "PAV-02",
+   "kind": "ground",
+   "name": "Tamer Center entrance apron",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    43.33,
+    49.67,
+    49.5,
+    51.0
+   ],
+   "sort_origin": [
+    46.41,
+    51.0
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-02"
+  },
+  {
+   "id": "PAV-03",
+   "kind": "ground",
+   "name": "left market square paving",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    18.33,
+    54.17,
+    32.67,
+    61.67
+   ],
+   "sort_origin": [
+    25.5,
+    61.67
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-03"
+  },
+  {
+   "id": "PAV-04",
+   "kind": "ground",
+   "name": "NW terrace paving",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    24.33,
+    46.83,
+    29.5,
+    54.33
+   ],
+   "sort_origin": [
+    26.91,
+    54.33
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-04"
+  },
+  {
+   "id": "PAV-05",
+   "kind": "ground",
+   "name": "east terrace paving by house D",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    52.83,
+    46.5,
+    55.33,
+    50.17
+   ],
+   "sort_origin": [
+    54.08,
+    50.17
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-05"
+  },
+  {
+   "id": "PAV-06",
+   "kind": "ground",
+   "name": "arch promenade paving",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    34.67,
+    62.83,
+    53.33,
+    66.17
+   ],
+   "sort_origin": [
+    44.0,
+    66.17
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-06"
+  },
+  {
+   "id": "PAV-07",
+   "kind": "ground",
+   "name": "bridge approach paving",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    54.33,
+    53.67,
+    61.5,
+    55.83
+   ],
+   "sort_origin": [
+    57.91,
+    55.83
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-07"
+  },
+  {
+   "id": "PAV-08",
+   "kind": "ground",
+   "name": "hut and dock packed earth",
+   "layout": "town_v2_proposed",
+   "region": "region_ph_01",
+   "module": "mod_paving",
+   "owner": "ART",
+   "status": "PROPOSED",
+   "tile_box": [
+    66.0,
+    59.83,
+    72.4,
+    64.67
+   ],
+   "sort_origin": [
+    69.2,
+    64.67
+   ],
+   "layer": "ground",
+   "source": "documentation/art/town/data/town_manifest_v2.json#PAV-08"
+  },
+  {
+   "id": "npc_ph_01",
+   "kind": "gameplay_npc",
+   "name": "PH_Trail Scout",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    28,
+    51
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/npcs/npc_ph_01.json",
+   "facing": "right"
+  },
+  {
+   "id": "npc_ph_02",
+   "kind": "gameplay_npc",
+   "name": "PH_River Angler",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    70,
+    45
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/npcs/npc_ph_02.json",
+   "facing": "down"
+  },
+  {
+   "id": "npc_ph_03",
+   "kind": "gameplay_npc",
+   "name": "PH_Cave Prospector",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    52,
+    30
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/npcs/npc_ph_03.json",
+   "facing": "up"
+  },
+  {
+   "id": "npc_ph_04",
+   "kind": "gameplay_npc",
+   "name": "PH_Gate Warden",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    47,
+    26
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/npcs/npc_ph_04.json",
+   "facing": "up"
+  },
+  {
+   "id": "poi_ph_01",
+   "kind": "gameplay_poi",
+   "name": "PH_Eel Pool",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    86,
+    40
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/pois/poi_ph_01.json"
+  },
+  {
+   "id": "poi_ph_02",
+   "kind": "gameplay_poi",
+   "name": "PH_Glimmer Hollow",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile": [
+    48,
+    3
+   ],
+   "owner": "DES",
+   "status": "PROPOSED",
+   "source": "data/pois/poi_ph_02.json",
+   "requires_flag": "flag_ph_warden_defeated"
+  },
+  {
+   "id": "region_ph_01",
+   "kind": "region",
+   "name": "PH_Region One",
+   "layout": "any",
+   "region": "region_ph_01",
+   "size": [
+    96,
+    64
+   ],
+   "owner": "DES",
+   "status": "APPROVED (96x64 data on main)",
+   "source": "data/regions/region_ph_01.json"
+  },
+  {
+   "id": "gate_ph_cave",
+   "kind": "gate",
+   "name": "Cave Gate",
+   "layout": "any",
+   "region": "region_ph_01",
+   "tile_box": [
+    45,
+    24,
+    51,
+    25
+   ],
+   "requires_flag": "flag_ph_warden_defeated",
+   "owner": "DES",
+   "status": "APPROVED",
+   "source": "data/regions/region_ph_01.json"
+  },
+  {
+   "id": "hab_dense_forest",
+   "kind": "habitat_zone",
+   "name": "hab_dense_forest",
+   "layout": "any",
+   "region": "region_ph_01",
+   "rects": [
+    [
+     10,
+     24,
+     30,
+     40
+    ]
+   ],
+   "biome": "bio_forest",
+   "owner": "DES",
+   "status": "APPROVED (rects of the 96x64 data; town_v2 re-cut PROPOSED)",
+   "source": "data/regions/region_ph_01.json"
+  },
+  {
+   "id": "hab_river_lake",
+   "kind": "habitat_zone",
+   "name": "hab_river_lake",
+   "layout": "any",
+   "region": "region_ph_01",
+   "rects": [
+    [
+     60,
+     24,
+     28,
+     20
+    ],
+    [
+     60,
+     44,
+     6,
+     3
+    ],
+    [
+     73,
+     44,
+     15,
+     3
+    ],
+    [
+     60,
+     47,
+     28,
+     13
+    ]
+   ],
+   "biome": "bio_river_lake",
+   "owner": "DES",
+   "status": "APPROVED (rects of the 96x64 data; town_v2 re-cut PROPOSED)",
+   "source": "data/regions/region_ph_01.json"
+  },
+  {
+   "id": "hab_cave",
+   "kind": "habitat_zone",
+   "name": "hab_cave",
+   "layout": "any",
+   "region": "region_ph_01",
+   "rects": [
+    [
+     33,
+     0,
+     30,
+     24
+    ]
+   ],
+   "biome": "bio_cave",
+   "owner": "DES",
+   "status": "APPROVED (rects of the 96x64 data; town_v2 re-cut PROPOSED)",
+   "source": "data/regions/region_ph_01.json"
+  }
+ ]
+}
