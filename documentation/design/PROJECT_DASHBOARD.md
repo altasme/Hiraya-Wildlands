@@ -77,3 +77,15 @@ Cleanup: `documentation/handoff/des/` removed from main in 3f20d92 on the direct
 | Client suite | n/a | ENG-reported only; not independently run | n/a | none |
 | Android | n/a | none | none | **OUTSTANDING** |
 DES acceptance review (Part A of `playtest/vs1_loop_observation_sheet.md`) stays empty until ENG supplies evidence per step. Pacing and bottleneck review will compare ENG's encounters and minutes with the PROPOSED targets (Warden attempt about 60 min; flags in Part A).
+
+## 12. VS-1 content gate check against data (2026-12-23, D-DES-084; DES-05 of the director's directive)
+| Gate item | Required | Found in `data/` (document and data level) | Implementation proof |
+|---|--:|---|---|
+| Playable region | 1 | 1 (`region_ph_01`, layout v2 96x70) | server walks only; Godot journey unreviewed by DES |
+| Habitats | 3 | 3 (forest, river, cave), zones in the region file | server |
+| Beasts | 8 | 8 | taming path of all 8 not demonstrated |
+| Combat cards | 24 | 25 files = 24 + Basic Attack | server |
+| NPC Tamers incl. Warden | 3–4 | 4 (Scout, Angler, Prospector, Warden) | Warden fight not demonstrated in the build |
+| Discovery locations | 2 | 2 (Eel Pool, Glimmer Hollow) | Hollow not reached in a build |
+| Tamer Center | 1 | exterior and entrance in data; screen spec delivered | Godot scene ENG-reported; function not built |
+Content is present at document and data level. This is not playtest readiness: the gate needs the D1 build, Godot evidence and human validation.
