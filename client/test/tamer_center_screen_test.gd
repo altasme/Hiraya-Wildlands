@@ -100,11 +100,13 @@ func test_offline_first_load_shows_the_offline_line() -> void:
 	var s := await _screen({"status": 0, "text": ""})
 	assert_str((s.find_child("Loading", true, false) as Label).text).is_equal("Can't reach the game. Recovery keeps running.")
 
-func test_the_countdown_keeps_the_overshoot_so_a_slow_frame_rate_does_not_run_it_slow() -> void:
+func test_the_countdown_follows_the_wall_clock_not_the_frame_rate() -> void:
 	var s := await _screen(_center([_b("c", "recovering", 5, 20)]))
 	var row_text := func() -> String: return (s.find_child("Row_c", true, false).find_child("Info", true, false) as Label).text
-	s._tick = 0.0
-	s._process(1.4)                                  # one second elapsed, 0.4 s carried over
-	assert_str(row_text.call()).contains("Recovering 00:19")
-	s._process(0.7)                                  # 0.4 + 0.7 = 1.1: a second elapsed again, not 1.7 s lost
-	assert_str(row_text.call()).contains("Recovering 00:18")
+	s._acc_ms = 0
+	s._last_ms = Time.get_ticks_msec() - 3500        # one slow frame after 3.5 s: three seconds are counted, half a second is carried over
+	s._process(3.5)
+	assert_str(row_text.call()).contains("Recovering 00:17")
+	s._last_ms = Time.get_ticks_msec() - 700         # 0.7 s later (0.5 + 0.7 = 1.2 s): one more second
+	s._process(0.7)
+	assert_str(row_text.call()).contains("Recovering 00:16")

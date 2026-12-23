@@ -28,7 +28,8 @@ var toast := ""
 var ui := UiScale.new()
 
 var _root: VBoxContainer
-var _tick := 0.0
+var _acc_ms := 0                              # milliseconds since the last whole second was counted
+var _last_ms := Time.get_ticks_msec()
 
 static func state_text(b: Dictionary) -> String:
 	match str(b.get("state", "")):
@@ -63,17 +64,20 @@ func _ready() -> void:
 	add_child(_root)
 	await reload()
 
-func _process(dt: float) -> void:
-	_tick += dt
-	if _tick < 1.0:
+func _process(_dt: float) -> void:
+	var now := Time.get_ticks_msec()                # the countdown follows the wall clock, so a slow frame rate or a throttled background tab does not slow it
+	_acc_ms += now - _last_ms
+	_last_ms = now
+	if _acc_ms < 1000:
 		return
-	_tick -= 1.0                                  # keep the overshoot: at a low frame rate the countdown must not run slower than the server's clock
+	var secs := _acc_ms / 1000
+	_acc_ms = _acc_ms % 1000
 	var any := false                              # a running timer: count down locally, ask the server when one reaches zero
 	var due := false
 	for b: Dictionary in center.get("beasts", []):
 		if str(b.get("state", "")) == "recovering":
 			any = true
-			b["secondsLeft"] = int(b.get("secondsLeft", 0)) - 1
+			b["secondsLeft"] = int(b.get("secondsLeft", 0)) - secs
 			due = due or int(b["secondsLeft"]) <= 0
 	if any:
 		if due:
