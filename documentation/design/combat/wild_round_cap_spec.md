@@ -37,3 +37,9 @@ T-CAP40-1 round 40 with no winner gives `draw`; T-CAP40-2 a kill in round 40 is 
 
 ## 6. Open, not decided
 Pollen Mend stays at 15 % and L5 (director). Reassess only after the cap exists and starter-02 has been rerun with several seeds. Warden and NPC caps need their own approval. Whether a draw should give a tiny EXP consolation is **not** proposed (no economy change).
+
+## 7. DES confirmations answering ENG's dependency request (R-ENG-033, H-ENG-0112; D-DES-091)
+(a) **Confirmed:** a draw on a POI wild fight is treated exactly like a flee: the POI is **not** used up (no `poi_state` use) and can be tried again. A stalemate earns nothing, so this opens no exploit. Habitat wild fights: no counter other than `wild_resolved` moves (section 3).
+(b) **Confirmed:** the round-30 hint is client-only text (PROPOSED, `ui.hint.round30`); the server only knows the cap (default 40) and the `draw` result.
+(c) **Confirmed:** `battle_settlements.outcome` gets a new migration that allows `draw`; the result protocol gains the value `draw`; ENG chooses the migration shape. No other state, ledger, reward or flag is written on a draw.
+Still not approved: any cap on Warden, NPC Tamer, POI-guard or PvP battles. The wording keys are in `text/prototype_strings_v1.json` (`ui.result.draw`, `ui.hint.round30`, status PROPOSED). ENG may implement now; no further DES input is needed.

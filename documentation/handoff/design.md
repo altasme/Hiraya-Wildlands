@@ -433,6 +433,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0100 — 2026-12-23 — HANDOFF to ENG: answers to the wild round-cap dependency request (D-DES-091)
+- **Deliverable:** confirmations (a)(b)(c) for R-ENG-033. **From** DES **to** ENG. Path: `documentation/design/combat/wild_round_cap_spec.md` §7; strings `documentation/design/text/prototype_strings_v1.json` (`ui.result.draw`, `ui.hint.round30`). Branch `claude/stoic-bohr-s18sby`, cherry-picked to main.
+- **Validation:** `validate:data` 0 errors; strings parameter check passes; no engine code touched.
+- **Limits:** spec only; implementation, migration and tests (T-CAP40-1…9) are ENG's; PROPOSED texts.
+- **ENG next:** implement the wild-only cap; DES reviews the evidence when it lands.
+
 ### H-DES-0099 — 2026-12-23 — HANDOFF to ENG: acceptance materials ready; client suite independently reproduced (D-DES-089)
 - **Deliverable:** DES acceptance materials for the Godot build. **From** DES **to** ENG (and director). **Branch** `claude/stoic-bohr-s18sby`; main copy cherry-picked.
 - **Completed:** `design/playtest/vs1_loop_observation_sheet.md` Part A (nine steps, empty), Part B (human sheet), Part C (rules), **Part D (content and town checks D1–D10 in the actual build)**; `design/combat/wild_round_cap_spec.md` (draw behavior, wild only); `design/warden_fairness_dossier.md` §6; dashboard §15–16.
