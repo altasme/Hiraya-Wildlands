@@ -42,6 +42,11 @@ const LINGER_MS := 180.0                           # keeps the walk pose across 
 const GATE_NPC := "npc_ph_04"                      # the Gate Warden; the Cave Gate opens once the server reports that fight as done
 
 var ok := false
+## Optional hooks for ART's painted Town v2 (TownArt, H-ART-0202). All default to "off", so WorldArt alone draws exactly what it always did.
+var paint_ground := true                           # false: draw() skips the ground pass (TownArt draws it in a layer below, via draw_ground)
+var prop_filter: Callable                          # Callable(prop: Dictionary) -> bool; false = that prop is not drawn
+var skip_landmarks: Array = []                     # landmark ids not drawn (the painted Tamer Center replaces the placeholder)
+var extra_sorted: Callable                         # Callable(origin_px: Vector2, s: float) -> Array of [sort_y_px: float, painter: Callable(canvas)], merged into the y-sort
 var size_tiles := Vector2i.ZERO
 var _ground: Array = []
 var _overlays: Dictionary = {}
@@ -184,13 +189,14 @@ func ground_index(x: int, y: int) -> int:
 	return int(_ground[y][x])
 
 ## Draws the view onto `canvas` (a CanvasItem inside its draw callback). `center` is the Tamer's tile, `view` the tile count shown, `tile` the on-screen tile size in pixels.
-func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, time_ms: int, npcs: Array, gate_is_open: bool) -> void:
-	var s := tile / T
+## The ground and feathered overlays of the view (placeholder world). Public so TownArt can draw it in its own layer under the painted ground.
+func draw_ground(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, time_ms: int) -> void:
 	_update_tamer(center, float(time_ms))
-	var off := _fp - Vector2(center)                # sub-tile camera offset while sliding (0 when standing)
-	var o := center - view / 2                      # first visible tile
-	var origin_px := (Vector2(o) + off) * T
+	_ground_pass(canvas, center - view / 2, _fp - Vector2(center), view, tile, time_ms)
+
+func _ground_pass(canvas: CanvasItem, o: Vector2i, off: Vector2, view: Vector2i, tile: float, time_ms: int) -> void:
 	var view_px := Vector2(view) * T
+	var s := tile / T
 	var frame := int(time_ms / 1000.0 * WATER_FPS) & 3
 	var ground_tex: Texture2D = _tex["world_ph__terrain_atlas.png"]
 	var overlay_tex: Texture2D = _tex["world_ph__overlay_atlas.png"]
@@ -208,17 +214,31 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 			canvas.draw_texture_rect_region(ground_tex, dest, _cell(idx, GROUND_COLUMNS))
 			for oid in _overlays.get("%d,%d" % [cx, cy], []):
 				canvas.draw_texture_rect_region(overlay_tex, dest, _cell(int(oid), OVERLAY_COLUMNS))
+
+func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, time_ms: int, npcs: Array, gate_is_open: bool) -> void:
+	var s := tile / T
+	_update_tamer(center, float(time_ms))
+	var off := _fp - Vector2(center)                # sub-tile camera offset while sliding (0 when standing)
+	var o := center - view / 2                      # first visible tile
+	var origin_px := (Vector2(o) + off) * T
+	var view_px := Vector2(view) * T
+	if paint_ground:
+		_ground_pass(canvas, o, off, view, tile, time_ms)
 	var view_rect := Rect2(origin_px - Vector2(MARGIN, MARGIN), view_px + Vector2(MARGIN, MARGIN) * 2.0)
 	var props_tex: Texture2D = _tex["world_ph__props_atlas.png"]
 	var sorted: Array = []                           # [sort_y, kind, payload...]
 	for p in _props:
 		if not view_rect.has_point(Vector2(float(p.x), float(p.y))):
 			continue
+		if prop_filter.is_valid() and not bool(prop_filter.call(p)):
+			continue
 		if p.layer == "decal":
 			_draw_prop(canvas, props_tex, p, origin_px, s)
 		else:
 			sorted.append([float(p.y), 0, p])
 	for l in _landmarks:
+		if skip_landmarks.has(str(l.id)):
+			continue
 		var is_gate: bool = str(l.id).begins_with("cave_gate")
 		if is_gate and (str(l.id) == "cave_gate_open") != gate_is_open:
 			continue
@@ -234,6 +254,9 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 		if file != "":
 			sorted.append([float(int(n.y)) * T + T * 0.5, 2, [file, Vector2i(int(n.x), int(n.y))]])
 	sorted.append([_fp.y * T + T * 0.5, 3, null])
+	if extra_sorted.is_valid():
+		for x in extra_sorted.call(origin_px, s):
+			sorted.append([float(x[0]), 4, x[1]])
 	sorted.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for e in sorted:
 		match int(e[1]):
@@ -243,6 +266,8 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 				canvas.draw_texture_rect(_tex[l.file], Rect2((Vector2(float(l.x), float(l.y)) - origin_px) * s, Vector2(float(l.w), float(l.h)) * s), false)
 			3:
 				_draw_tamer(canvas, origin_px, s, float(time_ms))
+			4:
+				(e[2] as Callable).call(canvas)
 			_:
 				var t: Texture2D = _tex[e[2][0]]
 				var feet := (Vector2(e[2][1]) + Vector2(0.5, 0.5)) * T - origin_px       # NPC frame 96x128

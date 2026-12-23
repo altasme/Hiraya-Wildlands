@@ -47,6 +47,7 @@ var _root: Control
 var tile := TILE
 var view_tiles := Vector2i(21, 13)               # tiles drawn: the whole map control plus a tile of margin, always odd so the Tamer's tile is the exact centre
 var art: WorldArt                                # null or not ok: the flat placeholder grid is drawn instead
+var town: TownArt                                # ART (H-ART-0202): painted Town v2 layers around the map canvas; null = the placeholder town as before
 var _t0 := Time.get_ticks_msec()
 
 func _ready() -> void:
@@ -115,6 +116,7 @@ func _build() -> void:
 	root.add_child(_map)
 	art = WorldArt.load_default()
 	if art.ok:
+		town = TownArt.attach(art, root, _map, func() -> Dictionary: return {"pos": pos, "tile": float(tile), "size": _map.size, "t0": _t0})
 		var tick := Timer.new()                      # steps the water loop (about 5 frames a second); nothing else moves on its own
 		tick.wait_time = 0.1
 		tick.timeout.connect(func() -> void: if _map.is_visible_in_tree(): _map.queue_redraw())
