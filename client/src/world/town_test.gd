@@ -1,14 +1,14 @@
 # Tamer Center test scene (D-ENG-079, R-ART-063): ART's approved Tamer Center layers and lamps running in Godot on ART's E1 ground, with the animated
-# Tamer walking around it. A review scene, not the game world: the collision here is the building body from DES's DRAFT cover (not applied, not on
-# the server), nothing talks to the server, and trees/props are not drawn. Open it with `?scene=town_test` in the web build or `-- --town-test` on desktop.
+# Tamer walking around it. A review scene, not the game world: the collision here is the building body from DES's layout-v2 cover (client-side copy, not the server's), nothing talks to the server,
+# and trees/props are not drawn. Open it with `?scene=town_test` in the web build or `-- --town-test` on desktop.
 # Layer stack (BUILDING_INTEGRATION_STANDARD_v1): ground, flank + side fringe + shadow decals, additive glow, y-sorted {base, fringe, lamps, Tamer}, overhead.
 class_name TownTest
 extends Control
 
 const DIR := "res://assets/world/town/"
 const GROUND := "res://assets/world/town/ground/"
-const MAP_PATH := "res://data/town_test_map_draft.json"
-const COVER_PATH := "res://data/town_test_cover_draft.json"
+const MAP_PATH := "res://data/town_test_map.json"
+const COVER_PATH := "res://data/town_test_cover.json"
 const INDEX_PATH := "res://data/town_road_autotile_index.json"
 const T := 64.0                                    # world pixels per tile (the logic space the art layer uses)
 const SPRITE_PX_PER_TILE := 100.07                 # the Tamer Center sprite's native px per tile (phase_a_manifest); draw scale for 64 px = 0.6395
@@ -24,14 +24,14 @@ const APRON := Rect2i(37, 48, 17, 8)               # x37-53, y48-55: plaza pavin
 const PAVED := ".=eSsB"
 const START := Vector2i(46, 53)
 const STEP_MS := 260.0
-const ENTRANCE := Vector2i(46, 50)                 # DES entrance today; the painted door is about one tile west (AD-19 asks for (45,50))
+const ENTRANCE := Vector2i(45, 50)                 # DES entrance (layout v2, D-DES-078): the painted door centre is at about x 45.5
 const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
 var art: WorldArt
 var rows: PackedStringArray = []
-var body: Dictionary = {}                          # "x,y" -> true: tiles of the building body (letter C) that the draft cover blocks
-var trees: Dictionary = {}                         # "x,y" -> true: other draft-cover tiles (trees, rocks, water): NOT enforced here, shown by the overlay
+var body: Dictionary = {}                          # "x,y" -> true: tiles of the building body (letter C) that the layout-v2 cover blocks
+var trees: Dictionary = {}                         # "x,y" -> true: other cover tiles (trees, rocks, water): NOT enforced here, shown by the overlay
 var cell := START
 var _next_step_ms := 0.0
 var _tex: Dictionary = {}
@@ -76,7 +76,7 @@ func paved(x: int, y: int) -> bool:
 		return false
 	return PAVED.contains(letter(x, y)) or APRON.has_point(Vector2i(x, y))
 
-## Can the Tamer stand on this tile? Inside the walk bounds and not on the building body (the draft cover's C tiles).
+## Can the Tamer stand on this tile? Inside the walk bounds and not on the building body (the cover's C tiles).
 func walkable(p: Vector2i) -> bool:
 	var inner := Rect2i(REGION.position + MARGIN, REGION.size - MARGIN * 2)
 	return inner.has_point(p) and not body.has("%d,%d" % [p.x, p.y])

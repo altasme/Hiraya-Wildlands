@@ -8,13 +8,16 @@ import os, json, math, collections, sys, zlib
 import numpy as np, scipy.ndimage as nd
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-OUT = ROOT + "/client/assets/world/placeholder"; PREV = ROOT + "/documentation/art/overworld/placeholder_world"
+V2 = os.environ.get("LAYOUT", "v1") == "v2"   # ENG (D-ENG-080): LAYOUT=v2 draws the placeholder world for DES's layout v2 (96 x 70, D-DES-078) into placeholder_world_v2/; the default (v1) is unchanged
+OUT = ROOT + "/client/assets/world/placeholder"; PREV = ROOT + ("/documentation/art/overworld/placeholder_world_v2" if V2 else "/documentation/art/overworld/placeholder_world")
 os.makedirs(OUT, exist_ok=True); os.makedirs(PREV, exist_ok=True)
-SRC = ROOT + "/documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt"
-G = [l for l in open(SRC).read().split("\n")[2:] if len(l) == 96]; A = np.array([list(r) for r in G]); H, W = A.shape; T = 64
+SRC = ROOT + "/documentation/design/world/tilemap/region_ph_01_tilemap_" + ("v2" if V2 else "v1") + ".txt"
+G = [l for l in open(SRC).read().split("\n")[1 if V2 else 2:] if len(l) == 96]; A = np.array([list(r) for r in G]); H, W = A.shape; T = 64
 FOREST = (10, 24, 30, 40); RIVER = (60, 24, 28, 36); CAVE = (33, 0, 30, 24)
+ZONES = {"forest": [FOREST], "river": [RIVER], "cave": [CAVE]}
+if V2: FOREST = (10, 24, 30, 45); RIVER = (60, 24, 28, 36); ZONES = {"forest": [(10, 24, 30, 13), (10, 37, 7, 32)], "river": [(60, 24, 28, 13), (73, 37, 15, 7), (73, 44, 15, 3), (73, 47, 15, 13)], "cave": [CAVE]}   # data/regions/region_ph_01.json habitat_zones
 def inr(x, y, r): return r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]
-def hab(x, y): return "cave" if inr(x, y, CAVE) else ("river" if inr(x, y, RIVER) else ("forest" if inr(x, y, FOREST) else "hub"))
+def hab(x, y): return "cave" if any(inr(x, y, q) for q in ZONES["cave"]) else ("river" if any(inr(x, y, q) for q in ZONES["river"]) else ("forest" if any(inr(x, y, q) for q in ZONES["forest"]) else "hub"))
 def ground(x, y):
     ch = A[y, x]
     if ch == "=": return "road"
@@ -374,7 +377,9 @@ def tamer_center():
     c.ell(194, 30, 246, 48, (100, 70, 40, 255)); c.rect(218, 6, 222, 34, (110, 80, 50, 255)); c.poly([(222, 8), (252, 16), (222, 24)], (230, 80, 70, 255))
     return c.out()
 im = tamer_center(); arr = np.array(im); arr[:192, :128, 3] = 0; arr[:192, 320:, 3] = 0    # enforce DES taper: rows y44-46 opaque only at x<=46 (image x 128-320)
-arr[:, :0, 3] = 0; im = Image.fromarray(arr, "RGBA"); LM["tamer_center"] = save("tamer_center", im, (0, 0)); LM["tamer_center"]["world_origin_px"] = [44 * T - 128, 47 * T - 192]
+arr[:, :0, 3] = 0; im = Image.fromarray(arr, "RGBA")
+if V2: im = Image.fromarray(np.array(tamer_center()), "RGBA").resize((1523, 538), Image.LANCZOS)   # v2 body is 13 x 8 tiles: the placeholder is stretched to it (door at the tile (45, 50)); ART's painted building replaces it
+LM["tamer_center"] = save("tamer_center", im, (0, 0)); LM["tamer_center"]["world_origin_px"] = [int(45.5 * T - 979), 50 * T - 538] if V2 else [44 * T - 128, 47 * T - 192]
 if PAINT:
     src = Image.open(f"{CUTD}/landmark_tamer_center_{TC_VARIANT}.png").convert("RGBA"); HS = 352 if DEMO else 300; WS = round(src.width * HS / src.height); sp = src.resize((WS, HS), Image.LANCZOS)
     DOOR = {"warm": 0.653, "plain": 0.725}[TC_VARIANT]; x0 = round(288 - DOOR * WS); box = Image.new("RGBA", (448, 384), (0, 0, 0, 0))
@@ -404,7 +409,7 @@ def footbridge():
         c.rect(0, y0 + 8, 448, y0 + 22, hx("#7A4E2C") + (255,), (50, 32, 20, 255), 1.5); c.rect(0, y0 + 8, 448, y0 + 12, hx("#B98150") + (255,))
         for x in range(8, 448, 64): c.rr(x, y0 - 10, x + 12, y0 + 30, 3, hx("#5E3A20") + (255,), (40, 26, 16, 255), 1.5); c.ell(x - 1, y0 - 16, x + 13, y0 - 4, hx("#C99A62") + (255,))
     c.rect(0, 190, 448, 192, (40, 26, 16, 90)); return c.out()
-LM["footbridge"] = save("footbridge", footbridge(), (0, 192)); LM["footbridge"]["world_origin_px"] = [66 * T, 44 * T]; LM["footbridge"]["note"] = "rails along the north and south edges only; deck tiles come from ground class bridge; 7x3 tiles"
+LM["footbridge"] = save("footbridge", footbridge().resize((320, 192), Image.LANCZOS) if V2 else footbridge(), (0, 192)); LM["footbridge"]["world_origin_px"] = [62 * T, 54 * T] if V2 else [66 * T, 44 * T]; LM["footbridge"]["note"] = "rails along the north and south edges only; deck tiles come from ground class bridge; 7x3 tiles"
 def eel_pool():
     c = Canvas(192, 128, 3); c.ell(2, 8, 190, 124, (30, 90, 70, 110)); c.ell(6, 12, 186, 118, (74, 190, 200, 255), (38, 120, 120, 255), 3); c.ell(20, 22, 170, 104, (96, 214, 214, 255))
     for rx in (30, 52, 74): c.ell(96 - rx, 64 - rx * .55, 96 + rx, 64 + rx * .55, None, (230, 252, 255, 160), 1.5)
@@ -514,7 +519,7 @@ for y in range(H):
             if u < .035: P("prop_tuft", wx + jx, wy + jy, "decal")
             elif u < .05: P("prop_pebbles", wx + jx, wy + jy, "decal")
 # 4. plaza and road dressing (visual only; kept off the road lanes, the spawn, the entrance and row 50)
-for (x, y, pid) in ((43, 50, "prop_lantern_post"), (48, 50, "prop_lantern_post"), (42, 47, "prop_planter"), (49, 47, "prop_planter"), (41, 52, "prop_bench"), (55, 52, "prop_bench"), (54, 48, "prop_crate"), (55, 48, "prop_barrel"), (41, 56, "prop_planter"), (54, 56, "prop_planter")):
+for (x, y, pid) in () if V2 else ((43, 50, "prop_lantern_post"), (48, 50, "prop_lantern_post"), (42, 47, "prop_planter"), (49, 47, "prop_planter"), (41, 52, "prop_bench"), (55, 52, "prop_bench"), (54, 48, "prop_crate"), (55, 48, "prop_barrel"), (41, 56, "prop_planter"), (54, 56, "prop_planter")):
     P(pid, x * T + 32, y * T + 56)
 for y, x in zip(*np.where(A == "i")): P("prop_signpost", int(x) * T + 32, int(y) * T + 58)
 # 5. landmarks and characters
@@ -523,9 +528,9 @@ landmarks = [place_lm("tamer_center"), place_lm("cave_gate_closed"), place_lm("c
 landmarks[1]["state"] = "closed until flag_ph_warden_defeated"; landmarks[2]["state"] = "open (swap in when the flag is set)"
 for L in landmarks:
     if L["id"] == "tamer_center": L["sort_y"] = 50 * T
-    if L["id"] == "footbridge": L["sort_y"] = 46 * T + 64
+    if L["id"] == "footbridge": L["sort_y"] = 57 * T if V2 else 46 * T + 64
     if L["id"].startswith("cave_gate"): L["sort_y"] = 25 * T
-npcs = [{"id": "npc_scout", "file": NPC["scout"]["file"], "tile": [28, 51]}, {"id": "npc_angler", "file": NPC["angler"]["file"], "tile": [70, 45]}, {"id": "npc_prospector", "file": NPC["prospector"]["file"], "tile": [52, 30]}, {"id": "npc_warden", "file": NPC["warden"]["file"], "tile": [47, 26]}, {"id": "player_placeholder", "file": NPC["player"]["file"], "tile": [48, 51]}]
+npcs = [{"id": "npc_scout", "file": NPC["scout"]["file"], "tile": [28, 51]}, {"id": "npc_angler", "file": NPC["angler"]["file"], "tile": [68, 55] if V2 else [70, 45]}, {"id": "npc_prospector", "file": NPC["prospector"]["file"], "tile": [52, 30]}, {"id": "npc_warden", "file": NPC["warden"]["file"], "tile": [47, 26]}, {"id": "player_placeholder", "file": NPC["player"]["file"], "tile": [48, 51]}]
 ambient = [{"id": "fireflies_forest", "rect_tiles": list(FOREST), "texture": "client/assets/vfx/textures/vfx_speck.png", "tint": "#F8F0A0", "density_per_tile": .03, "note": "visual only"},
            {"id": "leaves_forest", "rect_tiles": list(FOREST), "texture": "client/assets/vfx/textures/vfx_leaf.png", "tint": "#8CC85A", "density_per_tile": .01},
            {"id": "sparkle_water", "rect_tiles": list(RIVER), "texture": "client/assets/vfx/textures/vfx_spark.png", "tint": "#FFFFFF", "density_per_tile": .02},
@@ -535,7 +540,7 @@ if DEMO:                                                                   # fou
     for pid, wx, wy in (("prop_bush_a", 2764, 3206), ("prop_bush_berry", 2856, 3208), ("prop_bush_berry", 3092, 3206), ("prop_bush_a", 3150, 3204), ("prop_planter", 2905, 3212), ("prop_planter", 3050, 3212)): P(pid, wx, wy)
     for cx_, cy_ in ((41, 47), (42, 53), (54, 46), (55, 52), (51, 54), (44, 44)):
         P("prop_rock_a", cx_ * T + 24, cy_ * T + 52); P("prop_bush_berry" if (cx_ + cy_) % 2 else "prop_bush_a", cx_ * T + 58, cy_ * T + 58); P("prop_rock_small", cx_ * T + 8, cy_ * T + 60)
-layer = {"status": "PLACEHOLDER (PH_), procedural, 0 credits; replace images, keep ids, sizes, anchors", "source_map": "documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt", "tile_px": T, "size_tiles": [W, H],
+layer = {"status": "PLACEHOLDER (PH_), procedural, 0 credits; replace images, keep ids, sizes, anchors", "source_map": "documentation/design/world/tilemap/region_ph_01_tilemap_" + ("v2" if V2 else "v1") + ".txt", "tile_px": T, "size_tiles": [W, H],
          "collision_note": "Collision stays DES's tile map letters (# T ~ C G blocked). Props only dress those cells; flat decals and non-T props never change collision.",
          "layers_draw_order": ["ground", "overlays", "decals", "sorted (props, NPCs, landmarks, y-sort by anchor y)"],
          "ground_atlas": {"file": "world_ph__terrain_atlas.png", "columns": 8, "tile_px": T, "cell_pitch_px": PITCH, "margin_px": PAD, "tile_origin": "col*pitch+margin, row*pitch+margin", "tiles": gtiles, "water_animation": "water_0..3 are one seamless loop; step the variant index to animate (about 4-6 fps)"},
@@ -544,12 +549,12 @@ layer = {"status": "PLACEHOLDER (PH_), procedural, 0 credits; replace images, ke
          "conventions": {"ground": "[row y][col x] atlas tile index", "overlays": "key \"x,y\" = col,row; value = overlay indices drawn in order (max 3)", "props": "x,y = world px of the prop ANCHOR (the y-sort point); frame anchor is in props_atlas.frames; layer sort = y-sorted with characters, decal = flat under characters; sort by y", "landmarks": "x,y = world px of the image top-left; sort_y = world y to sort at (null = flat decal)", "characters": "tile = cell; feet anchor (48,122) is placed at the tile centre", "camera": "snap the camera to integer pixels; no mipmaps needed at scale 1.0"}, "ground": cell_ground.tolist(), "overlays": {f"{x},{y}": v for (x, y), v in cell_over.items()},
          "ground_class_names": CLASSES, "ground_class_per_cell": ["".join(str(CLASSES.index(GC[y, x])) for x in range(W)) for y in range(H)],
          "props": placed, "landmarks": landmarks, "characters": npcs, "ambient_zones": ambient}
-json.dump(layer, open(PREV + "/world_ph__art_layer_v1.json", "w"), separators=(",", ":"))
+json.dump(layer, open(PREV + "/world_ph__art_layer_" + ("v2" if V2 else "v1") + ".json", "w"), separators=(",", ":"))
 st = {"ground_atlas_px": ga.size, "overlay_atlas_px": oa.size, "overlay_tiles": len(ov_imgs), "props_atlas_px": pa.size, "props_defined": len(PROPS), "props_placed": len(placed)}
 print(st)
 # ---------------- reference renderer: ONLY from the exported files ----------------
 def render(x0, y0, cw, ch, scale=1.0, path=None):
-    L = json.load(open(PREV + "/world_ph__art_layer_v1.json")); GA = Image.open(OUT + "/" + L["ground_atlas"]["file"]).convert("RGBA"); OA = Image.open(OUT + "/world_ph__overlay_atlas.png").convert("RGBA"); PA = Image.open(OUT + "/world_ph__props_atlas.png").convert("RGBA")
+    L = json.load(open(PREV + "/world_ph__art_layer_" + ("v2" if V2 else "v1") + ".json")); GA = Image.open(OUT + "/" + L["ground_atlas"]["file"]).convert("RGBA"); OA = Image.open(OUT + "/world_ph__overlay_atlas.png").convert("RGBA"); PA = Image.open(OUT + "/world_ph__props_atlas.png").convert("RGBA")
     cv = Image.new("RGBA", (cw * T, ch * T), (30, 30, 36, 255))
     for y in range(ch):
         for x in range(cw):

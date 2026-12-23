@@ -25,8 +25,8 @@ export function loadHubInputs(root: string, packagePath = HUB_PACKAGE): WorldInp
   const pkg = json(packagePath) as { region_id: string };
   const region = json(join(root, "data", "regions", `${pkg.region_id}.json`)) as RegionData;
   const list = <T extends { region: string }>(dir: string): T[] => readdirSync(join(root, "data", dir)).filter((f) => f.endsWith(".json")).map((f) => json(join(root, "data", dir, f)) as T).filter((d) => d.region === pkg.region_id);
-  // The placeholder art layer was drawn for layout v1 (96 x 64). Until ART's v2 art layer exists it is not compared with a package of another size (KI-ENG-077).
-  const art = json(join(root, "client", "data", "world_ph__art_layer_v1.json")) as ArtLayer;
+  // The placeholder art layer (v2) is drawn for layout v2; if its size differs from the package it is not compared (a package of another layout).
+  const art = json(join(root, "client", "data", "world_ph__art_layer_v2.json")) as ArtLayer;
   const sizeOk = same(art.size_tiles, (pkg as { size?: number[] }).size ?? []);
   return { pkg, region, npcs: list<NpcData>("npcs"), pois: list<PoiData>("pois"), art: sizeOk ? art : null };
 }
@@ -119,6 +119,6 @@ export function validateWorld(inp: WorldInputs): Report {
   if (art) {
     check("art_size", [...(!same(art.size_tiles, pkg.size) ? [`art layer size_tiles ${art.size_tiles} != package size ${pkg.size}`] : []), ...(art.tile_px !== pkg.tile_px ? [`art layer tile_px ${art.tile_px} != package tile_px ${pkg.tile_px}`] : []), ...(art.ground.length !== H || art.ground.some((r) => r.length !== W) ? [`art ground matrix is ${art.ground[0]?.length}x${art.ground.length}, package is ${W}x${H}`] : [])], `art layer ${W}x${H} tiles at ${pkg.tile_px} px`);
     check("art_character", pkg.npcs.filter((n) => n.art_character !== undefined).flatMap((n) => { const c = art.characters.find((x) => x.id === n.art_character); return !c ? [`npc ${n.id}: art character ${n.art_character} not in the art layer`] : c.tile && !same(c.tile, n.tile) ? [`npc ${n.id}: art character ${n.art_character} is drawn at ${c.tile}, the NPC stands at ${n.tile}`] : []; }), "art characters stand on their NPC tiles");
-  } else passed.push("art_size: skipped (no art layer for this layout yet, KI-ENG-077)");
+  } else passed.push("art_size: skipped (no art layer of this package size)");
   return { errors, passed };
 }
