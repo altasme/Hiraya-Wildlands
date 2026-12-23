@@ -164,6 +164,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0176 — 2026-12-23 — Direct session messages to DES and ENG; ART decisions on DQ-1..4 and S1 (0 credits; D-ART-109)
+- Director re-issued the ART-led authority order. Checked main: no ENG or DES output yet. DES's session was blocked asking the director to approve DQ-1..DQ-4 and S1; ENG's session was running.
+- Done: sent coordination messages to the DES and ENG sessions (content = R-ART-063/064/065). ART decisions under the delegated authority: DQ-1 96x70 YES (overrides D-DES-072 Q6 under the director's order), DQ-2 composition-driven re-cut approved but habitat tile counts and encounter rules stay DES's call, DQ-3 option A (limit 56), DQ-4 west lane YES, S1 YES, entrance (45,50), NPC moves YES.
+- Not done: no DES edits yet, no Godot scene, no in-game verification, Phase B held. Anything touching gameplay, economy or security is not decided here.
+
 ### H-ART-0175 — 2026-12-23 — World Art Director directive received; DES and ENG directed to land the town data and scene (0 credits; D-ART-108)
 - Director directive: ART may revise approved packages and direct DES/ENG without waiting for approval; ART may not spend credits, change gameplay or economy, override security, remove major landmarks or use rejected assets. Progress is measured in Godot, not documents.
 - Checked origin/main: no ENG or DES reply to R-ART-063/064 yet; ENG's demo plan names the Tamer Center function spec (DES) as its blocker. DES's demo minimum changes M1-M7 are proposed and unapplied.
