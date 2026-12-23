@@ -175,6 +175,15 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0201 — 2026-12-23 — Town v2 visual world-scene variant implemented in `client/src/art_test/` (director-approved; 0 credits; D-ART-131)
+- **Implemented by ART (new files only, ART-owned):** `client/src/art_test/town_world.tscn`, `town_world.gd`. No ENG, DES or data file changed. Full handoff and self-review: `documentation/art/town/TOWN_V2_VISUAL_VARIANT_HANDOFF_v1.md`.
+- **What it shows:** canonical map (`data/town_test_map.json`) + real `WorldArt` base + painted ground shader over region (10,26,60,36) + Tamer Center, sign, lamps, edge overlays, restored water, y-sorted forest props, west lane (landing, lane, forest-floor decals, lamp, crown-clearing). Run/capture commands in the handoff doc.
+- **Captures (real Godot, software GL):** `documentation/art/town/godot_variant/` (contact sheet, plaza, west lane 17x9 and overview, north cave road, east side, south exit, overview, two seam captures).
+- **Tested:** scene loads and renders under `tools/art_capture.sh`; `gd_check` on `client/src/art_test`: my files clean (the one reported error is `ui_fonts.gd` missing import in a fresh checkout, not mine). Not tested: walking by hand, performance, real GPU.
+- **Limitations:** region seams (north y=26, east x=70, west x=10) with no feathering; water square-edged; `.` drawn as paving per the approved test scene; placeholder props; forest-floor tint step and broken kerbs not done; no ENG review yet.
+- **Statuses:** variant implemented and captured by ART; ENG review PENDING; production integration PENDING; Town v2 NOT complete and NOT accepted.
+- **ENG next (R-ART-070 and 071, merged into this):** review the scene and the section 8 port plan; integrate into `WorldScene`; measure real-GPU frame time; send integrated 17x9 captures for ART's review.
+
 ### H-ART-0200 — 2026-12-23 — Director acknowledgment of H-ART-0199; integrated Town v2 / west lane check (0 credits)
 - Director closed the tree-scale concern (no draw-scale change); `engine_forest_clear_tamer_17x9.png` (tile 17,33) is the visual reference for forest scale; tree density is documented separately from scale (density = layout data, about 405 tree props). Habitat acceptance stays pending the integrated-world review.
 - **Checked `origin/main` at `4599532`:** the live world is NOT yet integrated with painted Town v2 or the west lane (KI-ENG-077 still OPEN; `world_scene.gd` unchanged by ENG since the placeholder layout v2). So the integrated review cannot start; no ART verdict is given. ART review order when it lands: seven checks in `REMAINING_TOWN_VISUAL_REQUIREMENTS_v1.md`, then west lane per `WEST_LANE_FOREST_TRANSITION_SPEC_v1.md`, using `tools/art_capture.sh` on the integrated scene.
