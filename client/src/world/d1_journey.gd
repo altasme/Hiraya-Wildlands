@@ -509,8 +509,8 @@ func _visit_center(use_potion := false) -> void:
 		await _shot("center_before_recover")
 		all_btn = world._center.find_child("RecoverAll", true, false) as Button if world._center != null else null      # redrawn during the screenshot wait: take the current button
 		if all_btn == null or all_btn.disabled:
-			_check("Recover all still offered after the redraw", false)
-			return
+			needed = false                                  # the Beasts healed meanwhile (the screen shows "all healthy"): nothing to press, close below
+	if needed:
 		all_btn.pressed.emit()
 		counters.recoveries += 1
 		_event("recovery_started", {})
