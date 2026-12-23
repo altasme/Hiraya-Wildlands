@@ -76,6 +76,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-23 (D-DES-098, H-DES-0106) `tools/des_check/scout_sight.test.ts`: independent oracle for `inSight` (16 tests, all pass, also in `npx vitest run`). Info only; tell DES if the sight rule changes.**
 - **2026-12-23 (D-DES-097, H-DES-0105) Standalone Tamer Center recovery summary prototype in `client/src/recovery/` (mock service; `source` accepts ApiClient). Not wired; your `tamer_center_screen.gd` untouched. Please decide adopt-layout vs keep yours. Missing decisions listed in D-DES-097. Client suite 261/0.**
 - **2026-12-23 (D-DES-096, H-DES-0104) DES added `client/src/ui/hint_card.gd` (approved Warden hint, shown once, dismissible, non-blocking) with 4 tests; not wired. Please wire it at the Warden confirmation view and decide where `seen` persists. Client suite 249/0 failures.**
 - **2026-12-23 (D-DES-095, H-DES-0103) New in `tools/des_check/`: encounter regression test (4 DB tests, picked up by `npx vitest run`), progression checks, D1-D10 matrix, `warden_probe.ts`. Warden evidence request sharpened: engine simulation gives your blocked team 03/08/01 at L7 100 % in order 08/03/01 under every engine AI profile, yet the bot lost it in 13 commands, so please send the bot's per-command trace for that attempt (card chosen, target, AP) so I can see what it did differently. No balance change is proposed.**

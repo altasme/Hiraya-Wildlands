@@ -13,7 +13,7 @@ for m in re.finditer(r"^\| (D\d+) \|(.*)$", sheet, re.M):
     godot[m.group(1)] = "EVIDENCED" if len(cells) >= 5 and cells[-4] and cells[-3] else "not evidenced"
 rows = [("D1", "8 Beasts", "content gate: 8 Beasts, cards exist, habitats, obtainable", "-"),
         ("D2", "24 cards", "content gate: 24 + Basic, cards belong to Beasts", "-"),
-        ("D3", "4 Tamers", "content gate: roster, Warden L7, tiles; walk: NPC occupancy, Scout sight", "walk"),
+        ("D3", "4 Tamers", "content gate: roster, Warden L7, tiles; walk: NPC occupancy; Scout cone oracle (16 checks)", "walk"),
         ("D4", "2 discovery locations", "content gate: POIs, gate flag, reachability; walk: gate gated/open", "walk"),
         ("D5", "Tamer Center", "content gate: entrance, footprint; walk: footprint, entrance", "walk"),
         ("D6", "3 habitats", "content gate: zones, reachable tiles; encounter rates per habitat; none in town", "walk"),
