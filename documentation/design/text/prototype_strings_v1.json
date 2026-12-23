@@ -871,6 +871,25 @@
    "status": "PROPOSED",
    "source": "replaces `ui.hint.h8` while purchases are unavailable (spec §3)",
    "config": "demo build: purchases unavailable"
+  },
+  {
+   "key": "ui.result.draw",
+   "text": "The fight was a stalemate. {beast_name} slipped away.",
+   "surface": "post-battle result panel (wild draw)",
+   "trigger": "wild battle ended by the 40-round cap",
+   "status": "PROPOSED",
+   "source": "`combat/wild_round_cap_spec.md` §4; D-DES-091",
+   "params": [
+    "beast_name"
+   ]
+  },
+  {
+   "key": "ui.hint.round30",
+   "text": "This fight is dragging on. You can flee, or switch your Beasts.",
+   "surface": "one-line dismissible hint during a wild battle",
+   "trigger": "round 30 of a wild battle",
+   "status": "PROPOSED",
+   "source": "`combat/wild_round_cap_spec.md` §4; D-DES-091"
   }
  ]
 }

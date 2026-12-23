@@ -131,3 +131,19 @@ D1 acceptance and Warden fairness remain OPEN. Open item: the production starter
 | Wild round cap | spec done | ENG R-ENG-033 (implementation) |
 | Human playtest, Android | outstanding | build, testers, device |
 Open director items: production starter kit; Pollen Mend reassess after cap and reruns; Warden/NPC round cap (not approved); DD-1, DD-3…6, DR-8, ART credits (none), handoff migration, sandbox payments.
+
+## 16. Client suite independently run by DES (2026-12-23, D-DES-089)
+Godot 4.8-stable (pinned build from `tools/setup_godot.sh`, hash-verified) + gdUnit4 on main `13dc166`..`db3f5f3` checkout: `cd client && godot --headless --import` then `GODOT_BIN=... ./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test`: **245 test cases, 0 errors, 0 failures, 0 flaky, 0 skipped, 0 orphans** (output kept in the DES scratchpad, not committed). This is automated client level (unit and scene tests in headless mode): it is **not** a Godot journey, not human play and not Android. ENG's client-suite report is now independently reproduced; the full-journey Godot evidence is still outstanding.
+Director's boundaries recorded (D-DES-089): production starter kit stays 3 + 1 and the 5-capsule kit is demo-only; no change to Pollen Mend, Beast stats, Warden level or card values without new evidence and explicit approval; the 40-round cap is wild-only (not Warden, NPC, POI-guard or PvP); no handoff files created or migrated; Warden investigation closes only after ENG's command trace and the 25 % capture sensitivity run (not yet delivered; no recommendation before that).
+
+## 17. Godot e2e run by DES (2026-12-23, D-DES-090)
+`tools/world_e2e.sh` on main (real server + real WorldScene, xvfb, software GL): wild 1 failure, npc 2, poi 0. Cause: fixtures from the old layout, not the game (see `DES_CAPABILITY_DEPENDENCY_REPORT.md` §2); with a tested four-line fixture change all three pass. Level: Godot, scripted, software GL. Not the D1 journey, not human, not Android. ENG to apply the fixture change.
+
+## 18. DES one-command check (2026-12-23, D-DES-092)
+`tools/des_check/des_check.sh [--server] [--client]` on main: data 66 files 0 errors; world 19 groups; assets 0 errors (8 warnings, rigs absent by design); DES world checks 331 + 70 pass; **VS-1 content gate 99/99 at data level (defined)**; server suite pass; client suite 245 cases 0 failures. Content is **defined** and automated checks pass; **integrated** and **accepted** remain unconfirmed until the Godot journey and human playtest.
+
+## 19. DES world acceptance walks (2026-12-23, D-DES-093)
+`tools/des_check/des_check.sh --walk`: 20 checks through the real WorldService on layout v2 (13 routes, Tamer Center, row 41, gate, NPC occupancy, edge and water, no town encounters) all PASS. Level: automated server. The Godot-level equivalents stay in Part D of the observation sheet and are not filled.
+
+## 20. DES automation status (2026-12-23, D-DES-095)
+`tools/des_check/des_check.sh --walk`: validators, DES world checks (331 + 70), content gate 120 checks (data), world walks 20 and encounter regression 4 (server). Acceptance matrix: Godot column **not evidenced for all of D1–D10**. Warden: simulation shows the blocked team winning 100 % in one formation under every engine profile; the bot failure is most likely play, pending ENG's trace. No value changed; lock active.

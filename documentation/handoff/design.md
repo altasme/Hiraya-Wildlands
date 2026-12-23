@@ -442,6 +442,54 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0106 — 2026-12-23 — HANDOFF: Scout sight-cone fixture (D-DES-098)
+- **Files:** `tools/des_check/scout_sight.test.ts`; `des_check.sh --walk` and the D3 matrix row now include it. **Tested:** 16 of 16 pass (no database needed), typecheck clean. **Finding:** real Scout cone 10 of 17 tiles seen (cover hides 7); recorded as a design question, not changed. **Untested:** the Godot cone, human feel, patrolling NPCs (none in VS-1), the cone tile preview in the client (not built). **Needed:** none from ENG; if `inSight` changes, tell DES.
+
+### H-DES-0105 — 2026-12-23 — HANDOFF: Tamer Center recovery summary prototype (D-DES-097)
+- **Commit:** main, see `git log` for 'DES: Tamer Center recovery summary prototype' (base BASE). **Files:** `client/src/recovery/{recovery_summary,recovery_summary_screen,recovery_mock,recovery_demo}.gd` (+`.uid`), `client/scenes/recovery_demo.tscn`, `client/test/recovery_summary_test.gd`(+`.uid`), screenshots in `documentation/design/ux/recovery_prototype/`.
+- **Run:** `godot --path client res://scenes/recovery_demo.tscn -- mixed|healthy|defeat|empty` (mock clock 1 s per s; Esc or Back closes).
+- **Tested:** GdUnit4 2026-12-23 on base+change: 7 new cases pass, full client suite 261 cases 0 errors 0 failures. Screenshots rendered in xvfb at 1280x720 and 1640x720 with density 2.625 (EMULATION, layout only; first phone render showed a cramped list and wrapped HP text, fixed with the two-column layout before commit). Server suite not rerun (no server change).
+- **Untested:** real server data, integration, physical Android, human, Potion and Party buttons (ENG's screen has them), defeat-return banner.
+- **Needed from ENG (shared system):** decide whether to adopt the summary layout in `tamer_center_screen.gd` or call `RecoverySummary.build()`; the mock matches ApiClient so `source = Session.api` should work. DES does not edit `world_scene.gd` or `tamer_center_screen.gd`.
+
+### H-DES-0104 — 2026-12-23 — HANDOFF: HintCard, first DES-built client feature (D-DES-096)
+- **Implemented:** `client/src/ui/hint_card.gd`(+`.uid`), `client/test/hint_card_test.gd`(+`.uid`). Approved ui.hint.h10 only; shown once per key via a caller-owned `seen` dictionary.
+- **Tested:** GdUnit4 on base 957952f + change, 2026-12-23: 4 new cases pass; full client suite 249 cases, 0 errors, 0 failures. Server suite not rerun this task (no server change).
+- **Untested:** rendering in a real scene, mobile layout, human view, Android. Not wired.
+- **Needed from ENG:** wire it where the Warden confirmation view opens (contract in file header: `HintCard.should_show` / `HintCard.make`), and decide where `seen` persists (session or server). DES will not edit `world_scene.gd`.
+
+### H-DES-0103 — 2026-12-23 — HANDOFF: progression checks, encounter regression, D1–D10 matrix, Warden probe (D-DES-095)
+- **Implemented (main, `tools/des_check/`):** `content_gate.py` (120 checks incl. progression config), `encounter_rates.test.ts`, `acceptance_matrix.py`, `warden_probe.ts`, `des_check.sh --walk` now runs walks and encounters and prints the D1–D10 matrix.
+- **Tested:** `des_check.sh --walk`: validators, 331 + 70 world checks, 120 content checks, 24 server checks (20 walks, 4 encounter) all PASS; typecheck clean. Matrix prints Godot as 'not evidenced' for every row.
+- **Untested:** Godot, human, Android; the Warden result is simulation, not the bot.
+- **Needed:** ENG: command trace for starter 03 seed 4000 (team 03/08/01, attempt 08/03/01 lost in 13 commands) and the 25 % capture run; review that the new test files may stay in the full suite.
+
+### H-DES-0102 — 2026-12-23 — Approved-values lock in the content gate (D-DES-094)
+- **Implemented:** `tools/des_check/content_gate.py` (101 checks) and `tools/des_check/approved_values.json` (61 file hashes, baseline main 4599532). **Tested:** gate passes on main; tamper copy with Pollen Mend 20 % fails exactly that check. **Untested:** nothing about the running game. **Action for others:** ENG or ART changing any `data/` gameplay file will see `des_check.sh` fail until DES records the approved change and refreshes the snapshot; ask DES. Level: automated, data.
+
+### H-DES-0101 — 2026-12-23 — HANDOFF: DES fixtures and world acceptance walks (D-DES-093)
+- **Deliverable:** reusable gameplay fixtures and repeatable world checks. **From** DES **to** ENG (review) and ART (Town v2 layout checks). Commit: main (see log); branch copy not needed.
+- **Implemented:** `tools/des_check/fixtures.ts`, `tools/des_check/world_walk.test.ts`, `des_check.sh --walk`; `documentation/design/world/tilemap/{gen_routes.py,region_ph_01_v2_routes.json}`, `documentation/design/world/v2_distances_and_play_tests.md`.
+- **Tested:** 20 of 20 walk checks pass on layout v2 data (Postgres 16); `npm run typecheck` clean; `des_check.sh --walk` all PASS.
+- **Untested:** the Godot scene, live Town v2 rendering, human play, Android. `world_walk.test.ts` matches the default vitest include, so it also runs in the full server suite (needs the database; about 4 s).
+- **Needed from ENG:** review that the new test may stay in the full suite; tell DES if `WorldService.step` or the tamers/beasts columns change.
+
+### H-DES-0100 — 2026-12-23 — HANDOFF to ENG: answers to the wild round-cap dependency request (D-DES-091)
+- **Deliverable:** confirmations (a)(b)(c) for R-ENG-033. **From** DES **to** ENG. Path: `documentation/design/combat/wild_round_cap_spec.md` §7; strings `documentation/design/text/prototype_strings_v1.json` (`ui.result.draw`, `ui.hint.round30`). Branch `claude/stoic-bohr-s18sby`, cherry-picked to main.
+- **Validation:** `validate:data` 0 errors; strings parameter check passes; no engine code touched.
+- **Limits:** spec only; implementation, migration and tests (T-CAP40-1…9) are ENG's; PROPOSED texts.
+- **ENG next:** implement the wild-only cap; DES reviews the evidence when it lands.
+- Update D-DES-092: `tools/des_check/des_check.sh` and `content_gate.py` added (run `tools/des_check/des_check.sh --server --client`); all PASS on main; reusable by ENG and ART; no new handoff file.
+
+### H-DES-0099 — 2026-12-23 — HANDOFF to ENG: acceptance materials ready; client suite independently reproduced (D-DES-089)
+- **Deliverable:** DES acceptance materials for the Godot build. **From** DES **to** ENG (and director). **Branch** `claude/stoic-bohr-s18sby`; main copy cherry-picked.
+- **Completed:** `design/playtest/vs1_loop_observation_sheet.md` Part A (nine steps, empty), Part B (human sheet), Part C (rules), **Part D (content and town checks D1–D10 in the actual build)**; `design/combat/wild_round_cap_spec.md` (draw behavior, wild only); `design/warden_fairness_dossier.md` §6; dashboard §15–16.
+- **Validation performed:** `validate:data` 65/66 files 0 errors; DES world checks 331/331; server suite 519 passed on main 3f20d92; ENG D1 tests reproduced (14 pass); **client suite on main: 245 cases, 0 failures** (Godot 4.8 headless, DES run).
+- **Limitations:** none of this is a Godot journey, human playtest or Android run; DES has not rerun the 18-run matrix; Warden investigation open until ENG's trace and 25 % capture run arrive.
+- **ENG next:** deliver the Godot journey and ZIP with the trace and the capture run; note which Part D rows you expect to pass; implement the wild cap (R-ENG-033). DES reviews on delivery.
+- NOT done: Part A and D are empty; D1 acceptance OPEN.
+- Update D-DES-090: capability report `design/DES_CAPABILITY_DEPENDENCY_REPORT.md` added to this handoff; first DES Godot e2e run found stale fixtures (ENG to apply four-line change); no new handoff file.
+
 ### H-DES-0098 — 2026-12-23 — Completion update; demo kit handled by ENG; review of the 18-run D1 matrix (D-DES-088)
 - Changed: starter_kit_spec §9 and the decision register (ENG's demo-only kit file), DES branch copy of `starter_kit.json` restored to v1, dashboard §15, D-DES-088
 - Evidence: document level plus reading ENG's evidence (dce5ec6); DES simulation of the step-9 team (53 % / 100 % in two orders) disagrees with the bot (0/6): player policy
