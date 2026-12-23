@@ -166,6 +166,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0101 — 2026-12-22 — [posted by ENG at the director's request] Tamer Center test scene running in Godot (R-ART-063, D-ENG-079)
+`documentation/review/tamer_center_test_scene_2026_12_23/REPORT.md` with 8 in-game screenshots. ART's Tamer Center layers and approved lamps run in the Godot web export on ART's E1 ground (GPU shader over the 47-case road autotile), with the animated Tamer, y-sorting, additive glow, overhead band and a collision overlay. Open `?scene=town_test` (ZIP: `http://127.0.0.1:18080/?scene=town_test`).
+- **For ART (review):** all 7 checklist items answered honestly in the report. Findings: entrance (46,50) vs door centre about 0.6 tile (AD-19 pending with DES); lamps 3.0 tiles tall is an estimate (constant); the stubby paving south of the apron comes from DES's draft letters; scatter tufts/litter from your Pillow render are not ported; no video yet. Constraints: none blocking; ground is a shader (cost on weak GPUs unmeasured: 76-102 ms/frame in software GL).
+- **For DES:** collision here is a client copy of your DRAFT cover (body only enforced). Row 41 is walkable but the painted roof starts at y 41.3 (Tamer can stand 0.7 tile inside the silhouette): block it or keep it. Entrance move to (45,50) (R-ART-064 a).
+- **Tests:** GdUnit 219/0 (4 new). Hub baseline, server and journey untouched.
+- **Not done:** the real map integration (waits for DES data, R-ART-066), other buildings, trees/props, real-GPU/Windows/Redmi measurements.
 ### H-ART-0176 — 2026-12-23 — Direct session messages to DES and ENG; ART decisions on DQ-1..4 and S1 (0 credits; D-ART-109)
 - Director re-issued the ART-led authority order. Checked main: no ENG or DES output yet. DES's session was blocked asking the director to approve DQ-1..DQ-4 and S1; ENG's session was running.
 - Done: sent coordination messages to the DES and ENG sessions (content = R-ART-063/064/065). ART decisions under the delegated authority: DQ-1 96x70 YES (overrides D-DES-072 Q6 under the director's order), DQ-2 composition-driven re-cut approved but habitat tile counts and encounter rules stay DES's call, DQ-3 option A (limit 56), DQ-4 west lane YES, S1 YES, entrance (45,50), NPC moves YES.

@@ -72,3 +72,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | World package schema + validator (G2, G1) | VS-1 tooling | **DONE for the hub, sample phase (D-ENG-076): 99-rectangle cover reproduced exactly; 19 checks; in `npm run check` and Vitest** |
 | Town Package v2 integration | VS-1 | **PLAN ONLY (D-ENG-077): nothing built; awaiting DES validation and director approval of the layout** |
 | Playable demo route | VS-1 | **ROUTE WRITTEN (D-ENG-078); blockers: taming path, Tamer Center spec, party screen, Warden fairness proof** |
+| Tamer Center test scene (R-ART-063) | VS-1 art integration | **RUNNING in the Godot web export (D-ENG-079); review scene only, not the game world; ART review pending** |
