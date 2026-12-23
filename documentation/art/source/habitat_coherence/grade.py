@@ -16,7 +16,7 @@ T = {
  "water": mix(hexlab("#3F9AA6"), hexlab("#1B4A63"), 0.45),
  "cave": mix(hexlab("#5A5160"), hexlab("#4B3A78"), 0.18),
  "forest": GRASS + np.array([-4.0, 0, 0], np.float32),                       # a little darker than the town grass (standard: forest floor darker)
- "riverground": mix(GRASS, hexlab("#7E9A4A"), 0.5) + np.array([2.0, 0, 0], np.float32),
+ "riverground": mix(GRASS, hexlab("#7E9A4A"), 0.25) + np.array([0.0, 0, 0], np.float32),   # v2 correction (director 2026-12-23): closer to town grass; was mix 0.5 and +2 L
  "hub": PAVER, "road": PAVER + np.array([-6.0, 0, 0], np.float32), "bridge": None, "rock": hexlab("#5A5160"),
 }
 NAMES = ["water", "cave", "forest", "riverground", "hub", "road", "bridge", "rock"]

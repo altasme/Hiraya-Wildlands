@@ -175,6 +175,14 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0197 — 2026-12-23 — Riverground colour correction (director-approved follow-up; 0 credits; D-ART-128) + `video` mode validated
+- **Changed (2 files, colour only, riverground cells only):** `client/assets/world/placeholder/world_ph__terrain_atlas.png`, `world_ph__overlay_atlas.png`. Setting in `documentation/art/source/habitat_coherence/grade.py` (riverground target mix 0.5 to 0.25 toward the meadow green, +2 L removed). Graded outputs updated in `.../habitat_coherence/after/`.
+- **Verified:** other 7 terrain classes byte-identical per tile block (diff 0), other 6 placeholder PNGs byte-identical, size and alpha identical, `tools/art_capture.sh check` 148 files 0 errors. Riverground tile mean RGB (115,144,74) to (103,132,68); town grass (95,125,66); forest (85,114,56).
+- **Engine evidence (real Godot, atlas swatch, software GL):** `documentation/art/godot_capability/atlas_swatch_riverground_before_2026_12_23.png`, `..._after_...png`, comparison `riverground_before_after_engine.png`.
+- **`art_capture.sh video` validated:** 20-frame mp4 h264 1920x1080 produced and probed (ffprobe 20 frames). Software GL, no performance claim.
+- **Status:** correction committed; PENDING director review of the revised swatch; the swatch is not live-world acceptance (still needs ENG or ART `world_view` captures). Revert: `git checkout <commit before this one> -- client/assets/world/placeholder/world_ph__terrain_atlas.png client/assets/world/placeholder/world_ph__overlay_atlas.png`.
+- **ENG handoff:** same file names, no scene, data or import change; nothing to do except include these two files in the pending habitat captures (R-ART-074).
+
 ### H-ART-0196 — 2026-12-23 — T2 workspace, T3 capture utility and T4 check delivered (director-approved; 0 credits; D-ART-127)
 - **T3** `tools/art_capture.sh`: modes `check` (headless import, removes generated `.import`, runs `validate_assets`; run before every ART asset commit = T4), `shot`, `video` (real Godot Movie Maker under xvfb, software GL, 1920x1080). Exit codes documented in the header. Proven: `check` OK (148 files, 0 errors); `shot` produced a frame. Bug found and fixed while testing: the validator counts generated `.import` files as errors, so `check` cleans them first. ENG to review toolchain compatibility (director condition); it reuses `.tools` Godot and the same cleanup as `tools/art_review.sh`.
 - **T2** `client/src/art_test/` (ART-owned): first scene `atlas_swatch.tscn/.gd` draws the 8 placeholder ground classes x 4 variants next to the town grass in the real engine. Run: `tools/art_capture.sh shot res://src/art_test/atlas_swatch.tscn OUT.png`. Evidence frame: `documentation/art/godot_capability/atlas_swatch_after_2026_12_23.png` (graded atlas, committed `00a2fc2`).
