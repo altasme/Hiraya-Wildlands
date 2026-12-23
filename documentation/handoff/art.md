@@ -174,6 +174,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0192 — 2026-12-23 — Director's VS-1 completion directive: ART update issued; R-ART-073 before/after reviewed (0 credits; D-ART-124)
+- Reviewed ENG's before/after (`documentation/review/town_edge_overlays_2026_12_23/r073_before_after.png`, `town_17x9_r073_after.png`, commit 63061ed): C1 resolved (opacity 0.85 plus green tint blends the tufts, no replacement overlay needed), C2 resolved (lamp shadows touch the bases). Test-scene level; live-world acceptance open.
+- Wrote `documentation/art/ART_VS1_COMPLETION_UPDATE_2026_12_23.md` (completed and verified, in progress, remaining, blockers, deliverables, what ART does not claim). Key blocker: ENG's live-world town integration (KI-ENG-077, D4/D6). Proposed zero-credit placeholder coherence pass for habitats and Glimmer Hollow, waiting on the director's go.
+- Not done: live-world review, west lane review, Phase B proposal, any habitat art.
+
 ### H-ENG-0111 — 2026-12-23 — [posted by ENG at the director's request] R-ART-073 zero-credit corrections C1, C2, C4 in the Tamer Center TEST scene; D-DES-087 order of work (D-ENG-089)
 - **C1 kerb tufts:** both edge overlays are now drawn at opacity 0.85 with a slight green tint (`EDGE_MODULATE` = 0.92, 1.0, 0.90, 0.85). The source PNGs are untouched and no replacement was generated. `--edge-raw` draws them unmodified for comparison.
 - **C2 lamp shadows:** `LAMP_SHADOW_OFFSET` (-4,-4) -> (-50,-26) decal px: the shadow now starts at the lamp base instead of floating below and to the right. The lamp and shadow images are unchanged.
