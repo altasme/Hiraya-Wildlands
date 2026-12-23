@@ -23,7 +23,7 @@ Director objective (2026-12-22): recreate the reference as faithfully and comple
 
 - Reference reconstructed: **204 elements**, none omitted or moved. Region grows to 96 x 70; 16 DES constraints need adaptation (02 section 4).
 - ART geometry checks: 0 unreachable walkable tiles, 15 of 15 doors reachable, TC entrance 3 steps from spawn.
-- **One DES limit fails on the faithful layout**: gate approach 53 steps against a limit of 40.
+- **One DES limit fails on the faithful layout**: gate approach 55 steps against a limit of 40.
 - Budget: 67 base / 91 expected / 107 hard-cap credits in eight phases (about 9 would remain of 116). Whole-town PNG about 44.2 MB: streaming is mandatory.
 - Unvalidated: DES `verify_layout.py` (70 rows), encounters, server collision, placement R1-R9, Godot, any painted asset, device memory.
 

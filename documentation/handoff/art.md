@@ -164,6 +164,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0177 — 2026-12-23 — Town v2.2: ART map equals DES canonical layout v2 (09f6844); entrance (45,50) in the manifests; west lane closed (0 credits; D-ART-110)
+- Read DES commit 09f6844 (read-only): 96x70 data, 155-rect cover, Angler (68,55), Scout facing down, entrance (45,50), canonical map `design/world/tilemap/region_ph_01_tilemap_v2.txt`. R-ART-064 (entrance, apron) and the DES half of R-ART-065 are APPLIED IN DATA by DES; not yet merged to main, not yet in Godot.
+- Done: ART map (`town_pkg.py`) now has the entrance at (45,50) and the ambient NPC tiles blocked in the letters (DES convention). **Letter-by-letter diff against DES's canonical map: 0 differing tiles; 0 unreachable walkable tiles; entrance 4 steps from spawn; gate approach 55 steps (DES limit 56).** `town_manifest_v2.json` and `phase_a/phase_a_manifest.json` now say entrance (45,50); the Tamer Center door (tile x about 45.4) sits inside the entrance tile, so the sprite does not move and ENG's scene spec is unchanged. Register AD-01, AD-06, AD-09, AD-19 updated (APPLIED IN DATA). West lane: ART art is ordinary road paving with the forest-edge transition from the existing road autotile, no bespoke asset needed (zero credit).
+- Reported separately: document validation (ART map vs DES map: identical); automated tests (ART has none for Godot); Godot integration (NOT done: awaiting ENG scene); human playtest (NOT done).
+- Not done: ENG scene and screenshots; review of the running Godot scene (pending); sign text; Phase B held; no generation.
+
 ### H-ART-0176 — 2026-12-23 — Direct session messages to DES and ENG; ART decisions on DQ-1..4 and S1 (0 credits; D-ART-109)
 - Director re-issued the ART-led authority order. Checked main: no ENG or DES output yet. DES's session was blocked asking the director to approve DQ-1..DQ-4 and S1; ENG's session was running.
 - Done: sent coordination messages to the DES and ENG sessions (content = R-ART-063/064/065). ART decisions under the delegated authority: DQ-1 96x70 YES (overrides D-DES-072 Q6 under the director's order), DQ-2 composition-driven re-cut approved but habitat tile counts and encounter rules stay DES's call, DQ-3 option A (limit 56), DQ-4 west lane YES, S1 YES, entrance (45,50), NPC moves YES.
