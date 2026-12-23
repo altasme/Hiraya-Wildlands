@@ -380,6 +380,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0096 — 2026-12-23 — Independent review of D1 server evidence (D-DES-086)
+- Changed: `playtest/d1_server_evidence_review.md`; dossier and observation sheet negative case L5 to L4; dashboard §13; D-DES-086
+- Evidence: DES reran ENG's three D1 test files on main 056537f (14 pass, JSON identical); reproduced F2 with tools/balance_sim (52 % at L5 default ordering); F3, F4 simulations on the real engine. Server level only
+- NOT done: no D1 verdict; Godot, client suite, human, Android; no data or rule changed; director decisions pending (capsule source, round cap, Pollen Mend)
+- Next: ENG reruns negative cases (L4, six L5 orderings), rotates six formations, adds seeds; director decides F1 and F4
+
 ### H-DES-0095 — 2026-12-23 — Content gate: defined / integrated / accepted (D-DES-085)
 - Changed: dashboard §12, D-DES-085
 - Evidence: document and data level; origin/main checked, no D1 evidence
