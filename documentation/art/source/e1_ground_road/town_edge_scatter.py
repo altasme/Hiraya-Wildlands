@@ -1,7 +1,7 @@
 """ART zero-credit baked EDGE + SCATTER overlay for the Tamer Center town region (H-ART-0187). Offline, deterministic (seed 20261224).
 Reads the canonical v2 test map (client/data/town_test_map.json, ENG file, read only), uses ENG's paved() rule (letters '.=eSsB' plus APRON, never 'C'),
 draws the existing 46 approved decals (no new art) at the section D parameters of town/INTEGRATED_REVIEW_WALK_AND_TOWN_2026_12_23.md.
-Output: client/assets/world/town/town_ground__edge_scatter.png at 64 px per tile over REGION (26,34,44,28) = 2816x1792, plus a placement CSV in documentation/art/town/data/."""
+Output: client/assets/world/town/town_ground__edge_scatter_west.png (tiles x26..47) and _east.png (x48..69), each 1408x1792 (validator limit 2048 per side), 64 px per tile over REGION (26,34,44,28) = 2816x1792 together, plus a placement CSV in documentation/art/town/data/."""
 import os, json, random, csv
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
@@ -44,7 +44,10 @@ for ty in range(y0, y0 + rh):
 sheet = Image.new("RGBA", (rw * T, rh * T), (0, 0, 0, 0))
 for cy, cls, im, cx, cy2, w in sorted(placed, key=lambda p: p[0]):
     px = round((cx - x0) * T - im.width / 2); py = round((cy2 - y0) * T - im.height / 2); sheet.alpha_composite(im, (px, py)) if (0 <= px and 0 <= py and px + im.width <= sheet.width and py + im.height <= sheet.height) else None
-out = ROOT + "/client/assets/world/town/town_ground__edge_scatter.png"; sheet.save(out, optimize=True)
+half = sheet.width // 2; outs = []
+for nm, box in (("west", (0, 0, half, sheet.height)), ("east", (half, 0, sheet.width, sheet.height))):
+    o_ = ROOT + f"/client/assets/world/town/town_ground__edge_scatter_{nm}.png"; sheet.crop(box).save(o_, optimize=True); outs.append(o_)
+out = outs[0]
 os.makedirs(ROOT + "/documentation/art/town/data", exist_ok=True)
 with open(ROOT + "/documentation/art/town/data/edge_scatter_placements_v1.csv", "w", newline="") as f:
     w_ = csv.writer(f); w_.writerow(["class", "tile_x", "tile_y", "width_tiles"])
