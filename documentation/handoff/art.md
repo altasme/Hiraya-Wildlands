@@ -184,7 +184,7 @@
 - **Validation:** 8 of 8 files same size and identical alpha; `node tools/validate_assets/cli.ts` 148 files 0 errors, the same 8 pre-existing beast warnings; scripts re-run byte-identical; originals in `before/` equal the previous commit's files.
 - **Known limitations:** NOT validated in Godot; captures are Pillow renders of the data layer, not game captures; placeholder tile repetition and flat vector props remain; tree and prop scale unchanged (any scale correction goes through ENG's draw-scale, never by resizing sources); the Glimmer Hollow green landmark pad still clashes (recorded follow-up, not a blocker); colour-coherence pass, not painted habitat production.
 - **ENG next (R-ART-074):** integrate and inspect in the running Godot game, provide 17x9 live-world captures of (1) forest (2) river (3) Glimmer Hollow (4) cave gate, and confirm no asset dependency or rendering behaviour broke. Revert if needed: `git checkout <previous commit> -- client/assets/world/placeholder`. Does not delay D1; not an acceptance.
-- Commit hash: see the line below once added.
+- **Commit:** `00a2fc2` (the 8 files, scripts, captures, this entry); branch `claude/relaxed-bell-6i33i5`, also on `main` (pushed with a merge of origin/main, tip `a7edc7e` at push time).
 
 ### H-ENG-0112 — 2026-12-23 — [posted by ENG at the director's request] HANDOFF: D1 Godot journey driver (in progress) and DEPENDENCY REQUEST to DES for the wild round cap (D-ENG-090)
 - **Deliverable / owner / receiver:** D1 Godot journey driver and runner. From ENG to DES (acceptance preparation) and the director. Status: IMPLEMENTED, smoke-tested, full runs IN PROGRESS. Not tested as complete, not integrated into a ZIP, NOT accepted.
