@@ -106,3 +106,14 @@ Content is present at document and data level. This is not playtest readiness: t
 | Godot | **not reviewed**; client suite and Godot journey not independently run |
 | Human | none; Android none |
 Findings: F1 capsule loop defect (needs director: starter kit 3 to 5, or demo grant, or quest M01); F2 explained (default L5 ordering wins about 50 %, DES expectation was wrong, no change); F3 composition and formation not duplicates (hint text and ENG test change); F4 Pollen Mend vs starter 02 and no wild round cap (needs director). **D1 acceptance: OPEN, no verdict. Warden fairness: OPEN.** Minutes are modeled, not measured; the 60-minute target is at risk.
+
+## 14. Director decisions on D1 findings F1–F4 (2026-12-23, D-DES-087): approved is not implemented
+| Item | Approved | Document | Automated (server) | Godot | Human |
+|---|---|---|---|---|---|
+| F1 kit 5 capsules (staging/demo only; production economy untouched) | yes | `starter_kit_spec.md` §9; data `starter_kit_v2` on DES branch (**held off main**) | ENG tests assert 3 and v1: **must be updated first (R-ENG-032)**, not run | – | – |
+| F2 negative cases L4 and L5 non-default; L5 default = known easier path; Warden L7 unchanged | yes | dossier §6 and observation sheet corrected | ENG rerun (R-ENG-034) not done | – | – |
+| F3 hint H10 approved text | yes | strings updated, status APPROVED | not in client yet | – | – |
+| F3 six-formation rotation in the bot | yes | requested | **not done** (R-ENG-034) | – | – |
+| F4 40-round wild-only cap with draw | yes | `combat/wild_round_cap_spec.md` written | **not implemented** (R-ENG-033), 9 tests listed | – | – |
+| Pollen Mend 15 % / L5 | unchanged | recorded | – | – | – |
+D1 acceptance and Warden fairness remain OPEN. Open item: the production starter kit must be re-decided before any production launch.
