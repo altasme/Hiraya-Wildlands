@@ -230,3 +230,4 @@ Close by appending `- [KI-…] closed — <how>`.
 - [KI-ENG-086] OPEN 2026-12-23 — server CI on `main` is red since the DES routes update (D-DES-093): `inside_hab_river_lake` expects 40 steps (NPC tiles as obstacles), the core world graph gives 38. Game-rule question for DES (H-ENG-0114); not caused by the D1 driver work.
 - [KI-ENG-087] FIXED 2026-12-23 — The red `PLACEHOLDER WORLD (PH_art)` tag was visible to players and the starter-kit notice covered the painted TAMER CENTER sign at 1280x720. Tag now behind `--placeholder-tag`; notice at the bottom centre; tests added.
 - [KI-ENG-086] UPDATE 2026-12-23 — still OPEN: waiting for DES's NPC-tile rule; server `npm run check` 601 passed, 1 failed (the route test), nothing else red.
+- [KI-ENG-086] FIXED 2026-12-23 — Applied DES ruling R-NPC in `distances()` and the world package; `npm run check` 612 passed, 0 failed.

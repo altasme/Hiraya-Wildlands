@@ -150,7 +150,12 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
         appendFileSync(TRACE_FILE, JSON.stringify({ tag: traceTag, n: commands + 1, round: view.state.round, actor: u(cur), command: cmd.type, cardId: (cmd as { cardId?: string }).cardId ?? null, target: t ? u(t) : null,
           legal: view.legal.map((l) => l.type === "card" ? `card:${l.cardId}` : l.type), foes: Object.values(view.state.units).filter((x) => x.side === "enemy").map((x) => u(x.uid)) }) + "\n");
       }
-      view = (await battles.command(account, view.id, cmd)).view;
+      const out = await battles.command(account, view.id, cmd);
+      if (TRACE_FILE && cmd.type === "capsule") {                       // per-throw capture log (R-ENG-035 b): species, HP percent at the throw, the server's chance, the roll, the result
+        const w = view.state.units[(cmd as { target: string }).target]!;
+        for (const e of out.events) if (e.type === "capture_attempt") appendFileSync(TRACE_FILE, JSON.stringify({ tag: traceTag, throw: { species: w.speciesId, level: w.level, hp: w.hp, maxHp: w.maxHp, hpPercent: Math.round(w.hp * 1000 / w.maxHp) / 10, chance: e.chance, roll: e.roll, success: e.success } }) + "\n");
+      }
+      view = out.view;
       commands++;
     }
     if (TRACE_FILE) appendFileSync(TRACE_FILE, JSON.stringify({ tag: traceTag, end: view.result!.outcome, commands, round: view.state.round, units: Object.values(view.state.units).map((x) => `${x.side[0]}:${x.speciesId.slice(-2)}:L${x.level}:${x.hp}/${x.maxHp}`) }) + "\n");
