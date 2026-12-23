@@ -433,6 +433,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0104 — 2026-12-23 — HANDOFF: HintCard, first DES-built client feature (D-DES-096)
+- **Implemented:** `client/src/ui/hint_card.gd`(+`.uid`), `client/test/hint_card_test.gd`(+`.uid`). Approved ui.hint.h10 only; shown once per key via a caller-owned `seen` dictionary.
+- **Tested:** GdUnit4 on base 957952f + change, 2026-12-23: 4 new cases pass; full client suite 249 cases, 0 errors, 0 failures. Server suite not rerun this task (no server change).
+- **Untested:** rendering in a real scene, mobile layout, human view, Android. Not wired.
+- **Needed from ENG:** wire it where the Warden confirmation view opens (contract in file header: `HintCard.should_show` / `HintCard.make`), and decide where `seen` persists (session or server). DES will not edit `world_scene.gd`.
+
 ### H-DES-0103 — 2026-12-23 — HANDOFF: progression checks, encounter regression, D1–D10 matrix, Warden probe (D-DES-095)
 - **Implemented (main, `tools/des_check/`):** `content_gate.py` (120 checks incl. progression config), `encounter_rates.test.ts`, `acceptance_matrix.py`, `warden_probe.ts`, `des_check.sh --walk` now runs walks and encounters and prints the D1–D10 matrix.
 - **Tested:** `des_check.sh --walk`: validators, 331 + 70 world checks, 120 content checks, 24 server checks (20 walks, 4 encounter) all PASS; typecheck clean. Matrix prints Godot as 'not evidenced' for every row.
