@@ -22,8 +22,8 @@ L.append("## Nine-step journeys\n")
 L.append("| Run | Driver commit | Starter | Steps 1-9 | Warden attempts | Wild/NPC battles | Commands | Capsules thrown | Recoveries | Potions | Steps walked | Wall time | FAIL checks | Blocked |")
 L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 details = []
-for d in sorted(glob.glob(os.path.join(runs, "runs", "j*"))):
-    jf = first(d, "j*.jsonl")
+for d in sorted(glob.glob(os.path.join(runs, "runs", "*"))):
+    jf = first(d, "*.jsonl")
     if not jf:
         continue
     ev = events(jf)
