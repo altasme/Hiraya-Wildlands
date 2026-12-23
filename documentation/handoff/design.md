@@ -385,6 +385,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0091 — 2026-12-23 — VS-1 loop directive: row 41 ruling, D1 review table, human observation sheet (D-DES-081)
+- Changed: `playtest/vs1_loop_observation_sheet.md`; D-DES-081; From-DES to ENG and ART; dashboard note
+- Evidence: document level only. Merged origin/main (layout v2 live per ENG 31c013e); routes in `region_ph_01_v2_routes.json` checked: Prospector, Warden and gate routes cross row 41
+- NOT done: DES has not re-run ENG's suite; D1 results not yet delivered so no acceptance verdict; no Godot walk reviewed by DES; no human playtest
+- Next: ENG D1 report, then DES fills Part A
+
 ### H-DES-0090 — 2026-12-23 — R-ENG-023 approved (Option B); Warden acceptance spec made authoritative (D-DES-080)
 - Changed: decision register, dashboard §4/§8, dossier §6/§8, D-DES-080, From-DES line to ENG
 - NOT done: ENG build of the switch, D1 full-loop proof, R-ENG-031; Warden fairness OPEN; no human playtest
