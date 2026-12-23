@@ -7,6 +7,9 @@ var _current: Control
 var _without_beast := false          # the player chose to enter the world with no Beast while purchases are off
 
 func _ready() -> void:
+	if TownTest.requested():                          # the Tamer Center review scene needs no account or server (D-ENG-079)
+		add_child(TownTest.new())
+		return
 	if session == null:
 		session = get_node("/root/Session")
 	_show_message("Connecting...")

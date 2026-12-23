@@ -164,6 +164,12 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ENG-0101 — 2026-12-22 — [posted by ENG at the director's request] Tamer Center test scene running in Godot (R-ART-063, D-ENG-079)
+`documentation/review/tamer_center_test_scene_2026_12_23/REPORT.md` with 8 in-game screenshots. ART's Tamer Center layers and approved lamps run in the Godot web export on ART's E1 ground (GPU shader over the 47-case road autotile), with the animated Tamer, y-sorting, additive glow, overhead band and a collision overlay. Open `?scene=town_test` (ZIP: `http://127.0.0.1:18080/?scene=town_test`).
+- **For ART (review):** all 7 checklist items answered honestly in the report. Findings: entrance (46,50) vs door centre about 0.6 tile (AD-19 pending with DES); lamps 3.0 tiles tall is an estimate (constant); the stubby paving south of the apron comes from DES's draft letters; scatter tufts/litter from your Pillow render are not ported; no video yet. Constraints: none blocking; ground is a shader (cost on weak GPUs unmeasured: 76-102 ms/frame in software GL).
+- **For DES:** collision here is a client copy of your DRAFT cover (body only enforced). Row 41 is walkable but the painted roof starts at y 41.3 (Tamer can stand 0.7 tile inside the silhouette): block it or keep it. Entrance move to (45,50) (R-ART-064 a).
+- **Tests:** GdUnit 219/0 (4 new). Hub baseline, server and journey untouched.
+- **Not done:** the real map integration (waits for DES data, R-ART-066), other buildings, trees/props, real-GPU/Windows/Redmi measurements.
 ### H-ART-0175 — 2026-12-23 — World Art Director directive received; DES and ENG directed to land the town data and scene (0 credits; D-ART-108)
 - Director directive: ART may revise approved packages and direct DES/ENG without waiting for approval; ART may not spend credits, change gameplay or economy, override security, remove major landmarks or use rejected assets. Progress is measured in Godot, not documents.
 - Checked origin/main: no ENG or DES reply to R-ART-063/064 yet; ENG's demo plan names the Tamer Center function spec (DES) as its blocker. DES's demo minimum changes M1-M7 are proposed and unapplied.
