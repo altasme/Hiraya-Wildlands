@@ -175,6 +175,11 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0195 — 2026-12-23 — Godot capability proven; capability and dependency report (0 credits; D-ART-126)
+- Director directive: ART and DES work independently in Godot. ART installed the pinned Godot 4.8 (`tools/setup_godot.sh`), imported the project and recorded the REAL town test scene with Movie Maker (genuine engine frames, software GL). Report: `documentation/art/godot_capability/ART_GODOT_CAPABILITY_AND_DEPENDENCY_REPORT_v1.md`; sample frame beside it.
+- Dependencies for ENG (exact): live-world habitat captures need a server-free `world_view` route (T1); live Town v2 (KI-ENG-077); draw-scale. Proposed: ART test-scene folder (T2), capture wrapper (T3). All PROPOSED; ENG owns the code.
+- Not done: no scene, script or data edited; GdUnit4 not run by ART; no live-world capture.
+
 ### H-ART-0194 — 2026-12-23 — ART status check after the director's acknowledgment; Beast visual stand-in answer for DES (0 credits)
 - Director acknowledged H-ART-0193 (commit `00a2fc2`) as the completed ART-side deliverable; habitat coherence stays OPEN for final acceptance until ENG's four 17x9 Godot captures arrive; live Town v2 render review is a separate verdict. Checked origin/main: ENG has delivered neither yet (no habitat or live-town captures). Nothing else to do on those; no Phase B, no credits.
 - **Handoff, ART to DES (answers the pre-build note in `documentation/design/playtest/vs1_loop_observation_sheet.md` D1 row):** the visual stand-in for each of `beast_ph_01` to `beast_ph_08` is the director-approved STATIC art, not a rig: `client/assets/beasts/beast_ph_0N/beast_ph_0N__battler.png` (battle), `__card.png` and `__portrait.png` (Collection and cards), all eight approved by the director (2026-12-22, `BATTLER_SPECIES` in `client/src/battle/battle_screen.gd` lists all eight). Rigs (`rig.tscn`, `parts.png`) do not exist and are not needed for VS-1 (the 8 validator warnings are those missing rigs). Beast animation beyond static battlers and ENG's effects is not part of VS-1 and is not authorised for production.
