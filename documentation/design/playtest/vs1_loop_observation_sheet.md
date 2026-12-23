@@ -40,3 +40,19 @@ Questions after (neutral): what was the goal, what was unclear, what would you d
 
 ## Part C. Rules
 Results are reported by level: document, automated, Godot, human. Human results need at least 5 testers before any claim (plan §4). A metric outside its band for 3 of 5 testers opens a DES correction proposal with the data; nothing is changed silently, and the Warden level needs director approval.
+
+## Part D. Content and town verification in the actual Godot build (prepared in advance; fill only from what is seen running; D-DES-089)
+Level of proof for every row must be **Godot (observed running)**; a data file or a server test is not enough. Record: seen (yes/no), works (yes/no), failure notes, screenshot or recording path, build id and commit.
+| # | Item | What to observe | Seen | Works | Notes / evidence |
+|--:|---|---|---|---|---|
+| D1 | 8 Beasts | each of `beast_ph_01…08` appears in a battle or the Collection with the right name, element and portrait; species-habitat match (forest 01, 02, 03, 08; river 04, 05; cave 02, 06, 07) | | | |
+| D2 | 24 combat cards (+ Basic Attack) | each card can be equipped and used once; cost, power and effect text match `data/cards`; unlock levels respected | | | |
+| D3 | 4 NPC Tamers | Scout (28,51) sight challenge; Angler (68,55); Prospector (52,30); Warden (47,26): each starts the right battle, team and levels, win flag, rematch rule | | | |
+| D4 | 2 discovery locations | Eel Pool (86,40) reached and triggers; Glimmer Hollow (48,3) gated until the Warden is beaten, then reachable | | | |
+| D5 | Tamer Center | entrance (45,50), interaction, Recover and Recover all (PROPOSED timings), party button, defeat return text; no purchase path | | | |
+| D6 | 3 habitats | forest, river, cave entry banners; encounters only inside zones; none in town or on the bridge | | | |
+| D7 | Town layout | spawn (48,51); signposts; west lane; bridge x62–66 y54–56 is the only crossing; Cave Gate row; collision matches `data` (no walking through buildings, no stuck tiles); row 41 behind the Tamer Center walkable and drawn behind the roof | | | |
+| D8 | Distances (actual play) | steps and seconds from spawn to the first forest tile (32 steps expected), the first river tile (30), the Scout (25), the Warden (53), gate row (56) | | | |
+| D9 | First-session guidance | objective line text at each stage matches `ui.objective.*`; post-battle panel matches `ui.result.*`; Warden hint is the approved text | | | |
+| D10 | Demo safeguards | demo taming button visible only when the server switch is on; 5-capsule demo kit only with the switch on; wild fights end by the 40-round draw once implemented (never for NPC or Warden) | | | |
+Summary lines to write after the run: **Integrated** (present and functional), **Works with defects** (list), **Fails** (list), **Not tested**. Nothing is marked Accepted by this table; acceptance needs the nine steps in Godot (Part A) and then human playtest.
