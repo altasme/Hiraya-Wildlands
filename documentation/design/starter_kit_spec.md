@@ -73,8 +73,8 @@ Hint H5 (first weakened wild Beast, player owns a capsule) and H8 (shop) already
 2. Does the client want a free first capsule even if payments are live later (Q-FM6 area)? Open.
 3. Whether a captured-then-tamed second Beast gets any kit: no (one grant per account).
 
-## 9. VS-1 staging/demo amendment (director D-DES-087, 2026-12-23)
-- The VS-1 staging/demo kit is **5 Essence Capsules + 1 Healing Potion**, `grant_id = starter_kit_v2` (a changed kit needs a new id, C4). Contract C1 and the quantities in section 1 read 5, not 3, for staging and demo builds.
-- **Scope: staging/demo only.** The eventual production kit and economy are not decided and not changed by this amendment; the production kit must be re-decided before any production launch (open item, dashboard).
-- Why (evidence, `playtest/d1_server_evidence_review.md` F1): with 3 capsules about 1 new player in 3 to 4 cannot complete two captures; with 5 the chance is about 91 to 97 % (SIM).
-- Implementation status: **data changed on the DES branch; tests that assert 3 and `starter_kit_v1` (`server/tests/starter_kit.test.ts`, `free_starter_kit.test.ts`) are ENG-owned and must be updated by ENG before the data reaches main** (R-ENG-032). Accounts that already hold v1 are not regranted (the grant happens only when the starter Beast is created).
+## 9. VS-1 staging/demo kit (director D-DES-087, 2026-12-23; implementation by ENG, reviewed D-DES-088)
+- The VS-1 staging/demo kit is **5 Essence Capsules + 1 Healing Potion**.
+- **Scope: staging/demo only.** ENG implemented it as a separate file, `data/economy/starter_kit_demo.json` (grant id `starter_kit_demo_v1`), read only while the demo switch is on (refused in production); the shipped `data/economy/starter_kit.json` stays at the approved 3 + 1 (`starter_kit_v1`). This keeps the production economy untouched, which is how the director's condition is met. DES's earlier idea of editing `starter_kit.json` to v2 was dropped (the DES branch copy was restored to v1).
+- The eventual production kit is not decided; it must be re-decided before any production launch (open item).
+- Evidence (server bot, ENG 18 runs, `review/d1_server_evidence_2026_12_23`): step 4 is blocked in 1 of 9 runs with the 5-capsule kit and 2 of 9 with the 3-capsule kit. Five capsules help but do not remove capture luck (the bot throws at 55 % then 40 % HP and at rares with base 30 %).
