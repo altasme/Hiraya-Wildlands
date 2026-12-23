@@ -1,0 +1,143 @@
+{
+ "pieces": [
+  {
+   "id": "town_emblem_hex_s",
+   "file": "town_emblem__hex_s.png",
+   "size_px": [
+    115,
+    131
+   ]
+  },
+  {
+   "id": "town_emblem_hex_m",
+   "file": "town_emblem__hex_m.png",
+   "size_px": [
+    183,
+    206
+   ]
+  },
+  {
+   "id": "town_emblem_hex_l",
+   "file": "town_emblem__hex_l.png",
+   "size_px": [
+    246,
+    285
+   ]
+  },
+  {
+   "id": "town_emblem_plaque",
+   "file": "town_emblem__plaque.png",
+   "size_px": [
+    341,
+    298
+   ]
+  },
+  {
+   "id": "town_banner_01",
+   "file": "town_banner__01.png",
+   "size_px": [
+    259,
+    502
+   ]
+  },
+  {
+   "id": "town_banner_02",
+   "file": "town_banner__02.png",
+   "size_px": [
+    248,
+    397
+   ]
+  },
+  {
+   "id": "town_banner_03",
+   "file": "town_banner__03.png",
+   "size_px": [
+    230,
+    332
+   ]
+  },
+  {
+   "id": "town_banner_04",
+   "file": "town_banner__04.png",
+   "size_px": [
+    217,
+    302
+   ]
+  },
+  {
+   "id": "town_lantern_head_01",
+   "file": "town_lantern__head_01.png",
+   "size_px": [
+    159,
+    283
+   ]
+  },
+  {
+   "id": "town_lantern_head_02",
+   "file": "town_lantern__head_02.png",
+   "size_px": [
+    159,
+    283
+   ]
+  },
+  {
+   "id": "town_sign_band_blank",
+   "file": "town_sign__band_blank.png",
+   "size_px": [
+    896,
+    190
+   ]
+  }
+ ],
+ "phase": "A",
+ "status": "PRODUCED (selected concept TC_C, processed). NOT imported, NOT integrated, NOT visually validated in Godot, NOT device-verified.",
+ "credits_spent": 4,
+ "cap": 8,
+ "tamer_center": {
+  "base": "town_tamer_center__base.png",
+  "overhead": "town_tamer_center__over.png",
+  "size_px": [
+   1371,
+   871
+  ],
+  "native_px_per_tile": 100.07,
+  "draw_scale_for_64_logical": 0.6395,
+  "painted_tiles": [
+   13.7,
+   8.7
+  ],
+  "sort_origin_px": [
+   685.5,
+   871
+  ],
+  "sort_origin_tile": [
+   45.5,
+   50.0
+  ],
+  "tile_top_left": [
+   38.65,
+   41.3
+  ],
+  "overhead_band_px": 50,
+  "overhead_band_tiles": 0.5,
+  "footprint_tiles": [
+   39,
+   41,
+   13,
+   9
+  ],
+  "door_px_in_sprite": [
+   674,
+   836
+  ],
+  "door_tile_in_registry": [
+   45.5,
+   50.0
+  ],
+  "des_entrance_tile": [
+   46,
+   50
+  ],
+  "note": "door centre sits ~1.0 tile west of the DES entrance tile (46,50): see register AD-19"
+ }
+}

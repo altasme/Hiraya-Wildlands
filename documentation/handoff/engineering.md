@@ -152,6 +152,12 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0100 — 2026-12-22 — Playable-demo priority: status, blockers and shortest route (D-ENG-078)
+`documentation/ENG_PLAYABLE_DEMO_ROUTE_v1.md`. ENG work is re-ordered around the playable demo; generalised systems (G3-G11, N1-N11) are paused. Of the 8 demo steps: 1, 5 and NPC interaction work; 2-3 are placeholder visuals; **4 Tamer Center (no spec), 6 taming (payments off, R-ENG-023), 7 party screen, 8 Warden fairness (starter L2 vs Warden three L7) are blockers.**
+- **For DES:** (1) functional spec for the demo Tamer Center; (2) is the Warden fight winnable by design (levels/leveling path/rewards)? ENG will build a full-loop playthrough test to show it; (3) wording for the objective line and post-battle panel; (4) your town v2 demo package (`town_v2/DEMO_MINIMUM_CHANGES.md`) is the shortest data route; ENG lands it after director approval and draws it with the placeholder art layer first.
+- **For ART:** painted assets are the long pole; the demo can be playable on placeholder art first, painted pieces swap in per phase.
+- **For the director:** choose the demo taming path (ENG recommends B: labelled demo-only switch, no ledger/commission/reward, off by default) and approve the route D1-D6.
+- **Not done:** no new features in this step.
 ### H-ENG-0099 — 2026-12-22 — Town Package v2: ENG technical implementation plan + packaged ZIP verified with the collision cover (D-ENG-077)
 - **Plan:** `documentation/ENG_TOWN_V2_IMPLEMENTATION_PLAN_v1.md` (reuse vs adapt, 96x70 assessment, consistency by checks not generation, rendering per element, collision and sorting, performance options and PROPOSED targets, dependencies, tasks N1-N11, tests). Nothing built against the unapproved map; no data, region size, ownership or gameplay change.
 - **For DES (trial on ART's files, not validation):** my cover derivation gives 153 rectangles vs ART's 160 (ambient NPC tiles/footprints not in the letters): pick one authority and make letters and rectangles agree; only 1 870 of 2 212 walkable letter tiles reach spawn (ART: 0 unreachable inside its frame); gate approach 53 steps (limit 40), Eel Pool 57, Glimmer Hollow 76; saved Tamers on newly blocked tiles need a relocation rule (server change, needs approval).

@@ -48,7 +48,7 @@ Game-ready assets only: separate sprites, tilesets, modular parts and atlases fo
 | F4 | F | Flowers and ground cover: 12 variants | 12 | 1.62 x 1.32 | 1.68 | reusable | 12 | first | vegetation |
 | F5 | F | Rocks and boulders: 8 variants | 8 | 1.72 x 1.5 | 1.35 | reusable | 20 | first | prop sheet |
 | F6 | F | Forest edge and dark canopy backdrop strips | 6 | 6 x 3 | 7.08 | reusable | 14 | first | vegetation |
-| G1 | G | Lamp post (3 states) + banner variants | 5 | 1.67 x 4.69 | 2.57 | reusable | 6 | first | furniture |
+| G1 | G | Lamp post: APPROVED FRONT-FACING dt_lamp, 3 light states by zero-credit recolour (p0_lamp_post REJECTED, DO NOT USE) | 5 | 1.67 x 4.69 | 2.57 | reusable | 6 | first | furniture |
 | G2 | G | Benches (2) and wooden fence kit (post, rail, corner, end) | 9 | 2.0 x 1.0 | 1.18 | reusable | 16 | first | furniture |
 | G3 | G | Planters, flower boxes, hedge boxes, plaza island curbs | 14 | 2.45 x 1.17 | 2.63 | reusable | 18 | first | furniture |
 | G4 | G | Cafe set: tables, chairs, umbrellas, drinks | 8 | 2.2 x 2.4 | 2.77 | reusable | 4 | west | furniture |

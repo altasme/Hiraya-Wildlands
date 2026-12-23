@@ -27,4 +27,9 @@ Director objective (2026-12-22): recreate the reference as faithfully and comple
 - Budget: 67 base / 91 expected / 107 hard-cap credits in eight phases (about 9 would remain of 116). Whole-town PNG about 44.2 MB: streaming is mandatory.
 - Unvalidated: DES `verify_layout.py` (70 rows), encounters, server collision, placement R1-R9, Godot, any painted asset, device memory.
 
+## Revision log
+
+- **v2.1 (H-ART-0169):** DES findings D1-D4 and D6 incorporated: 6-tile west lane (17..22, 46); NPC-05, 06, 09 moved; DES's exact cover (153 rectangles) is authoritative and ART's cover is retired. Open for the director: DQ-1 region size, DQ-2 habitat re-cut, DQ-3 gate approach (limit 56 or east lane), DQ-4 west lane, S1 Scout facing. See `ADAPTATION_REGISTER.md`.
+- **Phase A (H-ART-0168):** Tamer Center hero produced, see `phase_a/`.
+
 Images are in `images/`, data in `data/`, source scripts in this folder (`ref_registry.py`, `town_pkg.py`, `pkg_build.py`, `pkg_data.py`, `pkg_docs.py`).

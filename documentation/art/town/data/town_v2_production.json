@@ -563,7 +563,7 @@
   {
    "id": "G1",
    "phase": "G",
-   "name": "Lamp post (3 states) + banner variants",
+   "name": "Lamp post: APPROVED FRONT-FACING dt_lamp, 3 light states by zero-credit recolour (p0_lamp_post REJECTED, DO NOT USE)",
    "sprites": 5,
    "w_t": 1.67,
    "h_t": 4.69,
@@ -915,5 +915,5 @@
    "ok": null
   }
  ],
- "cover_rects": 160
+ "cover_rects": 161
 }
