@@ -58,3 +58,15 @@ Owner: DES. Baseline: `origin/main` 7535973 (ENG D-ENG-051 merge), CI server, cl
 | Telemetry event list (R-DES-009) | exists in `playtest/vs1_playtest_plan.md` |
 | Acceptance checklist upkeep | done 2026-12-22 |
 **Not done by DES without approval:** brief edits (DR-5/DR-6), loaner data, kit data, any change to Beast, card, economy or progression values.
+
+## D. Town layout and delegation (update 2026-12-23, D-DES-078; supersedes the town-related rows above where they conflict)
+| Decision | Class | Source | State |
+|---|---|---|---|
+| Delegation: ART directs world-art adaptation; DES keeps gameplay rules and authoritative data; ENG keeps code and security; no unapproved credits, no gameplay or economy change | **Director** | D-ART-104/107/108 | in force |
+| Region baseline 96x70, forest/river re-cut, gate-approach limit 56, west lane (ART paints), Scout facing down, Tamer Center entrance (45,50), three ambient NPC moves | **ART decisions under delegation, ordered applied by the director's message of 2026-12-23** (DES keeps the encounter rules and habitat playability call: forest 440, river 442, cave 429 reachable encounter tiles, rules unchanged) | R-ART-064/065, H-ART-0176 | **data applied on the DES branch (09f6844); held from main: server suite 44 failures, all in tests that encode the old layout** |
+| Gate-approach limit 56 and the other path limits | **DES (PROPOSED limits)**, accepted by ART | D-DES-073/075 | recorded, not a director rule |
+| Town Package v2 as visual and composition baseline | **Director** | 2026-12-22 | in force |
+| Tamer Center demo function spec | **DES (PROPOSED)** | `ux/tamer_center_demo_spec.md` | sent to ENG |
+| Demo taming path (R-ENG-023), taming sandbox | **Director** | ENG option B proposed | **awaiting director** |
+| Rejected or superseded | v1 96x64 layout (superseded by v2, kept as archive); T3 town proposal (superseded by Package v2); the three-quarter lamp (rejected by the director, D-ART-105) | | |
+Rule kept: no department's recommendation counts as director approval unless the director delegated that specific decision or ordered it.
