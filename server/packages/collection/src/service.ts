@@ -74,6 +74,7 @@ export class CollectionService {
   /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast, healed to full (director, D-ENG-030). */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
     await this.applyBattle(c, e);
+    await this.spendCapsules(c, e);
     const cap = e.result.captured;
     if (e.result.outcome !== "captured" || !cap) return;
     const sp = this.d.combat.species[cap.speciesId];
@@ -83,6 +84,19 @@ export class CollectionService {
       `INSERT INTO beasts (account_id, species_id, state, level, hp, ap_max, obtained_via, source_battle_id)
        VALUES ($1, $2, 'captured', $3, $4, $5, 'capture', $6) ON CONFLICT (source_battle_id) DO NOTHING`,
       [e.accountId, cap.speciesId, cap.level, statsAt(sp, cap.level).hp, sp.max_ap, e.battleId]);
+  }
+
+  /**
+   * Essence Capsules are consumed one per attempt, whether it works or not (data/items/item_essence_capsule.json). The battle starts with min(owned, 99) and the
+   * engine counts them down; when it ends, the same number leaves the inventory. Found by the D1 run (KI-ENG-079): before this, thrown capsules were never deducted.
+   */
+  private async spendCapsules(c: pg.PoolClient, e: BattleEnded): Promise<void> {
+    if (e.kind !== "wild") return;
+    const row = (await c.query<{ qty: string }>("SELECT qty FROM inventory WHERE account_id = $1 AND item_id = 'item_essence_capsule' FOR UPDATE", [e.accountId])).rows[0];
+    if (!row) return;
+    const started = Math.min(Number(row.qty), 99);
+    const used = Math.max(0, started - Math.max(0, e.state.capsules));
+    if (used > 0) await c.query("UPDATE inventory SET qty = qty - $3 WHERE account_id = $1 AND item_id = $2 AND qty >= $3", [e.accountId, 'item_essence_capsule', used]);
   }
 
   /**
