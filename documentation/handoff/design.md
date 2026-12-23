@@ -440,6 +440,7 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - **Limitations:** none of this is a Godot journey, human playtest or Android run; DES has not rerun the 18-run matrix; Warden investigation open until ENG's trace and 25 % capture run arrive.
 - **ENG next:** deliver the Godot journey and ZIP with the trace and the capture run; note which Part D rows you expect to pass; implement the wild cap (R-ENG-033). DES reviews on delivery.
 - NOT done: Part A and D are empty; D1 acceptance OPEN.
+- Update D-DES-090: capability report `design/DES_CAPABILITY_DEPENDENCY_REPORT.md` added to this handoff; first DES Godot e2e run found stale fixtures (ENG to apply four-line change); no new handoff file.
 
 ### H-DES-0098 — 2026-12-23 — Completion update; demo kit handled by ENG; review of the 18-run D1 matrix (D-DES-088)
 - Changed: starter_kit_spec §9 and the decision register (ENG's demo-only kit file), DES branch copy of `starter_kit.json` restored to v1, dashboard §15, D-DES-088
