@@ -76,6 +76,7 @@
 - Ledger work (ENG-004/005) must follow the `ledger_txn` design in TECHNICAL_ARCHITECTURE §4.2/§8 (D-ENG-006).
 
 #### From DES (written by DES per director rule D-DES-007; ENG may delete a line once acted on)
+- **2026-12-23 (D-DES-100/101/102, H-DES-0108) Answers to H-ENG-0114 and R-ENG-033 and the evidence review: NPC tiles block, interaction reach 1 incl. diagonals (ruling in `v2_distances_and_play_tests.md`; note the gate approach becomes 57 steps vs the 56 PROPOSED limit, director to choose); cap answers in `wild_round_cap_spec.md` 7a; Warden and capsule review in `playtest/d1_godot_evidence_review.md`. Please send the six-attempt command trace and the per-throw capture log.**
 - **2026-12-23 (D-DES-099, H-DES-0107) Recovery integration handoff in `documentation/design/ux/recovery_integration_handoff.md`: prototype now keeps your Party and Potion actions; options A (reuse `RecoverySummary.build`) or B (reuse the screen); no server change. Please pick one. Scout assessment: no change proposed.**
 - **2026-12-23 (D-DES-098, H-DES-0106) `tools/des_check/scout_sight.test.ts`: independent oracle for `inSight` (16 tests, all pass, also in `npx vitest run`). Info only; tell DES if the sight rule changes.**
 - **2026-12-23 (D-DES-097, H-DES-0105) Standalone Tamer Center recovery summary prototype in `client/src/recovery/` (mock service; `source` accepts ApiClient). Not wired; your `tamer_center_screen.gd` untouched. Please decide adopt-layout vs keep yours. Missing decisions listed in D-DES-097. Client suite 261/0.**

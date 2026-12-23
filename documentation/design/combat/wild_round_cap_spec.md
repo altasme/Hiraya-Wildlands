@@ -43,3 +43,13 @@ Pollen Mend stays at 15 % and L5 (director). Reassess only after the cap exists 
 (b) **Confirmed:** the round-30 hint is client-only text (PROPOSED, `ui.hint.round30`); the server only knows the cap (default 40) and the `draw` result.
 (c) **Confirmed:** `battle_settlements.outcome` gets a new migration that allows `draw`; the result protocol gains the value `draw`; ENG chooses the migration shape. No other state, ledger, reward or flag is written on a draw.
 Still not approved: any cap on Warden, NPC Tamer, POI-guard or PvP battles. The wording keys are in `text/prototype_strings_v1.json` (`ui.result.draw`, `ui.hint.round30`, status PROPOSED). ENG may implement now; no further DES input is needed.
+
+## 7a. Explicit answers to ENG's three questions, restated with settlement implications (D-DES-101, 2026-12-23)
+These repeat section 7 so they sit in one place; **DECISIONS** are the DES game-rule answers; nothing here changes an approved value. The wild-only 40-round cap itself was **approved by the director** (D-DES-087); the draw texts are PROPOSED.
+| Q | Answer (DECISION) | Settlement implication |
+|---|---|---|
+| (a) POI wild fight ending in a draw | counts like a flee: the discovery location is **not used up** and can be tried again (Eel Pool is once-only on a win or capture; a draw leaves it available) | no `poi_state` use row; no flag; no reward |
+| (b) the round-30 hint | **client-only** text (PROPOSED `ui.hint.round30`); the server knows only the cap and the `draw` result | none; no protocol field |
+| (c) settlements | `battle_settlements.outcome` allows `draw` (new migration; `0015_battle_settlements.sql` today allows victory, defeat, fled, captured); the result message gains the value `draw` | one settlement row with outcome `draw` and the result JSON; **no** BC, BE, EXP, item, referral or purchase ledger row; capsules thrown stay spent; Beast HP persists as at round 40; no kill record |
+Expected draw behaviour in one line: round 40 ends with no winner, the wild Beast leaves, the player gets nothing and loses nothing beyond what the fight already cost, and returns to the overworld with the standard 2 s quiet window. A kill or a capture in round 40 resolves as victory or captured, not a draw. The cap never applies to Warden, NPC, POI-guard or PvP battles.
+**Tests:** the expected cases are T-CAP40-1 to 9 in section 5 (ENG implements). `tools/des_check/wild_cap_contract.test.ts` (DES) is a contract check that stays **skipped until the migration exists** and then asserts the schema accepts `draw` and rejects an unknown outcome; it proves nothing about the cap until ENG implements it.
