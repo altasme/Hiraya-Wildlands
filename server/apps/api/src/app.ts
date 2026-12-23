@@ -105,7 +105,7 @@ export function createApp(opts: AppOptions): RequestListener {
       }
       case "GET /beasts": {
         const ctx = await auth(req);
-        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId) });
+        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId), demoTaming: collectionSvc().demoTamingEnabled() });
       }
       case "GET /formation":
         return send(res, 200, { formation: await formationSvc().get((await auth(req)).accountId) });
@@ -169,6 +169,12 @@ export function createApp(opts: AppOptions): RequestListener {
       default: {
         const mPurchase = /^GET \/purchases\/([^/]+)$/.exec(route);
         if (mPurchase) return send(res, 200, { purchase: await payments().getPurchase((await auth(req)).accountId, mPurchase[1]!) });
+        const mDemoTame = /^POST \/beasts\/([^/]+)\/demo-tame$/.exec(route);
+        if (mDemoTame) {                               // demo-only taming switch (D-DES-080): server-enforced, off by default; no body is read, nothing the client sends can widen it
+          const ctx = await auth(req);
+          limit(limits.purchase, ctx.accountId);
+          return send(res, 200, { beast: await collectionSvc().demoTame(ctx.accountId, mDemoTame[1]!) });
+        }
         const mPreview = /^GET \/beasts\/([^/]+)\/harvest-preview$/.exec(route);
         if (mPreview) return send(res, 200, { preview: await harvestSvc().preview((await auth(req)).accountId, mPreview[1]!) });
         const mHarvest = /^POST \/beasts\/([^/]+)\/harvest$/.exec(route);

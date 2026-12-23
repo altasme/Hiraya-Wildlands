@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import pg from "pg";
 import { AccountsService } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
-import { CollectionService, FormationService, HarvestService, RecoveryService } from "../../../packages/collection/src/index.ts";
+import { CollectionService, FormationService, HarvestService, RecoveryService, resolveDemoTaming } from "../../../packages/collection/src/index.ts";
 import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadStarterKit, loadWorldData } from "../../../packages/data/src/index.ts";
 import { PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
@@ -59,8 +59,12 @@ if (providerName === "sandbox") {
   console.error(`api: unknown PAYMENT_PROVIDER "${providerName}"`);
   process.exit(1);
 }
+// Demo-only taming switch (D-DES-080): off unless DEMO_TAMING=1 with HIRAYA_ENV=local|demo|test; refuses to start in any other environment (never in production).
+let demoTaming = false;
+try { demoTaming = resolveDemoTaming(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+if (demoTaming) console.warn("api: DEMO TAMING IS ON (demo environment only; no purchase, ledger entry or reward)");
 const server = createServer(createApp({
-  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit }),
+  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit, demoTaming }),
   formation: new FormationService({ pool }),
   recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
   harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1",

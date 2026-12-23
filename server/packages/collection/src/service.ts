@@ -41,8 +41,35 @@ export interface StarterView { speciesId: string; rarity: string; element: strin
 interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[]; recovering?: boolean }
 
 export class CollectionService {
-  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null };
-  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null }) { this.d = d; }
+  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean };
+  /** `demoTaming`: the server's demo-only taming switch (D-DES-080), resolved once at start-up by `resolveDemoTaming`; absent = off. */
+  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean }) { this.d = d; }
+
+  /** Whether the demo taming switch is on (shown to the client so it can offer the button; the server enforces it on every call). */
+  demoTamingEnabled(): boolean { return this.d.demoTaming === true; }
+
+  /**
+   * Demo-only taming (D-DES-080, Option B): an eligible CAPTURED Beast of this account becomes tamed without a purchase. Refused with no state change when the
+   * switch is off, or when the database says payments are live (a production-like deployment, defence in depth). No purchase, no ledger entry, no inventory,
+   * no commission and no reward: one guarded UPDATE. The Beast is labelled `capture_demo`, which is never harvestable (migration 0021). Idempotent by state:
+   * a Beast that is already tamed is refused (409), so a retry cannot do anything twice.
+   */
+  async demoTame(accountId: string, beastId: string): Promise<BeastView> {
+    if (!this.d.demoTaming) throw new CollectionError("demo_taming_disabled", 403, "demo taming is not enabled on this server");
+    if (!UUID.test(beastId)) throw new CollectionError("invalid_request", 400, "send a Beast id");
+    const c = await this.d.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const live = await c.query<{ enabled: boolean }>("SELECT enabled FROM feature_flags WHERE key = 'payments_enabled'");
+      if (live.rows[0]?.enabled === true) throw new CollectionError("demo_taming_disabled", 403, "demo taming is never available while payments are live");
+      const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
+      if (!b) throw new CollectionError("not_found", 404, "no such Beast");
+      if (b.state !== "captured") throw new CollectionError("not_captured", 409, "only a captured Beast can be tamed");
+      await c.query("UPDATE beasts SET state = 'tamed', obtained_via = 'capture_demo', version = version + 1 WHERE id = $1", [beastId]);
+      await c.query("COMMIT");
+      return this.view({ ...b, state: "tamed", obtained_via: "capture_demo" });
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
 
   /** Runs inside the transaction that ends a battle (BattleService.onEnd): a capture creates the `captured` Beast, healed to full (director, D-ENG-030). */
   async onBattleEnd(c: pg.PoolClient, e: BattleEnded): Promise<void> {
