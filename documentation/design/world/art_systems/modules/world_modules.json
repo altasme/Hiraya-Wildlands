@@ -1,0 +1,298 @@
+{
+ "schema": "des_world_modules_v1",
+ "status": "PROPOSED (WAD-3). DES defines spatial and collision behaviour only; ART owns look, size and style; ART's prop sizes and R1-R9 stay in documentation/art/ENVIRONMENT_COMPOSITION_AND_PLACEMENT_STANDARD_v1.md",
+ "modules": [
+  {
+   "id": "mod_building",
+   "name": "Building (painted mass + overhead band)",
+   "class": "landmark",
+   "collision": "whole painted footprint blocked except the 0.5-tile overhead band; the door tile is a walkable forecourt",
+   "layer": "object+overhead",
+   "placement_rules": [
+    "PR-03",
+    "PR-04",
+    "PR-05",
+    "PR-08"
+   ],
+   "note": "decorative unless the director adds a service; the Tamer Center is the only service"
+  },
+  {
+   "id": "mod_landmark",
+   "name": "Landmark (monument, arch, medallion)",
+   "class": "landmark",
+   "collision": "blocked base only; arch pillars only, passage open",
+   "layer": "object",
+   "placement_rules": [
+    "PR-02",
+    "PR-03",
+    "PR-08"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_wall",
+   "name": "Retaining wall",
+   "class": "blocking",
+   "collision": "full painted box blocked",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01",
+    "PR-06"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_fence",
+   "name": "Fence run",
+   "class": "blocking",
+   "collision": "base row (1 tile) blocked",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01",
+    "PR-04",
+    "PR-06"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_planter_hedge",
+   "name": "Planter, bed or hedge",
+   "class": "blocking",
+   "collision": "base row blocked; a 1x2 gap is opened at every door",
+   "layer": "object",
+   "placement_rules": [
+    "PR-04",
+    "PR-06"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_rock",
+   "name": "Rock or boulder",
+   "class": "blocking",
+   "collision": "full painted box blocked",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_planted_island",
+   "name": "Planted plaza island",
+   "class": "blocking",
+   "collision": "full box blocked",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01",
+    "PR-02"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_bench",
+   "name": "Bench",
+   "class": "blocking",
+   "collision": "base row blocked; apron stays clear",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01",
+    "PR-04",
+    "PR-06"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_table_set",
+   "name": "Table set (table, chairs, umbrella)",
+   "class": "blocking",
+   "collision": "base blocked",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01",
+    "PR-06"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_lamp",
+   "name": "Lamp post (approved front-facing lamp only)",
+   "class": "blocking",
+   "collision": "1 tile at the base",
+   "layer": "object",
+   "placement_rules": [
+    "PR-01"
+   ],
+   "note": "ART decision: only dt_lamp_graded.png is approved"
+  },
+  {
+   "id": "mod_banner",
+   "name": "Banner",
+   "class": "decorative",
+   "collision": "none",
+   "layer": "object",
+   "placement_rules": [],
+   "note": ""
+  },
+  {
+   "id": "mod_emblem",
+   "name": "Emblem plaque",
+   "class": "decorative",
+   "collision": "none",
+   "layer": "object",
+   "placement_rules": [],
+   "note": ""
+  },
+  {
+   "id": "mod_stairs",
+   "name": "Stair flight",
+   "class": "connector",
+   "collision": "walkable; no route may depend on elevation (single gameplay elevation)",
+   "layer": "ground",
+   "placement_rules": [
+    "PR-07"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_tree",
+   "name": "Tree",
+   "class": "vegetation",
+   "collision": "trunk tile(s) blocked; crown never blocks",
+   "layer": "object+overhead",
+   "placement_rules": [
+    "PR-01",
+    "PR-09"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_shrub",
+   "name": "Shrub mass",
+   "class": "vegetation",
+   "collision": "blocked only where the map letter is T",
+   "layer": "object",
+   "placement_rules": [
+    "PR-09"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_flower_patch",
+   "name": "Flower patch",
+   "class": "decorative",
+   "collision": "none",
+   "layer": "ground-decal",
+   "placement_rules": [
+    "PR-09"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_water_feature",
+   "name": "Water, waterfall",
+   "class": "terrain",
+   "collision": "water tiles blocked; the bridge is the only crossing",
+   "layer": "ground",
+   "placement_rules": [
+    "PR-10"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_path",
+   "name": "Path / road",
+   "class": "terrain",
+   "collision": "walkable",
+   "layer": "ground",
+   "placement_rules": [
+    "PR-07"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_paving",
+   "name": "Paving / plaza",
+   "class": "terrain",
+   "collision": "walkable",
+   "layer": "ground",
+   "placement_rules": [
+    "PR-07"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mod_ambient_npc",
+   "name": "Ambient NPC placeholder (no function)",
+   "class": "blocking",
+   "collision": "its tile may be blocked in the art layer only; never on a bridge deck, a door approach or the only lane of a path",
+   "layer": "object",
+   "placement_rules": [
+    "PR-11"
+   ],
+   "note": "no dialogue, challenge or service"
+  }
+ ],
+ "placement_rules": [
+  {
+   "id": "PR-01",
+   "text": "A blocking footprint never stands on a traversal path, entrance, interaction tile or focal clear zone.",
+   "check": "N1-N3, F1, P1, G6, G11, G12"
+  },
+  {
+   "id": "PR-02",
+   "text": "One primary focal point per space; its clear zone holds no blocking footprint.",
+   "check": "F1 (reachability); clear radius is ART-validated (R1-R9)"
+  },
+  {
+   "id": "PR-03",
+   "text": "Every landmark and building registry entry has a footprint or tile box inside the map.",
+   "check": "G4, G5"
+  },
+  {
+   "id": "PR-04",
+   "text": "Every door has a walkable, reachable interaction tile (forecourt) outside the footprint.",
+   "check": "G6"
+  },
+  {
+   "id": "PR-05",
+   "text": "Footprints of two buildings never overlap; every building footprint blocks at least one tile in the map.",
+   "check": "G5, G7"
+  },
+  {
+   "id": "PR-06",
+   "text": "Blocking props keep a minimum gap so no 1-tile pocket is created.",
+   "check": "N2 (no unreachable ground), G12"
+  },
+  {
+   "id": "PR-07",
+   "text": "Connectors, paths and paving are ordinary walkable ground; no route depends on elevation.",
+   "check": "N2, P1"
+  },
+  {
+   "id": "PR-08",
+   "text": "Sorting origin lies inside the element's tile box (bottom centre of the footprint base).",
+   "check": "G8"
+  },
+  {
+   "id": "PR-09",
+   "text": "Vegetation of a biome stays in its biome zone (ground letters f, r, c belong to their habitat).",
+   "check": "V1; habitat walkable share >= 70% forest, >= 60% river"
+  },
+  {
+   "id": "PR-10",
+   "text": "Water never reaches a bridge deck; the bridge lies outside all encounter spaces.",
+   "check": "E4, N3"
+  },
+  {
+   "id": "PR-11",
+   "text": "An ambient NPC tile never blocks a door approach, the bridge or the last lane of a path.",
+   "check": "G9-G12"
+  },
+  {
+   "id": "PR-12",
+   "text": "No encounter tile inside a safe space (hub or town frame); spawn and services lie outside encounter spaces.",
+   "check": "E1-E3"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Handoff — Game Design
 
 ## 1. Current state
-- Working on: Town Package v2 adaptation package delivered (D-DES-075, H-DES-0085), awaiting director decisions DQ-1…4 and S1; nothing applied. Earlier: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
+- Working on: World Art Design Systems delivered (D-DES-077, H-DES-0087). Before that: Town Package v2 adaptation package delivered (D-DES-075, H-DES-0085), awaiting director decisions DQ-1…4 and S1; nothing applied. Earlier: nothing in progress; DES-001 … DES-007 and DES-009 (region design, habitats) done; all balance numbers from the DES prototype sim only
 - Ready for others: `data/beasts/` (8) + `data/combat/params.json` + `progression.md` + `balance/` (proto_sim.py, report.md); `data/elements/attack_table.json` + `documentation/design/elements.md`; `data/economy|skus|items/` + `economy_config.md`; `data/cards|statuses/` + `cards.md`; roster, 8 briefs, art counts, combat rules, question log. `data/habitats/` (3) + `documentation/design/world/vs1_region.md`; `npm run validate:data`: 54 files, 0 errors, 5 intended warnings
 - Blocked by: client answers (Q-C1 elements, Q-E1/E2, Q-R1..R4, Q-W1, Q-B4, Q-C2). Nothing blocks on ENG for the next task, except ENG-009 (balance sim) for verification in DES-007
 - Director decisions pending (`progression_decision_summary.md` §C): L30 target (KI-DES-015), challenger/determinism (KI-DES-016), fight length (KI-DES-017), round-40 candidate (KI-DES-012), BC anti-farming structure (KI-DES-018). Next task: DES-008 phase 2 (needs ENG schemas R-DES-006/007/008) or the desk test (playtest plan §9); client answers are the main blocker once ENG schemas exist. Decisions now pending also: KI-DES-019/020/021 (cave range, party cap, challenger sensitivity). Done: DES-009 (BC structure approved, D-DES-014; DES-008 phase 2 data waits for R-DES-007). Previously: DES-008 phase 2 (data) after approval, then DES-009 with the challenger definition (summary §D). Previous next task: DES-008 (BC economy: rewards, capsule/potion prices, faucet/sink sheet), then DES-009 (VS-1 region; must create habitat IDs `hab_dense_forest`, `hab_river_lake`, `hab_cave`; ENG needs POI/NPC/region schemas first). Director decision wanted: stalemate rule (KI-DES-012)
@@ -366,6 +366,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0087 — 2026-12-23 — World Art Design Systems (D-DES-077)
+- Changed: new `design/world/art_systems/` (spec, composition schema and 2 instances, modules/placement rules, registry + builder, brief generator + 5 briefs, `des_world_check.py`, `check_all.sh`, biome library); D-DES-077; From-DES lines
+- Evidence: `check_all.sh` 85/85 (approved layout incl. region data and exact cover) and 324/324 (town v2 with draft cover); validator fails on ART v2.0 map (342 unreachable tiles, 53-step gate); `validate:data` unchanged
+- NOT done: nothing applied to data; no ENG schema/CI hook; no second region; no check of painted assets, Godot sorting or performance; M1-M7 still awaiting approval
+- Next: ART uses the briefs and registry; ENG decides whether to adopt the schema
+
 ### H-DES-0086 — 2026-12-22 — Playable-demo minimum changes for the town (D-DES-076)
 - Changed: new `design/world/town_v2/DEMO_MINIMUM_CHANGES.md`; D-DES-076
 - Evidence: derived from the verified package (BFS reachability, `checkStep` 26 548 pairs); content gate untouched
