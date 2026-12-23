@@ -40,6 +40,7 @@ var _hud: Label
 var _overlay_on := false
 var _over_on := true
 var _hud_on := true
+var _view_17x9 := false
 var _frame_ms := 0.0
 var _tile := 64.0
 var _origin := Vector2.ZERO
@@ -190,6 +191,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		KEY_C: _overlay_on = not _overlay_on
 		KEY_O: _over_on = not _over_on
 		KEY_H: _hud_on = not _hud_on
+		KEY_V: _view_17x9 = not _view_17x9                     # ART's review view: 17 x 9 tiles visible
 
 func _held() -> String:
 	for key in KEYS:
@@ -208,7 +210,7 @@ func _process(dt: float) -> void:
 			cell = to
 			_next_step_ms = now + STEP_MS
 	art.tamer_update(cell, now)
-	_tile = clampf(roundf(size.y / 11.25), 40.0, 160.0)
+	_tile = clampf(floorf(minf(size.x / 17.0, size.y / 9.0)), 24.0, 160.0) if _view_17x9 else clampf(roundf(size.y / 11.25), 40.0, 160.0)
 	var s := _tile / T
 	var fp := art.tamer_pos()
 	_origin = (fp + Vector2(0.5, 0.5)) * T - size * 0.5 / s
@@ -219,7 +221,7 @@ func _process(dt: float) -> void:
 		if l is _Layer:
 			l.queue_redraw()
 	_hud.visible = _hud_on
-	_hud.text = "TAMER CENTER TEST SCENE (review, not the game)   tile %d,%d   %d fps  %.1f ms  tex %.0f MB  draws %d\n%s" % [cell.x, cell.y, Engine.get_frames_per_second(), _frame_ms, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), "Arrows/WASD walk   C collision   O overhead layer   H hide this text"]
+	_hud.text = "TAMER CENTER TEST SCENE (review, not the game)   tile %d,%d   %d fps  %.1f ms  tex %.0f MB  draws %d\n%s" % [cell.x, cell.y, Engine.get_frames_per_second(), _frame_ms, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), "Arrows/WASD walk   C collision   O overhead layer   V 17x9 view   H hide this text"]
 
 func _to_screen(world_px: Vector2) -> Vector2:
 	return (world_px - _origin) * (_tile / T)
