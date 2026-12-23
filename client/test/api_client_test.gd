@@ -112,3 +112,35 @@ func test_add_to_party_and_free_starter_send_only_the_ids() -> void:
 	assert_str(calls[0].body).is_equal('{"beastId":"b1"}')
 	assert_str(calls[1].url).ends_with("/starters/claim")
 	assert_str(calls[1].body).is_equal('{"speciesId":"beast_ph_01"}')
+
+## Two requests meet the expired access token at the same time: ONE refresh is sent, both retry with the new tokens, nobody is signed out (a second use of the
+## old refresh token would make the server revoke every session of the account).
+func test_concurrent_expired_requests_share_one_refresh() -> void:
+	var c := ApiClient.new()
+	c.base_url = "http://test/api"
+	auto_free(c)
+	var refreshes := [0]
+	var ended := [0]
+	c.transport = func(_m: String, url: String, headers: PackedStringArray, _b: String) -> Dictionary:
+		await get_tree().process_frame                  # a real request takes time: this is what lets two requests overlap
+		if url.ends_with("/auth/refresh"):
+			refreshes[0] += 1
+			if refreshes[0] > 1:
+				return {"status": 401, "text": '{"error":{"code":"invalid_refresh_token","message":"sign in again"}}'}
+			return {"status": 200, "text": '{"accessToken":"NEW","refreshToken":"R2","accessExpiresIn":900}'}
+		if "authorization: Bearer OLD" in headers:
+			return {"status": 401, "text": '{"error":{"code":"unauthorized","message":"expired"}}'}
+		return {"status": 200, "text": '{"beasts":[]}'}
+	c.session_expired.connect(func() -> void: ended[0] += 1)
+	c.set_tokens({"accessToken": "OLD", "refreshToken": "R1"})
+	var results: Array = []
+	var run := func() -> void: results.append(await c.beasts())
+	run.call()
+	run.call()
+	for i in 20:
+		await get_tree().process_frame
+	assert_int(results.size()).is_equal(2)
+	assert_bool(results[0].ok and results[1].ok).is_true()
+	assert_int(refreshes[0]).is_equal(1)
+	assert_int(ended[0]).is_equal(0)
+	assert_str(c.refresh_token).is_equal("R2")

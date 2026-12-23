@@ -136,24 +136,36 @@ func equip_cards(beast_id: String, card_ids: Array) -> Dictionary:
 	return await _call("PUT", "/beasts/%s/cards" % beast_id, {"cards": card_ids}, true)
 
 ## Exchanges the refresh token for a new pair. Returns true on success.
+## One refresh at a time. Refresh tokens rotate and the server revokes every session when an old one is presented again, so two requests that both met an
+## expired access token must share ONE refresh instead of each sending the same refresh token (found by the D1 journey driver at the 15 minute mark).
+var _refreshing := false
+signal _refresh_finished(ok: bool)
+
 func refresh() -> bool:
 	if refresh_token == "":
 		return false
+	if _refreshing:
+		return await _refresh_finished
+	_refreshing = true
+	var ok := false
 	var r := await _call("POST", "/auth/refresh", {"refreshToken": refresh_token}, false)
 	if r.ok:
 		set_tokens(r.data)
-		return true
-	if r.status == 401:
+		ok = true
+	elif r.status == 401:
 		clear_tokens()
 		session_expired.emit()
-	return false
+	_refreshing = false
+	_refresh_finished.emit(ok)
+	return ok
 
 # --- internals -------------------------------------------------------------
 
 func _call(method: String, path: String, body: Variant, auth: bool) -> Dictionary:
+	var used := access_token
 	var r := await _send(method, path, body, auth)
 	if auth and r.status == 401 and refresh_token != "":
-		if await refresh():
+		if access_token != used or await refresh():            # another request already refreshed the tokens: just retry with them
 			r = await _send(method, path, body, auth)
 		else:
 			session_expired.emit()

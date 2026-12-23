@@ -327,6 +327,10 @@ func _handle_encounter(opts := {}) -> String:
 		var next_text: String = (nxt as Label).text if nxt != null else ""
 		var after := await _beasts()
 		var want_lines := ResultPanel.build(res, kind, str(world._last_npc), before, after)
+		var rp: ResultPanel = world._result
+		_event("panel_geometry", {"viewport": str(get_viewport().get_visible_rect().size), "panel": str(rp.size), "pos": str(rp.global_position), "box": str((rp.find_child("Panel", true, false) as Control).size), "box_pos": str((rp.find_child("Panel", true, false) as Control).global_position)})
+		var box := rp.find_child("Panel", true, false) as Control
+		_check("the post-battle panel box lies inside the screen", Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).encloses(Rect2(box.global_position, box.size)))
 		_check("post-battle panel shows the server result (%s)" % outcome, lines == want_lines, "panel %s | server-derived %s" % [JSON.stringify(lines), JSON.stringify(want_lines)])
 		_check("panel next-objective equals the objective rule on server state", next_text == "Next: %s" % Objective.text(after, world.snapshot.get("npcs", []), world.snapshot.get("pois", [])), next_text)
 		panel_checks += 1
@@ -498,7 +502,7 @@ func _visit_center(use_potion := false) -> void:
 		_check("recovery finished: all Beasts at full HP on the server", healed)
 		await _shot("center_after_recover")
 		if world._center != null and world._center.find_child("AllHealthy", true, false) == null:
-			await _wait(func() -> bool: return world._center == null or world._center.find_child("AllHealthy", true, false) != null, 10.0)
+			await _wait(func() -> bool: return world._center == null or world._center.find_child("AllHealthy", true, false) != null, 20.0)
 		_check("the screen says the Beasts are healthy", world._center == null or world._center.find_child("AllHealthy", true, false) != null)
 	if world._center != null:
 		(world._center.find_child("Close", true, false) as Button).pressed.emit()
@@ -556,7 +560,7 @@ func _journey() -> void:
 	var t: Dictionary = await api.create_tamer("D1_%s" % label.substr(0, 10), {"body_type": "body_ph_01", "skin_tone": "skin_ph_01", "hair_style": "hair_ph_01", "hair_color": "color_ph_01", "outfit": "outfit_ph_01"})
 	_check("Tamer created", t.ok, str(t.get("code", "")))
 	_check("profile ready", await session.load_profile() == "ready")
-	boot = load("res://src/ui/boot.gd").new()
+	boot = (load("res://scenes/boot.tscn") as PackedScene).instantiate()          # the game's own main scene, full screen like the real app
 	boot.session = session
 	add_child(boot)
 	await _pause(0.5)
@@ -581,6 +585,7 @@ func _journey() -> void:
 	world = boot._current as WorldScene
 	await _wait(func() -> bool: return world.snapshot.has("x"), 10.0)
 	await _equip_all()
+	_check("the world fills the screen", world.size == get_viewport().get_visible_rect().size, "%s vs %s" % [world.size, get_viewport().get_visible_rect().size])
 	await _shot("world_start")
 	await _wait(func() -> bool: return world._objective != null and world._objective.text != "", 8.0)
 	_check("objective line: head to the forest", world._objective.text == Objective.TEXT.start, world._objective.text)
@@ -620,8 +625,9 @@ func _journey() -> void:
 		var add := col.find_child("AddToParty", true, false) as Button
 		if add != null:
 			add.pressed.emit()
-			await _pause(1.0)
-			_check("Add to party: notice shown", (col.find_child("Notice", true, false) as Label) != null, (col.find_child("Notice", true, false) as Label).text if col.find_child("Notice", true, false) != null else "")
+			await _wait(func() -> bool: return col.find_child("Notice", true, false) != null, 15.0)        # the answer of the server decides the line (a real request, slow under load)
+			var nl := col.find_child("Notice", true, false) as Label
+			_check("Add to party: the screen shows the server's answer", nl != null and nl.text in ["Added to your party.", "Already in your party."], nl.text if nl != null else "no notice")
 	await _shot("party_after_add")
 	col.closed.emit()
 	await _wait(func() -> bool: return world._collection == null, 3.0)

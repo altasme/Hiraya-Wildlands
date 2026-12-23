@@ -63,7 +63,7 @@ fi
 rc=0
 (cd "$ROOT/client" && HIRAYA_D1_MODE="$MODE" HIRAYA_D1_LABEL="$LABEL" HIRAYA_D1_STARTER="${STARTER:-}" HIRAYA_D1_NEG="${NEG:-}" HIRAYA_D1_PERM="${PERM:-}" \
   HIRAYA_D1_EMAIL="$EMAIL" HIRAYA_D1_PASSWORD="$PW" HIRAYA_D1_DATA="$ROOT/data" HIRAYA_D1_OUT="$OUT" HIRAYA_API_URL="$API" HIRAYA_WS_URL="ws://127.0.0.1:$WS_PORT/ws" \
-  timeout "${RUN_TIMEOUT:-7200}" xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --path . --rendering-driver opengl3 --resolution 1280x720 res://scenes/d1_journey.tscn 2>&1 | grep -E "^J |SCRIPT ERROR|ERROR:" > "$OUT/godot.log") || rc=$?
+  timeout "${RUN_TIMEOUT:-7200}" xvfb-run -a -s "-screen 0 1920x1080x24" "$GODOT" --path . --rendering-driver opengl3 --resolution 1920x1080 res://scenes/d1_journey.tscn 2>&1 | grep -E "^J |SCRIPT ERROR|ERROR:" > "$OUT/godot.log") || rc=$?
 # server-side state after the run (what the database says, to compare with what the client showed)
 {
   echo "== item grants (the starter kit, one record per item) =="; psql "$DBURL" -Atc "select grant_id, item_id, qty from item_grants order by item_id" || true

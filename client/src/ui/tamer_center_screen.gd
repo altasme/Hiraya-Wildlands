@@ -67,7 +67,7 @@ func _process(dt: float) -> void:
 	_tick += dt
 	if _tick < 1.0:
 		return
-	_tick = 0.0
+	_tick -= 1.0                                  # keep the overshoot: at a low frame rate the countdown must not run slower than the server's clock
 	var any := false                              # a running timer: count down locally, ask the server when one reaches zero
 	var due := false
 	for b: Dictionary in center.get("beasts", []):
