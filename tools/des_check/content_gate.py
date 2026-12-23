@@ -2,9 +2,10 @@
 """DES content gate (D-DES-092): verifies the VS-1 content package in data/ against the approved gate and internal consistency.
 Stdlib only, read-only. Usage: python3 -B -I tools/des_check/content_gate.py [repo_root]   Exit 1 on any FAIL.
 Level of proof: DATA ONLY (defined). It does not show the content works in the running game."""
-import json, os, sys
+import hashlib, json, os, sys
 from collections import deque
-root = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+args = [a for a in sys.argv[1:] if not a.startswith("--")]; UPDATE = "--update-snapshot" in sys.argv
+root = args[0] if args else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 D = lambda *p: os.path.join(root, "data", *p)
 def load(d): return {json.load(open(os.path.join(D(d), f)))["id"]: json.load(open(os.path.join(D(d), f))) for f in sorted(os.listdir(D(d))) if f.endswith(".json")}
 beasts, cards, npcs, pois, habs, regions = (load(x) for x in ("beasts", "cards", "npcs", "pois", "habitats", "regions"))
@@ -89,4 +90,24 @@ if os.path.exists(dk):
     k2 = json.load(open(dk)); q2 = {i["item_id"]: i["qty"] for i in k2["items"]}
     chk(q2 == {"item_essence_capsule": 5, "item_healing_potion": 1} and k2["grant_id"] != kit["grant_id"], "demo starter kit separate: 5 capsules + 1 potion, own grant id")
 else: print("  note: no data/economy/starter_kit_demo.json on this branch (demo kit lives on main)")
+# approved-values lock: gameplay values may change only by a deliberate, recorded act (no silent drift)
+def canon(o):
+    if isinstance(o, dict): return {k: canon(v) for k, v in sorted(o.items()) if k not in ("comment", "description", "art")}
+    if isinstance(o, list): return [canon(v) for v in o]
+    return o
+snap = {}
+for sub in ("beasts", "cards", "npcs", "pois", "habitats", "combat", "economy", "items", "elements", "statuses"):
+    d = D(sub)
+    if not os.path.isdir(d): continue
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"): snap[f"{sub}/{f}"] = hashlib.sha256(json.dumps(canon(json.load(open(os.path.join(d, f)))), sort_keys=True).encode()).hexdigest()[:16]
+snapfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "approved_values.json")
+if UPDATE:
+    json.dump({"comment": "Hash of each gameplay data file (comments, descriptions and art ids ignored). Update ONLY with an approved change: python3 -B -I tools/des_check/content_gate.py --update-snapshot, and record the decision (D-DES-nnn).", "files": snap}, open(snapfile, "w"), indent=1); print("snapshot updated:", len(snap), "files")
+else:
+    ref = json.load(open(snapfile))["files"]
+    changed = sorted(k for k in snap if k in ref and snap[k] != ref[k]); added = sorted(set(snap) - set(ref)); gone = sorted(set(ref) - set(snap))
+    chk(not changed, f"approved gameplay values unchanged since the snapshot (changed: {changed})")
+    chk(not gone, f"no approved data file removed (removed: {gone})")
+    if added: print("  note: files not in the snapshot yet (new content, update the snapshot when approved):", added)
 print(f"content_gate: {n} checks, {len(fails)} failed (DATA level only)"); sys.exit(1 if fails else 0)
