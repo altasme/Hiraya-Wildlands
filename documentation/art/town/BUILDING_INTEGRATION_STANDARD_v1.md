@@ -30,6 +30,29 @@ Offsets of layers 2 to 6 relative to the base top-left are in `phase_a/integrati
 ## Godot test scene spec for ENG (R-ART-063; ART cannot build or import in Godot here)
 Scene `town_test` on the E1 ground: 1) ground TileMap; 2) three ground decal Sprite2Ds below the Y-sort node (`__flank`, `__sidefringe`, `__shadow`) and one `__glow` with additive or screen blend; 3) Y-sort node holding `__base_graded` (sort origin = bottom centre of the base, (45.5, 50.0) tiles), `__fringe` (sort origin base + 1 px), lamps `town_lamp__on` (never mirrored) at tiles (39.0,52.6) and (52.3,52.7), the player; 4) `__over` above the Y-sort node. Draw scale 0.6395 for 64 logical px per tile. Offsets: `phase_a/integration_offsets.json`. Collision comes from the server cover, not the art.
 
+## ENG acceptance checklist (director order 2026-12-23: show it running in Godot, not a composite)
+Assets are now in `client/assets/world/town/` (validate_assets: 0 errors); ENG creates the `.import` files and the scene.
+Layer files (px; every offset is the layer's top-left relative to the base top-left, in sprite px; draw scale 0.6395 for 64 logical px per tile):
+| Layer | File | Size | Offset |
+|---|---|---|---|
+| flank AO | `town_tamer_center__flank` | 1491x871 | (-60, 0) |
+| side fringe | `town_tamer_center__sidefringe` | 1491x871 | (-60, 0) |
+| shadow | `town_tamer_center__shadow` | 1551x190 | (-90, 771) |
+| glow (additive or screen) | `town_tamer_center__glow` | 1551x140 | (-90, 846) |
+| base | `town_tamer_center__base_graded` | 1371x871 | (0, 0), sort origin bottom centre (685.5, 871) = tile (45.5, 50.0) |
+| fringe | `town_tamer_center__fringe` | 1371x90 | (0, 816), sorts just after the base |
+| overhead | `town_tamer_center__over` | 1371x871 (only the top 50 px band is opaque; ENG may trim) | (0, 0), above characters |
+Base top-left tile (38.65, 41.3). Lamps: `town_lamp__on` (215x594, base centre x=61, bottom y=591), drawn about 3.0 tiles tall (ESTIMATE from the preview, ENG may tune against the Tamer), never mirrored, at tiles (39.0, 52.6) and (52.3, 52.7), sort origin at the base; `__off` and `__bright` for day and night states.
+The scene passes review when ALL of these are shown in a running Godot build (screenshot at 17x9, plus a short capture of walking behind, in front of and past the building):
+1. Layer stack and Y-sort correct: the Tamer walks in front of the planters and stairs, behind the overhead band when north of the door line.
+2. Scale: Tamer to door and planters matches the Pillow reference.
+3. Collision from the server cover blocks the building body and leaves the apron and stairs approach walkable; the entrance tile aligns with the door (DES AD-19: entrance at (45,50) is pending; if still (46,50) report the 1-tile offset in the screenshot).
+4. Paving reaches the foundation, no grass plinth, kerbs thin with organic edges.
+5. Shadows and glow visible and not clipped to rectangles.
+6. Both lamps are `dt_lamp_graded` derivatives, unmirrored.
+7. Frame time and texture memory of the 12 layers noted (about 2.2 MB PNG).
+If anything prevents the intended result, ENG returns a proposed alternative that preserves the visual intent; nothing is silently simplified or removed.
+
 ## Evidence
 `integration/before_17x9.png` and `after_17x9.png` (gameplay view), `before_wide.png` and `after_wide.png`. Same ground, same sprite, same Tamer placeholder and lamps. Pillow composites, not Godot.
 
