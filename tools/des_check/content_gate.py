@@ -76,6 +76,11 @@ while q:
 near = lambda t: min((seen[(t[0] + dx, t[1] + dy)] for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)) if (t[0] + dx, t[1] + dy) in seen), default=None)
 for what, t in [*[(k, tuple(v["pos"])) for k, v in npcs.items()], *[(k, tuple(v["pos"])) for k, v in pois.items()]]:
     d = near(t); chk(d is not None, f"{what} reachable from spawn (gate open); steps {d}")
+# mandatory-path limits (approved 2026-12-23, D-DES-103): NPC tiles are obstacles; Warden reachability limit 58 steps (was PROPOSED 56)
+chk(seen.get((47, 25)) == 57, f"spawn to the tile north of the Warden (47,25) is 57 steps with NPC tiles as obstacles (found {seen.get((47, 25))})")
+chk(seen.get((47, 25), 99) <= 58, "Warden reachability within the approved 58-step limit")
+chk(seen.get((28, 52)) == 25 and seen.get((28, 52), 99) <= 30, "Scout approach tile (28,52) is 25 steps, within the 30-step limit")
+chk(seen.get((45, 50)) == 4 and seen.get((62, 55)) == 18 and seen.get((66, 55)) == 22, "Tamer Center entrance 4, bridge west 18, bridge east 22 steps")
 for hab in habs:
     tiles = [t for t, h in zone.items() if h == hab and t in seen]; chk(len(tiles) > 100, f"{hab} has reachable encounter tiles ({len(tiles)})")
     print(f"  {hab}: nearest encounter tile {min(seen[t] for t in tiles)} steps, {len(tiles)} reachable tiles")

@@ -52,3 +52,6 @@ No revised map, no new footprints, no data or collision writes, no changes to an
 
 ## 7. Evidence
 `verify_layout.py` run on the current approved tile map: all 22 checks pass (spawn, anchors, reachability, mandatory paths, zone compatibility, walkable shares, collision cover); output reproduced by `python3 -B -I documentation/design/world/tilemap/verify_layout.py documentation/design/world/tilemap/region_ph_01_tilemap_v1.txt .`.
+
+## Update 2026-12-23 (D-DES-103): navigation limits under the NPC occupancy rule
+The director approved (2026-12-23): the Warden reachability limit rises from the PROPOSED 56 to **58 steps** (**APPROVED**). Canonical NPC positions and route targets are unchanged; layout data is unchanged. With gameplay NPC tiles as obstacles (ruling R-NPC) the measured values on layout v2 are: Tamer Center entrance (45,50) 4; Cave Gate approach (47,25), the tile north of the Warden, **57** (limit 58); Scout approach tile (28,52) 25 (limit 30); bridge west end (62,55) 18 and east end (66,55) 22 (limits 35 and 47). The older package entry that targets the Scout's own tile (28,51) must become the approach tile (28,52). The table in section 3 above is the older measurement on the previous layout and is kept for history.
