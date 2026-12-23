@@ -28,7 +28,9 @@ Reading: at the recommended level the average formation wins half the time and *
 ## 5. Conditions that make it fair (all must hold in the build)
 1. A taming path exists for the demo (director). 2. The party screen and add-to-party exist (ENG D2). 3. Beasts recover at the Tamer Center (spec delivered, ENG D3). 4. The objective line tells the player to build three Beasts (strings `ui.objective.party`) and the Warden dialogue states the level (H10). 5. A lost Warden fight loses nothing and can be retried.
 
-## 6. Acceptance test for the demonstration (for ENG D1; DES wrote it, ENG builds it)
+## 6. Acceptance test for the demonstration (authoritative per director 2026-12-23; ENG D1 builds it; this is a specification, not evidence)
+Director's required progression: (1) new account gets the free starter; (2) guided first encounter completed; (3) first six wild encounters use the early band; (4) starter developed, two more Beasts captured; (5) all three tamed through the approved demo path (R-ENG-023 Option B) and levelled by field use; (6) team level 7 or above; (7) recovery at the Tamer Center; (8) Scout defeated, Warden challenged; (9) Warden defeated within three attempts, gate opened, Glimmer Hollow reached. Record encounters and in-game minutes. Run the negative cases. Do not change Warden L7 data or the economy to force a pass.
+
 Scripted server-level playthrough with the real data, seeded: new account, free starter, guided fight (wins), early band (first six wild encounters L2–3), fight forest encounters until one Beast is L5, capture two wild Beasts and tame them through the demo path, level them by fielding them, reach team level 7 (all three at L7 or above), recover at the Tamer Center, defeat the Scout, then challenge the Warden with the best formation. Pass: Warden defeated within 3 attempts, the gate opens, the Hollow is reachable (route walk). Negative cases: one Beast at L10 cannot win; the same team at L5 loses. Report the encounters and in-game minutes used. Separate human playtest still required.
 
 ## 7. If the proof fails
@@ -39,6 +41,6 @@ DES owns the fix (candidate levers, none applied): Warden level 6 (50 % at team 
 |---|---|---|
 | Win rates by level | simulation, real engine | **tested** (reproduced 2026-12-23) |
 | Path to L7 in encounters | simulation (single Beast) plus interpolation | **partly tested** |
-| Three-Beast party reachable in the build | needs taming path and party screen | **blocked** (director, ENG) |
+| Three-Beast party reachable in the build | needs demo taming switch (**approved**, ENG to build) and party screen | **blocked on ENG** |
 | Full-loop playthrough in the build | ENG D1 | **not built** |
 | Human first-attempt rate | playtest | **not run** |
