@@ -249,3 +249,19 @@ func test_the_notice_is_shown_over_the_world_and_closes_with_ok() -> void:
 	(w.find_child("NoticeOk", true, false) as Button).pressed.emit()
 	await _settle()
 	assert_object(w.find_child("Notice", true, false)).is_null()
+
+func test_the_starter_notice_sits_at_the_bottom_centre_clear_of_the_tamer_and_the_painted_sign() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	w.show_notice("Your starter Beast is ready. Starter kit: 5 Essence Capsules and 1 Healing Potion.")
+	await _settle()
+	var panel := w.find_child("Notice", true, false) as PanelContainer
+	assert_float(panel.anchor_top).is_equal(1.0)                              # anchored to the bottom edge, not the top where the Tamer Center sign is drawn
+	assert_float(panel.anchor_left).is_equal(0.5)                             # centred horizontally, away from the right-hand buttons and the left-hand status line
+	assert_float(panel.offset_bottom).is_less(0.0)                            # lifted off the very bottom, above the status line
+
+func test_the_placeholder_tag_is_hidden_for_players() -> void:
+	var a := _world()
+	var w: WorldScene = a[0]
+	await _settle()
+	assert_bool((w.find_child("PlaceholderTag", true, false) as Label).visible).is_false()

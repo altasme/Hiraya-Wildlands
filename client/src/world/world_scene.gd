@@ -145,9 +145,10 @@ func _build() -> void:
 	_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_status.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	frame.add_child(_status)
-	var tag := Label.new()                         # top left: honest note that the art is placeholder
+	var tag := Label.new()                         # top left: a review-only note that the art is placeholder; players of a playtest build do not see it (director, 2026-12-23)
 	tag.text = "PLACEHOLDER WORLD (PH_ art)"
 	tag.name = "PlaceholderTag"
+	tag.visible = OS.get_cmdline_user_args().has("--placeholder-tag")
 	tag.add_theme_font_size_override("font_size", ui.small_px())
 	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	tag.add_theme_constant_override("outline_size", 5)
@@ -156,7 +157,7 @@ func _build() -> void:
 	_objective.name = "Objective"
 	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_objective.custom_minimum_size = Vector2(minf(620.0, vs.x * 0.5), 0)
-	_objective.position = Vector2(0, ui.small_px() + 12)
+	_objective.position = Vector2(0, (ui.small_px() + 12) if tag.visible else 0)
 	_objective.add_theme_font_size_override("font_size", ui.small_px() + 2)
 	_objective.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_objective.add_theme_constant_override("outline_size", 6)
@@ -249,9 +250,10 @@ func _walk_tick() -> void:
 func show_notice(text: String) -> void:
 	var panel := PanelContainer.new()
 	panel.name = "Notice"
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)       # top centre: it must not cover the Tamer in the middle of the window
-	panel.offset_top = 72.0
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)    # bottom centre: clear of the Tamer, the painted Tamer Center sign at the top, the objective line, the buttons at the right and the status line
+	panel.offset_bottom = -72.0
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
@@ -259,7 +261,7 @@ func show_notice(text: String) -> void:
 	l.name = "NoticeText"
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(minf(520.0, get_viewport().get_visible_rect().size.x - 64.0), 0)
+	l.custom_minimum_size = Vector2(minf(520.0, get_viewport().get_visible_rect().size.x * 0.4), 0)
 	l.add_theme_font_size_override("font_size", ui.text_px())
 	box.add_child(l)
 	var ok := Button.new()
