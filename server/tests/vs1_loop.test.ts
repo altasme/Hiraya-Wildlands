@@ -56,7 +56,7 @@ describeDb("VS-1 gameplay loop, payments off", () => {
     let x = (await world.position(a)).x, dir = 1;
     for (let i = 0; i < max; i++) {
       clock += 300;
-      if (x + dir > 38 || x + dir < 11) dir = -dir;
+      if (x + dir > 16 || x + dir < 11) dir = -dir;
       const r = await world.step(a, x + dir, 46);
       if (r.type === "encounter") return r;
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);

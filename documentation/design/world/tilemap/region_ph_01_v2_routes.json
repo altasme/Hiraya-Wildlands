@@ -1,0 +1,140 @@
+{
+ "comment": "Verified shortest 4-directional routes from spawn (48,51) on the v2 layout (D-DES-078). Moves U=y-1, D=y+1, L=x-1, R=x+1. Gate open for gate-side targets. Generated from region_ph_01_tilemap_v2.txt; PROPOSED test aid for ENG, not a rule.",
+ "routes": {
+  "first_tile_hab_dense_forest": {
+   "target": [
+    33,
+    36
+   ],
+   "steps": 32,
+   "zone": "hab_dense_forest",
+   "moves": "LLLLDLLLLLULLUUUUULLLLUUUUUUUUUU"
+  },
+  "inside_hab_dense_forest": {
+   "target": [
+    35,
+    28
+   ],
+   "steps": 42,
+   "zone": "hab_dense_forest",
+   "moves": "LLLLDLLLLLULLUUUUULLLLUUUUUUUUUURRUUUUUUUU"
+  },
+  "first_tile_hab_river_lake": {
+   "target": [
+    73,
+    55
+   ],
+   "steps": 29,
+   "zone": "hab_river_lake",
+   "moves": "RRRDDDDRRRRRRRRRRRRRRRRRRRRRR"
+  },
+  "inside_hab_river_lake": {
+   "target": [
+    73,
+    47
+   ],
+   "steps": 39,
+   "zone": "hab_river_lake",
+   "moves": "RRRDDDDRRRRRRRRRRRRRRRRRRRRRRRUUUUUULUU"
+  },
+  "first_tile_hab_cave": {
+   "target": [
+    45,
+    23
+   ],
+   "steps": 57,
+   "zone": "hab_cave",
+   "moves": "LLLLDLLLLLULLUUUUULLLLUUUUUUUUUURRUURRUURRRRRRRRUUUUUUUUU"
+  },
+  "inside_hab_cave": {
+   "target": [
+    40,
+    18
+   ],
+   "steps": 67,
+   "zone": "hab_cave",
+   "moves": "LLLLDLLLLLULLUUUUULLLLUUUUUUUUUURRUURRUURRRRRRRRUUUUUUUUUUUULLLLLUU"
+  },
+  "tamer_center_entrance": {
+   "target": [
+    45,
+    50
+   ],
+   "steps": 4,
+   "zone": null,
+   "moves": "LLLU"
+  },
+  "scout_npc_ph_01": {
+   "target": [
+    28,
+    51
+   ],
+   "steps": 26,
+   "zone": null,
+   "moves": "LLLLDLLLLLDLLLDLLLLLLLLUUU"
+  },
+  "scout_approach": {
+   "target": [
+    28,
+    52
+   ],
+   "steps": 25,
+   "zone": null,
+   "moves": "LLLLDLLLLLDLLLDLLLLLLLLUU"
+  },
+  "angler_npc_ph_02": {
+   "target": [
+    68,
+    55
+   ],
+   "steps": 24,
+   "zone": null,
+   "moves": "RRRDDDDRRRRRRRRRRRRRRRRR"
+  },
+  "prospector_npc_ph_03": {
+   "target": [
+    52,
+    30
+   ],
+   "steps": 55,
+   "zone": null,
+   "moves": "LLLLDLLLLLULLUUUUULLLUUUURRRRURRRRRRRRRRRUUUUUUUUURRRUU"
+  },
+  "warden_npc_ph_04": {
+   "target": [
+    47,
+    26
+   ],
+   "steps": 54,
+   "zone": null,
+   "moves": "LLLLDLLLLLULLUUUUULLLUUUURRRRURRRRRRRRRUUUUUUUUUUUUUUU"
+  },
+  "gate_approach": {
+   "target": [
+    47,
+    25
+   ],
+   "steps": 55,
+   "zone": null,
+   "moves": "LLLLDLLLLLULLUUUUULLLUUUURRRRURRRRRRRRRUUUUUUUUUUUUUUUU"
+  },
+  "eel_pool_poi_ph_01": {
+   "target": [
+    86,
+    40
+   ],
+   "steps": 57,
+   "zone": "hab_river_lake",
+   "moves": "RRRDDDDRRRRRRRRRRRRRRRRRRRRRRRRUUURRRUUUUURUURRRRRRRUUUUU"
+  },
+  "glimmer_hollow_poi_ph_02": {
+   "target": [
+    48,
+    3
+   ],
+   "steps": 78,
+   "zone": "hab_cave",
+   "moves": "LLLLDLLLLLULLUUUUULLLUUUURRRRURRRRRRRRRRUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+  }
+ }
+}

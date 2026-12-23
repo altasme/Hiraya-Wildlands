@@ -64,7 +64,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     let x = 12, dir = 1, start: Msg | null = null;
     for (let i = 0; i < 400 && !start; i++) {
       clock += 300;
-      if (x + dir > 38 || x + dir < 11) dir = -dir;
+      if (x + dir > 16 || x + dir < 11) dir = -dir;
       c.send({ type: "move_step", ref: `m${i}`, x: x + dir, y: 46 });
       const m = await c.next();
       if (m["type"] === "move_ok") x += dir; else if (m["type"] === "encounter_start") start = m; else throw new Error(JSON.stringify(m));
@@ -111,10 +111,10 @@ describeDb("encounter flow over the gateway with formation setup", () => {
   });
 
   it("NPC: setup, cancel is not persisted, the NPC is available again; POI: same", async () => {
-    const t = await player(34, 51, "NpcWalker");
+    const t = await player(28, 56, "NpcWalker");
     const c = await connect(t.accessToken);
     clock += 300;
-    c.send({ type: "move_step", ref: "n1", x: 33, y: 51 });                                          // the Trail Scout challenges on sight
+    c.send({ type: "move_step", ref: "n1", x: 28, y: 55 });                                          // the Trail Scout challenges on sight
     const s = await c.next();
     expect(s).toMatchObject({ type: "encounter_start", source: "npc_sight", view: { status: "setup", phase: "setup", setup: { kind: "npc", npcId: "npc_ph_01" } } });
     expect(s["view"].setup.enemy.length).toBeLessThanOrEqual(3);
@@ -123,7 +123,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     c.send({ type: "battle_resume", ref: "r" });
     expect((await c.next())["type"]).toBe("battle_none");
     clock += 300;
-    c.send({ type: "move_step", ref: "n2", x: 32, y: 51 });                                          // still in sight, the NPC is available again: nothing was consumed
+    c.send({ type: "move_step", ref: "n2", x: 28, y: 54 });                                          // still in sight, the NPC is available again: nothing was consumed
     expect(await c.next()).toMatchObject({ type: "encounter_start", source: "npc_sight", view: { status: "setup", setup: { npcId: "npc_ph_01" } } });
 
     const u = await player(85, 40, "PoiWalker");

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { join } from "node:path";
 import { loadWorldData } from "../../data/src/index.ts";
 import {
-  afterBattle, checkChance, checkStep, encounterCheck, freshEncounterState, habitatAt, newStepBucket, rollWild, seedStreams, stateRng, takeStep,
+  afterBattle, checkChance, checkStep, encounterCheck, freshEncounterState, habitatAt, newStepBucket, relocate, rollWild, seedStreams, standable, stateRng, takeStep,
   type EncounterState, type HabitatDef, type Rng,
 } from "../src/index.ts";
 
@@ -31,8 +31,8 @@ describe("step validation", () => {
     expect(checkStep(region, at(48, 25), at(48, 24), flags("flag_ph_warden_defeated"))).toEqual({ ok: true });
   });
   it("finds the habitat of a tile", () => {
-    expect(habitatAt(region, 20, 40)).toBe("hab_dense_forest");
-    expect(habitatAt(region, 70, 40)).toBe("hab_river_lake");
+    expect(habitatAt(region, 12, 40)).toBe("hab_dense_forest");
+    expect(habitatAt(region, 80, 40)).toBe("hab_river_lake");
     expect(habitatAt(region, 48, 10)).toBe("hab_cave");
     expect(habitatAt(region, region.spawn[0], region.spawn[1])).toBeNull();
   });
@@ -131,5 +131,28 @@ describe("wild roll", () => {
     const hab: HabitatDef = { ...forest, rarity_weights: { common: 0, rare: 10, epic: 90, mythic: 0, legendary: 0 } };
     expect(rollWild(hab, world.speciesRarity, stateRng(seedStreams(1))).beast).toBe("beast_ph_08");
     expect(() => rollWild({ ...forest, species: [] }, world.speciesRarity, stateRng(seedStreams(1)))).toThrow("no encounterable species");
+  });
+});
+
+describe("relocate: a saved position the layout now blocks (KI-ENG-072)", () => {
+  const none = new Set<string>();
+  it("leaves a standable position alone", () => {
+    expect(relocate(region, { x: 48, y: 51 }, none)).toEqual({ x: 48, y: 51 });
+  });
+  it("moves a Tamer saved inside a building to the nearest standable tile reachable from the spawn", () => {
+    const to = relocate(region, { x: 46, y: 46 }, none);          // inside the Tamer Center body of layout v2
+    expect(standable(region, to.x, to.y, none)).toBe(true);
+    expect(Math.abs(to.x - 46) + Math.abs(to.y - 46)).toBeLessThanOrEqual(5);
+    expect(relocate(region, { x: 46, y: 46 }, none)).toEqual(to);   // deterministic
+  });
+  it("never puts a Tamer behind the closed Cave Gate or in a walled pocket, and handles a tile outside the map", () => {
+    const behind = relocate(region, { x: 47, y: 24 }, none);         // on the gate itself
+    expect(standable(region, behind.x, behind.y, none)).toBe(true);
+    expect(behind.y).toBeGreaterThan(24);
+    const outside = relocate(region, { x: 200, y: -5 }, none);
+    expect(standable(region, outside.x, outside.y, none)).toBe(true);
+  });
+  it("stays on the cave side when the Warden flag is held and the position is gated", () => {
+    expect(relocate(region, { x: 47, y: 24 }, new Set(["flag_ph_warden_defeated"]))).toEqual({ x: 47, y: 24 });
   });
 });

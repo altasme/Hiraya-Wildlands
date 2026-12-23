@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 func test_loads_the_placeholder_world_and_every_texture() -> void:
 	var a := WorldArt.load_default()
 	assert_bool(a.ok).is_true()
-	assert_object(a.size_tiles).is_equal(Vector2i(96, 64))
+	assert_object(a.size_tiles).is_equal(Vector2i(96, 70))
 	assert_int(a.ground_index(0, 0)).is_greater_equal(0)
 	assert_int(a.ground_index(-1, 0)).is_equal(-1)          # off the map draws nothing
 	assert_int(a.ground_index(96, 0)).is_equal(-1)

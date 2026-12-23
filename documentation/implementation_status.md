@@ -73,3 +73,4 @@ fee in config D-ENG-007, provisional damage rounding D-ENG-004) — documents on
 | Town Package v2 integration | VS-1 | **PLAN ONLY (D-ENG-077): nothing built; awaiting DES validation and director approval of the layout** |
 | Playable demo route | VS-1 | **ROUTE WRITTEN (D-ENG-078); blockers: taming path, Tamer Center spec, party screen, Warden fairness proof** |
 | Tamer Center test scene (R-ART-063) | VS-1 art integration | **RUNNING in the Godot web export (D-ENG-079); review scene only, not the game world; ART review pending** |
+| Layout v2 on the server/tests (D-ENG-080) | VS-1 world | **Server 519 tests, core relocation rule, world package v2, journey 13/13 and held movement 11/11 against layout v2; placeholder art for v2; painted integration pending** |

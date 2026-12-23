@@ -5,7 +5,7 @@ import { randomInt } from "node:crypto";
 import type pg from "pg";
 import { BattleError, type BattleContext, type BattleEnded, type BattleService, type BattleView } from "../../battle/src/index.ts";
 import {
-  afterBattle, checkStep, encounterCheck, habitatAt, inSight, newStepBucket, npcAvailability, npcPlace, poiAvailability, rollWild, seedStreams, stateRng, takeStep, withinReach,
+  afterBattle, checkStep, encounterCheck, habitatAt, inSight, newStepBucket, npcAvailability, npcPlace, poiAvailability, relocate, rollWild, seedStreams, stateRng, takeStep, withinReach,
   DEFAULT_SIGHT_RANGE,
   type AiProfile, type Availability, type BattleConfig, type BattleEvent, type CombatData, type EncounterState, type Facing, type HabitatDef, type NpcDef, type PoiDef, type RegionDef, type RngState,
   type StepBucket, type StepRejection, type UnitSetup, type Used, type WildRoll, type WorldData,
@@ -85,6 +85,14 @@ export class WorldService {
     const r = await this.d.pool.query<TamerRow>("SELECT region_id, pos_x, pos_y FROM tamers WHERE account_id = $1", [accountId]);
     const t = r.rows[0];
     if (!t) throw new WorldError("no_tamer", 404, "create a Tamer first");
+    const region = this.d.world.regions[t.region_id];
+    if (region) {
+      const to = relocate(region, { x: t.pos_x, y: t.pos_y }, await this.flags(this.d.pool, accountId), this.npcTiles(region, this.now().getTime()));
+      if (to.x !== t.pos_x || to.y !== t.pos_y) {
+        const fixed = await this.tx((c) => this.lock(c, accountId));   // persists the relocation (KI-ENG-072)
+        return { regionId: fixed.region_id, x: fixed.pos_x, y: fixed.pos_y };
+      }
+    }
     return { regionId: t.region_id, x: t.pos_x, y: t.pos_y };
   }
 
@@ -206,7 +214,15 @@ export class WorldService {
   private async lock(c: pg.PoolClient, accountId: string): Promise<TamerRow> {
     const t = (await c.query<TamerRow>("SELECT region_id, pos_x, pos_y FROM tamers WHERE account_id = $1 FOR UPDATE", [accountId])).rows[0];
     if (!t) throw new WorldError("no_tamer", 404, "create a Tamer first");
-    if (!this.d.world.regions[t.region_id]) throw new WorldError("unknown_region", 500, `region ${t.region_id} has no data`);
+    const region = this.d.world.regions[t.region_id];
+    if (!region) throw new WorldError("unknown_region", 500, `region ${t.region_id} has no data`);
+    // KI-ENG-072: a saved position that the current layout blocks is moved to the nearest standable tile reachable from the spawn (the layout can change between releases).
+    const flags = await this.flags(c, accountId);
+    const to = relocate(region, { x: t.pos_x, y: t.pos_y }, flags, this.npcTiles(region, this.now().getTime()));
+    if (to.x !== t.pos_x || to.y !== t.pos_y) {
+      await c.query("UPDATE tamers SET pos_x = $2, pos_y = $3 WHERE account_id = $1", [accountId, to.x, to.y]);
+      return { ...t, pos_x: to.x, pos_y: to.y };
+    }
     return t;
   }
   private async noActiveBattle(c: pg.PoolClient, accountId: string): Promise<void> {

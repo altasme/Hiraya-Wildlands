@@ -1,0 +1,6 @@
+
+## 1920x1080 (16:9): parties clean at CURRENT sizes by the calmest family: 445/512 {'C1 cascade': 248, 'C2 pyramid': 178, 'scaled': 67, 'C3 free': 19}
+   needing display scale (last resort): 67 parties; k min 0.80, median 0.95; worst: ['07/07/04@0.80', '07/07/06@0.80', '07/07/07@0.80', '02/07/04@0.90', '02/07/06@0.90', '02/07/07@0.90']
+
+## 1640x720 (phone 2460): parties clean at CURRENT sizes by the calmest family: 510/512 {'C1 cascade': 437, 'C2 pyramid': 72, 'scaled': 2, 'C3 free': 1}
+   needing display scale (last resort): 2 parties; k min 0.95, median 0.95; worst: ['04/07/04@0.95', '07/06/04@0.95']
