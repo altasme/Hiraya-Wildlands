@@ -109,10 +109,25 @@ Findings: F1 capsule loop defect (needs director: starter kit 3 to 5, or demo gr
 ## 14. Director decisions on D1 findings F1–F4 (2026-12-23, D-DES-087): approved is not implemented
 | Item | Approved | Document | Automated (server) | Godot | Human |
 |---|---|---|---|---|---|
-| F1 kit 5 capsules (staging/demo only; production economy untouched) | yes | `starter_kit_spec.md` §9; data `starter_kit_v2` on DES branch (**held off main**) | ENG tests assert 3 and v1: **must be updated first (R-ENG-032)**, not run | – | – |
+| F1 kit 5 capsules (staging/demo only; production economy untouched) | yes | `starter_kit_spec.md` §9 | **ENG implemented** `starter_kit_demo.json` behind the demo switch; shipped kit unchanged; in ENG's 18-run matrix (DES has not rerun it) | – | – |
 | F2 negative cases L4 and L5 non-default; L5 default = known easier path; Warden L7 unchanged | yes | dossier §6 and observation sheet corrected | ENG rerun (R-ENG-034) not done | – | – |
 | F3 hint H10 approved text | yes | strings updated, status APPROVED | not in client yet | – | – |
 | F3 six-formation rotation in the bot | yes | requested | **not done** (R-ENG-034) | – | – |
 | F4 40-round wild-only cap with draw | yes | `combat/wild_round_cap_spec.md` written | **not implemented** (R-ENG-033), 9 tests listed | – | – |
 | Pollen Mend 15 % / L5 | unchanged | recorded | – | – | – |
 D1 acceptance and Warden fairness remain OPEN. Open item: the production starter kit must be re-decided before any production launch.
+
+## 15. DES completion update for the director (2026-12-23, D-DES-088)
+**Completed and verified by DES (document and data level; server reruns where stated):** layout v2 data live on main with 331/331 world checks; server suite 519/519 on main 3f20d92 (DES rerun); D1 evidence 00ae2b9 reproduced; director decisions F1–F4 recorded; wild round-cap draw spec written (`combat/wild_round_cap_spec.md`) so ENG is unblocked; wording for objective line, result panel, Tamer Center, signposts (PROPOSED) and the approved Warden hint; observation sheet for the human playtest.
+**Reviewed in this update (ENG's refreshed D1 evidence, dce5ec6, server level, 18 runs; DES has NOT rerun the new matrix):** 13 of 18 runs finish all nine steps (12 within three Warden attempts); 3 blocked at step 4 (capsules: 1 of 9 with the 5-capsule kit, 2 of 9 with 3); 2 blocked at step 9 (starter 03 seed 4000, team 03/08/01 at L7 lost all six formations). Negatives: L10 single 0/12 wins, L4 1/12, L5 all six formations 2/24 (default ordering 2/4), switch off and production refusal pass. Modeled minutes 32–67, not measured.
+**DES reading of the two step-9 blocks:** my engine simulation gives that same team 53 % in the 03/08/01 order and 100 % in 08/03/01 (aggressive policy, 60 runs), but ENG's bot lost 08/03/01 in 13 commands. Player policy (target choice, support cards, Defend) therefore dominates. The bot is a pessimistic player, so its win rate is a lower bound; a human may do better or worse. Not called a defect. Requested: the bot's command trace for that run (R-ENG-035) and a capture sensitivity run at 25 % HP.
+| Remaining DES task | State | Blocker |
+|---|---|---|
+| Independent review of the Godot journey and ZIP | ready, waiting | ENG delivery (Godot journey, ZIP) |
+| Fill Part A of the observation sheet | empty by rule | ENG evidence for the full journey in Godot |
+| Cherry-pick any held data | none held now (kit handled by ENG) | – |
+| Verify town layout, NPC points, discovery routes in the live game | document and server level done (13 routes walked); live Godot walk not reviewed | ENG live Town v2 build |
+| Content integrated vs accepted (8 Beasts, 24 cards, 4 Tamers, 2 POIs, Tamer Center) | defined yes; integrated and accepted not confirmed | ENG Godot journey |
+| Wild round cap | spec done | ENG R-ENG-033 (implementation) |
+| Human playtest, Android | outstanding | build, testers, device |
+Open director items: production starter kit; Pollen Mend reassess after cap and reruns; Warden/NPC round cap (not approved); DD-1, DD-3…6, DR-8, ART credits (none), handoff migration, sandbox payments.
