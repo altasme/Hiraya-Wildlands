@@ -25,6 +25,11 @@ const PAVED := ".=eSsB"
 const START := Vector2i(46, 53)
 const STEP_MS := 260.0
 const ENTRANCE := Vector2i(45, 50)                 # DES entrance (layout v2, D-DES-078): the painted door centre is at about x 45.5
+const SIGN_OFFSET := Vector2(443, 541)             # base px of the sign's top-left (ART, H-ART-0178); drawn right after the base
+const LAMP_SHADOW_OFFSET := Vector2(-4, -4)        # lamp contact shadow: decal px from the lamp's base centre (ART)
+const DECAL_CLASSES := {"flower": 0.42, "clover": 0.40, "tuft": 0.30, "kerbtuft": 0.26}   # decal width in tiles (ART scatter rules, BUILDING_INTEGRATION_STANDARD_v1)
+const DECAL_COUNTS := {"flower": 5, "clover": 4, "tuft": 8, "kerbtuft": 6}
+const DECAL_SEED := 20261223
 const KEYS := {KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down", KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right"}
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
@@ -33,6 +38,7 @@ var rows: PackedStringArray = []
 var body: Dictionary = {}                          # "x,y" -> true: tiles of the building body (letter C) that the layout-v2 cover blocks
 var trees: Dictionary = {}                         # "x,y" -> true: other cover tiles (trees, rocks, water): NOT enforced here, shown by the overlay
 var cell := START
+var _decals: Array = []                            # [Texture2D, world px centre (Vector2), width px]: seeded ground scatter, built once
 var _next_step_ms := 0.0
 var _tex: Dictionary = {}
 var _layers: Dictionary = {}
@@ -91,6 +97,9 @@ func _ready() -> void:
 	for n in ["flank", "sidefringe", "shadow", "glow", "base_graded", "fringe", "over"]:
 		_tex[n] = load(DIR + "town_tamer_center__%s.png" % n) as Texture2D
 	_tex["lamp"] = load(DIR + "town_lamp__on.png") as Texture2D
+	_tex["lamp_shadow"] = load(DIR + "town_lamp__shadow.png") as Texture2D
+	_tex["sign"] = load(DIR + "town_tamer_center__sign.png") as Texture2D
+	_scatter_decals()
 	_make_ground()
 	var sequence := ["decals", "glow", "sorted", "over", "debug"]
 	for layer_name in sequence:
@@ -131,6 +140,44 @@ func _load_data() -> bool:
 				else:
 					trees["%d,%d" % [x, y]] = true
 	return art.ok and not body.is_empty()
+
+## Seeded ground scatter from ART's 46 decal sprites (rules: BUILDING_INTEGRATION_STANDARD_v1): flowers and clover in loose patches and tufts on open grass at least two tiles
+## from paving; kerb tufts on the grass side of paving edges; none on paving or under the building. Forest-floor classes (leaves, twigs, moss) and stones are not used here: the
+## scene window has no forest floor or earth path.
+func _scatter_decals() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = DECAL_SEED
+	var textures := {}
+	for cls in DECAL_CLASSES:
+		textures[cls] = []
+		for i in DECAL_COUNTS[cls]:
+			textures[cls].append(load(DIR + "decals/town_decal__%s_%02d.png" % [cls, i]) as Texture2D)
+	for ty in range(REGION.position.y, REGION.end.y):
+		for tx in range(REGION.position.x, REGION.end.x):
+			if paved(tx, ty) or letter(tx, ty) == "C":
+				continue
+			var near_paving := false
+			var dist2 := false
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					if paved(tx + dx, ty + dy):
+						dist2 = true
+						if absi(dx) <= 1 and absi(dy) <= 1:
+							near_paving = true
+			var roll := rng.randf()
+			var cls := ""
+			if near_paving:
+				if (paved(tx + 1, ty) or paved(tx - 1, ty) or paved(tx, ty + 1) or paved(tx, ty - 1)) and roll < 0.34:
+					cls = "kerbtuft"
+			elif not dist2:
+				if roll < 0.025: cls = "flower"
+				elif roll < 0.05: cls = "clover"
+				elif roll < 0.15: cls = "tuft"
+			if cls == "":
+				continue
+			var list: Array = textures[cls]
+			var tex: Texture2D = list[rng.randi() % list.size()]
+			_decals.append([tex, (Vector2(tx, ty) + Vector2(rng.randf_range(0.15, 0.85), rng.randf_range(0.15, 0.85))) * T, float(DECAL_CLASSES[cls]) * T])
 
 func _make_ground() -> void:
 	var idx: Variant = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH))
@@ -234,6 +281,19 @@ func _draw_layer(canvas: CanvasItem, layer: String, offset: Vector2) -> void:
 	canvas.draw_texture_rect(t, Rect2(_to_screen(pos), Vector2(t.get_size()) * k * (_tile / T)), false)
 
 func _paint_decals(c: CanvasItem) -> void:
+	var view := Rect2(Vector2.ZERO, size).grow(80.0)
+	var k := _tile / T
+	for d in _decals:
+		var tex: Texture2D = d[0]
+		var w: float = d[2]
+		var h := w * tex.get_size().y / tex.get_size().x
+		var tl := _to_screen((d[1] as Vector2) - Vector2(w, h) * 0.5)
+		if view.has_point(tl):
+			c.draw_texture_rect(tex, Rect2(tl, Vector2(w, h) * k), false)
+	for l in LAMPS:                                                      # lamp contact shadows, under the lamps and under the characters
+		var st: Texture2D = _tex["lamp_shadow"]
+		var sc := LAMP_TILES_TALL * T / (_tex["lamp"] as Texture2D).get_size().y
+		c.draw_texture_rect(st, Rect2(_to_screen((l as Vector2) * T + LAMP_SHADOW_OFFSET * sc), st.get_size() * sc * k), false)
 	_draw_layer(c, "flank", OFFSETS.flank)
 	_draw_layer(c, "sidefringe", OFFSETS.sidefringe)
 	_draw_layer(c, "shadow", OFFSETS.shadow)
@@ -242,13 +302,14 @@ func _paint_glow(c: CanvasItem) -> void:
 	_draw_layer(c, "glow", OFFSETS.glow)
 
 func _paint_sorted(c: CanvasItem) -> void:
-	var items: Array = [[SORT_Y, "base"], [SORT_Y + 1.0 / T, "fringe"], [art.tamer_pos().y + 0.5, "tamer"]]
+	var items: Array = [[SORT_Y, "base"], [SORT_Y + 0.5 / T, "sign"], [SORT_Y + 1.0 / T, "fringe"], [art.tamer_pos().y + 0.5, "tamer"]]
 	for l in LAMPS:
 		items.append([(l as Vector2).y, "lamp", l])
 	items.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
 	for it in items:
 		match str(it[1]):
 			"base": _draw_layer(c, "base_graded", OFFSETS.base)
+			"sign": _draw_layer(c, "sign", SIGN_OFFSET)
 			"fringe": _draw_layer(c, "fringe", OFFSETS.fringe)
 			"tamer": art.tamer_draw(c, _origin, _tile / T, float(Time.get_ticks_msec()))
 			"lamp":
