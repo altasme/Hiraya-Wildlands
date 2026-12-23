@@ -593,7 +593,9 @@ func _journey() -> void:
 	await _pause(0.5)
 	await boot._go("ready")
 	var s := boot._current as StarterScreen
-	await _wait(func() -> bool: return s != null and s.stage == StarterScreen.Stage.PICK and not s.starters.is_empty(), 10.0)
+	await _wait(func() -> bool:
+		s = boot._current as StarterScreen                  # re-read: on a loaded machine the screen can appear a few seconds after `_go` returns
+		return s != null and s.stage == StarterScreen.Stage.PICK and not s.starters.is_empty(), 30.0)
 	_check("a new Tamer lands on the starter pick", s != null and s.starters.size() == 3)
 	await _shot("starter_pick")
 	s.pick(starter)
