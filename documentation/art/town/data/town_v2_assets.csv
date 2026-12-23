@@ -39,7 +39,7 @@ F3,F,Shrubs and hedge masses: 12 variants,12,2.15,1.75,reusable,12,first,vegetat
 F4,F,Flowers and ground cover: 12 variants,12,1.62,1.32,reusable,12,first,vegetation,,1.68
 F5,F,Rocks and boulders: 8 variants,8,1.72,1.5,reusable,20,first,prop sheet,,1.35
 F6,F,Forest edge and dark canopy backdrop strips,6,6,3,reusable,14,first,vegetation,,7.08
-G1,G,Lamp post (3 states) + banner variants,5,1.67,4.69,reusable,6,first,furniture,,2.57
+G1,G,"Lamp post: APPROVED FRONT-FACING dt_lamp, 3 light states by zero-credit recolour (p0_lamp_post REJECTED, DO NOT USE)",5,1.67,4.69,reusable,6,first,furniture,,2.57
 G2,G,"Benches (2) and wooden fence kit (post, rail, corner, end)",9,2.0,1.0,reusable,16,first,furniture,,1.18
 G3,G,"Planters, flower boxes, hedge boxes, plaza island curbs",14,2.45,1.17,reusable,18,first,furniture,,2.63
 G4,G,"Cafe set: tables, chairs, umbrellas, drinks",8,2.2,2.4,reusable,4,west,furniture,,2.77

@@ -38,7 +38,9 @@ pools = [(DOORX, 1.7*PPT, 0.5*PPT, 0.34), (300, 1.6*PPT, 0.42*PPT, 0.20), (1080,
 base_g = BI.grade_base(base0, PPT); shd, shd_off = BI.shadow_decal(base0, PPT); glw, glw_off = BI.glow_decal(base0, PPT, DOORX, pools); frg, frg_off = BI.fringe_layer(base0, PPT, SEGS); fl, fl_off = BI.flank_decal(base0, PPT)
 for n, im in [("town_tamer_center__base_graded", base_g), ("town_tamer_center__shadow", shd), ("town_tamer_center__glow", glw), ("town_tamer_center__fringe", frg), ("town_tamer_center__flank", fl)]: im.save(f"{PH}/{n}.png")
 json.dump({"shadow_offset_px": shd_off, "glow_offset_px": glw_off, "fringe_offset_px": frg_off, "flank_offset_px": fl_off, "segments": SEGS}, open(PH+"/integration_offsets.json", "w"))
-lamp = Image.open("../p0_style_lock/cut/p0_lamp_post.png"); tam = Image.open("../../../../client/assets/world/placeholder/world_ph__npc_player.png").convert("RGBA")
+# APPROVED FRONT-FACING lamp post (Beast-matched direction test, D-ART-087/088): dt_lamp_graded.png. The three-quarter p0_lamp_post.png is REJECTED, DO NOT USE.
+lamp = Image.open("../direction_test_beast_match/cut/dt_lamp_graded.png").convert("RGBA"); _a = np.asarray(lamp)[..., 3]; _ys = np.where(_a > 24)[0].max(); LAMP_AX = float(np.where(_a[_ys-6] > 24)[0].mean())/lamp.width
+tam = Image.open("../../../../client/assets/world/placeholder/world_ph__npc_player.png").convert("RGBA")
 def sc(im, k): return im.resize((max(1, round(im.width*k)), max(1, round(im.height*k))), Image.LANCZOS)
 def compose(wx0, wy0, GW, GH, S, integrated, title, name):
     g = ground(wx0, wy0, GW, GH).resize((round(GW*S), round(GH*S)), Image.LANCZOS); cv = g.copy(); k = S/PPT
@@ -53,13 +55,13 @@ def compose(wx0, wy0, GW, GH, S, integrated, title, name):
     # props sorted with the Tamer by feet row
     items = []
     for tx, ty in [(39.0, 52.6), (52.3, 52.7)]:
-        lw = sc(lamp, (4.7*S)/lamp.height); items.append((ty, lw, tx, ty))
-    th = sc(tam, (1.9*S)/tam.height); items.append((50.95, th, 46.5, 50.95))
-    for _, im, tx, ty in sorted(items, key=lambda i: i[0]):
+        lw = sc(lamp, (3.0*S)/lamp.height); items.append((ty, lw, tx, ty, LAMP_AX))
+    th = sc(tam, (1.9*S)/tam.height); items.append((50.95, th, 46.5, 50.95, 0.5))
+    for _, im, tx, ty, ax in sorted(items, key=lambda i: i[0]):
         px, py = P2(tx, ty)
         if integrated:
             pd = int(S*0.3); sw = int(im.width*0.9); sh = Image.new("RGBA", (sw+2*pd, int(S*0.3)+2*pd), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([pd, pd, pd+sw, pd+int(S*0.3)], fill=(30, 22, 44, 105)); sh = sh.filter(ImageFilter.GaussianBlur(S*0.06)); cv.alpha_composite(sh, (round(px-sh.width/2+S*0.18), round(py-sh.height/2)))
-        cv.alpha_composite(im, (round(px-im.width/2), round(py-im.height)))
+        cv.alpha_composite(im, (round(px-ax*im.width), round(py-im.height)))
     put(over0, (0, 0))
     out = cv.convert("RGB"); d = ImageDraw.Draw(out); d.rectangle([0, 0, out.width, 26], fill=(0, 0, 0)); d.text((8, 5), title, fill=(255, 255, 255), font=ImageFont.truetype("DejaVuSans-Bold.ttf", 15)); out.save(f"{OUT}/{name}.png"); return out
 S = 1920/17

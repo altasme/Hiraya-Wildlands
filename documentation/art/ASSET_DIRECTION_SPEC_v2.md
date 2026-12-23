@@ -34,7 +34,7 @@ Sheets per class keep the angle and light uniform within each class; the cross-c
 | `p0_home` (R2) | compliant, **preferred** building direction; still smooth-digital, gloss reduced not eliminated; door small |
 | `p0_tree`, shrubs, berry bush | compliant (three-quarter canopy) |
 | `p0_bench`, `p0_planter_box` | compliant (top surfaces visible, turned) |
-| `p0_lamp_post` | borderline: pole and banner read front-on; lantern and base are three-quarter; acceptable for P0, a turned banner would be better |
+| `p0_lamp_post` | **REJECTED, DO NOT USE** (three-quarter lantern, arm and base). Approved lamp: front-facing `dt_lamp_graded.png`. See `APPROVED_AND_REJECTED_VARIANTS.md`. |
 | `p0_notice_board` | **not compliant** (straight-on front); left out of the composition test |
 | Stage A tiles, Tamer Center, rocks, signpost | not re-judged; the Stage A tile look was rejected earlier; the fantasy tower Tamer Center is superseded for building style |
 | Grey placeholder Tamer | placeholder only |

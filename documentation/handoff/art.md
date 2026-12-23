@@ -162,6 +162,10 @@
   - Trainer Center is the CLIENT-APPROVED name (D-16): your KI-ART-005 stance is right.
 
 ## 4. Log
+### H-ART-0172 — 2026-12-23 — Lamp post correction: approved front-facing lamp restored, rejected variant marked DO NOT USE (0 credits; D-ART-105)
+- Director: the three-quarter lamp in the integration previews is not approved; the front-facing one is. Done: integration previews re-rendered with `dt_lamp_graded.png` (front-facing, no mirroring); new `documentation/art/APPROVED_AND_REJECTED_VARIANTS.md`; marker `p0_lamp_post__DO_NOT_USE.txt`; `ASSET_DIRECTION_SPEC_v2.md`, town inventory (05, 07, `town_v2_assets.csv` G1) updated. Phase A previews and package images had no lamp sprite.
+- Verified by viewing the re-rendered preview only. ART identified the approved file as `dt_lamp`; director to confirm. No generation. Not done: lamp placement in Godot (ENG), the 3 light states (zero-credit recolour, later).
+
 ### H-ART-0171 — 2026-12-22 — World Art Director authority received; directives issued (0 credits; D-ART-104)
 - Director order: ART leads visual and environmental direction and may direct DES and ENG; gameplay stays DES, code and security stay ENG; no unlimited credits (Phase A cap 8, later phases need approval).
 - Done: R-ART-063 (ENG: in-game Tamer Center with the integration layer stack) and R-ART-064 (DES: entrance (45,50), plaza apron tiles, keep west lane) posted. Memory saved.

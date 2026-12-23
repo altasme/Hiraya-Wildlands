@@ -1,0 +1,1 @@
+REJECTED: this three-quarter lamp post is NOT approved. DO NOT USE. Approved front-facing lamp: ../../direction_test_beast_match/cut/dt_lamp_graded.png. See documentation/art/APPROVED_AND_REJECTED_VARIANTS.md

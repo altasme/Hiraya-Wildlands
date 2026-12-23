@@ -10,7 +10,7 @@ Every visible instance is in `data/reference_registry.csv`; positions, sorting o
 | Shrubs and hedges | 12 | 12 | F3 |
 | Flower patches | 12 | 12 | F4 |
 | Rocks | 20 | 8 | D3, F5 |
-| Lamp posts | 6 | 1 | G1 (3 light states) |
+| Lamp posts (APPROVED FRONT-FACING dt_lamp only; p0_lamp_post is REJECTED, DO NOT USE) | 6 | 1 | G1 (3 light states) |
 | Banners | 10 | 3 | A2, G1 |
 | Benches | 2 | 2 | G2 |
 | Fences | 14 | 4 | G2 (kit: post, rail, corner, end; 14 runs) |
