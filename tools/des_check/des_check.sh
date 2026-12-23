@@ -17,7 +17,7 @@ if [[ -f documentation/design/world/art_systems/check_all.sh ]]; then run "DES w
 run "VS-1 content gate (data)" python3 -B -I tools/des_check/content_gate.py "$ROOT"
 if [[ $WALK -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
-  run "DES walks + encounters (server)" env REQUIRE_DB=1 npx vitest run tools/des_check/world_walk.test.ts tools/des_check/encounter_rates.test.ts
+  run "DES walks, encounters, Scout cone" env REQUIRE_DB=1 npx vitest run tools/des_check/world_walk.test.ts tools/des_check/encounter_rates.test.ts tools/des_check/scout_sight.test.ts
 fi
 if [[ $SERVER -eq 1 ]]; then
   : "${TEST_DATABASE_URL:?set TEST_DATABASE_URL to a superuser postgres URL}"
