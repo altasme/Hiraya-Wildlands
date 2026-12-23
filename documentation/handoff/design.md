@@ -411,6 +411,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0097 — 2026-12-23 — Director decisions F1–F4 recorded (D-DES-087)
+- Changed: `data/economy/starter_kit.json` (v2, 5 capsules; DES branch only, held), `starter_kit_spec.md` §9, `combat/wild_round_cap_spec.md` (new), `combat_rules.md` CR-18 row, dossier and observation sheet negative cases, `ui.hint.h10` (APPROVED), decision register, dashboard §14, D-DES-087
+- Evidence: document level; validate:data 0 errors on the branch; nothing implemented or run in the engine
+- NOT done: ENG test updates (R-ENG-032), cap implementation (R-ENG-033), bot rotation and reruns (R-ENG-034), merge of the kit data to main, Godot, human, Android; D1 and Warden fairness OPEN
+- Next: ENG implements; DES cherry-picks the kit data when ENG's tests pass
+
 ### H-DES-0096 — 2026-12-23 — Independent review of D1 server evidence (D-DES-086)
 - Changed: `playtest/d1_server_evidence_review.md`; dossier and observation sheet negative case L5 to L4; dashboard §13; D-DES-086
 - Evidence: DES reran ENG's three D1 test files on main 056537f (14 pass, JSON identical); reproduced F2 with tools/balance_sim (52 % at L5 default ordering); F3, F4 simulations on the real engine. Server level only

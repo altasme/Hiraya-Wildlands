@@ -72,3 +72,9 @@ Hint H5 (first weakened wild Beast, player owns a capsule) and H8 (shop) already
 1. **Decided 2026-12-22 (D-DES-044):** VS-1 grants this kit. DD-1 (the wider BC economy: BC amounts, capsule price 100 BC, shop, rewards) **stays on hold**; the kit approval does not change it.
 2. Does the client want a free first capsule even if payments are live later (Q-FM6 area)? Open.
 3. Whether a captured-then-tamed second Beast gets any kit: no (one grant per account).
+
+## 9. VS-1 staging/demo amendment (director D-DES-087, 2026-12-23)
+- The VS-1 staging/demo kit is **5 Essence Capsules + 1 Healing Potion**, `grant_id = starter_kit_v2` (a changed kit needs a new id, C4). Contract C1 and the quantities in section 1 read 5, not 3, for staging and demo builds.
+- **Scope: staging/demo only.** The eventual production kit and economy are not decided and not changed by this amendment; the production kit must be re-decided before any production launch (open item, dashboard).
+- Why (evidence, `playtest/d1_server_evidence_review.md` F1): with 3 capsules about 1 new player in 3 to 4 cannot complete two captures; with 5 the chance is about 91 to 97 % (SIM).
+- Implementation status: **data changed on the DES branch; tests that assert 3 and `starter_kit_v1` (`server/tests/starter_kit.test.ts`, `free_starter_kit.test.ts`) are ENG-owned and must be updated by ENG before the data reaches main** (R-ENG-032). Accounts that already hold v1 are not regranted (the grant happens only when the starter Beast is created).

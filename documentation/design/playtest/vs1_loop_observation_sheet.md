@@ -15,7 +15,7 @@ Fill one row per dossier §6 step from ENG's report; DES marks pass or fail from
 | 7 | Recovered at the Tamer Center | | | | | |
 | 8 | Scout defeated; Warden challenged | | | | | |
 | 9 | Warden defeated within 3 attempts; gate open; Glimmer Hollow reached | | | | | |
-Negative cases (dossier §6): one Beast at L10 loses; the same team at L4 loses (was L5; corrected D-DES-086); demo switch off = taming refused with no state change; switch cannot be turned on in a production configuration. Record result and seed for each.
+Negative cases (dossier §6): one Beast at L10 loses; the same team at L4 loses and at L5 in a non-default formation loses (D-DES-087; default L5 ordering is a known easier path); demo switch off = taming refused with no state change; switch cannot be turned on in a production configuration. Record result and seed for each.
 DES bottleneck checks on the numbers (flag, do not fix silently): encounters or minutes more than twice the pacing target (about 60 minutes to the Warden); more than 15 encounters spent only to level the two captured Beasts; any step needing travel above the PROPOSED limits (forest 32 steps, river 30, gate row 56); any fight in steps 3–5 lost by a three-Beast team that followed the objective line.
 
 ## Part B. Human observation sheet (one per tester; observer records, tester is not coached)
