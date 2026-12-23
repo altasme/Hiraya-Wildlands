@@ -52,3 +52,15 @@ R-ENG-023 approved (Option B). The Warden fairness item stays **OPEN**: `warden_
 
 ## 9. Update 2026-12-23 (D-DES-081)
 Director directive: prove the loop. DES: D1 review table and human observation sheet ready (`playtest/vs1_loop_observation_sheet.md`); row 41 stays walkable. Layout v2 is on main (ENG); DES re-verification of the full suite is still pending. Proof levels: document yes; automated D1 not delivered; Godot walk not reviewed by DES; human none.
+
+## 10. Independent verification of main 3f20d92 (2026-12-23, DES, D-DES-082)
+| Level | Result | Evidence |
+|---|---|---|
+| Automated, server | **PASS**: 50 test files, 519 passed, 1 todo, 0 failed (Postgres 16, `REQUIRE_DB=1`, run by DES on a clean checkout of main) | `vitest run` at repo root |
+| Data validation | 65 files, 0 errors, 5 warnings | `npm run validate:data` |
+| DES world checks | 331/331 against `data/` (v2), 70/70 superseded v1 | `art_systems/check_all.sh` |
+| Automated, client (Godot/GdUnit4) | **NOT RUN by DES**: no Godot in this container; relies on ENG's report | open |
+| Demo taming switch, D1 full loop | **NOT DELIVERED**: no demo-taming code or D1 evidence on main yet | `git grep` found none; D1 verdict withheld |
+| Godot integration (Tamer Center scene, walk) | ENG evidence exists in `review/`; not reviewed by DES in the engine | open |
+| Human playtest, Android validation, first-session pacing | none | **open** |
+Cleanup: `documentation/handoff/des/` removed from main in 3f20d92 on the director's order (repository cleanup only; the handoff migration is NOT approved; branch copies preserved).

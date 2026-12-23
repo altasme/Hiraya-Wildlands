@@ -385,6 +385,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0092 — 2026-12-23 — handoff/des cleanup on main; independent suite rerun (D-DES-082)
+- Changed: main 3f20d92 (3 draft files removed, one dedicated commit); dashboard §10; D-DES-082
+- Evidence: server suite on main 50 files / 519 passed / 1 todo / 0 failed; validate:data 0 errors; DES checks 331 and 70 pass; main has 0 files under handoff/des
+- NOT done: client suite (no Godot here); D1 evidence and verdict (no demo taming code on main); human playtest, Android, pacing
+- Next: ENG delivers the taming switch and D1 report; DES fills `playtest/vs1_loop_observation_sheet.md` Part A. Caution: merging main into this branch would delete its draft copies; restore them if that happens
+
 ### H-DES-0091 — 2026-12-23 — VS-1 loop directive: row 41 ruling, D1 review table, human observation sheet (D-DES-081)
 - Changed: `playtest/vs1_loop_observation_sheet.md`; D-DES-081; From-DES to ENG and ART; dashboard note
 - Evidence: document level only. Merged origin/main (layout v2 live per ENG 31c013e); routes in `region_ph_01_v2_routes.json` checked: Prospector, Warden and gate routes cross row 41
