@@ -87,4 +87,12 @@ DES acceptance review (Part A of `playtest/vs1_loop_observation_sheet.md`) stays
 | NPC Tamers incl. Warden | 3–4 | 4 (Scout, Angler, Prospector, Warden) | Warden fight not demonstrated in the build |
 | Discovery locations | 2 | 2 (Eel Pool, Glimmer Hollow) | Hollow not reached in a build |
 | Tamer Center | 1 | exterior and entrance in data; screen spec delivered | Godot scene ENG-reported; function not built |
+Three separate states per item (D-DES-085): **defined** = present in data; **integrated** = present and functional in the running game; **accepted** = independently verified against requirements.
+| Gate item | Defined | Integrated | Accepted |
+|---|---|---|---|
+| Region, 3 habitats | yes | not confirmed by DES (server walks only; Godot unreviewed) | no |
+| 8 Beasts, 24 cards | yes | partly (battle and capture exist; taming of all 8 not demonstrated) | no |
+| NPC Tamers incl. Warden | yes | Scout and others encounterable in server; Warden fight not demonstrated | no |
+| Discovery locations (2) | yes | not demonstrated in a build | no |
+| Tamer Center | exterior, entrance, spec | scene ENG-reported; screen functions not built | no |
 Content is present at document and data level. This is not playtest readiness: the gate needs the D1 build, Godot evidence and human validation.
