@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "id": "hub_sample_v1",
- "status": "SAMPLE (D-ENG-076): proves the world package architecture against the approved hub. NOT the source of truth: data/regions/region_ph_01.json (DES) and data/npcs, data/pois stay authoritative; tools/validate_world checks that this file agrees with them.",
+ "id": "hub_sample_v2",
+ "status": "SAMPLE (D-ENG-076, v2 layout D-ENG-080): proves the world package architecture against DES's approved layout v2 (96x70, D-DES-078). NOT the source of truth: data/regions/region_ph_01.json (DES) and data/npcs, data/pois stay authoritative; tools/validate_world checks that this file agrees with them.",
  "region_id": "region_ph_01",
  "size": [
   96,
-  64
+  70
  ],
  "tile_px": 64,
  "legend": {
@@ -87,8 +87,8 @@
   {
    "id": "npc_ph_02",
    "tile": [
-    70,
-    45
+    68,
+    55
    ],
    "art_character": "npc_angler"
   },
@@ -143,49 +143,21 @@
    "id": "tamer_center",
    "footprint": [
     44,
-    47,
-    4,
-    3
+    42,
+    3,
+    8
    ],
    "door_tile": [
-    46,
+    45,
     50
    ],
    "interaction_tile": [
-    46,
+    45,
     50
    ]
   }
  ],
- "signposts": [
-  {
-   "id": "sign_48_44",
-   "tile": [
-    48,
-    44
-   ],
-   "blocking": false,
-   "approved": false
-  },
-  {
-   "id": "sign_57_50",
-   "tile": [
-    57,
-    50
-   ],
-   "blocking": false,
-   "approved": false
-  },
-  {
-   "id": "sign_38_51",
-   "tile": [
-    38,
-    51
-   ],
-   "blocking": false,
-   "approved": false
-  }
- ],
+ "signposts": [],
  "navigation": [
   {
    "id": "spawn_to_tamer_center_entrance",
@@ -194,10 +166,10 @@
     51
    ],
    "to": [
-    46,
+    45,
     50
    ],
-   "steps_today": 3,
+   "steps_today": 4,
    "max_steps": 6
   },
   {
@@ -210,8 +182,8 @@
     47,
     25
    ],
-   "steps_today": 27,
-   "max_steps": 40
+   "steps_today": 55,
+   "max_steps": 56
   },
   {
    "id": "spawn_to_scout",
@@ -223,7 +195,7 @@
     28,
     51
    ],
-   "steps_today": 20,
+   "steps_today": 26,
    "max_steps": 30
   },
   {
@@ -233,10 +205,10 @@
     51
    ],
    "to": [
-    65,
-    45
+    62,
+    55
    ],
-   "steps_today": 23,
+   "steps_today": 18,
    "max_steps": 35
   },
   {
@@ -246,10 +218,10 @@
     51
    ],
    "to": [
-    73,
-    45
+    66,
+    55
    ],
-   "steps_today": 31,
+   "steps_today": 22,
    "max_steps": 47
   }
  ],
@@ -287,36 +259,42 @@
   "##########ffffffffTTTffffTTfffffTTTfffff.......===..p.......rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
   "##########ffffffffTTTffffTTfffTTffffffff.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
   "##########ffffffffTTTffffTTfffTTffffffff.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
-  "##########ffffffffffffffTTTTffTTffffTfTT.......===..........rTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
-  "##########fffffffffTTTTfTTTTTTTTffffffff.......===..........rTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
-  "##########fffffffffTTTTfTTTTTTffffffTTTf.......===..........rrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
-  "##########fffffffffTTTTfTTTTfffffffffTff.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
-  "##########ffTTTTfffffffffffTTfffffffffTT.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
-  "##########ffTTTTffTTTTfffffTTffffffffTTf.......===..........rrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
-  "##########ffffffffTTTTfffTTTTfffffffTTTT.......===..........rrrrrrr~~~~~~~rrrrrrrr====rr########",
-  "##########fffffTTfTTTTfffTTTTfffTTTfTTTT.......===..........rrrrrrr~~~~~~~rrrrrr======Er########",
-  "##########fffffTTfTTTTfTTTTTTfffTTTfTfTT.......===..........rrrrrrr~~~~~~~rrr=========rr########",
-  "##########fffffffffffffTTTTTTfffTTTfffff.......===..........rrrrrr~~~~~~~rr=========rrrr########",
-  "##########fff====ffffffTTTTTTfffTTTfTTfT.......===..........rrrrrr~~~~~~~=========rrrrrr########",
-  "##########fff=====fffffffTTTTfffffffTTTT.......=i=..........rrr===BBBBBBB=======rrrrrrrr########",
-  "##########fff========fffffffffffffffTTfT.......===..........r=====BBBBaBB=====rrrrrrrrrr########",
-  "##########fffff=======ffffffffffffffffff.......===.........======~BBBBBBB===rrrrTTTTrrrr########",
-  "##########ffffff=========fffffffffffTfTT....CCCC==.......========~~~~~~~rrrrrrrrTTTTrrrr########",
-  "##########TTTTfffff=======fffffffffffTff....CCCC.......=========~~~~~~~rrrrrrrrTTrrrrrrr########",
-  "##########TTTTffffff=========fffffffffff....CCCC......========rr~~~~~~~rrrrrrrrTTTTrrrrr########",
-  "##########TTTTfffffffff=============ffff......e.......===i==rrrr~~~~~~~rTTrrrrrTTTTrrrrr########",
-  "##########ffffffTTTTffff====s=========i===......S.....====..rrrr~~~~~~~rTTrrrrrTTTTrrrrr########",
-  "##########ffffffTTTTTTfffff===============..................rrrr~~~~~~~rTTrrrrrrrTTrrrrr########",
-  "##########ffffffffffTTfffffffffff=========..................rrr~~~~~~~TTrrrrTTTTrrrrrrrr########",
-  "##########TTffffffffffffffffffffffffffff....................rrr~~~~~~~TTrrrrTTTTrrrrrrrr########",
-  "##########TTffffffTTTfffffffffffffffffTf....................rrr~~~~~~~rrrrrrTTTTrrTTTrrr########",
-  "##########TTffffffTTTffffffffffTTffffTTT....................rrr~~~~~~~rrTTTTTTTTrrTTTrrr########",
-  "##########TTffffffTTTffffffffffTTTTTfTTT....................rrr~~~~~~~rrTTTTrrrrrrrrrrrr########",
-  "##########fffffffffffffffffffffTTTTTTfTf....................rrr~~~~~~~rrrrrrrrrrrrrrrrrr########",
-  "##########fffffffffffffffffffffffTTTffTT....................rrr~~~~~~~rrrrrrrrrrrrrrrrrr########",
-  "##########ffffffffffffffffffffffffffffTT.......................~~~~~~~..................########",
-  "##########ffffffffffffffffffffffffffffTT......................~~~~~~~...................########",
-  "##########ffffffffffffffffffffffffffTTTf......................~~~~~~~...................########",
+  "##########ffffffffffffffTTTTffTTffffTfTTTTTTTTT===TTTTTTTTTTrTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTTTTTffffffffTTTTTTT===TTTTTTTTTTrTTTrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTTTffffffTTTfTTTTTTT===TTTTTTTTTTrrrrrrr~~~~~~~rr~~~~~~~~~~rr########",
+  "##########fffffffffTTTTfTTTTfffffffffTffTTTTTTT===TTTTTTTTTTrrrrrrr~~~~~~~rrrrrrrrrrrrrr########",
+  "##########ffTTTTfTTTTTTTTTTTTTTT..TTTTTTTTTTTTT===TTTTTTTTTTTTTTTTTTTTTTT~~~~~rrrrrrrrrr########",
+  "##########ffTTTTfTTTTTTTTTTTTTTT..TTTTTTTTTTTTT===TTTTTTTTTTTTTTTTTTTTTTT~~~~~rrrrrrrrrr########",
+  "##########fffffffTTTTTTTTTTTTTTT..TTTTTTTTTTTTT===TTTTTTTTTTTTTTTTTTTTTTT~~~~~rrrr====rr########",
+  "##########fffffTTTTTTTTTTT.....................===.....T..T..TTTTTTTTTTTT~~~~~rr======Er########",
+  "##########fffffTTTTTTTTTTT.............................T.............TTTT~~~~~========rr########",
+  "##########fffffffTTTTTTTTTTT.TTT.......CTTTTCCCCCCCC.................TTTT~~~~~======rrrr########",
+  "##########fff====TTTTTT..TTTTTTTT..TTTTCCCCCCCCCCCCCTTTTTTTTTT.TTTTTTTTTT~~~~~====rrrrrr########",
+  "##########fff====TTTTTT..TTTTTTTT..TTTTCCCCCCCCCCCCCTTTTTTTTTT.TTTTT~TTTT=======rrrrrrrr########",
+  "##########fff====TTTTTT..TTTTTTTT..TTTTCCCCCCCCCCCCCTTTTTTTTTTTTTTTT~TTTT=====rrrrrrrrrr########",
+  "##########fffff========..TTTTTTTT......CCCCCCCCCCCCCT..TTTTTTTTTTTTT~~TTT===rrrrTTTTrrrr########",
+  "##########ffffff=TTTTTTT..TTTTTTTTTTT..CCCCCCCCCCCCCT..TTTTTTTTTT~~~~TTTTr==rrrrTTTTrrrr########",
+  "##########TTTTfffTTTTTTT....TTTTTTTTT..CCCCCCCCCCCCCT.....TTTTT~~~~TTTTTTr==rrrTTrrrrrrr########",
+  "##########TTTTfffTTTTTTT.......TTTT....CTTTTCCCTTTTCT..TT.TTTTT~~TTTTTTTTr==rrrTTTTrrrrr########",
+  "##########TTTTfffTTTTTTT....TT.TTTTT.......T.e........TTTTTTTTT~~~TTTTTTTT==rrrTTTTrrrrr########",
+  "##########ffffffTTTTTT......sTTTTTTT.......T....S.....TTTTTTTT~~~~TTTTTTTT==rrrTTTTrrrrr########",
+  "##########ffffffTTTTTT.TTTT....TTTTT..T.............T.TTTTTTTT~~~TT.....TT==rrrrrTTrrrrr########",
+  "##########fffffffTTTTTTTTTTT...TTTTT..............T...TTTTTTT.~~.~....TTTr==TTTTrrrrrrrr########",
+  "##########TTfffffTTTTTTTTTTT......................T.TT......T.BBBBB.....Tr==TTTTrrrrrrrr########",
+  "##########TTfffffTTTTTTTTTTT.TTTT..TT.........................BBBBB......===TTTTrrTTTrrr########",
+  "##########TTfffffTTTTTTTTTTT.TTTTT.TTT....TT.T.TTTTT.TTTTTTT..BBBBB......===TTTTrrTTTrrr########",
+  "##########TTfffffT.TTTT.TTTTTTTTTT..TTTTTTTTT..TTTTTTTTTTTTTTTT~~~~....TTTTTrrrrrrrrrrrr########",
+  "##########fffffffT........TTTTTTTTTTTTTT.TTTT..TTTTT.TTTTTTTTTT~~~TT...TTrrrrrrrrrrrrrrr########",
+  "##########fffffffTTTTT....TTTTTT.TTTTTTT.TTTT..TTTTT.TTTTTTTTT~~~~~....TTrrrrrrrrrrrrrrr########",
+  "##########fffffffTTTTTT......TT..TTT.T...............TTT.TTTTT~~~~..TTTTT...............########",
+  "##########fffffffTTTTTT..................................TTTT~~~~~.TTTTTT...............########",
+  "##########fffffffTTTTTT..TTTTTTT.................TTTT..TTTTTT~~T...TT.TTT...............########",
+  "##########fffffffTTTTTT..TTTTTTT..TTTTTTTTTT...TTTTTT..TTTTT~~~.......TTT...............########",
+  "##########fffffffTTTTTT..TTTTTTT..TTTTTTT......TTTTTT..TTTTTTT~~~~~TT...T...............########",
+  "##########fffffffTTTTTT.....TTTT..T..............TTTTT....~~~~~~~~TTTTTTT...............########",
+  "##########fffffffTTTTTT.....TTTTTTTTTTTTTTTT.....TTTTTT....~~T~~~TTTTTTTT...............########",
+  "##########fffffffTTTTTT.....TTTTTTTTTTTTTTTT.....TTTTTT...~~~T~~~TTTTTTTT...............########",
+  "##########fffffffTTTTTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT...............########",
   "################################################################################################"
  ]
 }

@@ -42,7 +42,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     let x = (await svc.position(a)).x, dir = 1;
     for (let i = 0; i < max; i++) {
       clock += 300;
-      if (x + dir > 38 || x + dir < 11) dir = -dir;
+      if (x + dir > 16 || x + dir < 11) dir = -dir;
       const r = await svc.step(a, x + dir, 46);
       if (r.type === "encounter") return r;
       if (r.type !== "moved") throw new Error(`unexpected ${JSON.stringify(r)}`);
@@ -100,7 +100,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect(await counters(a)).toEqual(c0);
     // the Tamer keeps walking inside the same habitat: no new check, counters unchanged, still the one encounter
     let x = (await svc.position(a)).x;
-    for (let i = 0; i < 6; i++) { clock += 300; const m = await svc.step(a, x + 1, 46); expect(m.type).toBe("moved"); x++; }
+    for (let i = 0; i < 6; i++) { clock += 300; const to = i % 2 === 0 ? x + 1 : x - 1; const m = await svc.step(a, to, 46); expect(m.type).toBe("moved"); x = to; }   // the lane is short (x 10-16): step back and forth
     expect(await counters(a)).toEqual(c0);
     const all = await rows(a);
     expect(all).toHaveLength(1);
@@ -161,7 +161,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const a = await tamer();
     await walkUntilEncounter(a);
     let x = (await svc.position(a)).x;
-    for (let i = 0; i < 8; i++) { clock += 300; await svc.step(a, x + 1, 46); x++; }
+    for (let i = 0; i < 8; i++) { clock += 300; const to = i % 2 === 0 ? x + 1 : x - 1; await svc.step(a, to, 46); x = to; }   // stays on the short lane (x 10-16)
     expect(await rows(a)).toHaveLength(1);
     expect(await code(battles.start(a, { ...(await q("SELECT config FROM battles WHERE account_id = $1", [a]))[0].config }, "aggressive", null, { setup: true }))).toBe("battle_in_progress");
   });

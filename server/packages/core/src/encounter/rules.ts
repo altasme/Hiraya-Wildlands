@@ -67,3 +67,41 @@ export function rollWild(hab: HabitatDef, speciesRarity: Readonly<Record<string,
   const [lo, hi] = hab.level_range;
   return { beast: sp.beast, level: lo + rng.roll(ENCOUNTER_STREAM, hi - lo + 1), rarity: rarity.r };
 }
+
+/** Can a Tamer stand on this tile? In bounds, not blocked, not behind a closed gate, not on an NPC tile. */
+export function standable(region: RegionDef, x: number, y: number, flags: ReadonlySet<string>, occupied: readonly { x: number; y: number }[] = []): boolean {
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= region.size[0] || y >= region.size[1]) return false;
+  return !region.blocked.some((r) => inRect(r, x, y)) && !region.gates.some((g) => !flags.has(g.requires_flag) && inRect(g.rect, x, y)) && !occupied.some((o) => o.x === x && o.y === y);
+}
+
+/**
+ * Where a Tamer whose saved position is no longer standable (the region layout changed, KI-ENG-072) is put: the nearest standable tile that can be walked to from the spawn tile
+ * with the gate state the Tamer has (4-directional steps; nearest = fewest tiles from the saved tile, ignoring walls; ties go to the smaller y, then the smaller x). A standable saved
+ * position is returned unchanged. A saved tile outside the map starts the search from the nearest map edge tile. Deterministic and pure. PROPOSED rule (D-ENG-080), approved to build by the director 2026-12-23.
+ */
+export function relocate(region: RegionDef, at: { x: number; y: number }, flags: ReadonlySet<string>, occupied: readonly { x: number; y: number }[] = []): { x: number; y: number } {
+  if (standable(region, at.x, at.y, flags, occupied)) return at;
+  const [w, h] = region.size;
+  const spawn = { x: region.spawn[0], y: region.spawn[1] };
+  const seen = new Uint8Array(w * h);
+  const queue: number[] = [spawn.y * w + spawn.x];
+  seen[queue[0]!] = 1;
+  const reach: { x: number; y: number }[] = [];
+  for (let i = 0; i < queue.length; i++) {
+    const cx = queue[i]! % w, cy = Math.floor(queue[i]! / w);
+    reach.push({ x: cx, y: cy });
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h || seen[ny * w + nx] || !standable(region, nx, ny, flags, occupied)) continue;
+      seen[ny * w + nx] = 1;
+      queue.push(ny * w + nx);
+    }
+  }
+  const from = { x: Math.min(w - 1, Math.max(0, at.x)), y: Math.min(h - 1, Math.max(0, at.y)) };
+  let best = spawn, bestD = Infinity;
+  for (const p of reach) {
+    const d = Math.abs(p.x - from.x) + Math.abs(p.y - from.y);
+    if (d < bestD || (d === bestD && (p.y < best.y || (p.y === best.y && p.x < best.x)))) { best = p; bestD = d; }
+  }
+  return best;
+}

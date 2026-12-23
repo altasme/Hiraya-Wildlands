@@ -35,10 +35,10 @@ describe("sight cone", () => {
     expect(inSight(gated, open(20, 20, "right"), { x: 24, y: 20 }, 5, none)).toBe(false);
     expect(inSight(gated, open(20, 20, "right"), { x: 24, y: 20 }, 5, new Set(["flag_ph_t"]))).toBe(true);
   });
-  it("the PH_Trail Scout stands on the forest road and sees the road east of it", () => {
+  it("the PH_Trail Scout stands on the west lane (v2 layout) facing down and sees the lane south of it", () => {
     expect(scout.challenges_on_sight).toBe(true);
-    expect(inSight(region, npcPlace(scout, 0), { x: scout.pos[0] + 3, y: scout.pos[1] }, scout.sight_range ?? 5, none)).toBe(true);
-    expect(inSight(region, npcPlace(scout, 0), { x: scout.pos[0] - 3, y: scout.pos[1] }, 5, none)).toBe(false);
+    expect(inSight(region, npcPlace(scout, 0), { x: scout.pos[0], y: scout.pos[1] + 3 }, scout.sight_range ?? 5, none)).toBe(true);
+    expect(inSight(region, npcPlace(scout, 0), { x: scout.pos[0], y: scout.pos[1] - 3 }, 5, none)).toBe(false);
   });
 });
 
@@ -54,7 +54,7 @@ describe("patrol", () => {
     expect(npcPlace(walker, 4_000_000)).toEqual(npcPlace(walker, 0));
   });
   it("a stationary NPC never moves", () => {
-    expect(npcPlace(scout, 123456)).toEqual({ x: scout.pos[0], y: scout.pos[1], facing: "right" });
+    expect(npcPlace(scout, 123456)).toEqual({ x: scout.pos[0], y: scout.pos[1], facing: "down" });
   });
 });
 
