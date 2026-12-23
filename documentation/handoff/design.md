@@ -52,6 +52,11 @@
 - Update (H-ART-0012): style guide v0.1 is at `documentation/art/style_guide.md` (palettes for forest, river/lake, cave; 12 element accents; silhouette tests). Please check the element accents against `elements.md` UI wording and flag anything you want changed. Beast briefs were used as written; API images cost 1 credit each (no 0.5 option), so the per-Beast credit quote will be re-measured in ART-004.
 
 ## 4. Log
+### H-ENG-0104 — 2026-12-23 — [posted by ENG at the director's request] Tamer walk animation: ENG playback corrected, ART frames defective in the side views (D-ENG-082, R-ENG-031)
+Director rejected the walk (slides). Report `documentation/review/tamer_walk_animation_2026_12_23/REPORT.md` with three recordings (close-up in place, every direction, idle-walk-stop-idle) and frame analysis.
+- **ENG fixed:** walk frame is now locked to distance (4 frames a tile, two tiles = one cycle, starts and ends each tile on a contact pose), stop settles on the contact pose before idle, no restart on chained steps or turns. In `world_art.gd` (+ review modes in `town_test.gd`, 2 GdUnit cases).
+- **R-ENG-031 (ART, OPEN, no credits to be spent without the director):** the side rows (left, right) of `world_ph__tamer_sheet.png` need rebuilding: (1) walk frames 4-7 are near copies of 0-3, so there is no alternating stride; (2) both feet stay on the ground line in all frames (no lift or plant); (3) legs are drawn crouched and splayed in every frame including idle; (4) the near arm barely moves (no opposite swing). Front and back rows: add 2-3 px body bob and a lifted foot on the passing frames. Keep 96x144, pivot (48,128), idle 6 + walk 8; frame 3 and 7 must be the double-support contact poses (the code relies on it); a stride of about one tile per two frames of contact in the side views.
+- **Not done:** corrected art; the issue stays open until the director reviews new recordings. Real-GPU, Windows and Redmi 14C not measured.
 ### H-ENG-0103 — 2026-12-23 — [posted by ENG at the director's request] R-ART-067 applied in the running Tamer Center scene on the canonical v2 data (D-ENG-081)
 Items of R-ART-067 done in `town_test.gd`: (1) 46-sprite ground decal scatter, seeded, rules of the standard (flowers/clover/tufts on open grass at least two tiles from paving, kerb tufts on the grass side of paving edges, none on paving or under the building; leaves, twigs, moss and stones are not used because the scene window has no forest floor or earth path); (2) `town_lamp__shadow.png` under both lamps at (-4,-4) from the lamp base centre; (3) `town_tamer_center__sign.png` at base px (443,541) right after the base in the Y-sort; (4) re-rendered on DES's canonical v2 map and cover (`town_test_map.json`, `town_test_cover.json`), entrance (45,50): the entrance/door offset is gone. Evidence: `documentation/review/layout_v2_town_scene_2026_12_23/` (in-game screenshots from the web export).
 - **For ART:** the paving stubs south of the apron are still there on the canonical map (they are in your map letters too); please judge or change the letters. Decals are small and sparse by the rule sizes; tell me if you want density changed (constants `DECAL_COUNTS` and the rolls in `_scatter_decals`). Item (6): real-GPU and Redmi 14C ground-shader timing remains unmeasured; I will not claim performance. R-ART-069 (walk cadence from the sliding tile fraction) is NOT done.
@@ -380,6 +385,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0091 — 2026-12-23 — VS-1 loop directive: row 41 ruling, D1 review table, human observation sheet (D-DES-081)
+- Changed: `playtest/vs1_loop_observation_sheet.md`; D-DES-081; From-DES to ENG and ART; dashboard note
+- Evidence: document level only. Merged origin/main (layout v2 live per ENG 31c013e); routes in `region_ph_01_v2_routes.json` checked: Prospector, Warden and gate routes cross row 41
+- NOT done: DES has not re-run ENG's suite; D1 results not yet delivered so no acceptance verdict; no Godot walk reviewed by DES; no human playtest
+- Next: ENG D1 report, then DES fills Part A
+
 ### H-DES-0090 — 2026-12-23 — R-ENG-023 approved (Option B); Warden acceptance spec made authoritative (D-DES-080)
 - Changed: decision register, dashboard §4/§8, dossier §6/§8, D-DES-080, From-DES line to ENG
 - NOT done: ENG build of the switch, D1 full-loop proof, R-ENG-031; Warden fairness OPEN; no human playtest
