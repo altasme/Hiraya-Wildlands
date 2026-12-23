@@ -15,6 +15,9 @@ const T_OFFLINE := "Can't reach the game. Check your connection."   # DES ux/REA
 const T_ERROR := "Something went wrong. Try again."               # DES ux.err.generic
 const T_CAPTURED := "Captured – can't battle yet"                # DES taming_purchase.md
 const T_STARTER_LOCK := "Starter Beast: it can never be harvested."   # ENG placeholder; the server enforces it (director 2026-12-22)
+const T_DEMO_TAME := "Tame (demo)"                              # ENG placeholder; only offered while the server's demo switch is on
+const T_DEMO_NOTE := "Demo only: no payment, no reward."        # ENG placeholder
+const T_DEMO_REFUSED := "Demo taming is not available."         # ENG placeholder
 const T_RETRY := "Try again"
 const T_BACK := "Back"                                           # ENG placeholder
 const T_SELECT := "Choose a Beast to see its details."           # ENG placeholder
@@ -25,6 +28,8 @@ var api: Node                       # ApiClient
 var stage := Stage.LOADING
 var beasts: Array = []
 var selected_id := ""
+var demo_taming := false            # GET /beasts "demoTaming": the server's demo switch (D-DES-080 option B), never decided here
+var notice := ""
 var ui := UiScale.new()
 
 var _root: VBoxContainer
@@ -108,6 +113,7 @@ func load_beasts() -> void:
 		_render(T_OFFLINE if str(r.get("code", "")) == "network" else T_ERROR)
 		return
 	beasts = r.data.get("beasts", [])
+	demo_taming = bool(r.data.get("demoTaming", false))
 	stage = Stage.EMPTY if beasts.is_empty() else Stage.LIST
 	if selected_id != "" and _find(selected_id).is_empty():
 		selected_id = ""
@@ -118,6 +124,12 @@ func _find(id: String) -> Dictionary:
 		if str(b.id) == id:
 			return b
 	return {}
+
+## Demo taming: asks the server; the screen then reloads the server's view (it never edits a Beast itself).
+func demo_tame(id: String) -> void:
+	var r: Dictionary = await api.demo_tame(id)
+	notice = "" if r.ok else (T_DEMO_REFUSED if str(r.get("code", "")) == "demo_taming_disabled" else T_ERROR)
+	await load_beasts()
 
 func select(id: String) -> void:
 	selected_id = id
@@ -234,6 +246,17 @@ func _build_list() -> void:
 	_label("Cards: %d equipped, %d unlocked" % [(b.equippedCards as Array).size(), (b.unlockedCards as Array).size()], ui.text_px(), detail, "Cards")
 	if str(b.get("obtainedVia", "")) == "starter":
 		_label(T_STARTER_LOCK, ui.text_px(), detail, "StarterLock")
+	if demo_taming and str(b.get("state", "")) == "captured":
+		var tame := Button.new()
+		tame.name = "DemoTame"
+		tame.text = T_DEMO_TAME
+		tame.custom_minimum_size = Vector2(0, ui.tap_px())
+		tame.add_theme_font_size_override("font_size", ui.text_px())
+		tame.pressed.connect(func() -> void: demo_tame(str(b.id)))
+		detail.add_child(tame)
+		_label(T_DEMO_NOTE, ui.small_px(), detail, "DemoNote")
+	if notice != "":
+		_label(notice, ui.text_px(), detail, "Notice")
 	var price := price_text(b)
 	if price != "":
 		_label(price, ui.text_px(), detail, "Price")

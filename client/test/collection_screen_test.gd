@@ -135,3 +135,52 @@ func test_species_art_exists_for_all_eight_and_is_null_for_unknown() -> void:
 		assert_object(CollectionScreen.species_art(id)).is_not_null()
 		assert_object(CollectionScreen.species_art(id, true)).is_not_null()
 	assert_object(CollectionScreen.species_art("beast_nope")).is_null()
+
+func _screen_demo(beasts: Array, demo: bool) -> CollectionScreen:
+	replies.append({"status": 200, "text": JSON.stringify({"beasts": beasts, "demoTaming": demo})})
+	var scr := CollectionScreen.new()
+	scr.api = _api()
+	auto_free(scr)
+	add_child(scr)
+	await _settle()
+	return scr
+
+func test_demo_tame_button_appears_only_when_the_server_switch_is_on_and_the_beast_is_captured() -> void:
+	var captured := _beast("c", {"state": "captured", "ready": false, "obtainedVia": "capture"})
+	var tamed := _beast("t")
+	var off := await _screen_demo([captured, tamed], false)
+	off.select("c")
+	await _settle()
+	assert_object(off.find_child("DemoTame", true, false)).is_null()          # switch off: no button, whatever the Beast
+	var on := await _screen_demo([captured, tamed], true)
+	on.select("c")
+	await _settle()
+	assert_str((on.find_child("DemoTame", true, false) as Button).text).is_equal("Tame (demo)")
+	on.select("t")
+	await _settle()
+	assert_object(on.find_child("DemoTame", true, false)).is_null()           # a Beast that is already tamed has nothing to tame
+
+func test_pressing_demo_tame_calls_the_server_and_shows_the_server_result() -> void:
+	var captured := _beast("c", {"state": "captured", "ready": false, "obtainedVia": "capture"})
+	var scr := await _screen_demo([captured], true)
+	scr.select("c")
+	await _settle()
+	replies.append({"status": 200, "text": JSON.stringify({"beast": _beast("c", {"obtainedVia": "capture_demo"})})})
+	replies.append({"status": 200, "text": JSON.stringify({"beasts": [_beast("c", {"obtainedVia": "capture_demo"})], "demoTaming": true})})
+	(scr.find_child("DemoTame", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_str((scr.find_child("Status", true, false) as Label).text).is_not_equal("Captured – can't battle yet")
+	assert_object(scr.find_child("DemoTame", true, false)).is_null()
+
+func test_a_refused_demo_tame_says_so_and_changes_nothing() -> void:
+	var captured := _beast("c", {"state": "captured", "ready": false, "obtainedVia": "capture"})
+	var scr := await _screen_demo([captured], true)
+	scr.select("c")
+	await _settle()
+	replies.append({"status": 403, "text": JSON.stringify({"error": {"code": "demo_taming_disabled", "message": "off"}})})
+	replies.append({"status": 200, "text": JSON.stringify({"beasts": [captured], "demoTaming": false})})
+	(scr.find_child("DemoTame", true, false) as Button).pressed.emit()
+	await _settle()
+	assert_str((scr.find_child("Notice", true, false) as Label).text).is_equal("Demo taming is not available.")
+	assert_str((scr.find_child("Status", true, false) as Label).text).is_equal("Captured – can't battle yet")
+	assert_object(scr.find_child("DemoTame", true, false)).is_null()

@@ -88,6 +88,11 @@ func sandbox_pay(purchase_id: String) -> Dictionary:
 func beasts() -> Dictionary:
 	return await _call("GET", "/beasts", null, true)
 
+## DEMO ONLY (D-DES-080 option B): tames a captured Beast without payment. The server refuses (403 demo_taming_disabled) unless its demo switch is on, and it
+## cannot be on in production. No purchase, no ledger entry, no commission, no reward. The client never decides this: it only shows the button when GET /beasts says so.
+func demo_tame(beast_id: String) -> Dictionary:
+	return await _call("POST", "/beasts/%s/demo-tame" % beast_id, null, true)
+
 ## What the harvest confirmation screen must show (GDD §6.5). Server values only.
 func harvest_preview(beast_id: String) -> Dictionary:
 	return await _call("GET", "/beasts/%s/harvest-preview" % beast_id, null, true)
