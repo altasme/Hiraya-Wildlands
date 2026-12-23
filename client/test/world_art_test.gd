@@ -32,22 +32,25 @@ func test_draws_a_view_without_errors() -> void:
 	assert_bool(done[0]).is_true()
 	host.queue_free()
 
-func test_walk_frame_is_locked_to_distance_and_every_tile_ends_on_a_contact_pose() -> void:
+func test_walk_phase_is_locked_to_distance_per_direction() -> void:
 	var a := WorldArt.load_default()
 	a.tamer_update(Vector2i(10, 10), 0.0)                       # first draw: no slide
 	a.tamer_update(Vector2i(11, 10), 1000.0)                    # step east, slide starts
 	a.tamer_update(Vector2i(11, 10), 1000.0 + WorldArt.STEP_MS * 0.5)
 	assert_float(a.tamer_pos().x).is_equal_approx(10.5, 0.001)
-	assert_str(a.tamer_pose()).contains("0.50 tiles").contains("frame 5")       # start frame 3 + 2 frames of the 4 per tile
+	assert_str(a.tamer_pose()).contains("0.50 cycles").contains("frame 4")      # side: 64 px a cycle, half a tile = half a cycle = the second contact pose
 	a.tamer_update(Vector2i(11, 10), 1000.0 + WorldArt.STEP_MS * 2.0)
-	assert_str(a.tamer_pose()).contains("1.00 tiles").contains("frame 7")       # a whole tile lands on the contact pose
-	a.tamer_update(Vector2i(12, 10), 2000.0)                    # chained step: the distance keeps counting (no reset between tiles)
-	a.tamer_update(Vector2i(12, 10), 2000.0 + WorldArt.STEP_MS)
-	assert_str(a.tamer_pose()).contains("2.00 tiles").contains("frame 3")       # two tiles = one full 8-frame cycle
+	assert_str(a.tamer_pose()).contains("1.00 cycles").contains("frame 0")      # a whole tile = one cycle, ends on contact
+	var b := WorldArt.load_default()
+	b.tamer_update(Vector2i(10, 10), 0.0)
+	b.tamer_update(Vector2i(10, 11), 1000.0)                    # step south
+	b.tamer_update(Vector2i(10, 11), 1000.0 + WorldArt.STEP_MS * 2.0)
+	assert_str(b.tamer_pose()).contains("1.60 cycles")          # front: 40 px a cycle, 1.6 cycles a tile
 
 func test_review_preview_walks_in_place_at_the_step_cadence() -> void:
 	var a := WorldArt.load_default()
 	a.tamer_preview("left", true, WorldArt.STEP_MS / 1000.0)    # one tile of walking in place
-	assert_str(a.tamer_pose()).contains("left walk 1.00 tiles").contains("frame 7")
-	a.tamer_preview("up", false, 0.016)
-	assert_str(a.tamer_pose()).contains("up walk")              # keeps the pose until the next draw settles it into idle
+	assert_str(a.tamer_pose()).contains("left walk 1.00 cycles").contains("frame 0")
+	var b := WorldArt.load_default()
+	b.tamer_preview("down", true, WorldArt.STEP_MS / 1000.0)
+	assert_str(b.tamer_pose()).contains("down walk 1.60 cycles").contains("frame 4")

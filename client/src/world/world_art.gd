@@ -21,7 +21,7 @@ const NPC_FILES := {
 const PLAYER_FILE := "world_ph__npc_player.png"
 ## Animated Tamer (ART placeholder sheet, H-ART-0126, wired by ART at the director's request): 14 columns (idle x6, walk x8) x 4 rows (down, up, left, right), frame 96 x 144, feet pivot (48,128).
 ## Presentation only: the server still decides every step; this only slides the picture from the old tile to the new one and picks the frame.
-const TAMER_FILE := "world_ph__tamer_sheet.png"
+const TAMER_FILE := "world_ph__tamer_sheet_v3.png"      # ART v3 sheet (front/back v5 knees, side v4): 16 columns, idle 0-5, walk 6-13, stop pose 14, start pose 15; right row = mirror of left
 const TAMER_FRAME := Vector2(96.0, 144.0)
 const TAMER_PIVOT := Vector2(48.0, 128.0)
 const TAMER_ROWS := {"down": 0, "up": 1, "left": 2, "right": 3}
@@ -29,11 +29,15 @@ const IDLE_FRAMES := 6
 const IDLE_FPS := 6.0
 const WALK_FRAMES := 8
 const STEP_MS := 260.0                             # time to slide one tile = the step cadence of a held key (WorldScene.STEP_GAP_MS; the server allows 4 steps a second)
-## Walk frame = distance travelled, not a clock (H-ENG-0104): the sheet holds two steps in its 8 walk frames (frames 0-3 one leg leads, 4-7 the other), so a tile is 4 frames and the
-## cycle is exactly two tiles. Frame index 3 (sheet column 9) and 7 (column 13) are the double-support contact poses: a walk starts on one, and every whole tile lands on one.
-const FRAMES_PER_TILE := 4.0
-const WALK_START_FRAME := 3
-const SETTLE_MS := 90.0                            # a stop holds the contact pose this long before the idle pose (no snap from a mid-stride frame)
+## Walk phase = distance travelled, not a clock (H-ENG-0104, ART data `tamer_walk_v5_data.json`): one 8-frame cycle takes GROUND_PX_PER_CYCLE pixels of ground (side 64 = one tile, so two steps a tile;
+## front and back 40, so 1.6 cycles a tile). Walk frames 0 and 4 (sheet columns 6 and 10) are the contact poses: a walk starts on frame 0 and stops on the nearest contact frame.
+const TILE_PX := 64.0
+const GROUND_PX_PER_CYCLE := {"down": 40.0, "up": 40.0, "left": 64.0, "right": 64.0}
+const STOP_COLUMN := 14
+const START_COLUMN := 15
+const START_MS := 60.0                             # the start pose shows this long when leaving idle (ART)
+const CONTACT_MS := 50.0                           # a stop shows the contact frame this long, then the stop pose, then idle
+const STOP_MS := 80.0
 const LINGER_MS := 180.0                           # keeps the walk pose across the short gap between two chained steps (server round trip) while a direction is held
 const GATE_NPC := "npc_ph_04"                      # the Gate Warden; the Cave Gate opens once the server reports that fight as done
 
@@ -51,7 +55,10 @@ var _seen := Vector2i(-99999, -99999)              # the Tamer tile last drawn
 var _from := Vector2.ZERO                          # float tile position the current slide started from
 var _fp := Vector2.ZERO                            # float tile position of the Tamer now
 var _t0 := 0.0                                     # time the current slide started
-var _walk_dist := 0.0                              # tiles walked since the last idle pose: drives the walk frame (distance locked, so the feet cannot drift against the slide)
+var _phase := 0.0                                  # walk cycles completed since the last idle pose: drives the walk frame (distance locked, so the feet cannot drift against the slide)
+var _walk_began := -1.0e9                          # time (ms) the current walk left idle (start pose window)
+var _was_walking := false
+var _stopped_at := -1.0e9
 var _preview_walk := false                         # review mode: walk in place (tamer_preview)
 var _held := ""                                    # direction held right now ("" = none)
 var _slide_end := -1.0e9                           # time (ms) the last slide finished, for the linger
@@ -136,18 +143,25 @@ func _update_tamer(center: Vector2i, now: float) -> void:
 	if not _moving:
 		_fp = Vector2(center)
 	if not (absi(d.x) > 1 or absi(d.y) > 1 or (d.x != 0 and d.y != 0)):
-		_walk_dist += (_fp - before).length()
+		_phase += (_fp - before).length() * TILE_PX / float(GROUND_PX_PER_CYCLE[_facing])
 
 ## Review mode (the Tamer Center test scene's close-up): show the walk cycle in place at the live step cadence (one tile per STEP_MS) or the idle pose, facing `dir`.
 func tamer_preview(dir: String, walking: bool, dt: float) -> void:
 	_facing = dir
 	_preview_walk = walking
 	if walking:
-		_walk_dist += dt / (STEP_MS / 1000.0)
+		_phase += dt / (STEP_MS / 1000.0) * TILE_PX / float(GROUND_PX_PER_CYCLE[_facing])
 
 ## What the Tamer is showing, for the review HUD.
 func tamer_pose() -> String:
-	return "%s walk %.2f tiles, frame %d" % [_facing, _walk_dist, (WALK_START_FRAME + int(floor(_walk_dist * FRAMES_PER_TILE + 0.0001))) % WALK_FRAMES] if _walk_dist > 0.0 else "%s idle" % _facing
+	return "%s walk %.2f cycles, frame %d" % [_facing, _phase, _walk_frame()] if _phase > 0.0 else "%s idle" % _facing
+
+func _walk_frame() -> int:
+	return int(floor(_phase * float(WALK_FRAMES) + 0.0001)) % WALK_FRAMES
+
+## The contact frame a stop lands on: the nearest of walk frames 0 and 4 (half a cycle apart).
+func _contact_frame() -> int:
+	return (int(roundf(_phase * 2.0)) % 2) * 4
 
 ## For other scenes that show the animated Tamer (the town test scene, D-ENG-079): advance the slide to `center` and draw it. Same code as the world view.
 func tamer_update(center: Vector2i, now_ms: float) -> void:
@@ -237,11 +251,17 @@ func draw(canvas: CanvasItem, center: Vector2i, view: Vector2i, tile: float, tim
 func _draw_tamer(canvas: CanvasItem, origin_px: Vector2, s: float, now: float) -> void:
 	var col: int
 	var walking := _preview_walk or _moving or (_held != "" and now - _slide_end <= LINGER_MS)
-	var settling := not walking and _walk_dist > 0.0 and now - _slide_end <= SETTLE_MS
-	if walking or settling:
-		col = IDLE_FRAMES + (WALK_START_FRAME + int(floor(_walk_dist * FRAMES_PER_TILE + 0.0001))) % WALK_FRAMES
+	if walking and not _was_walking and _phase == 0.0 and not _preview_walk:
+		_walk_began = now
+	if _was_walking and not walking:
+		_stopped_at = now
+	_was_walking = walking
+	if walking:
+		col = START_COLUMN if (not _preview_walk and now - _walk_began < START_MS) else IDLE_FRAMES + _walk_frame()
+	elif _phase > 0.0 and now - _stopped_at < CONTACT_MS + STOP_MS:
+		col = IDLE_FRAMES + _contact_frame() if now - _stopped_at < CONTACT_MS else STOP_COLUMN
 	else:
-		_walk_dist = 0.0
+		_phase = 0.0
 		col = int(now / 1000.0 * IDLE_FPS) % IDLE_FRAMES
 	var feet := (_fp + Vector2(0.5, 0.5)) * T - origin_px
 	var src := Rect2(Vector2(float(col), float(int(TAMER_ROWS[_facing]))) * TAMER_FRAME, TAMER_FRAME)

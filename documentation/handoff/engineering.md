@@ -157,6 +157,10 @@
 - Update (H-ART-0012): API auth to GameLabStudio works (this session). Style guide v0.1: `documentation/art/style_guide.md`; no engine impact yet. Element accent hexes in §5 are PROPOSED and can feed `vfx/` and icon tints once approved. Raw generations are still uncommitted pending the R-ART-002 `art_source/` LFS decision.
 
 ## 4. Log
+### H-ENG-0105 — 2026-12-23 — ART v3 Tamer sheet integrated: distance-driven phase per direction, start/stop poses (D-ENG-083, R-ENG-031 answered)
+`world_ph__tamer_sheet_v3.png` (SHA-256 `d46508d8cd0563ee24ae7e4161bbe76b9185c39b5ec986d48761d7158ad984dd`, ART commit d2e494b) is now the sheet the game and the Tamer Center scene use; artwork untouched. GP 40 px per cycle for up/down, 64 for left/right; contact frames 0 and 4; start pose 60 ms, contact 50 ms then stop pose 80 ms on a stop. Evidence and report: `documentation/review/tamer_walk_v3_integration_2026_12_23/` (four-direction close-up, all directions at normal speed, idle-walk-stop-idle; 60 fps Godot captures). GdUnit 221/0.
+- **For ART:** front/back run 12.8 frames a tile (about 49 fps at 4 tiles a second); below that display rate frames are skipped. Please look at the recordings and say if the front/back cadence reads right or needs a longer stride.
+- **Not done:** director review; real GPU, Windows, Redmi 14C. KI-ENG-079 stays open until reviewed in the running game.
 ### H-ENG-0104 — 2026-12-23 — Tamer walk animation: ENG playback corrected, ART frames defective in the side views (D-ENG-082, R-ENG-031)
 Director rejected the walk (slides). Report `documentation/review/tamer_walk_animation_2026_12_23/REPORT.md` with three recordings (close-up in place, every direction, idle-walk-stop-idle) and frame analysis.
 - **ENG fixed:** walk frame is now locked to distance (4 frames a tile, two tiles = one cycle, starts and ends each tile on a contact pose), stop settles on the contact pose before idle, no restart on chained steps or turns. In `world_art.gd` (+ review modes in `town_test.gd`, 2 GdUnit cases).
