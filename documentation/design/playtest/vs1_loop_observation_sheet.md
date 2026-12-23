@@ -1,0 +1,42 @@
+# VS-1 loop: DES acceptance review and human observation sheet
+
+Owner: DES. 2026-12-23. D-DES-081, H-DES-0091. Status of every threshold: **PROPOSED** (targets to observe, not rules). Complements `vs1_playtest_plan.md` §8b; does not replace it.
+
+## Part A. DES review of ENG's D1 full-loop result (automated, in the build)
+Fill one row per dossier §6 step from ENG's report; DES marks pass or fail from the evidence, never from the claim. Level of proof must be written (server test, Godot run, human).
+| # | Step (dossier §6) | ENG evidence (file, commit) | Proof level | Encounters used | In-game minutes | DES verdict |
+|--:|---|---|---|--:|--:|---|
+| 1 | Free starter received | | | | | |
+| 2 | Guided first encounter completed | | | | | |
+| 3 | First six wild encounters use the early band (L2–3) | | | | | |
+| 4 | Starter developed; two more Beasts captured | | | | | |
+| 5 | All three tamed through the demo switch and levelled by field use | | | | | |
+| 6 | Team level 7 or above | | | | | |
+| 7 | Recovered at the Tamer Center | | | | | |
+| 8 | Scout defeated; Warden challenged | | | | | |
+| 9 | Warden defeated within 3 attempts; gate open; Glimmer Hollow reached | | | | | |
+Negative cases (dossier §6): one Beast at L10 loses; the same team at L5 loses; demo switch off = taming refused with no state change; switch cannot be turned on in a production configuration. Record result and seed for each.
+DES bottleneck checks on the numbers (flag, do not fix silently): encounters or minutes more than twice the pacing target (about 60 minutes to the Warden); more than 15 encounters spent only to level the two captured Beasts; any step needing travel above the PROPOSED limits (forest 32 steps, river 30, gate row 56); any fight in steps 3–5 lost by a three-Beast team that followed the objective line.
+
+## Part B. Human observation sheet (one per tester; observer records, tester is not coached)
+Header: tester id, date, device (Windows, Android, browser), build id and commit, observer, taming switch on or off.
+| Measure | How recorded | PROPOSED target (observe only) |
+|---|---|---|
+| Time to leave the Tamer Center area | clock from first input | under 2 min |
+| Time to first wild encounter, steps taken | clock and step count | under 3 min; 32 steps expected |
+| Time to starter chosen, guided fight done | clock | under 6 min |
+| Encounters to captured Beast 1 and 2, capsules used | tally | within 8 encounters per capture |
+| Time to river and to Scout | clock | river under 3 min walking from the bridge decision |
+| Total time to Warden attempt 1 | clock | about 60 min |
+| Warden attempts, wins, time stuck | tally | win in 3 attempts or fewer for 80 % of testers (target band first attempt 30–60 %) |
+| Losses before the Warden; longest loss streak | tally | observe |
+| Times the tester needed the objective line again, or asked where to go | tally | observe |
+| Confusion points | free text with timestamp: where, what they tried, what they said | list all |
+| Progression blockers | a point where the tester cannot continue for more than 2 min | any is a finding |
+| Excess travel | tester states walking felt too long, where | note each |
+| Recovery use | did they find the Tamer Center and understand the wait | yes or no and why |
+| Objective line and result panel | could they say the next goal after each battle | yes or no |
+Questions after (neutral): what was the goal, what was unclear, what would you do next, would you continue.
+
+## Part C. Rules
+Results are reported by level: document, automated, Godot, human. Human results need at least 5 testers before any claim (plan §4). A metric outside its band for 3 of 5 testers opens a DES correction proposal with the data; nothing is changed silently, and the Warden level needs director approval.
