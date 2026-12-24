@@ -478,6 +478,11 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0110 — 2026-12-24 — HANDOFF: reviews of ENG's NPC-blocking and wild-cap implementations, Warden and capsule investigation completed (D-DES-104)
+- **Files:** `documentation/design/playtest/d1_godot_evidence_review.md` §4a, `tools/des_check/approved_values.json` (only `combat/params.json` hash), `tools/des_check/warden_policy_probe.ts` (adds the server-bot policy column). Base main 5f09841.
+- **Tested (2026-12-24):** full server suite 613 passed, 0 failed, 1 todo; client suite 267/0; `validate:world` and `validate:data` 0 errors; content gate 124/124; typecheck clean. **Untested:** Godot-level NPC refusal, Godot cap path (draw text seen only in tests), human, Android.
+- **Needed:** ENG optional: give the scripted bot the engine's expected-damage choice or a heal rule; skip rare targets when throwing. Director: nothing new; recommendations are proposals.
+
 ### H-DES-0109 — 2026-12-23 — HANDOFF: director decisions recorded; nav limit 58; cap review checklist (D-DES-103)
 - **Files:** `documentation/design/world/town_adaptation_review_protocol.md` (update section), `documentation/design/world/v2_distances_and_play_tests.md` (APPROVED), `tools/des_check/content_gate.py` (124 checks). **Tested:** `des_check.sh` data stages pass on main ef8d38a plus change (content gate 124/124). **Untested:** ENG's NPC blocking and cap (not on main yet when written).
 - **For ENG, exact package edit after NPC blocking lands** (`tools/validate_world/packages/hub_sample_v2.world_package.json`, navigation): `spawn_to_cave_gate_approach` steps_today 55 to 57, max_steps 56 to 58; `spawn_to_scout` to [28,52], steps_today 26 to 25, max_steps 30. DES will do this edit itself only after ENG's core change is on main, if ENG prefers.
