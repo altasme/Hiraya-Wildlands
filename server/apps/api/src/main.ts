@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import pg from "pg";
-import { AccountsService } from "../../../packages/accounts/src/index.ts";
+import { AccountsService, resolveGuestRegistration } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
 import { CollectionService, FormationService, HarvestService, RecoveryService, resolveDemoTaming } from "../../../packages/collection/src/index.ts";
 import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadStarterKit, loadWorldData } from "../../../packages/data/src/index.ts";
@@ -47,6 +47,10 @@ const skus = loadSkuCatalog(dataDir);
 // The demo switch is resolved here, before anything uses it: it is fail-closed in production (resolveDemoTaming throws), and the demo-only five-capsule kit follows it.
 let demoTaming = false;
 try { demoTaming = resolveDemoTaming(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+// Guest registration switch (S-2): off unless GUEST_REGISTRATION=1 with HIRAYA_ENV=local|demo|test; refuses to start in production.
+let guestRegistration = false;
+try { guestRegistration = resolveGuestRegistration(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+if (guestRegistration) console.warn("api: GUEST REGISTRATION IS ON (test environment only; never in production)");
 const starterKit = loadStarterKit(dataDir, demoTaming ? "demo" : undefined);   // data/economy/starter_kit.json (D-DES-044: 3 capsules) or, demo build only, starter_kit_demo.json (5)
 if (!starterKit) console.warn("api: no starter kit file: a fulfilled starter purchase will not grant the starter kit");
 let payments: PaymentsService | undefined;
@@ -68,7 +72,7 @@ const server = createServer(createApp({
   pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit, demoTaming }),
   formation: new FormationService({ pool }),
   recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
-  harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1",
+  harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1", guestRegistration,
   ...(process.env["SANDBOX_PAYMENTS"] === "1" && sandbox ? { sandbox } : {}),   // dev-only "pay" button
 }));
 const port = Number(process.env["PORT"] ?? 3000);

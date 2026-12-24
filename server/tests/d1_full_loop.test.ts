@@ -67,7 +67,7 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
   async function serve(demoTaming: boolean, kit?: "demo") {
     const collection = new CollectionService({ pool, combat: COMBAT, skus: loadSkuCatalog(DATA_DIR), starterKit: loadStarterKit(DATA_DIR, kit), demoTaming });
     const accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: REGION.id, x: REGION.spawn[0], y: REGION.spawn[1] } });
-    const s = createServer(createApp({ pool, accounts, collection, harvest: new HarvestService({ pool, combat: COMBAT, table: loadHarvestTable(DATA_DIR) }), formation: new FormationService({ pool }), recovery }));
+    const s = createServer(createApp({ pool, accounts, guestRegistration: true, collection, harvest: new HarvestService({ pool, combat: COMBAT, table: loadHarvestTable(DATA_DIR) }), formation: new FormationService({ pool }), recovery }));
     await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
     return { s, base: `http://127.0.0.1:${(s.address() as AddressInfo).port}` };
   }

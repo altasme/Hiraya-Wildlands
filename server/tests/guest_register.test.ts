@@ -21,7 +21,7 @@ describeDb("guest accounts and registration allowances (D-ENG-067)", () => {
 
   async function start(registerLimits: { perAddress?: number; global?: number }, trustProxy = false): Promise<string> {
     const accounts = new AccountsService(pool, { accessSecret: "t".repeat(40), nameRules: { blockedTerms: [] }, start: { regionId: "region_ph_01", x: 0, y: 0 } });
-    const server = createServer(createApp({ pool, accounts, registerLimits, trustProxy }));
+    const server = createServer(createApp({ pool, accounts, registerLimits, trustProxy, guestRegistration: true }));
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
     servers.push(server);
     return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

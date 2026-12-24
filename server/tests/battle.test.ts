@@ -113,7 +113,8 @@ describeDb("battle service (ENG-010a)", () => {
       if (!r.ok) throw new Error(`replay rejected ${r.code}`);
       s = r.state;
     }
-    expect(s).toEqual(done.state);
+    expect(s).toEqual((await q("SELECT state FROM battles WHERE id = $1", [view.id]))[0].state);   // the replayed log equals the STORED state, real RNG streams included
+    expect(done.state).toEqual({ ...s, rng: {} });                                                    // S-1: the view a client gets is that state with the RNG streams blanked
     expect((await q("SELECT result FROM battles WHERE id = $1", [view.id]))[0].result).toEqual(done.result);
   });
 

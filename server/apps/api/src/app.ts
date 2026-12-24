@@ -23,6 +23,8 @@ export interface AppOptions {
   sandbox?: SandboxProvider;
   /** Use CF-Connecting-IP / X-Forwarded-For for the client address (only behind a proxy you control). */
   trustProxy?: boolean;
+  /** Whether `guest: true` registrations are accepted (S-2). Default false: fail-closed. apps/api/src/main.ts resolves it from GUEST_REGISTRATION and refuses production. */
+  guestRegistration?: boolean;
   /** Registration allowances per hour (D-ENG-067): per address bucket (IPv6 counted by /64) and for the whole server. */
   registerLimits?: { perAddress?: number; global?: number };
   now?: () => number;
@@ -70,10 +72,13 @@ export function createApp(opts: AppOptions): RequestListener {
           return send(res, 503, { service: "api", status: "degraded", db: "unreachable" });
         }
       }
+      case "GET /auth/config":   // public, no secrets: lets the client show the guest button only where the server allows it
+        return send(res, 200, { guestRegistration: opts.guestRegistration === true });
       case "POST /auth/register": {
         limit(limits.register, addressBucket(ip));
         limit(limits.registerAll, "all");
         const b = await body(req);
+        if (b["guest"] === true && !opts.guestRegistration) return send(res, 403, { error: { code: "guest_registration_disabled", message: "guest accounts are not available on this server; register with an email and password" } });
         return send(res, 201, await accounts.register(b["email"], b["password"], b["guest"] === true));
       }
       case "POST /auth/login": {

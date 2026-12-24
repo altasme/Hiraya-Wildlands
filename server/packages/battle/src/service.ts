@@ -307,7 +307,9 @@ export class BattleService {
   }
 
   private view(id: string, kind: string, state: BattleState): BattleView {
-    return { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state, legal: legalActions(state, this.data), result: state.result };
+    // S-1 (security): the named RNG streams are server-only. A client that could read them could predict card order, AI choices and critical hits, so every view sent to a client carries an empty `rng`.
+    // The stored state in the database keeps the real streams; `legal` and `result` are computed from the real state above.
+    return { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state: { ...state, rng: {} as BattleState["rng"] }, legal: legalActions(state, this.data), result: state.result };
   }
   private async fromRowAsync(r: Row): Promise<BattleView> { return r.status === "setup" ? this.setupView(r) : this.fromRow(r); }
   private fromRow(r: Row): BattleView {
