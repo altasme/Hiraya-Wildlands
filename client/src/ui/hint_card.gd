@@ -45,9 +45,14 @@ func _ready() -> void:
 	panel.name = "Card"
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	anchor.add_child(panel)
+	var pad := MarginContainer.new()
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		pad.add_theme_constant_override(side, int(ui.small_px() * 0.6))
+	panel.add_child(pad)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(row)
+	pad.add_child(row)
 	var l := Label.new()
 	l.name = "Text"
 	l.text = str(TEXT.get(key, ""))
@@ -60,7 +65,8 @@ func _ready() -> void:
 	var x := Button.new()
 	x.name = "Dismiss"
 	x.text = "OK"
-	x.custom_minimum_size = Vector2(ui.tap_px(), ui.tap_px())
+	x.custom_minimum_size = Vector2(ui.tap_px() * 1.5, ui.tap_px())
+	x.add_theme_font_size_override("font_size", ui.text_px())     # first phone-size render showed a tiny OK: size it like every other button
 	x.pressed.connect(func() -> void:
 		dismissed.emit(key)
 		queue_free())

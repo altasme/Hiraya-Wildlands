@@ -848,6 +848,14 @@
    "source": "`ux/tamer_center_demo_spec.md` §4; D-DES-079"
   },
   {
+   "key": "ui.tc.welcome_back_hint",
+   "text": "Your Beasts need recovery. Open the Tamer Center to heal them.",
+   "surface": "second line of the defeat-return banner (max 2 lines, about 5 s, dismissible)",
+   "trigger": "arrival at the Tamer Center entrance after a defeat",
+   "status": "PROPOSED",
+   "source": "`ux/recovery_integration_handoff.md` section 5; D-DES-099, D-DES-105"
+  },
+  {
    "key": "ui.tc.party_button",
    "text": "Party",
    "surface": "Tamer Center screen or toast",

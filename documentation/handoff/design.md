@@ -478,6 +478,12 @@ Director clarified the minimum prototype (1 of 4 starters; roam the first area; 
 - Verified: GdUnit4 110 cases, Vitest 405; pack `documentation/review/vfx_corrections/` (recording from the real screen and engine, event log, screenshots)
 - Not done: Android legibility (no device; strip is smaller than DES's proposed 7 mm / 12 sp, KI-ENG-031), device performance, other Beasts/effects (held)
 - Next: DES re-review (R-ENG-010)
+### H-DES-0111 — 2026-12-24 — HANDOFF: guidance overlay prototype (Warden hint + defeat-return banner) (D-DES-105)
+- **Files:** `client/src/ui/{guidance_overlay,welcome_banner,guidance_demo}.gd` (+`.uid`), `client/src/ui/hint_card.gd` (button and padding fix), `client/scenes/guidance_demo.tscn`, `client/test/guidance_overlay_test.gd` (+`.uid`), `documentation/design/text/prototype_strings_v1.json` (+`ui.tc.welcome_back_hint`, PROPOSED), screenshot `documentation/design/ux/guidance_prototype/`. Base main 54ad335.
+- **Run:** `godot --path client res://scenes/guidance_demo.tscn`. **Tested (2026-12-24):** 6 new GdUnit cases pass; full client suite 273 cases, 0 errors, 0 failures; `validate:data` 0 errors; phone-size render (1640x720, density 2.625, EMULATION) checked by eye, one defect (tiny OK button) found and fixed.
+- **Untested:** in the live world, with real defeat flow, human, Android device.
+- **Needed from ENG:** wire two calls (contract in `guidance_overlay.gd`): `warden_confirm` when an NPC confirmation opens, `defeat_return` when the world loads after a defeat; keep `allow_proposed` false in production until the director approves the banner text; decide where `seen` persists. **Director:** approve or change the banner text and placement (D-DES-099 section 5).
+
 ### H-DES-0110 — 2026-12-24 — HANDOFF: reviews of ENG's NPC-blocking and wild-cap implementations, Warden and capsule investigation completed (D-DES-104)
 - **Files:** `documentation/design/playtest/d1_godot_evidence_review.md` §4a, `tools/des_check/approved_values.json` (only `combat/params.json` hash), `tools/des_check/warden_policy_probe.ts` (adds the server-bot policy column). Base main 5f09841.
 - **Tested (2026-12-24):** full server suite 613 passed, 0 failed, 1 todo; client suite 267/0; `validate:world` and `validate:data` 0 errors; content gate 124/124; typecheck clean. **Untested:** Godot-level NPC refusal, Godot cap path (draw text seen only in tests), human, Android.
