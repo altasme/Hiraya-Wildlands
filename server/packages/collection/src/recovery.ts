@@ -46,7 +46,11 @@ export class RecoveryService {
     const bal = await this.d.pool.query<{ bc: string }>("SELECT bc FROM balances WHERE account_id = $1", [accountId]);
     return {
       beasts: beasts.map((b) => this.view(b)),
-      items: Object.values(this.d.data.items).map((i) => ({ itemId: i.id, name: i.name, qty: qty.get(i.id) ?? 0, healPercent: i.healPercent, priceBc: i.shopPriceBc })),
+      items: [
+        ...Object.values(this.d.data.items).map((i) => ({ itemId: i.id, name: i.name, qty: qty.get(i.id) ?? 0, healPercent: i.healPercent, priceBc: i.shopPriceBc })),
+        // display only: the Essence Capsule count the Tamer Center shows (the free starter kit grants them, D-DES-044); not a heal item, not for sale
+        { itemId: "item_essence_capsule", name: "Essence Capsule", qty: qty.get("item_essence_capsule") ?? 0, healPercent: 0, priceBc: null },
+      ],
       bc: Number(bal.rows[0]?.bc ?? 0),
       times: this.d.data.times,
     };
