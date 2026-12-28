@@ -19,7 +19,10 @@ Changes GDD §6.2 (status P, so it may change with approval) and `combat_rules.m
 
 Pool unchanged (section 1). Only the **split** changes.
 
-**Participant:** a player Beast that was on the field at the start of at least one round **and** used at least one card or defended at least once (acted). A Beast that is only swapped in and out, or that never acts, is not a participant (anti-abuse, section 5). Bench Beasts that never fought get nothing.
+**Participant:**
+- **Fainted Beast:** any player Beast that was on the field at the start of at least one round and then fainted. It always gets at least the floor, even if it was knocked out in round 1 before it could act.
+- **Surviving Beast:** on the field at the start of at least 2 rounds **and** acted at least once (used a card or defended). A survivor that was only swapped in and out, or in for one round, or never acts, is not a participant (anti-abuse, section 5).
+- Bench Beasts that never fought get nothing.
 
 **Rounds on field** `r_i`: the number of rounds in which the Beast was on the field at round start, counted until its first faint (a Beast that is switched out and back in keeps counting while on the field). `R` = total rounds of the battle.
 
@@ -38,7 +41,7 @@ Pool unchanged (section 1). Only the **split** changes.
 | Defeat (all player Beasts fainted) | No EXP, unchanged. |
 | Fled | No EXP, unchanged. |
 | PvP | No EXP, unchanged (CR-18 X9). |
-| Fainted Beast | Participates with its reduced weight (new: today it gets 0). |
+| Fainted Beast | Participates with its reduced weight, at least the floor (new: today it gets 0). |
 | Late switch-in that survives | Weight by rounds on field, so less than a full-battle Beast. |
 | Bench never entered | 0. |
 | Level cap 30 | Share is computed and discarded for a capped Beast (unchanged). |
@@ -48,11 +51,12 @@ Pool unchanged (section 1). Only the **split** changes.
 1. **One Beast.** Survives: weight 100, gets 60 (same as today). If it faints the battle is a defeat: 0 (same as today).
 2. **Two Beasts.** A on the field all 6 rounds (w 100); B faints in round 2 (r = 2, w = 33). Σw = 133. A = 6000/133 = 45.1, B = 1980/133 = 14.9; floors 45 + 14 = 59, remainder 1 goes to A: **A 46, B 14**. Today: A 60, B 0.
 3. **Three Beasts.** A all 6 rounds (100); B faints in round 1 (r = 1, 16 → floor 25); C replaces B in round 3 and survives (r = 4, w 66). Σw = 191. Exact: A 31.41, B 7.85, C 20.73; floors 31 + 7 + 20 = 58, the two leftover points go to the largest remainders B then C: **A 31, B 8, C 21**. Today: A 30, C 30, B 0.
-4. **Swap-in only.** D enters in round 6 and does not act: not a participant, 0.
+4. **Swap-in only.** D enters in round 6 and survives: only 1 round on the field, so not a participant, 0. (A Beast that enters in round 6 and is knocked out in round 6 is a fainted Beast and gets the floor.)
+5. **Knocked out before acting.** B is KO'd in round 1 before it acts: it still gets the floor (as in example 3, B = 8).
 
 ## 5. Anti-abuse
 
-- **Switch-in-and-leave / feeding a weak Beast:** needs `acted at least once` plus weight by rounds on field. A Beast swapped in for the last round gets about 1/R of the pool or the floor only if it acted; with F = 25 it can still take up to about 20% of the pool for one action. Recommendation to the Director in section 7 (Choice 5) sets a minimum of 2 rounds on field to earn the floor.
+- **Switch-in-and-leave / feeding a weak Beast:** a **surviving** Beast needs 2 rounds on the field and at least one action, and is then weighted by rounds on field. A Beast that is swapped in for the last round and survives gets nothing. A Beast that is knocked out always gets the floor (the Director's "fainted early gets less, not nothing"); it cannot be farmed, because it must have been on the field at a round start and lost its HP in the fight.
 - **Level gap:** no EXP scaling by the level difference between Beasts (none exists today). A low-level Beast that survives a hard fight still gains fast. Left as is for VS-1 (balance work, not this change).
 - **Rematch farming:** unchanged; NPC `rematch` rules already cover it.
 - Server-authoritative: shares are computed in `server/packages/core` only; the client shows the result.
@@ -67,7 +71,7 @@ Total EXP given per battle is **the same as today** (pool is unchanged and now f
 2. **Floor F for an early faint:** 25% (recommended), 0% (early faint gets nothing, as today) or 50%.
 3. **What "early" means:** continuous, by rounds on field out of rounds in the battle (recommended), or a threshold such as "faints in the first half = half share".
 4. **Late survivors:** weight by rounds on field (recommended), or full share if still alive at the end.
-5. **Who participates:** acted at least once (recommended); add a minimum of 2 rounds on field to earn the floor (recommended, closes most of the feeding trick).
+5. **Who participates:** any Beast that fainted after being on the field at a round start gets at least the floor; a surviving Beast needs 2 rounds on the field and at least one action (recommended). Alternative: survivors need only 1 action.
 6. **Defeat and flee:** no EXP (recommended, unchanged), or a small consolation share for the Beasts that fought.
 7. **NPC vs wild:** same rule (recommended), or a different pool for NPCs.
 8. **Level-gap scaling:** none in VS-1 (recommended), or scale EXP down when the Beast is far above the enemy.
