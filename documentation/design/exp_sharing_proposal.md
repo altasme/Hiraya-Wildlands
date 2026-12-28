@@ -65,7 +65,7 @@ Pool unchanged (section 1). Only the **split** changes.
 
 ## 6. Effect on the level curve
 
-Total EXP given per battle is **the same as today** (pool is unchanged and now fully distributed). It moves from "survivors only, equal" to "everyone who fought, weighted by time on the field". Survivors in a battle where a teammate fainted gain **less** than today (example 2: 60 → 46); Beasts that faint gain more than today (0 → 14). `exp_to_next(L) = 20 + 6L²`: L5 needs 170, L10 needs 620, so a share of 14 is under 10% of a L5 level. The species values and the divisor are not touched.
+Total EXP given per battle is **the same as today** (pool is unchanged and now fully distributed). It moves from "survivors only, equal" to "everyone who fought, weighted by time on the field". Survivors in a battle where a teammate fainted gain **less** than today (example 2: 60 → 45); Beasts that faint gain more than today (0 → 15). `exp_to_next(L) = 20 + 6L²`: L5 needs 170, L10 needs 620, so a share of 15 is under 10% of a L5 level. The species values and the divisor are not touched.
 
 ## 7. Choices for the Director (each with DES recommendation)
 
