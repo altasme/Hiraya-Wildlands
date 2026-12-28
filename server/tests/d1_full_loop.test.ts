@@ -124,10 +124,10 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
     const power = (id: string) => (COMBAT.cards[id] as { power?: number } | undefined)?.power ?? 0;
     const best = cards.sort((a, b) => power(b.cardId) - power(a.cardId))[0];
     if (best) { const t = weakest(best.targets); return t ? { type: "card", uid: cur, seq, cardId: best.cardId, target: t } : { type: "card", uid: cur, seq, cardId: best.cardId }; }
-    const ba = legal.find((x): x is Extract<LegalAction, { type: "basic_attack" }> => x.type === "basic_attack")!;
+    const ba = legal.find((x): x is Extract<LegalAction, { type: "card" }> => x.type === "card")!;
     const t = weakest(ba.targets);
     void foes;
-    return t ? { type: "basic_attack", uid: cur, seq, target: t } : { type: "basic_attack", uid: cur, seq };
+    return t ? { type: "card", cardId: ba.cardId, uid: cur, seq, target: t } : { type: "card", cardId: ba.cardId, uid: cur, seq };
   }
   /** Plays a battle to its result. captureWanted: wear the wild Beast down below 40 % then throw capsules until it is caught or none are left. */
   async function play(account: string, view: BattleView, opts: { capture?: boolean; fleeIfOver?: number } = {}): Promise<{ view: BattleView; commands: number; capsules: number }> {
@@ -167,8 +167,8 @@ describeDb("D1: Warden progression played end to end (automated, server level)",
   function pickCareful(view: BattleView, seq: number, _maxHp: number): Cmd {
     const legal = legalActions(view.state, COMBAT);
     const cur = view.state.current!;
-    const ba = legal.find((x): x is Extract<LegalAction, { type: "basic_attack" }> => x.type === "basic_attack");
-    if (ba) { const t = ba.targets === "auto" ? undefined : ba.targets[0]; return t ? { type: "basic_attack", uid: cur, seq, target: t } : { type: "basic_attack", uid: cur, seq }; }
+    const ba = legal.find((x): x is Extract<LegalAction, { type: "card" }> => x.type === "card");
+    if (ba) { const t = ba.targets === "auto" ? undefined : ba.targets[0]; return t ? { type: "card", cardId: ba.cardId, uid: cur, seq, target: t } : { type: "card", cardId: ba.cardId, uid: cur, seq }; }
     return pick(view, seq);
   }
 

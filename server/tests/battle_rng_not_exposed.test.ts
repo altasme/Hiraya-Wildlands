@@ -51,8 +51,8 @@ describeDb("S-1: RNG state is never sent to a client", () => {
     expectNoRng(await svc.resume(acct, view.id), "resume"); expectNoRng(await svc.active(acct), "active");
     let v = view;
     for (let i = 0; i < 200 && !v.result; i++) {
-      const l = legalActions(v.state, DATA).find((x) => x.type === "basic_attack")!;
-      const cmd: Command = l.type === "basic_attack" && Array.isArray(l.targets) ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+      const l = legalActions(v.state, DATA).find((x) => x.type === "card")!;
+      const cmd: Command = l.type === "card" && Array.isArray(l.targets) ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
       const r = await svc.command(acct, view.id, cmd); expectNoRng(r, `command ${i}`); v = r.view;
     }
     expect(v.result, "battle ended").toBeTruthy(); expectNoRng(v, "ended view"); expectNoRng(await svc.resume(acct, view.id), "resume after end");
@@ -72,7 +72,7 @@ describeDb("S-1: RNG state is never sent to a client", () => {
     };
     let c = await open();
     c.send({ type: "battle_resume", ref: "r1" }); const m1 = await c.next(); expect(m1.type).toBe("battle_state"); expectNoRng(m1, "battle_resume");
-    const cmd = { type: "defend", uid: m1.view.state.current, seq: m1.view.seq };
+    const cmd = { type: "wait", uid: m1.view.state.current, seq: m1.view.seq };
     c.send({ type: "battle_command", ref: "k1", battleId: view.id, command: cmd }); const m2 = await c.next(); expect(m2.type).toBe("battle_events"); expectNoRng(m2, "battle_command");
     c.send({ type: "battle_command", ref: "k2", battleId: view.id, command: cmd }); expectNoRng(await c.next(), "replayed command");
     c.close(); c = await open(); c.send({ type: "battle_resume", ref: "r2" }); expectNoRng(await c.next(), "resume after reconnect"); c.close();

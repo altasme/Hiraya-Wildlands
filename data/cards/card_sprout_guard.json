@@ -2,6 +2,7 @@
   "id": "card_sprout_guard",
   "name": "PH_Sprout Guard",
   "category": "defensive",
+  "type": "defence",
   "cost": 2,
   "element": "elem_flora",
   "target": "ally",
@@ -13,5 +14,8 @@
       "status": "status_guard"
     }
   ],
-  "comment": "PROPOSED (D-DES-009). Card of beast_ph_01, unlock L5. Concept card; numbers tunable in DES-007."
+  "comment": "PROPOSED (D-DES-009). Card of beast_ph_01, unlock L5. Concept card; numbers tunable in DES-007.",
+  "effect_words": [
+    "Guard an ally"
+  ]
 }

@@ -45,9 +45,9 @@ describeDb("NPC Tamers and discovery points (ENG-014b)", () => {
     for (let i = 0; i < 300; i++) {
       const v = await battles.resume(acct, id);
       if (v.result) return v;
-      const l = legalActions(v.state, COMBAT).find((x) => x.type === "basic_attack")!;
-      const cmd: Command = l.type === "basic_attack" && Array.isArray(l.targets)
-        ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+      const l = legalActions(v.state, COMBAT).find((x) => x.type === "card")!;
+      const cmd: Command = l.type === "card" && Array.isArray(l.targets)
+        ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
       await battles.command(acct, id, cmd);
     }
     throw new Error("battle did not finish");

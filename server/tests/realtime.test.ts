@@ -19,12 +19,12 @@ const CFG: BattleConfig = { kind: "wild", seed: 5, player: party(["01", "02"], "
 describe("protocol parsing", () => {
   it("accepts well-formed commands and drops unknown fields", () => {
     expect(parseCommand({ type: "card", seq: 3, uid: "p0", cardId: "card_x", target: "e0", evil: 1 })).toEqual({ type: "card", seq: 3, uid: "p0", cardId: "card_x", target: "e0" });
-    expect(parseCommand({ type: "defend", seq: 0, uid: "p0" })).toEqual({ type: "defend", seq: 0, uid: "p0" });
+    expect(parseCommand({ type: "wait", seq: 0, uid: "p0" })).toEqual({ type: "wait", seq: 0, uid: "p0" });
     expect(parseCommand({ type: "reposition", seq: 1, uid: "p0", toRow: "mid" })).toEqual({ type: "reposition", seq: 1, uid: "p0", toRow: "mid" });
   });
   it("rejects malformed commands", () => {
-    for (const bad of [null, [], {}, { type: "defend" }, { type: "defend", seq: -1, uid: "a" }, { type: "defend", seq: 1.5, uid: "a" }, { type: "card", seq: 1, uid: "a" },
-      { type: "reposition", seq: 1, uid: "a", toRow: "top" }, { type: "capsule", seq: 1, uid: "a" }, { type: "nuke", seq: 1, uid: "a" }, { type: "defend", seq: 1, uid: "x".repeat(65) }]) {
+    for (const bad of [null, [], {}, { type: "wait" }, { type: "wait", seq: -1, uid: "a" }, { type: "wait", seq: 1.5, uid: "a" }, { type: "card", seq: 1, uid: "a" },
+      { type: "reposition", seq: 1, uid: "a", toRow: "top" }, { type: "capsule", seq: 1, uid: "a" }, { type: "nuke", seq: 1, uid: "a" }, { type: "wait", seq: 1, uid: "x".repeat(65) }]) {
       expect(parseCommand(bad)).toBeNull();
     }
   });
@@ -127,18 +127,18 @@ describeDb("realtime gateway (ENG-010b)", () => {
     expect(st).toMatchObject({ type: "battle_state", ref: "2" });
     expect(st["view"].id).toBe(view.id);
     expect(st["view"].legal.length).toBeGreaterThan(0);
-    c.send({ type: "battle_command", ref: "3", battleId: view.id, command: { type: "defend", uid: view.state.current, seq: view.seq } });
+    c.send({ type: "battle_command", ref: "3", battleId: view.id, command: { type: "wait", uid: view.state.current, seq: view.seq } });
     const r = await c.next();
     expect(r).toMatchObject({ type: "battle_events", ref: "3", battleId: view.id });
     expect(r["view"].seq).toBeGreaterThan(view.seq);
-    expect(r["events"].some((e: Msg) => e["type"] === "defend")).toBe(true);
+    expect(r["events"].some((e: Msg) => e["type"] === "wait")).toBe(true);
   });
 
   it("returns engine rejections as errors and keeps the connection", async () => {
     const a = await account();
     const c = await signedIn(a.token);
     const { view } = await battles.start(a.id, CFG);
-    c.send({ type: "battle_command", ref: "s", battleId: view.id, command: { type: "defend", uid: view.state.current, seq: view.seq + 9 } });
+    c.send({ type: "battle_command", ref: "s", battleId: view.id, command: { type: "wait", uid: view.state.current, seq: view.seq + 9 } });
     expect(await c.next()).toMatchObject({ type: "error", ref: "s", code: "stale_command" });
     c.send({ type: "battle_command", ref: "m", battleId: view.id, command: { type: "bogus", seq: 0, uid: "p0" } });
     expect(await c.next()).toMatchObject({ type: "error", code: "invalid_command" });
@@ -152,7 +152,7 @@ describeDb("realtime gateway (ENG-010b)", () => {
     const a = await account(), b = await account();
     const { view } = await battles.start(a.id, CFG);
     const c = await signedIn(b.token);
-    c.send({ type: "battle_command", ref: "x", battleId: view.id, command: { type: "defend", uid: view.state.current, seq: view.seq } });
+    c.send({ type: "battle_command", ref: "x", battleId: view.id, command: { type: "wait", uid: view.state.current, seq: view.seq } });
     expect(await c.next()).toMatchObject({ type: "error", code: "not_found" });
   });
 
@@ -180,8 +180,8 @@ describeDb("realtime gateway (ENG-010b)", () => {
     const c = await signedIn(a.token);
     let { view } = await battles.start(a.id, { ...CFG, kind: "npc", seed: 12 });
     for (let i = 0; i < 200 && view.status === "active"; i++) {
-      const l = view.legal.find((x) => x.type === "basic_attack")!;
-      const command = { type: "basic_attack", uid: view.state.current, seq: view.seq, ...(l.type === "basic_attack" && Array.isArray(l.targets) ? { target: l.targets[0] } : {}) };
+      const l = (view.legal as Array<{ type: string; cardId: string; targets: string[] | "auto" }>).filter((x) => x.type === "card").sort((p, q) => (DATA.cards[q.cardId]?.power ?? 0) - (DATA.cards[p.cardId]?.power ?? 0))[0];
+      const command = !l ? { type: "wait", uid: view.state.current, seq: view.seq } : { type: "card", cardId: l.cardId, uid: view.state.current, seq: view.seq, ...(Array.isArray(l.targets) ? { target: l.targets[0] } : {}) };
       c.send({ type: "battle_command", battleId: view.id, command });
       const r = await c.next();
       expect(r["type"]).toBe("battle_events");

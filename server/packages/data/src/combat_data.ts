@@ -15,7 +15,6 @@ function readAll<T extends { id: string }>(dir: string): Record<string, T> {
   return out;
 }
 
-export const BASIC_ATTACK_ID = "card_basic_attack";
 
 export function loadCombatData(dataDir: string): CombatData {
   const params = readJson(join(dataDir, "combat", "params.json")) as CombatParams;
@@ -23,7 +22,6 @@ export function loadCombatData(dataDir: string): CombatData {
   const statuses = readAll<StatusDef>(join(dataDir, "statuses"));
   const species = readAll<SpeciesDef>(join(dataDir, "beasts"));
   const attackTable = (readJson(join(dataDir, "elements", "attack_table.json")) as { matrix: CombatData["attackTable"] }).matrix;
-  if (!cards[BASIC_ATTACK_ID]) throw new Error(`missing ${BASIC_ATTACK_ID}`);
   for (const c of Object.values(cards)) {
     for (const e of c.effects ?? []) if (e.type === "status" && !statuses[e.status]) throw new Error(`${c.id}: unknown status ${e.status}`);
     if (!attackTable[c.element] && c.element !== "none") throw new Error(`${c.id}: unknown element ${c.element}`);
@@ -32,7 +30,7 @@ export function loadCombatData(dataDir: string): CombatData {
     if (!attackTable[s.element]) throw new Error(`${s.id}: unknown element ${s.element}`);
     for (const c of s.cards ?? []) if (!cards[c.id]) throw new Error(`${s.id}: unknown card ${c.id}`);
   }
-  return { params, cards, statuses, species, attackTable, basicAttackId: BASIC_ATTACK_ID };
+  return { params, cards, statuses, species, attackTable };
 }
 
 /** The cards a Beast of `level` can equip: unlocked ones, in unlock order, at most `card_slots` (GDD §6.2). */

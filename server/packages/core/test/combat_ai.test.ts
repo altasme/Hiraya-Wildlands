@@ -15,7 +15,7 @@ describe("AI choices", () => {
   });
   it("never picks flee, switch, reposition or capsule, even in a wild battle (CR-22)", () => {
     const { state } = battle({ kind: "wild", capsules: 3, player: [unit("a", "sp_a"), unit("b", "sp_b")], enemy: [unit("x", "sp_wild")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } });
-    for (const p of AI_PROFILES) expect(["card", "basic_attack", "defend"]).toContain(pick(state, p).type);
+    for (const p of AI_PROFILES) expect(["card", "wait"]).toContain(pick(state, p).type);
   });
   it("elemental aims an 'any' card at the foe with the best element multiplier", () => {
     const data = withCards({ aqua_any: { id: "aqua_any", cost: 0, power: 40, target: "any", element: "elem_aqua" } });
@@ -27,10 +27,9 @@ describe("AI choices", () => {
     expect(c.type === "card" && c.cardId).toBe("aqua_any");
     expect(c.type === "card" && c.target).toBe(best);
   });
-  it("defensive defends when hurt and has nothing worth doing; aggressive attacks", () => {
+  it("with no card worth playing the AI still acts: it plays the cheap card, or Waits when nothing is legal", () => {
     const { state } = battle({ player: [unit("a", "sp_a", 5, { hp: 10 })], enemy: [unit("x", "sp_dummy")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } });
-    expect(pick(state, "defensive").type).toBe("defend");
-    expect(pick(state, "aggressive").type).toBe("basic_attack");
+    expect(pick(state, "aggressive").type).toBe("card");
   });
   it("defensive heals a hurt ally", () => {
     const { state } = battle({ player: [unit("a", "sp_a", 5, { cards: ["heal25"], hp: 10 })], enemy: [unit("x", "sp_dummy")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } });

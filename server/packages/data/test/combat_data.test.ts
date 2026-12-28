@@ -11,7 +11,7 @@ describe("loadCombatData", () => {
   const data = loadCombatData(DATA);
   it("loads the VS-1 content", () => {
     expect(Object.keys(data.species)).toHaveLength(8);
-    expect(data.cards["card_basic_attack"]).toBeDefined();
+    expect(data.cards["card_basic_attack"]).toBeUndefined();   // retired by D-DES-097 (Wait)
     expect(Object.keys(data.statuses).sort()).toEqual(["status_burn", "status_guard", "status_empower", "status_poison", "status_slow", "status_stun"].sort());
     expect(data.params.card_slots).toBe(4);
     expect(data.attackTable["elem_flora"]).toBeDefined();

@@ -2,6 +2,7 @@
   "id": "card_murk_spray",
   "name": "PH_Murk Spray",
   "category": "elemental",
+  "type": "skill",
   "cost": 2,
   "element": "elem_aqua",
   "target": "priority",
@@ -13,5 +14,9 @@
       "status": "status_slow"
     }
   ],
-  "comment": "PROPOSED (D-DES-009). Card of beast_ph_04, unlock L12. Concept card; numbers tunable in DES-007."
+  "comment": "PROPOSED (D-DES-009). Card of beast_ph_04, unlock L12. Concept card; numbers tunable in DES-007.",
+  "effect_words": [
+    "Hits the front foe",
+    "Slow"
+  ]
 }

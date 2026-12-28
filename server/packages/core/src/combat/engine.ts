@@ -115,16 +115,15 @@ export function legalActions(s: BattleState, data: CombatData): LegalAction[] {
   if (s.result || !s.current) return [];
   const u = s.units[s.current]!;
   const out: LegalAction[] = [];
-  const cardIds = [data.basicAttackId, ...u.cards];
-  for (const id of cardIds) {
+  for (const id of u.cards) {
     const c = data.cards[id]!;
-    if (id !== data.basicAttackId && ((u.cooldowns[id] ?? 0) > 0)) continue;
+    if ((u.cooldowns[id] ?? 0) > 0) continue;
     if (u.ap < c.cost) continue;
     const t = targetChoices(s, u, c);
     if (t === null) continue;
-    out.push(id === data.basicAttackId ? { type: "basic_attack", targets: t } : { type: "card", cardId: id, targets: t });
+    out.push({ type: "card", cardId: id, targets: t });
   }
-  out.push({ type: "defend" });
+  out.push({ type: "wait" });   // D-DES-097: always legal on the Beast's own turn
   const reserve = reserveOf(s, u.side).filter((uid) => battleReady(s.units[uid]!));
   if (u.ap >= data.params.switch_ap_cost && reserve.length) out.push({ type: "switch", reserve });
   // Reposition (CR-14) is not offered: formations are locked once combat begins (D-DES-035, FORMATION_LOCKED_IN_COMBAT).
@@ -178,14 +177,12 @@ export function applyCommand(prev: BattleState, cmd: Command, data: CombatData, 
 
 function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: Rng, ev: BattleEvent[]): Fail | null {
   switch (cmd.type) {
-    case "card":
-    case "basic_attack": {
-      const cardId = cmd.type === "basic_attack" ? data.basicAttackId : cmd.cardId;
-      const isBasic = cardId === data.basicAttackId;
+    case "card": {
+      const cardId = cmd.cardId;
       const card = data.cards[cardId];
       if (!card) return fail("unknown_card", `no card ${cardId}`);
-      if (!isBasic && !a.cards.includes(cardId)) return fail("card_not_equipped", "that card is not equipped");
-      if (!isBasic && (a.cooldowns[cardId] ?? 0) > 0) return fail("card_on_cooldown", "that card is on cooldown");
+      if (!a.cards.includes(cardId)) return fail("card_not_equipped", "that card is not equipped");
+      if ((a.cooldowns[cardId] ?? 0) > 0) return fail("card_on_cooldown", "that card is on cooldown");
       if (a.ap < card.cost) return fail("not_enough_ap", `needs ${card.cost} AP, has ${a.ap}`);
       const targets = resolveTargets(s, a, card, cmd.target);
       if (targets === null) return fail("no_target", "no legal target");
@@ -193,9 +190,9 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
       useCard(s, a, card, targets, data, rng, ev);
       return null;
     }
-    case "defend":
-      a.defending = true; a.actions = (a.actions ?? 0) + 1;
-      ev.push({ type: "defend", uid: a.uid });
+    case "wait":
+      a.actions = (a.actions ?? 0) + 1;   // counts as acting for the EXP rule (D-DES-095)
+      ev.push({ type: "wait", uid: a.uid, ap: a.ap });
       return null;
     case "switch": {
       const cost = data.params.switch_ap_cost;
@@ -247,6 +244,8 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
       if (success) end(s, data, ev, "fled", null);
       return null;
     }
+    default:
+      return fail("unknown_command", `no such command ${String((cmd as { type?: unknown }).type)}`);   // basic_attack and defend were retired by D-DES-097
   }
 }
 

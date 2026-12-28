@@ -52,8 +52,8 @@ describeDb("onboarding: guided first fight and early band", () => {
   const enemy = (r: Enc) => Object.values(r.battle.view.state.units).filter((u) => u.side === "enemy")[0]!;
   const state = async (a: string) => (await q("SELECT wild_resolved, guided_state, guided_attempts FROM tamer_world WHERE account_id = $1", [a]))[0] as { wild_resolved: number; guided_state: string; guided_attempts: number };
   const attack = (v: BattleView): Command => {
-    const l = legalActions(v.state, COMBAT).find((x) => x.type === "basic_attack")!;
-    return l.type === "basic_attack" && Array.isArray(l.targets) ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+    const l = legalActions(v.state, COMBAT).find((x) => x.type === "card")!;
+    return l.type === "card" && Array.isArray(l.targets) ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
   };
   const heal = (a: string) => db().client.query("UPDATE beasts SET hp = 9999 WHERE account_id = $1", [a]);
   async function win(a: string, r: Enc, anyEnd = false) {

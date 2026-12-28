@@ -100,7 +100,7 @@ describeDb("encounter flow over the gateway with formation setup", () => {
     c.send({ type: "battle_confirm", ref: "f2", battleId: id });
     expect(await c.next()).toMatchObject({ type: "battle_events", battleId: id, view: { status: "active", seq: started["view"].seq } });
     const v = started["view"];
-    const cmd = { type: "defend", uid: v.state.current, seq: v.seq };
+    const cmd = { type: "wait", uid: v.state.current, seq: v.seq };
     c.send({ type: "battle_command", ref: "k1", battleId: id, command: cmd });
     const r1 = await c.next();
     expect(r1["type"]).toBe("battle_events");

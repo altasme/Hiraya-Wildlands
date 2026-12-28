@@ -6,7 +6,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import type { Command } from "../packages/core/src/index.ts";
 import { BattleService, type BattleView } from "../packages/battle/src/index.ts";
 import { CollectionService } from "../packages/collection/src/index.ts";
-import { loadCombatData, loadSkuCatalog, loadWorldData } from "../packages/data/src/index.ts";
+import { defaultLoadout, loadCombatData, loadSkuCatalog, loadWorldData } from "../packages/data/src/index.ts";
 import { WorldService, type StepResult } from "../packages/world/src/index.ts";
 import { describeDb, newAccount, useTestDb } from "./db_helper.ts";
 
@@ -57,7 +57,7 @@ describeDb("wild round cap: draw settlement (R-ENG-033)", () => {
   /** The player only defends, so nobody wins: the fight ends when the cap is reached. */
   async function stall(a: string, v: BattleView): Promise<BattleView> {
     for (let i = 0; i < 200 && !v.result; i++) {
-      v = (await battles.command(a, v.id, { type: "defend", uid: v.state.current!, seq: v.seq } as Command)).view;
+      v = (await battles.command(a, v.id, { type: "wait", uid: v.state.current!, seq: v.seq } as Command)).view;
     }
     return v;
   }
@@ -99,13 +99,13 @@ describeDb("wild round cap: draw settlement (R-ENG-033)", () => {
       const bid = (await q("INSERT INTO beasts (account_id, species_id, state, level, exp, hp, ap_max, obtained_via) VALUES ($1, 'beast_ph_02', 'tamed', 5, 0, 9999, 6, 'starter') RETURNING id", [a]))[0].id as string;
       const { view } = await battles.start(a, {
         kind: "wild", seed: sd, capsules: 0,
-        player: [{ uid: bid, speciesId: "beast_ph_02", level: 5, hp: 9999, cards: [] }], playerFormation: { front: bid },
+        player: [{ uid: bid, speciesId: "beast_ph_02", level: 5, hp: 9999, cards: defaultLoadout(BASE, "beast_ph_02", 5) }], playerFormation: { front: bid },
         enemy: [{ uid: "wild_1", speciesId: "beast_ph_08", level: 5, cards: [] }], enemyFormation: { front: "wild_1" },
       });
       let v = view;
       for (let i = 0; i < 400 && !v.result; i++) {
         const target = v.state.current === bid ? "wild_1" : null;
-        const cmd: Command = target && i % 3 !== 0 ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target } as Command : { type: "defend", uid: v.state.current!, seq: v.seq } as Command;
+        const cmd: Command = target && i % 3 !== 0 ? { type: "card", cardId: (v.legal.find((x) => x.type === "card") as { cardId: string } | undefined)?.cardId ?? "none", uid: v.state.current!, seq: v.seq, target } as Command : { type: "wait", uid: v.state.current!, seq: v.seq } as Command;
         v = (await battles.command(a, v.id, cmd)).view;
       }
       expect(v.result, `seed ${sd} did not end`).not.toBeNull();

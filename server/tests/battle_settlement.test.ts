@@ -49,7 +49,7 @@ describeDb("battle resolution and settlement are idempotent", () => {
   }
   const finishing = (v: BattleView, capsule: boolean): Command => capsule
     ? { type: "capsule", uid: v.state.current!, seq: v.seq, target: "wild_1" }
-    : { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: "wild_1" };
+    : { type: "card", cardId: (v.legal.find((x) => x.type === "card") as { cardId: string }).cardId, uid: v.state.current!, seq: v.seq, target: "wild_1" };
   const counts = async (battleId: string) => ({
     settlements: (await q("SELECT count(*)::int AS n FROM battle_settlements WHERE battle_id = $1", [battleId]))[0].n,
     log: (await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [battleId]))[0].n,
@@ -82,7 +82,7 @@ describeDb("battle resolution and settlement are idempotent", () => {
     expect(await counts(out.view.id)).toEqual(afterFirst.c);
     expect((await q("SELECT level, exp, hp, version FROM beasts WHERE id = $1", [mine]))[0]).toEqual(afterFirst.beast);
     // a different command on the finished battle is still refused, and a stale command with other content is not replayed
-    expect(await code(battles.command(a, out.view.id, { ...cmd, type: "defend" } as Command))).toBe("battle_over");
+    expect(await code(battles.command(a, out.view.id, { ...cmd, type: "wait" } as Command))).toBe("battle_over");
     // recovery: resume and active tell the same story
     expect(await battles.active(a)).toBeNull();
     expect((await battles.resume(a, out.view.id)).result).toEqual(out.view.result);

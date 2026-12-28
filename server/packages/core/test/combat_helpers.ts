@@ -32,7 +32,7 @@ const species: Record<string, SpeciesDef> = Object.fromEntries([
 
 const card = (id: string, c: Partial<CardDef> & Pick<CardDef, "cost" | "power">): CardDef => ({ id, element: "elem_flora", target: "priority", ...c });
 const cards: Record<string, CardDef> = Object.fromEntries([
-  json("cards/card_basic_attack.json") as CardDef,
+  card("strike", { cost: 1, power: 6, element: "none" }),   // stands in for the retired Basic Attack (D-DES-097) in fixtures
   card("flora_hit", { cost: 2, power: 12 }),
   card("big3", { cost: 3, power: 10, element: "none" }),
   card("big5", { cost: 5, power: 10, element: "none" }),
@@ -53,11 +53,10 @@ export const DATA_FIXTURE: CombatData = {
   params: json("combat/params.json"),
   cards, statuses, species,
   attackTable: json("elements/attack_table.json").matrix,
-  basicAttackId: "card_basic_attack",
 };
 
 export const unit = (uid: string, speciesId: string, level = 5, over: { hp?: number; cards?: string[] } = {}) =>
-  ({ uid, speciesId, level, cards: over.cards ?? [], ...(over.hp !== undefined ? { hp: over.hp } : {}) });
+  ({ uid, speciesId, level, cards: (over.cards ?? []).length >= 4 ? over.cards! : [...(over.cards ?? []), "strike"], ...(over.hp !== undefined ? { hp: over.hp } : {}) });
 
 /** Replays scripted draws per stream, then falls back to the seeded stream. Asserts every scripted draw is in range. */
 export function scripted(script: Record<string, number[]>, fallback: Rng): Rng {

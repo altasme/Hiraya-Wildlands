@@ -12,7 +12,7 @@ const start = (kind: "wild" | "npc", enemy = "sp_slow", over: Record<string, unk
 /** Defend with whoever is up until the battle ends or the round counter passes `maxRound` (the stalemate: nobody attacks). */
 const stall = (s: BattleState, maxRound: number, data: CombatData = DATA_FIXTURE): BattleState => {
   for (let i = 0; i < 20_000 && !s.result && s.round <= maxRound; i++) {
-    const r = applyCommand(s, { type: "defend", uid: s.current!, seq: s.seq } as Command, data);
+    const r = applyCommand(s, { type: "wait", uid: s.current!, seq: s.seq } as Command, data);
     if (!r.ok) throw new Error(`${r.code}: ${r.message}`);
     s = r.state;
   }
@@ -20,7 +20,7 @@ const stall = (s: BattleState, maxRound: number, data: CombatData = DATA_FIXTURE
 };
 /** Defend until `uid` is up in round `round` (the battle must still be running). */
 const toTurn = (s: BattleState, round: number, uid: string): BattleState => {
-  for (let i = 0; i < 20_000 && !s.result && !(s.round === round && s.current === uid); i++) s = play(s, { type: "defend", uid: s.current! }).state;
+  for (let i = 0; i < 20_000 && !s.result && !(s.round === round && s.current === uid); i++) s = play(s, { type: "wait", uid: s.current! }).state;
   return s;
 };
 
@@ -40,12 +40,12 @@ describe("wild round cap (R-ENG-033)", () => {
     let s = start("wild");
     let last: ReturnType<typeof applyCommand> | null = null;
     for (let i = 0; i < 20_000 && !s.result; i++) {
-      last = applyCommand(s, { type: "defend", uid: s.current!, seq: s.seq } as Command, DATA_FIXTURE);
+      last = applyCommand(s, { type: "wait", uid: s.current!, seq: s.seq } as Command, DATA_FIXTURE);
       if (!last.ok) throw new Error(last.message);
       s = last.state;
     }
     expect(last && last.ok ? ofType(last.events, "battle_end").map((e) => e.result.outcome) : []).toEqual(["draw"]);
-    expect(applyCommand(s, { type: "defend", uid: "a", seq: s.seq } as Command, DATA_FIXTURE).ok).toBe(false);
+    expect(applyCommand(s, { type: "wait", uid: "a", seq: s.seq } as Command, DATA_FIXTURE).ok).toBe(false);
   });
 
   it("T-CAP40-2: a kill during round 40 is a victory, not a draw", () => {

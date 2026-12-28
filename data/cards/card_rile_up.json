@@ -2,6 +2,7 @@
   "id": "card_rile_up",
   "name": "PH_Rile Up",
   "category": "other",
+  "type": "skill",
   "cost": 2,
   "element": "elem_venom",
   "target": "priority",
@@ -14,5 +15,9 @@
       "apply_to": "self"
     }
   ],
-  "comment": "PROPOSED (D-DES-009). Card of beast_ph_03, unlock L12. Concept card; numbers tunable in DES-007."
+  "comment": "PROPOSED (D-DES-009). Card of beast_ph_03, unlock L12. Concept card; numbers tunable in DES-007.",
+  "effect_words": [
+    "Hits the front foe",
+    "Empower self"
+  ]
 }

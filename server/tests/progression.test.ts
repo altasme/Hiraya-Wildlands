@@ -56,8 +56,8 @@ describeDb("progression and harvest (ENG-016)", () => {
       enemy: [{ uid: "wild_1", speciesId: enemy.species, level: enemy.level, ...(enemy.hp ? { hp: enemy.hp } : {}), cards: defaultLoadout(COMBAT, enemy.species, enemy.level) }], enemyFormation: { front: "wild_1" },
     })).view;
     for (let i = 0; i < 300 && !v.result; i++) {
-      const l = legalActions(v.state, COMBAT).find((x) => x.type === "basic_attack")!;
-      const cmd: Command = l.type === "basic_attack" && Array.isArray(l.targets) ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+      const l = legalActions(v.state, COMBAT).find((x) => x.type === "card")!;
+      const cmd: Command = l.type === "card" && Array.isArray(l.targets) ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
       v = (await battles.command(acct, v.id, cmd)).view;
     }
     return v;

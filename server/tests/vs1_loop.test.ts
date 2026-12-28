@@ -69,8 +69,8 @@ describeDb("VS-1 gameplay loop, payments off", () => {
     const legal = legalActions(v.state, COMBAT);
     const card = legal.find((x) => x.type === "card");
     if (card && card.type === "card") return Array.isArray(card.targets) ? { type: "card", uid, seq, cardId: card.cardId, target: card.targets[0]! } : { type: "card", uid, seq, cardId: card.cardId };
-    const l = legal.find((x) => x.type === "basic_attack")!;
-    return l.type === "basic_attack" && Array.isArray(l.targets) ? { type: "basic_attack", uid, seq, target: l.targets[0]! } : { type: "basic_attack", uid, seq };
+    const l = legal.find((x) => x.type === "card")!;
+    return l.type === "card" && Array.isArray(l.targets) ? { type: "card", cardId: l.cardId, uid, seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid, seq };
   };
 
   it("one account plays the whole loop; the free starter is retained, the captured-and-tamed Beast of the same species is harvested", async () => {

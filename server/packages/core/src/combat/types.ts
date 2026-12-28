@@ -38,7 +38,6 @@ export interface CombatData {
   /** matrix[attacker][defender] in percent (data/elements/attack_table.json). */
   attackTable: Record<string, Record<string, number>>;
   /** The always-available Basic Attack card id (GDD §8.6). */
-  basicAttackId: string;
 }
 
 // ---- randomness ---------------------------------------------------------------------------------------------------
@@ -125,8 +124,7 @@ export interface BattleConfig {
 // ---- commands and events ------------------------------------------------------------------------------------------
 export type Command =
   | { type: "card"; seq: number; uid: string; cardId: string; target?: string }
-  | { type: "basic_attack"; seq: number; uid: string; target?: string }
-  | { type: "defend"; seq: number; uid: string }
+  | { type: "wait"; seq: number; uid: string }   // D-DES-097: replaces basic_attack and defend; 0 AP, keeps AP
   | { type: "switch"; seq: number; uid: string; reserveUid: string }
   | { type: "reposition"; seq: number; uid: string; toRow: RowName }
   | { type: "capsule"; seq: number; uid: string; target: string }
@@ -144,7 +142,8 @@ export type BattleEvent =
   | { type: "heal"; uid: string; amount: number; hp: number }
   | { type: "status_applied"; uid: string; status: string; remaining: number }
   | { type: "status_expired"; uid: string; status: string }
-  | { type: "defend"; uid: string }
+  | { type: "defend"; uid: string }   // legacy: stored logs only, never emitted any more (D-DES-097)
+  | { type: "wait"; uid: string; ap: number }
   | { type: "switch"; out: string; in: string; row: RowName }
   | { type: "reposition"; uid: string; from: RowName; to: RowName; swappedWith: string | null }
   | { type: "faint"; uid: string }
@@ -158,8 +157,7 @@ export type ApplyResult =
 
 export type LegalAction =
   | { type: "card"; cardId: string; targets: string[] | "auto" }
-  | { type: "basic_attack"; targets: string[] | "auto" }
-  | { type: "defend" }
+  | { type: "wait" }
   | { type: "switch"; reserve: string[] }
   | { type: "reposition"; toRows: RowName[] }
   | { type: "capsule"; targets: string[] }

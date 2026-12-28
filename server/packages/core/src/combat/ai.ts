@@ -58,11 +58,11 @@ function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], dat
 function options(s: BattleState, a: Unit, data: CombatData, profile: AiProfile, legal: LegalAction[]): Option[] {
   const out: Option[] = [];
   for (const act of legal) {
-    if (act.type !== "card" && act.type !== "basic_attack") continue;
-    const cardId = act.type === "basic_attack" ? data.basicAttackId : act.cardId;
+    if (act.type !== "card") continue;
+    const cardId = act.cardId;
     const c = data.cards[cardId]!;
     const make = (target?: string): Command => {
-      const base = act.type === "basic_attack" ? { type: "basic_attack" as const, uid: a.uid, seq: s.seq } : { type: "card" as const, uid: a.uid, cardId, seq: s.seq };
+      const base = { type: "card" as const, uid: a.uid, cardId, seq: s.seq };
       return target === undefined ? base : { ...base, target };
     };
     if (act.targets === "auto") {
@@ -71,11 +71,6 @@ function options(s: BattleState, a: Unit, data: CombatData, profile: AiProfile, 
     } else {
       for (const tid of act.targets) out.push({ command: make(tid), value: valueOf(s, a, cardId, [tid], data, profile) });
     }
-  }
-  // Defend: only the defensive profile uses it, when hurt (CR-12 value is damage avoided next round).
-  if (profile === "defensive" && legal.some((l) => l.type === "defend")) {
-    const hurt = a.hp * 2 < a.maxHp;
-    out.push({ command: { type: "defend", uid: a.uid, seq: s.seq }, value: hurt ? 5 : 0.5 });
   }
   return out;
 }
@@ -89,7 +84,7 @@ export function chooseCommand(s: BattleState, data: CombatData, profile: AiProfi
   const a = s.units[s.current]!;
   const legal = legalActions(s, data);
   const opts = options(s, a, data, profile, legal);
-  if (!opts.length) return { type: "defend", uid: a.uid, seq: s.seq };              // defend is always legal (CR-06)
+  if (!opts.length) return { type: "wait", uid: a.uid, seq: s.seq };                 // Wait is always legal (D-DES-097)
   const best = Math.max(...opts.map((o) => o.value));
   const top = opts.filter((o) => o.value >= best - 1e-9);
   const pick = top.length === 1 ? top[0]! : top[rng.roll("ai", top.length)]!;

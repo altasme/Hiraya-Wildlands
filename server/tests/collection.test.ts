@@ -145,7 +145,7 @@ describeDb("capture, taming and the initial Beast (ENG-015)", () => {
       kind: "wild", seed: 9, player: [{ uid: mine, speciesId: "beast_ph_01", level: 1, cards: defaultLoadout(COMBAT, "beast_ph_01", 1) }], playerFormation: { front: mine },
       enemy: [{ uid: "wild_1", speciesId: "beast_ph_04", level: 3, cards: defaultLoadout(COMBAT, "beast_ph_04", 3) }], enemyFormation: { front: "wild_1" },
     });
-    for (let v = s.view, i = 0; i < 100 && !v.result; i++) v = (await battles.command(a.accountId, v.id, { type: "defend", uid: v.state.current!, seq: v.seq })).view;
+    for (let v = s.view, i = 0; i < 100 && !v.result; i++) v = (await battles.command(a.accountId, v.id, { type: "wait", uid: v.state.current!, seq: v.seq })).view;
     expect(((await call("GET", "/beasts", { token: a.accessToken })).json.beasts as any[]).filter((b) => b.state === "captured")).toHaveLength(0);
   });
 });

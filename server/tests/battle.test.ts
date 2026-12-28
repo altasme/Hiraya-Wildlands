@@ -2,7 +2,7 @@ import { join } from "node:path";
 import pg from "pg";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { BattleError, BattleService } from "../packages/battle/src/index.ts";
-import { applyCommand, createBattle, legalActions, type BattleConfig, type BattleState, type Command } from "../packages/core/src/index.ts";
+import { applyCommand, createBattle, legalActions, type BattleConfig, type BattleState, type Command, type LegalAction } from "../packages/core/src/index.ts";
 import { defaultLoadout, loadCombatData } from "../packages/data/src/index.ts";
 import { describeDb, failure, newAccount, useTestDb } from "./db_helper.ts";
 
@@ -25,9 +25,9 @@ describeDb("battle service (ENG-010a)", () => {
     for (let i = 0; i < max; i++) {
       const v = await svc.resume(acct, id);
       if (v.result) return v;
-      const l = legalActions(v.state, DATA).find((x) => x.type === "basic_attack")!;
-      const cmd: Command = l.type === "basic_attack" && Array.isArray(l.targets)
-        ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+      const l = legalActions(v.state, DATA).filter((x): x is Extract<LegalAction, { type: "card" }> => x.type === "card").sort((p, q) => (DATA.cards[q.cardId]?.power ?? 0) - (DATA.cards[p.cardId]?.power ?? 0))[0];
+      const cmd: Command = !l ? { type: "wait", uid: v.state.current!, seq: v.seq } : Array.isArray(l.targets)
+        ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
       await svc.command(acct, id, cmd);
     }
     throw new Error("battle did not finish");
@@ -56,9 +56,9 @@ describeDb("battle service (ENG-010a)", () => {
   it("applies a command, plays the AI turn, and the stored seq advances", async () => {
     const acct = await newAccount(db().client);
     const { view } = await svc.start(acct, cfg());
-    const r = await svc.command(acct, view.id, { type: "defend", uid: view.state.current!, seq: view.seq });
+    const r = await svc.command(acct, view.id, { type: "wait", uid: view.state.current!, seq: view.seq });
     expect(r.view.seq).toBeGreaterThan(view.seq);
-    expect(r.events.some((e) => e.type === "defend")).toBe(true);
+    expect(r.events.some((e) => e.type === "wait")).toBe(true);
     expect((await svc.resume(acct, view.id)).seq).toBe(r.view.seq);
   });
 
@@ -67,8 +67,8 @@ describeDb("battle service (ENG-010a)", () => {
     const { view } = await svc.start(acct, cfg());
     const before = (await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [view.id]))[0].n;
     const uid = view.state.current!;
-    expect(await code(svc.command(acct, view.id, { type: "defend", uid, seq: view.seq + 5 }))).toBe("stale_command");
-    expect(await code(svc.command(acct, view.id, { type: "defend", uid: "e0", seq: view.seq }))).toBe("not_your_turn");
+    expect(await code(svc.command(acct, view.id, { type: "wait", uid, seq: view.seq + 5 }))).toBe("stale_command");
+    expect(await code(svc.command(acct, view.id, { type: "wait", uid: "e0", seq: view.seq }))).toBe("not_your_turn");
     expect(await code(svc.command(acct, view.id, { type: "card", uid, cardId: "card_nope", seq: view.seq }))).toBe("unknown_card");
     expect((await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [view.id]))[0].n).toBe(before);
     expect((await svc.resume(acct, view.id)).seq).toBe(view.seq);
@@ -78,7 +78,7 @@ describeDb("battle service (ENG-010a)", () => {
     const a = await newAccount(db().client), b = await newAccount(db().client);
     const { view } = await svc.start(a, cfg());
     expect(await code(svc.resume(b, view.id))).toBe("not_found");
-    expect(await code(svc.command(b, view.id, { type: "defend", uid: view.state.current!, seq: view.seq }))).toBe("not_found");
+    expect(await code(svc.command(b, view.id, { type: "wait", uid: view.state.current!, seq: view.seq }))).toBe("not_found");
     expect(await svc.active(b)).toBeNull();
     expect((await svc.active(a))!.id).toBe(view.id);
   });
@@ -92,7 +92,7 @@ describeDb("battle service (ENG-010a)", () => {
   it("two identical commands at once: applied once, the duplicate gets the stored result; a different command with that seq is stale", async () => {
     const acct = await newAccount(db().client);
     const { view } = await svc.start(acct, cfg());
-    const cmd: Command = { type: "defend", uid: view.state.current!, seq: view.seq };
+    const cmd: Command = { type: "wait", uid: view.state.current!, seq: view.seq };
     const [x, y] = await Promise.all([svc.command(acct, view.id, cmd), svc.command(acct, view.id, cmd)]);
     expect(x.events).toEqual(y.events);
     expect(x.view.seq).toBe(y.view.seq);
@@ -122,7 +122,7 @@ describeDb("battle service (ENG-010a)", () => {
     const acct = await newAccount(db().client);
     const { view } = await svc.start(acct, cfg({ kind: "npc" }));
     const done = await finish(acct, view.id);
-    expect(await code(svc.command(acct, view.id, { type: "defend", uid: "p0", seq: done.seq }))).toBe("battle_over");
+    expect(await code(svc.command(acct, view.id, { type: "wait", uid: "p0", seq: done.seq }))).toBe("battle_over");
     expect(await svc.active(acct)).toBeNull();
     await svc.start(acct, cfg({ kind: "npc", seed: 9 }));
   });
@@ -152,7 +152,7 @@ describeDb("battle service (ENG-010a)", () => {
   it("the battle log cannot be changed or deleted, even by the app role", async () => {
     const acct = await newAccount(db().client);
     const { view } = await svc.start(acct, cfg());
-    await svc.command(acct, view.id, { type: "defend", uid: view.state.current!, seq: view.seq });
+    await svc.command(acct, view.id, { type: "wait", uid: view.state.current!, seq: view.seq });
     expect(await failure(db().client, "UPDATE battle_log SET actor = 'ai' WHERE battle_id = $1", [view.id])).toMatch(/append-only|forbid|not allowed/i);
     expect(await failure(db().client, "DELETE FROM battle_log WHERE battle_id = $1", [view.id])).not.toBeNull();
   });

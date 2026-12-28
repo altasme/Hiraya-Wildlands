@@ -9,9 +9,9 @@ const duel = (over: Partial<Cfg> = {}, aCards: string[] = [], enemyId = "sp_slow
     player: [unit("a", "sp_a", 5, { cards: aCards })], enemy: [unit("x", enemyId)],
     playerFormation: { front: "a" }, enemyFormation: { front: "x" }, ...over,
   }).state;
-/** Defend with whoever is up until `uid` is up (or the battle ends). */
+/** Wait with whoever is up until `uid` is up (or the battle ends). */
 function passTo(s: BattleState, uid: string): BattleState {
-  for (let i = 0; i < 60 && s.current !== uid && !s.result; i++) s = play(s, { type: "defend", uid: s.current! }).state;
+  for (let i = 0; i < 60 && s.current !== uid && !s.result; i++) s = play(s, { type: "wait", uid: s.current! }).state;
   return s;
 }
 
@@ -67,7 +67,7 @@ describe("turn order (CR-03)", () => {
   it("T-ORD-2: Slow lowers effective SPD from the next round", () => {
     const { state } = battle({ player: [unit("a", "sp_a", 5, { cards: ["slow_any"] })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } });
     expect(state.current).toBe("y");
-    let s = play(state, { type: "defend", uid: "y" }).state;
+    let s = play(state, { type: "wait", uid: "y" }).state;
     s = play(s, { type: "card", uid: "a", cardId: "slow_any", target: "y" }).state;   // y 15 -> 10 (x70/100 = 10)
     expect(s.round).toBe(2);
     expect(s.order).toEqual(["a", "y"]);
@@ -82,9 +82,9 @@ describe("AP (CR-05)", () => {
     expect(s.units.a!.ap).toBe(1);
     s = passTo(s, "a");
     expect(s.units.a!.ap).toBe(3);
-    s = passTo(play(s, { type: "defend", uid: "a" }).state, "a");
+    s = passTo(play(s, { type: "wait", uid: "a" }).state, "a");
     expect(s.units.a!.ap).toBe(5);
-    s = passTo(play(s, { type: "defend", uid: "a" }).state, "a");
+    s = passTo(play(s, { type: "wait", uid: "a" }).state, "a");
     expect(s.units.a!.ap).toBe(6);        // 5 + 2 capped at 6
   });
   it("rejects a card the Beast cannot afford (cost 5 with 4 AP)", () => {
@@ -95,8 +95,8 @@ describe("AP (CR-05)", () => {
 describe("rejections", () => {
   it("rejects stale seq, wrong Beast, unknown/unequipped cards, bad targets", () => {
     const s = duel({}, ["hit_any", "big5"]);
-    expect(applyCommand(s, { type: "defend", uid: "a", seq: 99 }, DATA_FIXTURE)).toMatchObject({ ok: false, code: "stale_command" });
-    expect(reject(s, { type: "defend", uid: "x" })).toBe("not_your_turn");
+    expect(applyCommand(s, { type: "wait", uid: "a", seq: 99 }, DATA_FIXTURE)).toMatchObject({ ok: false, code: "stale_command" });
+    expect(reject(s, { type: "wait", uid: "x" })).toBe("not_your_turn");
     expect(reject(s, { type: "card", uid: "a", cardId: "nope" })).toBe("unknown_card");
     expect(reject(s, { type: "card", uid: "a", cardId: "nuke" })).toBe("card_not_equipped");
     expect(reject(s, { type: "card", uid: "a", cardId: "big5" })).toBe("not_enough_ap");
@@ -113,7 +113,7 @@ describe("rejections", () => {
   it("accepts nothing after the battle ends", () => {
     const s = play(duel({}, ["nuke"]), { type: "card", uid: "a", cardId: "nuke" }).state;
     expect(s.result?.outcome).toBe("victory");
-    expect(applyCommand(s, { type: "defend", uid: "a", seq: s.seq }, DATA_FIXTURE)).toMatchObject({ ok: false, code: "battle_over" });
+    expect(applyCommand(s, { type: "wait", uid: "a", seq: s.seq }, DATA_FIXTURE)).toMatchObject({ ok: false, code: "battle_over" });
     expect(legalActions(s, DATA_FIXTURE)).toEqual([]);
   });
 });
@@ -126,8 +126,12 @@ describe("targeting (CR-06)", () => {
   }).state;
   const hurt = (events: ReturnType<typeof play>["events"]) => ofType(events, "damage").map((d) => d.uid);
   it("priority hits the front-most foe; row_back the back-most", () => {
-    expect(hurt(play(three(), { type: "basic_attack", uid: "a" }).events)).toEqual(["x"]);
+    expect(hurt(play(three(), { type: "card", uid: "a", cardId: "hit_any", target: "x" }).events)).toEqual(["x"]);   // (priority is covered by the next test)
     expect(hurt(play(three(), { type: "card", uid: "a", cardId: "hit_back" }).events)).toEqual(["z"]);
+  });
+  it("priority hits the front-most foe", () => {
+    const s = battle({ player: [unit("a", "sp_a", 5, { cards: ["strike"] })], enemy: [unit("x", "sp_slow"), unit("y", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x", mid: "y" } }).state;
+    expect(hurt(play(s, { type: "card", cardId: "strike", uid: "a" }).events)).toEqual(["x"]);
   });
   it("all_enemies hits everyone front to back; any hits the chosen foe", () => {
     expect(hurt(play(three(), { type: "card", uid: "a", cardId: "hit_all" }).events)).toEqual(["x", "y", "z"]);
@@ -161,7 +165,7 @@ describe("statuses (CR-11)", () => {
     const dots: number[] = ofType(first.events, "dot").map((d) => d.damage);
     let expiredRound = 0;
     for (let i = 0; i < 12 && !expiredRound; i++) {
-      const r = play(s, { type: "defend", uid: s.current! });
+      const r = play(s, { type: "wait", uid: s.current! });
       dots.push(...ofType(r.events, "dot").map((d) => d.damage));
       if (ofType(r.events, "status_expired").some((e) => e.uid === "x")) expiredRound = s.round;
       s = r.state;
@@ -185,18 +189,18 @@ describe("statuses (CR-11)", () => {
     s = play(s, { type: "card", uid: "a", cardId: "guard_self" }).state;
     expect(s.units.a!.statuses.status_guard).toEqual({ remaining: 2, fresh: false });   // fresh flag spent at end of this turn
     s = passTo(s, "a");                                                                 // round 2 turn
-    s = play(s, { type: "defend", uid: "a" }).state;
+    s = play(s, { type: "wait", uid: "a" }).state;
     expect(s.units.a!.statuses.status_guard!.remaining).toBe(1);
     s = passTo(s, "a");                                                                 // round 3 turn
-    s = play(s, { type: "defend", uid: "a" }).state;
+    s = play(s, { type: "wait", uid: "a" }).state;
     expect(s.units.a!.statuses.status_guard).toBeUndefined();
   });
   it("Guard reduces damage taken to 70%", () => {
     const hit = (guard: boolean) => {
       const s = battle({ player: [unit("a", "sp_slow", 5, { cards: guard ? ["guard_self"] : [] })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, scripted({ combat: [10, 10, 10] }, stateRng(duel().rng))).state;
-      let t = play(s, { type: "basic_attack", uid: "y" }).state;
-      if (guard) t = play(t, { type: "card", uid: "a", cardId: "guard_self" }).state; else t = play(t, { type: "basic_attack", uid: "a" }).state;
-      return ofType(play(t, { type: "basic_attack", uid: "y" }, scripted({ combat: [10] }, stateRng(t.rng))).events, "damage")[0]!.amount;
+      let t = play(s, { type: "card", cardId: "strike", uid: "y" }).state;
+      if (guard) t = play(t, { type: "card", uid: "a", cardId: "guard_self" }).state; else t = play(t, { type: "card", cardId: "strike", uid: "a" }).state;
+      return ofType(play(t, { type: "card", cardId: "strike", uid: "y" }, scripted({ combat: [10] }, stateRng(t.rng))).events, "damage")[0]!.amount;
     };
     const plain = hit(false), guarded = hit(true);
     expect(guarded).toBeLessThan(plain);
@@ -204,16 +208,14 @@ describe("statuses (CR-11)", () => {
   it("a damage event names the reductions that were in effect (Guard, Defend) without changing the amount (DES C4)", () => {
     const hit = (cards: string[], act: (s: BattleState) => BattleState) => {
       const s = battle({ player: [unit("a", "sp_slow", 5, { cards })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, scripted({ combat: [10, 10, 10] }, stateRng(duel().rng))).state;
-      let t = play(s, { type: "basic_attack", uid: "y" }).state;
+      let t = play(s, { type: "card", cardId: "strike", uid: "y" }).state;
       t = act(t);
-      return ofType(play(t, { type: "basic_attack", uid: "y" }, scripted({ combat: [10] }, stateRng(t.rng))).events, "damage")[0]!;
+      return ofType(play(t, { type: "card", cardId: "strike", uid: "y" }, scripted({ combat: [10] }, stateRng(t.rng))).events, "damage")[0]!;
     };
-    const plain = hit([], (t) => play(t, { type: "basic_attack", uid: "a" }).state);
+    const plain = hit([], (t) => play(t, { type: "card", cardId: "strike", uid: "a" }).state);
     const guarded = hit(["guard_self"], (t) => play(t, { type: "card", uid: "a", cardId: "guard_self" }).state);
-    const defending = hit([], (t) => play(t, { type: "defend", uid: "a" }).state);
     expect([plain.guarded, plain.defending]).toEqual([false, false]);
     expect([guarded.guarded, guarded.defending]).toEqual([true, false]);
-    expect([defending.guarded, defending.defending]).toEqual([false, true]);
     // a status that raises damage taken (percent above 100) is NOT "guarded": only a reducing status sets the flag
     const vuln: CombatData = { ...DATA_FIXTURE, statuses: { ...DATA_FIXTURE.statuses, status_guard: { ...DATA_FIXTURE.statuses.status_guard!, percent: 130 } } };
     const run = (state: BattleState, cmd: NoSeq, rng?: ReturnType<typeof scripted>) => {
@@ -222,12 +224,11 @@ describe("statuses (CR-11)", () => {
       return r;
     };
     const s0 = createBattle({ kind: "npc", seed: 1, player: [unit("a", "sp_slow", 5, { cards: ["guard_self"] })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, vuln, { rng: scripted({ combat: [10, 10, 10] }, stateRng(duel().rng)) }).state;
-    let t0 = run(s0, { type: "basic_attack", uid: "y" }).state;
+    let t0 = run(s0, { type: "card", cardId: "strike", uid: "y" }).state;
     t0 = run(t0, { type: "card", uid: "a", cardId: "guard_self" }).state;
-    const vulnHit = ofType(run(t0, { type: "basic_attack", uid: "y" }, scripted({ combat: [10] }, stateRng(t0.rng))).events, "damage")[0]!;
+    const vulnHit = ofType(run(t0, { type: "card", cardId: "strike", uid: "y" }, scripted({ combat: [10] }, stateRng(t0.rng))).events, "damage")[0]!;
     expect(vulnHit.guarded).toBe(false);
     expect(guarded.amount).toBeLessThan(plain.amount);
-    expect(defending.amount).toBeLessThan(plain.amount);
   });
   it("Stun: the stunned Beast still regenerates AP, is skipped once, then acts next round", () => {
     let s = duel({}, ["stun_any"]);
@@ -235,7 +236,7 @@ describe("statuses (CR-11)", () => {
     expect(s.units.x!.statuses.status_stun).toBeUndefined();
     expect(s.round).toBe(2);
     expect(s.current).toBe("a");
-    s = play(s, { type: "defend", uid: "a" }).state;
+    s = play(s, { type: "wait", uid: "a" }).state;
     expect(s.current).toBe("x");
   });
   it("Stun emits turn_skipped and expiry", () => {
@@ -248,9 +249,9 @@ describe("statuses (CR-11)", () => {
     const dmg = (empower: boolean) => {
       let s = duel({}, empower ? ["empower_self"] : []);
       const rng = (st: BattleState) => scripted({ combat: [10] }, stateRng(st.rng));
-      if (empower) s = play(s, { type: "card", uid: "a", cardId: "empower_self" }).state; else s = play(s, { type: "defend", uid: "a" }).state;
+      if (empower) s = play(s, { type: "card", uid: "a", cardId: "empower_self" }).state; else s = play(s, { type: "wait", uid: "a" }).state;
       s = passTo(s, "a");
-      return ofType(play(s, { type: "basic_attack", uid: "a" }, rng(s)).events, "damage")[0]!.amount;
+      return ofType(play(s, { type: "card", cardId: "strike", uid: "a" }, rng(s)).events, "damage")[0]!.amount;
     };
     expect(dmg(true)).toBeGreaterThan(dmg(false));
   });
@@ -271,28 +272,41 @@ describe("cooldowns (CR-04.3)", () => {
     s = passTo(s, "a");
     expect(reject(s, { type: "card", uid: "a", cardId: "cd2" })).toBe("card_on_cooldown");
     expect(legalActions(s, DATA_FIXTURE).some((l) => l.type === "card" && l.cardId === "cd2")).toBe(false);
-    s = passTo(play(s, { type: "defend", uid: "a" }).state, "a");
+    s = passTo(play(s, { type: "wait", uid: "a" }).state, "a");
     expect(reject(s, { type: "card", uid: "a", cardId: "cd2" })).toBe("card_on_cooldown");
-    s = passTo(play(s, { type: "defend", uid: "a" }).state, "a");
+    s = passTo(play(s, { type: "wait", uid: "a" }).state, "a");
     expect(reject(s, { type: "card", uid: "a", cardId: "cd2" })).toBe("accepted");
     expect(legalActions(s, DATA_FIXTURE).some((l) => l.type === "card" && l.cardId === "cd2")).toBe(true);
   });
 });
 
-describe("defend (CR-12)", () => {
-  it("halves damage, including the next round before the Beast's own turn, and ends at its next turn start", () => {
-    const run = (defend: boolean) => {
-      const start = battle({ player: [unit("a", "sp_a")], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }, scripted({ combat: [10, 10, 10, 10] }, stateRng(duel().rng))).state;
-      const rng = (st: BattleState) => scripted({ combat: [10, 10, 10] }, stateRng(st.rng));
-      let s = play(start, { type: "basic_attack", uid: "y" }, rng(start)).state;
-      s = play(s, defend ? { type: "defend", uid: "a" } : { type: "basic_attack", uid: "a" }, rng(s)).state;
-      expect(s.units.a!.defending).toBe(defend);
-      const r = play(s, { type: "basic_attack", uid: "y" }, rng(s));
-      expect(r.state.units.a!.defending).toBe(false);          // a's turn started again
-      return ofType(r.events, "damage").find((d) => d.uid === "a")!.amount;
-    };
-    const plain = run(false), halved = run(true);
-    expect(halved).toBe(Math.max(1, Math.floor(plain / 2)));
+describe("wait (D-DES-097, replaces Basic Attack and Defend)", () => {
+  it("is always legal on the Beast's own turn, even with every card unaffordable, and keeps its AP", () => {
+    const s = battle({ player: [unit("a", "sp_a", 5, { cards: ["big5"] })], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }).state;
+    let t = play(s, { type: "card", cardId: "strike", uid: "y" }).state;
+    expect(t.current).toBe("a");
+    expect(legalActions(t, DATA_FIXTURE).some((l) => l.type === "wait")).toBe(true);
+    const ap = t.units.a!.ap;
+    const r = play(t, { type: "wait", uid: "a" });
+    expect(ofType(r.events, "wait")[0]).toEqual({ type: "wait", uid: "a", ap });
+    expect(r.state.units.a!.ap).toBeGreaterThanOrEqual(ap);   // keeps its AP; regeneration at its next turn start is unchanged
+    expect(r.state.units.a!.defending).toBe(false);          // Wait is not Defend: no damage reduction
+    t = r.state;
+    expect(t.seq).toBeGreaterThan(s.seq);
+  });
+  it("deals no damage and gives no Guard or status", () => {
+    const s = battle({ player: [unit("a", "sp_a")], enemy: [unit("y", "sp_y")], playerFormation: { front: "a" }, enemyFormation: { front: "y" } }).state;
+    const t = play(s, { type: "card", cardId: "strike", uid: "y" }).state;
+    const r = play(t, { type: "wait", uid: "a" });
+    expect(r.events.filter((e) => e.type === "damage" || e.type === "status_applied")).toEqual([]);
+    expect(r.state.units.y!.hp).toBe(t.units.y!.hp);
+  });
+  it("basic_attack and defend commands no longer exist", () => {
+    const st = duel();
+    for (const type of ["basic_attack", "defend"]) {
+      const r = applyCommand(st, { type, uid: st.current!, seq: st.seq } as unknown as Parameters<typeof applyCommand>[1], DATA_FIXTURE, {});
+      expect(r.ok).toBe(false);
+    }
   });
 });
 
@@ -351,7 +365,7 @@ describe("replacement (CR-15, N1)", () => {
     const s = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b"), unit("c", "sp_z")], enemy: [unit("y", "sp_y", 5, { cards: ["nuke"] })], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "y" } }).state;
     let t = play(s, { type: "card", uid: "y", cardId: "nuke" }).state;
     expect(t.rows.player.front).toBeNull();            // refilled only at the next round start
-    t = play(t, { type: "defend", uid: "b" }).state;
+    t = play(t, { type: "wait", uid: "b" }).state;
     expect(t.rows.player.front).toBe("c");
     expect(t.rows.player.mid).toBe("b");
     expect(t.rows.player.back).toBeNull();
@@ -372,13 +386,13 @@ describe("fixed positions (D-DES-035: no movement, same-position switch and refi
     expect(r.state.units.a!.hp).toBe(0);                                                  // stays at 0 HP, still a unit of the party (dimmed by the client)
     let t = r.state;
     const events: ReturnType<typeof play>["events"] = [];
-    for (let i = 0; i < 20 && t.round === 1; i++) { const p = play(t, { type: "defend", uid: t.current! }); t = p.state; events.push(...p.events); }
+    for (let i = 0; i < 20 && t.round === 1; i++) { const p = play(t, { type: "wait", uid: t.current! }); t = p.state; events.push(...p.events); }
     expect(ofType(events, "replacement")).toEqual([{ type: "replacement", uid: "d", side: "player", row: "front" }]);   // the reserve takes THAT position at the next round start
     expect(t.rows.player).toEqual({ front: "d", mid: "b", back: "c" });
   });
   it("without a reserve the vacated position stays empty and the others do not collapse forward", () => {
     const s = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b"), unit("c", "sp_z")], enemy: [unit("y", "sp_y", 5, { cards: ["nuke"] })], playerFormation: { front: "a", mid: "b", back: "c" }, enemyFormation: { front: "y" } }).state;
-    const t = play(play(s, { type: "card", uid: "y", cardId: "nuke" }).state, { type: "defend", uid: "b" }).state;
+    const t = play(play(s, { type: "card", uid: "y", cardId: "nuke" }).state, { type: "wait", uid: "b" }).state;
     expect(t.rows.player).toEqual({ front: null, mid: "b", back: "c" });
   });
   it("Switch is allowed only into the acting Beast's own position; no other Beast moves", () => {
@@ -498,9 +512,9 @@ describe("determinism (TECHNICAL_ARCHITECTURE §5)", () => {
     playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x", mid: "y" },
   });
   const choose = (s: BattleState): NoSeq => {
-    const l = legalActions(s, DATA_FIXTURE).find((x) => x.type === "basic_attack");
-    if (!l || l.type !== "basic_attack") throw new Error("no basic attack");
-    return Array.isArray(l.targets) ? { type: "basic_attack", uid: s.current!, target: l.targets[0]! } : { type: "basic_attack", uid: s.current! };
+    const l = legalActions(s, DATA_FIXTURE).find((x) => x.type === "card" && x.cardId === "strike");
+    if (!l || l.type !== "card") throw new Error("no strike");
+    return Array.isArray(l.targets) ? { type: "card", cardId: "strike", uid: s.current!, target: l.targets[0]! } : { type: "card", cardId: "strike", uid: s.current! };
   };
   const run = (s: BattleState, steps: number) => {
     const events: unknown[] = [];

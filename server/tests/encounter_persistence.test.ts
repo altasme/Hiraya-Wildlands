@@ -62,8 +62,8 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     throw new Error("battle did not finish");
   }
   const attack = (v: BattleView): Command => {
-    const l = legalActions(v.state, COMBAT).find((x) => x.type === "basic_attack")!;
-    return l.type === "basic_attack" && Array.isArray(l.targets) ? { type: "basic_attack", uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "basic_attack", uid: v.state.current!, seq: v.seq };
+    const l = legalActions(v.state, COMBAT).find((x) => x.type === "card")!;
+    return l.type === "card" && Array.isArray(l.targets) ? { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq, target: l.targets[0]! } : { type: "card", cardId: l.cardId, uid: v.state.current!, seq: v.seq };
   };
 
   it("1-3. cancel and re-open returns the same encounter id, battle seed and attributes (nothing is regenerated)", async () => {
@@ -210,7 +210,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     expect((await q("SELECT count(*)::int AS n FROM battle_settlements WHERE battle_id = $1", [id]))[0].n).toBe(1);   // settled exactly once (0015)
     const logN = (await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [id]))[0].n;
     expect(await code(battles.confirm(a, id))).toBe("no_error");               // idempotent: returns the finished battle
-    expect(await code(battles.command(a, id, { type: "defend", uid: "x", seq: won.seq }))).not.toBe("no_error");   // no command can be applied (and rewarded) again
+    expect(await code(battles.command(a, id, { type: "wait", uid: "x", seq: won.seq }))).not.toBe("no_error");   // no command can be applied (and rewarded) again
     expect((await q("SELECT count(*)::int AS n FROM battle_log WHERE battle_id = $1", [id]))[0].n).toBe(logN);
     expect(await code(battles.cancel(a, id))).toBe("formation_locked");
     // flee
@@ -224,7 +224,7 @@ describeDb("U1 encounter persistence (wild habitat encounters)", () => {
     const c = await tamer();
     const rc = await walkUntilEncounter(c);
     await battles.confirm(c, rc.battle.view.id);
-    const lost = await play(c, rc.battle.view.id, (v) => ({ type: "defend", uid: v.state.current!, seq: v.seq }));
+    const lost = await play(c, rc.battle.view.id, (v) => ({ type: "wait", uid: v.state.current!, seq: v.seq }));
     expect(lost.result).toBeTruthy();
     expect(await battles.active(c)).toBeNull();
   });
