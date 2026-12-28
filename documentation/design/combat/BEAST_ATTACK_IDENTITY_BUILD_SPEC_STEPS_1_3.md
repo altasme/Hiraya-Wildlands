@@ -37,19 +37,20 @@ Type of the 24 existing cards (PROPOSED display grouping): **Physical:** `leaf_d
 Today: one `target` per card; `status` effects `apply_to: target|self`; `heal` applies to the card's targets only.
 Add (deterministic, integer, order-stable): `apply_to` on **both** `status` and `heal` accepts `target` (default), `self` (the acting Beast) and `allies` (all non-fainted active allies of the actor, **including** the actor, in row order Front → Mid → Back). Effects apply in the listed order after the damage step; an effect aimed at a fainted Beast is skipped; heal caps at max HP (CR-23). Needed by Stinkbloom (self heal), Sprigdeer (team heal) and Glimmerbat (team Empower). Tests: each `apply_to` for status and heal; ordering; fainted ally skipped; no change to existing cards' results (regression on all 24 vectors).
 
-## 6. The eight signature moves (`type: special`, cost **4**, unlock level **10**, cooldown **2** for all; names are drafts for the Director)
-Power from the curve: cost 4 = 27; `all_enemies` ×0.6; bypass (`any`) ×0.85; a status is "paid for" by subtracting its value from the power (DE values in `cards.md`: Poison 8, Slow 3, Stun 16, Guard self 9, Guard team 23, Empower self 6). **UNPRICED** = no DE value exists.
-| Species (element) | Signature | Target | Power | Effects | Pricing note |
-|---|---|---|---|---|---|
-| Sprigdeer (Flora) | Verdant Tempest | `all_enemies` | 12 | heal `allies` 8 % | UNPRICED heal; team heal at 8 % matches `card_bloom_haze` |
-| Mudhorn (Terra) | Seismic Ruin | `all_enemies` | 11 | Guard `self` | (27 − 9) × 0.6 = 10.8 |
-| Hoodfang (Venom) | Venomous Eclipse | `any` | 16 | Poison `target` | (27 − 8) × 0.85 = 16.2 |
-| Sailback (Aqua) | Breaker Crest | `all_enemies` | 14 | Slow `target` | (27 − 3) × 0.6 = 14.4 |
-| Sparkeel (Volt) | Stormcoil | `priority` | 11 | Stun `target` | 27 − 16 = 11 |
-| Scalewall (Mecha) | Bastion Protocol | `all_allies` | 0 | Guard `target`, Empower `self` | DE 23 + 6 = 29 vs budget 27 (+7 %): flagged |
-| Stinkbloom (Flora) | Miasma Bloom | `all_enemies` | 10 | Poison `target`, heal `self` 8 % | UNPRICED self heal |
-| Glimmerbat (Arcane) | Starfall Sigil | `any` | 16 | Empower `allies` | UNPRICED team Empower (existing `rune_boon` is a whole 2-AP card) |
-Observations the sim must settle: Mudhorn's Seismic Ruin (power 11, all enemies, 4 AP) is weaker than its existing level-12 `card_ground_stomp` (power 10, 3 AP, cd 1) plus Guard; the signature may need a higher power or Ground Stomp may need lowering. Rarity changes **style only** (effects, animation): no rarity multiplier on any value above.
+## 6. The eight signature moves (`type: special`, cost **4**, unlock level **10**, cooldown **2** for all; names are drafts) — values REVISED 2026-12-28 after QA's "not weaker than existing cards" check
+Method (same damage-equivalent model as `cards.md` §4, reference attacker ATK 12 vs DEF 10, neutral): single target hits 1, `all_enemies` hits 2; DE values Poison 8, Slow 3, Stun 16, Guard self 9, Guard team 23, Empower self 6, Empower team 13, heal = % of 50 HP (self 8 % = 4, team 8 % = 8). A status on an `all_enemies` card counts once per target. Reference for a cost-4 card = 4 × ... = **32 DE** (27 power × 1.2; bypass `any` × 0.85 = 27.2). Rules the values must meet: (R1) signature DE ≥ the species' best existing card; (R2) the signature's damage per target ≥ the species' strongest existing damage card of the same target type; (R3) DE within about 0.9–1.2 × the reference. The earlier first values (v1 of this spec: Mudhorn 11, Hoodfang 16, Sailback 14, Sparkeel 11, Scalewall "+7 %") mixed units and are **withdrawn**.
+| Species (element) | Signature | Target | Power | Effects | DE | × ref | Best existing card (DE) |
+|---|---|---|---:|---|---:|---:|---|
+| Sprigdeer (Flora) | Verdant Tempest | `all_enemies` | 11 | heal `allies` 8 % | 34.4 | 1.07 | Leaf Dart (16) |
+| Mudhorn (Terra) | Seismic Ruin | `all_enemies` | **12** | Guard `self` | 37.8 | 1.18 | Ground Stomp, power 10 (24) |
+| Hoodfang (Venom) | Venomous Eclipse | `any` | **20** | Poison `target` | 32.0 | 1.18 | Fang Strike (17) |
+| Sailback (Aqua) | Breaker Crest | `all_enemies` | 12 | Slow `target` | 34.8 | 1.09 | Splash Dash (16) |
+| Sparkeel (Volt) | Stormcoil | `priority` | **14** | Stun `target` | 32.8 | 1.02 | Shock Coil (25) |
+| Scalewall (Mecha) | Bastion Protocol | `all_allies` | 0 | Guard `target`, Empower `self` | 29.0 | 0.91 | Iron Guard, Guard team (23) |
+| Stinkbloom (Flora) | Miasma Bloom | `all_enemies` | 7 | Poison `target`, heal `self` 8 % | 36.8 | 1.15 | Petal Slap (10) |
+| Glimmerbat (Arcane) | Starfall Sigil | `any` | **13** | Empower `allies` | 28.6 | 1.05 | Veil Pierce, power 12 (14) |
+Correction: Scalewall is **0.91 of the reference** (below it, inside the spread of existing cards 0.81–1.06), not "7 % over budget" as the first version said; it is 1.26 × its Iron Guard. Mudhorn's power is now above Ground Stomp's (12 vs 10) as QA required, and every signature passes R1 and R2.
+**Sim result (DES, analytic, not the engine):** playing `Special, Physical, Physical` on repeat (AP-valid: 4 AP, cd 2, 1 AP Physicals) versus the best sustainable 2 AP card each turn (income 2/turn): Sprigdeer +17 %, Mudhorn +24 %, Sailback +17 %, Sparkeel +21 %, Glimmerbat +20 %, Scalewall +5 %, **Hoodfang about 0 %** (its Fang Strike is already a 1.06 card; the Special is mostly burst and bypass, no per-turn gain), **Stinkbloom +95 %** (an outlier: its existing kit is weak, heal cards rate 0.33–0.5; not caused by the Special, flagged for a later kit pass, not changed here). First-hit and burst value, healing at low HP, Slow/Stun duration effects and AI play are **not** modelled: a battle simulation with the real engine (after ENG's build) is still required before these are called final.
 
 ## 7. Set-level tool (test builds ONLY)
 Server route behind a flag that is **false in every release build** (e.g. `ALLOW_TEST_TOOLS`); the release gate must fail if the route is reachable in a release build. It sets the level of a Beast owned by the calling account, server-validated, logged. **Economy guard (required):** a Beast set this way gets a permanent `test_leveled` mark and is **ineligible for harvest** and for any BE/BC reward, because level 10 and 30 are the harvest tiers (CA); otherwise the tool would mint harvest rewards. No client UI in release.
@@ -60,4 +61,4 @@ GDD §8.6 (always-available row), §8.8 (Defend), §8.12 (timeout), CR-05 exampl
 ## 9. Acceptance checks (steps 1–3)
 No card face shows a number other than AP and cooldown; client card payload has no `power`; Wait always legal and keeps AP; no `basic_attack`/Defend anywhere; every species has a ≤1 AP no-cooldown card; each signature is castable (4 AP, cooldown 2) and applies its effects (all 8, incl. the three `apply_to` ones); existing Beasts keep every card; set-level tool absent from the release build and its Beasts cannot be harvested; damage formula unchanged; all existing vectors pass or are re-derived with DES (X1).
 ## 10. Not decided / not done
-Signature balance (needs the sim), final names, effect-word text, art for 8 signature cards (credits not approved), steps 4–5. DES has not run the real engine for any of this.
+Signature balance (analytic check done, engine sim still required), final names, effect-word text, art for 8 signature cards (credits not approved), steps 4–5. DES has not run the real engine for any of this.
