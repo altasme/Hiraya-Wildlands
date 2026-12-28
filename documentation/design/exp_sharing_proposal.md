@@ -73,9 +73,10 @@ Total EXP given per battle is **the same as today** (pool is unchanged and now f
 8. **Level-gap scaling:** none in VS-1 (recommended), or scale EXP down when the Beast is far above the enemy.
 9. **Bench that never entered:** nothing (recommended), or a small bench share (not recommended: weakens the "participating" idea).
 
-## 8. What ENG must confirm / do (not done; ENG asked)
+## 8. ENG's answers (relayed by message 2026-12-28, ENG-reported, DES did not verify the numbers)
 
-- The server today records no faint round and no rounds on field per Beast. Needed per player Beast in `BattleState`: `roundsOnField`, `actions`, `faintRound` (or derive from the event log: `round_start` and `faint` events are already ordered).
-- `rewards` today is `{ totalExp, expEach, recipients }`. It would need per-Beast shares (e.g. `shares: Record<uid, number>`); the Phaser result screen (`recipientBeast` in `src/ui/result_recipient.ts`) already shows one "gained N EXP" line per recipient and would show a different number per Beast, plus a line for fainted Beasts.
-- Rules/schema changes need the Director's approval and a pin bump; tests required: determinism with the same seed, shares always sum to the pool, 1/2/3 Beast examples above, defeat/flee give 0, swap-in-only gives 0.
-- GDD §6.2 and `combat_rules.md` CR-18 text to be updated after approval (DES).
+- **Faint round:** derivable only by replaying the event log (`round_start` then `faint`); `end()` sees state, not the log, and the log is stored separately from the settlement. ENG's recommendation: add small `Unit` fields (`roundEntered`, `roundsOnField` or `faintRound`) kept in `engine.ts` where `everActive` is set and where a faint is applied. Rules stay in core, deterministic, integer.
+- **Rewards:** add `shares: Array<{uid, exp}>` next to `expEach` (kept, so old clients and journey checks still work); the result screen reads `shares[uid]` when present. The settlement that credits EXP (collection package, `battle_settlements`) must use the same shares or the screen would lie: this is the bigger part.
+- **Size and risk:** core about 40-60 lines + tests (property test: shares sum to `totalExp`, none negative, deterministic); settlement about 20 lines + a test that stored EXP equals shown shares; client about 20 lines. About 1 ENG day. **MEDIUM risk**: touches the EXP ledger path (economy correctness, risk #4). No schema change or migration needed.
+- **Needs from the Director:** the formula, the rounding-remainder rule, whether a fainted Beast still gets a share, wild vs NPC, the minimum share (choices 1-9 above).
+- Not started; waiting for approval. GDD §6.2 and `combat_rules.md` CR-18 text to be updated by DES after approval.
