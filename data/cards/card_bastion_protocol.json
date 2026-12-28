@@ -25,6 +25,6 @@
     "Guard all allies",
     "Empower self"
   ],
-  "description": "Plates lock into a wall for the team; Scalewall powers up.",
+  "description": "Scalewall's plates grind together into a living rampart, sheltering the whole team while its own armour hums with rising power.",
   "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
 }

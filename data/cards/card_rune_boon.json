@@ -8,7 +8,7 @@
   "target": "all_allies",
   "power": 0,
   "cooldown": 2,
-  "description": "Empower on every active ally.",
+  "description": "Old glyphs flare along the team's flanks, and every Beast feels its strength surge.",
   "effects": [
     {
       "type": "status",

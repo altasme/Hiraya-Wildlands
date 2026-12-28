@@ -26,6 +26,6 @@
     "Poison",
     "Heal self 8%"
   ],
-  "description": "A toxic bloom that poisons every foe and restores Stinkbloom.",
+  "description": "A great flower opens and breathes out a sickly mist. Foes choke on it, and the bloom drinks the poison back to heal itself.",
   "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
 }

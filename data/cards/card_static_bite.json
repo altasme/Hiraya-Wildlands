@@ -7,7 +7,7 @@
   "element": "elem_volt",
   "target": "priority",
   "power": 9,
-  "description": "Volt bite.",
+  "description": "A bite that snaps with trapped lightning, leaving the foe's fur standing on end.",
   "comment": "PROPOSED (D-DES-009). Card of beast_ph_05, unlock L1. Concept card; numbers tunable in DES-007.",
   "effect_words": [
     "Hits the front foe"

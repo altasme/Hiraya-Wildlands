@@ -7,7 +7,7 @@
   "element": "elem_aqua",
   "target": "priority",
   "power": 10,
-  "description": "Aqua spray that applies Slow.",
+  "description": "A burst of cold, silty water blinds and weighs the foe down, slowing every movement.",
   "effects": [
     {
       "type": "status",

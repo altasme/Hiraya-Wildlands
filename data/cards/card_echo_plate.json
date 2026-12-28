@@ -7,7 +7,7 @@
   "element": "elem_mecha",
   "target": "priority",
   "power": 6,
-  "description": "Weak Mecha hit; the user gains Guard.",
+  "description": "A glancing blow rings off the plating like a struck bell, and the echo itself becomes a shield.",
   "effects": [
     {
       "type": "status",

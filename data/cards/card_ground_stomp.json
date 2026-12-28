@@ -8,7 +8,7 @@
   "target": "all_enemies",
   "power": 10,
   "cooldown": 1,
-  "description": "Terra stomp on every enemy.",
+  "description": "The Beast rears and brings its weight down. The earth shudders, and every foe loses its footing.",
   "comment": "PROPOSED (D-DES-009). Card of beast_ph_02, unlock L12. Concept card; numbers tunable in DES-007.",
   "effect_words": [
     "Hits all enemies"

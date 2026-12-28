@@ -21,6 +21,6 @@
     "Hits any foe",
     "Empower allies"
   ],
-  "description": "A falling star that strikes one foe and empowers the team.",
+  "description": "Glimmerbat traces a sigil on the night, and a star answers: it falls on one foe, and its glow lends the team new strength.",
   "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
 }

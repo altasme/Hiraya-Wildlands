@@ -7,7 +7,7 @@
   "element": "elem_flora",
   "target": "ally",
   "power": 0,
-  "description": "Guard on one ally.",
+  "description": "A knot of green shoots curls around an ally, tough as bark, ready for the next strike.",
   "effects": [
     {
       "type": "status",

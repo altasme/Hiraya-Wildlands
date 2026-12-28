@@ -7,7 +7,7 @@
   "element": "elem_arcane",
   "target": "any",
   "power": 12,
-  "description": "Arcane strike on any chosen enemy.",
+  "description": "A thread of pale light slips through any guard and finds the one place the foe left open.",
   "comment": "PROPOSED (D-DES-009). Card of beast_ph_07, unlock L5. Concept card; numbers tunable in DES-007.",
   "effect_words": [
     "Hits any foe"

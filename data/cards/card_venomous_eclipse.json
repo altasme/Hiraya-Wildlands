@@ -20,6 +20,6 @@
     "Hits any foe",
     "Poison"
   ],
-  "description": "A heavy venom strike on one chosen foe.",
+  "description": "Hoodfang spreads its hood until it blots out the light. One chosen foe meets the eclipse, and the poison it leaves does not fade.",
   "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
 }

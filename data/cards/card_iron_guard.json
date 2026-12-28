@@ -8,7 +8,7 @@
   "target": "all_allies",
   "power": 0,
   "cooldown": 2,
-  "description": "Guard on every active ally.",
+  "description": "Old plates slide into place across the whole line, forming a bulwark of riveted bronze.",
   "effects": [
     {
       "type": "status",

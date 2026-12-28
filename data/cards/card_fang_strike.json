@@ -7,7 +7,7 @@
   "element": "elem_venom",
   "target": "priority",
   "power": 8,
-  "description": "Venom bite that applies Poison.",
+  "description": "A quick, practised bite from the shadows. Its venom does the rest, long after the snake has coiled away.",
   "effects": [
     {
       "type": "status",

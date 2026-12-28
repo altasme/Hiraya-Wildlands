@@ -21,6 +21,6 @@
     "Hits all enemies",
     "Heal allies 8%"
   ],
-  "description": "Flora storm that mends the team.",
+  "description": "A storm of living leaves tears through every foe, then a gentle bloom drifts back and mends the whole team.",
   "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
 }

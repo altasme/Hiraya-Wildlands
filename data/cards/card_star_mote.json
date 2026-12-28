@@ -7,7 +7,7 @@
   "element": "elem_arcane",
   "target": "priority",
   "power": 9,
-  "description": "Arcane motes.",
+  "description": "Tiny pale lights drift in, circle the foe, and strike all at once like the first stars at dusk.",
   "comment": "PROPOSED (D-DES-009). Card of beast_ph_07, unlock L1. Concept card; numbers tunable in DES-007. D-DES-097 (Director: Approve steps 1-3): basic physical attacks cost 1 AP.",
   "effect_words": [
     "Hits the front foe"
