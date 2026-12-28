@@ -41,9 +41,40 @@ export interface StarterView { speciesId: string; rarity: string; element: strin
 interface Row { id: string; species_id: string; state: BeastView["state"]; level: number; exp: number; hp: number; nickname: string | null; obtained_via: string; equipped_cards: string[]; recovering?: boolean }
 
 export class CollectionService {
-  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean };
+  private readonly d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean; testTools?: boolean };
   /** `demoTaming`: the server's demo-only taming switch (D-DES-080), resolved once at start-up by `resolveDemoTaming`; absent = off. */
-  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean }) { this.d = d; }
+  constructor(d: { pool: pg.Pool; combat: CombatData; skus: SkuCatalog; starterKit?: StarterKit | null; demoTaming?: boolean; testTools?: boolean }) { this.d = d; }
+
+  /** Whether the test-only tools switch is on (D-DES-097: set-level tool; test builds only, fail-closed in production by `resolveTestTools`). */
+  testToolsEnabled(): boolean { return this.d.testTools === true; }
+
+  /**
+   * Test-build-only set-level tool (D-DES-097). Sets the level of a Beast owned by the calling account (server-validated: switch on, payments not live, Beast not harvested,
+   * no battle open, level 1..level_cap), restores it to full HP at that level and puts the PERMANENT `test_leveled` mark on it (never harvestable, never a BE/BC source;
+   * migration 0023 also enforces it in the database). Every use is logged.
+   */
+  async testSetLevel(accountId: string, beastId: string, level: unknown): Promise<BeastView> {
+    if (!this.d.testTools) throw new CollectionError("test_tools_disabled", 403, "test tools are not enabled on this server");
+    if (!UUID.test(beastId)) throw new CollectionError("invalid_request", 400, "send a Beast id");
+    const cap = this.d.combat.params.level_cap;
+    if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > cap) throw new CollectionError("invalid_level", 400, `level must be a whole number from 1 to ${cap}`);
+    const c = await this.d.pool.connect();
+    try {
+      await c.query("BEGIN");
+      const live = await c.query<{ enabled: boolean }>("SELECT enabled FROM feature_flags WHERE key = 'payments_enabled'");
+      if (live.rows[0]?.enabled === true) throw new CollectionError("test_tools_disabled", 403, "test tools are never available while payments are live");
+      const b = (await c.query<Row>("SELECT id, species_id, state, level, exp, hp, nickname, obtained_via, equipped_cards FROM beasts WHERE id = $1 AND account_id = $2 FOR UPDATE", [beastId, accountId])).rows[0];
+      if (!b || b.state === "harvested") throw new CollectionError("not_found", 404, "no such Beast");
+      if ((await c.query("SELECT 1 FROM battles WHERE account_id = $1 AND status IN ('setup', 'active')", [accountId])).rowCount) throw new CollectionError("in_battle", 409, "finish the battle first");
+      const sp = this.d.combat.species[b.species_id];
+      if (!sp) throw new CollectionError("not_configured", 503, "no data for this species");
+      const hp = statsAt(sp, level).hp;
+      await c.query("UPDATE beasts SET level = $2, exp = 0, hp = $3, test_leveled = true, version = version + 1 WHERE id = $1", [beastId, level, hp]);
+      await c.query("COMMIT");
+      console.warn(`collection: TEST TOOL set Beast ${beastId} (${b.species_id}) from level ${b.level} to ${level}; permanently marked test_leveled`);
+      return this.view({ ...b, level, exp: 0, hp });
+    } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
 
   /** Whether the demo taming switch is on (shown to the client so it can offer the button; the server enforces it on every call). */
   demoTamingEnabled(): boolean { return this.d.demoTaming === true; }

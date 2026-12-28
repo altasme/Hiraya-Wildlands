@@ -110,7 +110,7 @@ export function createApp(opts: AppOptions): RequestListener {
       }
       case "GET /beasts": {
         const ctx = await auth(req);
-        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId), demoTaming: collectionSvc().demoTamingEnabled() });
+        return send(res, 200, { beasts: await collectionSvc().list(ctx.accountId), demoTaming: collectionSvc().demoTamingEnabled(), testTools: collectionSvc().testToolsEnabled() });
       }
       case "GET /formation":
         return send(res, 200, { formation: await formationSvc().get((await auth(req)).accountId) });
@@ -179,6 +179,13 @@ export function createApp(opts: AppOptions): RequestListener {
           const ctx = await auth(req);
           limit(limits.purchase, ctx.accountId);
           return send(res, 200, { beast: await collectionSvc().demoTame(ctx.accountId, mDemoTame[1]!) });
+        }
+        const mTestLevel = /^POST \/beasts\/([^/]+)\/test-level$/.exec(route);
+        if (mTestLevel) {                              // test-build-only set-level tool (D-DES-097): server switch + never in production; the Beast is marked test_leveled for good
+          const ctx = await auth(req);
+          limit(limits.purchase, ctx.accountId);
+          const b = await body(req);
+          return send(res, 200, { beast: await collectionSvc().testSetLevel(ctx.accountId, mTestLevel[1]!, b["level"]) });
         }
         const mPreview = /^GET \/beasts\/([^/]+)\/harvest-preview$/.exec(route);
         if (mPreview) return send(res, 200, { preview: await harvestSvc().preview((await auth(req)).accountId, mPreview[1]!) });

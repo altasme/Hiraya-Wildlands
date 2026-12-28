@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import pg from "pg";
 import { AccountsService, resolveGuestRegistration } from "../../../packages/accounts/src/index.ts";
 import { join } from "node:path";
-import { CollectionService, FormationService, HarvestService, RecoveryService, resolveDemoTaming } from "../../../packages/collection/src/index.ts";
+import { CollectionService, FormationService, HarvestService, RecoveryService, resolveDemoTaming, resolveTestTools } from "../../../packages/collection/src/index.ts";
 import { createGameCatalog, loadCombatData, loadHarvestTable, loadRecoveryData, loadSkuCatalog, loadStarterKit, loadWorldData } from "../../../packages/data/src/index.ts";
 import { PaymentsService, SandboxProvider } from "../../../packages/payments/src/index.ts";
 import { createApp } from "./app.ts";
@@ -47,6 +47,10 @@ const skus = loadSkuCatalog(dataDir);
 // The demo switch is resolved here, before anything uses it: it is fail-closed in production (resolveDemoTaming throws), and the demo-only five-capsule kit follows it.
 let demoTaming = false;
 try { demoTaming = resolveDemoTaming(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+// Test-only tools switch (D-DES-097 set-level tool): off unless TEST_TOOLS=1 with HIRAYA_ENV=local|demo|test; refuses to start in any other environment (never in production).
+let testTools = false;
+try { testTools = resolveTestTools(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
+if (testTools) console.warn("api: TEST TOOLS ARE ON (test environment only; set-level marks Beasts test_leveled for good)");
 // Guest registration switch (S-2): off unless GUEST_REGISTRATION=1 with HIRAYA_ENV=local|demo|test; refuses to start in production.
 let guestRegistration = false;
 try { guestRegistration = resolveGuestRegistration(process.env).enabled; } catch (e) { console.error(`api: ${(e as Error).message}`); process.exit(1); }
@@ -69,7 +73,7 @@ if (providerName === "sandbox") {
 // Demo-only taming switch (D-DES-080): off unless DEMO_TAMING=1 with HIRAYA_ENV=local|demo|test; refuses to start in any other environment (never in production).
 if (demoTaming) console.warn("api: DEMO TAMING IS ON (demo environment only; no purchase, ledger entry or reward)");
 const server = createServer(createApp({
-  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit, demoTaming }),
+  pool, accounts, payments, collection: new CollectionService({ pool, combat, skus, starterKit, demoTaming, testTools }),
   formation: new FormationService({ pool }),
   recovery: new RecoveryService({ pool, combat, data: loadRecoveryData(dataDir) }),
   harvest: new HarvestService({ pool, combat, table: loadHarvestTable(dataDir) }), trustProxy: process.env["TRUST_PROXY"] === "1", guestRegistration,
