@@ -96,6 +96,7 @@ X 204,119 → A, then X. Order: **Y, A, X, B**.
    (also checked after every damage event).
 
 ## CR-05 Attack Points (AP) — CA (per-Beast pools) / P (values)
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** The example below uses Basic Attack and Defend; read them as Wait (0 AP, AP kept). Level-1 attacks cost 1 AP; signatures cost 4 AP. See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 | Parameter | Value | Name |
 |---|---:|---|
 | AP at battle start | 2 | `starting_ap` |
@@ -120,6 +121,7 @@ X 204,119 → A, then X. Order: **Y, A, X, B**.
 | 4 | 5 | +2 | 7 → **6** (cap) | 5-AP card | 5 | 1 |
 
 ## CR-06 Actions and legality — P
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** Rows Basic Attack and Defend are replaced by **Wait** (0 AP, always legal). Wait gives the "always a legal action" guarantee. See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 On its turn, a Beast takes **one** of these actions:
 | Action | AP | Available in | Legal when |
 |---|---:|---|---|
@@ -140,6 +142,7 @@ On its turn, a Beast takes **one** of these actions:
 - An illegal command is rejected with a reason code; the turn doesn't advance (TR).
 
 ## CR-07 Cards — CA (own cards per Beast) / P (model)
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** Clause 2 (Always available: Basic Attack, Defend) is replaced by Wait; card fields gain `type`, `description`, `effect_words`; `apply_to` accepts `target|self|allies` for status and heal; the Special unlocks at level 10. See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 1. **Loadout:** each species has a card list with unlock levels (P: 1, 5, 12, 20). Up to **4**
    unlocked cards equipped per Beast, chosen outside battle. No deck, no draw, no random
    availability.
@@ -255,6 +258,7 @@ Timing rules [new P detail]:
 - **Refresh:** A has Burn with 1 turn left; Burn is applied again → 3 left.
 
 ## CR-12 Defend — P
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** **Defend is removed** (replaced by Wait); Guard status is the only defensive effect. See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 Defend (0 AP) uses the turn. Until the **start of the Beast's next turn**, damage it takes is
 ×50/100 (CR-10 order: after Guard). Not a status: it doesn't show a duration and isn't refreshed.
 **Example:** A Defends in round 1. X acts after A in round 1 and hits A: halved. In round 2 an

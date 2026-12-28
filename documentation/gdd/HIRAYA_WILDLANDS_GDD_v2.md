@@ -473,6 +473,7 @@ Each Beast has its own AP pool; cards consume AP from the acting Beast (CA).
 | Card costs | 0–5 AP |
 
 ## 8.6 Cards — CA (each Beast has its own set) / P (selection model)
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** Basic Attack and Defend are removed from "Always available" and replaced by **Wait** (0 AP, keeps AP); a Type (Physical/Skill/Defence/Special) is shown on the card, the CA category list is unchanged in data; cards show no damage numbers; one signature Special per species (4 AP, level 10). See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 Categories (CA list): standard attacks, elemental attacks, defensive, support, formation-bypassing, other.
 | Rule | Proposed value |
 |---|---|
@@ -490,6 +491,7 @@ Each round, every active Beast on both sides acts once, ordered by SPD high → 
 on the `combat` stream (TR: deterministic from battle seed). SPD changes take effect next round.
 
 ## 8.8 Actions on a Beast's turn — P
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** "Defend" is replaced by **Wait**. See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 One of: use an equipped card · Defend (−50% damage taken until its next turn) · Switch (1 AP: swap
 with a reserve Beast into the same row; incoming Beast acts next round) · Reposition (1 AP: swap rows
 with an adjacent active ally; **not available in VS-1**, formation is locked in combat, D-DES-035) · Essence Capsule (wild battles, §5.5) · Flee (wild battles only, P: 75%
@@ -520,6 +522,7 @@ Battles run on the server. The server persists a snapshot after every resolved a
 disconnects and Android process death don't lose state.
 
 ## 8.12 PvP synchronization — P (D-27)
+> **SUPERSEDED IN PART by D-DES-097 (2026-12-28; Director "Approve steps 1-3", relayed by QA; ENG building, not yet verified):** On timeout the Beast **Waits** (was Defends). See `design/combat/BEAST_ATTACK_IDENTITY_BUILD_SPEC_STEPS_1_3.md`.
 - Same core rules (CA): three rows, per-Beast AP, cards, elements, target priority.
 - Server-authoritative. Clients send commands for the Beast whose turn it is; the server validates
   and broadcasts the resulting events to both players.
