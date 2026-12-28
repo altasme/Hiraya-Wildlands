@@ -355,7 +355,7 @@ Participants: a player Beast that **fainted** after being on the field at a roun
 even if knocked out in round 1 before acting), or a **surviving** Beast on the field at 2+ round starts that acted at
 least once. Reserves that never entered, and survivors with fewer than 2 rounds or no action, get nothing. Defeat, flee, PvP:
 no EXP (unchanged). Wild and NPC identical. Wild Beasts that fled after a capture give no EXP. Worked examples
-(pool 60, R = 6): two Beasts, one KO in round 2 → 46 / 14; three Beasts → 31 / 8 / 21. Full text: `exp_sharing_proposal.md`.
+(pool 60, R = 6): two Beasts, one KO in round 2 → 45 / 15; three Beasts → 31 / 8 / 21. If nobody qualifies (e.g. the battle ends in round 1) the pool is split equally among the surviving Beasts that entered. Full text: `exp_sharing_proposal.md`.
 **The "N = participants not fainted" formula and the X-cases below that assume it are the PREVIOUS rule (Option A) until the
 cases are re-derived; where they differ, this block wins.**
 ```

@@ -30,6 +30,8 @@ Pool unchanged (section 1). Only the **split** changes.
 
 **Share:** `exp_i = pool × w_i / Σw` using integer math with **largest-remainder rounding** (ties: lower uid) so the shares always add up to exactly the pool. The pool is the same as today; nobody loses EXP to rounding.
 
+**Nobody qualifies** (for example the battle ended in round 1, so no survivor reached 2 rounds, and nobody fainted): the pool is split equally among the surviving player Beasts that entered the battle (weight 100 each; same largest-remainder rule). Confirmed by DES 2026-12-28; this is ENG's fallback in `expShares`, which fills a gap in the first version of this document.
+
 "Early" is not a threshold: it is continuous. Fainting in round 1 of 6 gives weight 25 (the floor); fainting in round 5 of 6 gives 83.
 
 ## 3. Cases
@@ -49,7 +51,7 @@ Pool unchanged (section 1). Only the **split** changes.
 ## 4. Worked examples (pool 60, battle of R = 6 rounds)
 
 1. **One Beast.** Survives: weight 100, gets 60 (same as today). If it faints the battle is a defeat: 0 (same as today).
-2. **Two Beasts.** A on the field all 6 rounds (w 100); B faints in round 2 (r = 2, w = 33). Σw = 133. A = 6000/133 = 45.1, B = 1980/133 = 14.9; floors 45 + 14 = 59, remainder 1 goes to A: **A 46, B 14**. Today: A 60, B 0.
+2. **Two Beasts.** A on the field all 6 rounds (w 100); B faints in round 2 (r = 2, w = 33). Σw = 133. A = 6000/133 = 45.1, B = 1980/133 = 14.9; floors 45 + 14 = 59; the leftover point goes to the largest remainder (B, .89 against A, .11): **A 45, B 15** (corrected 2026-12-28; the first version wrongly gave the point to A; found by QA and confirmed against ENG's `expShares`). Today: A 60, B 0.
 3. **Three Beasts.** A all 6 rounds (100); B faints in round 1 (r = 1, 16 → floor 25); C replaces B in round 3 and survives (r = 4, w 66). Σw = 191. Exact: A 31.41, B 7.85, C 20.73; floors 31 + 7 + 20 = 58, the two leftover points go to the largest remainders B then C: **A 31, B 8, C 21**. Today: A 30, C 30, B 0.
 4. **Swap-in only.** D enters in round 6 and survives: only 1 round on the field, so not a participant, 0. (A Beast that enters in round 6 and is knocked out in round 6 is a fainted Beast and gets the floor.)
 5. **Knocked out before acting.** B is KO'd in round 1 before it acts: it still gets the floor (as in example 3, B = 8).
