@@ -1,0 +1,101 @@
+diff --git tmp/claude-0/s/773273584351/scratchpad/orig/engine.ts tmp/claude-0/s/773273584351/scratchpad/sim/server/packages/core/src/combat/engine.ts
+index 1b02a1f..a2ce061 100644
+--- tmp/claude-0/s/773273584351/scratchpad/orig/engine.ts
++++ tmp/claude-0/s/773273584351/scratchpad/sim/server/packages/core/src/combat/engine.ts
+@@ -10,6 +10,7 @@ import {
+ 
+ /** D-DES-016 (director-approved): the player brings at most 3 Beasts into NPC Tamer battles. */
+ export const NPC_PLAYER_PARTY_CAP = 3;
++export const SIM = { multi: false, tax: false };   // DES sim patch (scratch only): several cards per turn; +1 AP per extra card
+ 
+ export interface EngineOptions { /** Replace the state-backed RNG (tests script draws with this). */ rng?: Rng }
+ type Fail = { ok: false; code: string; message: string };
+@@ -118,11 +119,13 @@ export function legalActions(s: BattleState, data: CombatData): LegalAction[] {
+   for (const id of u.cards) {
+     const c = data.cards[id]!;
+     if ((u.cooldowns[id] ?? 0) > 0) continue;
+-    if (u.ap < c.cost) continue;
++    if (u.usedList?.includes(id)) continue;
++    if (u.ap < c.cost + (SIM.tax && (u.usedList?.length ?? 0) > 0 ? 1 : 0)) continue;
+     const t = targetChoices(s, u, c);
+     if (t === null) continue;
+     out.push({ type: "card", cardId: id, targets: t });
+   }
++  if (SIM.multi && (u.usedList?.length ?? 0) > 0) { out.push({ type: "end_turn" } as any); return out; }
+   out.push({ type: "wait" });   // D-DES-097: always legal on the Beast's own turn
+   const reserve = reserveOf(s, u.side).filter((uid) => battleReady(s.units[uid]!));
+   if (u.ap >= data.params.switch_ap_cost && reserve.length) out.push({ type: "switch", reserve });
+@@ -170,20 +173,24 @@ export function applyCommand(prev: BattleState, cmd: Command, data: CombatData,
+   const err = perform(state, actor, cmd, data, rng, events);
+   if (err) return err;
+   state.seq += 1;
++  if (SIM.multi && cmd.type === "card") { checkEnd(state, data, events); if (state.result) state.current = null; return { ok: true, state, events }; }
+   finishTurn(state, actor, data, events);
+   advance(state, data, rng, events);
+   return { ok: true, state, events };
+ }
+ 
+ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: Rng, ev: BattleEvent[]): Fail | null {
+-  switch (cmd.type) {
++  if (SIM.multi && (a.usedList?.length ?? 0) > 0 && cmd.type !== "card" && (cmd.type as string) !== "end_turn") return fail("first_action_only", "only cards or End Turn after a card");
++  switch (cmd.type as string) {
++    case "end_turn": return null;
+     case "card": {
+       const cardId = cmd.cardId;
+       const card = data.cards[cardId];
+       if (!card) return fail("unknown_card", `no card ${cardId}`);
+       if (!a.cards.includes(cardId)) return fail("card_not_equipped", "that card is not equipped");
+       if ((a.cooldowns[cardId] ?? 0) > 0) return fail("card_on_cooldown", "that card is on cooldown");
+-      if (a.ap < card.cost) return fail("not_enough_ap", `needs ${card.cost} AP, has ${a.ap}`);
++      if (a.usedList?.includes(cardId)) return fail("card_used_this_turn", "each card once per turn");
++      if (a.ap < card.cost + (SIM.tax && (a.usedList?.length ?? 0) > 0 ? 1 : 0)) return fail("not_enough_ap", `needs AP`);
+       const targets = resolveTargets(s, a, card, cmd.target);
+       if (targets === null) return fail("no_target", "no legal target");
+       if (targets === "bad") return fail("invalid_target", "that target is not allowed for this card");
+@@ -250,7 +257,8 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
+ }
+ 
+ function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data: CombatData, rng: Rng, ev: BattleEvent[]): void {
+-  a.ap -= card.cost;
++  a.ap -= card.cost + (SIM.tax && (a.usedList?.length ?? 0) > 0 ? 1 : 0);
++  (a.usedList ??= []).push(card.id);
+   a.usedThisTurn = card.id; a.actions = (a.actions ?? 0) + 1;
+   if ((card.cooldown ?? 0) > 0) a.cooldowns[card.id] = card.cooldown!;
+   ev.push({ type: "card_used", uid: a.uid, cardId: card.id, cost: card.cost });
+@@ -338,12 +346,12 @@ function finishTurn(s: BattleState, a: Unit, data: CombatData, ev: BattleEvent[]
+       if (st.remaining <= 0) { delete a.statuses[id]; ev.push({ type: "status_expired", uid: a.uid, status: id }); }
+     }
+     for (const id of Object.keys(a.cooldowns)) {
+-      if (id === a.usedThisTurn) continue;
++      if (id === a.usedThisTurn || a.usedList?.includes(id)) continue;
+       a.cooldowns[id] = Math.max(0, a.cooldowns[id]! - 1);
+       if (a.cooldowns[id] === 0) delete a.cooldowns[id];
+     }
+   }
+-  a.usedThisTurn = null;
++  a.usedThisTurn = null; a.usedList = [];
+   s.current = null;
+   checkEnd(s, data, ev);
+ }
+diff --git tmp/claude-0/s/773273584351/scratchpad/orig/ai.ts tmp/claude-0/s/773273584351/scratchpad/sim/server/packages/core/src/combat/ai.ts
+index f530857..f8da93b 100644
+--- tmp/claude-0/s/773273584351/scratchpad/orig/ai.ts
++++ tmp/claude-0/s/773273584351/scratchpad/sim/server/packages/core/src/combat/ai.ts
+@@ -35,7 +35,7 @@ function effectValue(ef: NonNullable<CardDef["effects"]>[number], holder: Unit,
+   return w;
+ }
+ 
+-function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], data: CombatData, profile: AiProfile): number {
++export function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], data: CombatData, profile: AiProfile): number {
+   const c = data.cards[cardId]!;
+   let v = 0;
+   for (const tid of targets) {
+@@ -59,7 +59,7 @@ function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], dat
+ }
+ 
+ /** Possible (card, target) options of the acting Beast, valued by the profile. */
+-function options(s: BattleState, a: Unit, data: CombatData, profile: AiProfile, legal: LegalAction[]): Option[] {
++export function options(s: BattleState, a: Unit, data: CombatData, profile: AiProfile, legal: LegalAction[]): Option[] {
+   const out: Option[] = [];
+   for (const act of legal) {
+     if (act.type !== "card") continue;

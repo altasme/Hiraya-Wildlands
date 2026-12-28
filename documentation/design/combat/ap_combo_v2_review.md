@@ -32,3 +32,6 @@ So under combos with +2 AP, two basics per turn (21.6 DE) beats a Special-and-ba
 2. +2 or +1? **+2.**
 3. Capsule, Switch, Flee only as the first action? **Yes** (add Wait to the first-action list).
 **Still for the Director:** the re-pricing choice A / B / C in section 2.
+
+## 5. Update 2026-12-28 — correction after the real-engine simulation
+See `ap_combo_repricing_proposal.md`. The claim in section 2 that "the cheapest card wins on damage per AP" and that option A (convex curve) is the fix was **wrong in emphasis**: cards can be used once per turn and a Beast has four cards, so cheap cards cannot be spammed. In the simulation a convex curve alone leaves 0.3 Specials per 1v1 fight (today 5.0). The working fix is signatures at 3 AP plus about 15–25 % lower attack power and an AP cap of 4 (option P1), or the rule-only option B. Section 1 answers 1–4 and section 4 positions stand.

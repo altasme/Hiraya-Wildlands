@@ -1,0 +1,39 @@
+== 1v1 L12, all 56 pairings x 12 seeds (672 battles per regime) ==
+regime                                         med rds 40+ % spec/fight spec/100 turns 2+card turns % turn dmg p95/max 1-turn KO % avg maxHP
+R0 today: 1 card/turn, current prices                7   7.1       5.01             18              0          38 / 45          0        60
+R2 combos, current prices, saving AI                 5   3.6       0.26              1             45          35 / 46          0        60
+R4 B: +1 AP per extra card, current prices           6   7.1       1.10              4             24          44 / 53          4        60
+R3 curve A [8,18,30,46,65] sig x1 cost 4 cap 6       7  11.0       0.30              1             51          37 / 45          0        59
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 6       6   7.1       2.76             11             41          49 / 59          8        60
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 4       6   7.1       2.79             11             40          43 / 51          2        60
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 4 cap 6       7  14.3       0.46              1             49          29 / 33          0        60
+== 1v1 L5, all 56 pairings x 12 seeds (672 battles per regime) ==
+regime                                         med rds 40+ % spec/fight spec/100 turns 2+card turns % turn dmg p95/max 1-turn KO % avg maxHP
+R0 today: 1 card/turn, current prices                6   7.7       0.00              0              0          20 / 23          0        50
+R2 combos, current prices, saving AI                 5   0.0       0.00              0             43          32 / 34          0        50
+R4 B: +1 AP per extra card, current prices           5   3.3       0.00              0             26          32 / 34          0        50
+R3 curve A [8,18,30,46,65] sig x1 cost 4 cap 6       6   3.6       0.00              0             41          30 / 32          0        50
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 6       6   3.6       0.00              0             42          26 / 28          0        50
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 4       6   2.4       0.00              0             42          26 / 28          0        50
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 4 cap 6       6   3.6       0.00              0             42          26 / 28          0        50
+== 1v1 L20, all 56 pairings x 12 seeds (672 battles per regime) ==
+regime                                         med rds 40+ % spec/fight spec/100 turns 2+card turns % turn dmg p95/max 1-turn KO % avg maxHP
+R0 today: 1 card/turn, current prices                8   7.4       5.13             17              0          38 / 44          0        72
+R2 combos, current prices, saving AI                 6  10.7       0.33              1             52          36 / 45          0        70
+R4 B: +1 AP per extra card, current prices           7   4.2       1.66              7             26          43 / 56          3        71
+R3 curve A [8,18,30,46,65] sig x1 cost 4 cap 6       8  14.3       0.34              1             46          37 / 44          0        71
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 6       8   7.1       3.60             15             49          53 / 62          4        71
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 4       8  10.4       3.61             14             47          44 / 50          0        71
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 4 cap 6       9  10.7       0.54              1             53          31 / 44          0        71
+== 3v3 L12, 80 random team pairs (80 battles per regime) ==
+regime                                         med rds 40+ % spec/fight spec/100 turns 2+card turns % turn dmg p95/max 1-turn KO % avg maxHP
+R0 today: 1 card/turn, current prices               13   8.8      13.04             17              0          45 / 46          3        66
+R2 combos, current prices, saving AI                 9   7.5       4.54              8             33          46 / 51          0        65
+R4 B: +1 AP per extra card, current prices          11   8.8      10.07             15             10          46 / 53          0        65
+R3 curve A [8,18,30,46,65] sig x1 cost 4 cap 6      14  12.5       4.45              5             28          49 / 60          3        66
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 6      11   6.3      11.31             20             32          51 / 57          3        66
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 3 cap 4      10   5.0      10.90             20             33          48 / 51          3        65
+R3 curve H2 [8,14,21,28,36] sig x0.85 cost 4 cap 6      15  20.0       5.89              6             32          43 / 46          0        67
+real	1m11.264s
+user	1m12.582s
+sys	0m0.325s
