@@ -91,3 +91,25 @@ export function awardExp(sp: SpeciesDef, cur: Progress, gained: number, p: Pick<
 export function statusPercent(def: StatusDef): number {
   return def.percent ?? 0;
 }
+
+/**
+ * D-DES-095 (Director: "Approve EXP rules"): the battle's EXP pool is split by time on the field. Integer maths only.
+ * Participants: a player Beast that was on the field at a round start and fainted (always at least the floor), or one that survived
+ * with >= 2 rounds on the field and >= 1 action. Weight = max(floor, floor(100 * rounds / totalRounds)); shares use largest-remainder
+ * rounding (ties: lower uid) so they always add up to exactly the pool. ASSUMPTION (not in the spec, logged): when nobody qualifies
+ * (for example the battle ended in round 1) the surviving Beasts that were on the field split the pool equally, as before.
+ */
+export const EXP_FLOOR_PERCENT = 25;
+export interface ExpUnit { uid: string; fainted: boolean; everActive: boolean; roundsOnField?: number; actions?: number }
+export function expShares(units: readonly ExpUnit[], pool: number, totalRounds: number, floorPercent = EXP_FLOOR_PERCENT): Array<{ uid: string; exp: number }> {
+  const R = Math.max(1, totalRounds);
+  let part = units.filter((u) => (u.roundsOnField ?? 0) >= 1 && (u.fainted || ((u.roundsOnField ?? 0) >= 2 && (u.actions ?? 0) >= 1)));
+  let weights = part.map((u) => Math.max(floorPercent, Math.floor((100 * (u.roundsOnField ?? 0)) / R)));
+  if (part.length === 0) { part = units.filter((u) => u.everActive && !u.fainted); weights = part.map(() => 100); }
+  if (part.length === 0 || pool <= 0) return part.map((u) => ({ uid: u.uid, exp: 0 }));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const base = part.map((u, i) => ({ uid: u.uid, exp: Math.floor((pool * weights[i]!) / sum), rem: (pool * weights[i]!) % sum }));
+  let left = pool - base.reduce((a, b) => a + b.exp, 0);
+  for (const b of [...base].sort((x, y) => y.rem - x.rem || (x.uid < y.uid ? -1 : 1))) { if (left <= 0) break; b.exp += 1; left -= 1; }
+  return base.map(({ uid, exp }) => ({ uid, exp }));
+}

@@ -1,7 +1,7 @@
 // Combat engine (ENG-008). Pure and deterministic: createBattle, legalActions, applyCommand. No IO, clock or Math.random.
 // Rules: documentation/design/combat_rules.md (DES CR-01..CR-23), all PROPOSED (D-09). A battle replays exactly from
 // seed + commands because the RNG stream positions live in the state (TECHNICAL_ARCHITECTURE §5).
-import { elementMod, captureChance, damage, dotDamage, effectiveSpeed, expPerEnemy, healAmount, statsAt } from "./formulas.ts";
+import { elementMod, captureChance, damage, dotDamage, effectiveSpeed, expPerEnemy, expShares, healAmount, statsAt } from "./formulas.ts";
 import { seedStreams, stateRng } from "./rng.ts";
 import {
   ROWS, type ApplyResult, type BattleConfig, type BattleEvent, type BattleState, type CardDef, type Command, type CombatData,
@@ -38,7 +38,7 @@ function makeUnit(setup: UnitSetup, side: Side, data: CombatData): Unit {
     uid: setup.uid, side, speciesId: sp.id, element: sp.element, level: setup.level,
     maxHp: st.hp, hp, atk: st.atk, def: st.def, spd: st.spd, maxAp: sp.max_ap,
     ap: Math.min(data.params.starting_ap, sp.max_ap), cards: [...setup.cards], cooldowns: {}, usedThisTurn: null,
-    statuses: {}, defending: false, everActive: false, fainted: hp <= 0, expYield: sp.exp_yield, captureBase: sp.capture.base_percent,
+    statuses: {}, defending: false, everActive: false, roundsOnField: 0, actions: 0, fainted: hp <= 0, expYield: sp.exp_yield, captureBase: sp.capture.base_percent,
     ref: setup.ref ?? null,
   };
 }
@@ -194,7 +194,7 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
       return null;
     }
     case "defend":
-      a.defending = true;
+      a.defending = true; a.actions = (a.actions ?? 0) + 1;
       ev.push({ type: "defend", uid: a.uid });
       return null;
     case "switch": {
@@ -252,7 +252,7 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
 
 function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data: CombatData, rng: Rng, ev: BattleEvent[]): void {
   a.ap -= card.cost;
-  a.usedThisTurn = card.id;
+  a.usedThisTurn = card.id; a.actions = (a.actions ?? 0) + 1;
   if ((card.cooldown ?? 0) > 0) a.cooldowns[card.id] = card.cooldown!;
   ev.push({ type: "card_used", uid: a.uid, cardId: card.id, cost: card.cost });
   const dealt = percents(a, "damage_dealt", data);
@@ -367,6 +367,7 @@ function advance(s: BattleState, data: CombatData, rng: Rng, ev: BattleEvent[]):
 function startRound(s: BattleState, data: CombatData, rng: Rng, ev: BattleEvent[]): void {
   s.round += 1;
   for (const side of ["player", "enemy"] as const) fillRows(s, side, s.round > 1 ? ev : null);
+  for (const side of ["player", "enemy"] as const) for (const uid of occupied(s, side)) { const u = s.units[uid]!; u.roundsOnField = (u.roundsOnField ?? 0) + 1; }   // D-DES-095: on the field at round start
   const active = (["player", "enemy"] as const).flatMap((side) => occupied(s, side));   // fixed order: player F/M/B, enemy F/M/B
   const spd = new Map(active.map((uid) => {
     const u = s.units[uid]!;
@@ -396,8 +397,9 @@ function end(s: BattleState, data: CombatData, ev: BattleEvent[], outcome: "vict
     // CR-18: every defeated enemy (and the captured one, N11) counts; wild Beasts that flee after a capture give nothing.
     const defeated = s.party.enemy.filter((uid) => s.units[uid]!.fainted || uid === capturedUid).map((uid) => s.units[uid]!);
     const totalExp = defeated.reduce((sum, u) => sum + expPerEnemy(u.level, u.expYield, data.params.exp_divisor), 0);
-    const recipients = s.party.player.filter((uid) => s.units[uid]!.everActive && !s.units[uid]!.fainted);
-    rewards = { totalExp, expEach: recipients.length ? Math.floor(totalExp / recipients.length) : 0, recipients };
+    const shares = expShares(s.party.player.map((uid) => s.units[uid]!), totalExp, s.round);   // D-DES-095
+    const recipients = shares.map((x) => x.uid);
+    rewards = { totalExp, expEach: recipients.length ? Math.floor(totalExp / recipients.length) : 0, recipients, shares };
   }
   if (capturedUid) { const c = s.units[capturedUid]!; captured = { uid: c.uid, speciesId: c.speciesId, level: c.level, hp: c.hp }; }
   s.result = { outcome, rewards, captured };

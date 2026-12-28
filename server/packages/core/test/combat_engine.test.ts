@@ -1,6 +1,6 @@
 // Battle-level tests for the combat engine (ENG-008). Vectors from documentation/design/combat_rules.md §25 where noted.
 import { describe, expect, it } from "vitest";
-import { applyCommand, createBattle, expPerEnemy, legalActions, stateRng, type BattleState, type CombatData } from "../src/index.ts";
+import { applyCommand, createBattle, expPerEnemy, expShares, legalActions, stateRng, type BattleState, type CombatData } from "../src/index.ts";
 import { battle, DATA_FIXTURE, ofType, play, reject, scripted, unit, type NoSeq } from "./combat_helpers.ts";
 
 type Cfg = Parameters<typeof battle>[0];
@@ -414,7 +414,7 @@ describe("capture (CR-16)", () => {
     const s = wild();
     const r = play(s, { type: "capsule", uid: "a", target: "w" }, scripted({ capture: [0] }, stateRng(s.rng)));
     const total = expPerEnemy(5, 50, DATA_FIXTURE.params.exp_divisor);
-    expect(r.state.result!.rewards).toEqual({ totalExp: total, expEach: total, recipients: ["a"] });
+    expect(r.state.result!.rewards).toEqual({ totalExp: total, expEach: total, recipients: ["a"], shares: [{ uid: "a", exp: total }] });
   });
   it("is refused in NPC battles, with no capsule, or with a full collection", () => {
     expect(reject(wild({ kind: "npc" }), { type: "capsule", uid: "a", target: "w" })).toBe("illegal_action");
@@ -453,7 +453,7 @@ describe("end of battle and rewards (CR-18)", () => {
     const s = battle({ player: [unit("a", "sp_a", 5, { cards: ["nuke"] }), unit("b", "sp_b"), unit("c", "sp_z")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x" } }).state;
     const r = play(s, { type: "card", uid: "a", cardId: "nuke" });
     const total = expPerEnemy(5, 50, DATA_FIXTURE.params.exp_divisor);
-    expect(r.state.result).toEqual({ outcome: "victory", captured: null, rewards: { totalExp: total, expEach: Math.floor(total / 2), recipients: ["a", "b"] } });
+    expect(r.state.result).toEqual({ outcome: "victory", captured: null, rewards: { totalExp: total, expEach: Math.floor(total / 2), recipients: ["a", "b"], shares: [{ uid: "a", exp: Math.ceil(total / 2) }, { uid: "b", exp: Math.floor(total / 2) }] } });
     expect(ofType(r.events, "battle_end")).toHaveLength(1);
   });
   it("a fainted participant gets no exp, and the player losing everything is a defeat", () => {
@@ -470,7 +470,7 @@ describe("exp edge cases (CR-18 X1-X9)", () => {
     return play(s, { type: "card", uid: "a", cardId: "nuke" }).state.result!;
   };
   it("X1: one survivor takes the whole total", () => {
-    expect(win([unit("a", "sp_a", 5, { cards: ["nuke"] })], { front: "a" }).rewards).toEqual({ totalExp: T, expEach: T, recipients: ["a"] });
+    expect(win([unit("a", "sp_a", 5, { cards: ["nuke"] })], { front: "a" }).rewards).toEqual({ totalExp: T, expEach: T, recipients: ["a"], shares: [{ uid: "a", exp: T }] });
   });
   it("X3/X5: a participant switched out and alive counts; a reserve that never entered does not", () => {
     const s = battle({ player: [unit("a", "sp_a"), unit("b", "sp_b", 5, { cards: ["nuke"] }), unit("c", "sp_z")], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } }).state;
@@ -485,7 +485,7 @@ describe("exp edge cases (CR-18 X1-X9)", () => {
     const cfg = { kind: "npc" as const, seed: 1, player: [unit("a", "sp_a", 5, { cards: ["nuke"] }), unit("b", "sp_b")], enemy: [unit("x", "sp_slow", 1)], playerFormation: { front: "a", mid: "b" }, enemyFormation: { front: "x" } };
     const s = createBattle(cfg, tiny).state;
     const r = applyCommand(s, { type: "card", uid: "a", cardId: "nuke", seq: s.seq }, tiny);
-    expect(r.ok && r.state.result!.rewards).toEqual({ totalExp: 0, expEach: 0, recipients: ["a", "b"] });
+    expect(r.ok && r.state.result!.rewards).toEqual({ totalExp: 0, expEach: 0, recipients: ["a", "b"], shares: [{ uid: "a", exp: 0 }, { uid: "b", exp: 0 }] });
   });
   it("X9: PvP victories pay no EXP", () => {
     expect(win([unit("a", "sp_a", 5, { cards: ["nuke"] })], { front: "a" }, "pvp").rewards).toBeNull();
@@ -531,4 +531,40 @@ describe("determinism (TECHNICAL_ARCHITECTURE §5)", () => {
 // NOT a blocker for the closed VS-1 test. Replace this todo with a test that the gateway payload has none of those keys.
 describe("client-facing events (ENG-019)", () => {
   it.todo("the gateway event payload has no roll, chance or variance fields");
+});
+
+describe("EXP by rounds on the field (D-DES-095, Director: Approve EXP rules)", () => {
+  const u = (uid: string, roundsOnField: number, actions: number, fainted = false) => ({ uid, fainted, everActive: true, roundsOnField, actions });
+  const sum = (x: Array<{ exp: number }>) => x.reduce((a, b) => a + b.exp, 0);
+  it("example 2: a Beast on the field all 6 rounds and one KO'd in round 2 (pool 60) -> 45 / 15 (largest remainder: .88 beats .11; the proposal text says 46 / 14, an arithmetic slip against its own rule)", () => {
+    expect(expShares([u("a", 6, 5), u("b", 2, 1, true)], 60, 6)).toEqual([{ uid: "a", exp: 45 }, { uid: "b", exp: 15 }]);
+  });
+  it("example 3: three Beasts, one KO'd in round 1 (floor 25), a late survivor -> 31 / 8 / 21", () => {
+    expect(expShares([u("a", 6, 5), u("b", 1, 0, true), u("c", 4, 3)], 60, 6)).toEqual([{ uid: "a", exp: 31 }, { uid: "b", exp: 8 }, { uid: "c", exp: 21 }]);
+  });
+  it("example 4: a survivor swapped in for the last round only is not a participant; one KO'd in that round gets the floor", () => {
+    expect(expShares([u("a", 6, 5), u("d", 1, 1)], 60, 6)).toEqual([{ uid: "a", exp: 60 }]);
+    expect(expShares([u("a", 6, 5), u("d", 1, 0, true)], 60, 6).find((x) => x.uid === "d")!.exp).toBeGreaterThan(0);
+  });
+  it("a survivor that never acted does not take a share; a bench Beast that never entered gets nothing", () => {
+    expect(expShares([u("a", 6, 5), u("e", 6, 0), { uid: "f", fainted: false, everActive: false, roundsOnField: 0, actions: 0 }], 60, 6)).toEqual([{ uid: "a", exp: 60 }]);
+  });
+  it("a battle that ends in round 1 (nobody qualifies) falls back to the surviving Beasts on the field, equal split", () => {
+    expect(expShares([u("a", 1, 1), u("b", 1, 1)], 51, 1)).toEqual([{ uid: "a", exp: 26 }, { uid: "b", exp: 25 }]);
+  });
+  it("property: shares add up to the pool exactly, are never negative, and are deterministic (many pools, round counts and rosters)", () => {
+    for (let pool = 0; pool <= 120; pool += 7) for (let R = 1; R <= 9; R++) for (let n = 1; n <= 4; n++) {
+      const units = Array.from({ length: n }, (_, i) => u("u" + i, 1 + ((i * 3 + R) % R), i % 2, i % 3 === 1));
+      const a = expShares(units, pool, R), b = expShares(units, pool, R);
+      expect(b).toEqual(a); expect(a.every((x) => x.exp >= 0 && Number.isInteger(x.exp))).toBe(true);
+      if (a.length) expect(sum(a)).toBe(pool);
+    }
+  });
+  it("the engine counts rounds on the field and actions, and the result carries shares that sum to the pool", () => {
+    const s = battle({ player: [unit("a", "sp_a", 5, { cards: ["nuke"] })], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a" }, enemyFormation: { front: "x" } }).state;
+    expect(s.units.a!.roundsOnField).toBe(1);
+    const r = play(s, { type: "card", uid: "a", cardId: "nuke" }).state;
+    expect(r.units.a!.actions).toBe(1);
+    const rw = r.result!.rewards!; expect(rw.shares!.reduce((x, y) => x + y.exp, 0)).toBe(rw.totalExp);
+  });
 });

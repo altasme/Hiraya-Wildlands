@@ -65,6 +65,9 @@ export interface Unit {
   defending: boolean;
   everActive: boolean;
   fainted: boolean;
+  /** D-DES-095: rounds this Beast was on the field at round start (counting stops at its first faint) and cards/defends it used; both integers, absent in battles saved before the change (read as 0) */
+  roundsOnField?: number;
+  actions?: number;
   /** for rewards and capture */
   expYield: number;
   captureBase: number;
@@ -76,7 +79,7 @@ export type Rows = Record<RowName, string | null>;
 export interface BattleResult {
   outcome: "victory" | "defeat" | "fled" | "captured" | "draw";
   /** victory or capture only (CR-18): exp each surviving participant receives */
-  rewards: { totalExp: number; expEach: number; recipients: string[] } | null;
+  rewards: { totalExp: number; expEach: number; recipients: string[]; /** D-DES-095: the exact EXP each recipient receives; sums to totalExp. Absent in results stored before the change (use expEach). */ shares?: Array<{ uid: string; exp: number }> } | null;
   captured: { uid: string; speciesId: string; level: number; hp: number } | null;
 }
 export interface BattleState {

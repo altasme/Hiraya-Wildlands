@@ -124,6 +124,8 @@ describeDb("battle resolution and settlement are idempotent", () => {
     const snap = (await q("SELECT level, exp, hp FROM beasts WHERE id = $1", [mine]))[0];
     expect(snap.exp + snap.level * 1000).toBeGreaterThan(0);
     expect(out.view.result!.rewards!.recipients).toContain(mine);
+    { const rw = out.view.result!.rewards!; const mineShare = rw.shares!.find((x) => x.uid === mine)!.exp; expect(rw.shares!.reduce((s, x) => s + x.exp, 0)).toBe(rw.totalExp);   // D-DES-095: the shown shares add up to the pool and the stored EXP is the shown share
+      expect(snap.level > 1 || snap.exp === mineShare).toBe(true); }
     await Promise.all(Array.from({ length: 5 }, () => battles.command(a, out.view.id, cmd)));
     expect((await q("SELECT level, exp, hp FROM beasts WHERE id = $1", [mine]))[0]).toEqual(snap);
     expect((await counts(out.view.id)).settlements).toBe(1);

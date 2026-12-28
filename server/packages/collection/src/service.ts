@@ -101,7 +101,7 @@ export class CollectionService {
 
   /**
    * What a battle does to the Tamer's Beasts (GDD §6.2, CR-18): every tamed Beast that fought keeps the HP it ended with, and the
-   * Beasts the engine named as reward recipients (not fainted at the end) share the EXP and may level up. Same transaction as the
+   * Beasts the engine named as reward recipients (D-DES-095: by rounds on the field, fainted ones included) share the EXP and may level up. Same transaction as the
    * result, so it happens once. A fled battle changes HP only; a lost one leaves fainted Beasts at 0 HP.
    */
   private async applyBattle(c: pg.PoolClient, e: BattleEnded): Promise<void> {
@@ -113,11 +113,12 @@ export class CollectionService {
       [e.accountId, fought.map((u) => u.uid)])).rows;
     const share = new Set(e.result.rewards?.recipients ?? []);
     const each = e.result.rewards?.expEach ?? 0;
+    const exact = new Map((e.result.rewards?.shares ?? []).map((x) => [x.uid, x.exp] as const));   // D-DES-095: the engine's exact per-Beast shares; results stored before it carry only expEach
     for (const b of rows) {
       const sp = this.d.combat.species[b.species_id];
       const unit = e.state.units[b.id];
       if (!sp || !unit) continue;
-      const next = beastAfterBattle(sp, { level: b.level, exp: b.exp, hp: b.hp }, unit.hp, share.has(b.id) ? each : 0, this.d.combat.params);
+      const next = beastAfterBattle(sp, { level: b.level, exp: b.exp, hp: b.hp }, unit.hp, share.has(b.id) ? (exact.size ? exact.get(b.id) ?? 0 : each) : 0, this.d.combat.params);
       if (next.level === b.level && next.exp === b.exp && next.hp === b.hp) continue;
       await c.query("UPDATE beasts SET level = $2, exp = $3, hp = $4, version = version + 1 WHERE id = $1", [b.id, next.level, next.exp, next.hp]);
     }
