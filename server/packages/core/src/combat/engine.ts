@@ -274,15 +274,30 @@ function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data
     }
     if (t.fainted) continue;
     for (const e of card.effects ?? []) {
-      if (e.type === "heal") {
-        const amount = healAmount(t.maxHp, t.hp, e.heal_percent);
-        t.hp += amount;
-        ev.push({ type: "heal", uid: t.uid, amount, hp: t.hp });
-      } else if (e.apply_to !== "self") applyStatus(s, t, e.status, data, ev);
+      if ((e.apply_to ?? "target") !== "target") continue;     // self / allies effects follow the damage step, below
+      if (e.type === "heal") healUnit(t, e.heal_percent, ev);
+      else applyStatus(s, t, e.status, data, ev);
     }
   }
-  for (const e of card.effects ?? []) if (e.type === "status" && e.apply_to === "self" && !a.fainted) applyStatus(s, a, e.status, data, ev);
+  // D-DES-097: effects aimed at the actor or at its allies, in the card's listed order, after the damage step. A fainted Beast is skipped; heal caps at max HP (CR-23).
+  for (const e of card.effects ?? []) {
+    const side = e.apply_to ?? "target";
+    if (side === "target") continue;
+    const who = side === "self" ? [a] : alliesOf(s, a);
+    for (const u of who) { if (u.fainted) continue; if (e.type === "heal") healUnit(u, e.heal_percent, ev); else applyStatus(s, u, e.status, data, ev); }
+  }
   checkEnd(s, data, ev);
+}
+
+function healUnit(u: Unit, percent: number, ev: BattleEvent[]): void {
+  const amount = healAmount(u.maxHp, u.hp, percent);
+  u.hp += amount;
+  ev.push({ type: "heal", uid: u.uid, amount, hp: u.hp });
+}
+
+/** Every non-fainted Beast of the actor's side that is on the field (the actor included), in row order Front, Mid, Back. */
+function alliesOf(s: BattleState, a: Unit): Unit[] {
+  return ROWS.flatMap((r) => { const uid = s.rows[a.side][r]; const u = uid ? s.units[uid] : undefined; return u && !u.fainted ? [u] : []; });
 }
 
 export function percents(u: Unit, kind: string, data: CombatData): number[] {

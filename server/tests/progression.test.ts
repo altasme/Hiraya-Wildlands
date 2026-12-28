@@ -105,7 +105,7 @@ describeDb("progression and harvest (ENG-016)", () => {
     const u = await user(), other = await user();
     const id = await beast(u.accountId, "beast_ph_01", 12);
     const cards = (await call("GET", "/beasts", { token: u.accessToken })).json.beasts[0].unlockedCards as string[];
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(4);
     const put = (token: string, beastId: string, c: unknown) => call("PUT", `/beasts/${beastId}/cards`, { token, body: { cards: c } });
     const ok = await put(u.accessToken, id, [cards[2], cards[0]]);
     expect(ok.status).toBe(200);

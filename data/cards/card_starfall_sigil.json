@@ -1,0 +1,26 @@
+{
+  "id": "card_starfall_sigil",
+  "name": "PH_Starfall Sigil",
+  "category": "elemental",
+  "type": "special",
+  "cost": 4,
+  "element": "elem_arcane",
+  "target": "any",
+  "power": 13,
+  "cooldown": 2,
+  "unlock_level": 10,
+  "species_id": "beast_ph_07",
+  "effects": [
+    {
+      "type": "status",
+      "status": "status_empower",
+      "apply_to": "allies"
+    }
+  ],
+  "effect_words": [
+    "Hits any foe",
+    "Empower allies"
+  ],
+  "description": "A falling star that strikes one foe and empowers the team.",
+  "comment": "PROPOSED signature move (D-DES-097, build spec steps 1-3 values 39a0a37). Cost 4, cooldown 2, unlock level 10. Numbers need an engine balance sim."
+}

@@ -3,9 +3,13 @@
 
 // ---- content (loaded from /data by the caller; core does no IO) --------------------------------------------------
 export type Target = "priority" | "any" | "row_back" | "all_enemies" | "self" | "ally" | "all_allies";
-export type CardEffect = { type: "status"; status: string; apply_to?: "target" | "self" } | { type: "heal"; heal_percent: number };
+/** `apply_to` (D-DES-097): `target` (default, each target of the card), `self` (the acting Beast) or `allies` (every non-fainted active ally of the actor, the actor included, in row order Front, Mid, Back). */
+export type EffectSide = "target" | "self" | "allies";
+export type CardEffect = { type: "status"; status: string; apply_to?: EffectSide } | { type: "heal"; heal_percent: number; apply_to?: EffectSide };
 export interface CardDef {
   id: string; cost: number; element: string; target: Target; power: number; cooldown?: number; effects?: CardEffect[];
+  /** display / data fields (D-DES-097): the engine ignores them */
+  type?: string; effect_words?: string[]; species_id?: string; unlock_level?: number;
 }
 export type StatusKind = "dot" | "skip_turn" | "damage_taken" | "damage_dealt" | "speed";
 export interface StatusDef { id: string; kind: StatusKind; percent?: number; duration_turns: number; tick_order?: number }

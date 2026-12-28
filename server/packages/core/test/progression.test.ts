@@ -35,7 +35,8 @@ describe("cards", () => {
   it("unlocks cards at the species levels", () => {
     expect(unlockedCards(sp, 1)).toEqual(["card_leaf_dart"]);
     expect(unlockedCards(sp, 5)).toHaveLength(2);
-    expect(unlockedCards(sp, 12)).toHaveLength(3);
+    expect(unlockedCards(sp, 10)).toHaveLength(3);   // the signature (D-DES-097)
+    expect(unlockedCards(sp, 12)).toHaveLength(4);
   });
   it("accepts only unlocked, distinct cards within the slot limit", () => {
     const [a, b] = unlockedCards(sp, 12);

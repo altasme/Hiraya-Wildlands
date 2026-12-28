@@ -1,6 +1,6 @@
 // Battle-level tests for the combat engine (ENG-008). Vectors from documentation/design/combat_rules.md §25 where noted.
 import { describe, expect, it } from "vitest";
-import { applyCommand, createBattle, expPerEnemy, expShares, legalActions, stateRng, type BattleState, type CombatData } from "../src/index.ts";
+import { applyCommand, createBattle, expPerEnemy, expShares, legalActions, stateRng, type BattleState, type Command, type CombatData } from "../src/index.ts";
 import { battle, DATA_FIXTURE, ofType, play, reject, scripted, unit, type NoSeq } from "./combat_helpers.ts";
 
 type Cfg = Parameters<typeof battle>[0];
@@ -580,5 +580,37 @@ describe("EXP by rounds on the field (D-DES-095, Director: Approve EXP rules)", 
     const r = play(s, { type: "card", uid: "a", cardId: "nuke" }).state;
     expect(r.units.a!.actions).toBe(1);
     const rw = r.result!.rewards!; expect(rw.shares!.reduce((x, y) => x + y.exp, 0)).toBe(rw.totalExp);
+  });
+});
+
+describe("apply_to self / allies on status and heal (D-DES-097)", () => {
+  const withCards = (extra: Record<string, unknown>): CombatData => ({ ...DATA_FIXTURE, cards: { ...DATA_FIXTURE.cards, ...(extra as CombatData["cards"]) } });
+  const D = withCards({
+    team_guard_self_empower: { id: "team_guard_self_empower", cost: 0, power: 0, element: "none", target: "self", effects: [{ type: "status", status: "status_empower", apply_to: "allies" }] },
+    team_heal: { id: "team_heal", cost: 0, power: 0, element: "none", target: "self", effects: [{ type: "heal", heal_percent: 50, apply_to: "allies" }] },
+    self_heal_hit: { id: "self_heal_hit", cost: 0, power: 5, element: "none", target: "priority", effects: [{ type: "heal", heal_percent: 50, apply_to: "self" }, { type: "status", status: "status_poison" }] },
+  });
+  const trio = () => createBattle({ kind: "npc", seed: 1, player: [unit("a", "sp_a", 5, { cards: ["team_guard_self_empower", "team_heal", "self_heal_hit"], hp: 20 }), unit("b", "sp_b", 5, { hp: 10 }), unit("c", "sp_z", 5, { hp: 5 })], enemy: [unit("x", "sp_slow")], playerFormation: { front: "a", mid: "b", back: "c" }, enemyFormation: { front: "x" } }, D, {}).state;
+  const go = (s: BattleState, cmd: NoSeq) => { const r = applyCommand(s, { ...cmd, seq: s.seq } as Command, D, {}); if (!r.ok) throw new Error(r.code); return r; };
+  it("allies = every non-fainted active ally including the actor, in row order Front, Mid, Back (status)", () => {
+    let s = trio(); s = passTo(s, "a");
+    const r = go(s, { type: "card", uid: "a", cardId: "team_guard_self_empower" });
+    expect(ofType(r.events, "status_applied").map((e) => e.uid)).toEqual(["a", "b", "c"]);
+  });
+  it("a fainted ally is skipped, and heal caps at max HP (heal allies)", () => {
+    let s = trio(); s = passTo(s, "a");
+    s = { ...s, units: { ...s.units, b: { ...s.units.b!, hp: 0, fainted: true } }, rows: { ...s.rows, player: { ...s.rows.player, mid: null } } } as BattleState;
+    const r = go(s, { type: "card", uid: "a", cardId: "team_heal" });
+    const heals = ofType(r.events, "heal");
+    expect(heals.map((e) => e.uid)).toEqual(["a", "c"]);
+    for (const h of heals) expect(h.hp).toBeLessThanOrEqual(r.state.units[h.uid]!.maxHp);
+  });
+  it("heal self applies to the actor only, after the damage step, alongside a target status", () => {
+    let s = trio(); s = passTo(s, "a");
+    const r = go(s, { type: "card", uid: "a", cardId: "self_heal_hit" });
+    expect(ofType(r.events, "heal").map((e) => e.uid)).toEqual(["a"]);
+    expect(ofType(r.events, "status_applied").map((e) => e.uid)).toEqual(["x"]);
+    const types = r.events.map((e) => e.type);
+    expect(types.indexOf("damage")).toBeLessThan(types.indexOf("heal"));
   });
 });

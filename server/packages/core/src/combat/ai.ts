@@ -3,7 +3,7 @@
 // done with tools/balance_sim. The AI never flees, switches or repositions in VS-1 (CR-22).
 import { elementMod, damage, healAmount } from "./formulas.ts";
 import { autoTargets, legalActions, percents } from "./engine.ts";
-import type { BattleState, Command, CombatData, LegalAction, Rng, Unit } from "./types.ts";
+import type { BattleState, CardDef, Command, CombatData, LegalAction, Rng, Unit } from "./types.ts";
 
 export type AiProfile = "aggressive" | "defensive" | "elemental";
 export const AI_PROFILES: readonly AiProfile[] = ["aggressive", "defensive", "elemental"];
@@ -26,6 +26,15 @@ function expectedDamage(a: Unit, cardId: string, t: Unit, data: CombatData): num
   });
 }
 
+function effectValue(ef: NonNullable<CardDef["effects"]>[number], holder: Unit, data: CombatData, profile: AiProfile): number {
+  if (ef.type === "heal") { const h = healAmount(holder.maxHp, holder.hp, ef.heal_percent); return profile === "defensive" ? h * 2 : h; }
+  if (holder.statuses[ef.status]) return 0;                                  // already there: only a refresh
+  const def = data.statuses[ef.status];
+  let w = STATUS_VALUE[ef.status] ?? 0;
+  if (def?.kind === "damage_taken" && profile === "defensive") w *= 2;
+  return w;
+}
+
 function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], data: CombatData, profile: AiProfile): number {
   const c = data.cards[cardId]!;
   let v = 0;
@@ -37,19 +46,14 @@ function valueOf(s: BattleState, a: Unit, cardId: string, targets: string[], dat
       if (profile === "elemental") part = Math.floor((part * elementMod(data.attackTable, c.element, t.element) ** 2) / 10_000);
       v += part;
     }
-    for (const ef of c.effects ?? []) {
-      if (ef.type === "heal") {
-        const h = healAmount(t.maxHp, t.hp, ef.heal_percent);
-        v += profile === "defensive" ? h * 2 : h;
-      } else {
-        const holder = ef.apply_to === "self" ? a : t;
-        if (holder.statuses[ef.status]) continue;                                // already there: only a refresh
-        const def = data.statuses[ef.status];
-        let w = STATUS_VALUE[ef.status] ?? 0;
-        if (def?.kind === "damage_taken" && profile === "defensive") w *= 2;
-        v += w;
-      }
-    }
+    for (const ef of c.effects ?? []) if ((ef.apply_to ?? "target") === "target") v += effectValue(ef, t, data, profile);
+  }
+  // self / allies effects (D-DES-097) count once, on the Beasts they will reach
+  for (const ef of c.effects ?? []) {
+    const side = ef.apply_to ?? "target";
+    if (side === "target") continue;
+    const who = side === "self" ? [a] : (["front", "mid", "back"] as const).flatMap((r) => { const uid = s.rows[a.side][r]; const u = uid ? s.units[uid] : undefined; return u && !u.fainted ? [u] : []; });
+    for (const u of who) v += effectValue(ef, u, data, profile);
   }
   return v - 0.15 * c.cost;                                                      // slight preference to save AP
 }

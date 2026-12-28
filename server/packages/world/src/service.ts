@@ -11,7 +11,7 @@ import {
   type StepBucket, type StepRejection, type UnitSetup, type Used, type WildRoll, type WorldData,
 } from "../../core/src/index.ts";
 import { formationForBattle, POSITIONS as POSITION_IDS } from "../../collection/src/index.ts";
-import { defaultLoadout } from "../../data/src/index.ts";
+import { battleLoadout, defaultLoadout } from "../../data/src/index.ts";
 
 /** PROPOSED (formation_setup.md §9.5b, needs director approval): an unconfirmed wild encounter expires after 10 minutes. */
 export const ENCOUNTER_PENDING_MS = 10 * 60 * 1000;
@@ -387,7 +387,7 @@ export class WorldService {
   private playerSide(party: Party): Pick<BattleConfig, "player" | "playerFormation"> {
     const player: UnitSetup[] = party.rows.map((b) => ({
       uid: b.id, speciesId: b.species_id, level: b.level, hp: b.hp,
-      cards: b.equipped_cards.length > 0 ? b.equipped_cards : defaultLoadout(this.d.combat, b.species_id, b.level),
+      cards: battleLoadout(this.d.combat, b.species_id, b.level, b.equipped_cards),
     }));
     return { player, playerFormation: { ...party.formation } };
   }
