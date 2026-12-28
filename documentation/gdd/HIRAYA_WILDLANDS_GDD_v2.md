@@ -304,8 +304,11 @@ attack, defense and other stats and may unlock or enhance cards (CA).
 
 ## 6.2 EXP — P (D-09)
 - EXP to next level: `exp_to_next(L) = 20 + 6 × L²` (P; balance target set by Design).
-- Battle EXP: per defeated enemy `= enemy_level × species.exp_yield / 5` (P), split evenly between the
-  player's participating Beasts that were not fainted at the end.
+- Battle EXP: per defeated enemy `= enemy_level × species.exp_yield / 5` (P). The pool is shared between
+  the player's participating Beasts by time on the field (P, D-DES-095, Director "Approve EXP rules"):
+  weight `max(25, 100 × rounds_on_field / battle_rounds)`; a Beast that fainted after being on the field at a
+  round start always gets at least the floor; a surviving Beast needs 2 rounds on the field and one action.
+  Exact rule and worked examples: `documentation/design/exp_sharing_proposal.md`, `combat_rules.md` CR-18.
 - Card unlocks at species-defined levels (P: 1, 5, 12, 20).
 
 ## 6.3 Harvest eligibility — CA (L10 / L30) / P (interpretation, D-11)

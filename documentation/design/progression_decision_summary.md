@@ -7,7 +7,7 @@ Evidence: `progression_balance_review.md`, `economy_progression_impact.md`, `com
 | # | Item | Decision recorded |
 |---|---|---|
 | A1 | EXP formula `exp_to_next = 20 + 6 L²`, battle EXP `floor(enemy_level × exp_yield / 5)` | Kept unchanged as the proposed baseline. No change to formula or harvest rewards without a director decision |
-| A2 | EXP distribution | **Option A kept**: EXP is split among surviving participants. B and C are not implemented. Edge cases are now in `combat_rules.md` CR-18 X1–X12, N14–N15, vectors T-EXP-4…9 |
+| A2 | EXP distribution | **SUPERSEDED 2026-12-28 by D-DES-095** (EXP shared by time on the field, fainted Beasts get at least the floor; see `exp_sharing_proposal.md`). Earlier text: **Option A kept**: EXP is split among surviving participants. B and C are not implemented. Edge cases are now in `combat_rules.md` CR-18 X1–X12, N14–N15, vectors T-EXP-4…9 |
 | A3 | Rarity | +0 / +5 / +10 % **base-stat budget** kept for further testing; rarity does not decide combat superiority; species and team-synergy tests continue as the roster grows |
 | A4 | Level-gap EXP scaling | **Not implemented.** Risk-free low-level farming is handled through BC and drop rewards (DES-008) |
 | A5 | Review findings | Accepted as an analytical baseline (SIM, not engine-verified) |

@@ -343,11 +343,26 @@ Checked after every damage event and at turn end. The first condition met ends t
 ```
 exp_per_enemy = floor(enemy_level × species.exp_yield / 5)       per defeated (or captured) enemy
 total         = sum over defeated enemies
+```
+**Split (D-DES-095, Director "Approve EXP rules", 2026-12-28; supersedes the equal split among survivors; IMPLEMENTATION BY ENG, not yet verified by DES):**
+```
+r_i   = rounds the Beast was on the field at a round start, counted until its first faint
+R     = rounds of the battle
+w_i   = max(25, floor(100 × r_i / R))                                 (integer percent)
+exp_i = total × w_i / Σw       integer, largest-remainder rounding (ties: lower uid); Σ exp_i = total
+```
+Participants: a player Beast that **fainted** after being on the field at a round start (always at least the floor,
+even if knocked out in round 1 before acting), or a **surviving** Beast on the field at 2+ round starts that acted at
+least once. Reserves that never entered, and survivors with fewer than 2 rounds or no action, get nothing. Defeat, flee, PvP:
+no EXP (unchanged). Wild and NPC identical. Wild Beasts that fled after a capture give no EXP. Worked examples
+(pool 60, R = 6): two Beasts, one KO in round 2 → 46 / 14; three Beasts → 31 / 8 / 21. Full text: `exp_sharing_proposal.md`.
+**The "N = participants not fainted" formula and the X-cases below that assume it are the PREVIOUS rule (Option A) until the
+cases are re-derived; where they differ, this block wins.**
+```
+(old formula, kept for the record)
 share         = floor(total / N)     N = participants not fainted at the end
 ```
-Participants = player Beasts that were active at any moment in the battle (including ones switched
-out). Reserves that never entered get nothing; fainted participants get nothing. Remainders are
-discarded. Wild Beasts that fled after a capture give no EXP.
+Previous rule: fainted participants got nothing; remainders were discarded.
 BC rewards: DES-008. Tamer battles also give quest progress and `defeated` flags (GDD §5.4).
 
 | Case | Steps | Each gets |

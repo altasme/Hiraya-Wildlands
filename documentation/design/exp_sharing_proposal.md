@@ -1,6 +1,6 @@
 # EXP sharing by rounds survived — PROPOSAL (DES, 2026-12-28)
 
-Status: **PROPOSED. Nothing implemented. Needs the Director's typed decisions (section 7) and ENG's confirmation (section 8).**
+Status: **APPROVED by the Director (typed "Approve EXP rules" for commit 5e8cfec with DES's recommendations; relayed by QA, 2026-12-28), D-DES-095. ENG is implementing; DES has not verified the implementation.** The text below is the approved rule.
 Origin: QA relayed the Director's typed request: EXP shared between all active and participating Beasts; Beasts that fainted early get less than Beasts that lasted the full battle.
 Changes GDD §6.2 (status P, so it may change with approval) and `combat_rules.md` CR-18. Values below are PROPOSED; nothing here is a CLIENT-APPROVED item.
 
