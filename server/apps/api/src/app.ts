@@ -180,6 +180,15 @@ export function createApp(opts: AppOptions): RequestListener {
           limit(limits.purchase, ctx.accountId);
           return send(res, 200, { beast: await collectionSvc().demoTame(ctx.accountId, mDemoTame[1]!) });
         }
+        if (route === "POST /test/combo") {             // "Test P1 combos": opt-in TEST rules for this account's NEW wild/NPC battles. Server switch only, never in production, off for everyone by default.
+          const ctx = await auth(req);
+          if (!collectionSvc().testToolsEnabled()) return send(res, 403, { error: { code: "test_tools_disabled", message: "test tools are not enabled on this server" } });
+          limit(limits.purchase, ctx.accountId);
+          const b = await body(req);
+          if (typeof b["enabled"] !== "boolean") return send(res, 400, { error: { code: "invalid_request", message: "enabled must be true or false" } });
+          await pool.query("UPDATE accounts SET combo_test = $2 WHERE id = $1", [ctx.accountId, b["enabled"]]);
+          return send(res, 200, { combo: b["enabled"] });
+        }
         const mTestLevel = /^POST \/beasts\/([^/]+)\/test-level$/.exec(route);
         if (mTestLevel) {                              // test-build-only set-level tool (D-DES-097): server switch + never in production; the Beast is marked test_leveled for good
           const ctx = await auth(req);

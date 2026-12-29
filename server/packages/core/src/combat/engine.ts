@@ -3,6 +3,7 @@
 // seed + commands because the RNG stream positions live in the state (TECHNICAL_ARCHITECTURE §5).
 import { elementMod, captureChance, damage, dotDamage, effectiveSpeed, expPerEnemy, expShares, healAmount, statsAt } from "./formulas.ts";
 import { seedStreams, stateRng } from "./rng.ts";
+import { comboData } from "./combo_p1.ts";
 import {
   ROWS, type ApplyResult, type BattleConfig, type BattleEvent, type BattleState, type CardDef, type Command, type CombatData,
   type LegalAction, type Rng, type RowName, type Side, type Unit, type UnitSetup,
@@ -43,7 +44,8 @@ function makeUnit(setup: UnitSetup, side: Side, data: CombatData): Unit {
   };
 }
 
-export function createBattle(config: BattleConfig, data: CombatData, opts: EngineOptions = {}): { state: BattleState; events: BattleEvent[] } {
+export function createBattle(config: BattleConfig, data0: CombatData, opts: EngineOptions = {}): { state: BattleState; events: BattleEvent[] } {
+  const data = config.rules === "combo_p1" ? comboData(data0) : data0;   // opt-in test rules: DES P1 values, AP cap 4 (units keep the cap in their state)
   if (config.kind === "npc" && config.player.length > NPC_PLAYER_PARTY_CAP) throw new Error(`NPC battles allow at most ${NPC_PLAYER_PARTY_CAP} player Beasts (D-DES-016)`);
   const units: Record<string, Unit> = {};
   const party: Record<Side, string[]> = { player: [], enemy: [] };
@@ -60,6 +62,7 @@ export function createBattle(config: BattleConfig, data: CombatData, opts: Engin
     rows: { player: { front: null, mid: null, back: null }, enemy: { front: null, mid: null, back: null } },
     party, vacated: { player: [], enemy: [] }, order: [], orderIndex: 0, current: null, capsules: config.capsules ?? 0, collectionFull: config.collectionFull ?? false,
     rng: seedStreams(config.seed), result: null,
+    ...(config.rules ? { rules: config.rules } : {}),
   };
   for (const [side, formation] of [["player", config.playerFormation], ["enemy", config.enemyFormation]] as const) {
     for (const row of ROWS) {
@@ -111,18 +114,24 @@ function fillRows(s: BattleState, side: Side, events: BattleEvent[] | null): voi
   }
 }
 
-export function legalActions(s: BattleState, data: CombatData): LegalAction[] {
+/** The data a battle plays by: the normal data, or the P1 overlay when the battle was created with the opt-in combo rules. */
+export const dataFor = (s: BattleState, data: CombatData): CombatData => (s.rules === "combo_p1" ? comboData(data) : data);
+
+export function legalActions(s: BattleState, data0: CombatData): LegalAction[] {
   if (s.result || !s.current) return [];
+  const data = dataFor(s, data0), combo = s.rules === "combo_p1";
   const u = s.units[s.current]!;
   const out: LegalAction[] = [];
   for (const id of u.cards) {
     const c = data.cards[id]!;
     if ((u.cooldowns[id] ?? 0) > 0) continue;
+    if (combo && u.usedList?.includes(id)) continue;   // each card once per turn
     if (u.ap < c.cost) continue;
     const t = targetChoices(s, u, c);
     if (t === null) continue;
     out.push({ type: "card", cardId: id, targets: t });
   }
+  if (combo && (u.usedList?.length ?? 0) > 0) { out.push({ type: "end_turn" }); return out; }   // after a card: more cards or End Turn; Capsule, Switch, Flee, Wait only as the first action
   out.push({ type: "wait" });   // D-DES-097: always legal on the Beast's own turn
   const reserve = reserveOf(s, u.side).filter((uid) => battleReady(s.units[uid]!));
   if (u.ap >= data.params.switch_ap_cost && reserve.length) out.push({ type: "switch", reserve });
@@ -159,7 +168,8 @@ function resolveTargets(s: BattleState, u: Unit, c: CardDef, chosen: string | un
 
 // ---- command handling ---------------------------------------------------------------------------------------------
 
-export function applyCommand(prev: BattleState, cmd: Command, data: CombatData, opts: EngineOptions = {}): ApplyResult {
+export function applyCommand(prev: BattleState, cmd: Command, data0: CombatData, opts: EngineOptions = {}): ApplyResult {
+  const data = dataFor(prev, data0), combo = prev.rules === "combo_p1";
   if (prev.result) return fail("battle_over", "the battle has ended");
   if (cmd.seq !== prev.seq) return fail("stale_command", `expected seq ${prev.seq}, got ${cmd.seq}`);
   if (!prev.current || cmd.uid !== prev.current) return fail("not_your_turn", "it is not that Beast's turn");
@@ -170,12 +180,23 @@ export function applyCommand(prev: BattleState, cmd: Command, data: CombatData, 
   const err = perform(state, actor, cmd, data, rng, events);
   if (err) return err;
   state.seq += 1;
+  if (combo && cmd.type === "card" && !state.result && !actor.fainted && legalActions(state, data0).some((x) => x.type === "card")) {
+    checkEnd(state, data, events);   // more cards are possible: the Beast keeps the turn
+    if (!state.result) return { ok: true, state, events };
+  }
   finishTurn(state, actor, data, events);
   advance(state, data, rng, events);
   return { ok: true, state, events };
 }
 
 function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: Rng, ev: BattleEvent[]): Fail | null {
+  if (cmd.type === "end_turn") {
+    if (s.rules !== "combo_p1") return fail("unknown_command", "End Turn exists only in the combo test rules");
+    if (!(a.usedList?.length)) return fail("no_card_played", "End Turn is only available after a card");
+    ev.push({ type: "end_turn", uid: a.uid, ap: a.ap });
+    return null;
+  }
+  if (s.rules === "combo_p1" && (a.usedList?.length ?? 0) > 0 && cmd.type !== "card") return fail("first_action_only", "after a card only more cards or End Turn are allowed");
   switch (cmd.type) {
     case "card": {
       const cardId = cmd.cardId;
@@ -183,6 +204,7 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
       if (!card) return fail("unknown_card", `no card ${cardId}`);
       if (!a.cards.includes(cardId)) return fail("card_not_equipped", "that card is not equipped");
       if ((a.cooldowns[cardId] ?? 0) > 0) return fail("card_on_cooldown", "that card is on cooldown");
+      if (s.rules === "combo_p1" && a.usedList?.includes(cardId)) return fail("card_used_this_turn", "each card can be played once per turn");
       if (a.ap < card.cost) return fail("not_enough_ap", `needs ${card.cost} AP, has ${a.ap}`);
       const targets = resolveTargets(s, a, card, cmd.target);
       if (targets === null) return fail("no_target", "no legal target");
@@ -252,6 +274,7 @@ function perform(s: BattleState, a: Unit, cmd: Command, data: CombatData, rng: R
 function useCard(s: BattleState, a: Unit, card: CardDef, targets: string[], data: CombatData, rng: Rng, ev: BattleEvent[]): void {
   a.ap -= card.cost;
   a.usedThisTurn = card.id; a.actions = (a.actions ?? 0) + 1;
+  if (s.rules === "combo_p1") (a.usedList ??= []).push(card.id);
   if ((card.cooldown ?? 0) > 0) a.cooldowns[card.id] = card.cooldown!;
   ev.push({ type: "card_used", uid: a.uid, cardId: card.id, cost: card.cost });
   const dealt = percents(a, "damage_dealt", data);
@@ -338,12 +361,13 @@ function finishTurn(s: BattleState, a: Unit, data: CombatData, ev: BattleEvent[]
       if (st.remaining <= 0) { delete a.statuses[id]; ev.push({ type: "status_expired", uid: a.uid, status: id }); }
     }
     for (const id of Object.keys(a.cooldowns)) {
-      if (id === a.usedThisTurn) continue;
+      if (id === a.usedThisTurn || a.usedList?.includes(id)) continue;   // cooldowns started this turn do not count down at its end
       a.cooldowns[id] = Math.max(0, a.cooldowns[id]! - 1);
       if (a.cooldowns[id] === 0) delete a.cooldowns[id];
     }
   }
   a.usedThisTurn = null;
+  if (a.usedList) a.usedList = [];
   s.current = null;
   checkEnd(s, data, ev);
 }

@@ -47,6 +47,7 @@ export function parseCommand(raw: unknown): Command | null {
   switch (raw["type"]) {
     case "card": return str(raw["cardId"]) ? (target === undefined ? { type: "card", seq, uid, cardId: raw["cardId"] } : { type: "card", seq, uid, cardId: raw["cardId"], target }) : null;
     case "wait": return { type: "wait", seq, uid };
+    case "end_turn": return { type: "end_turn", seq, uid };   // accepted by the engine only in battles created with the opt-in combo test rules
     case "switch": return str(raw["reserveUid"]) ? { type: "switch", seq, uid, reserveUid: raw["reserveUid"] } : null;
     case "reposition": return typeof raw["toRow"] === "string" && ROW_NAMES.includes(raw["toRow"]) ? { type: "reposition", seq, uid, toRow: raw["toRow"] as RowName } : null;
     case "capsule": return str(target) ? { type: "capsule", seq, uid, target } : null;

@@ -2,7 +2,7 @@
 // Profiles: aggressive (wild Beasts), defensive, elemental. All values are PROPOSED heuristics; the real balance work is
 // done with tools/balance_sim. The AI never flees, switches or repositions in VS-1 (CR-22).
 import { elementMod, damage, healAmount } from "./formulas.ts";
-import { autoTargets, legalActions, percents } from "./engine.ts";
+import { autoTargets, dataFor, legalActions, percents } from "./engine.ts";
 import type { BattleState, CardDef, Command, CombatData, LegalAction, Rng, Unit } from "./types.ts";
 
 export type AiProfile = "aggressive" | "defensive" | "elemental";
@@ -83,10 +83,50 @@ function options(s: BattleState, a: Unit, data: CombatData, profile: AiProfile, 
  * Picks the AI's command for the Beast whose turn it is. Ties are broken with one draw from the `ai` stream per tie, so
  * the choice is a pure function of (state, data, profile, rng). Returns a command carrying the state's `seq`.
  */
-export function chooseCommand(s: BattleState, data: CombatData, profile: AiProfile, rng: Rng): Command {
+/** combo_p1 only (DES saving planner, ported from des_sim.ts): plans this turn and the next two with static card values, may bank AP for a Special, respects cooldowns
+ *  and the AP cap, plays a buff before the attacks. Returns the next card of the best plan, or End Turn / Wait when the best plan is to play nothing more. */
+function comboCommand(s: BattleState, data: CombatData, profile: AiProfile, legal: LegalAction[]): Command {
+  const a = s.units[s.current!]!;
+  const used = a.usedList ?? [];
+  const opts = options(s, a, data, profile, legal);
+  const best = new Map<string, Option>();
+  for (const o of opts) { const id = (o.command as { cardId: string }).cardId; const prev = best.get(id); if (!prev || o.value > prev.value) best.set(id, o); }
+  const val = (id: string) => best.get(id)?.value ?? Math.max(1, data.cards[id]!.power * 1.2 * 0.8);
+  const subsets = (arr: string[]) => arr.reduce((acc: string[][], x) => acc.concat(acc.map((y) => [...y, x])), [[]]);
+  const gamma = 0.9, depth0 = 3;
+  const rec = (ap: number, cds: Record<string, number>, depth: number): number => {
+    if (depth === 0) return 0;
+    const avail = a.cards.filter((id) => (cds[id] ?? 0) === 0);
+    let bestV = 0;
+    for (const sub of subsets(avail)) {
+      const c = sub.reduce((x, id) => x + data.cards[id]!.cost, 0); if (c > ap) continue;
+      const nc: Record<string, number> = {};
+      for (const id of a.cards) nc[id] = sub.includes(id) ? (data.cards[id]!.cooldown ?? 0) : Math.max(0, (cds[id] ?? 0) - 1);
+      const v = sub.reduce((x, id) => x + val(id), 0) + gamma * rec(Math.min(a.maxAp, ap - c + data.params.ap_regen), nc, depth - 1);
+      if (v > bestV) bestV = v;
+    }
+    return bestV;
+  };
+  let bestPlan: string[] = [], bestV = -1e9;
+  for (const sub of subsets([...best.keys()])) {
+    const c = sub.reduce((x, id) => x + data.cards[id]!.cost, 0); if (c > a.ap) continue;
+    const nc: Record<string, number> = {};
+    for (const id of a.cards) nc[id] = sub.includes(id) || used.includes(id) ? (data.cards[id]!.cooldown ?? 0) : Math.max(0, (a.cooldowns[id] ?? 0) - 1);
+    const tot = sub.reduce((x, id) => x + best.get(id)!.value, 0) + gamma * rec(Math.min(a.maxAp, a.ap - c + data.params.ap_regen), nc, depth0 - 1);
+    if (tot > bestV + 1e-9) { bestV = tot; bestPlan = sub; }
+  }
+  const buff = (id: string) => (data.cards[id]!.effects?.some((e) => e.type === "status" && e.status === "status_empower") ? 1 : 0);
+  const order = bestPlan.slice().sort((x, y) => buff(y) - buff(x) || x.localeCompare(y));
+  if (order.length) return best.get(order[0]!)!.command;
+  return used.length ? { type: "end_turn", uid: a.uid, seq: s.seq } : { type: "wait", uid: a.uid, seq: s.seq };
+}
+
+export function chooseCommand(s: BattleState, data0: CombatData, profile: AiProfile, rng: Rng): Command {
   if (s.result || !s.current) throw new Error("no AI turn: the battle is over or nobody is up");
+  const data = dataFor(s, data0);
   const a = s.units[s.current]!;
-  const legal = legalActions(s, data);
+  const legal = legalActions(s, data0);
+  if (s.rules === "combo_p1") return comboCommand(s, data, profile, legal);
   const opts = options(s, a, data, profile, legal);
   if (!opts.length) return { type: "wait", uid: a.uid, seq: s.seq };                 // Wait is always legal (D-DES-097)
   const best = Math.max(...opts.map((o) => o.value));

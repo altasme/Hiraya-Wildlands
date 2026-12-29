@@ -62,6 +62,8 @@ export class BattleService {
   /** Creates a battle for the account (called by the encounter manager, ENG-013). The account controls the `player` side; the AI the `enemy` side. */
   async start(accountId: string, config: BattleConfig, aiProfile: AiProfile = "aggressive", context: BattleContext | null = null, opts: { setup?: boolean; /** a wild habitat encounter persists when cancelled (U1) */ persistent?: { habitat: string } } = {}): Promise<{ view: BattleView; events: BattleEvent[] }> {
     if (config.kind === "pvp") throw new BattleError("not_supported", 400, "PvP rooms are not built yet");
+    // Opt-in TEST rules (combo_p1): only an account whose test flag was set (needs the server test-tools switch) plays by them; every other battle is unchanged.
+    if (!config.rules && await this.comboFlag(accountId)) config = { ...config, rules: "combo_p1" };
     let created;
     try { created = createBattle(config, this.data); } catch (e) { throw new BattleError("invalid_battle", 400, (e as Error).message); }
     const state = created.state;
@@ -83,6 +85,11 @@ export class BattleService {
       await c.query("COMMIT");
       return { view: this.view(id, config.kind, state), events };
     } catch (e) { await c.query("ROLLBACK").catch(() => undefined); throw e; } finally { c.release(); }
+  }
+
+  private async comboFlag(accountId: string): Promise<boolean> {
+    const r = await this.pool.query<{ combo_test: boolean }>("SELECT combo_test FROM accounts WHERE id = $1", [accountId]);
+    return r.rows[0]?.combo_test === true;
   }
 
   /** The battle waits for the player's formation confirmation (formation_setup.md §2): stored as 'setup', nothing has been played or logged.

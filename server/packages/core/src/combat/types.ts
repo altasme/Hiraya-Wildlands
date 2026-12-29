@@ -56,6 +56,8 @@ export type Side = "player" | "enemy";
 export type RowName = "front" | "mid" | "back";
 export const ROWS: readonly RowName[] = ["front", "mid", "back"];
 export type BattleKind = "wild" | "npc" | "pvp";
+/** Opt-in TEST rules, fixed per battle (absent = the normal one-card-per-turn rules). combo_p1 = AP_COMBO_v2 with the DES P1 values (several cards per turn). */
+export type BattleRules = "combo_p1";
 
 export interface StatusInstance { remaining: number; /** applied during the holder's own turn: skip this turn's countdown */ fresh: boolean }
 export interface Unit {
@@ -64,6 +66,8 @@ export interface Unit {
   cards: string[];
   cooldowns: Record<string, number>;
   usedThisTurn: string | null;
+  /** combo_p1 only: the cards this Beast has played in its current turn (each card once per turn) */
+  usedList?: string[];
   statuses: Record<string, StatusInstance>;
   defending: boolean;
   everActive: boolean;
@@ -101,6 +105,8 @@ export interface BattleState {
   current: string | null;
   capsules: number;
   collectionFull: boolean;
+  /** set only for opt-in test rules; absent in every normal battle (the stored state is then identical to before) */
+  rules?: BattleRules;
   rng: RngState;
   result: BattleResult | null;
 }
@@ -123,11 +129,13 @@ export interface BattleConfig {
   enemyFormation: Partial<Record<RowName, string>>;
   capsules?: number;
   collectionFull?: boolean;
+  rules?: BattleRules;
 }
 
 // ---- commands and events ------------------------------------------------------------------------------------------
 export type Command =
   | { type: "card"; seq: number; uid: string; cardId: string; target?: string }
+  | { type: "end_turn"; seq: number; uid: string }   // combo_p1 only: ends the turn after at least one card
   | { type: "wait"; seq: number; uid: string }   // D-DES-097: replaces basic_attack and defend; 0 AP, keeps AP
   | { type: "switch"; seq: number; uid: string; reserveUid: string }
   | { type: "reposition"; seq: number; uid: string; toRow: RowName }
@@ -148,6 +156,7 @@ export type BattleEvent =
   | { type: "status_expired"; uid: string; status: string }
   | { type: "defend"; uid: string }   // legacy: stored logs only, never emitted any more (D-DES-097)
   | { type: "wait"; uid: string; ap: number }
+  | { type: "end_turn"; uid: string; ap: number }
   | { type: "switch"; out: string; in: string; row: RowName }
   | { type: "reposition"; uid: string; from: RowName; to: RowName; swappedWith: string | null }
   | { type: "faint"; uid: string }
@@ -162,6 +171,7 @@ export type ApplyResult =
 export type LegalAction =
   | { type: "card"; cardId: string; targets: string[] | "auto" }
   | { type: "wait" }
+  | { type: "end_turn" }
   | { type: "switch"; reserve: string[] }
   | { type: "reposition"; toRows: RowName[] }
   | { type: "capsule"; targets: string[] }
