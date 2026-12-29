@@ -3,7 +3,7 @@
 // gateway (ENG-010b) calls this. The server decides everything; the client only sends commands (CLAUDE.md §4).
 import type pg from "pg";
 import {
-  applyCommand, chooseCommand, createBattle, legalActions, stateRng, ROWS,
+  applyCommand, chooseCommand, createBattle, dataFor, legalActions, stateRng, ROWS,
   type AiProfile, type BattleConfig, type BattleEvent, type BattleResult, type BattleState, type CombatData, type Command, type LegalAction, type RowName,
 } from "../../core/src/index.ts";
 
@@ -16,7 +16,7 @@ export class BattleError extends Error {
     this.status = status;
   }
 }
-export interface BattleView { id: string; kind: string; status: "setup" | "active" | "ended"; /** only in setup: `pending` = shown or cancelled (the encounter persists), `setup` = confirmation open */ phase: "pending" | "setup" | null; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null; /** only in setup: what the pre-battle confirmation may show (formation_setup.md §2, Q-FM4/U2) */ setup?: SetupInfo }
+export interface BattleView { id: string; kind: string; /** combo_p1 test battles only: the cost and cooldown each card has IN THIS BATTLE (the P1 overlay), so the client shows what the server will charge */ cardRules?: Record<string, { cost: number; cooldown: number }>; status: "setup" | "active" | "ended"; /** only in setup: `pending` = shown or cancelled (the encounter persists), `setup` = confirmation open */ phase: "pending" | "setup" | null; seq: number; state: BattleState; legal: LegalAction[]; result: BattleResult | null; /** only in setup: what the pre-battle confirmation may show (formation_setup.md §2, Q-FM4/U2) */ setup?: SetupInfo }
 /**
  * What the confirmation view may know. Q-FM4 / U2 (approved, D-DES-038): only what the first battle frame shows for the enemy side - the active Beasts' species and level
  * (and the NPC's identity); never reserves, stats, cards, rarity, capture chance or rewards. Everything else is removed from the setup `state` too (see `redactSetup`).
@@ -316,7 +316,12 @@ export class BattleService {
   private view(id: string, kind: string, state: BattleState): BattleView {
     // S-1 (security): the named RNG streams are server-only. A client that could read them could predict card order, AI choices and critical hits, so every view sent to a client carries an empty `rng`.
     // The stored state in the database keeps the real streams; `legal` and `result` are computed from the real state above.
-    return { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state: { ...state, rng: {} as BattleState["rng"] }, legal: legalActions(state, this.data), result: state.result };
+    const base = { id, kind, status: state.result ? "ended" : "active", phase: null, seq: state.seq, state: { ...state, rng: {} as BattleState["rng"] }, legal: legalActions(state, this.data), result: state.result } as BattleView;
+    if (state.rules === "combo_p1") {
+      const d = dataFor(state, this.data), ids = new Set(Object.values(state.units).flatMap((u) => u.cards));
+      base.cardRules = Object.fromEntries([...ids].map((c) => [c, { cost: d.cards[c]!.cost, cooldown: d.cards[c]!.cooldown ?? 0 }]));
+    }
+    return base;
   }
   private async fromRowAsync(r: Row): Promise<BattleView> { return r.status === "setup" ? this.setupView(r) : this.fromRow(r); }
   private fromRow(r: Row): BattleView {

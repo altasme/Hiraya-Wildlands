@@ -111,6 +111,9 @@ describeDb("combo_p1 opt-in per account", () => {
     const p = await svc.start(plain.accountId, cfg());
     expect(f.view.state.rules).toBe("combo_p1");
     expect(f.view.state.units[f.view.state.current!]!.maxAp).toBe(4);
+    expect(f.view.cardRules).toBeDefined();
+    expect(Object.entries(f.view.cardRules!).filter(([id]) => DATA.cards[id]?.type === "special").every(([, r]) => r.cost === 3 && r.cooldown === 2)).toBe(true);
+    expect(p.view.cardRules).toBeUndefined();
     expect(p.view.state.rules).toBeUndefined();
     expect(p.view.state.units[p.view.state.current!]!.maxAp).toBeGreaterThan(4);
     expect(JSON.stringify(p.view.state)).not.toContain("usedList");
