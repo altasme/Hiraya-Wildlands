@@ -7,15 +7,15 @@ Sources: `docs/VS1_ACCEPTANCE_AUDIT.md`, `docs/MULTIPLAYER_AUDIT.md`, `docs/PERF
 - **Playable now (V):** account/guest entry, Tamer creation, free starter (3 choices), one 96×70 region with 3 habitats, 8 Beasts, 24 cards, wild battles, capture, Collection and Formation, 3 NPC Tamers + Warden, cave gate, 2 discovery spots, Tamer Center recovery and potions, level-up, harvest (BE credited once by the server), wallet screen, reconnect and session recovery, test build on a Cloudflare staging URL (staging only).
 - **Server-side only / sandbox:** payments (sandbox provider, Beast Candy only), BC/BE ledgers with reconciliation, harvest ledger credit.
 - **Not verified:** any human playtest, Android/Redmi 14C, phone-size layouts below 20:9 checks, performance on real hardware (the 10.7 fps figure is software rendering and not valid), the staging URL going offline when the ENG container stops, GitHub Actions.
-- **Latest design work waiting:** attack steps 1–3 on the test link; combo (AP_COMBO_v2) awaiting the Director's choice B / P1 / C; cave route and grass/reed/mist layers waiting on ENG; Tamer Center interior approved but unbuilt.
+- **Latest design work waiting:** attack steps 1–3 on the test link; combo P1 is built and live behind `?combo=test` (Director typed "Test P1 combos", relayed by QA, 2026-12-29), awaiting their playtest; this is a test, not an approval of P1; cave route and grass/reed/mist layers waiting on ENG; Tamer Center interior approved but unbuilt.
 
 ## 2. Must-have / nice-to-have / after review
 **Must-have before client review (M)**
 1. Stable hosted build that stays up (not tied to an ENG container) + a one-page "how to play it" and known-limits list.
 2. Human playtest of the full 10-minute route on a real PC and the Redmi 14C; fix blockers.
 3. Female Tamer fix and card paintings published (pub86); trading-card layout redesign applied.
-4. Tamer Center painted interior and the door/exit transition (so the town building is not a dead prop).
-5. Combat: Director picks combo B / P1 / C; whichever is chosen is tested in the real engine and playtested.
+4. Tamer Center: painted background T1 is made and approved (QA, relayed); NPC sprites T2 still need credits and typed approval; door/exit transition and collision still to build.
+5. Combat: P1 combos are live behind `?combo=test`; the Director's playtest decides keep / change / drop. Not approved.
 6. Performance and server stability numbers measured on real hardware (load, memory, 30-minute session, reconnect).
 **Nice-to-have (S–M each):** hair style 2 behind a flag, Tamer customisation Stage 2 (5 hair styles, needs typed credit approval), river fords and town landmarks, mist/grass layers, audio pass, card text fixes.
 **After review:** PvP, shared-world presence, chat, marketplace, withdrawals and live payments, HIRAYA NETWORK referrals, DB port (on hold by the Director), more regions and Beasts.
@@ -24,10 +24,10 @@ Sources: `docs/VS1_ACCEPTANCE_AUDIT.md`, `docs/MULTIPLAYER_AUDIT.md`, `docs/PERF
 | # | Item | Owner | Effort | Depends on | Credits / decision |
 |---|---|---|---|---|---|
 | 1 | Always-on staging host, build label, restart safety | ENG | M | Cloudflare staging (approved direction) | none; **no production/live payments** |
-| 2 | Combo decision, then re-price and test if chosen | DES + ENG | M | Director: B / P1 / C | decision |
-| 3 | Female Tamer fix + card paintings (pub86) | ART | S–M | ART credits already approved? ART to confirm | ART estimate |
-| 4 | Trading-card redesign applied in battle UI | ENG + ART | M | #3, #2 (card values) | none beyond #3 |
-| 5 | Tamer Center interior art, then collision and door | ART then ENG, DES | M | spec approved; collision never ahead of art | ART estimate (needs typed approval) |
+| 2 | P1 combo playtest, then keep / change / drop | Director, DES, ENG | S–M | `?combo=test` live | decision after playtest |
+| 3 | Female Tamer fix (no credits needed, QA) + card paintings (pub86) | ART | S | none known for the fix | none |
+| 4 | Trading-card layout (approved) in battle UI, stand-in art for non-Specials | ENG + ART | ~1.5 days (ENG estimate, relayed) | #3, #2 | none known |
+| 5 | Tamer Center NPC sprites (T2), then collision and door | ART then ENG, DES | M | T1 background approved; collision never ahead of art | T2 needs credits + typed approval; ART estimate |
 | 6 | Cave route + grass/reed/mist merge | ENG | S | backend pin bump | none |
 | 7 | Human playtest PC + Redmi 14C, fix list | QA, Director | M | #1 | Director's time |
 | 8 | Performance + stability measurements on device | ENG, QA | S–M | #7 | none |
@@ -42,7 +42,7 @@ Suggested order: 1, 2 and 6 in parallel; then 3, 4, 5; then 7, 8; 9 alongside; 1
 - **Performance:** only software-rendered numbers exist; re-measure on device. First load is about 5.7 MB (6.7 s on 4G measured in a container).
 - **Server stability:** staging goes offline when the ENG container stops; one live session per account; no load test beyond two accounts.
 
-**Questions only the Director or client can answer:** (1) Must the review show real or simulated money flow? (2) Who owns the BE→PHP reference rate and the legal review? (3) Is PvP a review requirement or a roadmap item? (4) Review date and device list? (5) Is the Tamer Stage 2 / Tamer Center art worth the credits before review?
+**Questions only the Director or client can answer:** (1) Must the review show real or simulated money flow? (2) Who owns the BE→PHP reference rate and the legal review? (3) Is PvP a review requirement or a roadmap item? (4) Review date and device list? (5) Is Tamer Stage 2 / Tamer Center NPC art (T2) worth the credits before review?
 
 ## 5. Not done
 No schedule, no credit totals, no commitment by any department; item owners have not confirmed efforts.
