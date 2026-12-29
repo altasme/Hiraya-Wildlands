@@ -186,7 +186,7 @@ export function createApp(opts: AppOptions): RequestListener {
           limit(limits.purchase, ctx.accountId);
           const b = await body(req);
           if (typeof b["enabled"] !== "boolean") return send(res, 400, { error: { code: "invalid_request", message: "enabled must be true or false" } });
-          await pool.query("UPDATE accounts SET combo_test = $2 WHERE id = $1", [ctx.accountId, b["enabled"]]);
+          await pool.query("UPDATE accounts SET combo_test = $2, combo_off = NOT $2 WHERE id = $1", [ctx.accountId, b["enabled"]]);
           return send(res, 200, { combo: b["enabled"] });
         }
         const mTestLevel = /^POST \/beasts\/([^/]+)\/test-level$/.exec(route);

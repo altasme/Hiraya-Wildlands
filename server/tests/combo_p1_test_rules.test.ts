@@ -128,6 +128,14 @@ describeDb("combo_p1 opt-in per account", () => {
     const r2 = await svc.command(flagged.accountId, f.view.id, { type: "end_turn", uid, seq: r1.view.seq });
     expect(r2.events.some((e) => e.type === "end_turn")).toBe(true);
     await expect(svc.command(plain.accountId, p.view.id, { type: "end_turn", uid: p.view.state.current!, seq: p.view.seq })).rejects.toMatchObject({ code: "unknown_command" });
+    // the test-server default (COMBO_DEFAULT=1): a plain account plays by the combo rules until it opts out
+    process.env["COMBO_DEFAULT"] = "1";
+    try {
+      const d = await register(baseOn), e = await register(baseOn);
+      expect((await svc.start(d.accountId, cfg())).view.state.rules).toBe("combo_p1");
+      expect((await post(baseOn, e.accessToken, { enabled: false })).json.combo).toBe(false);
+      expect((await svc.start(e.accountId, cfg())).view.state.rules).toBeUndefined();
+    } finally { delete process.env["COMBO_DEFAULT"]; }
     // switching it off again returns the account to the normal rules for NEW battles
     await db().client.query("DELETE FROM battles WHERE account_id = $1", [flagged.accountId]).catch(() => undefined);
   });

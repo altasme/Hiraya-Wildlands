@@ -88,8 +88,10 @@ export class BattleService {
   }
 
   private async comboFlag(accountId: string): Promise<boolean> {
-    const r = await this.pool.query<{ combo_test: boolean }>("SELECT combo_test FROM accounts WHERE id = $1", [accountId]);
-    return r.rows[0]?.combo_test === true;
+    const r = await this.pool.query<{ combo_test: boolean; combo_off: boolean }>("SELECT combo_test, combo_off FROM accounts WHERE id = $1", [accountId]);
+    const row = r.rows[0];
+    // COMBO_DEFAULT=1 (test server only): the combo rules are the default for every account, unless it opted out with ?combo=off
+    return row?.combo_test === true || (process.env["COMBO_DEFAULT"] === "1" && row?.combo_off !== true);
   }
 
   /** The battle waits for the player's formation confirmation (formation_setup.md §2): stored as 'setup', nothing has been played or logged.
