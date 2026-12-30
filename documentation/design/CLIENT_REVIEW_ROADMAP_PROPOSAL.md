@@ -2,6 +2,8 @@
 
 Update 2026-12-29 (Director typed "Defer the four characters and any MMO related stuff", relayed by QA): the four Tamer Center NPC characters (T2) and all MMO items (shared presence, PvP, chat, marketplace) are **DEFERRED** and are not client-review must-haves.
 
+Director decisions 2026-12-30 (typed, relayed by QA): **money in the review is SIMULATED**; the peso rate and legal review are **on hold**; the review date waits on the client; **review devices are a browser and an Android phone via PWA**; NPCs stay standing (no walking); walk speed is unchanged. NPC display names: Scout Jake, Fisher Angus, Gatekeeper Harald, Old Miner Mario.
+
 Status: **PLAN ONLY. Nothing here is approved, built or scheduled.** Requested by QA after the Director's "Draft the roadmap" (relayed). Goal: a working prototype the client can open and review. Dates are not given; effort is rough (S ≤ 1 session, M 2–4, L 5+). Credit amounts are ART's to confirm; DES invents none.
 
 ## 1. What is live today (checked in repo files, not assumed)
@@ -14,7 +16,7 @@ Sources: `docs/VS1_ACCEPTANCE_AUDIT.md`, `docs/MULTIPLAYER_AUDIT.md`, `docs/PERF
 ## 2. Must-have / nice-to-have / after review
 **Must-have before client review (M)**
 1. Stable hosted build that stays up (not tied to an ENG container) + a one-page "how to play it" and known-limits list.
-2. Human playtest of the full 10-minute route on a real PC and the Redmi 14C; fix blockers.
+2. Human playtest of the full 10-minute route in a browser and on an Android phone as an installed PWA (Redmi 14C as the test phone); fix blockers.
 3. Female Tamer fix and card paintings published (pub86); trading-card layout redesign applied.
 4. Tamer Center: painted background T1 is made and approved (QA, relayed); NPC sprites T2 are DEFERRED (Director); door/exit transition and collision still to build.
 5. Combat: P1 combos are live behind `?combo=test`; the Director's playtest decides keep / change / drop. Not approved.
@@ -44,7 +46,7 @@ Suggested order: 1, 2 and 6 in parallel; then 3, 4, 5; then 7, 8; 9 alongside; 1
 - **Performance:** only software-rendered numbers exist; re-measure on device. First load is about 5.7 MB (6.7 s on 4G measured in a container).
 - **Server stability:** staging goes offline when the ENG container stops; one live session per account; no load test beyond two accounts.
 
-**Questions only the Director or client can answer:** (1) Must the review show real or simulated money flow? (2) Who owns the BE→PHP reference rate and the legal review? (3) Is PvP a review requirement or a roadmap item? (4) Review date and device list? (5) Is Tamer Stage 2 worth the credits before review? (T2 NPCs are deferred.)
+**Questions only the Director or client can answer:** (1) Real or simulated money: **simulated** (decided). (2) BE→PHP rate and legal review: **on hold** (decided). (3) PvP: deferred (decided). (4) Devices: browser + Android phone via PWA (decided); **review date: waiting on the client**. (5) Is Tamer Stage 2 worth the credits before review? (T2 NPCs are deferred.)
 
 ## 5. Not done
 No schedule, no credit totals, no commitment by any department; item owners have not confirmed efforts.
